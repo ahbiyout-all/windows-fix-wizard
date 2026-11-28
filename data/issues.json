@@ -7515,5 +7515,50 @@
     "updatedAt": "2026-11-28T17:27:10.655Z",
     "verifiedAt": "2026-11-28T17:27:10.655Z",
     "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc0210000-mx11oty6",
+    "category": "디스플레이/그래픽",
+    "code": "0xC0210000",
+    "title": "Windows 11/10 HDR 동영상 스트리밍에서 DRM 보호 콘텐츠 재생 오류 (0xC0210000)",
+    "title_en": "HDR Protected Video Playback Error in Windows 11/10 (0xC0210000)",
+    "symptoms": "HDR 동영상 스트리밍 중 화면이 검게 나오거나 재생이 중단되고, 앱에서 0xC0210000을 표시할 수 있습니다. 이 코드는 보호된 미디어 경로의 무결성 검사 실패와 연관되며, 비호환 디스플레이 연결 구성이나 그래픽·보안 구성 요소 문제를 점검해야 합니다.",
+    "symptoms_en": "HDR video may show a black screen or stop playing, and an app may report 0xC0210000. This code is associated with an integrity check failure in the protected media path; check display connection compatibility and graphics or security components.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Windows edition and build:'\nGet-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber\nWrite-Host 'Detected display adapters:'\nGet-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, Status, PNPDeviceID\nWrite-Host 'HDR capability and current configuration:'\nGet-CimInstance -Namespace root\\wmi -ClassName WmiMonitorDescriptorMethods -ErrorAction SilentlyContinue | Select-Object InstanceName\nGet-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\VideoSettings' -ErrorAction SilentlyContinue\nWrite-Host 'Checking protected-media and display-related system files (read-only scan):'\nsfc.exe /verifyonly",
+    "manualSteps": [
+      "Windows Update에서 Windows 및 선택적 드라이버 업데이트를 확인하고, PC 제조업체 또는 GPU 제조업체의 Windows 10/11용 그래픽 드라이버를 설치합니다.",
+      "설정 > 시스템 > 디스플레이 > HDR에서 HDR이 해당 디스플레이에 지원되는지 확인하고, 재생 앱의 HDR 설정을 점검합니다.",
+      "외부 화면을 사용하는 경우 호환되는 HDR 디스플레이와 케이블·포트를 사용하고, DRM 보호 콘텐츠 재생 중에는 디스플레이 어댑터·분배기·캡처 장치를 우회해 직접 연결합니다.",
+      "앱과 브라우저를 최신 버전으로 업데이트한 뒤 다시 재생합니다. 문제가 계속되면 관리자 권한 터미널에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행하고, 완료 후 sfc /scannow를 실행합니다."
+    ],
+    "manualSteps_en": [
+      "Check Windows Update, including optional driver updates, and install a Windows 10/11 graphics driver from the PC or GPU manufacturer.",
+      "Open Settings > System > Display > HDR and confirm HDR is supported for the display; also check the playback app's HDR settings.",
+      "For an external screen, use an HDR-compatible display, cable, and port. During protected playback, connect directly and bypass adapters, splitters, or capture devices.",
+      "Update the app and browser, then retry playback. If the problem persists, run DISM /Online /Cleanup-Image /RestoreHealth in an elevated terminal, followed by sfc /scannow."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/medfound/output-protection-management",
+      "https://support.microsoft.com/en-us/windows/hdr-settings-in-windows"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC0210000 보호된 미디어 경로",
+      "Windows HDR DRM 검은 화면",
+      "0xC0210000 protected media path",
+      "Windows HDR protected video playback"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-11-28T23:31:56.197Z",
+    "updatedAt": "2026-11-28T23:31:56.197Z",
+    "verifiedAt": "2026-11-28T23:31:56.197Z",
+    "verificationStatus": "verified"
   }
 ]

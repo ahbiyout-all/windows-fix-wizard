@@ -1,14 +1,14 @@
 {
-  "lastCollectedAt": "2026-11-28T17:27:10.655Z",
+  "lastCollectedAt": "2026-11-28T23:31:56.197Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 163,
+  "totalIssuesCount": 164,
   "newIssues": [
     {
-      "id": "gh-0xc00d36b4-mx0onppj",
-      "code": "0xC00D36B4",
-      "title": "Windows 10/11 화면 녹화·캡처에서 발생하는 지원되지 않는 인코더 오류 (0xC00D36B4)",
+      "id": "gh-0xc0210000-mx11oty6",
+      "code": "0xC0210000",
+      "title": "Windows 11/10 HDR 동영상 스트리밍에서 DRM 보호 콘텐츠 재생 오류 (0xC0210000)",
       "category": "디스플레이/그래픽"
     }
   ]
