@@ -7470,5 +7470,52 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-28T07:19:24.801Z",
     "verifiedAt": "2026-11-28T07:19:24.801Z",
     "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc00d36b4-mx0onppj",
+    "category": "디스플레이/그래픽",
+    "code": "0xC00D36B4",
+    "title": "Windows 10/11 화면 녹화·캡처에서 발생하는 지원되지 않는 인코더 오류 (0xC00D36B4)",
+    "title_en": "Unsupported Encoder Error During Screen Recording or Capture in Windows 10/11 (0xC00D36B4)",
+    "symptoms": "Xbox Game Bar 등으로 화면을 녹화하거나 캡처하는 중 작업이 실패하고 0xC00D36B4가 표시될 수 있습니다. 이 오류는 앱이 요청한 미디어 형식이나 인코더를 사용할 수 없을 때 발생할 수 있으며, 그래픽 드라이버·코덱·캡처 설정이 맞지 않는 경우에도 나타날 수 있습니다.",
+    "symptoms_en": "Screen recording or capture through Xbox Game Bar or another app may fail with 0xC00D36B4. The error can occur when the requested media format or encoder is unavailable, including cases involving incompatible capture settings, codecs, or graphics drivers.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Windows edition and build:'\nGet-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber\nWrite-Output 'Display adapters:'\nGet-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, Status\nWrite-Output 'Relevant Media Foundation codecs:'\nGet-AppxPackage -AllUsers | Where-Object { $_.Name -match 'HEVC|AV1|VP9|Media' } | Select-Object Name, Version\nWrite-Output 'Recent display and media-related system events:'\nGet-WinEvent -FilterHashtable @{LogName='System'; StartTime=(Get-Date).AddDays(-3)} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Display|Media' } | Select-Object -First 20 TimeCreated, ProviderName, Id, LevelDisplayName, Message",
+    "manualSteps": [
+      "설정 > 게임 > 캡처에서 녹화 설정을 확인하고, 문제가 계속되면 녹화 품질이나 프레임 속도를 낮춰 다시 시도합니다.",
+      "Microsoft Store에서 Xbox Game Bar와 사용 중인 미디어 앱의 업데이트를 확인합니다.",
+      "장치 관리자 > 디스플레이 어댑터에서 그래픽 카드 드라이버를 업데이트합니다. 문제가 드라이버 업데이트 직후 시작됐다면 속성 > 드라이버 > 드라이버 롤백을 시도합니다.",
+      "다른 캡처 앱에서도 재현되는지 확인하고, 특정 앱에서만 발생하면 해당 앱의 캡처 형식·코덱 설정을 변경하거나 앱을 복구합니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > Gaming > Captures, check the recording options, and retry with a lower recording quality or frame rate if the failure persists.",
+      "Check Microsoft Store for updates to Xbox Game Bar and the media app you are using.",
+      "In Device Manager > Display adapters, update the graphics driver. If the issue began immediately after an update, try Properties > Driver > Roll Back Driver.",
+      "Test another capture app. If only one app is affected, change its capture format or codec settings, or repair the app."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/medfound/mf-e-constants",
+      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC00D36B4 화면 녹화 오류",
+      "Xbox Game Bar 인코더 오류",
+      "Windows 캡처 코덱 문제",
+      "0xC00D36B4 screen recording",
+      "Windows unsupported encoder error",
+      "Media Foundation capture error"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-11-28T17:27:10.655Z",
+    "updatedAt": "2026-11-28T17:27:10.655Z",
+    "verifiedAt": "2026-11-28T17:27:10.655Z",
+    "verificationStatus": "verified"
   }
 ];
