@@ -178,6 +178,16 @@ function isValidGithubRepo(repo: unknown): repo is string {
   return /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(trimmed);
 }
 
+function buildGithubPagesUrl(targetRepo: string): string {
+  const [ownerPart, repoPart] = targetRepo.split('/');
+  const pgOwner = (ownerPart || 'AhBiYout-all').toLowerCase();
+  const pgRepo = (repoPart || 'windows-fix-wizard').trim();
+  if (pgRepo.toLowerCase() === `${pgOwner}.github.io`) {
+    return `https://${pgOwner}.github.io/`;
+  }
+  return `https://${pgOwner}.github.io/${pgRepo.toLowerCase()}/`;
+}
+
 function isValidGitRef(ref: unknown): ref is string {
   if (typeof ref !== 'string') return false;
   const trimmed = ref.trim();
@@ -209,12 +219,7 @@ function isValidHealthcheckUrl(rawUrl: unknown): boolean {
   if (typeof rawUrl !== 'string') return false;
   const trimmed = rawUrl.trim();
   if (!trimmed || trimmed.length > 500 || /[\r\n'"`$\\]/.test(trimmed)) return false;
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
+  return isSafeExternalHttpUrl(trimmed);
 }
 
 function isSafeExternalHttpUrl(rawUrl: unknown): boolean {
@@ -956,7 +961,14 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         cleanIssue.script = generateDefaultPowerShellScript(cleanIssue.code, cleanIssue.category, cleanIssue.title);
       }
 
-      let issueId = `ai-cron-${Date.now()}-${addedCount}`;
+      const rawIncomingId = typeof cleanIssue.id === 'string' ? cleanIssue.id.trim() : '';
+      const canPreserveIncomingId =
+        rawIncomingId.length >= 4 &&
+        !rawIncomingId.startsWith('temp_') &&
+        !rawIncomingId.startsWith('staged-') &&
+        !localIssues.some((i: any) => i?.id === rawIncomingId);
+
+      let issueId = canPreserveIncomingId ? rawIncomingId : `ai-cron-${Date.now()}-${addedCount}`;
       if (matchedLocalIdx !== -1) {
         issueId = localIssues[matchedLocalIdx].id || issueId;
         localIssues[matchedLocalIdx] = {
@@ -3015,7 +3027,16 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
       message: `${intervalHours}시간 주기 수집량 보완 시작 (현재 ${intervalHours}시간 내 ${collectedInWindow}/${targetBatchSize}건 → 부족 ${deficit}건 보충 시도)`
     });
 
-    await runAiSync({ targetCount: deficit, trigger: modeLabel });
+    const syncOutcome = await runAiSync({ targetCount: deficit, trigger: modeLabel });
+    const addedCount = syncOutcome?.success && 'result' in syncOutcome
+      ? Number(syncOutcome.result?.syncedItemsCount || 0)
+      : 0;
+    if (addedCount > 0) {
+      await pushUpdatedIssuesToGithubIfConfigured(
+        `🤖 [Cadence Watchdog] Auto-synced ${addedCount} top-up solution(s)`,
+        false
+      ).catch(() => {});
+    }
   } catch (wdErr: any) {
     console.warn('[Collector Watchdog] Skipped:', wdErr?.message || wdErr);
   } finally {
@@ -7862,9 +7883,16 @@ jobs:
     try {
       const cfg = loadPrivateBackupConfig();
       const { healthUrl, intervalMinutes, failureThreshold, alertMode } = req.body || {};
-      const resolvedUrl = String(healthUrl || cfg.healthcheckTargetUrl || `http://localhost:${process.env.PORT || 3000}/api/health`).trim();
+      const ghPublicCfg = readLocalCollection('github_config')[0] || {};
+      const resolvedUrl = String(
+        healthUrl ||
+        cfg.healthcheckTargetUrl ||
+        process.env.SHARED_APP_URL ||
+        ghPublicCfg.sharedAppUrl ||
+        'https://windows-fix-wizard.ai.studio/api/health'
+      ).trim();
       if (!isValidHealthcheckUrl(resolvedUrl)) {
-        return res.status(400).json({ success: false, error: "헬스체크 URL은 유효한 http(s):// 주소여야 합니다." });
+        return res.status(400).json({ success: false, error: "헬스체크 URL은 유효한 공개 http(s):// 주소여야 합니다." });
       }
       const yaml = buildPrivateHealthcheckWorkflowYaml({
         healthUrl: resolvedUrl,
@@ -9527,12 +9555,7 @@ jobs:
         return res.status(400).json({ success: false, error: "유효하지 않은 GitHub 저장소 형식입니다." });
       }
 
-      const [ownerPart, repoPart] = targetRepo.split('/');
-      const pgOwner = (ownerPart || 'AhBiYout-all').toLowerCase();
-      const pgRepo = (repoPart || 'windows-fix-wizard').trim();
-      const pagesBaseUrl = pgRepo.toLowerCase() === `${pgOwner}.github.io`
-        ? `https://${pgOwner}.github.io`
-        : `https://${pgOwner}.github.io/${pgRepo}`;
+      const pagesBaseUrl = buildGithubPagesUrl(targetRepo).replace(/\/+$/, '');
 
       // Node 1: Local Server
       const localIssues = readLocalCollection('issues');
@@ -9542,6 +9565,17 @@ jobs:
         if (fs.existsSync(fp)) localFeed = JSON.parse(fs.readFileSync(fp, 'utf8'));
       } catch {}
 
+      let latestLocalMs = 0;
+      for (const item of localIssues) {
+        const tsRaw = item?.createdAt || item?.updatedAt;
+        if (!tsRaw) continue;
+        const ts = Date.parse(tsRaw);
+        if (Number.isFinite(ts) && ts > latestLocalMs) latestLocalMs = ts;
+      }
+      const feedMs = localFeed?.lastCollectedAt ? Date.parse(localFeed.lastCollectedAt) : 0;
+      const syncCfgMs = ghConfig?.lastSyncAt ? Date.parse(ghConfig.lastSyncAt) : 0;
+      const bestLocalMs = Math.max(latestLocalMs, Number.isFinite(feedMs) ? feedMs : 0, Number.isFinite(syncCfgMs) ? syncCfgMs : 0);
+
       const localNode = {
         id: 'localServer',
         label: 'AI Studio / Local Server',
@@ -9549,11 +9583,11 @@ jobs:
         httpStatus: 200,
         latencyMs: 1,
         issueCount: localIssues.length,
-        lastSyncedAt: localFeed?.lastCollectedAt || ghConfig.lastSyncAt || null,
+        lastSyncedAt: bestLocalMs > 0 ? new Date(bestLocalMs).toISOString() : (localFeed?.lastCollectedAt || ghConfig.lastSyncAt || null),
         message: `로컬 JSON DB ${localIssues.length}건 활성 · v${getAppVersion()}`
       };
 
-      // Node 2: GitHub Public Repo (via server PAT if present)
+      // Node 2: GitHub Public Repo (via server PAT if present + real remote data/issues.json count)
       const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || '';
       const ghHeaders: Record<string, string> = {
         'Accept': 'application/vnd.github.v3+json',
@@ -9561,42 +9595,82 @@ jobs:
       };
       if (serverToken) ghHeaders['Authorization'] = `Bearer ${serverToken}`;
 
+      const fetchRemoteRepoIssueCount = async (): Promise<number | null> => {
+        const rawUrl = `https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(branch)}/data/issues.json?t=${Date.now()}`;
+        const apiUrl = `https://api.github.com/repos/${targetRepo}/contents/data/issues.json?ref=${encodeURIComponent(branch)}`;
+        if (serverToken) {
+          try {
+            const apiRes = await fetch(apiUrl, {
+              headers: { ...ghHeaders, 'Accept': 'application/vnd.github.v3.raw' },
+              signal: (AbortSignal as any).timeout(6000)
+            });
+            if (apiRes.ok) {
+              const payload = await apiRes.json();
+              if (Array.isArray(payload)) return payload.length;
+            }
+          } catch {}
+        }
+        try {
+          const rawRes = await fetch(rawUrl, {
+            headers: { 'User-Agent': 'WindowsFixWizard-App', 'Cache-Control': 'no-cache' },
+            signal: (AbortSignal as any).timeout(6000)
+          });
+          if (rawRes.ok) {
+            const payload = await rawRes.json();
+            if (Array.isArray(payload)) return payload.length;
+          }
+        } catch {}
+        return null;
+      };
+
       const probeRepo = async () => {
         const t0 = Date.now();
         try {
-          const commitRes = await fetch(
-            `https://api.github.com/repos/${targetRepo}/commits/${encodeURIComponent(branch)}`,
-            { headers: ghHeaders, signal: (AbortSignal as any).timeout(6000) }
-          );
+          const [commitRes, remoteRepoCount] = await Promise.all([
+            fetch(
+              `https://api.github.com/repos/${targetRepo}/commits/${encodeURIComponent(branch)}`,
+              { headers: ghHeaders, signal: (AbortSignal as any).timeout(6000) }
+            ),
+            fetchRemoteRepoIssueCount()
+          ]);
           const latencyMs = Date.now() - t0;
           if (!commitRes.ok) {
             const isLimited = commitRes.status === 403 || commitRes.status === 429;
+            const repoDelta = typeof remoteRepoCount === 'number' ? localIssues.length - remoteRepoCount : null;
             return {
               id: 'githubRepo',
               label: 'GitHub Repository',
               status: isLimited ? 'warning' : 'error',
               httpStatus: commitRes.status,
               latencyMs,
-              issueCount: null,
+              issueCount: remoteRepoCount,
               lastSyncedAt: null,
               diagnosticCode: isLimited ? 'RATE_LIMITED' : 'REPO_HTTP_ERROR',
               message: isLimited
-                ? `GitHub API 한도 대기 (HTTP ${commitRes.status}) — 서버 PAT 설정 권장`
+                ? `GitHub API 한도 대기 (HTTP ${commitRes.status})${typeof remoteRepoCount === 'number' ? ` · 원격 ${remoteRepoCount}건${repoDelta ? ` (로컬과 ${Math.abs(repoDelta)}건 차이)` : ''}` : ' — 서버 PAT 설정 권장'}`
                 : `GitHub 저장소 응답 오류 (HTTP ${commitRes.status})`,
               targetUrl: `https://github.com/${targetRepo}`
             };
           }
           const commitData: any = await commitRes.json();
+          const shortSha = String(commitData?.sha || '').slice(0, 7);
+          const hasRemoteCount = typeof remoteRepoCount === 'number';
+          const delta = hasRemoteCount ? localIssues.length - remoteRepoCount : 0;
+          const isSynced = !hasRemoteCount || delta === 0;
           return {
             id: 'githubRepo',
             label: 'GitHub Repository',
-            status: 'healthy',
+            status: isSynced ? 'healthy' : 'warning',
             httpStatus: 200,
             latencyMs,
-            issueCount: localIssues.length,
+            issueCount: hasRemoteCount ? remoteRepoCount : null,
             lastSyncedAt: commitData?.commit?.committer?.date || null,
-            diagnosticCode: 'REPO_OK',
-            message: `브랜치 ${branch} 최신 커밋 ${String(commitData?.sha || '').slice(0, 7)} 확인됨`,
+            diagnosticCode: isSynced ? 'REPO_OK' : 'REPO_DRIFT',
+            message: !hasRemoteCount
+              ? `브랜치 ${branch} 최신 커밋 ${shortSha} 확인됨`
+              : delta === 0
+                ? `브랜치 ${branch} 커밋 ${shortSha} · ${remoteRepoCount}건 100% 일치`
+                : `브랜치 ${branch} 커밋 ${shortSha} · 원격 ${remoteRepoCount}건 (로컬과 ${Math.abs(delta)}건 차이 — Push/Pull 필요)`,
             targetUrl: `https://github.com/${targetRepo}`
           };
         } catch (err: any) {
@@ -10192,16 +10266,20 @@ jobs:
         .slice(0, 14)
         .map(date => ({ date, count: dailyMap[date] }));
 
-      const latestCollectedDate = latestMs > 0
-        ? new Date(latestMs + 9 * 3600000).toISOString().slice(0, 10)
-        : (feedData?.lastCollectedAt ? new Date(new Date(feedData.lastCollectedAt).getTime() + 9 * 3600000).toISOString().slice(0, 10) : null);
+      const feedMs = feedData?.lastCollectedAt ? Date.parse(feedData.lastCollectedAt) : 0;
+      const effectiveLatestMs = Math.max(latestMs, Number.isFinite(feedMs) ? feedMs : 0);
+      const latestCollectedDate = effectiveLatestMs > 0
+        ? new Date(effectiveLatestMs + 9 * 3600000).toISOString().slice(0, 10)
+        : null;
 
       res.json({
         success: true,
-        count: githubIssues.length || (feedData?.newlyAddedCount || 2),
+        count: githubIssues.length > 0
+          ? githubIssues.length
+          : (typeof feedData?.newlyAddedCount === 'number' ? feedData.newlyAddedCount : 0),
         totalIssuesCount: issues.length,
         feed: feedData,
-        lastCollectedAt: latestMs > 0 ? new Date(latestMs).toISOString() : (feedData?.lastCollectedAt || null),
+        lastCollectedAt: effectiveLatestMs > 0 ? new Date(effectiveLatestMs).toISOString() : (feedData?.lastCollectedAt || null),
         latestCollectedDate,
         latestDayCount: latestCollectedDate ? (dailyMap[latestCollectedDate] || 0) : 0,
         todayDateKst: todayKst,
@@ -10487,8 +10565,7 @@ jobs:
         throw new Error(`GitHub API 오류 (${ghRes.status}): ${errBody || ghRes.statusText}`);
       }
 
-      const [owner, repoName] = targetRepo.split('/');
-      const pagesUrl = `https://${owner.toLowerCase()}.github.io/${repoName.toLowerCase()}/`;
+      const pagesUrl = buildGithubPagesUrl(targetRepo);
 
       await logSyncEvent({
         type: 'info',
@@ -10645,8 +10722,7 @@ jobs:
         }
       }
 
-      const [owner, repoName] = targetRepo.split('/');
-      const pagesUrl = `https://${owner.toLowerCase()}.github.io/${repoName.toLowerCase()}/`;
+      const pagesUrl = buildGithubPagesUrl(targetRepo);
 
       try {
         const ghConfigs = readLocalCollection('github_config');
@@ -11834,7 +11910,7 @@ jobs:
           developerAccount: "AhBiYout-all",
           blogUrl: "https://ahbiyoutvibe.blogspot.com/",
           companyUrl: "https://www.cisnet.co.kr",
-          pagesUrl: "https://ahbiyout-all.github.io/windows-fix-wizard/",
+          pagesUrl: buildGithubPagesUrl(targetRepo),
           note: response.status === 404 ? "No releases found on GitHub repo yet." : "GitHub API standby"
         };
         return res.json(fallbackData);
@@ -11880,7 +11956,7 @@ jobs:
         developerAccount: "AhBiYout-all",
         blogUrl: "https://ahbiyoutvibe.blogspot.com/",
         companyUrl: "https://www.cisnet.co.kr",
-        pagesUrl: "https://ahbiyout-all.github.io/windows-fix-wizard/"
+        pagesUrl: buildGithubPagesUrl(targetRepo)
       };
 
       if (releaseCacheByRepo.size >= 20) {

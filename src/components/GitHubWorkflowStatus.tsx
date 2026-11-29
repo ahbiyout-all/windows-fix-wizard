@@ -265,9 +265,9 @@ export const GitHubWorkflowStatus: React.FC<GitHubWorkflowStatusProps> = ({
             headers: { 'Content-Type': 'application/json', ...authHdrs },
             body: JSON.stringify(payload)
           });
-          if (serverRes.ok) {
-            const serverData = await parseJsonResponse<any>(serverRes);
-            if (serverData.success) {
+          if (serverRes.status !== 404) {
+            const serverData = await parseJsonResponse<any>(serverRes).catch(() => ({} as any));
+            if (serverRes.ok && serverData.success) {
               dispatchedViaServer = true;
               setDispatchToast(language === 'en' ? 'Workflow triggered successfully!' : '워크플로 가동 요청 성공!');
               if (onTriggerSuccess) onTriggerSuccess();
@@ -275,13 +275,20 @@ export const GitHubWorkflowStatus: React.FC<GitHubWorkflowStatusProps> = ({
               dispatchRefreshTimerRef.current = setTimeout(() => {
                 void fetchStatus(true);
               }, 2500);
+            } else {
+              const msg = serverRes.status === 401 || serverRes.status === 403
+                ? (language === 'en' ? 'Admin session expired. Please sign in again.' : '관리자 세션이 만료되었습니다. 다시 로그인 후 시도해 주세요.')
+                : (serverData?.error || (language === 'en' ? `Dispatch failed: ${serverRes.status}` : `실행 실패: ${serverRes.status}`));
+              setDispatchToast(msg);
+              return;
             }
-          } else if (serverRes.status !== 404 && !activeToken) {
-            const errData = await serverRes.json().catch(() => ({}));
-            setDispatchToast(errData.error || (language === 'en' ? `Dispatch failed: ${serverRes.status}` : `실행 실패: ${serverRes.status}`));
+          }
+        } catch (serverErr: any) {
+          if (serverErr?.message) {
+            setDispatchToast(serverErr.message);
             return;
           }
-        } catch {}
+        }
       }
 
       if (!dispatchedViaServer) {

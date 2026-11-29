@@ -1,6 +1,35 @@
-# Patch Note - System Update (v3.117.0)
+# Patch Note - System Update (v3.119.0)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.119.0] - 2026-11-29
+
+### 🔧 Bug Fixes & Stability Improvements
+- **GitHub 연동 파이프라인 전수 점검 및 양방향 동기화·오류 처리 개선 (`server.ts`, `src/App.tsx`, `src/components/PrivateRepoOpsHub.tsx`, `src/components/GitHubWorkflowStatus.tsx`)**:
+  - **PAT 연결 테스트 판정 및 필드 정합성 수정 (`testGithubConnection`)**: 서버 `/api/github/test-connection`이 만료·무효 토큰(`valid: false`)이나 접근 불가 저장소(`repoAccessible: false`)를 HTTP 200으로 반환할 때 성공으로 오인하던 문제를 수정하고, `username`/`repoAccessible` 필드를 정확히 매핑해 계정명과 접근 상태를 올바르게 표시하도록 개선했습니다.
+  - **서버 모드 정적 폴백 오작동 차단 (`App.tsx`, `GitHubWorkflowStatus.tsx`)**: 서버 백엔드 환경(`!IS_GITHUB_PAGES`)에서 `pushCollectorOptionsToGithub`, `handlePullFromGithub`, `handleDispatchGithubWorkflow`, `handleDeployPages`, `handleTriggerDispatch` 호출 시 404 이외의 서버 오류·인증 만료가 정적 GitHub Pages 폴백으로 덮여 잘못된 오류 안내나 로컬만 갱신되는 현상을 제거하고 실제 서버 오류를 명확히 전달하도록 수정했습니다.
+  - **3-Way 삼각 동기화 모니터·원격 저장소 드리프트 감지 및 피드 정합성 개선 (`server.ts`)**: `buildGithubPagesUrl` 헬퍼로 `<owner>.github.io` 루트 저장소와 프로젝트 저장소 URL을 모두 지원하고, `/api/github/triangle-status`가 실제 원격 저장소 `data/issues.json` 건수를 병렬 조회해 로컬·원격 간 건수 차이(`REPO_DRIFT`)와 최신 동기화 시각을 정확히 보고하도록 보강했습니다. 또한 `/api/github/feed`의 매직 폴백(`2` → `0`)과 `lastCollectedAt` 최댓값 계산을 교정하고, 워치독 보충 수집 시 서버 GitHub PAT가 설정되어 있으면 원격 자동 푸시를 수행하며 `saveIssuesToServer`에서 유효한 `gh-...` ID가 유지되도록 수정했습니다.
+  - **비공개 저장소 헬스체크 URL 기본값 및 워크플로 YAML 안전성 보강**: `PrivateRepoOpsHub` 및 `server.ts`의 비공개 백업 헬스체크 기본 대상 URL이 `localhost`·개발 프리뷰 게이트로 잡히던 문제를 공개 운영 URL(`https://windows-fix-wizard.ai.studio/api/health`) 우선으로 보완하고, `isValidHealthcheckUrl`·`buildCollectorWorkflowYaml` 입력 검증 및 스칼라 살균 처리를 강화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 일원화 (`v3.119.0`)**: `package.json`, `src/App.tsx` (`APP_VERSION`), `/docs/PATCH_NOTE.md` 버전을 `v3.119.0`으로 일괄 동기화했습니다.
+
+---
+
+## [v3.118.0] - 2026-11-29
+
+### 🔧 Bug Fixes & Stability Improvements
+- **관리자 페이지 심층 오류 검증 및 잔여 결함 수정 (`src/App.tsx`, `src/components/GitHubPagesDeployDoc.tsx`)**:
+  - **AI 미분류 재분류 누락 카테고리 복원 (`reclassifyUncategorizedIssues`)**: 지역 변수 `officialNames`가 상단 11개 공식 카테고리를 가려 `'오디오/사운드'` 및 `'디스플레이/그래픽'` 이슈가 미분류로 오탐되거나 AI 제안이 차단되던 버그를 해결했습니다.
+  - **AI 지식 베이스 최적화·복원 정상화 (`optimizeAiModel`, `fetchAiKnowledge`)**: 비활성 Firestore 스텁(`getDocs`/`setDoc`) 의존성을 제거하고 `/api/logs/feedback`, `/api/logs/admin`, 전체 이슈 풀 및 `/api/system_config/update`·`localStorage` 기반으로 영구 저장 및 `aiOptimizedAt` 타임스탬프 복원이 동작하도록 재구성했습니다.
+  - **로그 전체 ZIP 백업 스피너 고정 해결 (`handleExportAllLogsZip`)**: 서버 ZIP 응답 성공 후 `return` 시 `finally` 블록을 건너뛰어 `isExportingAllLogsZip` 상태가 영구 잠금되던 문제를 단일 `try ... finally` 구조로 수정하고 HTML 응답 가드를 추가했습니다.
+  - **관리자 세션 동기화 및 `sessionStorage` 일관화**: 초기 세션 검증 `useEffect`가 `sessionStorage`를 누락·미정리하고 `language` 변경 시 불필요한 재요청을 발생시키던 문제를 수정해 세션 확인 통과 후 클라우드 설정을 불러오도록 개선했습니다.
+  - **방문자/백엔드 로그 삭제 오류 처리, GitOps 옵션 토큰 마스킹 가드, 3시간 크론 안내 문구, 정적 피드 JSON 검증**: `clearVisitorLogs`/`clearBackendLogs`의 실패 응답을 정상 예외 처리하고, `pushCollectorOptionsToGithub`에 `sanitizeClientGithubToken`을 적용했으며, `checkAndTriggerAutoSync`를 `localStorage`·3시간 주기에 맞추고 `GitHubPagesDeployDoc` 및 `App.tsx`의 비안전 `.json()` 호출을 `parseJsonResponse`로 교체했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 일원화 (`v3.118.0`)**: `package.json`, `src/App.tsx` (`APP_VERSION`), `/docs/PATCH_NOTE.md` 버전을 `v3.118.0`으로 일괄 동기화했습니다.
 
 ---
 

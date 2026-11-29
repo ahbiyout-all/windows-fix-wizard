@@ -692,7 +692,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.118.0";
+const APP_VERSION = "3.119.0";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1083,12 +1083,21 @@ const estimateDailyRunsFromCron = (cronExpr: string): number => {
   return Math.max(0.1, Number(runsPerDay.toFixed(2)));
 };
 
+const sanitizeYamlScalar = (value: string, fallback = '') => {
+  const cleaned = String(value ?? '').replace(/[\r\n'"]/g, '').trim();
+  return cleaned || fallback;
+};
+
 const buildCollectorWorkflowYaml = (opts: GithubCollectorOptions): string => {
-  const safeCron = (opts.scheduleCron || '17 */3 * * *').trim();
-  const defaultTopic = opts.topicMode === 'fixed' && opts.fixedTopic ? opts.fixedTopic : 'all';
-  const targetWindows = (opts.targetWindowsVersions && opts.targetWindowsVersions.length > 0)
-    ? opts.targetWindowsVersions.join(',')
-    : 'Windows 11,Windows 10';
+  const safeCron = sanitizeYamlScalar(opts.scheduleCron || '17 */3 * * *', '17 */3 * * *');
+  const defaultTopic = sanitizeYamlScalar(opts.topicMode === 'fixed' && opts.fixedTopic ? opts.fixedTopic : 'all', 'all');
+  const safeModelPref = sanitizeYamlScalar(opts.modelPreference || 'auto', 'auto');
+  const targetWindows = sanitizeYamlScalar(
+    (opts.targetWindowsVersions && opts.targetWindowsVersions.length > 0)
+      ? opts.targetWindowsVersions.join(',')
+      : 'Windows 11,Windows 10',
+    'Windows 11,Windows 10'
+  );
   return `name: Windows Fix Autonomous Collector & GitOps Sync
 
 on:
@@ -1121,7 +1130,7 @@ on:
       model_preference:
         description: 'Preferred Gemini AI Model (auto or model ID)'
         required: false
-        default: '${opts.modelPreference || 'auto'}'
+        default: '${safeModelPref}'
       target_windows:
         description: 'Comma-separated Windows versions'
         required: false
@@ -3258,33 +3267,61 @@ export default function App() {
       } catch (e) { return ''; }
     })();
 
+    let serverResponded = false;
     try {
-      const authHeaders = await getAuthHeaders();
-      const resp = await fetch('/api/github/test-connection', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...authHeaders
-        },
-        body: JSON.stringify({
-          repo: targetRepo,
-          branch: targetBranch,
-          token: storedToken || undefined
-        })
-      });
-      const data = await parseJsonResponse(resp);
-      if (data.success) {
-        setGithubTestResult({
-          type: 'success',
-          message: data.message || `GitHub 연결 성공! (계정: ${data.user || 'Unknown'}, 저장소 접근 및 권한 정상)`,
-          user: data.user,
-          scopes: data.scopes,
-          repoAccess: data.repoAccess
+      if (!IS_GITHUB_PAGES) {
+        const authHeaders = await getAuthHeaders();
+        const resp = await fetch('/api/github/test-connection', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...authHeaders
+          },
+          body: JSON.stringify({
+            repo: targetRepo,
+            branch: targetBranch,
+            token: storedToken || undefined
+          })
         });
-      } else {
-        throw new Error(data.error || `HTTP ${resp.status}`);
+        if (resp.status !== 404) {
+          if (resp.status === 401 || resp.status === 403) {
+            serverResponded = true;
+            throw new Error(
+              language === 'en'
+                ? 'Admin session expired or unauthorized. Please sign in again before testing GitHub connection.'
+                : '관리자 인증 세션이 만료되어 GitHub 연결을 테스트할 수 없습니다. 다시 관리자 로그인 후 시도해 주세요.'
+            );
+          }
+          const data = await parseJsonResponse(resp);
+          serverResponded = true;
+          if (!resp.ok || !data.success || data.valid === false || data.repoAccessible === false) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+          }
+          const resolvedUser = data.username || data.user || 'Unknown';
+          const resolvedRepoAccess = data.repoAccessible ?? data.repoAccess ?? true;
+          const scopeSummary = Array.isArray(data.scopes) && data.scopes.length > 0
+            ? data.scopes.join(', ')
+            : 'fine-grained/server token';
+          setGithubTestResult({
+            type: 'success',
+            message: data.message || `GitHub 연결 성공! (계정: @${resolvedUser}, 저장소: ${targetRepo}, 권한: ${scopeSummary})`,
+            user: resolvedUser,
+            scopes: data.scopes,
+            repoAccess: resolvedRepoAccess
+          });
+          return;
+        }
       }
+      throw new Error('STATIC_FALLBACK');
     } catch (err: any) {
+      if (serverResponded) {
+        setGithubTestResult({
+          type: 'error',
+          message: err?.message || 'GitHub 연결 검증에 실패했습니다.'
+        });
+        setIsTestingGithubConn(false);
+        return;
+      }
       try {
         const headers: Record<string, string> = {
           'Accept': 'application/vnd.github.v3+json'
@@ -3613,32 +3650,52 @@ export default function App() {
     setIsPushingCollectorOptions(true);
     let success = false;
     let pushMsg = '';
+    let serverResponded = false;
 
     // 1. Try server endpoint first
-    try {
-      const authHeaders = await getAuthHeaders();
-      const resp = await fetch("/api/github/push-collector-options", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...authHeaders
-        },
-        body: JSON.stringify({
-          repo: targetRepo,
-          branch: targetBranch,
-          token: storedToken || undefined,
-          options: saved
-        })
-      });
-      const data = await parseJsonResponse(resp);
-      if (data.success) {
-        success = true;
-        pushMsg = data.message || `GitHub(${targetRepo})에 수집 옵션과 워크플로 스케줄을 성공적으로 커밋 반영했습니다!`;
-      } else if (data.error) {
-        throw new Error(data.error);
+    if (!IS_GITHUB_PAGES) {
+      try {
+        const authHeaders = await getAuthHeaders();
+        const resp = await fetch("/api/github/push-collector-options", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeaders
+          },
+          body: JSON.stringify({
+            repo: targetRepo,
+            branch: targetBranch,
+            token: storedToken || undefined,
+            options: saved
+          })
+        });
+        if (resp.status !== 404) {
+          if (resp.status === 401 || resp.status === 403) {
+            serverResponded = true;
+            throw new Error(
+              language === 'en'
+                ? 'Admin session expired. Please sign in again and retry.'
+                : '관리자 인증 세션이 만료되어 GitHub에 반영할 수 없습니다. 다시 로그인 후 시도해 주세요.'
+            );
+          }
+          const data = await parseJsonResponse(resp);
+          serverResponded = true;
+          if (!resp.ok || !data.success) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+          }
+          success = true;
+          pushMsg = data.message || `GitHub(${targetRepo})에 수집 옵션과 워크플로 스케줄을 성공적으로 커밋 반영했습니다!`;
+        }
+      } catch (apiErr: any) {
+        if (serverResponded) {
+          const errMsg = apiErr?.message || 'GitHub 반영 실패';
+          setCollectorOptionsStatus({ type: 'error', message: errMsg });
+          customAlert(errMsg, errMsg.includes('PAT') || errMsg.includes('인증') ? scrollToGithubSettings : undefined);
+          setIsPushingCollectorOptions(false);
+          return;
+        }
+        console.warn("Server push-collector-options skipped/fallback:", apiErr);
       }
-    } catch (apiErr: any) {
-      console.warn("Server push-collector-options skipped/fallback:", apiErr);
     }
 
     // 2. Direct client-side GitHub Contents API fallback
@@ -4132,31 +4189,51 @@ export default function App() {
     let success = false;
     let pulledMessage = '';
     let pulledCount = 0;
+    let serverResponded = false;
 
     // 1. Try server API first
-    try {
-      const authHeaders = await getAuthHeaders();
-      const resp = await fetch("/api/github/pull-from-repo", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...authHeaders
-        },
-        body: JSON.stringify({
-          repo: targetRepo,
-          branch: targetBranch,
-          filePath: 'data/issues.json',
-          token: storedToken || undefined
-        })
-      });
-      const data = await parseJsonResponse(resp);
-      if (data.success) {
-        success = true;
-        pulledCount = data.count || 0;
-        pulledMessage = data.message || `GitHub(${targetRepo})에서 데이터를 동기화했습니다!`;
+    if (!IS_GITHUB_PAGES) {
+      try {
+        const authHeaders = await getAuthHeaders();
+        const resp = await fetch("/api/github/pull-from-repo", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeaders
+          },
+          body: JSON.stringify({
+            repo: targetRepo,
+            branch: targetBranch,
+            filePath: 'data/issues.json',
+            token: storedToken || undefined
+          })
+        });
+        if (resp.status !== 404) {
+          if (resp.status === 401 || resp.status === 403) {
+            serverResponded = true;
+            throw new Error(
+              language === 'en'
+                ? 'Admin session expired. Please sign in again and retry.'
+                : '관리자 인증 세션이 만료되어 동기화할 수 없습니다. 다시 로그인 후 시도해 주세요.'
+            );
+          }
+          const data = await parseJsonResponse(resp);
+          serverResponded = true;
+          if (!resp.ok || !data.success) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+          }
+          success = true;
+          pulledCount = data.count || 0;
+          pulledMessage = data.message || `GitHub(${targetRepo})에서 데이터를 동기화했습니다!`;
+        }
+      } catch (apiErr: any) {
+        if (serverResponded) {
+          customAlert(language === 'en' ? `GitHub pull failed: ${apiErr.message}` : `GitHub 데이터 동기화 실패: ${apiErr.message}`);
+          setIsPullingGithub(false);
+          return;
+        }
+        console.warn("Server pull endpoint skipped (static mode):", apiErr);
       }
-    } catch (apiErr) {
-      console.warn("Server pull endpoint skipped (static mode):", apiErr);
     }
 
     // 2. Direct client-side GitHub REST API fallback (for GitHub Pages static host)
@@ -4271,34 +4348,59 @@ export default function App() {
     setIsDispatchingWorkflow(true);
     let success = false;
     let dispatchMsg = '';
+    let serverResponded = false;
 
     // 1. Try server API first
-    try {
-      const authHeaders = await getAuthHeaders();
-      const resp = await fetch("/api/github/dispatch-workflow", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...authHeaders
-        },
-        body: JSON.stringify({
-          repo: targetRepo,
-          workflowId: workflowFile,
-          branch: targetBranch,
-          token: storedToken || undefined,
-          topic,
-          batchSize: effectiveBatchSize,
-          modelPreference: effectiveModelPref,
-          targetWindows: effectiveTargetWindows
-        })
-      });
-      const data = await parseJsonResponse(resp);
-      if (data.success) {
-        success = true;
-        dispatchMsg = data.message || `워크플로가 성공적으로 원격 실행되었습니다! (주제: ${topic}, 수량: ${effectiveBatchSize}개)`;
+    if (!IS_GITHUB_PAGES) {
+      try {
+        const authHeaders = await getAuthHeaders();
+        const resp = await fetch("/api/github/dispatch-workflow", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeaders
+          },
+          body: JSON.stringify({
+            repo: targetRepo,
+            workflowId: workflowFile,
+            branch: targetBranch,
+            token: storedToken || undefined,
+            topic,
+            batchSize: effectiveBatchSize,
+            modelPreference: effectiveModelPref,
+            targetWindows: effectiveTargetWindows
+          })
+        });
+        if (resp.status !== 404) {
+          if (resp.status === 401 || resp.status === 403) {
+            serverResponded = true;
+            throw new Error(
+              language === 'en'
+                ? 'Admin session expired. Please sign in again and retry.'
+                : '관리자 인증 세션이 만료되어 워크플로를 실행할 수 없습니다. 다시 로그인 후 시도해 주세요.'
+            );
+          }
+          const data = await parseJsonResponse(resp);
+          serverResponded = true;
+          if (!resp.ok || !data.success) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+          }
+          success = true;
+          dispatchMsg = data.message || `워크플로가 성공적으로 원격 실행되었습니다! (주제: ${topic}, 수량: ${effectiveBatchSize}개)`;
+        }
+      } catch (apiErr: any) {
+        if (serverResponded) {
+          const isAuthIssue = apiErr.message?.includes('401') || apiErr.message?.includes('403') || apiErr.message?.includes('PAT');
+          customAlert(
+            language === 'en' ? `Workflow dispatch failed: ${apiErr.message}` : `워크플로 원격 실행 실패: ${apiErr.message}`,
+            isAuthIssue ? scrollToGithubSettings : undefined
+          );
+          if (isAuthIssue) scrollToGithubSettings();
+          setIsDispatchingWorkflow(false);
+          return;
+        }
+        console.warn("Server dispatch endpoint skipped (static mode):", apiErr);
       }
-    } catch (apiErr) {
-      console.warn("Server dispatch endpoint skipped (static mode):", apiErr);
     }
 
     // 2. Direct client-side GitHub REST API fallback
@@ -4382,29 +4484,54 @@ export default function App() {
     setIsDeployingPages(true);
     let success = false;
     let deployMsg = '';
+    let serverResponded = false;
 
     // 1. Try server API first
-    try {
-      const authHeaders = await getAuthHeaders();
-      const resp = await fetch("/api/github/deploy-pages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...authHeaders
-        },
-        body: JSON.stringify({
-          repo: targetRepo,
-          branch: targetBranch,
-          token: storedToken || undefined
-        })
-      });
-      const data = await parseJsonResponse(resp);
-      if (data.success) {
-        success = true;
-        deployMsg = data.message || "GitHub Pages 배포 워크플로가 시작되었습니다!";
+    if (!IS_GITHUB_PAGES) {
+      try {
+        const authHeaders = await getAuthHeaders();
+        const resp = await fetch("/api/github/deploy-pages", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...authHeaders
+          },
+          body: JSON.stringify({
+            repo: targetRepo,
+            branch: targetBranch,
+            token: storedToken || undefined
+          })
+        });
+        if (resp.status !== 404) {
+          if (resp.status === 401 || resp.status === 403) {
+            serverResponded = true;
+            throw new Error(
+              language === 'en'
+                ? 'Admin session expired. Please sign in again and retry.'
+                : '관리자 인증 세션이 만료되어 Pages 배포를 실행할 수 없습니다. 다시 로그인 후 시도해 주세요.'
+            );
+          }
+          const data = await parseJsonResponse(resp);
+          serverResponded = true;
+          if (!resp.ok || !data.success) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+          }
+          success = true;
+          deployMsg = data.message || "GitHub Pages 배포 워크플로가 시작되었습니다!";
+        }
+      } catch (apiErr: any) {
+        if (serverResponded) {
+          const isAuthIssue = apiErr.message?.includes('401') || apiErr.message?.includes('403') || apiErr.message?.includes('PAT');
+          customAlert(
+            language === 'en' ? `Pages deployment failed: ${apiErr.message}` : `GitHub Pages 배포 실행 실패: ${apiErr.message}`,
+            isAuthIssue ? scrollToGithubSettings : undefined
+          );
+          if (isAuthIssue) scrollToGithubSettings();
+          setIsDeployingPages(false);
+          return;
+        }
+        console.warn("Server deploy-pages endpoint skipped (static mode):", apiErr);
       }
-    } catch (apiErr) {
-      console.warn("Server deploy-pages endpoint skipped (static mode):", apiErr);
     }
 
     // 2. Direct client-side GitHub REST API fallback
@@ -4932,7 +5059,7 @@ export default function App() {
             try {
               const resp = await fetch('./data/issues.json');
               if (resp.ok) {
-                const parsed = await resp.json();
+                const parsed = await parseJsonResponse(resp);
                 staticIssues = Array.isArray(parsed) ? parsed : (parsed.issues || []);
               }
             } catch(e) {}
@@ -5274,7 +5401,7 @@ export default function App() {
         const { repo: targetRepo, branch: targetBranch } = getEffectiveGithubRepoAndBranch();
         const cdnResp = await fetch(`https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/data/issues.json?t=${Date.now()}`, { cache: 'no-cache' });
         if (cdnResp.ok) {
-          const parsed = await cdnResp.json();
+          const parsed = await parseJsonResponse(cdnResp);
           const remoteList: KnownIssue[] = Array.isArray(parsed) ? parsed : (parsed?.issues || []);
           if (remoteList.length > 0 && !cancelled) {
             let baseList: KnownIssue[] = [...KNOWN_ISSUES];
@@ -5309,7 +5436,7 @@ export default function App() {
         try {
           const feedResp = await fetch(`https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/data/github-feed.json?t=${Date.now()}`, { cache: 'no-cache' });
           if (feedResp.ok && !cancelled) {
-            const feedParsed = await feedResp.json();
+            const feedParsed = await parseJsonResponse(feedResp);
             if (feedParsed?.lastSyncAt) {
               setGithubLastSync({
                 at: feedParsed.lastSyncAt,
@@ -5727,7 +5854,7 @@ export default function App() {
       try {
         const staticResp = await fetch('./data/logs_visitor.json');
         if (staticResp.ok) {
-          const logs = await staticResp.json();
+          const logs = await parseJsonResponse(staticResp);
           if (Array.isArray(logs)) {
             setVisitorLogs(logs);
             setLoadingLogs(false);
@@ -8032,8 +8159,15 @@ export default function App() {
         setActiveTab('admin');
       } else {
         setIsAdmin(false);
+        setAdminSessionEmail('');
         localStorage.removeItem('winfix_admin_passkey_active');
         localStorage.removeItem('winfix_admin_token');
+        localStorage.removeItem('winfix_admin_email');
+        try {
+          sessionStorage.removeItem('winfix_admin_passkey_active');
+          sessionStorage.removeItem('winfix_admin_token');
+          sessionStorage.removeItem('winfix_admin_email');
+        } catch (_) {}
       }
 
       setUser({ email: loggedUser.email, displayName: loggedUser.displayName || loggedUser.email.split('@')[0] });
@@ -8294,7 +8428,7 @@ export default function App() {
           try {
             const resp = await fetch(`./data/issues.json?t=${Date.now()}`, { cache: 'no-cache' });
             if (resp.ok) {
-              const parsed = await resp.json();
+              const parsed = await parseJsonResponse(resp);
               const arr = Array.isArray(parsed) ? parsed : (parsed.issues || []);
               if (Array.isArray(arr) && arr.length > 0) {
                 mergedIssues = mergeIssuesDeduplicated(mergedIssues, arr).merged;
@@ -8306,7 +8440,7 @@ export default function App() {
             const { repo: targetRepo, branch: targetBranch } = getEffectiveGithubRepoAndBranch();
             const cdnResp = await fetch(`https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/data/issues.json?t=${Date.now()}`, { cache: 'no-cache' });
             if (cdnResp.ok) {
-              const cdnParsed = await cdnResp.json();
+              const cdnParsed = await parseJsonResponse(cdnResp);
               const arr = Array.isArray(cdnParsed) ? cdnParsed : (cdnParsed.issues || []);
               if (Array.isArray(arr) && arr.length > 0) {
                 mergedIssues = mergeIssuesDeduplicated(mergedIssues, arr).merged;

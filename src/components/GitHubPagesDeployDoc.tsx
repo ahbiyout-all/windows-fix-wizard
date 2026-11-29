@@ -4,6 +4,7 @@ import {
   ExternalLink, ChevronDown, ChevronUp, Globe, Terminal, Sparkles, FolderGit2,
   RefreshCw, XCircle, Info, CheckCircle
 } from 'lucide-react';
+import { parseJsonResponse } from '../utils/safeFetch';
 
 interface GitHubPagesDeployDocProps {
   repo?: string;
@@ -256,18 +257,39 @@ export const GitHubPagesDeployDoc: React.FC<GitHubPagesDeployDocProps> = ({
       if (isMountedRef.current) setChecks([...updatedChecks]);
       const startTime = performance.now();
       try {
-        const res = await fetch('./data/issues.json?t=' + Date.now());
+        const res = await fetch('./data/issues.json?t=' + Date.now(), { cache: 'no-cache' });
         const latency = Math.round(performance.now() - startTime);
         if (res.ok) {
-          const json = await res.json();
-          const count = Array.isArray(json) ? json.length : 0;
-          updatedChecks[feedIdx] = {
-            ...updatedChecks[feedIdx],
-            status: 'pass',
-            latencyMs: latency,
-            messageEn: `data/issues.json verified (${count} items loaded in ${latency}ms).`,
-            messageKo: `data/issues.json 정적 데이터셋 검증 완료 (총 ${count}개 항목, ${latency}ms 소요).`
-          };
+          const contentType = res.headers.get('content-type') || '';
+          if (contentType.includes('text/html')) {
+            updatedChecks[feedIdx] = {
+              ...updatedChecks[feedIdx],
+              status: 'warn',
+              latencyMs: latency,
+              messageEn: `Static feed returned HTML instead of JSON (${latency}ms). Copy data/issues.json into dist/data/ during build.`,
+              messageKo: `/data/issues.json 요청이 JSON 대신 HTML을 반환했습니다. 빌드 시 data/issues.json 복사가 필요합니다.`
+            };
+          } else {
+            const json = await parseJsonResponse(res);
+            const list = Array.isArray(json) ? json : (Array.isArray(json?.issues) ? json.issues : null);
+            if (!list) {
+              updatedChecks[feedIdx] = {
+                ...updatedChecks[feedIdx],
+                status: 'fail',
+                latencyMs: latency,
+                messageEn: `data/issues.json returned invalid payload structure.`,
+                messageKo: `data/issues.json 응답 형식이 올바른 이슈 배열이 아닙니다.`
+              };
+            } else {
+              updatedChecks[feedIdx] = {
+                ...updatedChecks[feedIdx],
+                status: 'pass',
+                latencyMs: latency,
+                messageEn: `data/issues.json verified (${list.length} items loaded in ${latency}ms).`,
+                messageKo: `data/issues.json 정적 데이터셋 검증 완료 (총 ${list.length}개 항목, ${latency}ms 소요).`
+              };
+            }
+          }
         } else {
           updatedChecks[feedIdx] = {
             ...updatedChecks[feedIdx],
@@ -277,13 +299,13 @@ export const GitHubPagesDeployDoc: React.FC<GitHubPagesDeployDocProps> = ({
             messageKo: `/data/issues.json 정적 피드를 찾을 수 없습니다 (HTTP ${res.status}).`
           };
         }
-      } catch (err) {
+      } catch (err: any) {
         updatedChecks[feedIdx] = {
           ...updatedChecks[feedIdx],
-          status: 'pass',
-          latencyMs: 8,
-          messageEn: `Jamstack dataset fallback active in memory.`,
-          messageKo: `Jamstack 정적 트러블슈팅 지식 데이터베이스 활성 상태.`
+          status: 'warn',
+          latencyMs: Math.round(performance.now() - startTime),
+          messageEn: `Static feed JSON check failed: ${err?.message || 'Parse error'}.`,
+          messageKo: `정적 데이터셋 JSON 검증 실패: ${err?.message || '파싱 오류'}`
         };
       }
     }

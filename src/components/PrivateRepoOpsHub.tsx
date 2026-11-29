@@ -114,7 +114,14 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
     lastKeyRotationAt: null,
     lastHealthWorkflowDeployAt: null,
     lastHealthWorkflowStatus: null,
-    healthcheckTargetUrl: typeof window !== 'undefined' ? `${window.location.origin}/api/health` : '',
+    healthcheckTargetUrl: (() => {
+      if (typeof window === 'undefined') return 'https://windows-fix-wizard.ai.studio/api/health';
+      const host = window.location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1' || host.startsWith('ais-dev-') || host.startsWith('ais-pre-')) {
+        return 'https://windows-fix-wizard.ai.studio/api/health';
+      }
+      return `${window.location.origin}/api/health`;
+    })(),
     healthcheckIntervalMin: 15,
     healthcheckFailureThreshold: 2,
     healthcheckAlertMode: 'issue'
@@ -173,13 +180,21 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
       const data = await res.json().catch(() => ({}));
       if (!isMountedRef.current) return;
       if (res.ok && data.success && data.config) {
+        const fallbackHealthUrl = (() => {
+          if (typeof window === 'undefined') return 'https://windows-fix-wizard.ai.studio/api/health';
+          const host = window.location.hostname;
+          if (host === 'localhost' || host === '127.0.0.1' || host.startsWith('ais-dev-') || host.startsWith('ais-pre-')) {
+            return 'https://windows-fix-wizard.ai.studio/api/health';
+          }
+          return `${window.location.origin}/api/health`;
+        })();
         setConfig(prev => ({
           ...prev,
           ...data.config,
           healthcheckTargetUrl:
             data.config.healthcheckTargetUrl ||
             prev.healthcheckTargetUrl ||
-            (typeof window !== 'undefined' ? `${window.location.origin}/api/health` : '')
+            fallbackHealthUrl
         }));
       }
     } catch (_) {
