@@ -122,7 +122,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
   }, []);
 
   const getAuthHeader = (): Record<string, string> => {
-    const rawToken = localStorage.getItem('winfix_admin_token');
+    const rawToken = localStorage.getItem('winfix_admin_token') || sessionStorage.getItem('winfix_admin_token');
     const token = rawToken && rawToken !== 'local-admin-token' ? rawToken : '';
     return token ? { 'Authorization': `Bearer ${token}` } : {};
   };

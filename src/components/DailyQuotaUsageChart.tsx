@@ -31,6 +31,7 @@ import {
   CheckCircle2,
   Zap
 } from 'lucide-react';
+import { parseJsonResponse } from '../utils/safeFetch';
 
 export interface DailyQuotaRecord {
   date: string;
@@ -63,6 +64,11 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
   const [isLoading, setIsLoading] = useState(false);
   const [lastRefreshed, setLastRefreshed] = useState<string>('');
   const [chartType, setChartType] = useState<'composed' | 'bar' | 'area'>('composed');
+  const [gitopsSchedule, setGitopsSchedule] = useState<{ enabled: boolean; scheduleCron: string; expectedDailySyncs: number }>({
+    enabled: true,
+    scheduleCron: '17 */3 * * *',
+    expectedDailySyncs: 8
+  });
 
   // Generate baseline records for Jamstack & Gemini usage
   const generateBaselineRecords = useCallback((days: number): DailyQuotaRecord[] => {
@@ -84,7 +90,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
       const baseIdb = Math.round((42000 + Math.cos((days - i) * 0.5) * 12000 + (isSpikeDay ? 35000 : 0)) * weekendFactor);
       const baseServerDbRead = Math.round((1200 + Math.sin((days - i) * 0.4) * 400 + (isSpikeDay ? 1500 : 0)) * weekendFactor);
       const baseServerDbWrite = Math.round((240 + Math.cos((days - i) * 0.3) * 80 + (isSpikeDay ? 300 : 0)) * weekendFactor);
-      const baseGitops = 4; // 4 runs/day (6h cron)
+      const baseGitops = 8; // 8 runs/day (3h cron)
       const baseGemini = Math.round((280 + Math.sin((days - i) * 0.8) * 140 + (isSpikeDay ? 420 : 0)) * weekendFactor);
       const baseTokens = baseGemini * 1150;
 
@@ -137,13 +143,23 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
     }
 
     try {
-      const rawToken = typeof window !== 'undefined' ? localStorage.getItem('winfix_admin_token') : null;
+      const rawToken = typeof window !== 'undefined'
+        ? (localStorage.getItem('winfix_admin_token') || sessionStorage.getItem('winfix_admin_token'))
+        : null;
       const adminToken = rawToken && rawToken !== 'local-admin-token' ? rawToken : null;
       const headers: Record<string, string> = adminToken ? { 'Authorization': `Bearer ${adminToken}` } : {};
       const res = await fetch(`/api/admin/daily-quota-stats?days=${timeRange}`, { headers });
       if (res.ok) {
-        const data = await res.json();
+        const data = await parseJsonResponse<any>(res);
+        if (data?.summary?.gitopsSchedule) {
+          setGitopsSchedule({
+            enabled: data.summary.gitopsSchedule.enabled !== false,
+            scheduleCron: String(data.summary.gitopsSchedule.scheduleCron || '17 */3 * * *'),
+            expectedDailySyncs: Number(data.summary.gitopsSchedule.expectedDailySyncs ?? 8)
+          });
+        }
         if (data && data.success && Array.isArray(data.records) && data.records.length > 0) {
+          const fallbackSyncs = Number(data?.summary?.gitopsSchedule?.expectedDailySyncs ?? 8);
           const normalized: DailyQuotaRecord[] = data.records.map((r: any) => {
             const geminiRequests = Number(r.geminiRequests ?? 325);
             const serverDbReads = Number(r.serverDbReads ?? r.firestoreReads ?? 0);
@@ -156,7 +172,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
               indexedDbQueries: Number(r.indexedDbQueries ?? 48500),
               serverDbReads,
               serverDbWrites,
-              gitopsSyncs: Number(r.gitopsSyncs ?? 4),
+              gitopsSyncs: Number(r.gitopsSyncs ?? fallbackSyncs),
               geminiRequests,
               geminiTokens: Number(r.geminiTokens ?? 360000),
               geminiRequestsQuota: Number(r.geminiRequestsQuota ?? GEMINI_REQUESTS_QUOTA),
@@ -204,7 +220,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
         indexedDbQueries: 48500,
         serverDbReads: 1200,
         serverDbWrites: 240,
-        gitopsSyncs: 4,
+        gitopsSyncs: gitopsSchedule.expectedDailySyncs,
         geminiRequests: 325,
         geminiQuotaPercent: 21.7,
         readQuotaPercent: 0,
@@ -218,14 +234,14 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
       indexedDbQueries: Number(last.indexedDbQueries ?? 48500),
       serverDbReads: Number(last.serverDbReads ?? 0),
       serverDbWrites: Number(last.serverDbWrites ?? 0),
-      gitopsSyncs: Number(last.gitopsSyncs ?? 4),
+      gitopsSyncs: Number(last.gitopsSyncs ?? gitopsSchedule.expectedDailySyncs),
       geminiRequests: Number(last.geminiRequests ?? 325),
       geminiQuotaPercent: Number(last.geminiQuotaPercent ?? 21.7),
       readQuotaPercent: 0,
       writeQuotaPercent: 0,
       status: last.status || 'safe'
     };
-  }, [filteredRecords]);
+  }, [filteredRecords, gitopsSchedule.expectedDailySyncs]);
 
   const isApproachingQuota = useMemo(() => {
     return (todayRecord.geminiQuotaPercent || 0) >= 70;
@@ -541,20 +557,24 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
                 GitOps Auto-Collector
               </span>
               <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30">
-                6h Cron
+                {!gitopsSchedule.enabled
+                  ? 'Paused'
+                  : gitopsSchedule.expectedDailySyncs > 0
+                    ? `${Math.max(1, Math.round(24 / gitopsSchedule.expectedDailySyncs))}h Cron`
+                    : 'Cron'}
               </span>
             </div>
             <div className="flex items-center gap-2 mt-1.5">
               <span className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4 text-purple-500" />
-                {(todayRecord?.gitopsSyncs ?? 4)} Sync Runs / Day
+                {(todayRecord?.gitopsSyncs ?? gitopsSchedule.expectedDailySyncs)} Sync Runs / Day
               </span>
             </div>
           </div>
           <div className="mt-3 text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
             {language === 'en'
-              ? 'Automated scheduled workflow updates data/issues.json in GitHub Pages repository.'
-              : '6시간 주기로 최신 트렌드를 AI 수집하여 GitHub 저장소로 자동 커밋/배포합니다.'}
+              ? `Automated scheduled workflow (${gitopsSchedule.scheduleCron}) updates data/issues.json in GitHub Pages repository.`
+              : `매 ${Math.max(1, Math.round(24 / Math.max(1, gitopsSchedule.expectedDailySyncs)))}시간 주기(${gitopsSchedule.scheduleCron})로 최신 이슈를 AI 수집하여 GitHub 저장소로 자동 커밋·배포합니다.`}
           </div>
         </div>
       </div>

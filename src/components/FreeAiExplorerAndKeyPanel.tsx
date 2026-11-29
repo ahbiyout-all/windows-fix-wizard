@@ -23,8 +23,10 @@ export type ExplorerProviderId =
   | 'cloudflare'
   | 'huggingface'
   | 'cerebras'
+  | 'deepinfra'
   | 'ovh'
-  | 'pollinations';
+  | 'pollinations'
+  | 'duckai';
 
 export interface StrategyCatalogItem {
   id: ExplorerProviderId | 'github-models' | 'ovh-anonymous';
@@ -54,6 +56,7 @@ export interface ServerKeyPresence {
   hasCloudflareToken?: boolean;
   hasHuggingfaceKey?: boolean;
   hasCerebrasKey?: boolean;
+  hasDeepinfraKey?: boolean;
 }
 
 export interface ProbeTestResult {
@@ -80,6 +83,8 @@ interface FreeAiExplorerTabProps {
   openrouterFreeModels?: string[];
   pollinationsModels?: string[];
   ovhModels?: string[];
+  duckaiModels?: string[];
+  deepinfraModels?: string[];
   testingProviderKey: string | null;
   probeResult: ProbeTestResult | null;
   onProbeProvider: (provider: ExplorerProviderId, mode: 'ping' | 'korean-json') => void;
@@ -98,6 +103,8 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
   openrouterFreeModels,
   pollinationsModels,
   ovhModels,
+  duckaiModels,
+  deepinfraModels,
   testingProviderKey,
   probeResult,
   onProbeProvider,
@@ -137,7 +144,11 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
             ? (pollinationsModels || providerModels?.pollinations || [])
             : item.id === 'ovh'
               ? (ovhModels || providerModels?.ovh || [])
-              : (providerModels?.[item.id] || [])
+              : item.id === 'duckai'
+                ? (duckaiModels || providerModels?.duckai || [])
+                : item.id === 'deepinfra'
+                  ? (deepinfraModels || providerModels?.deepinfra || [])
+                  : (providerModels?.[item.id] || [])
       ).join(' ').toLowerCase();
       return (
         item.name.toLowerCase().includes(q) ||
@@ -148,7 +159,7 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
         models.includes(q)
       );
     });
-  }, [sortedCatalog, tierFilter, koreanHighOnly, searchQuery, providerModels, openrouterFreeModels, pollinationsModels, ovhModels]);
+  }, [sortedCatalog, tierFilter, koreanHighOnly, searchQuery, providerModels, openrouterFreeModels, pollinationsModels, ovhModels, duckaiModels, deepinfraModels]);
 
   const counts = useMemo(() => {
     const activeNonRetired = sortedCatalog.filter((i) => i.status !== 'retired');
@@ -190,7 +201,7 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
           <div className="mt-1 font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
             {counts.keyless}종
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">Pollinations · OVHcloud</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Pollinations · OVH · Duck.ai</div>
         </div>
 
         <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
@@ -322,7 +333,11 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
                 ? (pollinationsModels || providerModels?.pollinations || [])
                 : item.id === 'ovh'
                   ? (ovhModels || providerModels?.ovh || [])
-                  : (providerModels?.[item.id] || []);
+                  : item.id === 'duckai'
+                    ? (duckaiModels || providerModels?.duckai || [])
+                    : item.id === 'deepinfra'
+                      ? (deepinfraModels || providerModels?.deepinfra || [])
+                      : (providerModels?.[item.id] || []);
 
             const isProbingPing = testingProviderKey === `${item.id}:ping`;
             const isProbingJson = testingProviderKey === `${item.id}:korean-json`;
@@ -459,13 +474,13 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
         </h4>
         <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed list-disc pl-4">
           <li>
-            <strong>최우선 추천 — 무가입·무키 2중 안전망 (Pollinations.ai + OVHcloud 익명 티어)</strong>: 회원가입과 API 키가 전혀 없는 초기 상태에서도 즉시 동작하며, 실행 순서에서는 등록된 무료 키(Groq · Mistral · NVIDIA NIM · Cohere · OpenRouter) 소진 뒤 최후 폴백으로 실행되어 2~3 RPM 병목을 피합니다.
+            <strong>최우선 추천 — 무가입·무키 3중 안전망 + 6시간 자동 벤치마크 교체 (Pollinations · OVHcloud · Duck.ai + 사용자 추가 엔드포인트)</strong>: 회원가입과 API 키가 전혀 없는 상태에서도 6시간마다 카탈로그를 자동 수집하고 한국어 Windows JSON 품질을 평가해 최고 점수 모델로 자동 교체합니다.
           </li>
           <li>
-            <strong>2026 무료 키 티어 주의사항</strong>: Hugging Face Router는 무료 계정 월 소액 크레딧(~$0.10/월) 소진 시 HTTP <code className="font-mono">402</code>를 반환하며, Cohere Trial 키는 비상업 평가용 월 1,000건·20 RPM 상한이 적용됩니다.
+            <strong>2026 무료 키·카탈로그 주의사항</strong>: DeepInfra 공개 모델 카탈로그(<code className="font-mono">v1/openai/models</code>)는 무키로 실시간 동기화되며, Duck.ai 익명 SSE는 공용 IP 부하 시 <code className="font-mono">418/429</code> 10분 쿨다운 서킷으로 자동 보호됩니다. Hugging Face Router는 무료 크레딧 소진 시 HTTP <code className="font-mono">402</code>를 반환합니다.
           </li>
           <li>
-            <strong>제외 기준</strong>: GitHub Models는 2026년 엔드포인트(<code className="font-mono">models.github.ai</code>) 종료로 제거했으며, Duck.ai/g4f 비공식 프록시는 캡차·차단 위험으로 제외했습니다.
+            <strong>보안 검증 원칙</strong>: GitHub Models는 2026년 엔드포인트 종료로 제거했으며, 운영자가 추가하는 외부 키리스 OpenAI 호환 엔드포인트는 공인 HTTPS URL(사설/로컬 IP SSRF 차단) 및 Outbound API 키 자동 마스킹 검사를 통과한 대상만 허용됩니다.
           </li>
         </ul>
       </div>
@@ -490,7 +505,7 @@ interface SecondaryFreeAiKeysPanelProps {
 }
 
 interface ProviderKeyRowMeta {
-  id: Exclude<ExplorerProviderId, 'gemini' | 'ovh' | 'pollinations'>;
+  id: Exclude<ExplorerProviderId, 'gemini' | 'ovh' | 'pollinations' | 'duckai'>;
   name: string;
   configField: keyof ServerKeyPresence extends never ? string : string;
   presenceKey: keyof ServerKeyPresence;
@@ -578,6 +593,17 @@ const PROVIDER_KEY_ROWS: ProviderKeyRowMeta[] = [
     freeTierSummary: '카드 인증 필요 · 30일 $5 프로모션 크레딧 · Qwen 3 / GPT-OSS',
     signupUrl: 'https://cloud.cerebras.ai/',
     cardRequired: true
+  },
+  {
+    id: 'deepinfra',
+    name: 'DeepInfra OpenAI Inference',
+    configField: 'deepinfraApiKey',
+    presenceKey: 'hasDeepinfraKey',
+    envName: 'DEEPINFRA_API_KEY',
+    placeholder: 'DeepInfra API Key...',
+    freeTierSummary: '카탈로그 무키 동기화 · 프로모션 크레딧 보유 시 Llama 3.3 70B / DeepSeek 추론',
+    signupUrl: 'https://deepinfra.com/dash/api_keys',
+    cardRequired: false
   }
 ];
 
@@ -685,11 +711,11 @@ export const SecondaryFreeAiKeysPanel: React.FC<SecondaryFreeAiKeysPanelProps> =
             <span className="text-indigo-600 dark:text-indigo-400 font-normal"> · API 키 발급 전에도 즉시 동작 검증 가능</span>
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            Pollinations.ai와 OVHcloud AI Endpoints(익명 ~1-2 RPM)를 실시간으로 호출해 연결 속도(ms)와 한국어 Windows JSON 생성을 점검합니다.
+            Pollinations.ai, OVHcloud AI Endpoints, Duck.ai 익명 채널을 실시간으로 호출해 연결 속도(ms)와 한국어 Windows JSON 생성을 점검합니다.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-          {(['pollinations', 'ovh'] as const).map((kp) => (
+          {(['pollinations', 'ovh', 'duckai'] as const).map((kp) => (
             <button
               key={kp}
               type="button"
@@ -702,7 +728,7 @@ export const SecondaryFreeAiKeysPanel: React.FC<SecondaryFreeAiKeysPanelProps> =
               ) : (
                 <Play className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
               )}
-              <span>{kp === 'pollinations' ? 'Pollinations JSON 테스트' : 'OVHcloud JSON 테스트'}</span>
+              <span>{kp === 'pollinations' ? 'Pollinations 테스트' : kp === 'ovh' ? 'OVHcloud 테스트' : 'Duck.ai 테스트'}</span>
             </button>
           ))}
         </div>

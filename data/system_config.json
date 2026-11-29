@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-21T16:28:02.646+09:00",
+  "updatedAt": "2026-11-29T09:34:02.574+09:00",
   "cleanupMonths": 1,
   "linkVerifyFrequencyDays": 7,
   "engineIntervalMin": 60,
-  "engineBatchSize": 5,
+  "engineBatchSize": 3,
   "alertEmail": "admin@cisnet.co.kr",
   "enableAlerts": true,
   "alertOnApiExhaustion": true,
@@ -62,5 +62,7 @@
     "durationMs": 7661,
     "triggeredBy": "startup-overdue",
     "timestamp": "2026-11-21T16:19:27.938+09:00"
-  }
+  },
+  "lastSyncAt": "2026-11-29T09:34:02.574+09:00",
+  "lastCronResult": "Completed: 4 added, 0 updated, 0 skipped"
 }

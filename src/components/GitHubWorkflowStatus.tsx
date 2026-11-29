@@ -14,6 +14,7 @@ import {
   GitBranch,
   Sparkles
 } from 'lucide-react';
+import { parseJsonResponse } from '../utils/safeFetch';
 
 interface GitHubWorkflowStatusProps {
   owner: string;
@@ -51,6 +52,7 @@ function getRelativeTimeString(dateStr: string, language: 'ko' | 'en'): string {
   try {
     const now = Date.now();
     const past = new Date(dateStr).getTime();
+    if (Number.isNaN(past)) return dateStr;
     const diffSec = Math.max(0, Math.floor((now - past) / 1000));
 
     if (diffSec < 45) {
@@ -149,13 +151,13 @@ export const GitHubWorkflowStatus: React.FC<GitHubWorkflowStatusProps> = ({
           const proxyUrl = `/api/github/workflow-status?repo=${encodeURIComponent(`${owner}/${repo}`)}&workflowFile=${encodeURIComponent(workflowFile)}${isManual ? '&refresh=1' : ''}`;
           const proxyRes = await fetch(proxyUrl, { headers: { ...authHdrs } });
           if (proxyRes.ok) {
-            const proxyData = await proxyRes.json();
+            const proxyData = await parseJsonResponse<any>(proxyRes);
             if (typeof proxyData.hasServerToken === 'boolean') {
               setServerTokenDetected(proxyData.hasServerToken);
             }
             if (proxyData.success && proxyData.run) {
               setLastRun(proxyData.run);
-              setIsRateLimited(false);
+              setIsRateLimited(Boolean(proxyData.rateLimited));
               try {
                 localStorage.setItem(cacheKey, JSON.stringify({ run: proxyData.run, timestamp: Date.now() }));
               } catch {}
@@ -204,7 +206,7 @@ export const GitHubWorkflowStatus: React.FC<GitHubWorkflowStatusProps> = ({
         throw new Error(`HTTP ${res.status}`);
       }
 
-      const data = await res.json();
+      const data = await parseJsonResponse<any>(res);
       if (data.workflow_runs && data.workflow_runs.length > 0) {
         const run = data.workflow_runs[0];
         setLastRun(run);
@@ -264,7 +266,7 @@ export const GitHubWorkflowStatus: React.FC<GitHubWorkflowStatusProps> = ({
             body: JSON.stringify(payload)
           });
           if (serverRes.ok) {
-            const serverData = await serverRes.json();
+            const serverData = await parseJsonResponse<any>(serverRes);
             if (serverData.success) {
               dispatchedViaServer = true;
               setDispatchToast(language === 'en' ? 'Workflow triggered successfully!' : '워크플로 가동 요청 성공!');

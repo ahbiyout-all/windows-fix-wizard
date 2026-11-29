@@ -909,7 +909,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
           {config.lastSystemBackupStatus && (
             <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2 font-mono tabular-nums">
               <span>{config.lastSystemBackupStatus}</span>
-              {config.lastSystemBackupAt && (
+              {config.lastSystemBackupAt && !Number.isNaN(Date.parse(config.lastSystemBackupAt)) && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span>{new Date(config.lastSystemBackupAt).toLocaleString()}</span>
@@ -1139,7 +1139,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
-                {config.lastKeyRotationAt
+                {config.lastKeyRotationAt && !Number.isNaN(Date.parse(config.lastKeyRotationAt))
                   ? (isEn ? `Last rotated: ${new Date(config.lastKeyRotationAt).toLocaleString()}` : `최근 키 순환: ${new Date(config.lastKeyRotationAt).toLocaleString()}`)
                   : (isEn ? 'No key rotation recorded yet.' : '아직 키 순환 이력이 없습니다.')}
               </span>
@@ -1402,7 +1402,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
           {config.lastHealthWorkflowStatus && (
             <div className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
               {config.lastHealthWorkflowStatus}
-              {config.lastHealthWorkflowDeployAt ? ` · ${new Date(config.lastHealthWorkflowDeployAt).toLocaleString()}` : ''}
+              {config.lastHealthWorkflowDeployAt && !Number.isNaN(Date.parse(config.lastHealthWorkflowDeployAt)) ? ` · ${new Date(config.lastHealthWorkflowDeployAt).toLocaleString()}` : ''}
             </div>
           )}
         </div>

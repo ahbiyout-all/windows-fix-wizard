@@ -86,8 +86,12 @@ interface AppErrorLog {
 }
 
 async function getAuthHeaders(): Promise<Record<string, string>> {
-  const isPasskeyActive = localStorage.getItem('winfix_admin_passkey_active') === 'true';
-  const rawToken = localStorage.getItem('winfix_admin_token');
+  const isPasskeyActive =
+    localStorage.getItem('winfix_admin_passkey_active') === 'true' ||
+    sessionStorage.getItem('winfix_admin_passkey_active') === 'true';
+  const rawToken =
+    localStorage.getItem('winfix_admin_token') ||
+    sessionStorage.getItem('winfix_admin_token');
   const adminToken = rawToken && rawToken !== 'local-admin-token' ? rawToken : '';
 
   if (adminToken && (adminToken.startsWith('passkey:') || isPasskeyActive)) {
@@ -688,7 +692,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.112.0";
+const APP_VERSION = "3.118.0";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1026,8 +1030,9 @@ const COLLECTOR_MODEL_OPTIONS: Array<{ value: string; labelKo: string; labelEn: 
 ];
 
 const CRON_SCHEDULE_PRESETS: Array<{ cron: string; labelKo: string; labelEn: string; runsPerDay: number }> = [
-  { cron: '0 */3 * * *', labelKo: '매 3시간마다 (일 8회)', labelEn: 'Every 3 hours (8x/day)', runsPerDay: 8 },
-  { cron: '0 */6 * * *', labelKo: '매 6시간마다 (일 4회 · 기본)', labelEn: 'Every 6 hours (4x/day · Default)', runsPerDay: 4 },
+  { cron: '17 */3 * * *', labelKo: '매 3시간마다 (일 8회 · :17 정시 혼잡 회피 권장)', labelEn: 'Every 3 hours (8x/day · :17 off-peak)', runsPerDay: 8 },
+  { cron: '0 */3 * * *', labelKo: '매 3시간마다 (일 8회 · 매시 00분)', labelEn: 'Every 3 hours (8x/day · top of hour)', runsPerDay: 8 },
+  { cron: '0 */6 * * *', labelKo: '매 6시간마다 (일 4회)', labelEn: 'Every 6 hours (4x/day)', runsPerDay: 4 },
   { cron: '0 */12 * * *', labelKo: '매 12시간마다 (일 2회 · 오전/오후 9시 KST)', labelEn: 'Every 12 hours (2x/day)', runsPerDay: 2 },
   { cron: '0 0 * * *', labelKo: '매일 1회 (KST 오전 9시)', labelEn: 'Daily once (00:00 UTC / 09:00 KST)', runsPerDay: 1 },
   { cron: '0 15 * * *', labelKo: '매일 1회 (KST 자정 0시)', labelEn: 'Daily once (15:00 UTC / 00:00 KST)', runsPerDay: 1 },
@@ -1037,8 +1042,8 @@ const CRON_SCHEDULE_PRESETS: Array<{ cron: string; labelKo: string; labelEn: str
 
 const DEFAULT_COLLECTOR_OPTIONS: GithubCollectorOptions = {
   enabled: true,
-  scheduleCron: '0 */6 * * *',
-  batchSize: 2,
+  scheduleCron: '17 */3 * * *',
+  batchSize: 3,
   topicMode: 'all',
   fixedTopic: 'all',
   preferredTopics: [...ALL_COLLECTOR_TOPICS],
@@ -1079,7 +1084,7 @@ const estimateDailyRunsFromCron = (cronExpr: string): number => {
 };
 
 const buildCollectorWorkflowYaml = (opts: GithubCollectorOptions): string => {
-  const safeCron = (opts.scheduleCron || '0 */6 * * *').trim();
+  const safeCron = (opts.scheduleCron || '17 */3 * * *').trim();
   const defaultTopic = opts.topicMode === 'fixed' && opts.fixedTopic ? opts.fixedTopic : 'all';
   const targetWindows = (opts.targetWindowsVersions && opts.targetWindowsVersions.length > 0)
     ? opts.targetWindowsVersions.join(',')
@@ -1159,6 +1164,7 @@ jobs:
           OPENROUTER_API_KEY: \${{ secrets.OPENROUTER_API_KEY }}
           HF_TOKEN: \${{ secrets.HF_TOKEN }}
           CEREBRAS_API_KEY: \${{ secrets.CEREBRAS_API_KEY }}
+          DEEPINFRA_API_KEY: \${{ secrets.DEEPINFRA_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
           APP_WEBHOOK_URL: \${{ secrets.APP_WEBHOOK_URL }}
@@ -1177,10 +1183,16 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           
-          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json src/data/knownIssues.ts)" ]; then
+          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json src/data/knownIssues.ts)" ]; then
             git add data/issues.json data/github-feed.json
             if [ -f data/ai-model-registry.json ]; then
               git add data/ai-model-registry.json || true
+            fi
+            if [ -f data/link_repair_proposals.json ]; then
+              git add data/link_repair_proposals.json || true
+            fi
+            if [ -f data/link_auto_repair_config.json ]; then
+              git add data/link_auto_repair_config.json || true
             fi
             if [ -f src/data/knownIssues.ts ]; then
               git add src/data/knownIssues.ts || true
@@ -1288,6 +1300,8 @@ export default function App() {
   const [instantSyncMsg, setInstantSyncMsg] = useState<string>('');
   const [isSavingGithubConfig, setIsSavingGithubConfig] = useState<boolean>(false);
   const [githubConfigStatus, setGithubConfigStatus] = useState<{ type: 'success' | 'error' | 'info'; message: string } | null>(null);
+  const [isTestingGithubConn, setIsTestingGithubConn] = useState<boolean>(false);
+  const [githubTestResult, setGithubTestResult] = useState<{ type: 'success' | 'error' | 'info'; message: string; user?: string; scopes?: string[]; repoAccess?: boolean } | null>(null);
   const [showWorkflowScriptModal, setShowWorkflowScriptModal] = useState<boolean>(false);
   const [copiedWorkflow, setCopiedWorkflow] = useState<boolean>(false);
   const [selectedGithubTopic, setSelectedGithubTopic] = useState<string>('all');
@@ -1370,8 +1384,10 @@ export default function App() {
     | 'cloudflare'
     | 'huggingface'
     | 'cerebras'
+    | 'deepinfra'
     | 'ovh'
-    | 'pollinations';
+    | 'pollinations'
+    | 'duckai';
   interface ResilienceGeminiModel {
     id: string;
     displayName: string;
@@ -1390,6 +1406,46 @@ export default function App() {
     trippedAt: string;
     expiresAt: string;
     failureCount: number;
+  }
+  interface ResilienceBenchmarkRecord {
+    key: string;
+    provider: string;
+    modelId: string;
+    isKeyless: boolean;
+    koreanJsonScore: number;
+    latencyMs: number;
+    jsonPassRate: number;
+    attempts: number;
+    successes: number;
+    consecutiveFailures: number;
+    status: 'verified' | 'warning' | 'quarantined';
+    lastBenchmarkedAt: string;
+    lastError?: string;
+  }
+  interface ResilienceRotationEntry {
+    id: string;
+    rotatedAt: string;
+    trigger: 'schedule-6h' | 'github-actions' | 'manual' | 'failover';
+    provider: string;
+    fromModel: string | null;
+    toModel: string;
+    score: number;
+    latencyMs: number;
+    reason: string;
+  }
+  interface ResilienceCustomKeylessEndpoint {
+    id: string;
+    name: string;
+    baseUrl: string;
+    modelsUrl?: string;
+    defaultModel: string;
+    discoveredModels?: string[];
+    enabled: boolean;
+    addedAt: string;
+    lastVerifiedAt?: string;
+    lastLatencyMs?: number;
+    lastScore?: number;
+    lastError?: string;
   }
   interface ResilienceStrategyItem {
     id: ResilienceProviderId | 'github-models' | 'ovh-anonymous';
@@ -1413,14 +1469,25 @@ export default function App() {
       version: string;
       updatedAt: string;
       lastDiscoveryAt: string | null;
-      routingPolicy: 'quota-split' | 'gemini-first';
+      routingPolicy: 'quota-split' | 'gemini-first' | 'keyless-auto';
       keylessFallbackEnabled?: boolean;
+      autoRotateEnabled?: boolean;
+      rotationIntervalHours?: number;
+      lastRotationAt?: string | null;
+      nextRotationAt?: string | null;
+      activePrimaryProvider?: string | null;
+      activePrimaryModel?: string | null;
       providerOrder: ResilienceProviderId[];
       geminiModels: ResilienceGeminiModel[];
       openrouterFreeModels: string[];
       pollinationsModels?: string[];
       ovhModels?: string[];
+      duckaiModels?: string[];
+      deepinfraModels?: string[];
       providerModels: Record<Exclude<ResilienceProviderId, 'gemini'>, string[]>;
+      modelBenchmarks?: Record<string, ResilienceBenchmarkRecord>;
+      rotationHistory?: ResilienceRotationEntry[];
+      customKeylessEndpoints?: ResilienceCustomKeylessEndpoint[];
       circuitBreakers: Record<string, ResilienceCircuitBreaker>;
       telemetry: {
         totalRequests: number;
@@ -1443,6 +1510,11 @@ export default function App() {
   const [aiHubTab, setAiHubTab] = useState<'discovery' | 'routing' | 'strategy'>('discovery');
   const [isLoadingResilience, setIsLoadingResilience] = useState<boolean>(false);
   const [isDiscoveringModels, setIsDiscoveringModels] = useState<boolean>(false);
+  const [isRotatingModels, setIsRotatingModels] = useState<boolean>(false);
+  const [promotingModelKey, setPromotingModelKey] = useState<string | null>(null);
+  const [benchmarkFilter, setBenchmarkFilter] = useState<'all' | 'keyless' | 'verified' | 'quarantined'>('all');
+  const [customEpForm, setCustomEpForm] = useState({ name: '', baseUrl: '', modelsUrl: '', defaultModel: '' });
+  const [isMutatingCustomEp, setIsMutatingCustomEp] = useState<string | null>(null);
   const [isSavingResilience, setIsSavingResilience] = useState<boolean>(false);
   const [isResettingCircuit, setIsResettingCircuit] = useState<string | null>(null);
   const [testingChainProvider, setTestingChainProvider] = useState<string | null>(null);
@@ -2264,7 +2336,7 @@ export default function App() {
           const authHeaders = await getAuthHeaders();
           const resp = await fetch('/api/settings/api-keys', { headers: { ...authHeaders } });
           if (resp.ok) {
-            const data = await resp.json();
+            const data = await parseJsonResponse(resp);
             if (data.success && data.config && Array.isArray(data.config.keys) && data.config.keys.length > 0) {
               loadedConfig = data.config;
               detectedSource = '로컬 서버 파일 (data/api_keys.json)';
@@ -2283,7 +2355,7 @@ export default function App() {
           const authHeaders = await getAuthHeaders();
           const resp = await fetch('/api/system_config', { headers: { ...authHeaders } });
           if (resp.ok) {
-            const data = await resp.json();
+            const data = await parseJsonResponse(resp);
             if (data.success && data.config) {
               setServerKeyPresence({
                 hasGroqKey: Boolean(data.config.hasGroqKey),
@@ -2294,7 +2366,8 @@ export default function App() {
                 hasCloudflareAccountId: Boolean(data.config.hasCloudflareAccountId),
                 hasCloudflareToken: Boolean(data.config.hasCloudflareToken),
                 hasHuggingfaceKey: Boolean(data.config.hasHuggingfaceKey),
-                hasCerebrasKey: Boolean(data.config.hasCerebrasKey)
+                hasCerebrasKey: Boolean(data.config.hasCerebrasKey),
+                hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey)
               });
               if (data.config.stagingAutomationConfig && typeof data.config.stagingAutomationConfig === 'object') {
                 const rawCfg = data.config.stagingAutomationConfig;
@@ -2399,8 +2472,7 @@ export default function App() {
 
     try {
       const res = await fetch('/api/ai/key-status');
-      if (!res.ok) throw new Error('API server down');
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       if (data && data.success) {
         let finalStatus: 'active' | 'throttled' | 'invalid' = data.status || 'invalid';
         let message = data.message || '';
@@ -2642,7 +2714,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({ key: keyVal })
       });
-      const data = await res.json();
+      const data = await parseJsonResponse(res);
       setKeyTestResults(prev => ({
         ...prev,
         [index]: {
@@ -2689,7 +2761,8 @@ export default function App() {
           hasCloudflareAccountId: Boolean(data.config.hasCloudflareAccountId),
           hasCloudflareToken: Boolean(data.config.hasCloudflareToken),
           hasHuggingfaceKey: Boolean(data.config.hasHuggingfaceKey),
-          hasCerebrasKey: Boolean(data.config.hasCerebrasKey)
+          hasCerebrasKey: Boolean(data.config.hasCerebrasKey),
+          hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey)
         });
       }
       fetchResilienceStatus();
@@ -3169,6 +3242,87 @@ export default function App() {
     }
   };
 
+  const testGithubConnection = async () => {
+    if (!isAdmin) return;
+    setIsTestingGithubConn(true);
+    setGithubTestResult(null);
+
+    const targetRepo = githubRepo.trim() || 'AhBiYout-all/windows-fix-wizard';
+    const targetBranch = githubBranch.trim() || 'main';
+    const storedToken = (() => {
+      const direct = sanitizeClientGithubToken(githubToken);
+      if (direct) return direct;
+      try {
+        const local = localStorage.getItem('winfix_github_config');
+        return sanitizeClientGithubToken(local ? JSON.parse(local).token : '');
+      } catch (e) { return ''; }
+    })();
+
+    try {
+      const authHeaders = await getAuthHeaders();
+      const resp = await fetch('/api/github/test-connection', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...authHeaders
+        },
+        body: JSON.stringify({
+          repo: targetRepo,
+          branch: targetBranch,
+          token: storedToken || undefined
+        })
+      });
+      const data = await parseJsonResponse(resp);
+      if (data.success) {
+        setGithubTestResult({
+          type: 'success',
+          message: data.message || `GitHub 연결 성공! (계정: ${data.user || 'Unknown'}, 저장소 접근 및 권한 정상)`,
+          user: data.user,
+          scopes: data.scopes,
+          repoAccess: data.repoAccess
+        });
+      } else {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+    } catch (err: any) {
+      try {
+        const headers: Record<string, string> = {
+          'Accept': 'application/vnd.github.v3+json'
+        };
+        if (storedToken) {
+          headers['Authorization'] = `Bearer ${storedToken}`;
+        }
+        const userRes = await fetch('https://api.github.com/user', { headers });
+        if (!userRes.ok) {
+          throw new Error(`GitHub 사용자 인증 실패 (HTTP ${userRes.status}): PAT 토큰이 유효하지 않거나 만료되었습니다.`);
+        }
+        const userData = await parseJsonResponse(userRes);
+        const scopesHeader = userRes.headers.get('x-oauth-scopes') || '';
+        const scopes = scopesHeader ? scopesHeader.split(',').map(s => s.trim()) : [];
+
+        const repoRes = await fetch(`https://api.github.com/repos/${targetRepo}`, { headers });
+        if (!repoRes.ok) {
+          throw new Error(`저장소 접근 실패 (${targetRepo}, HTTP ${repoRes.status}): 저장소 이름이 올바르지 않거나 PAT에 'repo' 권한이 없습니다.`);
+        }
+
+        setGithubTestResult({
+          type: 'success',
+          message: `GitHub PAT 토큰 검증 완료! (계정: ${userData.login}, 스코프: [${scopes.join(', ') || 'fine-grained/public'}], 저장소 접근 가능)`,
+          user: userData.login,
+          scopes,
+          repoAccess: true
+        });
+      } catch (clientErr: any) {
+        setGithubTestResult({
+          type: 'error',
+          message: clientErr.message || err.message || 'GitHub 연결 검증에 실패했습니다.'
+        });
+      }
+    } finally {
+      setIsTestingGithubConn(false);
+    }
+  };
+
   const saveGithubConfig = async () => {
     if (!isAdmin) return;
     setIsSavingGithubConfig(true);
@@ -3337,8 +3491,8 @@ export default function App() {
     const cronParts = (collectorOptions.scheduleCron || '').trim().split(/\s+/);
     if (cronParts.length !== 5) {
       const errMsg = language === 'en'
-        ? 'Invalid cron schedule format. Must have 5 fields (e.g. "0 */6 * * *").'
-        : '유효하지 않은 Cron 스케줄 형식입니다. 5개 필드(예: "0 */6 * * *")를 입력하세요.';
+        ? 'Invalid cron schedule format. Must have 5 fields (e.g. "17 */3 * * *").'
+        : '유효하지 않은 Cron 스케줄 형식입니다. 5개 필드(예: "17 */3 * * *")를 입력하세요.';
       setCollectorOptionsStatus({ type: 'error', message: errMsg });
       if (!silentAlert) customAlert(errMsg);
       return null;
@@ -3438,10 +3592,11 @@ export default function App() {
     const targetRepo = githubRepo.trim() || 'AhBiYout-all/windows-fix-wizard';
     const targetBranch = githubBranch.trim() || 'main';
     const storedToken = (() => {
-      if (githubToken.trim()) return githubToken.trim();
+      const direct = sanitizeClientGithubToken(githubToken);
+      if (direct) return direct;
       try {
         const local = localStorage.getItem('winfix_github_config');
-        return local ? JSON.parse(local).token : '';
+        return sanitizeClientGithubToken(local ? JSON.parse(local).token : '');
       } catch (e) { return ''; }
     })();
 
@@ -3510,7 +3665,7 @@ export default function App() {
             throw new Error(`GitHub 인증 실패 (${getRes.status}): PAT 토큰의 'repo', 'workflow' 권한을 확인하세요.`);
           }
           if (getRes.ok) {
-            const info = await getRes.json();
+            const info = await parseJsonResponse(getRes);
             sha = info.sha;
           }
           const putRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${filePath}`, {
@@ -3590,7 +3745,8 @@ export default function App() {
       const authHeaders = await getAuthHeaders();
       const resp = await fetch('/api/ai/discover-models', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...authHeaders }
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
+        body: JSON.stringify({ rotate: false })
       });
       const data = await parseJsonResponse(resp);
       if (!resp.ok || !data.success) {
@@ -3603,7 +3759,7 @@ export default function App() {
       }));
       setResilienceNotice({
         type: 'success',
-        message: `실시간 모델 탐색 완료: Gemini ${data.geminiDiscoveredCount || 0} · OpenRouter :free ${data.openrouterDiscoveredCount || 0} · NVIDIA ${data.nvidiaDiscoveredCount || 0} · HF ${data.huggingfaceDiscoveredCount || 0} · OVH ${data.ovhDiscoveredCount || 0} · Pollinations ${data.pollinationsDiscoveredCount || 0}`
+        message: `실시간 모델 탐색 완료: Gemini ${data.geminiDiscoveredCount || 0} · Pollinations ${data.pollinationsDiscoveredCount || 0} · OVH ${data.ovhDiscoveredCount || 0} · Duck.ai ${data.duckaiDiscoveredCount || 0} · DeepInfra ${data.deepinfraDiscoveredCount || 0} · OpenRouter :free ${data.openrouterDiscoveredCount || 0}`
       });
     } catch (err: any) {
       setResilienceNotice({ type: 'error', message: `실시간 모델 탐색 실패: ${err.message}` });
@@ -3612,12 +3768,127 @@ export default function App() {
     }
   };
 
+  const handleRotateModelsNow = async () => {
+    if (!isAdmin) return;
+    if (IS_GITHUB_PAGES) {
+      setResilienceNotice({ type: 'info', message: '정적 호스팅에서는 GitHub Actions가 6시간마다 자동으로 수집 및 모델 교체를 커밋합니다.' });
+      return;
+    }
+    setIsRotatingModels(true);
+    setResilienceNotice(null);
+    try {
+      const authHeaders = await getAuthHeaders();
+      const resp = await fetch('/api/ai/rotate-models', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
+        body: JSON.stringify({ discover: true })
+      });
+      const data = await parseJsonResponse(resp);
+      if (!resp.ok || !data.success) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      setResilienceStatus((prev) => ({
+        registry: data.registry,
+        readiness: data.readiness || prev?.readiness || ({} as any),
+        strategyCatalog: prev?.strategyCatalog || []
+      }));
+      const rot = data.rotation;
+      setResilienceNotice({
+        type: 'success',
+        message: `무키 탐색·한국어 JSON 벤치마크 교체 완료 (${rot?.benchmarkedCount || 0}개 검증 · 최적 키리스: ${rot?.topKeylessProvider || '-'}:${rot?.topKeylessModel || '-'})`
+      });
+    } catch (err: any) {
+      setResilienceNotice({ type: 'error', message: `모델 자동 교체 실행 실패: ${err.message}` });
+    } finally {
+      setIsRotatingModels(false);
+    }
+  };
+
+  const handlePromoteBenchmarkedModel = async (provider: string, modelId: string) => {
+    if (!isAdmin || IS_GITHUB_PAGES) return;
+    const key = `${provider}:${modelId}`;
+    setPromotingModelKey(key);
+    setResilienceNotice(null);
+    try {
+      const authHeaders = await getAuthHeaders();
+      const resp = await fetch('/api/ai/rotate-models', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
+        body: JSON.stringify({ promoteProvider: provider, promoteModel: modelId })
+      });
+      const data = await parseJsonResponse(resp);
+      if (!resp.ok || !data.success) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      setResilienceStatus((prev) => (prev ? {
+        ...prev,
+        registry: data.registry,
+        readiness: data.readiness || prev.readiness
+      } : prev));
+      setResilienceNotice({
+        type: 'success',
+        message: `'${provider}:${modelId}' 모델을 주 라우팅으로 승격했습니다.`
+      });
+    } catch (err: any) {
+      setResilienceNotice({ type: 'error', message: `모델 승격 실패: ${err.message}` });
+    } finally {
+      setPromotingModelKey(null);
+    }
+  };
+
+  const handleCustomKeylessAction = async (payload: {
+    action: 'add' | 'toggle' | 'test' | 'delete';
+    id?: string;
+    name?: string;
+    baseUrl?: string;
+    modelsUrl?: string;
+    defaultModel?: string;
+  }) => {
+    if (!isAdmin || IS_GITHUB_PAGES) return;
+    const busyKey = payload.id ? `${payload.action}:${payload.id}` : 'add';
+    setIsMutatingCustomEp(busyKey);
+    setResilienceNotice(null);
+    try {
+      const authHeaders = await getAuthHeaders();
+      const resp = await fetch('/api/ai/custom-keyless-endpoint', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders },
+        body: JSON.stringify(payload)
+      });
+      const data = await parseJsonResponse(resp);
+      if (data.registry) {
+        setResilienceStatus((prev) => (prev ? { ...prev, registry: data.registry } : prev));
+      }
+      if (!resp.ok || (payload.action !== 'test' && !data.success)) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      if (payload.action === 'add') {
+        setCustomEpForm({ name: '', baseUrl: '', modelsUrl: '', defaultModel: '' });
+        setResilienceNotice({ type: 'success', message: `공개 키리스 엔드포인트 '${payload.name}'를 등록했습니다.` });
+      } else if (payload.action === 'test') {
+        setResilienceNotice({
+          type: data.success ? 'success' : 'error',
+          message: data.success
+            ? `엔드포인트 벤치마크 통과 (점수 ${data.score}/100 · ${data.probe?.latencyMs || 0}ms)`
+            : `엔드포인트 응답 실패: ${data.probe?.reason || '연결 오류'}`
+        });
+      } else if (payload.action === 'delete') {
+        setResilienceNotice({ type: 'info', message: '커스텀 키리스 엔드포인트를 삭제했습니다.' });
+      }
+    } catch (err: any) {
+      setResilienceNotice({ type: 'error', message: `커스텀 엔드포인트 처리 실패: ${err.message}` });
+    } finally {
+      setIsMutatingCustomEp(null);
+    }
+  };
+
   const persistResilienceConfig = async (
-    nextPolicy: 'quota-split' | 'gemini-first',
+    nextPolicy: 'quota-split' | 'gemini-first' | 'keyless-auto',
     nextProviderOrder: ResilienceProviderId[],
     nextGeminiModels: ResilienceGeminiModel[],
     successMsg?: string,
-    nextKeylessEnabled?: boolean
+    nextKeylessEnabled?: boolean,
+    nextAutoRotateEnabled?: boolean
   ) => {
     if (!isAdmin) return;
     setIsSavingResilience(true);
@@ -3625,6 +3896,9 @@ export default function App() {
     const resolvedKeylessEnabled = typeof nextKeylessEnabled === 'boolean'
       ? nextKeylessEnabled
       : (resilienceStatus?.registry.keylessFallbackEnabled !== false);
+    const resolvedAutoRotateEnabled = typeof nextAutoRotateEnabled === 'boolean'
+      ? nextAutoRotateEnabled
+      : (resilienceStatus?.registry.autoRotateEnabled !== false);
     try {
       const authHeaders = await getAuthHeaders();
       const resp = await fetch('/api/ai/resilience-config', {
@@ -3634,7 +3908,9 @@ export default function App() {
           routingPolicy: nextPolicy,
           providerOrder: nextProviderOrder,
           geminiModels: nextGeminiModels,
-          keylessFallbackEnabled: resolvedKeylessEnabled
+          keylessFallbackEnabled: resolvedKeylessEnabled,
+          autoRotateEnabled: resolvedAutoRotateEnabled,
+          rotationIntervalHours: resilienceStatus?.registry.rotationIntervalHours || 6
         })
       });
       const data = await parseJsonResponse(resp);
@@ -3699,13 +3975,31 @@ export default function App() {
     const order = [...resilienceStatus.registry.providerOrder];
     const targetIdx = index + delta;
     if (targetIdx < 0 || targetIdx >= order.length) return;
-    const isKeylessSlot = (pid: ResilienceProviderId) => pid === 'pollinations' || pid === 'ovh';
-    // Keep keyless providers grouped strictly in Last-Resort positions at the bottom
+    const isKeylessSlot = (pid: ResilienceProviderId) => pid === 'pollinations' || pid === 'ovh' || pid === 'duckai';
     if (isKeylessSlot(order[index]) !== isKeylessSlot(order[targetIdx])) return;
     const temp = order[index];
     order[index] = order[targetIdx];
     order[targetIdx] = temp;
     setResilienceStatus({ ...resilienceStatus, registry: { ...resilienceStatus.registry, providerOrder: order } });
+  };
+
+  const handleToggleAutoRotate = () => {
+    if (!resilienceStatus) return;
+    const nextVal = !(resilienceStatus.registry.autoRotateEnabled !== false);
+    setResilienceStatus({
+      ...resilienceStatus,
+      registry: { ...resilienceStatus.registry, autoRotateEnabled: nextVal }
+    });
+    persistResilienceConfig(
+      resilienceStatus.registry.routingPolicy,
+      resilienceStatus.registry.providerOrder,
+      resilienceStatus.registry.geminiModels,
+      nextVal
+        ? '6시간 주기 무가입·무키 AI 모델 자동 수집·교체를 활성화했습니다.'
+        : '6시간 주기 AI 모델 자동 교체를 일시 중지했습니다.',
+      resilienceStatus.registry.keylessFallbackEnabled,
+      nextVal
+    );
   };
 
   const handleToggleKeylessFallback = () => {
@@ -3720,8 +4014,8 @@ export default function App() {
       resilienceStatus.registry.providerOrder,
       resilienceStatus.registry.geminiModels,
       nextVal
-        ? '키리스 최후 폴백(OVHcloud · Pollinations · 무가입/무키)을 활성화했습니다.'
-        : '키리스 최후 폴백(OVHcloud · Pollinations)을 비활성화했습니다. 이제 키 미설정·소진 시 로컬 DB로만 폴백합니다.',
+        ? '키리스 최후 폴백(Pollinations · OVHcloud · Duck.ai)을 활성화했습니다.'
+        : '키리스 최후 폴백을 비활성화했습니다.',
       nextVal
     );
   };
@@ -3876,7 +4170,7 @@ export default function App() {
         let fetchedIssues: KnownIssue[] = [];
         const resp = await fetch(rawUrl, { headers, cache: 'no-cache' });
         if (resp.ok) {
-          fetchedIssues = await resp.json();
+          fetchedIssues = await parseJsonResponse(resp);
         } else {
           const apiUrl = `https://api.github.com/repos/${targetRepo}/contents/data/issues.json?ref=${encodeURIComponent(targetBranch)}`;
           const apiRes = await fetch(apiUrl, {
@@ -3886,7 +4180,7 @@ export default function App() {
             }
           });
           if (apiRes.ok) {
-            fetchedIssues = await apiRes.json();
+            fetchedIssues = await parseJsonResponse(apiRes);
           } else {
             throw new Error(`GitHub에서 파일 읽기 실패 (${resp.status}). 저장소명(${targetRepo}) 및 브랜치(${targetBranch})를 확인하세요.`);
           }
@@ -4267,7 +4561,7 @@ export default function App() {
             throw new Error("GitHub 인증 실패 (401 Bad Credentials): PAT 토큰이 올바르지 않거나 'repo' 권한이 없습니다.");
           }
           if (getRes.ok) {
-            const fileInfo = await getRes.json();
+            const fileInfo = await parseJsonResponse(getRes);
             fileSha = fileInfo.sha;
             remoteContentBase64 = (fileInfo.content || '').replace(/\s+/g, '');
           }
@@ -4365,7 +4659,7 @@ export default function App() {
             headers: { Accept: 'application/vnd.github.v3+json' }
           });
           if (ghResp.ok) {
-            const ghData = await ghResp.json();
+            const ghData = await parseJsonResponse(ghResp);
             const latestTag = (ghData.tag_name || '').trim();
             const cleanLatest = latestTag.replace(/^v/, '');
             const cleanCurrent = APP_VERSION.replace(/^v/, '');
@@ -4508,7 +4802,7 @@ export default function App() {
           try {
             const resp = await fetch(`./data/issues.json?t=${Date.now()}`, { cache: 'no-cache' });
             if (resp.ok) {
-              const parsed = await resp.json();
+              const parsed = await parseJsonResponse(resp);
               const arr = Array.isArray(parsed) ? parsed : (parsed.issues || []);
               if (Array.isArray(arr) && arr.length > 0) {
                 mergedIssues = mergeIssuesDeduplicated(mergedIssues, arr).merged;
@@ -4521,7 +4815,7 @@ export default function App() {
           try {
             const cdnResp = await fetch(`https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/data/issues.json?t=${Date.now()}`, { cache: 'no-cache' });
             if (cdnResp.ok) {
-              const cdnParsed = await cdnResp.json();
+              const cdnParsed = await parseJsonResponse(cdnResp);
               const arr = Array.isArray(cdnParsed) ? cdnParsed : (cdnParsed.issues || []);
               if (Array.isArray(arr) && arr.length > 0) {
                 mergedIssues = mergeIssuesDeduplicated(mergedIssues, arr).merged;
@@ -4532,7 +4826,7 @@ export default function App() {
           try {
             const feedResp = await fetch(`https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/data/github-feed.json?t=${Date.now()}`, { cache: 'no-cache' });
             if (feedResp.ok) {
-              const feedParsed = await feedResp.json();
+              const feedParsed = await parseJsonResponse(feedResp);
               if (feedParsed?.lastSyncAt) {
                 effectiveSyncAt = feedParsed.lastSyncAt;
                 latestFeedCount = feedParsed.totalIssuesCount || feedParsed.totalCollected;
@@ -4540,7 +4834,7 @@ export default function App() {
             } else {
               const localFeedResp = await fetch(`./data/github-feed.json?t=${Date.now()}`, { cache: 'no-cache' });
               if (localFeedResp.ok) {
-                const localFeed = await localFeedResp.json();
+                const localFeed = await parseJsonResponse(localFeedResp);
                 if (localFeed?.lastSyncAt) {
                   effectiveSyncAt = localFeed.lastSyncAt;
                   latestFeedCount = localFeed.totalIssuesCount || localFeed.totalCollected;
@@ -4946,7 +5240,7 @@ export default function App() {
             body: JSON.stringify({ force: false })
           });
           if (resp.ok) {
-            const data = await resp.json();
+            const data = await parseJsonResponse(resp);
             if (!cancelled && data.success) {
               const currentLen = dbIssuesRef.current.length;
               const needsUiRefresh = Boolean(
@@ -5281,7 +5575,7 @@ export default function App() {
         const authHeaders = await getAuthHeaders();
         const resp = await fetch('/api/logs/admin', { headers: authHeaders });
         if (resp.ok) {
-          const json = await resp.json();
+          const json = await parseJsonResponse(resp);
           if (json.success && Array.isArray(json.logs)) {
             const startIdx = page * 50;
             const sliced = json.logs.slice(startIdx, startIdx + 50);
@@ -5300,7 +5594,7 @@ export default function App() {
       try {
         const staticResp = await fetch('./data/logs_admin.json');
         if (staticResp.ok) {
-          const logs = await staticResp.json();
+          const logs = await parseJsonResponse(staticResp);
           if (Array.isArray(logs)) {
             const startIdx = page * 50;
             const sliced = logs.slice(startIdx, startIdx + 50);
@@ -5338,7 +5632,7 @@ export default function App() {
           body: JSON.stringify(payload)
         });
         if (resp.ok) {
-          const data = await resp.json();
+          const data = await parseJsonResponse(resp);
           if (data.success) {
             if (data.stats) setVisitorStats(data.stats);
             if (data.isBlocked) {
@@ -5399,7 +5693,7 @@ export default function App() {
         body: JSON.stringify(updatedSettings)
       });
       if (resp.ok) {
-        const data = await resp.json();
+        const data = await parseJsonResponse(resp);
         if (data.success && data.settings) {
           setAutoBlockSettings(data.settings);
           await logAdminAction('update', 'autoblock_settings', '비정상 방문자 자동 차단 설정 변경', 'info', user?.email || 'ADMIN');
@@ -5491,12 +5785,18 @@ export default function App() {
               await refreshHiddenArchiveCount();
             } catch {}
           }
-          const authHeaders = await getAuthHeaders();
-          await fetch('/api/logs/clear', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...authHeaders },
-            body: JSON.stringify({ type: 'visitor' })
-          });
+          if (!IS_GITHUB_PAGES) {
+            const authHeaders = await getAuthHeaders();
+            const resp = await fetch('/api/logs/clear', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', ...authHeaders },
+              body: JSON.stringify({ type: 'visitor' })
+            });
+            if (!resp.ok) {
+              const errData = await parseJsonResponse(resp).catch(() => ({}));
+              throw new Error(errData.error || `HTTP ${resp.status}`);
+            }
+          }
           setVisitorLogs([]);
           setVisitorStats({ totalVisitors: 0, todayVisitors: 0, activeNowCount: 0, memberCount: 0, guestCount: 0 });
           await logAdminAction('delete', 'visitor_logs', '방문자 정보 기록 전체 삭제', 'warning', user?.email || 'ADMIN');
@@ -5687,7 +5987,7 @@ export default function App() {
         const authHeaders = await getAuthHeaders();
         const resp = await fetch('/api/logs/search', { headers: authHeaders });
         if (resp.ok) {
-          const json = await resp.json();
+          const json = await parseJsonResponse(resp);
           if (json.success && Array.isArray(json.logs)) {
             const startIdx = page * 50;
             const sliced = json.logs.slice(startIdx, startIdx + 50);
@@ -5706,7 +6006,7 @@ export default function App() {
       try {
         const staticResp = await fetch('./data/system_event_logs.json');
         if (staticResp.ok) {
-          const logs = await staticResp.json();
+          const logs = await parseJsonResponse(staticResp);
           if (Array.isArray(logs)) {
             const searchFiltered = logs.filter((l: any) => l.query || l.category === 'SEARCH');
             const startIdx = page * 50;
@@ -5771,7 +6071,7 @@ export default function App() {
         const authHeaders = await getAuthHeaders();
         const resp = await fetch('/api/logs/feedback', { headers: authHeaders });
         if (resp.ok) {
-          const json = await resp.json();
+          const json = await parseJsonResponse(resp);
           if (json.success && Array.isArray(json.logs)) {
             const startIdx = page * 50;
             const sliced = json.logs.slice(startIdx, startIdx + 50);
@@ -5790,7 +6090,7 @@ export default function App() {
       try {
         const staticResp = await fetch('./data/system_event_logs.json');
         if (staticResp.ok) {
-          const logs = await staticResp.json();
+          const logs = await parseJsonResponse(staticResp);
           if (Array.isArray(logs)) {
             const feedbackFiltered = logs.filter((l: any) => l.issueId || l.category === 'FEEDBACK');
             const startIdx = page * 50;
@@ -6108,7 +6408,7 @@ export default function App() {
         const authHeaders = await getAuthHeaders();
         const resp = await fetch('/api/logs/error', { headers: authHeaders });
         if (resp.ok) {
-          const json = await resp.json();
+          const json = await parseJsonResponse(resp);
           if (json.success && Array.isArray(json.logs)) {
             const startIdx = page * 50;
             const sliced = json.logs.slice(startIdx, startIdx + 50);
@@ -6127,7 +6427,7 @@ export default function App() {
       try {
         const staticResp = await fetch('./data/system_event_logs.json');
         if (staticResp.ok) {
-          const logs = await staticResp.json();
+          const logs = await parseJsonResponse(staticResp);
           if (Array.isArray(logs)) {
             const errorFiltered = logs.filter((l: any) => l.severity || l.category === 'ERROR');
             const startIdx = page * 50;
@@ -6152,37 +6452,40 @@ export default function App() {
     customConfirm(language === 'en' ? "Clear all backend activity logs?" : "모든 백엔드 엔진 로그를 삭제하시겠습니까?", async () => {
       setIsLoadingBackendLogs(true);
       try {
-        // 1. Clear Firestore Logs
-        const snap = await getDocs(collection(db, 'backend_logs'));
-        const chunks = [];
-        for (let i = 0; i < snap.docs.length; i += 500) {
-          chunks.push(snap.docs.slice(i, i + 500));
-        }
-        
-        for (const chunk of chunks) {
-          const batch = writeBatch(db);
-          chunk.forEach(d => batch.delete(d.ref));
-          await batch.commit();
+        try {
+          const snap = await getDocs(collection(db, 'backend_logs'));
+          const chunks = [];
+          for (let i = 0; i < snap.docs.length; i += 500) {
+            chunks.push(snap.docs.slice(i, i + 500));
+          }
+          for (const chunk of chunks) {
+            const batch = writeBatch(db);
+            chunk.forEach(d => batch.delete(d.ref));
+            await batch.commit();
+          }
+        } catch (_) {}
+
+        if (!IS_GITHUB_PAGES) {
+          const authHeaders = await getAuthHeaders();
+          if (!authHeaders.Authorization) {
+            throw new Error(language === 'en' ? 'Admin authorization token is missing.' : '관리자 인증 토큰이 없어 백엔드 로그를 삭제할 수 없습니다.');
+          }
+          const resp = await fetch('/api/logs/clear', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...authHeaders
+            },
+            body: JSON.stringify({ type: 'backend' })
+          });
+          if (!resp.ok) {
+            const errData = await parseJsonResponse(resp).catch(() => ({}));
+            throw new Error(errData.error || `HTTP ${resp.status}`);
+          }
         }
 
-        // 2. Clear Local JSON Log File via API
-        try {
-          const authHeaders = await getAuthHeaders();
-          if (authHeaders.Authorization) {
-            await fetch('/api/logs/clear', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                ...authHeaders
-              },
-              body: JSON.stringify({ type: 'backend' })
-            });
-          }
-        } catch (localErr) {
-          console.warn("Local JSON backend logs clear skipped/failed:", localErr);
-        }
-        
         setBackendLogs([]);
+        fetchLogSummary();
         customAlert(language === 'en' ? "Logs cleared." : "로그가 삭제되었습니다.");
       } catch (e: any) {
         customAlert(`Error: ${e.message}`);
@@ -6374,26 +6677,29 @@ export default function App() {
     if (!isAdmin) return;
     setIsExportingAllLogsZip(true);
     try {
-      const authHeaders = await getAuthHeaders();
-      const resp = await fetch('/api/logs/export-all-zip', { headers: authHeaders });
-      if (resp.ok) {
-        const blob = await resp.blob();
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `winfix_logs_bundle_${new Date().toISOString().split('T')[0]}.zip`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        customAlert(language === 'en' ? "All 6 log files exported as ZIP package!" : "모든 6개 시스템 로그 파일이 ZIP 압축 패키지로 백업되었습니다!");
-        return;
+      if (!IS_GITHUB_PAGES) {
+        try {
+          const authHeaders = await getAuthHeaders();
+          const resp = await fetch('/api/logs/export-all-zip', { headers: authHeaders });
+          const contentType = resp.headers.get('content-type') || '';
+          if (resp.ok && !contentType.includes('text/html')) {
+            const blob = await resp.blob();
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `winfix_logs_bundle_${new Date().toISOString().split('T')[0]}.zip`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            customAlert(language === 'en' ? "All 6 log files exported as ZIP package!" : "모든 6개 시스템 로그 파일이 ZIP 압축 패키지로 백업되었습니다!");
+            return;
+          }
+        } catch (e) {
+          console.warn("Server ZIP export skipped, generating client-side JSZip fallback:", e);
+        }
       }
-    } catch (e) {
-      console.warn("Server ZIP export skipped, generating client-side JSZip fallback:", e);
-    }
 
-    try {
       const zip = new JSZip();
       const dateStr = new Date().toISOString().split('T')[0];
       const folder = zip.folder(`winfix_logs_bundle_${dateStr}`);
@@ -6572,8 +6878,7 @@ export default function App() {
     const path = 'issues';
     
     try {
-      // 1. Identify all "others" style categories from the current counts
-      const officialNames = ['업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증', '보안/백신', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'];
+      // 1. Identify all "others" style categories using full 11 official categories (officialNames)
       const othersVariations = ['기타', '미분류', '기타/미분류', 'Others', 'Uncategorized', 'ETC', 'None', 'undefined'];
       
       let actualOthersCategories = Object.keys(categoryCounts).filter(cat => 
@@ -7009,26 +7314,48 @@ export default function App() {
 
   const fetchAiKnowledge = async () => {
     try {
-      // Free Usage Strategy: Cache AI knowledge for 6 hours to minimize reads
+      // Cache AI knowledge for 6 hours to minimize redundant API calls
       const cached = localStorage.getItem('ai_knowledge_cache');
       const cachedTime = localStorage.getItem('ai_knowledge_cache_time');
+      const cachedUpdatedAt = localStorage.getItem('ai_knowledge_updated_at');
       if (cached && cachedTime && Date.now() - Number(cachedTime) < 1000 * 60 * 60 * 6) {
         setAiOptimizedKnowledge(cached);
-        console.log("Serving AI Knowledge from cache");
+        if (cachedUpdatedAt) {
+          const parsedDate = new Date(cachedUpdatedAt);
+          if (!Number.isNaN(parsedDate.getTime())) setAiOptimizedAt(parsedDate);
+        }
         return;
       }
 
-      const docSnap = await getDoc(doc(db, 'ai_config', 'knowledge'));
-      trackUsage(1, 0);
-      if (docSnap.exists()) {
-        const data = docSnap.data() as any;
-        const text = data.content;
-        setAiOptimizedKnowledge(text);
-        if (data.updatedAt) {
-          setAiOptimizedAt(data.updatedAt instanceof Date ? data.updatedAt : typeof data.updatedAt?.toDate === 'function' ? data.updatedAt.toDate() : new Date(data.updatedAt));
+      if (!IS_GITHUB_PAGES) {
+        const authHeaders = await getAuthHeaders();
+        if (authHeaders.Authorization) {
+          const resp = await fetch('/api/system_config', { headers: authHeaders });
+          if (resp.ok) {
+            const data = await parseJsonResponse(resp).catch(() => ({}));
+            const serverKnowledge = data?.config?.aiOptimizedKnowledge;
+            const serverUpdatedAt = data?.config?.aiOptimizedKnowledgeAt;
+            if (typeof serverKnowledge === 'string' && serverKnowledge.trim()) {
+              setAiOptimizedKnowledge(serverKnowledge);
+              if (serverUpdatedAt) {
+                const parsedDate = new Date(serverUpdatedAt);
+                if (!Number.isNaN(parsedDate.getTime())) setAiOptimizedAt(parsedDate);
+                localStorage.setItem('ai_knowledge_updated_at', serverUpdatedAt);
+              }
+              localStorage.setItem('ai_knowledge_cache', serverKnowledge);
+              localStorage.setItem('ai_knowledge_cache_time', Date.now().toString());
+              return;
+            }
+          }
         }
-        localStorage.setItem('ai_knowledge_cache', text);
-        localStorage.setItem('ai_knowledge_cache_time', Date.now().toString());
+      }
+
+      if (cached) {
+        setAiOptimizedKnowledge(cached);
+        if (cachedUpdatedAt) {
+          const parsedDate = new Date(cachedUpdatedAt);
+          if (!Number.isNaN(parsedDate.getTime())) setAiOptimizedAt(parsedDate);
+        }
       }
     } catch (e) {
       console.warn("Failed to fetch AI knowledge", e);
@@ -7039,42 +7366,65 @@ export default function App() {
     if (!isAdmin) return;
     setIsOptimizingAi(true);
     try {
-      const feedbackSnap = await getDocs(firestoreQuery(collection(db, 'feedback'), where('isSolved', '==', true), limit(30)));
-      const adminLogsSnap = await getDocs(firestoreQuery(collection(db, 'admin_logs'), where('category', '==', 'ISSUE'), limit(30)));
-      
-      let solvedPatterns: any[] = feedbackSnap.docs.map(d => ({ title: d.data().issueTitle, comment: d.data().comment }));
-      const updatePatterns = adminLogsSnap.docs.map(d => {
-        const data = d.data();
-        if (data.changes) {
-          return { details: data.details, changes: data.changes };
-        }
-        return { details: data.details };
-      });
+      let rawFeedback: any[] = [...feedbackLogs];
+      let rawAdminLogs: any[] = [...adminLogs];
 
-      // If no feedback/logs, use current issues as a general knowledge source
+      if (!IS_GITHUB_PAGES) {
+        const authHeaders = await getAuthHeaders();
+        const [fbResp, admResp] = await Promise.all([
+          fetch('/api/logs/feedback', { headers: authHeaders }).catch(() => null),
+          fetch('/api/logs/admin', { headers: authHeaders }).catch(() => null)
+        ]);
+        if (fbResp?.ok) {
+          const fbJson = await parseJsonResponse(fbResp).catch(() => ({}));
+          if (Array.isArray(fbJson.logs) && fbJson.logs.length > 0) {
+            rawFeedback = fbJson.logs;
+          }
+        }
+        if (admResp?.ok) {
+          const admJson = await parseJsonResponse(admResp).catch(() => ({}));
+          if (Array.isArray(admJson.logs) && admJson.logs.length > 0) {
+            rawAdminLogs = admJson.logs;
+          }
+        }
+      }
+
+      let solvedPatterns: any[] = rawFeedback
+        .filter((f: any) => f && (f.isSolved === true || f.rating === 'helpful' || f.helpful === true))
+        .slice(0, 30)
+        .map((f: any) => ({
+          title: f.issueTitle || f.title || f.issueId,
+          comment: f.comment || f.feedback || ''
+        }));
+
+      const updatePatterns = rawAdminLogs
+        .filter((l: any) => l && (l.category === 'ISSUE' || l.targetType === 'issue' || l.action === 'update'))
+        .slice(0, 30)
+        .map((l: any) => (l.changes ? { details: l.details, changes: l.changes } : { details: l.details }));
+
       if (solvedPatterns.length === 0 && updatePatterns.length === 0) {
-        const issuesSnap = await getDocs(firestoreQuery(collection(db, 'issues'), limit(20)));
-        if (issuesSnap.empty) {
+        const pool = await getFullUnfilteredIssuesPool();
+        const sample = (Array.isArray(pool) ? pool : []).slice(0, 20);
+        if (sample.length === 0) {
           customAlert(language === 'en' ? "Insufficient data for optimization. No issues or feedback found." : "데이터가 부족합니다. 등록된 오류나 피드백이 없어 최적화할 수 없습니다.");
-          setIsOptimizingAi(false);
           return;
         }
-        solvedPatterns = issuesSnap.docs.map(d => ({ 
-          title: d.data().title, 
-          code: d.data().code,
-          symptoms: d.data().symptoms,
-          category: d.data().category
+        solvedPatterns = sample.map((item: any) => ({
+          title: item.title,
+          code: item.code,
+          symptoms: (item.symptoms || '').slice(0, 200),
+          category: item.category
         }));
       }
 
       const ai = getAiClient();
       const prompt = `You are an AI Expert for Windows. Analyze these actual resolution patterns and create 7 concise, high-level troubleshooting "Knowledge Insights" that will help an AI diagnose issues better.
-      Solved User Feedback: ${JSON.stringify(solvedPatterns)}
+      Solved User Feedback & Patterns: ${JSON.stringify(solvedPatterns)}
       Admin Corrections: ${JSON.stringify(updatePatterns)}
       Format: A numbered list in ${language === 'en' ? 'English' : 'Korean'}.`;
 
       let text = "";
-      let retries = 3;
+      const retries = 3;
       for (let i = 0; i < retries; i++) {
         try {
           const response = await callAiWithFallback(ai, prompt);
@@ -7091,18 +7441,31 @@ export default function App() {
 
       if (!text) throw new Error("No response from AI");
 
-      await setDoc(doc(db, 'ai_config', 'knowledge'), {
-        content: text,
-        updatedAt: new Date(),
-        optimizedBy: user?.email || adminSessionEmail || 'admin',
-        dataPoints: solvedPatterns.length + updatePatterns.length
-      });
+      const nowIso = new Date().toISOString();
+      try {
+        localStorage.setItem('ai_knowledge_cache', text);
+        localStorage.setItem('ai_knowledge_cache_time', Date.now().toString());
+        localStorage.setItem('ai_knowledge_updated_at', nowIso);
+      } catch (_) {}
+
+      if (!IS_GITHUB_PAGES) {
+        const authHeaders = await getAuthHeaders();
+        await fetch('/api/system_config/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders },
+          body: JSON.stringify({
+            aiOptimizedKnowledge: text,
+            aiOptimizedKnowledgeAt: nowIso,
+            aiOptimizedBy: user?.email || adminSessionEmail || 'admin',
+            aiOptimizedDataPoints: solvedPatterns.length + updatePatterns.length
+          })
+        }).catch((srvErr) => console.warn("Failed to persist AI knowledge to server config:", srvErr));
+      }
 
       setAiOptimizedKnowledge(text);
-      setAiOptimizedAt(new Date());
+      setAiOptimizedAt(new Date(nowIso));
       await logAdminAction('system', 'ai_opt', 'AI 지식 베이스 최적화 완료', 'success', 'AI');
-      
-      // Clear results message first if any, then show success
+
       setSyncResult(language === 'en' ? "AI Optimization successful!" : "AI 엔진 최적화 성공!");
       customAlert(language === 'en' ? "AI Engine optimized with latest patterns!" : "AI 엔진이 최신 해결 패턴으로 최적화되었습니다.");
       setTimeout(() => setSyncResult(null), 5000);
@@ -7115,20 +7478,36 @@ export default function App() {
   };
 
   useEffect(() => {
-    const savedPasskey = localStorage.getItem('winfix_admin_passkey_active') === 'true';
-    const savedToken = localStorage.getItem('winfix_admin_token') || '';
-    const savedEmail = localStorage.getItem('winfix_admin_email') || 'ahbiyoutwinfix@gmail.com';
+    const readStoredAdminKey = (key: string): string => {
+      try {
+        return localStorage.getItem(key) || sessionStorage.getItem(key) || '';
+      } catch {
+        return '';
+      }
+    };
+    const clearStoredAdminKeys = () => {
+      try {
+        localStorage.removeItem('winfix_admin_passkey_active');
+        localStorage.removeItem('winfix_admin_token');
+        localStorage.removeItem('winfix_admin_email');
+        sessionStorage.removeItem('winfix_admin_passkey_active');
+        sessionStorage.removeItem('winfix_admin_token');
+        sessionStorage.removeItem('winfix_admin_email');
+      } catch (_) {}
+    };
+
+    const savedPasskey = readStoredAdminKey('winfix_admin_passkey_active') === 'true';
+    const savedToken = readStoredAdminKey('winfix_admin_token');
+    const savedEmail = readStoredAdminKey('winfix_admin_email') || 'ahbiyoutwinfix@gmail.com';
     const hasUsableToken = Boolean(savedToken && savedToken !== 'local-admin-token');
 
     if (savedPasskey && !IS_GITHUB_PAGES && !hasUsableToken) {
-      localStorage.removeItem('winfix_admin_passkey_active');
-      localStorage.removeItem('winfix_admin_token');
-      localStorage.removeItem('winfix_admin_email');
+      clearStoredAdminKeys();
     }
 
     // Check if general user session is active
     try {
-      const savedUserSession = localStorage.getItem('winfix_user_session');
+      const savedUserSession = localStorage.getItem('winfix_user_session') || sessionStorage.getItem('winfix_user_session');
       if (savedUserSession) {
         const parsed = JSON.parse(savedUserSession);
         if (parsed && parsed.email) {
@@ -7137,7 +7516,7 @@ export default function App() {
       }
     } catch (_) {}
 
-    const hasPasskeyAdmin = localStorage.getItem('winfix_admin_passkey_active') === 'true' && (IS_GITHUB_PAGES || hasUsableToken);
+    const hasPasskeyAdmin = readStoredAdminKey('winfix_admin_passkey_active') === 'true' && (IS_GITHUB_PAGES || hasUsableToken);
     setIsAdmin(hasPasskeyAdmin);
     if (hasPasskeyAdmin) {
       setAdminSessionEmail(savedEmail);
@@ -7145,19 +7524,25 @@ export default function App() {
         fetch('/api/admin/session', { headers: { Authorization: `Bearer ${savedToken}` } })
           .then((res) => {
             if (res.status === 401 || res.status === 403) {
-              localStorage.removeItem('winfix_admin_passkey_active');
-              localStorage.removeItem('winfix_admin_token');
-              localStorage.removeItem('winfix_admin_email');
+              clearStoredAdminKeys();
               setIsAdmin(false);
               setAdminSessionEmail('');
+            } else if (res.ok) {
+              fetchCloudApiKeyConfig();
+              fetchAiKnowledge();
             }
           })
-          .catch(() => {});
+          .catch(() => {
+            fetchAiKnowledge();
+          });
+      } else {
+        fetchCloudApiKeyConfig();
+        fetchAiKnowledge();
       }
-      fetchCloudApiKeyConfig();
+    } else {
+      fetchAiKnowledge();
     }
-    fetchAiKnowledge();
-  }, [activeTab, language]);
+  }, [activeTab]);
 
   // Real-Time GitHub Releases Auto-Update Check on App Launch
   useEffect(() => {
@@ -7732,7 +8117,7 @@ export default function App() {
           body: JSON.stringify({ passkey: pk })
         });
         if (resp.ok) {
-          const result = await resp.json();
+          const result = await parseJsonResponse(resp).catch(() => ({}));
           if (result.success) {
             isVerified = true;
             token = result.token || token;
@@ -7792,6 +8177,10 @@ export default function App() {
       localStorage.removeItem('winfix_admin_token');
       localStorage.removeItem('winfix_admin_email');
       localStorage.removeItem('winfix_user_session');
+      try {
+        sessionStorage.removeItem('winfix_admin_passkey_active');
+        sessionStorage.removeItem('winfix_admin_token');
+      } catch (_) {}
       setIsAdmin(false);
       setUser(null);
       setAdminSessionEmail('');
@@ -8732,7 +9121,7 @@ export default function App() {
         throw new Error('GitHub 인증 실패 (401/403): PAT 권한(repo)을 확인해 주세요.');
       }
       if (getRes.ok) {
-        const fileInfo = await getRes.json();
+        const fileInfo = await parseJsonResponse(getRes);
         fileSha = fileInfo.sha;
       }
 
@@ -8762,7 +9151,7 @@ export default function App() {
         throw new Error(`GitHub 커밋 실패 (${putRes.status}): ${errText || putRes.statusText}`);
       }
 
-      const putData = await putRes.json();
+      const putData = await parseJsonResponse(putRes);
       if (deployPages) {
         try {
           await fetch(`https://api.github.com/repos/${targetRepo}/actions/workflows/deploy-pages.yml/dispatches`, {
@@ -10112,7 +10501,7 @@ export default function App() {
     try {
       const resp = await fetch(`./data/issues.json?t=${Date.now()}`);
       if (resp.ok) {
-        const parsed = await resp.json();
+        const parsed = await parseJsonResponse(resp);
         const list = Array.isArray(parsed) ? parsed : (parsed.issues || []);
         if (list.length > 0) return list;
       }
@@ -10123,7 +10512,7 @@ export default function App() {
       const { repo: targetRepo, branch: targetBranch } = getEffectiveGithubRepoAndBranch();
       const cdnResp = await fetch(`https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/data/issues.json?t=${Date.now()}`, { cache: 'no-cache' });
       if (cdnResp.ok) {
-        const cdnParsed = await cdnResp.json();
+        const cdnParsed = await parseJsonResponse(cdnResp);
         const list = Array.isArray(cdnParsed) ? cdnParsed : (cdnParsed.issues || []);
         if (list.length > 0) return list;
       }
@@ -11563,39 +11952,34 @@ export default function App() {
   };
 
   const checkAndTriggerAutoSync = async () => {
-    console.log("checkAndTriggerAutoSync called");
     if (!isAdmin) return;
-    
-    const path = 'system_config/status';
     try {
-      console.log("Checking system_config/status...");
-      const configDoc = await getDoc(doc(db, 'system_config', 'status'));
       let lastSync: Date | null = null;
-      
-      if (configDoc.exists()) {
-        const data = configDoc.data();
-        if (data.lastSyncAt) {
-          lastSync = new Date(data.lastSyncAt);
-          setLastSyncAt(lastSync);
+      const storedSyncAt = localStorage.getItem('winfix_sync_last_at');
+      if (storedSyncAt) {
+        const parsed = new Date(storedSyncAt);
+        if (!Number.isNaN(parsed.getTime())) {
+          lastSync = parsed;
+          setLastSyncAt(parsed);
         }
       }
 
+      if (!collectorOptions.enabled) return;
+
       const now = new Date();
       const kstHour = (now.getUTCHours() + 9) % 24;
-      
-      if (kstHour % 2 === 0) {
-        const startOfHour = new Date(now);
-        startOfHour.setMinutes(0, 0, 0);
-        
-        if (!lastSync || lastSync < startOfHour) {
-          console.log(`Auto-sync triggered: KST ${kstHour}시 정시 동기화 실행 (2시간 간격)`);
+      if (kstHour % 3 === 0) {
+        const startOfWindow = new Date(now);
+        startOfWindow.setMinutes(0, 0, 0);
+        if (!lastSync || lastSync < startOfWindow) {
+          localStorage.setItem('winfix_sync_last_at', now.toISOString());
           handleTriggerAiSearch(true).catch(e => console.info("Auto-sync standby:", e.message));
         }
       }
     } catch (err: any) {
-      const isQuotaError = err.message?.includes('Quota exceeded') || 
-                          err.message?.includes('429') || 
-                          err.message?.includes('Resource has been exhausted');
+      const isQuotaError = err.message?.includes('Quota exceeded') ||
+        err.message?.includes('429') ||
+        err.message?.includes('Resource has been exhausted');
       if (isQuotaError) {
         console.warn("Auto-sync skipped due to quota.");
         return;
@@ -11745,7 +12129,7 @@ export default function App() {
       });
 
       if (diagResp.ok) {
-        const diagData = await diagResp.json();
+        const diagData = await parseJsonResponse(diagResp).catch(() => null);
         if (diagData && diagData.text) {
           try {
             parsedResult = parseAiJson(diagData.text);
@@ -16268,7 +16652,7 @@ export default function App() {
                                 type="text"
                                 value={collectorOptions.scheduleCron}
                                 onChange={(e) => updateCollectorOptions(prev => ({ ...prev, scheduleCron: e.target.value }))}
-                                placeholder="예: 0 */6 * * *"
+                                placeholder="예: 17 */3 * * *"
                                 className="w-full text-xs font-mono px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-slate-100 focus:ring-1 focus:ring-indigo-500"
                               />
                             </div>
@@ -16673,19 +17057,41 @@ export default function App() {
                       </div>
                     )}
 
+                    {githubTestResult && (
+                      <div className={`p-3 rounded-xl border text-xs font-medium flex items-center gap-2 ${
+                        githubTestResult.type === 'error'
+                          ? 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
+                          : 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                      }`}>
+                        {githubTestResult.type === 'error' ? <AlertCircle className="w-4 h-4 shrink-0" /> : <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />}
+                        <span>{githubTestResult.message}</span>
+                      </div>
+                    )}
+
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                       <p className="text-[11px] text-slate-500">
                         💡 원격 워크플로 실행이나 비공개(Private) 저장소 접근 시에만 PAT(`repo` 또는 `workflow` 권한)이 필요합니다.
                       </p>
-                      <button
-                        type="button"
-                        onClick={saveGithubConfig}
-                        disabled={isSavingGithubConfig}
-                        className="py-2 px-4 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 self-end sm:self-auto shrink-0 cursor-pointer"
-                      >
-                        {isSavingGithubConfig ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-                        <span>{language === 'en' ? 'Save Settings' : '연동 설정 저장'}</span>
-                      </button>
+                      <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                        <button
+                          type="button"
+                          onClick={testGithubConnection}
+                          disabled={isTestingGithubConn}
+                          className="py-2 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          {isTestingGithubConn ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
+                          <span>{language === 'en' ? 'Test Connection' : 'PAT 권한 검증'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={saveGithubConfig}
+                          disabled={isSavingGithubConfig}
+                          className="py-2 px-4 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          {isSavingGithubConfig ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                          <span>{language === 'en' ? 'Save Settings' : '연동 설정 저장'}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
 
@@ -16804,8 +17210,8 @@ export default function App() {
                       </h2>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
                         {language === 'en'
-                          ? `Live Discovery · 404 Circuit Breaker (24h TTL) · 10 Free/Keyless Tiers · Last sync: ${resilienceStatus?.registry.lastDiscoveryAt ? formatKSTDateTime(resilienceStatus.registry.lastDiscoveryAt) : 'Standby'}`
-                          : `실시간 모델 탐색 · 404 서킷 브레이커(24시간 격리) · 10대 무료/키리스 프로바이더 · 최근 탐색: ${resilienceStatus?.registry.lastDiscoveryAt ? formatKSTDateTime(resilienceStatus.registry.lastDiscoveryAt) : '대기중'}`}
+                          ? `6h Keyless Discovery & Rotation · Korean JSON Benchmark · Last rotation: ${resilienceStatus?.registry.lastRotationAt ? formatKSTDateTime(resilienceStatus.registry.lastRotationAt) : 'Pending'}`
+                          : `6시간 주기 무키 모델 자동 수집·교체 · 한국어 JSON 벤치마크 · 최근 교체: ${resilienceStatus?.registry.lastRotationAt ? formatKSTDateTime(resilienceStatus.registry.lastRotationAt) : '대기중'}`}
                       </p>
                     </div>
                   </div>
@@ -16823,11 +17229,20 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleDiscoverLiveModels}
-                      disabled={isDiscoveringModels}
+                      disabled={isDiscoveringModels || isRotatingModels}
+                      className="px-3 py-2 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 disabled:opacity-50 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      {isDiscoveringModels ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
+                      <span>{language === 'en' ? 'Discover Catalogs' : '카탈로그 탐색'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleRotateModelsNow}
+                      disabled={isRotatingModels || isDiscoveringModels}
                       className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      {isDiscoveringModels ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
-                      <span>{language === 'en' ? 'Discover Live Models' : '실시간 모델 탐색'}</span>
+                      {isRotatingModels ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
+                      <span>{language === 'en' ? 'Collect & Rotate Now' : '무키 수집·벤치마크 교체'}</span>
                     </button>
                     <button
                       type="button"
@@ -16836,7 +17251,7 @@ export default function App() {
                       className="px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 disabled:opacity-50 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {isPushingRegistry ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
-                      <span>{language === 'en' ? 'Sync Registry to GitHub' : 'GitOps 레지스트리 커밋'}</span>
+                      <span>{language === 'en' ? 'Sync Registry' : 'GitOps 레지스트리 커밋'}</span>
                     </button>
                   </div>
                 </div>
@@ -16844,51 +17259,58 @@ export default function App() {
                 {/* 4 KPI Summary Tiles */}
                 {(() => {
                   const reg = resilienceStatus?.registry;
-                  const activePrimary = reg?.geminiModels.find((m) => m.enabled)?.id || 'gemini-4-hydrogen';
+                  const activePrimary = reg?.activePrimaryModel || reg?.geminiModels.find((m) => m.enabled)?.id || 'gemini-4-hydrogen';
+                  const activeProvider = reg?.activePrimaryProvider || reg?.providerOrder?.[0] || 'gemini';
                   const openBreakerCount = reg ? Object.keys(reg.circuitBreakers || {}).length : 0;
                   const configuredCount = resilienceStatus?.readiness
                     ? Object.values(resilienceStatus.readiness).filter((r: any) => Boolean(r?.configured)).length
                     : 0;
                   const totalReqs = reg?.telemetry?.totalRequests || 0;
                   const failoverSaves = reg?.telemetry?.failoverSaves || 0;
+                  const benchmarkCount = reg?.modelBenchmarks ? Object.keys(reg.modelBenchmarks).length : 0;
+                  const autoRotateOn = reg?.autoRotateEnabled !== false;
 
                   return (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          {language === 'en' ? 'Primary Gemini Model' : '현재 1순위 Gemini 모델'}
+                          {language === 'en' ? 'Active Primary Model' : '현재 대표 AI 모델'}
                         </div>
                         <div className="mt-1.5 font-mono text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                          {activePrimary}
+                          {activeProvider} · {activePrimary}
                         </div>
                         <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                          {language === 'en' ? `Policy: ${reg?.routingPolicy || 'quota-split'}` : `라우팅 정책: ${reg?.routingPolicy === 'gemini-first' ? 'Gemini 우선' : '할당량 분산'}`}
+                          {reg?.routingPolicy === 'keyless-auto'
+                            ? '정책: 무키 자동교체 우선 (Keyless-Auto)'
+                            : reg?.routingPolicy === 'gemini-first'
+                              ? '정책: Gemini 우선 폴백'
+                              : '정책: 할당량 지능 분산 (Quota-Split)'}
                         </div>
                       </div>
 
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          {language === 'en' ? '404 Circuit Breakers' : '404 서킷 브레이커 격리'}
+                          {language === 'en' ? '6h Auto-Rotation & Breakers' : '6시간 자동교체 & 격리'}
                         </div>
-                        <div className={`mt-1.5 font-mono text-lg font-bold tabular-nums ${openBreakerCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                          {openBreakerCount} {language === 'en' ? 'Open' : '건 격리중'}
+                        <div className={`mt-1.5 font-mono text-base font-bold tabular-nums ${autoRotateOn ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                          {autoRotateOn ? `AUTO ${reg?.rotationIntervalHours || 6}H ON` : 'AUTO PAUSED'} · {openBreakerCount} 격리
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                          {language === 'en' ? `24h TTL · Lifetime trips: ${reg?.telemetry?.circuitTrips404 || 0}` : `24시간 자동 복구 · 누적 감지: ${reg?.telemetry?.circuitTrips404 || 0}회`}
+                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums truncate">
+                          {reg?.nextRotationAt
+                            ? `다음 예정: ${formatKSTDateTime(reg.nextRotationAt)}`
+                            : `벤치마크 기록 ${benchmarkCount}개 · 누적 404: ${reg?.telemetry?.circuitTrips404 || 0}회`}
                         </div>
                       </div>
 
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          {language === 'en' ? 'Server Free Providers' : '서버 무료 AI 프로바이더'}
+                          {language === 'en' ? 'Server Free & Keyless Pool' : '서버 무료 · 키리스 프로바이더'}
                         </div>
-                        <div className="mt-1.5 font-mono text-lg font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-                          {configuredCount} / {Object.keys(resilienceStatus?.readiness || {}).length || 11} Ready
+                        <div className="mt-1.5 font-mono text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                          {configuredCount} / {Object.keys(resilienceStatus?.readiness || {}).length || 13} Ready
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                          {language === 'en'
-                            ? `OpenRouter :free: ${reg?.openrouterFreeModels?.length || 4} · Keyless: ${reg?.keylessFallbackEnabled !== false ? 'ON (2x)' : 'OFF'}`
-                            : `OpenRouter :free ${reg?.openrouterFreeModels?.length || 4}종 · 키리스 ${reg?.keylessFallbackEnabled !== false ? 'ON (OVH·Poll)' : 'OFF'}`}
+                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums truncate">
+                          {`키리스 ${reg?.keylessFallbackEnabled !== false ? 'ON (Poll·OVH·Duck)' : 'OFF'} · 커스텀 ${(reg?.customKeylessEndpoints || []).filter((e) => e.enabled).length}종`}
                         </div>
                       </div>
 
@@ -16896,7 +17318,7 @@ export default function App() {
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           {language === 'en' ? 'Requests & Failover Saves' : '라우팅 처리 및 페일오버 방어'}
                         </div>
-                        <div className="mt-1.5 font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
+                        <div className="mt-1.5 font-mono text-base font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
                           {totalReqs} Reqs · {failoverSaves} Saves
                         </div>
                         <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 truncate font-mono">
@@ -17135,6 +17557,170 @@ export default function App() {
                         </div>
                       )}
                     </div>
+
+                    {/* Benchmark Scoreboard & 6h Auto-Rotation History */}
+                    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+                      <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-800/30">
+                        <div>
+                          <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
+                            {language === 'en' ? 'Korean Windows JSON Benchmark & 6h Auto-Rotation' : '한국어 Windows JSON 품질 벤치마크 및 6시간 자동 교체 스코어보드'}
+                          </h4>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                            JSON 구문 유효성(40점) + 필수 스키마 필드(25점) + 한국어 무결성(20점) + 응답속도(15점) 기준으로 상위 무키·무료 모델을 자동 승격합니다.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {[
+                            { id: 'all' as const, label: '전체' },
+                            { id: 'keyless' as const, label: '무키(Keyless)' },
+                            { id: 'verified' as const, label: '검증 통과' },
+                            { id: 'quarantined' as const, label: '격리됨' }
+                          ].map((f) => (
+                            <button
+                              key={f.id}
+                              type="button"
+                              onClick={() => setBenchmarkFilter(f.id)}
+                              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer ${
+                                benchmarkFilter === f.id
+                                  ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+                                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                              }`}
+                            >
+                              {f.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {(() => {
+                        const rawRecords = Object.values(resilienceStatus?.registry.modelBenchmarks || {}) as ResilienceBenchmarkRecord[];
+                        const filteredRecords = rawRecords
+                          .filter((r) => {
+                            if (benchmarkFilter === 'keyless') return r.isKeyless;
+                            if (benchmarkFilter === 'verified') return r.status === 'verified';
+                            if (benchmarkFilter === 'quarantined') return r.status === 'quarantined';
+                            return true;
+                          })
+                          .sort((a, b) => (b.koreanJsonScore - a.koreanJsonScore) || (a.latencyMs - b.latencyMs));
+
+                        if (filteredRecords.length === 0) {
+                          return (
+                            <div className="p-6 text-center space-y-2">
+                              <p className="text-xs text-slate-500 dark:text-slate-400">
+                                아직 벤치마크 이력이 없거나 선택한 필터 조건과 일치하는 모델이 없습니다. 상단 <span className="font-semibold text-indigo-600 dark:text-indigo-400">[무키 수집·벤치마크 교체]</span> 버튼을 실행하세요.
+                              </p>
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse text-xs">
+                              <thead>
+                                <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/40 dark:bg-slate-900">
+                                  <th className="py-2.5 px-4">프로바이더 · 모델</th>
+                                  <th className="py-2.5 px-3">인증</th>
+                                  <th className="py-2.5 px-3 text-right">점수</th>
+                                  <th className="py-2.5 px-3 text-right">응답속도</th>
+                                  <th className="py-2.5 px-3 text-right">JSON 통과</th>
+                                  <th className="py-2.5 px-3">상태</th>
+                                  <th className="py-2.5 px-4 text-right">조치</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                                {filteredRecords.map((rec) => {
+                                  const isPrimary = resilienceStatus?.registry.activePrimaryModel === rec.modelId && resilienceStatus?.registry.activePrimaryProvider === rec.provider;
+                                  const isCustom = rec.provider.startsWith('custom:');
+                                  return (
+                                    <tr key={rec.key} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                                      <td className="py-2.5 px-4 font-mono">
+                                        <div className="font-semibold text-slate-900 dark:text-slate-100">
+                                          {rec.provider} · {rec.modelId}
+                                          {isPrimary && <span className="ml-1.5 text-[10px] font-sans text-indigo-600 dark:text-indigo-400">· PRIMARY</span>}
+                                        </div>
+                                        {rec.lastError && (
+                                          <div className="text-[10px] font-sans text-rose-600 dark:text-rose-400 truncate max-w-xs">
+                                            {rec.lastError}
+                                          </div>
+                                        )}
+                                      </td>
+                                      <td className="py-2.5 px-3 text-[11px]">
+                                        <span className={rec.isKeyless ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : 'text-slate-500 dark:text-slate-400'}>
+                                          {rec.isKeyless ? 'Keyless' : 'Free Key'}
+                                        </span>
+                                      </td>
+                                      <td className="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">
+                                        {rec.koreanJsonScore}/100
+                                      </td>
+                                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                                        {rec.latencyMs}ms
+                                      </td>
+                                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                                        {rec.jsonPassRate}%
+                                      </td>
+                                      <td className="py-2.5 px-3 text-[11px] font-semibold">
+                                        <span className={
+                                          rec.status === 'verified'
+                                            ? 'text-emerald-600 dark:text-emerald-400'
+                                            : rec.status === 'quarantined'
+                                              ? 'text-rose-600 dark:text-rose-400'
+                                              : 'text-amber-600 dark:text-amber-400'
+                                        }>
+                                          {rec.status === 'verified' ? '정상 검증' : rec.status === 'quarantined' ? '격리됨' : '주의'}
+                                        </span>
+                                      </td>
+                                      <td className="py-2.5 px-4 text-right whitespace-nowrap">
+                                        {!isCustom && !isPrimary && (
+                                          <button
+                                            type="button"
+                                            disabled={Boolean(promotingModelKey) || IS_GITHUB_PAGES}
+                                            onClick={() => handlePromoteBenchmarkedModel(rec.provider, rec.modelId)}
+                                            className="px-2 py-1 rounded border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-[11px] font-semibold cursor-pointer disabled:opacity-40"
+                                          >
+                                            {promotingModelKey === `${rec.provider}:${rec.modelId}` ? '승격 중...' : '주력 승격'}
+                                          </button>
+                                        )}
+                                        {rec.status === 'quarantined' && (
+                                          <button
+                                            type="button"
+                                            onClick={() => handleResetCircuitBreaker(rec.key)}
+                                            className="ml-1.5 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-semibold cursor-pointer"
+                                          >
+                                            격리 해제
+                                          </button>
+                                        )}
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        );
+                      })()}
+
+                      {/* Recent Rotation History */}
+                      {(resilienceStatus?.registry.rotationHistory || []).length > 0 && (
+                        <div className="border-t border-slate-200 dark:border-slate-800 p-4 bg-slate-50/40 dark:bg-slate-900/60 space-y-2">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            최근 6시간 자동·수동 모델 교체 이력 (Rotation Audit)
+                          </div>
+                          <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
+                            {(resilienceStatus?.registry.rotationHistory || []).slice(0, 6).map((rot) => (
+                              <div key={rot.id} className="px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
+                                <div className="font-mono text-slate-800 dark:text-slate-200 truncate">
+                                  <span className="text-indigo-600 dark:text-indigo-400 font-semibold">[{rot.trigger}]</span>{' '}
+                                  {rot.provider}:{rot.toModel} · {rot.score}/100 ({rot.latencyMs}ms)
+                                </div>
+                                <div className="font-mono text-slate-400 dark:text-slate-500 tabular-nums shrink-0">
+                                  {formatKSTDateTime(rot.rotatedAt)}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
 
@@ -17142,19 +17728,25 @@ export default function App() {
                 {aiHubTab === 'routing' && resilienceStatus && (
                   <div className="space-y-5">
                     {/* Workload Routing Policy Selector */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                       {[
                         {
                           id: 'quota-split' as const,
-                          titleKo: '워크로드 지능 분산 (Quota-Split · 권장)',
+                          titleKo: '할당량 지능 분산 (Quota-Split · 권장)',
                           titleEn: 'Workload Quota-Split (Recommended)',
-                          descKo: '단문 진단·재분류는 Groq/Mistral 무료 티어로 즉시 분산하고, 웹 검색 그라운딩과 심층 분석에만 Gemini 할당량을 집중 보존합니다.'
+                          descKo: '단문 진단·재분류는 Groq/Mistral로 분산하고 웹 검색·심층 분석에는 Gemini 할당량을 보존하며, 소진 시 무키 모델로 폴백합니다.'
                         },
                         {
                           id: 'gemini-first' as const,
                           titleKo: 'Gemini 우선 순차 폴백 (Gemini-First)',
                           titleEn: 'Gemini-First Waterfall',
-                          descKo: '모든 요청을 Gemini 체인으로 먼저 시도하고, 429 할당량 소진 또는 404 장애 시에만 하위 무료 프로바이더로 우회합니다.'
+                          descKo: '모든 요청을 Gemini 체인으로 먼저 시도하고, 429 할당량 소진 또는 404 장애 시에만 하위 무료·무키 프로바이더로 우회합니다.'
+                        },
+                        {
+                          id: 'keyless-auto' as const,
+                          titleKo: '무키 자동 교체 우선 (Keyless-Auto)',
+                          titleEn: 'Keyless Auto-Rotation Primary',
+                          descKo: '6시간마다 벤치마크 검증된 무가입·무키 AI(Pollinations · OVH · Duck.ai · 커스텀)를 1순위로 사용하고 실패 시에만 키 기반으로 전환합니다.'
                         }
                       ].map((pol) => {
                         const selected = resilienceStatus.registry.routingPolicy === pol.id;
@@ -17188,50 +17780,183 @@ export default function App() {
                       })}
                     </div>
 
-                    {/* Keyless Last-Resort Safety & Privacy Guard */}
+                    {/* Keyless Pool + 6-Hour Auto-Rotation Guards */}
                     {(() => {
                       const keylessEnabled = resilienceStatus.registry.keylessFallbackEnabled !== false;
-                      const keylessCount = resilienceStatus.registry.telemetry?.keylessRequests ?? ((resilienceStatus.registry.telemetry?.perProviderUsage?.pollinations || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.ovh || 0));
+                      const autoRotateOn = resilienceStatus.registry.autoRotateEnabled !== false;
+                      const keylessCount = resilienceStatus.registry.telemetry?.keylessRequests ?? ((resilienceStatus.registry.telemetry?.perProviderUsage?.pollinations || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.ovh || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.duckai || 0));
                       return (
-                        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                           <div className="space-y-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 text-xs">
                               <span className="font-bold text-slate-900 dark:text-slate-100">
                                 {language === 'en'
-                                  ? 'Keyless Last-Resort Fallback (OVHcloud · Pollinations · Zero-Signup)'
-                                  : '무가입·무키 2중 최후 폴백 계층 (OVHcloud 익명 · Pollinations.ai)'}
+                                  ? 'Keyless 3-Source Pool & 6h Benchmark Rotation'
+                                  : '무가입·무키 3중 AI 계층 & 6시간 주기 자동 벤치마크 교체'}
                               </span>
                               <span className={`font-mono text-[11px] font-bold ${keylessEnabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
-                                · {keylessEnabled ? 'ENABLED (Last-Resort Only)' : 'DISABLED'}
+                                · Keyless {keylessEnabled ? 'ON' : 'OFF'}
+                              </span>
+                              <span className={`font-mono text-[11px] font-bold ${autoRotateOn ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500'}`}>
+                                · 6h Auto-Rotate {autoRotateOn ? 'ON' : 'OFF'}
                               </span>
                             </div>
                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                              {language === 'en'
-                                ? 'Executed only when Gemini and all configured API keys are unset or exhausted. Outbound prompts automatically mask API keys/Bearer tokens.'
-                                : 'Gemini 및 등록된 모든 무료 API 키(Groq · Mistral · NVIDIA · Cohere · OpenRouter · Cloudflare · HF)가 미설정되었거나 소진된 경우에만 마지막으로 호출됩니다. 전송 전 키·토큰 문자열은 자동 마스킹됩니다.'}
+                              백엔드 스케줄러(매 6시간)와 GitHub Actions가 Pollinations · OVHcloud · Duck.ai 및 커스텀 엔드포인트를 자동 수집·벤치마크해 상위 모델을 승격하고 장애 모델을 격리합니다. 전송 전 API 키 문자열은 자동 마스킹됩니다.
                             </p>
                             <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-                              Endpoints: Kepler OVH Anonymous + Pollinations (private=true) · Keyless Calls: {keylessCount}
+                              Endpoints: Pollinations + OVH Kepler + Duck.ai + Custom HTTPS · Keyless Calls: {keylessCount}
                             </div>
                           </div>
 
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked={keylessEnabled}
-                            disabled={isSavingResilience}
-                            onClick={handleToggleKeylessFallback}
-                            className={`px-3.5 py-2.5 min-h-[40px] rounded-lg border text-xs font-semibold flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:opacity-50 ${
-                              keylessEnabled
-                                ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50'
-                                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                            }`}
-                          >
-                            <span>{keylessEnabled ? '키리스 최후 폴백 ON' : '키리스 최후 폴백 OFF'}</span>
-                          </button>
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={autoRotateOn}
+                              disabled={isSavingResilience}
+                              onClick={handleToggleAutoRotate}
+                              className={`px-3 py-2 rounded-lg border text-xs font-semibold whitespace-nowrap cursor-pointer disabled:opacity-50 ${
+                                autoRotateOn
+                                  ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300'
+                                  : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400'
+                              }`}
+                            >
+                              {autoRotateOn ? '6시간 자동교체 ON' : '6시간 자동교체 OFF'}
+                            </button>
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={keylessEnabled}
+                              disabled={isSavingResilience}
+                              onClick={handleToggleKeylessFallback}
+                              className={`px-3 py-2 rounded-lg border text-xs font-semibold whitespace-nowrap cursor-pointer disabled:opacity-50 ${
+                                keylessEnabled
+                                  ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                                  : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+                              }`}
+                            >
+                              {keylessEnabled ? '키리스 풀 ON' : '키리스 풀 OFF'}
+                            </button>
+                          </div>
                         </div>
                       );
                     })()}
+
+                    {/* Custom Public HTTPS Keyless OpenAI-Compatible Endpoints Manager */}
+                    <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                            사용자 추가 공개 키리스 OpenAI 호환 엔드포인트 (공인 HTTPS 전용 · SSRF 차단)
+                          </h4>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            무키 OpenAI 호환 엔드포인트(<code className="font-mono">/v1/chat/completions</code>)를 추가하면 6시간 자동 탐색·벤치마크·교체 대상에 함께 포함됩니다.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
+                        <input
+                          type="text"
+                          value={customEpForm.name}
+                          onChange={(e) => setCustomEpForm((p) => ({ ...p, name: e.target.value }))}
+                          placeholder="표시 이름 (예: Public-Proxy)"
+                          className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100"
+                        />
+                        <input
+                          type="url"
+                          value={customEpForm.baseUrl}
+                          onChange={(e) => setCustomEpForm((p) => ({ ...p, baseUrl: e.target.value }))}
+                          placeholder="Base URL (https://.../v1)"
+                          className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 dark:text-slate-100"
+                        />
+                        <input
+                          type="text"
+                          value={customEpForm.defaultModel}
+                          onChange={(e) => setCustomEpForm((p) => ({ ...p, defaultModel: e.target.value }))}
+                          placeholder="기본 모델 ID (예: gpt-4o-mini)"
+                          className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 dark:text-slate-100"
+                        />
+                        <div className="flex gap-2">
+                          <input
+                            type="url"
+                            value={customEpForm.modelsUrl}
+                            onChange={(e) => setCustomEpForm((p) => ({ ...p, modelsUrl: e.target.value }))}
+                            placeholder="Models URL (선택)"
+                            className="flex-1 min-w-0 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-slate-900 dark:text-slate-100"
+                          />
+                          <button
+                            type="button"
+                            disabled={IS_GITHUB_PAGES || isMutatingCustomEp === 'add' || !customEpForm.name.trim() || !customEpForm.baseUrl.trim() || !customEpForm.defaultModel.trim()}
+                            onClick={() => handleCustomKeylessAction({
+                              action: 'add',
+                              name: customEpForm.name,
+                              baseUrl: customEpForm.baseUrl,
+                              modelsUrl: customEpForm.modelsUrl || undefined,
+                              defaultModel: customEpForm.defaultModel
+                            })}
+                            className="px-3 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold whitespace-nowrap cursor-pointer disabled:opacity-40"
+                          >
+                            {isMutatingCustomEp === 'add' ? '추가중...' : '추가'}
+                          </button>
+                        </div>
+                      </div>
+
+                      {(resilienceStatus.registry.customKeylessEndpoints || []).length > 0 && (
+                        <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+                          {(resilienceStatus.registry.customKeylessEndpoints || []).map((ep) => (
+                            <div key={ep.id} className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                              <div className="min-w-0 space-y-0.5">
+                                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                  <span className="font-bold text-slate-900 dark:text-slate-100">{ep.name}</span>
+                                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">· {ep.defaultModel}</span>
+                                  {typeof ep.lastScore === 'number' && (
+                                    <span className="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums">
+                                      · {ep.lastScore}/100 ({ep.lastLatencyMs || 0}ms)
+                                    </span>
+                                  )}
+                                  {ep.lastError && (
+                                    <span className="text-[11px] text-rose-600 dark:text-rose-400">· {ep.lastError}</span>
+                                  )}
+                                </div>
+                                <div className="font-mono text-[11px] text-slate-400 dark:text-slate-500 truncate">{ep.baseUrl}</div>
+                              </div>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  disabled={IS_GITHUB_PAGES || Boolean(isMutatingCustomEp)}
+                                  onClick={() => handleCustomKeylessAction({ action: 'test', id: ep.id })}
+                                  className="px-2.5 py-1 rounded border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 text-[11px] font-semibold cursor-pointer disabled:opacity-40"
+                                >
+                                  {isMutatingCustomEp === `test:${ep.id}` ? '검증중...' : '벤치마크'}
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={IS_GITHUB_PAGES || Boolean(isMutatingCustomEp)}
+                                  onClick={() => handleCustomKeylessAction({ action: 'toggle', id: ep.id })}
+                                  className={`px-2.5 py-1 rounded border text-[11px] font-semibold cursor-pointer disabled:opacity-40 ${
+                                    ep.enabled
+                                      ? 'border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
+                                      : 'border-slate-200 dark:border-slate-700 text-slate-500'
+                                  }`}
+                                >
+                                  {ep.enabled ? '활성' : '중지'}
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={IS_GITHUB_PAGES || Boolean(isMutatingCustomEp)}
+                                  onClick={() => handleCustomKeylessAction({ action: 'delete', id: ep.id })}
+                                  className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 text-[11px] font-semibold cursor-pointer disabled:opacity-40"
+                                >
+                                  삭제
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
 
                     {/* Provider Priority Chain */}
                     <div className="space-y-3">
@@ -17275,12 +18000,13 @@ export default function App() {
                         {resilienceStatus.registry.providerOrder.map((pid, idx) => {
                           const info = resilienceStatus.readiness?.[pid];
                           const usage = resilienceStatus.registry.telemetry?.perProviderUsage?.[pid] || 0;
-                          const isKeylessProvider = pid === 'pollinations' || pid === 'ovh';
+                          const isKeylessProvider = pid === 'pollinations' || pid === 'ovh' || pid === 'duckai';
                           const keylessActive = resilienceStatus.registry.keylessFallbackEnabled !== false;
                           const prevPid = idx > 0 ? resilienceStatus.registry.providerOrder[idx - 1] : null;
                           const nextPid = idx < resilienceStatus.registry.providerOrder.length - 1 ? resilienceStatus.registry.providerOrder[idx + 1] : null;
-                          const isPrevDifferentGroup = prevPid ? (prevPid === 'pollinations' || prevPid === 'ovh') !== isKeylessProvider : true;
-                          const isNextDifferentGroup = nextPid ? (nextPid === 'pollinations' || nextPid === 'ovh') !== isKeylessProvider : true;
+                          const isKeylessSlot = (id: ResilienceProviderId) => id === 'pollinations' || id === 'ovh' || id === 'duckai';
+                          const isPrevDifferentGroup = prevPid ? isKeylessSlot(prevPid) !== isKeylessProvider : true;
+                          const isNextDifferentGroup = nextPid ? isKeylessSlot(nextPid) !== isKeylessProvider : true;
                           const models = pid === 'gemini'
                             ? resilienceStatus.registry.geminiModels.filter((m) => m.enabled).slice(0, 2).map((m) => m.id)
                             : pid === 'openrouter'
@@ -17289,7 +18015,11 @@ export default function App() {
                                 ? (resilienceStatus.registry.pollinationsModels || resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3)
                                 : pid === 'ovh'
                                   ? (resilienceStatus.registry.ovhModels || resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3)
-                                  : (resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3);
+                                  : pid === 'duckai'
+                                    ? (resilienceStatus.registry.duckaiModels || resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3)
+                                    : pid === 'deepinfra'
+                                      ? (resilienceStatus.registry.deepinfraModels || resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3)
+                                      : (resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3);
                           return (
                             <div key={pid} className="p-3.5 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div className="flex items-start gap-3 min-w-0">
@@ -17303,7 +18033,9 @@ export default function App() {
                                     </span>
                                     {isKeylessProvider ? (
                                       <span className={`text-[11px] font-semibold ${keylessActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
-                                        · {keylessActive ? 'Keyless Free (No API Key · Last-Resort)' : 'Keyless Disabled (Toggle OFF)'}
+                                        · {keylessActive
+                                          ? (resilienceStatus.registry.routingPolicy === 'keyless-auto' ? 'Keyless Primary Pool' : 'Keyless Free (No API Key · Last-Resort)')
+                                          : 'Keyless Disabled (Toggle OFF)'}
                                       </span>
                                     ) : (
                                       <span className={`text-[11px] font-semibold ${info?.configured ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`}>
@@ -17339,7 +18071,7 @@ export default function App() {
                                 </button>
                                 {isKeylessProvider && (
                                   <span className="px-1.5 py-1 text-[10px] font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap">
-                                    Last-Resort
+                                    {resilienceStatus.registry.routingPolicy === 'keyless-auto' ? 'Auto-Primary' : 'Last-Resort'}
                                   </span>
                                 )}
                                 <button
@@ -17367,16 +18099,17 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Dynamic Discovered Pools (OpenRouter :free, NVIDIA NIM, OVHcloud Keyless, Pollinations Keyless) */}
+                    {/* Dynamic Discovered Pools */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-2">
                         <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                          OpenRouter <code className="font-mono">:free</code> &amp; NVIDIA NIM 실시간 모델 풀
+                          OpenRouter <code className="font-mono">:free</code> · NVIDIA NIM · DeepInfra 실시간 풀
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {[
-                            ...(resilienceStatus.registry.openrouterFreeModels || []).slice(0, 4),
-                            ...(resilienceStatus.registry.providerModels?.nvidia || []).slice(0, 4)
+                            ...(resilienceStatus.registry.openrouterFreeModels || []).slice(0, 3),
+                            ...(resilienceStatus.registry.providerModels?.nvidia || []).slice(0, 2),
+                            ...(resilienceStatus.registry.deepinfraModels || resilienceStatus.registry.providerModels?.deepinfra || []).slice(0, 2)
                           ].map((slug) => (
                             <code key={slug} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                               {slug}
@@ -17387,12 +18120,13 @@ export default function App() {
 
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-2">
                         <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                          OVHcloud &amp; Pollinations 무가입 키리스 풀 (가입·키 불필요)
+                          Pollinations · OVHcloud · Duck.ai 무가입 키리스 풀 (6시간 자동 교체)
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {[
-                            ...(resilienceStatus.registry.ovhModels || resilienceStatus.registry.providerModels?.ovh || ['Meta-Llama-3_3-70B-Instruct']).slice(0, 4),
-                            ...(resilienceStatus.registry.pollinationsModels || resilienceStatus.registry.providerModels?.pollinations || ['openai', 'openai-fast']).slice(0, 3)
+                            ...(resilienceStatus.registry.pollinationsModels || resilienceStatus.registry.providerModels?.pollinations || ['openai', 'openai-fast']).slice(0, 3),
+                            ...(resilienceStatus.registry.ovhModels || resilienceStatus.registry.providerModels?.ovh || ['Meta-Llama-3_3-70B-Instruct']).slice(0, 2),
+                            ...(resilienceStatus.registry.duckaiModels || resilienceStatus.registry.providerModels?.duckai || ['gpt-4o-mini']).slice(0, 2)
                           ].map((slug) => (
                             <code key={slug} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                               {slug}
@@ -17415,6 +18149,8 @@ export default function App() {
                     openrouterFreeModels={resilienceStatus?.registry?.openrouterFreeModels}
                     pollinationsModels={resilienceStatus?.registry?.pollinationsModels}
                     ovhModels={resilienceStatus?.registry?.ovhModels}
+                    duckaiModels={resilienceStatus?.registry?.duckaiModels}
+                    deepinfraModels={resilienceStatus?.registry?.deepinfraModels}
                     testingProviderKey={testingChainProvider}
                     probeResult={chainTestResult}
                     onProbeProvider={(pid, mode) => handleTestProviderChain(pid, mode)}
@@ -23747,7 +24483,7 @@ export default function App() {
                         핵심 설계 철학: 서버 0원 운영 + GitOps 불변성
                       </h4>
                       <p className="text-xs text-indigo-800 dark:text-indigo-300 leading-relaxed">
-                        상시 켜두어야 하는 유료 가상서버 대신, GitHub의 무료 Ubuntu 컨테이너가 매 6시간마다 기동되어 Gemini AI로 최신 Windows 오류를 수집합니다. 수집된 데이터는 Git 커밋을 통해 영구 보존되며, GitHub Raw CDN 및 GitHub Pages 웹사이트를 통해 전 세계로 즉시 무상 배포됩니다.
+                        상시 켜두어야 하는 유료 가상서버 대신, GitHub의 무료 Ubuntu 컨테이너가 매 3시간마다(:17 정시 혼잡 회피) 기동되어 3건씩 최신 Windows 오류를 수집하며 백엔드 워치독이 누락/부족분을 자동 보완합니다. 수집된 데이터는 Git 커밋을 통해 영구 보존되며, GitHub Raw CDN 및 GitHub Pages 웹사이트를 통해 전 세계로 즉시 무상 배포됩니다.
                       </p>
                     </div>
 
@@ -23755,10 +24491,10 @@ export default function App() {
                       <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
                         <div className="font-bold text-slate-900 dark:text-slate-100 mb-1 flex items-center gap-1.5">
                           <Clock className="w-4 h-4 text-blue-500" />
-                          1. 6시간 주기 자동 스케줄
+                          1. 3시간 주기 자동 스케줄
                         </div>
                         <p className="text-slate-500 dark:text-slate-400 text-xs">
-                          GitHub Actions cron(0 */6 * * *)이 정기적으로 Ubuntu 22 LTS 런타임을 준비합니다.
+                          GitHub Actions cron({collectorOptions.scheduleCron || '17 */3 * * *'})과 백엔드 보완 워치독이 회당 {collectorOptions.batchSize || 3}건 수집을 보장합니다.
                         </p>
                       </div>
 
@@ -23916,10 +24652,10 @@ export default function App() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                       <div className="p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-indigo-200 dark:border-indigo-800 shadow-xs">
-                        <div className="font-bold text-indigo-600 dark:text-indigo-400 font-mono mb-1">0 */6 * * * (권장)</div>
-                        <div className="text-slate-800 dark:text-slate-200 font-semibold text-xs mb-1">매 6시간 주기 (하루 4회)</div>
+                        <div className="font-bold text-indigo-600 dark:text-indigo-400 font-mono mb-1">17 */3 * * * (권장)</div>
+                        <div className="text-slate-800 dark:text-slate-200 font-semibold text-xs mb-1">매 3시간 주기 (하루 8회 · 혼잡 회피)</div>
                         <div className="text-slate-500 dark:text-slate-400 text-[11px]">
-                          KST: <strong>09:00, 15:00, 21:00, 03:00</strong>
+                          KST: <strong>00:17, 03:17, 06:17, 09:17, 12:17, 15:17, 18:17, 21:17</strong>
                         </div>
                       </div>
 

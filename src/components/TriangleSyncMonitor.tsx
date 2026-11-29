@@ -15,6 +15,7 @@ import {
   Webhook
 } from 'lucide-react';
 import { TriangleNodeTelemetry, WebhookTelemetryEvent } from '../types';
+import { parseJsonResponse } from '../utils/safeFetch';
 
 interface TriangleSyncMonitorProps {
   language: 'ko' | 'en';
@@ -66,8 +67,8 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
         params.set('sharedUrl', sharedUrlInput.trim());
       }
       const res = await fetch(`/api/github/triangle-status?${params.toString()}`, { headers });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
+      const data = await parseJsonResponse<any>(res);
+      if (!data.success) {
         throw new Error(data.error || `HTTP ${res.status}`);
       }
       setNodes(Array.isArray(data.nodes) ? data.nodes : []);
@@ -160,7 +161,7 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
               <>
                 <span>·</span>
                 <span className="font-mono tabular-nums">
-                  {new Date(checkedAt).toLocaleTimeString()}
+                  {Number.isNaN(Date.parse(checkedAt)) ? checkedAt : new Date(checkedAt).toLocaleTimeString()}
                 </span>
               </>
             )}
@@ -300,7 +301,7 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
                 {webhookEvents.slice(0, 8).map((ev) => (
                   <tr key={ev.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
                     <td className="py-2 px-3 font-mono tabular-nums text-[11px] text-slate-500 whitespace-nowrap">
-                      {new Date(ev.timestamp).toLocaleString()}
+                      {ev.timestamp && !Number.isNaN(Date.parse(ev.timestamp)) ? new Date(ev.timestamp).toLocaleString() : '-'}
                     </td>
                     <td className="py-2 px-3 font-mono text-[11px] text-slate-700 dark:text-slate-200 whitespace-nowrap">
                       {ev.eventType}

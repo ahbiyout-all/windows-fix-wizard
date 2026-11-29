@@ -1,9 +1,9 @@
 name: Windows Fix Autonomous Collector & GitOps Sync
 
 on:
-  # Automated scheduled run (Configured via Admin GitOps Options: 0 */3 * * * UTC)
+  # Automated scheduled run every 3 hours at :17 UTC to avoid top-of-hour (:00) GitHub Actions queue drops
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '17 */3 * * *'
 
   # Manual execution trigger from GitHub Web UI or API dispatch
   workflow_dispatch:
@@ -73,6 +73,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          DEEPINFRA_API_KEY: ${{ secrets.DEEPINFRA_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           APP_WEBHOOK_URL: ${{ secrets.APP_WEBHOOK_URL }}
@@ -91,10 +92,16 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           
-          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json src/data/knownIssues.ts)" ]; then
+          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json src/data/knownIssues.ts)" ]; then
             git add data/issues.json data/github-feed.json
             if [ -f data/ai-model-registry.json ]; then
               git add data/ai-model-registry.json || true
+            fi
+            if [ -f data/link_repair_proposals.json ]; then
+              git add data/link_repair_proposals.json || true
+            fi
+            if [ -f data/link_auto_repair_config.json ]; then
+              git add data/link_auto_repair_config.json || true
             fi
             if [ -f src/data/knownIssues.ts ]; then
               git add src/data/knownIssues.ts || true

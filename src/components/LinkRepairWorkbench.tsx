@@ -6,12 +6,14 @@ import {
   CheckCircle2,
   ExternalLink,
   Link2,
+  RefreshCw,
   Search,
   ShieldCheck,
   Sparkles,
   X
 } from 'lucide-react';
-import { LinkRepairProposal } from '../types';
+import { LinkAutoRepairConfig, LinkRepairProposal } from '../types';
+import { parseJsonResponse } from '../utils/safeFetch';
 
 interface BrokenIssueEntry {
   id: string;
@@ -30,12 +32,31 @@ interface LinkSummary {
   brokenUrlsCount: number;
   pendingProposalsCount: number;
   approvedProposalsCount: number;
+  autoAppliedCount?: number;
+  freeAiCount?: number;
+  geminiFallbackCount?: number;
 }
 
 interface LinkRepairWorkbenchProps {
   language: 'ko' | 'en';
   getAuthHeaders: () => Promise<Record<string, string>>;
   onLinksRepaired?: () => void;
+}
+
+function isSafeHref(raw: string | undefined): boolean {
+  if (!raw || typeof raw !== 'string') return false;
+  try {
+    const parsed = new URL(raw.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function formatSafeDateTime(raw?: string | null, fallback = '-'): string {
+  if (!raw) return fallback;
+  const ts = Date.parse(raw);
+  return Number.isNaN(ts) ? fallback : new Date(ts).toLocaleString();
 }
 
 export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
@@ -45,12 +66,14 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
 }) => {
   const isEn = language === 'en';
   const [summary, setSummary] = useState<LinkSummary | null>(null);
+  const [autoConfig, setAutoConfig] = useState<LinkAutoRepairConfig | null>(null);
   const [brokenIssues, setBrokenIssues] = useState<BrokenIssueEntry[]>([]);
   const [proposals, setProposals] = useState<LinkRepairProposal[]>([]);
-  const [filterMode, setFilterMode] = useState<'pending' | 'broken' | 'approved' | 'all'>('pending');
+  const [filterMode, setFilterMode] = useState<'auto-applied' | 'pending' | 'broken' | 'all'>('auto-applied');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isScanning, setIsScanning] = useState<boolean>(false);
-  const [isProposing, setIsProposing] = useState<boolean>(false);
+  const [isAutoRepairing, setIsAutoRepairing] = useState<boolean>(false);
+  const [isSavingConfig, setIsSavingConfig] = useState<boolean>(false);
   const [applyingId, setApplyingId] = useState<string | null>(null);
   const [editingOverrides, setEditingOverrides] = useState<Record<string, string>>({});
   const [statusNotice, setStatusNotice] = useState<{ type: 'success' | 'warning' | 'error'; text: string } | null>(null);
@@ -60,11 +83,12 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
     try {
       const headers = await getAuthHeaders();
       const res = await fetch('/api/admin/links/proposals', { headers });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
+      const data = await parseJsonResponse<any>(res);
+      if (!data.success) {
         throw new Error(data.error || `HTTP ${res.status}`);
       }
       setSummary(data.summary);
+      if (data.autoRepairConfig) setAutoConfig(data.autoRepairConfig);
       setBrokenIssues(Array.isArray(data.brokenIssues) ? data.brokenIssues : []);
       setProposals(Array.isArray(data.proposals) ? data.proposals : []);
     } catch (err: any) {
@@ -78,6 +102,29 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
     void loadWorkbench();
   }, [loadWorkbench]);
 
+  const handleToggleConfigFlag = async (
+    field: 'enabled' | 'autoApplyVerified' | 'autoSyncGithub',
+    nextValue: boolean
+  ) => {
+    setIsSavingConfig(true);
+    setStatusNotice(null);
+    try {
+      const headers = { ...(await getAuthHeaders()), 'Content-Type': 'application/json' };
+      const res = await fetch('/api/admin/links/auto-repair-config', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ [field]: nextValue })
+      });
+      const data = await parseJsonResponse<any>(res);
+      if (!data.success) throw new Error(data.error || `HTTP ${res.status}`);
+      if (data.autoRepairConfig) setAutoConfig(data.autoRepairConfig);
+    } catch (err: any) {
+      setStatusNotice({ type: 'error', text: err?.message || '자동 교정 설정 저장 실패' });
+    } finally {
+      setIsSavingConfig(false);
+    }
+  };
+
   const handleScanLinks = async () => {
     setIsScanning(true);
     setStatusNotice(null);
@@ -88,8 +135,8 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
         headers,
         body: JSON.stringify({ limit: 40 })
       });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || `HTTP ${res.status}`);
+      const data = await parseJsonResponse<any>(res);
+      if (!data.success) throw new Error(data.error || `HTTP ${res.status}`);
       setStatusNotice({
         type: data.brokenUrlsFound > 0 ? 'warning' : 'success',
         text: isEn
@@ -104,29 +151,45 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
     }
   };
 
-  const handleDiscoverRepairs = async (issueId?: string) => {
-    setIsProposing(true);
+  const handleRunAutoRepairNow = async (issueId?: string) => {
+    setIsAutoRepairing(true);
     setStatusNotice(null);
     try {
       const headers = { ...(await getAuthHeaders()), 'Content-Type': 'application/json' };
-      const res = await fetch('/api/admin/links/propose-repairs', {
+      const endpoint = issueId ? '/api/admin/links/propose-repairs' : '/api/admin/links/auto-repair';
+      const payload = issueId
+        ? { issueId, maxUrls: 4 }
+        : { scanLimit: autoConfig?.scanBatchSize || 30, maxRepairs: autoConfig?.maxRepairsPerRun || 6, forceRetryCooldown: true };
+
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ maxUrls: 6, ...(issueId ? { issueId } : {}) })
+        body: JSON.stringify(payload)
       });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || `HTTP ${res.status}`);
+      const data = await parseJsonResponse<any>(res);
+      if (!data.success) throw new Error(data.error || `HTTP ${res.status}`);
+
+      const report = data.report;
+      const repairedCount = report?.autoAppliedCount ?? data.autoAppliedCount ?? data.createdCount ?? 0;
+      const freeCount = report?.freeAiRepairedCount ?? data.freeAiRepairedCount ?? 0;
+      const geminiCount = report?.geminiFallbackRepairedCount ?? data.geminiFallbackRepairedCount ?? 0;
+      const healedCount = report?.selfHealedCount ?? data.selfHealedCount ?? 0;
+      const ghNote = report?.githubSyncNote || data.githubSyncNote || '';
+
       setStatusNotice({
-        type: data.createdCount > 0 ? 'success' : 'warning',
+        type: repairedCount > 0 || healedCount > 0 ? 'success' : 'warning',
         text: isEn
-          ? `Processed ${data.processedCount} broken URL(s): ${data.createdCount} official Microsoft replacement(s) verified with HTTP 200.`
-          : `대상 ${data.processedCount}건 탐색 완료 · HTTP 200 도달 검증된 공식 Microsoft URL ${data.createdCount}건 제안 생성`
+          ? `Auto-repair finished: ${repairedCount} applied (Free AI ${freeCount}, Gemini fallback ${geminiCount}), ${healedCount} self-healed.${ghNote ? ` ${ghNote}` : ''}`
+          : `자동 교정 완료: ${repairedCount}건 즉시 반영 (무료 AI ${freeCount}건 · Gemini 폴백 ${geminiCount}건) · 자가 치유 ${healedCount}건${ghNote ? ` · ${ghNote}` : ''}`
       });
       await loadWorkbench();
+      if (repairedCount > 0 || healedCount > 0) {
+        onLinksRepaired?.();
+      }
     } catch (err: any) {
-      setStatusNotice({ type: 'error', text: err?.message || '공식 URL 탐색 실패' });
+      setStatusNotice({ type: 'error', text: err?.message || '무료 AI 자동 교정 실행 실패' });
     } finally {
-      setIsProposing(false);
+      setIsAutoRepairing(false);
     }
   };
 
@@ -150,8 +213,8 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
           ...(overrideUrl ? { overrideUrl } : {})
         })
       });
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.error || `HTTP ${res.status}`);
+      const data = await parseJsonResponse<any>(res);
+      if (!data.success) throw new Error(data.error || `HTTP ${res.status}`);
       setStatusNotice({
         type: 'success',
         text: action === 'reject'
@@ -169,49 +232,85 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
     }
   };
 
+  const autoAppliedCount = useMemo(
+    () => proposals.filter((p) => p.status === 'approved').length,
+    [proposals]
+  );
+
   const filteredProposals = useMemo(() => {
+    if (filterMode === 'auto-applied') return proposals.filter((p) => p.status === 'approved');
     if (filterMode === 'pending') return proposals.filter((p) => p.status === 'pending');
-    if (filterMode === 'approved') return proposals.filter((p) => p.status === 'approved');
     return proposals;
   }, [proposals, filterMode]);
 
+  const formatTriggerLabel = (trigger?: string) => {
+    switch (trigger) {
+      case 'scheduler-6h':
+        return isEn ? '6h Schedule' : '6시간 자동 스케줄';
+      case 'github-actions':
+        return 'GitHub Actions';
+      case 'maintenance':
+        return isEn ? 'Maintenance' : '정기 유지보수';
+      default:
+        return isEn ? 'Manual Run' : '수동 실행';
+    }
+  };
+
+  const formatAiTierLabel = (prop: LinkRepairProposal) => {
+    if (prop.aiTier === 'keyless') {
+      return isEn ? `Keyless AI (${prop.aiProviderUsed || 'free'})` : `무키 AI (${prop.aiProviderUsed || 'free'})`;
+    }
+    if (prop.aiTier === 'free-key') {
+      return isEn ? `Free Tier (${prop.aiProviderUsed || 'free'})` : `무료 티어 (${prop.aiProviderUsed || 'free'})`;
+    }
+    if (prop.aiTier === 'gemini-search') {
+      return isEn ? 'Gemini Search Fallback' : 'Gemini Search 폴백';
+    }
+    if (prop.aiTier === 'manual') {
+      return isEn ? 'Admin Override' : '관리자 수동 교정';
+    }
+    return prop.aiProviderUsed || 'Gemini Search';
+  };
+
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
-      {/* Header & Primary Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      {/* Header & Primary Actions */}
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <Link2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <Link2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              {isEn ? 'Broken Link Detector & Official Microsoft URL Repair' : '깨진 참고 링크 자동 탐지 & 공식 Microsoft URL 교정 워크벤치'}
+              {isEn
+                ? 'Autonomous Broken-Link Detector & Microsoft URL Auto-Repair'
+                : '깨진 참고 링크 자동 탐지 & 공식 Microsoft URL 자동 교정 워크벤치'}
             </h3>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             {isEn
-              ? 'Verifies broken external references, searches canonical Microsoft Learn/Support docs via Search Grounding, and validates HTTP 200 reachability before applying.'
-              : '도달 불가(404/만료) 링크를 탐지한 뒤 Google Search Grounding과 서버 HTTP 200 이중 검증을 거친 공식 Microsoft 문서 URL 교정을 제안합니다.'}
+              ? 'Every 6 hours (backend + GitHub Actions), scans dead references, queries keyless/free AI models first with Gemini Search fallback, verifies HTTP 200 on official Microsoft docs, auto-applies fixes, and syncs to GitHub.'
+              : '매 6시간(백엔드 · GitHub Actions)마다 깨진 링크를 스캔하고 무키·무료 AI 우선 탐색(실패 시 Gemini Search 폴백)과 HTTP 200 검증을 통과한 공식 Microsoft URL로 즉시 자동 교정·GitHub 동기화합니다.'}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
-            disabled={isScanning}
+            disabled={isScanning || isAutoRepairing}
             onClick={() => void handleScanLinks()}
-            className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <Search className={`w-3.5 h-3.5 ${isScanning ? 'animate-spin' : ''}`} />
-            <span>{isScanning ? (isEn ? 'Scanning...' : '링크 스캔 중...') : (isEn ? 'Scan Links (40)' : '링크 순환 스캔 (40건)')}</span>
+            <span>{isScanning ? (isEn ? 'Scanning...' : '스캔 중...') : (isEn ? 'Scan Links (40)' : '링크 순환 스캔 (40건)')}</span>
           </button>
 
           <button
             type="button"
-            disabled={isProposing || brokenIssues.length === 0}
-            onClick={() => void handleDiscoverRepairs()}
-            className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+            disabled={isAutoRepairing || isScanning}
+            onClick={() => void handleRunAutoRepairNow()}
+            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
           >
-            <Sparkles className={`w-3.5 h-3.5 ${isProposing ? 'animate-spin' : ''}`} />
-            <span>{isProposing ? (isEn ? 'Finding MS Docs...' : '공식 URL 탐색 중...') : (isEn ? 'AI Find Official URLs' : 'AI 공식 URL 자동 탐색')}</span>
+            <Sparkles className={`w-3.5 h-3.5 ${isAutoRepairing ? 'animate-spin' : ''}`} />
+            <span>{isAutoRepairing ? (isEn ? 'Auto-Repairing...' : '무료 AI 자동 교정 중...') : (isEn ? 'Run Free-AI Auto-Repair' : '무료 AI 즉시 자동 교정')}</span>
           </button>
 
           {(summary?.pendingProposalsCount || 0) > 0 && (
@@ -219,12 +318,81 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
               type="button"
               disabled={applyingId !== null}
               onClick={() => void handleApplyProposal(null, 'approve', true)}
-              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shrink-0"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>{isEn ? `Approve All (${summary?.pendingProposalsCount})` : `대기 제안 일괄 승인 (${summary?.pendingProposalsCount})`}</span>
+              <span>{isEn ? `Approve All (${summary?.pendingProposalsCount})` : `대기 일괄 승인 (${summary?.pendingProposalsCount})`}</span>
             </button>
           )}
+        </div>
+      </div>
+
+      {/* 6-Hour Automation Policy Strip */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 text-xs">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              disabled={isSavingConfig}
+              checked={autoConfig?.enabled ?? true}
+              onChange={(e) => void handleToggleConfigFlag('enabled', e.target.checked)}
+              className="rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500"
+            />
+            <span className="font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">
+              {isEn ? '6h Auto-Repair Active' : '6시간 주기 자동 교정'}
+            </span>
+          </label>
+
+          <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              disabled={isSavingConfig}
+              checked={autoConfig?.autoApplyVerified ?? true}
+              onChange={(e) => void handleToggleConfigFlag('autoApplyVerified', e.target.checked)}
+              className="rounded border-slate-300 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500"
+            />
+            <span className="font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">
+              {isEn ? 'Auto-Apply HTTP 200 Matches' : 'HTTP 200 검증 시 즉시 반영'}
+            </span>
+          </label>
+
+          <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              disabled={isSavingConfig}
+              checked={autoConfig?.autoSyncGithub ?? true}
+              onChange={(e) => void handleToggleConfigFlag('autoSyncGithub', e.target.checked)}
+              className="rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500"
+            />
+            <span className="font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">
+              {isEn ? 'Auto-Sync GitHub Repo' : 'GitHub 저장소 자동 커밋'}
+            </span>
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+          <span>{isEn ? 'Free AI -> Gemini Search' : '무료 AI 우선 · Search 폴백'}</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            {isEn ? 'Last:' : '최근:'}{' '}
+            {formatSafeDateTime(autoConfig?.lastAutoRepairAt, isEn ? 'Not run yet' : '대기 중')}
+          </span>
+          {autoConfig?.nextAutoRepairAt && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                {isEn ? 'Next:' : '다음:'} {formatSafeDateTime(autoConfig.nextAutoRepairAt)}
+              </span>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={() => void loadWorkbench()}
+            className="ml-1 inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap"
+            title={isEn ? 'Refresh workbench' : '상태 새로고침'}
+          >
+            <RefreshCw className={`w-3 h-3 ${isLoading ? 'animate-spin' : ''}`} />
+          </button>
         </div>
       </div>
 
@@ -244,15 +412,18 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
             </div>
           </div>
           <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">{isEn ? 'Pending Proposals' : '승인 대기 교정안'}</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-blue-600 dark:text-blue-400 mt-0.5">
-              {summary.pendingProposalsCount}
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">{isEn ? 'Auto-Applied / Repaired' : '자동 교정 · 반영 누적'}</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 mt-0.5">
+              {summary.approvedProposalsCount}
+            </div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums mt-0.5">
+              {isEn ? 'Free AI' : '무료 AI'} {summary.freeAiCount ?? 0} · {isEn ? 'Gemini' : 'Search 폴백'} {summary.geminiFallbackCount ?? 0}
             </div>
           </div>
           <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">{isEn ? 'Repaired Total' : '교정 반영 누적'}</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 mt-0.5">
-              {summary.approvedProposalsCount}
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">{isEn ? 'Pending Queue' : '승인 대기 교정안'}</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-blue-600 dark:text-blue-400 mt-0.5">
+              {summary.pendingProposalsCount}
             </div>
           </div>
         </div>
@@ -279,19 +450,19 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
         </div>
       )}
 
-      {/* Filter Switch */}
+      {/* Segmented Filter Switch */}
       <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-3">
         {[
-          { id: 'pending', labelKo: `승인 대기 (${summary?.pendingProposalsCount ?? 0})`, labelEn: `Pending (${summary?.pendingProposalsCount ?? 0})` },
+          { id: 'auto-applied', labelKo: `자동 교정 반영 (${autoAppliedCount})`, labelEn: `Repaired History (${autoAppliedCount})` },
           { id: 'broken', labelKo: `깨진 링크 이슈 (${brokenIssues.length})`, labelEn: `Broken Issues (${brokenIssues.length})` },
-          { id: 'approved', labelKo: `반영 완료 (${summary?.approvedProposalsCount ?? 0})`, labelEn: `Approved (${summary?.approvedProposalsCount ?? 0})` },
-          { id: 'all', labelKo: '전체 제안', labelEn: 'All Proposals' }
+          { id: 'pending', labelKo: `승인 대기 (${summary?.pendingProposalsCount ?? 0})`, labelEn: `Pending (${summary?.pendingProposalsCount ?? 0})` },
+          { id: 'all', labelKo: `전체 이력 (${proposals.length})`, labelEn: `All History (${proposals.length})` }
         ].map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setFilterMode(tab.id as any)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               filterMode === tab.id
                 ? 'bg-slate-900 dark:bg-blue-600 text-white'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -326,11 +497,11 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
                   </div>
                   <button
                     type="button"
-                    disabled={isProposing}
-                    onClick={() => void handleDiscoverRepairs(issue.id)}
-                    className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer shrink-0"
+                    disabled={isAutoRepairing}
+                    onClick={() => void handleRunAutoRepairNow(issue.id)}
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    {isEn ? 'Find Replacement' : '대체 URL 탐색'}
+                    {isEn ? 'Repair with Free AI' : '무료 AI 즉시 교정'}
                   </button>
                 </div>
                 <div className="space-y-1">
@@ -345,17 +516,29 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
           </div>
         )
       ) : filteredProposals.length === 0 ? (
-        <div className="p-6 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
-          <ShieldCheck className="w-6 h-6 text-emerald-500 mx-auto mb-2" />
-          {isEn
-            ? 'No repair proposals in this view. Click "Scan Links" and "AI Find Official URLs" to detect and heal broken references.'
-            : '표시할 교정 제안이 없습니다. 상단의 "링크 순환 스캔" 후 "AI 공식 URL 자동 탐색"으로 깨진 링크 교정안을 생성하세요.'}
+        <div className="p-6 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400 space-y-3">
+          <ShieldCheck className="w-6 h-6 text-emerald-500 mx-auto" />
+          <p>
+            {isEn
+              ? 'No repair records in this view yet. Run Free-AI Auto-Repair to inspect links and heal broken references automatically.'
+              : '표시할 교정 이력이 없습니다. 상단 "무료 AI 즉시 자동 교정"으로 스캔과 자동 교정을 지금 실행할 수 있습니다.'}
+          </p>
+          <button
+            type="button"
+            disabled={isAutoRepairing}
+            onClick={() => void handleRunAutoRepairNow()}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{isEn ? 'Run Free-AI Auto-Repair' : '무료 AI 즉시 자동 교정 실행'}</span>
+          </button>
         </div>
       ) : (
         <div className="space-y-3">
           {filteredProposals.map((prop) => {
             const overrideVal = editingOverrides[prop.id] ?? prop.proposedUrl;
             const isPending = prop.status === 'pending';
+            const canOpenHref = isSafeHref(overrideVal);
             return (
               <div
                 key={prop.id}
@@ -366,13 +549,25 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
                     <span className="font-mono text-blue-600 dark:text-blue-400 mr-2">{prop.issueCode || prop.issueId}</span>
                     {prop.issueTitle}
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                    <span className={prop.aiTier === 'gemini-search' ? 'text-amber-600 dark:text-amber-400' : 'text-blue-600 dark:text-blue-400'}>
+                      {formatAiTierLabel(prop)}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatTriggerLabel(prop.triggerSource)}</span>
+                    <span aria-hidden="true">·</span>
                     <span className="text-emerald-600 dark:text-emerald-400">
                       HTTP {prop.verifiedHttpStatus || 200} · {prop.groundingDomain}
                     </span>
-                    <span>·</span>
-                    <span className={prop.status === 'approved' ? 'text-emerald-600' : prop.status === 'rejected' ? 'text-slate-400' : 'text-amber-600'}>
-                      {prop.status.toUpperCase()}
+                    {prop.githubSynced && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-emerald-600 dark:text-emerald-400">GitHub Synced</span>
+                      </>
+                    )}
+                    <span aria-hidden="true">·</span>
+                    <span className={prop.status === 'approved' ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : prop.status === 'rejected' ? 'text-slate-400' : 'text-amber-600'}>
+                      {prop.autoApplied ? 'AUTO-APPLIED' : prop.status.toUpperCase()}
                     </span>
                   </div>
                 </div>
@@ -393,15 +588,17 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
                       <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                         {isEn ? 'Verified Microsoft Replacement' : '검증된 공식 Microsoft URL'}
                       </span>
-                      <a
-                        href={overrideVal}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
-                      >
-                        <span>Check</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
+                      {canOpenHref && (
+                        <a
+                          href={overrideVal}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                          <span>Check</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
                     {isPending ? (
                       <input
@@ -415,9 +612,15 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
                         {prop.proposedUrl}
                       </div>
                     )}
-                    {prop.reason && (
-                      <p className="text-[11px] text-slate-600 dark:text-slate-400">{prop.reason}</p>
-                    )}
+                    <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500 dark:text-slate-400">
+                      {prop.reason && <span>{prop.reason}</span>}
+                      {prop.resolvedAt && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono tabular-nums">{formatSafeDateTime(prop.resolvedAt)}</span>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -427,7 +630,7 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
                       type="button"
                       disabled={applyingId !== null}
                       onClick={() => void handleApplyProposal(prop.id, 'reject')}
-                      className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     >
                       <X className="w-3.5 h-3.5" />
                       <span>{isEn ? 'Reject' : '보류'}</span>
@@ -436,7 +639,7 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
                       type="button"
                       disabled={applyingId !== null}
                       onClick={() => void handleApplyProposal(prop.id, 'approve')}
-                      className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                      className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                     >
                       <Check className="w-3.5 h-3.5" />
                       <span>{isEn ? 'Approve & Update Issue' : '승인 및 이슈 URL 교체'}</span>

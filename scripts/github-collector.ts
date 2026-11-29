@@ -19,12 +19,20 @@ import {
   classifyAiError,
   tripCircuitBreaker,
   discoverLiveModels,
+  discoverAndRotateModels,
   callExternalFreeProvider,
+  callCustomKeylessEndpoints,
   buildExternalFallbackPrompt,
   recordRegistryUsage,
   KEYLESS_PROVIDER_IDS,
   type ProviderId
 } from '../lib/ai-resilience-router';
+import {
+  readLinkAutoRepairConfig,
+  runAutonomousLinkRepairCycle,
+  writeLinkAutoRepairConfig,
+  writeLinkRepairProposals
+} from '../lib/link-repair-engine';
 import { parseAiJson } from '../src/utils/safeFetch';
 
 interface KnownIssue {
@@ -84,6 +92,7 @@ async function runCollector() {
     process.env.HF_TOKEN?.trim() ||
     process.env.HUGGINGFACE_API_KEY?.trim() ||
     process.env.CEREBRAS_API_KEY?.trim() ||
+    process.env.DEEPINFRA_API_KEY?.trim() ||
     (process.env.CLOUDFLARE_ACCOUNT_ID?.trim() && process.env.CLOUDFLARE_API_TOKEN?.trim())
   );
   const canUseKeylessFallback = registry.keylessFallbackEnabled !== false;
@@ -97,8 +106,30 @@ async function runCollector() {
     }
     return;
   }
+
+  // Periodic 6-Hour Keyless Model Auto-Discovery & Korean JSON Benchmark Rotation
+  const intervalHours = registry.rotationIntervalHours || 6;
+  const lastRotMs = registry.lastRotationAt ? new Date(registry.lastRotationAt).getTime() : 0;
+  const isRotationDue = !lastRotMs || isNaN(lastRotMs) || (Date.now() - lastRotMs) >= intervalHours * 0.9 * 3600 * 1000;
+  if (registry.autoRotateEnabled !== false && isRotationDue) {
+    try {
+      console.log(`🔄 [6h Auto-Rotation] Running live keyless model collection + Korean JSON benchmark rotation...`);
+      const rotRes = await discoverAndRotateModels({
+        geminiApiKey: hasGeminiKey ? apiKey : undefined,
+        trigger: 'github-actions',
+        rotate: true
+      });
+      registry = rotRes.discovery.registry;
+      if (rotRes.rotation) {
+        console.log(`✅ [6h Auto-Rotation] Benchmarked ${rotRes.rotation.benchmarkedCount} models. Top keyless: ${rotRes.rotation.topKeylessProvider}:${rotRes.rotation.topKeylessModel || 'auto'}`);
+      }
+    } catch (rotErr: any) {
+      console.warn(`⚠️ [6h Auto-Rotation] Skipped due to transient error: ${rotErr?.message || rotErr}`);
+    }
+  }
+
   if (!hasGeminiKey) {
-    console.log('ℹ️ GEMINI_API_KEY not configured; routing directly to external free-tier / last-resort keyless fallback.');
+    console.log('ℹ️ GEMINI_API_KEY not configured; routing directly to external free-tier / keyless auto-rotated pool.');
   }
 
   const dataDir = path.resolve(process.cwd(), 'data');
@@ -260,22 +291,34 @@ function generateDefaultPowerShellScript(code: string = '', category: string = '
   let generatedAtLeastOnce = false;
   const nowIso = new Date().toISOString();
 
-  const buildCategoryPrompt = (categoryForAttempt: string, attemptNum: number) => {
+  const buildCategoryPrompt = (categoryForAttempt: string, attemptNum: number, requestedCount: number) => {
+    const categoryCodes = existingIssues
+      .filter((i) => i.category === categoryForAttempt)
+      .map((i) => (i.code || '').trim())
+      .filter(Boolean);
     const categoryTitles = existingIssues
       .filter((i) => i.category === categoryForAttempt)
       .map((i) => i.title)
-      .slice(-30)
+      .slice(-25)
       .join(', ');
     const recentGlobalTitles = existingIssues
-      .slice(-20)
+      .slice(-15)
       .map((i) => i.title)
       .join(', ');
-    const fullCodesList = Array.from(new Set([...allUniqueCodesDisplay, ...rejectedCodesThisRun])).join(', ');
-    return `Identify ${batchSize} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
+    const conciseCodesList = Array.from(
+      new Set([
+        ...categoryCodes,
+        ...allUniqueCodesDisplay.slice(-70),
+        ...rejectedCodesThisRun,
+        ...newIssues.map((i) => i.code)
+      ])
+    ).join(', ');
+    return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
 Category focus: "${categoryForAttempt}".
 Target OS focus: ${JSON.stringify(targetWindowsVersions)}.
-CRITICAL ANTI-DUPLICATE REQUIREMENT (Attempt #${attemptNum}):
-- NEVER generate ANY of these already-registered error codes: [${fullCodesList}].
+CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Attempt #${attemptNum}):
+- You MUST return a JSON array of EXACTLY ${requestedCount} distinct items (array length === ${requestedCount}). Do NOT return only 1 item when ${requestedCount} are requested!
+- NEVER generate ANY of these already-registered error codes: [${conciseCodesList}].
 - Do NOT generate issues similar to existing titles in this category: [${categoryTitles || 'none'}].
 - Also avoid these recent titles: [${recentGlobalTitles}].
 - Do NOT use generic cliché codes like 0x80070002, 0x80070005, 0x8024402f, 0x800f081f, or 0x80070422 if listed above. Pick genuine, specific error codes (e.g., driver/BSOD bugcheck codes, BitLocker/TPM/WinRE codes, audio/WASAPI/bluetooth codes, Storage/NTFS/VSS codes, Windows Update/Defender/AppX specific codes) NOT in the forbidden list!
@@ -286,12 +329,12 @@ Requirements for each item:
 3. English title and English symptoms.
 4. A MANDATORY, working, non-destructive PowerShell repair or diagnostic script specifically tailored for this error (e.g. sfc /scannow, DISM, Get-AppxPackage, netsh, Get-PnpDevice, etc.). Do NOT leave script empty or null!
 5. 3-5 structured step-by-step recovery instructions in Korean (manualSteps) and English (manualSteps_en).
-6. 1-2 legitimate source URLs (e.g. support.microsoft.com, learn.microsoft.com).
+6. 1-2 legitimate Microsoft URLs (support.microsoft.com, learn.microsoft.com).
 7. Applicable Windows versions (${JSON.stringify(targetWindowsVersions)}).
 8. 4-6 search keywords in Korean & English.
 
 IMPORTANT JSON FORMATTING RULES:
-- Return ONLY a valid JSON array of ${batchSize} objects.
+- Return ONLY a valid JSON array of EXACTLY ${requestedCount} objects.
 - Double-escape backslashes in Windows file paths (e.g. C:\\\\Windows\\\\System32).
 - Do not use markdown wrappers or trailing comments.
 
@@ -369,7 +412,33 @@ JSON Schema:
       return false;
     };
 
-    if (hasGeminiKey) {
+    const externalPrompt = buildExternalFallbackPrompt(promptText, { responseMimeType: 'application/json' });
+    const orderList = (registry.providerOrder || ['groq', 'mistral', 'nvidia', 'cohere', 'openrouter', 'cloudflare', 'huggingface', 'cerebras', 'deepinfra', 'pollinations', 'ovh', 'duckai']);
+
+    if (registry.routingPolicy === 'keyless-auto' && registry.keylessFallbackEnabled !== false) {
+      const keylessPrimary = orderList.filter((p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p));
+      for (const keylessPid of keylessPrimary) {
+        console.log(`🔄 [Keyless-Auto] Attempting primary keyless model via ${keylessPid.toUpperCase()}...`);
+        const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, { registry, maxTokens: 4096, timeoutMs: 36000 });
+        if (keylessRes && keylessRes.text) {
+          textOut = keylessRes.text;
+          modelOut = keylessRes.modelUsed;
+          providerOut = keylessPid;
+          console.log(`✅ [Keyless-Auto] Successfully generated response via ${keylessRes.modelUsed}!`);
+          break;
+        }
+      }
+      if (!textOut) {
+        const customPrimary = await callCustomKeylessEndpoints(externalPrompt, { registry, maxTokens: 4096, timeoutMs: 30000 });
+        if (customPrimary && customPrimary.text) {
+          textOut = customPrimary.text;
+          modelOut = customPrimary.modelUsed;
+          providerOut = customPrimary.provider;
+        }
+      }
+    }
+
+    if (!textOut && hasGeminiKey) {
       await tryGeminiList(modelsToTry);
       if (!textOut && encountered404) {
         console.log('🔎 404 model error detected; running live Gemini model auto-discovery...');
@@ -386,13 +455,11 @@ JSON Schema:
     }
 
     if (!textOut) {
-      const externalPrompt = buildExternalFallbackPrompt(promptText, { responseMimeType: 'application/json' });
-      const orderList = (registry.providerOrder || ['groq', 'mistral', 'nvidia', 'cohere', 'openrouter', 'cloudflare', 'huggingface', 'cerebras', 'ovh', 'pollinations']);
       const keyedProviders = orderList
         .filter((p): p is Exclude<ProviderId, 'gemini'> => p !== 'gemini' && !KEYLESS_PROVIDER_IDS.includes(p));
       for (const providerId of keyedProviders) {
         console.log(`🔄 Attempting external free-tier failover via ${providerId.toUpperCase()}...`);
-        const extRes = await callExternalFreeProvider(providerId, externalPrompt, { registry });
+        const extRes = await callExternalFreeProvider(providerId, externalPrompt, { registry, maxTokens: 4096, timeoutMs: 32000 });
         if (extRes && extRes.text) {
           textOut = extRes.text;
           modelOut = extRes.modelUsed;
@@ -406,7 +473,7 @@ JSON Schema:
         const keylessProviders = orderList.filter((p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p));
         for (const keylessPid of keylessProviders) {
           console.log(`🔄 Attempting last-resort keyless failover via ${keylessPid.toUpperCase()}...`);
-          const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, { registry });
+          const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, { registry, maxTokens: 4096, timeoutMs: 36000 });
           if (keylessRes && keylessRes.text) {
             textOut = keylessRes.text;
             modelOut = keylessRes.modelUsed;
@@ -415,28 +482,43 @@ JSON Schema:
             break;
           }
         }
+        if (!textOut) {
+          const customFallback = await callCustomKeylessEndpoints(externalPrompt, { registry, maxTokens: 4096, timeoutMs: 30000 });
+          if (customFallback && customFallback.text) {
+            textOut = customFallback.text;
+            modelOut = customFallback.modelUsed;
+            providerOut = customFallback.provider;
+          }
+        }
       }
     }
 
     return textOut ? { text: textOut, model: modelOut, provider: providerOut } : null;
   };
 
-  // Up to 2 attempts: if attempt 1 hits 100% duplicates, retry with least-populated category & rejected codes blocked
-  const secondaryCategory = sortedByCoverage.find((c) => c !== targetCategory) || targetCategory;
-  const attemptCategories = isPinnedCategory
-    ? [targetCategory, targetCategory]
-    : [targetCategory, secondaryCategory];
+  // Multi-pass top-up loop: keep collecting across underrepresented categories until newIssues.length === batchSize
+  const maxAttempts = Math.max(4, Math.min(6, batchSize + 2));
+  const rotationPool = isPinnedCategory
+    ? Array.from({ length: maxAttempts }, () => targetCategory)
+    : Array.from({ length: maxAttempts }, (_, idx) =>
+        idx === 0
+          ? targetCategory
+          : sortedByCoverage.filter((c) => c !== targetCategory)[(idx - 1) % Math.max(1, sortedByCoverage.length - 1)] || targetCategory
+      );
 
   let activeCategoryUsed = targetCategory;
   let lastWinningProvider: ProviderId | null = null;
 
-  for (let attemptIdx = 0; attemptIdx < attemptCategories.length; attemptIdx++) {
-    const attemptCategory = attemptCategories[attemptIdx];
+  for (let attemptIdx = 0; attemptIdx < rotationPool.length; attemptIdx++) {
+    const remainingNeeded = batchSize - newIssues.length;
+    if (remainingNeeded <= 0) break;
+
+    const attemptCategory = rotationPool[attemptIdx];
     if (attemptIdx > 0) {
-      console.log(`\n🔁 Retry Pass #${attemptIdx + 1}: attempting category [${attemptCategory}] after 0 unique discoveries...`);
+      console.log(`\n🔁 Top-Up Pass #${attemptIdx + 1}: collecting remaining ${remainingNeeded} issue(s) in [${attemptCategory}] (collected so far: ${newIssues.length}/${batchSize})...`);
     }
 
-    const promptForAttempt = buildCategoryPrompt(attemptCategory, attemptIdx + 1);
+    const promptForAttempt = buildCategoryPrompt(attemptCategory, attemptIdx + 1, remainingNeeded);
     const aiResult = await runAiGenerationOnce(promptForAttempt);
     if (!aiResult) {
       continue;
@@ -473,6 +555,7 @@ JSON Schema:
     };
 
     for (const raw of parsedItems) {
+      if (newIssues.length >= batchSize) break;
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
       const code = asCleanString((raw as any).code);
       const title = asCleanString((raw as any).title);
@@ -496,7 +579,7 @@ JSON Schema:
       }
 
       const cleanCode = code || 'WIN-GEN-' + Math.floor(1000 + Math.random() * 9000);
-      const issueId = `gh-${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now().toString(36)}`;
+      const issueId = `gh-${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now().toString(36)}-${newIssues.length + 1}`;
       const resolvedCategory = asCleanString((raw as any).category) || attemptCategory;
       const resolvedTitleEn = asCleanString((raw as any).title_en) || title;
       const resolvedSymptoms = asCleanString((raw as any).symptoms) || title;
@@ -548,38 +631,76 @@ JSON Schema:
       if (normalizedCode) avoidCodes.add(normalizedCode);
     }
 
-    if (newIssues.length > 0) {
+    if (newIssues.length >= batchSize) {
       break;
     }
   }
 
   targetCategory = activeCategoryUsed;
 
+  let combinedIssues: KnownIssue[] = [...existingIssues, ...newIssues];
   if (!generatedAtLeastOnce) {
-    console.warn('⚠️ Could not generate issue content across candidate models (quota exhausted or API unavailable). Skipping cycle.');
-    const summaryFile = process.env.GITHUB_STEP_SUMMARY;
-    if (summaryFile && fs.existsSync(summaryFile)) {
-      const md = `## ⚠️ Autonomous Data Collection Notice\n\n- **Status**: AI generation skipped (Quota exhausted or models unavailable).\n- **Action**: Database retained safely; system will retry on next schedule.\n`;
-      fs.appendFileSync(summaryFile, md, 'utf-8');
-    }
-    return;
+    console.warn('⚠️ Could not generate issue content across candidate models (quota exhausted or API unavailable). Continuing with link health cycle...');
+  } else {
+    console.log(`\n✨ Discovered and formatted ${newIssues.length} new unique issues!`);
   }
 
-  console.log(`\n✨ Discovered and formatted ${newIssues.length} new unique issues!`);
+  // Periodic 6-Hour Broken Reference Link Detection & Free-AI-First Auto-Repair Cycle
+  const linkAutoCfg = readLinkAutoRepairConfig(dataDir);
+  let linkRepairRes: Awaited<ReturnType<typeof runAutonomousLinkRepairCycle>> | null = null;
+  let repairedIssueIds = new Set<string>();
+  if (linkAutoCfg.enabled !== false && combinedIssues.length > 0) {
+    try {
+      console.log(`\n🔗 [6h Link Auto-Repair] Scanning stale/broken references and auto-repairing via Free AI First...`);
+      linkRepairRes = await runAutonomousLinkRepairCycle({
+        issues: combinedIssues,
+        dataDir,
+        triggerSource: 'github-actions',
+        geminiApiKey: hasGeminiKey ? apiKey : undefined,
+        scanLimit: Math.min(35, linkAutoCfg.scanBatchSize || 25),
+        maxRepairs: linkAutoCfg.maxRepairsPerRun || 6,
+        autoApply: linkAutoCfg.autoApplyVerified !== false
+      });
+      combinedIssues = linkRepairRes.issues as KnownIssue[];
+      if (linkRepairRes.report.autoAppliedCount > 0) {
+        const repairedIds = new Set(
+          linkRepairRes.newlyCreated.filter((p) => p.autoApplied).map((p) => p.issueId)
+        );
+        repairedIssueIds = repairedIds;
+        const updatedProposals = linkRepairRes.proposals.map((p) =>
+          linkRepairRes!.newlyCreated.some((n) => n.id === p.id && p.autoApplied)
+            ? { ...p, githubSynced: true }
+            : p
+        );
+        writeLinkRepairProposals(updatedProposals, dataDir);
+        linkRepairRes.report.githubSynced = true;
+        linkRepairRes.report.githubSyncNote = 'GitHub Actions GitOps 커밋 반영';
+        writeLinkAutoRepairConfig({
+          ...linkRepairRes.config,
+          lastReport: linkRepairRes.report
+        }, dataDir);
+      }
+      console.log(
+        `✅ [6h Link Auto-Repair] Scanned ${linkRepairRes.report.scannedIssuesCount} · Self-healed ${linkRepairRes.report.selfHealedCount} · Auto-applied ${linkRepairRes.report.autoAppliedCount} (Free AI: ${linkRepairRes.report.freeAiRepairedCount}, Gemini Fallback: ${linkRepairRes.report.geminiFallbackRepairedCount})`
+      );
+    } catch (linkErr: any) {
+      console.warn(`⚠️ [6h Link Auto-Repair] Pass skipped due to error: ${linkErr?.message || linkErr}`);
+    }
+  }
 
-  if (newIssues.length > 0) {
-    // Merge into issues.json
-    const updatedIssues = [...existingIssues, ...newIssues];
-    fs.writeFileSync(issuesFilePath, JSON.stringify(updatedIssues, null, 2), 'utf-8');
-    console.log(`💾 Saved updated dataset (${updatedIssues.length} total) to ${issuesFilePath}`);
+  const datasetChanged = newIssues.length > 0 || Boolean(linkRepairRes?.changedIssues);
+  if (datasetChanged) {
+    // Save updated issues.json
+    fs.writeFileSync(issuesFilePath, JSON.stringify(combinedIssues, null, 2), 'utf-8');
+    console.log(`💾 Saved updated dataset (${combinedIssues.length} total) to ${issuesFilePath}`);
 
     // Automatically synchronize bundled main seed (src/data/knownIssues.ts) if enabled
     if (autoIntegrateSeed) {
       try {
         const knownIssuesTsPath = path.resolve(process.cwd(), 'src', 'data', 'knownIssues.ts');
-        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(updatedIssues, null, 2)};\n`;
+        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(combinedIssues, null, 2)};\n`;
         fs.writeFileSync(knownIssuesTsPath, tsContent, 'utf-8');
-        console.log(`🔄 Auto-integrated ${updatedIssues.length} issues into ${knownIssuesTsPath}`);
+        console.log(`🔄 Auto-integrated ${combinedIssues.length} issues into ${knownIssuesTsPath}`);
       } catch (syncErr: any) {
         console.warn(`⚠️ Failed to sync src/data/knownIssues.ts:`, syncErr.message);
       }
@@ -587,35 +708,47 @@ JSON Schema:
       console.log('ℹ️ Skipping src/data/knownIssues.ts sync (autoIntegrateSeed: false).');
     }
 
-    // Update github-feed.json
-    const feedData = {
-      lastCollectedAt: nowIso,
-      modelUsed: successfulModel,
-      targetCategory,
-      newlyAddedCount: newIssues.length,
-      totalIssuesCount: updatedIssues.length,
-      newIssues: newIssues.map(i => ({
-        id: i.id,
-        code: i.code,
-        title: i.title,
-        category: i.category
-      }))
-    };
-    fs.writeFileSync(feedFilePath, JSON.stringify(feedData, null, 2), 'utf-8');
-    console.log(`📄 Wrote feed summary to ${feedFilePath}`);
+    // Update github-feed.json when new issues were collected
+    if (newIssues.length > 0) {
+      const feedData = {
+        lastCollectedAt: nowIso,
+        modelUsed: successfulModel,
+        targetCategory,
+        newlyAddedCount: newIssues.length,
+        totalIssuesCount: combinedIssues.length,
+        newIssues: newIssues.map(i => ({
+          id: i.id,
+          code: i.code,
+          title: i.title,
+          category: i.category
+        }))
+      };
+      fs.writeFileSync(feedFilePath, JSON.stringify(feedData, null, 2), 'utf-8');
+      console.log(`📄 Wrote feed summary to ${feedFilePath}`);
+    }
 
     // Optional Webhook Push to Live Web Application (HMAC-SHA256 signed)
     const webhookUrl = process.env.APP_WEBHOOK_URL;
     const cronSecret = process.env.CRON_SECRET;
+    const changedIssuesForWebhook = [
+      ...newIssues,
+      ...combinedIssues.filter((i) => repairedIssueIds.has(i.id) && !newIssues.some((n) => n.id === i.id))
+    ];
 
-    if (webhookUrl && webhookUrl.startsWith('http')) {
-      console.log(`\n📡 Transmitting new data to live app webhook: ${webhookUrl}...`);
+    if (webhookUrl && webhookUrl.startsWith('http') && changedIssuesForWebhook.length > 0) {
+      console.log(`\n📡 Transmitting ${changedIssuesForWebhook.length} updated issue(s) to live app webhook: ${webhookUrl}...`);
       try {
         const syncEndpoint = webhookUrl.replace(/\/+$/, '') + '/api/github/sync';
         const bodyStr = JSON.stringify({
-          issues: newIssues,
+          issues: changedIssuesForWebhook,
           source: 'GitHub Actions Automated Collector',
-          feed: feedData
+          feed: newIssues.length > 0 ? {
+            lastCollectedAt: nowIso,
+            modelUsed: successfulModel,
+            targetCategory,
+            newlyAddedCount: newIssues.length,
+            totalIssuesCount: combinedIssues.length
+          } : undefined
         });
         const headers: Record<string, string> = {
           'Content-Type': 'application/json'
@@ -655,11 +788,11 @@ JSON Schema:
       } catch (webhookErr: any) {
         console.warn(`⚠️ Failed to ping web application webhook:`, webhookErr.message);
       }
-    } else {
+    } else if (!webhookUrl || !webhookUrl.startsWith('http')) {
       console.log('ℹ️ APP_WEBHOOK_URL not set; skipping live web app push.');
     }
   } else {
-    console.log('ℹ️ No new unique issues were discovered in this cycle.');
+    console.log('ℹ️ No new unique issues or link changes were recorded in this cycle.');
     const webhookUrl = process.env.APP_WEBHOOK_URL;
     const cronSecret = process.env.CRON_SECRET;
     if (webhookUrl && webhookUrl.startsWith('http')) {
@@ -668,8 +801,8 @@ JSON Schema:
         const hbBody = JSON.stringify({
           eventType: 'collector-heartbeat',
           source: 'GitHub Actions Automated Collector',
-          summary: `수집 주기 완료 (${targetCategory}, 모델: ${successfulModel}) — 신규 중복 제외 0건`,
-          details: { targetCategory, modelUsed: successfulModel, totalIssues: existingIssues.length }
+          summary: `수집 및 링크 점검 완료 (${targetCategory}, 모델: ${successfulModel || 'auto'}) — 변경 0건`,
+          details: { targetCategory, modelUsed: successfulModel, totalIssues: combinedIssues.length }
         });
         const hbHeaders: Record<string, string> = { 'Content-Type': 'application/json' };
         if (cronSecret) {
@@ -687,12 +820,17 @@ JSON Schema:
   // GitHub Actions Step Summary
   const summaryFile = process.env.GITHUB_STEP_SUMMARY;
   if (summaryFile && fs.existsSync(summaryFile)) {
-    let md = `## 🤖 Windows Fix Wizard - Data Collection Report\n\n`;
+    let md = `## 🤖 Windows Fix Wizard - Data Collection & Link Healing Report\n\n`;
     md += `- **Execution Time**: \`${nowIso}\`\n`;
-    md += `- **AI Model**: \`${successfulModel}\`\n`;
+    md += `- **AI Model**: \`${successfulModel || 'n/a'}\`\n`;
     md += `- **Target Category**: \`${targetCategory}\`\n`;
     md += `- **New Issues Collected**: \`${newIssues.length}\`\n`;
-    md += `- **Total Issues in Database**: \`${existingIssues.length + newIssues.length}\`\n\n`;
+    md += `- **Total Issues in Database**: \`${combinedIssues.length}\`\n`;
+    if (linkRepairRes?.report) {
+      const lr = linkRepairRes.report;
+      md += `- **Broken Link Auto-Repair**: Scanned \`${lr.scannedIssuesCount}\` · Auto-Applied \`${lr.autoAppliedCount}\` (Free AI: \`${lr.freeAiRepairedCount}\`, Gemini Fallback: \`${lr.geminiFallbackRepairedCount}\`, Self-Healed: \`${lr.selfHealedCount}\`)\n`;
+    }
+    md += `\n`;
 
     if (newIssues.length > 0) {
       md += `### 📋 Newly Added Windows Solutions\n\n`;
@@ -703,6 +841,15 @@ JSON Schema:
       }
     } else {
       md += `> No new unique issues discovered this cycle (prevented duplicates).\n`;
+    }
+
+    if (linkRepairRes && linkRepairRes.newlyCreated.length > 0) {
+      md += `\n### 🔗 Official Microsoft Reference URLs Auto-Repaired\n\n`;
+      md += `| Issue Code | AI Tier / Provider | Replaced URL | HTTP |\n`;
+      md += `| :--- | :--- | :--- | :--- |\n`;
+      for (const rep of linkRepairRes.newlyCreated) {
+        md += `| \`${rep.issueCode || rep.issueId}\` | ${rep.aiTier || 'free'} (\`${rep.aiProviderUsed || 'auto'}\`) | ${rep.proposedUrl} | ${rep.verifiedHttpStatus || 200} |\n`;
+      }
     }
 
     fs.appendFileSync(summaryFile, md, 'utf-8');

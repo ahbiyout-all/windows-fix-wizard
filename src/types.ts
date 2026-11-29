@@ -100,8 +100,46 @@ export interface LinkRepairProposal {
   groundingDomain?: string;
   reason?: string;
   status: 'pending' | 'approved' | 'rejected';
+  autoApplied?: boolean;
+  aiProviderUsed?: string;
+  aiModelUsed?: string;
+  aiTier?: 'keyless' | 'free-key' | 'gemini-search' | 'manual';
+  triggerSource?: 'scheduler-6h' | 'maintenance' | 'github-actions' | 'manual';
+  githubSynced?: boolean;
   checkedAt: string;
   resolvedAt?: string;
+}
+
+export interface LinkAutoRepairReport {
+  timestamp: string;
+  triggerSource: 'scheduler-6h' | 'maintenance' | 'github-actions' | 'manual';
+  scannedIssuesCount: number;
+  brokenDetectedCount: number;
+  selfHealedCount: number;
+  processedBrokenUrlsCount: number;
+  repairedCount: number;
+  autoAppliedCount: number;
+  queuedPendingCount: number;
+  freeAiRepairedCount: number;
+  geminiFallbackRepairedCount: number;
+  skippedCount: number;
+  githubSynced: boolean;
+  githubSyncNote?: string;
+  durationMs: number;
+}
+
+export interface LinkAutoRepairConfig {
+  enabled: boolean;
+  autoApplyVerified: boolean;
+  autoSyncGithub: boolean;
+  intervalHours: number;
+  scanBatchSize: number;
+  maxRepairsPerRun: number;
+  failedUrlCooldowns?: Record<string, string>;
+  lastAutoRepairAt: string | null;
+  nextAutoRepairAt: string | null;
+  lastReport: LinkAutoRepairReport | null;
+  updatedAt?: string;
 }
 
 export interface WebhookTelemetryEvent {

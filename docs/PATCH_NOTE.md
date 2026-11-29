@@ -1,6 +1,93 @@
-# Patch Note - System Update (v3.112.0)
+# Patch Note - System Update (v3.117.0)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.117.0] - 2026-11-29
+
+### 🔧 Bug Fixes & Stability Improvements
+- **관리자 페이지 전체 오류 검증 및 다중 결함 일괄 수정 (`server.ts`, `src/App.tsx`, 관리자 패널 10개 컴포넌트)**:
+  - **GitHub Actions 403/429 Rate Limit 시 배포/워크플로 모니터 공백화 해결**: `/api/github/workflow-status`, `/api/github/workflow-runs`, `/api/github/workflow-run-jobs`가 인메모리 + 디스크(`data/github_workflow_telemetry_cache.json`) 캐시로 마지막 정상 텔레메트리를 보존해 Rate Limit 시에도 `stale: true`와 함께 기존 실행 이력을 유지하도록 개선했습니다. `PagesDeploymentLogMonitor.tsx`의 무조건 예외 처리로 화면이 덮이던 문제와 `useEffect` 객체 참조 의존성으로 인한 폴링 재시작 루프를 제거하고, `GitHubWorkflowStatus.tsx`와 `DeploymentDashboardWidget.tsx`의 캐시/한도 상태 배지 표시를 정확히 동기화했습니다.
+  - **할당량 차트 3시간 수집 주기 동기화 (`DailyQuotaUsageChart.tsx`, `server.ts`)**: `v3.116.0`의 3시간 주기(`17 */3 * * *`, 일 8회) 변경 이후에도 `/api/admin/daily-quota-stats` 및 차트 UI에 이전 `6h Cron` / `4 Sync Runs / Day`가 남아있던 문제를 수정해 서버 `github-collector-options.json` 기준 동적 크론·일일 실행 횟수를 실시간 반영하도록 변경했습니다.
+  - **API 키 설정 저장/조회 경로 불일치 해결 (`server.ts`)**: `GET /api/settings/api-keys`가 `process.cwd()` 기준 경로를 읽어 `DATA_DIR`과 어긋날 수 있던 문제를 `DATA_DIR` 일원화로 수정했습니다.
+  - **관리자 인증 토큰 조회·로그아웃 정합성 및 안전 파싱 보강 (`src/App.tsx` 및 10개 관리자 컴포넌트)**: `getAuthHeaders`, `MemberManagementPanel`, `DailyQuotaUsageChart`, `SystemEventLogPanel`, `PowerShellVerifierPanel` 모두 `localStorage`와 `sessionStorage` 토큰을 일관 조회하도록 통일하고 로그아웃 시 양쪽 세션을 정리하며, HTML/502 비-JSON 응답에도 파싱 오류가 나지 않도록 `parseJsonResponse`와 `Date.parse` 유효성 가드를 적용했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 일원화 (`v3.117.0`)**: `package.json`, `src/App.tsx` (`APP_VERSION`), `/docs/PATCH_NOTE.md` 버전을 `v3.117.0`으로 일괄 동기화했습니다.
+
+---
+
+## [v3.116.0] - 2026-11-29
+
+### 🔧 Bug Fixes & Stability Improvements
+- **최근 12시간 정기 크론 자동 수집량 불일치(3시간 3회 기대 vs 6~10시간 간격·회당 1건 수집) 정밀 진단 및 근본 해결 (`scripts/github-collector.ts`, `server.ts`, `.github/workflows/windows-fix-collector.yml`, `data/github-collector-options.json`, `src/App.tsx`)**:
+  - **12시간 실측 분석 결과**: `data/github-collector-options.json`은 `3시간 주기 · 회당 3건`(`batchSize: 3`, 12시간 기대치 4회×3건=12건)으로 설정되어 있었으나, 실제로는 최근 12시간(`2026-11-28 20:34~2026-11-29 09:34 KST`) 동안 GitHub Actions가 **2회(`17:26 UTC`, `23:31 UTC`)만 실행되고 매회 1건씩(총 2건)만 수집**된 것을 확인했습니다.
+  - **원인 1 (로컬 워크플로 6시간 덮어쓰기 및 기본값 불일치)**: `.github/workflows/windows-fix-collector.yml` 스케줄이 이전 6시간 패치 시 `0 */6 * * *`로 덮어쓰여 있었고, `server.ts`·`src/App.tsx` 기본값 역시 `0 */6 * * *` / `batchSize: 2`로 남아있었으며 `POST /api/github/collector-options` 저장 시 로컬 워크플로 파일이 동기화되지 않던 문제를 해결했습니다.
+  - **원인 2 (GitHub Actions `:00` 정시 UTC 크론 지연·누락)**: 매시 `:00` 정시 크론(`0 */3 * * *`)이 GitHub 공용 러너 정체로 2.5~10시간씩 지연·스킵되던 현상을 해결하기 위해 정시 혼잡을 회피하는 **`17 */3 * * *` (매 3시간 · 일 8회)** 스케줄로 정렬했습니다.
+  - **원인 3 (`github-collector.ts` 조기 종료 버그로 인한 회당 1건 수집)**: 기존 수집 루프가 1건만 중복 검사를 통과해도 `if (newIssues.length > 0) break;`로 즉시 종료되어, 무키 AI(`Pollinations openai-fast`)가 1~2건만 반환하거나 일부가 중복 제거되면 3건을 채우지 못하던 문제를 수정했습니다. 이제 `newIssues.length >= batchSize`를 충족할 때까지 최대 5회 부족분(`remainingNeeded`) 보충 패스를 실행하고 `maxTokens: 4096` 및 간결한 중복 제외 목록을 전달합니다.
+  - **원인 4 (백엔드 무키 폴백 차단 해제 및 3시간 수집량 보완 워치독 추가)**: `server.ts`의 `runAiSyncInternal`에서 `GEMINI_API_KEY` 미설정 시 무키 AI 폴백 도달 전에 조기 반환하던 버그를 제거하고, 30분 주기 **`runCollectorCadenceWatchdog` (`10,40 * * * *`)**를 신설해 GitHub Actions가 크론을 누락하거나 3건 미만만 수집한 경우 현재 3시간 주기 부족분(`3 - collectedInWindow`)을 백엔드가 자동 보충하고 `data/github-feed.json` 및 `src/data/knownIssues.ts`를 함께 갱신합니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **GitOps 수집 스케줄 UI 및 가이드 동기화 (`src/App.tsx`)**:
+  - `CRON_SCHEDULE_PRESETS`에 `17 */3 * * * (매 3시간마다 · :17 정시 혼잡 회피 권장)` 프리셋을 기본값으로 추가하고, GitOps 아키텍처·크론 시간표 안내 카드를 3시간 주기 기준으로 최신화했습니다.
+
+---
+
+## [v3.115.0] - 2026-11-28
+
+### 🚀 Major New Features & Integrations
+- **6시간 주기 무료 AI 우선 깨진 참고 링크 자동 탐지·교정·GitHub 자동 동기화 파이프라인 구축 (`lib/link-repair-engine.ts`, `server.ts`, `scripts/github-collector.ts`, `.github/workflows/windows-fix-collector.yml`)**:
+  - 백엔드 6시간 크론(`30 */6 * * *`, 부팅 55초 후 5.5시간 경과 시 자동 캐치업), 정기 유지보수(`runMaintenance`), GitHub Actions(`0 */6 * * *`)가 깨진 참고 URL을 자동 탐지하고, **무키·무료 AI 풀(Pollinations · OVHcloud · Duck.ai · Custom HTTPS → Groq · Mistral · NVIDIA · Cohere · OpenRouter · Cloudflare · HF · Cerebras · DeepInfra)을 최우선 호출**한 뒤 미해결 건만 **Gemini Search Grounding(`gemini-4-hydrogen` + `googleSearch`) 폴백**으로 공식 Microsoft 문서 URL을 탐색합니다.
+  - 탐색된 후보 URL과 리다이렉트 최종 목적지가 공식 Microsoft 도메인(`learn.microsoft.com`, `support.microsoft.com` 등)이며 라이브 HTTP `200`/`206` 응답을 반환하는 경우에만 즉시 이슈 `sourceUrls`를 자동 교정·적용(`autoApplied: true`)하고 `data/link_repair_proposals.json`에 AI 티어·프로바이더·실행 트리거 이력을 기록합니다.
+  - 교정으로 `data/issues.json`이 변경되면 백엔드(`pushUpdatedIssuesToGithubIfConfigured`) 및 GitHub Actions GitOps가 연결된 GitHub 저장소에 변경 사항을 자동 커밋·푸시합니다.
+- **링크 교정 워크벤치 6시간 자동화 제어 및 감사 UI 고도화 (`src/components/LinkRepairWorkbench.tsx`, `src/types.ts`)**:
+  - 워크벤치 상단에 6시간 주기 자동 교정·즉시 반영·GitHub 자동 커밋 정책 토글(`POST /api/admin/links/auto-repair-config`)과 즉시 전체 스캔+무료 AI 교정 버튼(`POST /api/admin/links/auto-repair`), 최근/다음 예정 실행 시각을 추가했습니다.
+  - `자동 교정 반영`, `깨진 링크 이슈`, `승인 대기`, `전체 이력` 필터 탭과 항목별 AI 티어/프로바이더(`무키 AI`, `무료 티어`, `Gemini Search 폴백`) 및 GitHub 동기화 상태 표시를 통합했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **리다이렉트 홉 SSRF 차단 · 공식 도메인 화이트리스트 · 프롬프트 마스킹 (`lib/link-repair-engine.ts`, `server.ts`)**:
+  - `fetchWithValidatedRedirects`로 최대 4홉 리다이렉트 목적지마다 `isSafeExternalHttpUrl`(로컬·사설·CGNAT·링크로컬·IPv6 ULA 차단)을 검증하고, 신규 교정 URL은 `https:` 공식 Microsoft 도메인만 허용합니다.
+  - 외부 무키 AI 프롬프트 전달 시 `sanitizePromptForKeylessEndpoint`로 API 키·토큰 패턴을 마스킹하며, 신규 제어 라우트(`/api/admin/links/auto-repair`, `/api/admin/links/auto-repair-config`)에 `requireAdmin` 인증을 적용했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **복구 URL 자가 치유 및 미해결 URL 24시간 재시도 쿨다운 (`lib/link-repair-engine.ts`)**:
+  - 일시적 장애였다가 HTTP 200으로 정상 복구된 링크는 자동 교정 패스 중 `brokenLinks` 플래그를 즉시 자가 치유 해제하며, 모든 AI 티어에서도 대체 URL을 찾지 못한 레거시 링크는 `failedUrlCooldowns`로 24시간 재시도 쿨다운을 적용해 중복 API 호출을 방지합니다.
+
+---
+
+## [v3.114.0] - 2026-11-28
+
+### 🚀 Major New Features & Integrations
+- **6시간 주기 무가입·무키(Keyless) AI 모델 자동 수집 및 한국어 JSON 벤치마크 기반 자동 교체 엔진 구축 (`lib/ai-resilience-router.ts`, `server.ts`, `scripts/github-collector.ts`, `.github/workflows/windows-fix-collector.yml`)**:
+  - 백엔드 크론(`15 */6 * * *`, 부팅 40초 후 5.5시간 경과 시 자동 캐치업)과 GitHub Actions(`0 */6 * * *`)가 6시간마다 Pollinations, OVHcloud, Duck.ai, OpenRouter `:free`, NVIDIA NIM, Hugging Face, DeepInfra 공개 카탈로그에서 가용 모델을 자동 수집하고 벤치마크 후 `data/ai-model-registry.json`에 커밋·반영합니다.
+  - **`scoreKoreanJsonBenchmark` & `benchmarkAndRotateModels`**: 후보 모델을 실제 한국어 Windows 오류 JSON 생성 과제로 프로브해 JSON 파싱 가능성(40점), 필수 스키마 필드 `code/category/title/symptoms/script`(25점), 한글 무결성(20점), 응답 속도 티어(15점)를 합산해 0~100점으로 평가하고 최고 점수 모델로 자동 순환(Rotation)합니다.
+  - **신규 무가입/공개 프로바이더 및 사용자 지정 공개 HTTPS 엔드포인트 지원**: 익명 SSE 기반 **Duck.ai(`duckai`)** 어댑터(`418/429` 10분 쿨다운 포함), **DeepInfra(`deepinfra`)** 공개 모델 카탈로그(`DEEPINFRA_API_KEY` 선택 연동), 관리자가 직접 등록·토글·테스트할 수 있는 **Custom Public HTTPS Keyless OpenAI-Compatible Endpoint** 관리를 추가했습니다.
+  - **하이브리드 라우팅 정책 `keyless-auto` 신설**: 기존 `quota-split`(할당량 분할) 및 `gemini-first`(Gemini 우선)와 함께 벤치마크 1위 무키 풀을 우선 호출하고 실패 시 Gemini 및 무료 API 키 풀로 자동 폴백하는 **`keyless-auto`** 라우팅 모드를 추가했습니다.
+- **AI Resilience & Keyless Hub 벤치마크 순위표 및 자동 교체 제어 UI 고도화 (`src/App.tsx`, `src/components/FreeAiExplorerAndKeyPanel.tsx`)**:
+  - `#ai-resilience-strategy-hub`에 벤치마크 랭킹 스코어보드 테이블(점수·지연시간·연속 실패·상태 배지·즉시 승격 버튼), 최근 모델 교체 이력, 6시간 자동 교체 스위치, 3단 라우팅 정책 선택기, Custom HTTPS 키리스 엔드포인트 추가/테스트/삭제 UI를 구축했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **Custom Keyless HTTPS 엔드포인트 SSRF 방어 (`isSafePublicHttpsUrl`) 및 키 마스킹 (`sanitizePromptForKeylessEndpoint`)**:
+  - 사용자 등록 키리스 엔드포인트는 `https:` 스킴만 허용하며 `localhost`, `.local`, `.internal`, 사설 IPv4(`10.x`, `172.16-31.x`, `192.168.x`), 링크-로컬(`169.254.x`), CGNAT(`100.64/10`), IPv6 ULA/루프백/IPv4-mapped 대역을 차단합니다.
+  - 키리스 엔드포인트로 전송되는 프롬프트에서 API 키·Bearer 토큰·PAT 패턴을 자동 마스킹하며, 신규 라우트(`/api/ai/rotate-models`, `/api/ai/custom-keyless-endpoint`, `/api/ai/discover-models`, `/api/ai/resilience-config`, `/api/ai/circuit-breaker/reset`) 모두 `requireAdmin` 인증으로 보호했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **연속 실패 모델 자동 격리 및 서킷 브레이커 연동 (`lib/ai-resilience-router.ts`, `server.ts`)**:
+  - 벤치마크에서 연속 3회 실패한 모델은 자동으로 `quarantined` 격리 및 6시간 서킷 브레이커가 작동해 트래픽에서 제외되며, 서킷 브레이커 초기화 시 격리 상태도 함께 정상 해제되도록 연동했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **무키 실시간 탐색기 확장 (`src/components/FreeAiExplorerAndKeyPanel.tsx`)**:
+  - Pollinations, OVHcloud와 함께 Duck.ai 즉시 테스트 스트립 및 DeepInfra 모델 카탈로그 탭을 통합해 관리자 화면에서 단건 응답 품질을 바로 검증할 수 있습니다.
+
+---
+
+## [v3.113.0] - 2026-11-27
+
+### 🚀 Major New Features & Integrations
+- **GitHub PAT 토큰 권한 및 저장소 접근 자동 검증 기능('PAT 권한 검증' / Test Connection) 추가 (`src/App.tsx`, `server.ts`)**:
+  - 관리자 콘솔 내 `#github-settings-card` 영역에 **`PAT 권한 검증` ('Test Connection')** 버튼을 신설하여, 전체 수동 동기화를 트리거하지 않고도 사용자의 GitHub PAT 토큰이 `repo` 및 `workflow` 스코프와 대상 저장소에 대한 읽기/푸시 권한을 정상 보유하고 있는지 즉각 진단할 수 있습니다.
+  - 서버사이드 백엔드 프록시(`POST /api/github/test-connection`) 및 정적 웹 모드 클라이언트 폴백을 통해 `https://api.github.com/user` (인증 및 `x-oauth-scopes` 헤더 확인)와 `https://api.github.com/repos/{repo}` (저장소 접근성 확인)를 안전하게 검증하고 결과를 시각적 배지로 안내합니다.
 
 ---
 

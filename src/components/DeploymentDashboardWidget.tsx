@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { parseJsonResponse } from '../utils/safeFetch';
 import { 
   ResponsiveContainer,
   BarChart,
@@ -113,12 +114,15 @@ export const DeploymentDashboardWidget: React.FC<DeploymentDashboardWidgetProps>
           const proxyUrl = `/api/github/workflow-runs?repo=${encodeURIComponent(`${owner}/${repo}`)}&perPage=25${isManualRefresh ? '&refresh=1' : ''}`;
           const proxyRes = await fetch(proxyUrl, { headers: { ...authHdrs } });
           if (proxyRes.ok) {
-            const proxyData = await proxyRes.json();
+            const proxyData = await parseJsonResponse<any>(proxyRes);
             if (typeof proxyData.hasServerToken === 'boolean') {
               setServerTokenDetected(proxyData.hasServerToken);
             }
             if (proxyData.success && Array.isArray(proxyData.runs) && proxyData.runs.length > 0) {
               workflowRuns = proxyData.runs;
+              if (proxyData.rateLimited) {
+                hitRateLimit = true;
+              }
             } else if (proxyData.rateLimited) {
               hitRateLimit = true;
             }
@@ -144,7 +148,7 @@ export const DeploymentDashboardWidget: React.FC<DeploymentDashboardWidgetProps>
             throw new Error(`GitHub API error: HTTP ${res.status}`);
           }
         } else {
-          const data = await res.json();
+          const data = await parseJsonResponse<any>(res);
           if (Array.isArray(data.workflow_runs) && data.workflow_runs.length > 0) {
             workflowRuns = data.workflow_runs;
           }
@@ -157,6 +161,9 @@ export const DeploymentDashboardWidget: React.FC<DeploymentDashboardWidgetProps>
         setError(language === 'en' ? 'GitHub API rate limit reached (showing cached runs if available).' : 'GitHub API 요청 한도 초과 (캐시된 실행 이력 표시 중)');
         setLastUpdated(new Date().toLocaleTimeString(language === 'en' ? 'en-US' : 'ko-KR'));
         return;
+      }
+      if (hitRateLimit && workflowRuns && workflowRuns.length > 0) {
+        setError(language === 'en' ? 'GitHub API rate limit reached — displaying server cached runs.' : 'GitHub API 한도 도달 — 서버 캐시 실행 이력을 표시 중입니다.');
       }
 
       if (workflowRuns && workflowRuns.length > 0) {

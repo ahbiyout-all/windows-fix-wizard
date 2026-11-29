@@ -20,8 +20,14 @@ import {
   tripCircuitBreaker,
   pruneExpiredCircuitBreakers,
   discoverLiveModels,
+  discoverAndRotateModels,
+  benchmarkAndRotateModels,
+  scoreKoreanJsonBenchmark,
   callExternalFreeProvider,
+  callCustomKeylessEndpoints,
   probeExternalProvider,
+  probeCustomKeylessEndpoint,
+  isSafePublicHttpsUrl,
   getKeylessRateLimitStatus,
   contentsToPromptText,
   buildExternalFallbackPrompt,
@@ -35,8 +41,19 @@ import {
   ALL_EXTERNAL_PROVIDER_IDS,
   SYSTEM_CONFIG_KEY_FIELDS,
   type ProviderId,
-  type WorkloadType
+  type WorkloadType,
+  type CustomKeylessEndpoint
 } from "./lib/ai-resilience-router";
+import {
+  verifyUrlWithStatus,
+  verifySingleUrlReachable,
+  isOfficialMicrosoftDomain,
+  readLinkRepairProposals as readLinkRepairProposalsEngine,
+  writeLinkRepairProposals as writeLinkRepairProposalsEngine,
+  readLinkAutoRepairConfig,
+  writeLinkAutoRepairConfig,
+  runAutonomousLinkRepairCycle
+} from "./lib/link-repair-engine";
 
 const getKSTISOString = (ts: number = Date.now()) => {
   const kst = new Date(ts + 9 * 3600000);
@@ -258,7 +275,8 @@ function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> 
     hasCloudflareAccountId: Boolean(String(cfg.cloudflareAccountId || '').trim()),
     hasCloudflareToken: Boolean(String(cfg.cloudflareApiToken || '').trim()),
     hasHuggingfaceKey: Boolean(String(cfg.huggingfaceApiKey || '').trim()),
-    hasCerebrasKey: Boolean(String(cfg.cerebrasApiKey || '').trim())
+    hasCerebrasKey: Boolean(String(cfg.cerebrasApiKey || '').trim()),
+    hasDeepinfraKey: Boolean(String(cfg.deepinfraApiKey || '').trim())
   };
   for (const field of SYSTEM_CONFIG_KEY_FIELDS) {
     masked[field] = String(cfg[field] || '').trim() ? '••••••••' : '';
@@ -542,9 +560,39 @@ function writeLocalCollection(collection: string, data: any[]) {
   }
 }
 
+function getConfiguredDailyGitopsSyncs(): number {
+  try {
+    const optPath = path.join(DATA_DIR, 'github-collector-options.json');
+    if (fs.existsSync(optPath)) {
+      const parsed = JSON.parse(fs.readFileSync(optPath, 'utf8'));
+      if (parsed?.enabled === false) return 0;
+      const cronExpr = String(parsed?.scheduleCron || '17 */3 * * *').trim();
+      const parts = cronExpr.split(/\s+/);
+      if (parts.length === 5) {
+        const minField = parts[0];
+        const hourField = parts[1];
+        const minsPerHour = minField.includes(',')
+          ? minField.split(',').length
+          : minField.startsWith('*/')
+            ? Math.max(1, Math.floor(60 / (parseInt(minField.slice(2), 10) || 60)))
+            : 1;
+        if (hourField === '*') return 24 * minsPerHour;
+        if (hourField.startsWith('*/')) {
+          const step = parseInt(hourField.slice(2), 10);
+          if (step > 0 && step <= 24) return Math.ceil(24 / step) * minsPerHour;
+        }
+        if (hourField.includes(',')) return hourField.split(',').length * minsPerHour;
+        return minsPerHour;
+      }
+    }
+  } catch (_) {}
+  return 8;
+}
+
 function generateInitialQuotaRecords(days: number = 30): any[] {
   const list: any[] = [];
   const now = Date.now();
+  const baseGitops = getConfiguredDailyGitopsSyncs();
   for (let i = days - 1; i >= 0; i--) {
     const dateStr = getKSTISOString(now - i * 86400000).slice(0, 10);
     const [, mm, dd] = dateStr.split('-');
@@ -555,7 +603,6 @@ function generateInitialQuotaRecords(days: number = 30): any[] {
     const isSpikeDay = i === 2 || i === 8;
     const baseJamstack = Math.round((18000 + Math.sin((days - i) * 0.7) * 5500 + (isSpikeDay ? 22000 : 0)) * weekendFactor);
     const baseIdb = Math.round((42000 + Math.cos((days - i) * 0.5) * 12000 + (isSpikeDay ? 35000 : 0)) * weekendFactor);
-    const baseGitops = 4;
     const baseGemini = Math.round((280 + Math.sin((days - i) * 0.8) * 140 + (isSpikeDay ? 420 : 0)) * weekendFactor);
     const baseTokens = baseGemini * 1150;
 
@@ -611,7 +658,7 @@ function recordDailyQuotaMetric(metrics: {
         dayLabel,
         jamstackReads: 19420,
         indexedDbQueries: 48500,
-        gitopsSyncs: 4,
+        gitopsSyncs: getConfiguredDailyGitopsSyncs(),
         serverDbReads: 19420,
         serverDbWrites: 48500,
         geminiRequests: 0,
@@ -1148,6 +1195,40 @@ async function executeServerGeminiCall(
   const desiredMaxTokens = options.config?.maxOutputTokens || (wantsJsonOutput ? 4096 : undefined);
   const externalPromptString = buildExternalFallbackPrompt(promptString, options.config);
 
+  // Keyless Auto-Rotation Primary Mode ('keyless-auto'):
+  // Prioritizes benchmark-ranked keyless models (Pollinations / OVHcloud / Duck.ai / Custom Keyless) before falling back to Gemini/keyed tiers.
+  if (
+    registry.routingPolicy === 'keyless-auto' &&
+    registry.keylessFallbackEnabled !== false &&
+    !options.stream
+  ) {
+    const keylessPrimaryOrder = (registry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
+      (p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p)
+    );
+    for (const kp of keylessPrimaryOrder) {
+      const kRes = await callExternalFreeProvider(kp, externalPromptString, {
+        registry,
+        timeoutMs: wantsJsonOutput ? 30000 : 22000,
+        maxTokens: desiredMaxTokens
+      });
+      if (kRes && kRes.text) {
+        recordRegistryUsage(kp, kRes.modelUsed, false);
+        const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(kRes.text) : kRes.text;
+        return { text: normalizedText, modelUsed: `${kRes.modelUsed} [Keyless-Auto]`, keyUsed: kRes.keyUsed };
+      }
+    }
+    const customPrimaryRes = await callCustomKeylessEndpoints(externalPromptString, {
+      registry,
+      timeoutMs: wantsJsonOutput ? 30000 : 22000,
+      maxTokens: desiredMaxTokens
+    });
+    if (customPrimaryRes && customPrimaryRes.text) {
+      recordRegistryUsage(customPrimaryRes.provider, customPrimaryRes.modelUsed, false);
+      const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(customPrimaryRes.text) : customPrimaryRes.text;
+      return { text: normalizedText, modelUsed: `${customPrimaryRes.modelUsed} [Keyless-Auto]`, keyUsed: customPrimaryRes.keyUsed };
+    }
+  }
+
   // Workload-aware Quota Splitting:
   // If routingPolicy is 'quota-split' and the task does NOT need streaming or Google Search grounding,
   // try fast free external tiers (Groq -> Mistral -> Cloudflare) first to preserve Gemini quota!
@@ -1157,7 +1238,7 @@ async function executeServerGeminiCall(
     !options.enableSearch &&
     (options.workloadType === 'classification' || options.workloadType === 'fast-diagnostic')
   ) {
-    const splitWhitelist = new Set<ProviderId>(['groq', 'mistral', 'nvidia', 'cohere', 'cloudflare']);
+    const splitWhitelist = new Set<ProviderId>(['groq', 'mistral', 'nvidia', 'cohere', 'cloudflare', 'deepinfra']);
     const splitProviders = (registry.providerOrder || []).filter(
       (p): p is Exclude<ProviderId, 'gemini'> => p !== 'gemini' && splitWhitelist.has(p)
     );
@@ -1349,7 +1430,7 @@ async function executeServerGeminiCall(
     return { text: normalizedText, modelUsed: secondaryRes.modelUsed, keyUsed: secondaryRes.keyUsed };
   }
 
-  // Last-resort keyless serverless AI fallback (OVHcloud Anonymous / Pollinations.ai — only when ALL keyed providers are unset or exhausted)
+  // Last-resort keyless serverless AI fallback (OVHcloud / Pollinations / Duck.ai / Custom HTTPS Keyless — only when ALL keyed providers are unset or exhausted)
   const latestRegistry = loadAiModelRegistry();
   if (latestRegistry.keylessFallbackEnabled !== false) {
     const keylessOrder = (latestRegistry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
@@ -1369,6 +1450,20 @@ async function executeServerGeminiCall(
         recordRegistryUsage(keylessProvider, keylessRes.modelUsed, true);
         return { text: normalizedText, modelUsed: keylessRes.modelUsed, keyUsed: keylessRes.keyUsed };
       }
+    }
+
+    const customFallbackRes = await callCustomKeylessEndpoints(externalPromptString, {
+      registry: latestRegistry,
+      timeoutMs: wantsJsonOutput ? 32000 : 24000,
+      maxTokens: desiredMaxTokens
+    });
+    if (customFallbackRes && customFallbackRes.text) {
+      const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(customFallbackRes.text) : customFallbackRes.text;
+      if (options.stream && options.onChunk) {
+        options.onChunk(normalizedText);
+      }
+      recordRegistryUsage(customFallbackRes.provider, customFallbackRes.modelUsed, true);
+      return { text: normalizedText, modelUsed: customFallbackRes.modelUsed, keyUsed: customFallbackRes.keyUsed };
     }
   }
 
@@ -1416,7 +1511,8 @@ async function callSecondaryFreeAiApi(
       openrouter: customKeys?.openrouterKey || process.env.OPENROUTER_API_KEY || config.openrouterApiKey || "",
       cloudflare: process.env.CLOUDFLARE_API_TOKEN || config.cloudflareApiToken || "",
       huggingface: customKeys?.huggingfaceKey || process.env.HF_TOKEN || process.env.HUGGINGFACE_API_KEY || config.huggingfaceApiKey || "",
-      cerebras: process.env.CEREBRAS_API_KEY || config.cerebrasApiKey || ""
+      cerebras: process.env.CEREBRAS_API_KEY || config.cerebrasApiKey || "",
+      deepinfra: process.env.DEEPINFRA_API_KEY || config.deepinfraApiKey || ""
     };
 
     const externalOrder = (registry.providerOrder || ['gemini', ...ALL_EXTERNAL_PROVIDER_IDS])
@@ -1513,7 +1609,7 @@ async function sendEmailAlert(subject: string, htmlContent: string) {
   return { success: alertLog.success, info: alertLog.info };
 }
 
-async function runAiSync() {
+async function runAiSync(options?: { targetCount?: number; trigger?: string }) {
   if (isSyncInProgress) {
     console.log("[Engine Sync] Sync is already in progress. Skipping duplicate execution to conserve API rate limits.");
     return { success: false, error: "Sync already in progress" };
@@ -1521,7 +1617,7 @@ async function runAiSync() {
   isSyncInProgress = true;
   const syncStart = Date.now();
   try {
-    const result = await runAiSyncInternal();
+    const result = await runAiSyncInternal(options);
     if (result && result.success) {
       consecutiveFailures = 0; // Clear consecutive failures on success
       totalSyncSuccesses++;
@@ -1662,279 +1758,416 @@ async function getMaintenanceSettings(): Promise<any> {
   return settings;
 }
 
-async function runAiSyncInternal(): Promise<any> {
+async function runAiSyncInternal(options?: { targetCount?: number; trigger?: string }): Promise<any> {
   const now = Date.now();
-  let syncDetails: any = null;
-  console.log(`[${getKSTISOString(now)}] [ENGINE] runAiSync triggered.`);
-  
+  const triggerLabel = options?.trigger || 'runAiSync';
+  console.log(`[${getKSTISOString(now)}] [ENGINE] runAiSync triggered (${triggerLabel}).`);
+
   const engineSettings = await getMaintenanceSettings();
-  let collectorBatchSize: number | undefined;
+  let collectorOpts: any = {};
   try {
     const colOptPath = path.join(process.cwd(), 'data', 'github-collector-options.json');
     if (fs.existsSync(colOptPath)) {
-      const parsedColOpt = JSON.parse(fs.readFileSync(colOptPath, 'utf8'));
-      if (parsedColOpt && typeof parsedColOpt.batchSize === 'number') {
-        collectorBatchSize = parsedColOpt.batchSize;
-      }
+      collectorOpts = JSON.parse(fs.readFileSync(colOptPath, 'utf8')) || {};
     }
   } catch (_) {}
-  const batchSize = Math.min(10, Math.max(1, Number(collectorBatchSize || engineSettings.engineBatchSize) || 2));
-  
+
+  const collectorBatchSize = typeof collectorOpts.batchSize === 'number' ? collectorOpts.batchSize : undefined;
+  const targetBatchSize = Math.min(
+    10,
+    Math.max(1, Number(options?.targetCount || collectorBatchSize || engineSettings.engineBatchSize) || 3)
+  );
+  const dedupStrictness: 'strict' | 'balanced' = collectorOpts.dedupStrictness === 'balanced' ? 'balanced' : 'strict';
+  const targetWindowsVersions: string[] = Array.isArray(collectorOpts.targetWindowsVersions) && collectorOpts.targetWindowsVersions.length > 0
+    ? collectorOpts.targetWindowsVersions
+    : ['Windows 11', 'Windows 10'];
+  const allCategories = [
+    '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱',
+    '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽'
+  ];
+  const activePool: string[] = Array.isArray(collectorOpts.preferredTopics) && collectorOpts.preferredTopics.length > 0
+    ? collectorOpts.preferredTopics.filter((c: string) => allCategories.includes(c))
+    : allCategories;
+  const categoryPool = activePool.length > 0 ? activePool : allCategories;
+
   const allKeys = getAllAvailableKeys();
-  
-  // Throttle and quarantine filtering
   let validKeys = allKeys.filter(k => {
     if (k.isPlaceholder) return false;
     const invalidUntil = keyInvalidUntil.get(k.value) || 0;
     if (now < invalidUntil) return false;
     const throttledUntil = keyThrottledUntil.get(k.name) || 0;
-    if (now < throttledUntil) {
-      return false;
-    }
+    if (now < throttledUntil) return false;
     return true;
   });
-  
-  // Implement Load Balancing and Prioritization
+
   const defaultNames = ["GEMINI_API_KEY", "GOOGLE_API_KEY", "API_KEY"];
   const customKeys = validKeys.filter(k => !defaultNames.includes(k.name));
   const fallbackKeys = validKeys.filter(k => defaultNames.includes(k.name));
-  
   const rotateKeys = (keys: any[]) => {
     if (keys.length <= 1) return keys;
     const randomShift = Math.floor(Math.random() * keys.length);
     return [...keys.slice(randomShift), ...keys.slice(0, randomShift)];
   };
-
   validKeys = [...rotateKeys(customKeys), ...rotateKeys(fallbackKeys)];
 
   if (validKeys.length === 0) {
     const info = getApiKeyInfo();
     const errorMsg = info.placeholderReason || "No Valid Key";
     if (lastSyncError !== errorMsg || (now - lastSyncErrorTime) > 60 * 60 * 1000) {
-      console.log(`[Engine Sync] Standby: No valid Gemini API keys currently active (${errorMsg}). Serving queries via local database & GitOps cache.`);
+      console.log(`[Engine Sync] No Gemini key active (${errorMsg}); routing to external free-tier & keyless pool.`);
       lastSyncError = errorMsg;
       lastSyncErrorTime = now;
     }
-    return {
-      success: false,
-      throttled: true,
-      standby: true,
-      message: `No active, valid API keys found in secrets (${errorMsg}). Serving from local database & GitOps cache.`
-    };
+  } else {
+    lastSyncError = "";
   }
 
-  // Clear error cache
-  lastSyncError = ""; 
-
-  // 100% Local File DB Lookup for avoidList
-  const localIssues = readLocalCollection('issues');
-  const sortedLocal = [...localIssues].sort((a, b) => {
-    const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-    const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-    return tB - tA;
-  });
-  let avoidList = sortedLocal.slice(0, 30).map(i => i.title_en || i.title).join(', ');
-  
-  const randomCategory = ['Windows Update', 'Network', 'BSOD', 'Security', 'Performance', 'Storage', 'Drivers'][Math.floor(Math.random() * 7)];
-
-  const fullPrompt = `Search for ${batchSize} LATEST (2024-2026) Windows 10/11 troubleshooting guide(s) or error code(s).
-  Focus on category: ${randomCategory}.
-  DO NOT include issues already in this list: [${avoidList.substring(0, 500)}...].
-  Find specific, high-priority, and RECENT issues that users are currently facing (recent updates?).
-  
-  For each issue, provide:
-  1. A clear Korean title and symptoms.
-  2. The specific Windows Error Code (e.g. 0x80070005) or unique identifier.
-  3. A technical recovery script (PowerShell) if applicable.
-  4. Step-by-step manual recovery instructions in both Korean and English.
-  5. Valid source URLs from Microsoft Support, Reddit r/WindowsHelp, or known tech blogs.
-
-  IMPORTANT JSON FORMATTING RULES:
-  - Escape all backslashes in Windows paths (use double backslashes e.g. C:\\\\Windows\\\\System32).
-  - Do NOT use control characters or unescaped newlines inside JSON string values.
-
-  Return ONLY a raw JSON array of ${batchSize} object(s): 
-  [
-    { 
-      "category": "업데이트"|"네트워크"|"시스템/블루스크린"|"스토어/앱"|"정품인증"|"보안/백신", 
-      "code": "string", 
-      "title": "Korean title", 
-      "title_en": "English title", 
-      "symptoms": "Korean symptoms", 
-      "symptoms_en": "English symptoms", 
-      "script": "PowerShell script", 
-      "manualSteps": ["Korean steps"], 
-      "manualSteps_en": ["English steps"], 
-      "sourceUrls": ["real URLs"], 
-      "isLatest": true, 
-      "windowsVersions": ["Windows 11", "Windows 10"] 
+  let localIssues = readLocalCollection('issues');
+  const categoryCounts = new Map<string, number>();
+  for (const cat of categoryPool) categoryCounts.set(cat, 0);
+  for (const item of localIssues) {
+    if (item?.category && categoryCounts.has(item.category)) {
+      categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
     }
-  ]`;
+  }
+  const sortedCategories = [...categoryPool].sort(
+    (a, b) => (categoryCounts.get(a) || 0) - (categoryCounts.get(b) || 0)
+  );
+  const isPinnedCategory = collectorOpts.topicMode === 'fixed' && collectorOpts.fixedTopic && collectorOpts.fixedTopic !== 'all' && allCategories.includes(collectorOpts.fixedTopic);
+  const primaryCategory = isPinnedCategory
+    ? collectorOpts.fixedTopic
+    : (collectorOpts.topicMode === 'rotate'
+      ? categoryPool[new Date().getUTCHours() % categoryPool.length]
+      : sortedCategories[0]);
+
+  const maxPasses = Math.max(4, Math.min(6, targetBatchSize + 2));
+  const passCategories = isPinnedCategory
+    ? Array.from({ length: maxPasses }, () => primaryCategory)
+    : Array.from({ length: maxPasses }, (_, idx) => sortedCategories[idx % sortedCategories.length] || primaryCategory);
+
+  const rejectedCodesThisRun: string[] = [];
+  const addedSummaryItems: Array<{ id: string; code: string; title: string; category: string }> = [];
+  let totalAdded = 0;
+  let totalUpdated = 0;
+  let lastModelUsed = '';
+  let lastCategoryUsed = primaryCategory;
+  let lastFailureReason = '';
 
   const syncRegistry = loadAiModelRegistry();
-  const modelsToTry = getHealthyGeminiCandidates(undefined, syncRegistry);
+  const modelsToTry = getHealthyGeminiCandidates(collectorOpts.modelPreference, syncRegistry);
 
-  let success = false;
-  let lastFailureReason = "";
+  const generateSyncPrompt = (categoryName: string, requestedCount: number, passNum: number) => {
+    const existingCodesInCat = localIssues
+      .filter((i: any) => i?.category === categoryName)
+      .map((i: any) => String(i.code || '').trim())
+      .filter(Boolean);
+    const recentCodes = localIssues
+      .slice(-70)
+      .map((i: any) => String(i.code || '').trim())
+      .filter(Boolean);
+    const avoidCodesStr = Array.from(new Set([...existingCodesInCat, ...recentCodes, ...rejectedCodesThisRun])).join(', ');
+    const recentTitlesStr = localIssues
+      .filter((i: any) => i?.category === categoryName)
+      .slice(-20)
+      .map((i: any) => i.title)
+      .filter(Boolean)
+      .join(', ');
 
-  for (const k of validKeys) {
-    if (success) break;
-    
-    console.log(`[Engine Sync] Attempting sync with key '${k.name}'...`);
-    const ai = new GoogleGenAI({ 
-      apiKey: k.value, 
-      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } } 
-    });
+    return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
+Category focus: "${categoryName}".
+Target OS focus: ${JSON.stringify(targetWindowsVersions)}.
+CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Pass #${passNum}):
+- Return a JSON array containing EXACTLY ${requestedCount} distinct items (length === ${requestedCount}).
+- NEVER generate ANY of these already-registered error codes: [${avoidCodesStr}].
+- Do NOT repeat or paraphrase existing titles: [${recentTitlesStr.substring(0, 800)}].
 
-    for (const modelName of modelsToTry) {
-      if (success) break;
-      try {
-        console.log(`[Engine Sync] Attempting generation with model '${modelName}' (${k.name})...`);
-        let result: any = null;
-        const isSearchThrottled = (searchGroundingThrottledKeys.get(k.name) || 0) > Date.now();
+Requirements for each item:
+1. Specific Windows error code (e.g. 0x80070490, 0x8024001e, DRIVER_POWER_STATE_FAILURE, 0x88890008).
+2. Clear Korean title and symptoms, plus English title_en and symptoms_en.
+3. Working non-destructive PowerShell recovery script (script).
+4. 3-5 step-by-step recovery instructions in Korean (manualSteps) and English (manualSteps_en).
+5. 1-2 legitimate Microsoft URLs (support.microsoft.com or learn.microsoft.com).
+6. Applicable Windows versions (${JSON.stringify(targetWindowsVersions)}).
 
-        if (!isSearchThrottled) {
-          try {
-            result = await ai.models.generateContent({
-              model: modelName,
-              contents: fullPrompt,
-              config: { tools: [{ googleSearch: {} }] }
-            });
-          } catch (searchErr: any) {
-            const classifiedSearch = classifyAiError(searchErr);
-            if (
-              classifiedSearch.type === 'MODEL_NOT_FOUND_404' ||
-              classifiedSearch.type === 'INVALID_KEY' ||
-              classifiedSearch.type === 'QUOTA_EXHAUSTED_429'
-            ) {
-              throw searchErr;
-            }
-            console.info(`[Engine Sync] Search grounding skipped on ${modelName} (${getCleanErrorMessage(searchErr).substring(0, 100)}). Fallback to direct generation...`);
-            result = await ai.models.generateContent({
-              model: modelName,
-              contents: fullPrompt
-            });
-          }
-        } else {
-          result = await ai.models.generateContent({
-            model: modelName,
-            contents: fullPrompt
-          });
+IMPORTANT JSON FORMATTING RULES:
+- Escape all backslashes in Windows paths (e.g. C:\\\\Windows\\\\System32).
+- Do NOT use unescaped newlines inside JSON string values.
+- Return ONLY a raw JSON array of EXACTLY ${requestedCount} object(s):
+[
+  {
+    "category": "${categoryName}",
+    "code": "string",
+    "title": "Korean title",
+    "title_en": "English title",
+    "symptoms": "Korean symptoms",
+    "symptoms_en": "English symptoms",
+    "script": "PowerShell script",
+    "manualSteps": ["Korean steps"],
+    "manualSteps_en": ["English steps"],
+    "sourceUrls": ["https://learn.microsoft.com/..."],
+    "isLatest": true,
+    "windowsVersions": ${JSON.stringify(targetWindowsVersions)}
+  }
+]`;
+  };
+
+  for (let passIdx = 0; passIdx < passCategories.length && totalAdded < targetBatchSize; passIdx++) {
+    const remainingNeeded = targetBatchSize - totalAdded;
+    const categoryName = passCategories[passIdx];
+    const fullPrompt = generateSyncPrompt(categoryName, remainingNeeded, passIdx + 1);
+    const externalSyncPrompt = buildExternalFallbackPrompt(fullPrompt, { responseMimeType: 'application/json' });
+
+    let rawText = '';
+    let modelUsed = '';
+    let providerUsed: ProviderId | null = null;
+    const latestRegistry = loadAiModelRegistry();
+
+    // 1. Keyless-Auto primary if selected
+    if (latestRegistry.routingPolicy === 'keyless-auto' && latestRegistry.keylessFallbackEnabled !== false) {
+      const keylessList = (latestRegistry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
+        (p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p)
+      );
+      for (const keylessPid of keylessList) {
+        const kr = await callExternalFreeProvider(keylessPid, externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 36000 });
+        if (kr?.text) {
+          rawText = kr.text;
+          modelUsed = kr.modelUsed;
+          providerUsed = keylessPid;
+          recordRegistryUsage(kr.provider, kr.modelUsed, false);
+          break;
         }
+      }
+      if (!rawText) {
+        const cr = await callCustomKeylessEndpoints(externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 30000 });
+        if (cr?.text) {
+          rawText = cr.text;
+          modelUsed = cr.modelUsed;
+          providerUsed = cr.provider;
+        }
+      }
+    }
 
-        const text = result?.text || "";
-        if (text.trim()) {
+    // 2. Gemini keyed attempts
+    if (!rawText && validKeys.length > 0) {
+      for (const k of validKeys) {
+        if (rawText) break;
+        const ai = new GoogleGenAI({
+          apiKey: k.value,
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+        });
+        for (const modelName of modelsToTry) {
           try {
-            const parsedData = parseAiJson(text);
-            const issues = Array.isArray(parsedData) ? parsedData : (parsedData && Array.isArray((parsedData as any).issues) ? (parsedData as any).issues : []);
-            if (Array.isArray(issues) && issues.length > 0) {
-              const saveRes = await saveIssuesToServer(issues);
-              recordRegistryUsage('gemini', modelName, false);
-              await logSyncEvent({ 
-                type: 'success', 
-                source: 'runAiSync', 
-                message: `동기화 완료 (${k.name} / ${modelName}): ${saveRes.added}건 신규, ${saveRes.updated}건 갱신` 
+            let result: any = null;
+            const isSearchThrottled = (searchGroundingThrottledKeys.get(k.name) || 0) > Date.now();
+            if (!isSearchThrottled) {
+              try {
+                result = await ai.models.generateContent({
+                  model: modelName,
+                  contents: fullPrompt,
+                  config: { tools: [{ googleSearch: {} }] }
+                });
+              } catch (searchErr: any) {
+                const classifiedSearch = classifyAiError(searchErr);
+                if (
+                  classifiedSearch.type === 'MODEL_NOT_FOUND_404' ||
+                  classifiedSearch.type === 'INVALID_KEY' ||
+                  classifiedSearch.type === 'QUOTA_EXHAUSTED_429'
+                ) {
+                  throw searchErr;
+                }
+                result = await ai.models.generateContent({
+                  model: modelName,
+                  contents: fullPrompt
+                });
+              }
+            } else {
+              result = await ai.models.generateContent({
+                model: modelName,
+                contents: fullPrompt
               });
-              success = true;
-              syncDetails = {
-                id: "run-" + Date.now(),
-                timestamp: getKSTISOString(),
-                durationMs: Date.now() - now,
-                syncedItemsCount: saveRes.added + saveRes.updated,
-                success: true,
-                keySourceUsed: `${k.name} (${modelName})`
-              };
+            }
+            if (result?.text?.trim()) {
+              rawText = result.text;
+              modelUsed = `${k.name} (${modelName})`;
+              providerUsed = 'gemini';
+              recordRegistryUsage('gemini', modelName, false);
               if (!apiKeyUsageStats[k.name]) {
                 apiKeyUsageStats[k.name] = { keyName: k.name, successCount: 0, failureCount: 0, throttledCount: 0 };
               }
               apiKeyUsageStats[k.name].successCount++;
-              break; // Success! Exit model loop
+              break;
             }
-          } catch (parseErr: any) {
-            console.warn(`[Engine Sync] JSON parse issue with ${modelName}:`, parseErr.message);
+          } catch (genErr: any) {
+            const cleanMsg = getCleanErrorMessage(genErr);
+            const classified = classifyAiError(genErr);
+            lastFailureReason = cleanMsg;
+            if (classified.type === 'MODEL_NOT_FOUND_404') {
+              tripCircuitBreaker(syncRegistry, modelName, 'gemini', 404, cleanMsg);
+              continue;
+            }
+            if (classified.type === 'INVALID_KEY') {
+              keyInvalidUntil.set(k.value, Date.now() + 30 * 60 * 1000);
+              break;
+            }
+            if (classified.type === 'QUOTA_EXHAUSTED_429') {
+              keyThrottledUntil.set(k.name, Date.now() + 15 * 60 * 1000);
+              break;
+            }
           }
         }
-      } catch (genErr: any) {
-        const cleanMsg = getCleanErrorMessage(genErr);
-        const classified = classifyAiError(genErr);
-        lastFailureReason = cleanMsg;
-
-        if (classified.type === 'MODEL_NOT_FOUND_404') {
-          tripCircuitBreaker(syncRegistry, modelName, 'gemini', 404, cleanMsg);
-          console.warn(`[Engine Sync] Model '${modelName}' returned 404 — circuit breaker tripped for 24h.`);
-          continue;
-        }
-
-        if (classified.type === 'INVALID_KEY') {
-          keyInvalidUntil.set(k.value, now + 30 * 60 * 1000);
-          console.info(`[Engine Sync] Key '${k.name}' standby (unregistered or inactive API key). Serving queries via local database & GitOps cache.`);
-          break;
-        }
-
-        if (classified.type === 'QUOTA_EXHAUSTED_429') {
-          keyThrottledUntil.set(k.name, now + 15 * 60 * 1000);
-          console.log(`[Engine Sync] Key '${k.name}' quota limit reached. Cooldown for 15 minutes.`);
-          break;
-        }
-
-        console.log(`[Engine Sync] Model '${modelName}' with '${k.name}' note:`, cleanMsg.substring(0, 100));
       }
     }
-  }
 
-  if (!success || !syncDetails) {
-    console.log(`[Engine Sync] Primary Gemini attempt standby (${lastFailureReason || 'All models busy'}). Attempting Multi-Provider Free-Tier Failover...`);
-    const externalSyncPrompt = buildExternalFallbackPrompt(fullPrompt, { responseMimeType: 'application/json' });
-    let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 4096 });
-    if (!secResult) {
-      const latestSyncRegistry = loadAiModelRegistry();
-      if (latestSyncRegistry.keylessFallbackEnabled !== false) {
-        const keylessList = (latestSyncRegistry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
+    // 3. Keyed external free-tier + Keyless fallback (always reachable even with 0 Gemini keys!)
+    if (!rawText) {
+      let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 4096 });
+      if (!secResult && latestRegistry.keylessFallbackEnabled !== false) {
+        const keylessList = (latestRegistry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
           (p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p)
         );
         for (const keylessPid of keylessList) {
-          console.log(`[Engine Sync] All keyed providers unavailable; trying last-resort keyless ${keylessPid.toUpperCase()} fallback...`);
-          secResult = await callExternalFreeProvider(keylessPid, externalSyncPrompt, { registry: latestSyncRegistry, maxTokens: 4096, timeoutMs: 32000 });
+          secResult = await callExternalFreeProvider(keylessPid, externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 36000 });
           if (secResult) break;
         }
-      }
-    }
-    if (secResult && secResult.text) {
-      recordRegistryUsage(secResult.provider, secResult.modelUsed, true);
-      try {
-        const parsedData = parseAiJson(secResult.text);
-        const issues = Array.isArray(parsedData) ? parsedData : (parsedData && Array.isArray((parsedData as any).issues) ? (parsedData as any).issues : []);
-        if (Array.isArray(issues) && issues.length > 0) {
-          const saveRes = await saveIssuesToServer(issues);
-          await logSyncEvent({ 
-            type: 'success', 
-            source: 'runAiSync', 
-            message: `자동 폴백 동기화 성공 (${secResult.keyUsed} / ${secResult.modelUsed}): ${saveRes.added}건 신규, ${saveRes.updated}건 갱신` 
-          });
-          return {
-            id: "run-" + Date.now(),
-            timestamp: getKSTISOString(),
-            durationMs: Date.now() - now,
-            syncedItemsCount: saveRes.added + saveRes.updated,
-            success: true,
-            keySourceUsed: `${secResult.keyUsed} (${secResult.modelUsed})`
-          };
+        if (!secResult) {
+          const customRes = await callCustomKeylessEndpoints(externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 30000 });
+          if (customRes) {
+            secResult = {
+              text: customRes.text,
+              modelUsed: customRes.modelUsed,
+              keyUsed: 'CUSTOM_KEYLESS',
+              provider: customRes.provider
+            };
+          }
         }
-      } catch (parseErr: any) {
-        console.warn(`[Engine Sync] Secondary failover JSON parse issue:`, parseErr.message);
+      }
+      if (secResult?.text) {
+        rawText = secResult.text;
+        modelUsed = secResult.modelUsed;
+        providerUsed = secResult.provider;
+        recordRegistryUsage(secResult.provider, secResult.modelUsed, true);
       }
     }
 
-    console.log(`[Engine Sync] Synchronization standby: ${lastFailureReason || 'All models busy or awaiting valid keys'}`);
+    if (!rawText.trim()) continue;
+
+    let parsedItems: any[] = [];
+    try {
+      const parsedData = parseAiJson(rawText);
+      parsedItems = Array.isArray(parsedData)
+        ? parsedData
+        : (parsedData && Array.isArray((parsedData as any).issues) ? (parsedData as any).issues : [parsedData]);
+    } catch (parseErr: any) {
+      console.warn(`[Engine Sync] JSON parse issue (pass #${passIdx + 1}):`, parseErr.message);
+      continue;
+    }
+
+    const existingCodesSet = new Set(
+      localIssues.map((i: any) => String(i?.code || '').toLowerCase().trim()).filter(Boolean)
+    );
+    const existingTitlesSet = new Set(
+      localIssues.map((i: any) => String(i?.title || '').toLowerCase().replace(/\s+/g, '')).filter(Boolean)
+    );
+
+    const acceptedPass: any[] = [];
+    for (const item of parsedItems) {
+      if (totalAdded + acceptedPass.length >= targetBatchSize) break;
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      const code = String(item.code || '').trim();
+      const title = String(item.title || '').trim();
+      if (!title || !code) continue;
+
+      const normCode = code.toLowerCase();
+      const normTitle = title.toLowerCase().replace(/\s+/g, '');
+      if (
+        existingTitlesSet.has(normTitle) ||
+        (dedupStrictness === 'strict' && normCode.length >= 4 && existingCodesSet.has(normCode))
+      ) {
+        rejectedCodesThisRun.push(code);
+        continue;
+      }
+
+      acceptedPass.push({
+        ...item,
+        category: String(item.category || categoryName).trim() || categoryName,
+        source: triggerLabel === 'runAiSync'
+          ? 'Automated AI Search (Autonomous Engine)'
+          : `Autonomous Cadence Collector (${triggerLabel})`,
+        createdAt: getKSTISOString(),
+        isLatest: true,
+        verificationStatus: 'verified'
+      });
+      existingCodesSet.add(normCode);
+      existingTitlesSet.add(normTitle);
+    }
+
+    if (acceptedPass.length > 0) {
+      const saveRes = await saveIssuesToServer(acceptedPass, { skipDuplicates: true });
+      totalAdded += saveRes.added;
+      totalUpdated += saveRes.updated;
+      lastModelUsed = modelUsed || String(providerUsed || 'auto');
+      lastCategoryUsed = categoryName;
+      localIssues = readLocalCollection('issues');
+      for (const acc of acceptedPass) {
+        const savedMatch = localIssues.find(
+          (i: any) => i.code === acc.code && i.title === acc.title
+        );
+        addedSummaryItems.push({
+          id: savedMatch?.id || `ai-cron-${Date.now()}`,
+          code: acc.code,
+          title: acc.title,
+          category: acc.category
+        });
+      }
+    }
+  }
+
+  if (totalAdded > 0) {
+    try {
+      const feedPath = path.join(DATA_DIR, 'github-feed.json');
+      const feedData = {
+        lastCollectedAt: new Date().toISOString(),
+        modelUsed: lastModelUsed || 'Keyless Auto-Router',
+        targetCategory: lastCategoryUsed,
+        newlyAddedCount: totalAdded,
+        totalIssuesCount: localIssues.length,
+        source: triggerLabel,
+        newIssues: addedSummaryItems
+      };
+      writeJsonFileAtomic(feedPath, feedData);
+
+      if (collectorOpts.autoIntegrateSeed !== false) {
+        const knownIssuesTsPath = path.resolve(process.cwd(), 'src', 'data', 'knownIssues.ts');
+        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(localIssues, null, 2)};\n`;
+        fs.writeFileSync(knownIssuesTsPath, tsContent, 'utf-8');
+      }
+    } catch (_) {}
+
+    await logSyncEvent({
+      type: 'success',
+      source: triggerLabel,
+      message: `AI 자동 수집 완료 (${lastModelUsed}): ${totalAdded}건 신규 추가 (목표 ${targetBatchSize}건, 총 ${localIssues.length}건)`
+    });
+
     return {
-      success: false,
-      throttled: true,
-      standby: true,
-      message: `API Standby (${lastFailureReason.substring(0, 100) || 'Temporary Google server load or unconfigured keys'})`
+      id: "run-" + Date.now(),
+      timestamp: getKSTISOString(),
+      durationMs: Date.now() - now,
+      syncedItemsCount: totalAdded + totalUpdated,
+      added: totalAdded,
+      targetBatchSize,
+      success: true,
+      keySourceUsed: lastModelUsed
     };
   }
 
-  return syncDetails;
+  console.log(`[Engine Sync] Synchronization standby: ${lastFailureReason || 'All models busy or duplicate candidates only'}`);
+  return {
+    success: false,
+    throttled: true,
+    standby: true,
+    message: `API Standby (${lastFailureReason.substring(0, 100) || 'Temporary server load or awaiting candidates'})`
+  };
 }
 
 function getCronPattern(minutes: number): string {
@@ -2029,97 +2262,212 @@ function pruneOldDatabaseLogs(months: number): {
   };
 }
 
-async function fetchWithValidatedRedirects(
-  rawUrl: string,
-  method: 'HEAD' | 'GET',
-  extraHeaders: Record<string, string> = {}
-): Promise<{ status: number; finalUrl: string; ok: boolean }> {
-  let currentUrl = rawUrl;
-  for (let hop = 0; hop < 4; hop++) {
-    if (!isSafeExternalHttpUrl(currentUrl)) {
-      throw new Error('Blocked unsafe redirect destination');
+const readLinkRepairProposals = () => readLinkRepairProposalsEngine(DATA_DIR);
+const writeLinkRepairProposals = (proposals: any[]) => writeLinkRepairProposalsEngine(proposals, DATA_DIR);
+
+let isLinkAutoRepairRunning = false;
+
+async function pushUpdatedIssuesToGithubIfConfigured(
+  commitMessage: string,
+  includeRepairLog = true
+): Promise<{ synced: boolean; skippedReason?: string; commitSha?: string; commitUrl?: string }> {
+  try {
+    const ghConfig = readLocalCollection('github_config')[0] || {};
+    const rawRepo = typeof ghConfig.repo === 'string' ? ghConfig.repo.trim() : '';
+    const targetRepo = isValidGithubRepo(rawRepo)
+      ? rawRepo
+      : (process.env.GITHUB_REPO && isValidGithubRepo(process.env.GITHUB_REPO) ? process.env.GITHUB_REPO.trim() : '');
+    const rawBranch = typeof ghConfig.branch === 'string' ? ghConfig.branch.trim() : '';
+    const targetBranch = isValidGitRef(rawBranch) ? rawBranch : 'main';
+    const authToken = String(ghConfig.token || process.env.GITHUB_TOKEN || '').trim();
+
+    if (!targetRepo || !authToken) {
+      return { synced: false, skippedReason: 'github_unconfigured' };
     }
-    const resp = await fetch(currentUrl, {
-      method,
-      redirect: 'manual',
-      signal: (AbortSignal as any).timeout(5000),
-      headers: {
-        'User-Agent': 'WindowsFixWizard-LinkVerifier/1.0',
-        ...extraHeaders
+
+    const issues = readLocalCollection('issues');
+    const headers: Record<string, string> = {
+      'Authorization': `Bearer ${authToken}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'User-Agent': 'WindowsFixWizard-App',
+      'Content-Type': 'application/json'
+    };
+
+    const pushSingleRepoFile = async (repoFilePath: string, contentText: string, message: string) => {
+      const fileUrl = `https://api.github.com/repos/${targetRepo}/contents/${repoFilePath}?ref=${encodeURIComponent(targetBranch)}`;
+      let fileSha: string | undefined;
+      let remoteContentClean = '';
+      const getRes = await fetch(fileUrl, { headers, signal: AbortSignal.timeout(10000) });
+      if (getRes.status === 401 || getRes.status === 403) {
+        throw new Error(`GitHub auth/permission rejected (${getRes.status})`);
       }
+      if (getRes.ok) {
+        const info: any = await getRes.json();
+        fileSha = info.sha;
+        remoteContentClean = String(info.content || '').replace(/\s+/g, '');
+      }
+      const contentBase64 = Buffer.from(contentText, 'utf8').toString('base64');
+      if (remoteContentClean && remoteContentClean === contentBase64.replace(/\s+/g, '')) {
+        return { changed: false as const };
+      }
+      const putRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${repoFilePath}`, {
+        method: 'PUT',
+        headers,
+        signal: AbortSignal.timeout(12000),
+        body: JSON.stringify({
+          message,
+          content: contentBase64,
+          branch: targetBranch,
+          ...(fileSha ? { sha: fileSha } : {})
+        })
+      });
+      if (!putRes.ok) {
+        throw new Error(`GitHub push failed (${putRes.status})`);
+      }
+      const putJson: any = await putRes.json();
+      return { changed: true as const, sha: putJson?.commit?.sha, url: putJson?.commit?.html_url };
+    };
+
+    const issuesRes = await pushSingleRepoFile(
+      'data/issues.json',
+      JSON.stringify(issues, null, 2),
+      commitMessage
+    );
+
+    if (includeRepairLog) {
+      try {
+        const proposals = readLinkRepairProposals();
+        await pushSingleRepoFile(
+          'data/link_repair_proposals.json',
+          JSON.stringify(proposals, null, 2),
+          '🔗 [Auto-Repair] Sync official Microsoft link repair audit log'
+        );
+      } catch (_) {}
+    }
+
+    if (issuesRes.changed) {
+      try {
+        const ghConfigs = readLocalCollection('github_config');
+        writeLocalCollection('github_config', [
+          {
+            ...(ghConfigs[0] || { repo: targetRepo, branch: targetBranch }),
+            lastSyncAt: getKSTISOString(),
+            lastSyncStatus: `Link Auto-Repair Sync: ${String(issuesRes.sha || '').slice(0, 7) || 'OK'}`
+          }
+        ]);
+      } catch (_) {}
+    }
+
+    return {
+      synced: true,
+      commitSha: issuesRes.sha,
+      commitUrl: issuesRes.url
+    };
+  } catch (err: any) {
+    return { synced: false, skippedReason: err?.message || 'github_sync_error' };
+  }
+}
+
+async function runServerLinkAutoRepair(options: {
+  triggeredBy: 'scheduler-6h' | 'maintenance' | 'manual';
+  skipScan?: boolean;
+  scanLimit?: number;
+  maxRepairs?: number;
+  targetIssueId?: string;
+  autoApply?: boolean;
+  forceRetryCooldown?: boolean;
+}) {
+  if (isLinkAutoRepairRunning) {
+    return {
+      lockSkipped: true as const,
+      reason: 'already_running',
+      changedIssues: false,
+      issues: [] as any[],
+      proposals: [] as any[],
+      newlyCreated: [] as any[],
+      skipped: [] as Array<{ issueId: string; brokenUrl: string; reason: string }>,
+      report: null,
+      config: null
+    };
+  }
+  isLinkAutoRepairRunning = true;
+  try {
+    const validKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder);
+    const currentIssues = readLocalCollection('issues');
+    const cfg = readLinkAutoRepairConfig(DATA_DIR);
+
+    const result = await runAutonomousLinkRepairCycle({
+      issues: currentIssues,
+      dataDir: DATA_DIR,
+      triggerSource: options.triggeredBy,
+      geminiApiKey: validKeys[0]?.value,
+      scanLimit: options.scanLimit ?? cfg.scanBatchSize,
+      maxRepairs: options.maxRepairs ?? cfg.maxRepairsPerRun,
+      autoApply: options.autoApply,
+      skipScan: options.skipScan,
+      targetIssueId: options.targetIssueId,
+      forceRetryCooldown: options.forceRetryCooldown
     });
-    if (resp.status >= 300 && resp.status < 400) {
-      const location = resp.headers.get('location');
-      if (!location) {
-        return { status: resp.status, finalUrl: currentUrl, ok: false };
+
+    if (result.changedIssues) {
+      writeLocalCollection('issues', result.issues);
+    }
+
+    let githubSyncNote = '';
+    if (result.report.autoAppliedCount > 0 && cfg.autoSyncGithub !== false) {
+      const syncRes = await pushUpdatedIssuesToGithubIfConfigured(
+        `🔗 [Auto-Repair] Replaced ${result.report.autoAppliedCount} broken reference link(s) with verified Microsoft docs`
+      );
+      result.report.githubSynced = syncRes.synced;
+      if (syncRes.synced) {
+        githubSyncNote = syncRes.commitSha
+          ? `GitHub 동기화 완료 (${String(syncRes.commitSha).slice(0, 7)})`
+          : 'GitHub 동기화 완료';
+        const updatedProposals = result.proposals.map((p) =>
+          result.newlyCreated.some((n) => n.id === p.id && p.autoApplied)
+            ? { ...p, githubSynced: true }
+            : p
+        );
+        writeLinkRepairProposals(updatedProposals);
+        result.proposals = updatedProposals;
+      } else {
+        githubSyncNote = syncRes.skippedReason === 'github_unconfigured'
+          ? 'GitHub 미연동(로컬만 반영)'
+          : `GitHub 동기화 보류 (${syncRes.skippedReason})`;
       }
-      currentUrl = new URL(location, currentUrl).href;
-      continue;
+      result.report.githubSyncNote = githubSyncNote;
+      result.config = writeLinkAutoRepairConfig(
+        {
+          ...result.config,
+          lastReport: result.report
+        },
+        DATA_DIR
+      );
     }
-    return { status: resp.status, finalUrl: currentUrl, ok: resp.ok || resp.status === 206 };
-  }
-  return { status: 310, finalUrl: currentUrl, ok: false };
-}
 
-async function verifyUrlWithStatus(rawUrl: string): Promise<{ reachable: boolean; status: number | null; finalUrl?: string }> {
-  if (!isSafeExternalHttpUrl(rawUrl)) {
-    return { reachable: false, status: null };
-  }
-  try {
-    const headResp = await fetchWithValidatedRedirects(rawUrl, 'HEAD');
-    if (headResp.ok) {
-      return { reachable: true, status: headResp.status, finalUrl: headResp.finalUrl };
+    if (result.report.repairedCount > 0 || result.report.selfHealedCount > 0) {
+      addLocalLog("logs_admin", {
+        action: 'automated_link_repair',
+        target: 'issues_source_urls',
+        details: `[${options.triggeredBy}] 무료 AI(${result.report.freeAiRepairedCount}) · Gemini 폴백(${result.report.geminiFallbackRepairedCount}) · 자가치유(${result.report.selfHealedCount}) · 자동 반영 ${result.report.autoAppliedCount}건${githubSyncNote ? ` (${githubSyncNote})` : ''}`,
+        severity: 'info',
+        timestamp: getKSTISOString(),
+        admin: options.triggeredBy === 'manual' ? 'ADMIN' : 'SYSTEM_AUTO_REPAIR'
+      });
+      await logSyncEvent({
+        type: 'success',
+        source: 'link-auto-repair',
+        message: `깨진 링크 자동 교정 완료 (${options.triggeredBy}): 자동 반영 ${result.report.autoAppliedCount}건 (무료 AI ${result.report.freeAiRepairedCount}, Gemini 폴백 ${result.report.geminiFallbackRepairedCount}), 자가 치유 ${result.report.selfHealedCount}건`
+      });
     }
-    if (headResp.status === 405 || headResp.status === 403 || headResp.status === 400) {
-      const getResp = await fetchWithValidatedRedirects(rawUrl, 'GET', { 'Range': 'bytes=0-0' });
-      return { reachable: getResp.ok, status: getResp.status, finalUrl: getResp.finalUrl };
-    }
-    return { reachable: false, status: headResp.status, finalUrl: headResp.finalUrl };
-  } catch {
-    return { reachable: false, status: null };
+
+    return {
+      lockSkipped: false as const,
+      ...result
+    };
+  } finally {
+    isLinkAutoRepairRunning = false;
   }
-}
-
-async function verifySingleUrlReachable(rawUrl: string): Promise<boolean> {
-  const res = await verifyUrlWithStatus(rawUrl);
-  return res.reachable;
-}
-
-const OFFICIAL_MICROSOFT_DOMAINS = [
-  'learn.microsoft.com',
-  'support.microsoft.com',
-  'answers.microsoft.com',
-  'techcommunity.microsoft.com',
-  'docs.microsoft.com',
-  'microsoft.com'
-];
-
-function isOfficialMicrosoftDomain(rawUrl: string): boolean {
-  try {
-    const host = new URL(rawUrl).hostname.toLowerCase();
-    return OFFICIAL_MICROSOFT_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`));
-  } catch {
-    return false;
-  }
-}
-
-function getLinkRepairProposalsPath(): string {
-  return path.join(DATA_DIR, 'link_repair_proposals.json');
-}
-
-function readLinkRepairProposals(): any[] {
-  const p = getLinkRepairProposalsPath();
-  if (!fs.existsSync(p)) return [];
-  try {
-    const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeLinkRepairProposals(proposals: any[]) {
-  writeJsonFileAtomic(getLinkRepairProposalsPath(), Array.isArray(proposals) ? proposals.slice(0, 500) : []);
 }
 
 function getWebhookEventsPath(): string {
@@ -2416,6 +2764,20 @@ async function runMaintenance(options: {
         updatedLastLinkVerifyAt = getKSTISOString();
         linkResult = `문서 ${checkedCount}건 링크 검증 완료 (오류 링크 ${brokenLinksCount}건 검출)`;
         console.log(`[MAINTENANCE] ${linkResult}`);
+
+        if (brokenLinksCount > 0 && readLinkAutoRepairConfig(DATA_DIR).enabled !== false) {
+          try {
+            const repairRes = await runServerLinkAutoRepair({
+              triggeredBy: 'maintenance',
+              skipScan: true
+            });
+            if (!repairRes.lockSkipped && repairRes.report) {
+              linkResult += ` · 무료 AI 자동 교정 ${repairRes.report.autoAppliedCount}건 반영`;
+            }
+          } catch (repErr: any) {
+            console.warn("[MAINTENANCE] Link auto-repair pass skipped:", repErr?.message || repErr);
+          }
+        }
       }
     }
 
@@ -2512,18 +2874,55 @@ function initializeBackgroundSchedulers() {
   });
 }
 
-// Non-blocking periodic Live AI Model Discovery (40s after boot, then every 6 hours)
-const runScheduledModelDiscovery = () => {
-  const keyInfo = getApiKeyInfo();
-  return discoverLiveModels({
-    geminiApiKey: !keyInfo.isPlaceholder && keyInfo.apiKey ? keyInfo.apiKey : undefined
-  }).catch(() => {});
+// Non-blocking periodic Live AI Model Discovery & 6-Hour Benchmark Auto-Rotation
+const runScheduledModelDiscovery = async (forceRotate = false) => {
+  try {
+    const keyInfo = getApiKeyInfo();
+    const res = await discoverAndRotateModels({
+      geminiApiKey: !keyInfo.isPlaceholder && keyInfo.apiKey ? keyInfo.apiKey : undefined,
+      trigger: 'schedule-6h',
+      rotate: true,
+      forceIfStaleHours: forceRotate ? undefined : 5.5
+    });
+    if (res?.rotation) {
+      await logSyncEvent({
+        type: 'info',
+        source: 'ai-auto-rotation-6h',
+        message: `6시간 주기 무키 AI 모델 자동 수집·교체 완료 (${res.rotation.benchmarkedCount}개 벤치마크 · Top 키리스: ${res.rotation.topKeylessProvider}:${res.rotation.topKeylessModel || 'auto'})`
+      });
+    }
+  } catch (_) {}
 };
 setTimeout(() => {
-  void runScheduledModelDiscovery();
+  void runScheduledModelDiscovery(false);
 }, 40000);
 cron.schedule("15 */6 * * *", () => {
-  void runScheduledModelDiscovery();
+  void runScheduledModelDiscovery(true);
+});
+
+// 6-Hour Periodic Broken Reference Link Detection & Free-AI Auto-Repair Scheduler
+const runScheduledLinkAutoRepair = async (skipIfFresh = false) => {
+  try {
+    const cfg = readLinkAutoRepairConfig(DATA_DIR);
+    if (!cfg.enabled) return;
+    if (skipIfFresh && cfg.lastAutoRepairAt) {
+      const lastMs = new Date(cfg.lastAutoRepairAt).getTime();
+      const intervalMs = (cfg.intervalHours || 6) * 3600 * 1000;
+      if (!isNaN(lastMs) && Date.now() - lastMs < intervalMs * 0.9) {
+        return;
+      }
+    }
+    await runServerLinkAutoRepair({
+      triggeredBy: 'scheduler-6h',
+      skipScan: false
+    });
+  } catch (_) {}
+};
+setTimeout(() => {
+  void runScheduledLinkAutoRepair(true);
+}, 55000);
+cron.schedule("30 */6 * * *", () => {
+  void runScheduledLinkAutoRepair(false);
 });
 
 // Run on startup ONLY if database is likely empty or after a safe delay
@@ -2531,11 +2930,105 @@ setTimeout(async () => {
   const localIssues = readLocalCollection('issues');
   if (localIssues.length === 0) {
     console.log("Local database empty, triggering immediate boot-time AI sync...");
-    runAiSync();
+    runAiSync({ trigger: 'boot-empty' });
   } else {
     console.log("Local database already populated, skipping immediate boot-time AI sync.");
   }
 }, 45000); // 45 seconds after boot
+
+// 3-Hour Collection Cadence Watchdog (guarantees e.g. 3 issues / 3 hours even if GitHub Actions drops or yields < batchSize)
+let lastWatchdogCatchupAt = 0;
+let isCadenceWatchdogRunning = false;
+
+function getIntervalHoursFromCronExpr(cronExpr: string): number {
+  const parts = String(cronExpr || '').trim().split(/\s+/);
+  if (parts.length !== 5) return 3;
+  const hourPart = parts[1];
+  if (hourPart === '*') return 1;
+  if (hourPart.startsWith('*/')) {
+    const step = parseInt(hourPart.slice(2), 10);
+    return Number.isFinite(step) && step >= 1 ? step : 3;
+  }
+  if (hourPart.includes(',')) {
+    const count = hourPart.split(',').filter(Boolean).length;
+    return count > 0 ? Math.max(1, Math.round(24 / count)) : 24;
+  }
+  return 24;
+}
+
+async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
+  if (isCadenceWatchdogRunning || isSyncInProgress) return;
+  isCadenceWatchdogRunning = true;
+  try {
+    const optPath = path.join(DATA_DIR, 'github-collector-options.json');
+    let collectorOpts: any = { enabled: true, scheduleCron: '17 */3 * * *', batchSize: 3 };
+    if (fs.existsSync(optPath)) {
+      try {
+        collectorOpts = { ...collectorOpts, ...(JSON.parse(fs.readFileSync(optPath, 'utf8')) || {}) };
+      } catch {}
+    }
+    if (collectorOpts.enabled === false) return;
+
+    const targetBatchSize = Math.min(10, Math.max(1, Number(collectorOpts.batchSize) || 3));
+    const intervalHours = getIntervalHoursFromCronExpr(collectorOpts.scheduleCron || '17 */3 * * *');
+    const windowMs = intervalHours * 3600 * 1000;
+
+    // Pull latest GitHub commits first so we count GitHub Actions output accurately
+    await syncGithubDatasetIntoMainData({ reason: `watchdog-${reason}` }).catch(() => {});
+
+    const nowMs = Date.now();
+    // Respect 40-minute cooldown between backend catch-up/top-up runs
+    if (lastWatchdogCatchupAt > 0 && nowMs - lastWatchdogCatchupAt < 40 * 60 * 1000) {
+      return;
+    }
+
+    // Wait at least 18 minutes after last GitHub Actions feed timestamp so we don't race an active workflow
+    try {
+      const feedPath = path.join(DATA_DIR, 'github-feed.json');
+      if (fs.existsSync(feedPath)) {
+        const feed = JSON.parse(fs.readFileSync(feedPath, 'utf8'));
+        const lastFeedMs = feed?.lastCollectedAt ? new Date(feed.lastCollectedAt).getTime() : 0;
+        if (lastFeedMs > 0 && nowMs - lastFeedMs < 18 * 60 * 1000) {
+          return;
+        }
+      }
+    } catch {}
+
+    const issues = readLocalCollection('issues');
+    const collectedInWindow = issues.filter((item: any) => {
+      if (!item?.createdAt) return false;
+      const t = new Date(item.createdAt).getTime();
+      if (!Number.isFinite(t)) return false;
+      return t >= nowMs - windowMs && t <= nowMs + 60000;
+    }).length;
+
+    if (collectedInWindow >= targetBatchSize) {
+      return;
+    }
+
+    const deficit = targetBatchSize - collectedInWindow;
+    lastWatchdogCatchupAt = nowMs;
+    const modeLabel = collectedInWindow === 0 ? 'watchdog-catchup' : 'watchdog-topup';
+    await logSyncEvent({
+      type: 'info',
+      source: 'collector-cadence-watchdog',
+      message: `${intervalHours}시간 주기 수집량 보완 시작 (현재 ${intervalHours}시간 내 ${collectedInWindow}/${targetBatchSize}건 → 부족 ${deficit}건 보충 시도)`
+    });
+
+    await runAiSync({ targetCount: deficit, trigger: modeLabel });
+  } catch (wdErr: any) {
+    console.warn('[Collector Watchdog] Skipped:', wdErr?.message || wdErr);
+  } finally {
+    isCadenceWatchdogRunning = false;
+  }
+}
+
+setTimeout(() => {
+  void runCollectorCadenceWatchdog('boot');
+}, 75000);
+cron.schedule('10,40 * * * *', () => {
+  void runCollectorCadenceWatchdog('cron-30m');
+});
 
 // Automatic GitHub-to-Main Dataset Integration
 let isGithubAutoIntegrateRunning = false;
@@ -3701,13 +4194,34 @@ async function startServer() {
   app.post("/api/ai/discover-models", requireAdmin, async (req, res) => {
     try {
       const validKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder);
+      const shouldRotate = req.body?.rotate === true;
+      if (shouldRotate) {
+        const result = await discoverAndRotateModels({
+          geminiApiKey: validKeys[0]?.value,
+          trigger: 'manual',
+          rotate: true
+        });
+        const d = result.discovery;
+        await logSyncEvent({
+          type: 'info',
+          source: 'ai-model-discovery',
+          message: `무키 AI 모델 실시간 수집 + 벤치마크 교체 완료 (Pollinations ${d.pollinationsDiscoveredCount} · OVH ${d.ovhDiscoveredCount} · Duck.ai ${d.duckaiDiscoveredCount} · DeepInfra ${d.deepinfraDiscoveredCount} · OpenRouter :free ${d.openrouterDiscoveredCount} · Top 키리스: ${result.rotation?.topKeylessProvider}:${result.rotation?.topKeylessModel || 'auto'})`
+        });
+        return res.json({
+          success: true,
+          ...d,
+          rotation: result.rotation,
+          readiness: getProviderServerReadiness(d.registry)
+        });
+      }
+
       const discovery = await discoverLiveModels({
         geminiApiKey: validKeys[0]?.value
       });
       await logSyncEvent({
         type: 'info',
         source: 'ai-model-discovery',
-        message: `AI 카탈로그 실시간 탐색 완료 (Gemini ${discovery.geminiDiscoveredCount} · OpenRouter :free ${discovery.openrouterDiscoveredCount} · NVIDIA ${discovery.nvidiaDiscoveredCount} · HF ${discovery.huggingfaceDiscoveredCount} · OVH ${discovery.ovhDiscoveredCount} · Pollinations ${discovery.pollinationsDiscoveredCount})`
+        message: `AI 카탈로그 실시간 탐색 완료 (Gemini ${discovery.geminiDiscoveredCount} · OpenRouter :free ${discovery.openrouterDiscoveredCount} · NVIDIA ${discovery.nvidiaDiscoveredCount} · HF ${discovery.huggingfaceDiscoveredCount} · DeepInfra ${discovery.deepinfraDiscoveredCount} · OVH ${discovery.ovhDiscoveredCount} · Pollinations ${discovery.pollinationsDiscoveredCount} · Duck.ai ${discovery.duckaiDiscoveredCount})`
       });
       res.json({
         success: true,
@@ -3719,12 +4233,217 @@ async function startServer() {
     }
   });
 
+  app.post("/api/ai/rotate-models", requireAdmin, async (req, res) => {
+    try {
+      const { promoteProvider, promoteModel } = req.body || {};
+      if (typeof promoteProvider === 'string' && typeof promoteModel === 'string' && promoteProvider.trim() && promoteModel.trim()) {
+        const registry = loadAiModelRegistry();
+        const prevModel = registry.activePrimaryModel || null;
+        const pid = promoteProvider.trim();
+        const mid = promoteModel.trim();
+
+        const moveModelFirst = (arr?: string[]) => {
+          const list = Array.isArray(arr) ? arr : [];
+          return [mid, ...list.filter((m) => m !== mid)];
+        };
+
+        if (pid === 'pollinations') {
+          registry.pollinationsModels = moveModelFirst(registry.pollinationsModels);
+          registry.providerModels.pollinations = [...registry.pollinationsModels];
+        } else if (pid === 'ovh') {
+          registry.ovhModels = moveModelFirst(registry.ovhModels);
+          registry.providerModels.ovh = [...registry.ovhModels];
+        } else if (pid === 'duckai') {
+          registry.duckaiModels = moveModelFirst(registry.duckaiModels);
+          registry.providerModels.duckai = [...registry.duckaiModels];
+        } else if (pid === 'openrouter') {
+          registry.openrouterFreeModels = moveModelFirst(registry.openrouterFreeModels);
+          registry.providerModels.openrouter = [...registry.openrouterFreeModels];
+        } else if (pid === 'deepinfra') {
+          registry.deepinfraModels = moveModelFirst(registry.deepinfraModels);
+          registry.providerModels.deepinfra = [...registry.deepinfraModels];
+        } else if (ALL_EXTERNAL_PROVIDER_IDS.includes(pid as Exclude<ProviderId, 'gemini'>)) {
+          const k = pid as Exclude<ProviderId, 'gemini'>;
+          registry.providerModels[k] = moveModelFirst(registry.providerModels[k]);
+        }
+
+        if (KEYLESS_PROVIDER_IDS.includes(pid as ProviderId)) {
+          registry.routingPolicy = 'keyless-auto';
+          registry.providerOrder = normalizeProviderOrder([pid as ProviderId, ...registry.providerOrder], 'keyless-auto');
+        } else if (ALL_EXTERNAL_PROVIDER_IDS.includes(pid as Exclude<ProviderId, 'gemini'>)) {
+          registry.providerOrder = normalizeProviderOrder([pid as ProviderId, ...registry.providerOrder], registry.routingPolicy);
+        }
+
+        registry.activePrimaryProvider = pid;
+        registry.activePrimaryModel = mid;
+        const nowIso = new Date().toISOString();
+        registry.lastRotationAt = nowIso;
+        registry.nextRotationAt = new Date(Date.now() + (registry.rotationIntervalHours || 6) * 3600 * 1000).toISOString();
+        registry.rotationHistory = [
+          {
+            id: `rot-${Date.now().toString(36)}`,
+            rotatedAt: nowIso,
+            trigger: 'manual' as const,
+            provider: pid,
+            fromModel: prevModel,
+            toModel: mid,
+            score: registry.modelBenchmarks?.[`${pid}:${mid}`]?.koreanJsonScore ?? 0,
+            latencyMs: registry.modelBenchmarks?.[`${pid}:${mid}`]?.latencyMs ?? 0,
+            reason: `운영자 수동 승격: ${pid}:${mid}`
+          },
+          ...(registry.rotationHistory || [])
+        ].slice(0, 25);
+
+        saveAiModelRegistry(registry);
+        await logSyncEvent({
+          type: 'info',
+          source: 'ai-auto-rotation',
+          message: `운영자가 ${pid}:${mid} 모델을 주 라우팅으로 승격했습니다 (정책: ${registry.routingPolicy}).`
+        });
+        return res.json({ success: true, promoted: true, registry, readiness: getProviderServerReadiness(registry) });
+      }
+
+      const validKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder);
+      const runDiscovery = req.body?.discover !== false;
+      if (runDiscovery) {
+        const result = await discoverAndRotateModels({
+          geminiApiKey: validKeys[0]?.value,
+          trigger: 'manual',
+          rotate: true
+        });
+        await logSyncEvent({
+          type: 'info',
+          source: 'ai-auto-rotation',
+          message: `한국어 JSON 벤치마크 기반 AI 모델 수동 교체 완료 (${result.rotation?.benchmarkedCount || 0}개 검증 · 대표: ${result.rotation?.activePrimaryProvider}:${result.rotation?.activePrimaryModel || 'auto'} · Top 키리스: ${result.rotation?.topKeylessProvider}:${result.rotation?.topKeylessModel || 'auto'})`
+        });
+        return res.json({
+          success: true,
+          discovery: result.discovery,
+          rotation: result.rotation,
+          registry: result.discovery.registry,
+          readiness: getProviderServerReadiness(result.discovery.registry)
+        });
+      }
+
+      const rotation = await benchmarkAndRotateModels({ trigger: 'manual' });
+      await logSyncEvent({
+        type: 'info',
+        source: 'ai-auto-rotation',
+        message: `AI 모델 한국어 JSON 벤치마크 재순위 완료 (${rotation.benchmarkedCount}개 검증 · Top 키리스: ${rotation.topKeylessProvider}:${rotation.topKeylessModel || 'auto'})`
+      });
+      return res.json({
+        success: true,
+        rotation,
+        registry: rotation.registry,
+        readiness: getProviderServerReadiness(rotation.registry)
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  app.post("/api/ai/custom-keyless-endpoint", requireAdmin, async (req, res) => {
+    try {
+      const { action, id, name, baseUrl, modelsUrl, defaultModel } = req.body || {};
+      const registry = loadAiModelRegistry();
+      if (!Array.isArray(registry.customKeylessEndpoints)) {
+        registry.customKeylessEndpoints = [];
+      }
+
+      if (action === 'add') {
+        const cleanName = typeof name === 'string' ? name.trim().slice(0, 60) : '';
+        const cleanBase = typeof baseUrl === 'string' ? baseUrl.trim().slice(0, 280) : '';
+        const cleanModelsUrl = typeof modelsUrl === 'string' ? modelsUrl.trim().slice(0, 280) : '';
+        const cleanModel = typeof defaultModel === 'string' ? defaultModel.trim().slice(0, 120) : '';
+
+        if (!cleanName || !cleanModel || !isSafePublicHttpsUrl(cleanBase)) {
+          return res.status(400).json({
+            success: false,
+            error: "표시 이름, 기본 모델명, 그리고 유효한 공인 HTTPS 엔드포인트 URL이 필요합니다 (로컬/사설 IP 차단)."
+          });
+        }
+        if (cleanModelsUrl && !isSafePublicHttpsUrl(cleanModelsUrl)) {
+          return res.status(400).json({
+            success: false,
+            error: "모델 목록 조회 URL(modelsUrl)은 공인 HTTPS 주소만 허용됩니다."
+          });
+        }
+        if (registry.customKeylessEndpoints.length >= 10) {
+          return res.status(400).json({ success: false, error: "커스텀 키리스 엔드포인트는 최대 10개까지 등록할 수 있습니다." });
+        }
+
+        const newEp: CustomKeylessEndpoint = {
+          id: `ckep-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+          name: cleanName,
+          baseUrl: cleanBase.replace(/\/+$/, ''),
+          modelsUrl: cleanModelsUrl ? cleanModelsUrl.replace(/\/+$/, '') : undefined,
+          defaultModel: cleanModel,
+          discoveredModels: [cleanModel],
+          enabled: true,
+          addedAt: new Date().toISOString()
+        };
+        registry.customKeylessEndpoints.push(newEp);
+        saveAiModelRegistry(registry);
+        return res.json({ success: true, endpoint: newEp, registry });
+      }
+
+      if (action === 'toggle') {
+        const target = registry.customKeylessEndpoints.find((ep) => ep.id === id);
+        if (!target) return res.status(404).json({ success: false, error: "엔드포인트를 찾을 수 없습니다." });
+        target.enabled = !target.enabled;
+        saveAiModelRegistry(registry);
+        return res.json({ success: true, endpoint: target, registry });
+      }
+
+      if (action === 'delete') {
+        const before = registry.customKeylessEndpoints.length;
+        registry.customKeylessEndpoints = registry.customKeylessEndpoints.filter((ep) => ep.id !== id);
+        if (registry.customKeylessEndpoints.length === before) {
+          return res.status(404).json({ success: false, error: "엔드포인트를 찾을 수 없습니다." });
+        }
+        saveAiModelRegistry(registry);
+        return res.json({ success: true, registry });
+      }
+
+      if (action === 'test') {
+        const target = registry.customKeylessEndpoints.find((ep) => ep.id === id);
+        if (!target) return res.status(404).json({ success: false, error: "엔드포인트를 찾을 수 없습니다." });
+        const probePrompt = 'Windows 11 오류 코드 0x80070002에 대한 복구 정보를 JSON 객체 1개({"category":"업데이트","code":"0x80070002","title":"한국어 제목","symptoms":"증상 요약","script":"sfc /scannow"})로 출력하세요.';
+        const probe = await probeCustomKeylessEndpoint(target, probePrompt, 320);
+        const evalScore = probe.isValid && probe.text ? scoreKoreanJsonBenchmark(probe.text, probe.latencyMs) : null;
+        target.lastVerifiedAt = new Date().toISOString();
+        target.lastLatencyMs = probe.latencyMs;
+        target.lastScore = evalScore ? evalScore.score : 0;
+        target.lastError = probe.isValid ? undefined : probe.reason;
+        saveAiModelRegistry(registry);
+        return res.json({
+          success: probe.isValid,
+          probe,
+          score: evalScore?.score ?? 0,
+          jsonValid: evalScore?.jsonValid ?? false,
+          registry
+        });
+      }
+
+      return res.status(400).json({ success: false, error: "지원되지 않는 action입니다 (add/toggle/test/delete)." });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
   app.post("/api/ai/resilience-config", requireAdmin, async (req, res) => {
     try {
-      const { routingPolicy, providerOrder, geminiModels, keylessFallbackEnabled } = req.body || {};
+      const {
+        routingPolicy,
+        providerOrder,
+        geminiModels,
+        keylessFallbackEnabled,
+        autoRotateEnabled,
+        rotationIntervalHours
+      } = req.body || {};
       const registry = loadAiModelRegistry();
 
-      if (routingPolicy === 'quota-split' || routingPolicy === 'gemini-first') {
+      if (routingPolicy === 'quota-split' || routingPolicy === 'gemini-first' || routingPolicy === 'keyless-auto') {
         registry.routingPolicy = routingPolicy;
       }
 
@@ -3732,8 +4451,18 @@ async function startServer() {
         registry.keylessFallbackEnabled = keylessFallbackEnabled;
       }
 
+      if (typeof autoRotateEnabled === 'boolean') {
+        registry.autoRotateEnabled = autoRotateEnabled;
+      }
+
+      if (typeof rotationIntervalHours === 'number' && rotationIntervalHours >= 1 && rotationIntervalHours <= 24) {
+        registry.rotationIntervalHours = Math.round(rotationIntervalHours);
+      }
+
       if (Array.isArray(providerOrder) && providerOrder.length > 0) {
-        registry.providerOrder = normalizeProviderOrder(providerOrder);
+        registry.providerOrder = normalizeProviderOrder(providerOrder, registry.routingPolicy);
+      } else {
+        registry.providerOrder = normalizeProviderOrder(registry.providerOrder, registry.routingPolicy);
       }
 
       if (Array.isArray(geminiModels) && geminiModels.length > 0) {
@@ -3755,7 +4484,7 @@ async function startServer() {
       await logSyncEvent({
         type: 'info',
         source: 'ai-resilience-config',
-        message: `AI 라우팅 정책 업데이트 (${registry.routingPolicy}, 키리스 폴백: ${registry.keylessFallbackEnabled ? 'ON' : 'OFF'}, 순서: ${registry.providerOrder.join(' -> ')})`
+        message: `AI 라우팅 정책 업데이트 (${registry.routingPolicy}, 키리스 폴백: ${registry.keylessFallbackEnabled ? 'ON' : 'OFF'}, 6h 자동교체: ${registry.autoRotateEnabled ? 'ON' : 'OFF'}, 순서: ${registry.providerOrder.join(' -> ')})`
       });
       res.json({ success: true, registry, readiness: getProviderServerReadiness(registry) });
     } catch (err: any) {
@@ -3769,8 +4498,20 @@ async function startServer() {
       const registry = loadAiModelRegistry();
       if (modelId && typeof modelId === 'string') {
         delete registry.circuitBreakers[modelId];
+        if (registry.modelBenchmarks?.[modelId]) {
+          registry.modelBenchmarks[modelId].consecutiveFailures = 0;
+          registry.modelBenchmarks[modelId].status = 'warning';
+        }
       } else {
         registry.circuitBreakers = {};
+        if (registry.modelBenchmarks) {
+          for (const rec of Object.values(registry.modelBenchmarks)) {
+            if (rec.status === 'quarantined') {
+              rec.consecutiveFailures = 0;
+              rec.status = 'warning';
+            }
+          }
+        }
       }
       saveAiModelRegistry(registry);
       res.json({ success: true, registry });
@@ -4263,19 +5004,31 @@ async function startServer() {
 
   app.get("/api/admin/daily-quota-stats", requireAdmin, (req, res) => {
     try {
-      const days = parseInt(req.query.days as string, 10) || 14;
+      const days = Math.min(Math.max(parseInt(req.query.days as string, 10) || 14, 1), 60);
+      const collectorOpts = loadCollectorOptions();
+      const expectedDailySyncs = getConfiguredDailyGitopsSyncs();
       let list = readLocalCollection('quota_usage_stats');
       if (!list || list.length === 0) {
         list = generateInitialQuotaRecords(30);
         writeLocalCollection('quota_usage_stats', list);
       }
-      const records = list.slice(-days);
-      const today = records[records.length - 1] || {};
+      const todayKey = getKSTISOString().split('T')[0];
+      const records = list.slice(-days).map((rec: any) => (
+        rec && rec.date === todayKey
+          ? { ...rec, gitopsSyncs: expectedDailySyncs }
+          : rec
+      ));
+      const today = records[records.length - 1] || { gitopsSyncs: expectedDailySyncs };
       res.json({
         success: true,
         records,
         summary: {
           today,
+          gitopsSchedule: {
+            enabled: collectorOpts.enabled !== false,
+            scheduleCron: collectorOpts.scheduleCron || '17 */3 * * *',
+            expectedDailySyncs
+          },
           limits: {
             serverDbReads: "Unlimited (Local/Jamstack)",
             serverDbWrites: "Unlimited (Local/Jamstack)",
@@ -8477,7 +9230,7 @@ jobs:
 
   app.get("/api/settings/api-keys", requireAdmin, async (req, res) => {
     try {
-      const localPath = path.join(process.cwd(), 'data', 'api_keys_config.json');
+      const localPath = path.join(DATA_DIR, 'api_keys_config.json');
       if (fs.existsSync(localPath)) {
         const raw = fs.readFileSync(localPath, 'utf8');
         return res.json({ success: true, config: JSON.parse(raw) });
@@ -9058,6 +9811,7 @@ jobs:
     try {
       const issues = readLocalCollection('issues');
       const proposals = readLinkRepairProposals();
+      const autoRepairConfig = readLinkAutoRepairConfig(DATA_DIR);
       const issuesWithLinks = issues.filter((i: any) => Array.isArray(i?.sourceUrls) && i.sourceUrls.length > 0);
       const checkedIssues = issuesWithLinks.filter((i: any) => Boolean(i.lastLinkCheckAt));
       const brokenIssues = issuesWithLinks
@@ -9075,6 +9829,9 @@ jobs:
       const brokenUrlsCount = brokenIssues.reduce((acc: number, item: any) => acc + (item.brokenLinks?.length || 0), 0);
       const pendingProposalsCount = proposals.filter((p: any) => p.status === 'pending').length;
       const approvedProposalsCount = proposals.filter((p: any) => p.status === 'approved').length;
+      const autoAppliedCount = proposals.filter((p: any) => Boolean(p.autoApplied) && p.status === 'approved').length;
+      const freeAiCount = proposals.filter((p: any) => p.aiTier === 'keyless' || p.aiTier === 'free-key').length;
+      const geminiFallbackCount = proposals.filter((p: any) => p.aiTier === 'gemini-search').length;
 
       res.json({
         success: true,
@@ -9084,13 +9841,55 @@ jobs:
           brokenIssuesCount: brokenIssues.length,
           brokenUrlsCount,
           pendingProposalsCount,
-          approvedProposalsCount
+          approvedProposalsCount,
+          autoAppliedCount,
+          freeAiCount,
+          geminiFallbackCount
         },
+        autoRepairConfig,
         brokenIssues,
         proposals
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message || "Failed to load link repair workbench" });
+    }
+  });
+
+  app.post("/api/admin/links/auto-repair-config", requireAdmin, (req, res) => {
+    try {
+      const current = readLinkAutoRepairConfig(DATA_DIR);
+      const body = req.body || {};
+      const nextCfg = writeLinkAutoRepairConfig(
+        {
+          ...current,
+          ...(typeof body.enabled === 'boolean' ? { enabled: body.enabled } : {}),
+          ...(typeof body.autoApplyVerified === 'boolean' ? { autoApplyVerified: body.autoApplyVerified } : {}),
+          ...(typeof body.autoSyncGithub === 'boolean' ? { autoSyncGithub: body.autoSyncGithub } : {}),
+          ...(body.intervalHours !== undefined
+            ? { intervalHours: Math.min(24, Math.max(1, Number(body.intervalHours) || 6)) }
+            : {}),
+          ...(body.scanBatchSize !== undefined
+            ? { scanBatchSize: Math.min(80, Math.max(5, Number(body.scanBatchSize) || 30)) }
+            : {}),
+          ...(body.maxRepairsPerRun !== undefined
+            ? { maxRepairsPerRun: Math.min(15, Math.max(1, Number(body.maxRepairsPerRun) || 6)) }
+            : {})
+        },
+        DATA_DIR
+      );
+
+      addLocalLog("logs_admin", {
+        action: 'link_auto_repair_config',
+        target: 'link_auto_repair_config',
+        details: `깨진 링크 자동 교정 설정 변경: enabled=${nextCfg.enabled}, autoApply=${nextCfg.autoApplyVerified}, autoSyncGithub=${nextCfg.autoSyncGithub}, interval=${nextCfg.intervalHours}h`,
+        severity: 'info',
+        timestamp: getKSTISOString(),
+        admin: 'ADMIN'
+      });
+
+      res.json({ success: true, autoRepairConfig: nextCfg });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message || "Failed to save auto-repair settings" });
     }
   });
 
@@ -9173,150 +9972,76 @@ jobs:
     try {
       const maxUrls = Math.min(12, Math.max(1, Number(req.body?.maxUrls) || 6));
       const targetIssueId = typeof req.body?.issueId === 'string' ? req.body.issueId.trim() : '';
-      const issues = readLocalCollection('issues');
-      const existingProposals = readLinkRepairProposals();
+      const autoApply = typeof req.body?.autoApply === 'boolean' ? req.body.autoApply : undefined;
 
-      const brokenPairs: Array<{ issue: any; brokenUrl: string }> = [];
-      for (const issue of issues) {
-        if (targetIssueId && issue.id !== targetIssueId) continue;
-        if (!issue?.hasBrokenLinks || !Array.isArray(issue.brokenLinks)) continue;
-        for (const brokenUrl of issue.brokenLinks) {
-          const hasActiveProposal = existingProposals.some(
-            (p: any) => p.issueId === issue.id && p.originalUrl === brokenUrl && p.status === 'pending'
-          );
-          if (!hasActiveProposal) {
-            brokenPairs.push({ issue, brokenUrl });
-          }
-        }
-      }
-
-      const workItems = brokenPairs.slice(0, maxUrls);
-      const newlyCreated: any[] = [];
-      const skipped: Array<{ issueId: string; brokenUrl: string; reason: string }> = [];
-
-      let healedRecoveredLinks = 0;
-      const issueIndexById = new Map<string, number>();
-      issues.forEach((it: any, idx: number) => {
-        if (it?.id) issueIndexById.set(String(it.id), idx);
+      const result = await runServerLinkAutoRepair({
+        triggeredBy: 'manual',
+        skipScan: true,
+        maxRepairs: maxUrls,
+        targetIssueId: targetIssueId || undefined,
+        autoApply,
+        forceRetryCooldown: true
       });
 
-      for (const { issue, brokenUrl } of workItems) {
-        try {
-          const origCheck = await verifyUrlWithStatus(brokenUrl);
-          if (origCheck.reachable) {
-            // Link recovered! Self-heal brokenLinks flag on this issue immediately
-            const idx = issueIndexById.get(String(issue.id));
-            if (idx !== undefined) {
-              const remainingBroken = Array.isArray(issues[idx].brokenLinks)
-                ? issues[idx].brokenLinks.filter((u: string) => u !== brokenUrl)
-                : [];
-              issues[idx] = {
-                ...issues[idx],
-                brokenLinks: remainingBroken,
-                hasBrokenLinks: remainingBroken.length > 0,
-                lastLinkCheckAt: getKSTISOString()
-              };
-              healedRecoveredLinks++;
-            }
-            skipped.push({ issueId: issue.id, brokenUrl, reason: `원본 URL이 현재 HTTP ${origCheck.status}로 정상 응답하여 자동 복구 처리되었습니다.` });
-            continue;
-          }
-
-          const searchPrompt = [
-            `Find 1-3 currently active official Microsoft Learn or Microsoft Support documentation URLs (learn.microsoft.com or support.microsoft.com) that replace this broken reference link for a Windows troubleshooting article.`,
-            `Issue Code: ${issue.code || 'N/A'}`,
-            `Issue Title: ${issue.title || issue.title_en || ''}`,
-            `Category: ${issue.category || ''}`,
-            `Symptoms: ${String(issue.symptoms || '').slice(0, 260)}`,
-            `Broken URL: ${brokenUrl}`,
-            `Return strict JSON ONLY: { "candidates": [ { "url": "https://learn.microsoft.com/...", "title": "Official Page Title", "reason": "Korean 1-sentence reason" } ] }`
-          ].join('\n');
-
-          const aiRes = await executeServerGeminiCall(searchPrompt, {
-            model: 'gemini-4-hydrogen',
-            enableSearch: true,
-            workloadType: 'heavy-grounded',
-            config: { responseMimeType: 'application/json' }
-          });
-
-          const parsed = parseAiJson(aiRes.text || '');
-          const rawCandidates: Array<{ url: string; title?: string; reason?: string }> = Array.isArray(parsed?.candidates)
-            ? parsed.candidates
-            : [];
-
-          // Fallback regex URL extraction if AI returned prose with official URLs
-          if (rawCandidates.length === 0 && aiRes.text) {
-            const urlMatches = aiRes.text.match(/https:\/\/(?:learn|support|answers|techcommunity)\.microsoft\.com\/[^\s"'<>)]+/gi) || [];
-            for (const u of urlMatches) {
-              rawCandidates.push({ url: u, title: 'Microsoft Official Documentation' });
-            }
-          }
-
-          let verifiedCandidate: { url: string; title: string; status: number | null; reason: string } | null = null;
-          for (const cand of rawCandidates) {
-            if (!cand?.url || !isSafeExternalHttpUrl(cand.url) || !isOfficialMicrosoftDomain(cand.url)) continue;
-            const check = await verifyUrlWithStatus(cand.url);
-            const resolvedUrl = check.finalUrl || cand.url;
-            if (check.reachable && isSafeExternalHttpUrl(resolvedUrl) && isOfficialMicrosoftDomain(resolvedUrl)) {
-              verifiedCandidate = {
-                url: resolvedUrl,
-                title: String(cand.title || 'Microsoft Official Support').slice(0, 140),
-                status: check.status,
-                reason: String(cand.reason || 'Google Search Grounding + 서버 HTTP 200 도달 검증 통과').slice(0, 220)
-              };
-              break;
-            }
-          }
-
-          if (verifiedCandidate) {
-            const proposal = {
-              id: `lrp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              issueId: String(issue.id),
-              issueCode: String(issue.code || ''),
-              issueTitle: String(issue.title || ''),
-              originalUrl: brokenUrl,
-              originalHttpStatus: origCheck.status,
-              proposedUrl: verifiedCandidate.url,
-              proposedTitle: verifiedCandidate.title,
-              verifiedHttpStatus: verifiedCandidate.status,
-              groundingDomain: new URL(verifiedCandidate.url).hostname,
-              reason: verifiedCandidate.reason,
-              status: 'pending' as const,
-              checkedAt: getKSTISOString()
-            };
-            newlyCreated.push(proposal);
-          } else {
-            skipped.push({
-              issueId: issue.id,
-              brokenUrl,
-              reason: 'HTTP 200 도달 검증을 통과한 공식 Microsoft URL 후보를 찾지 못했습니다.'
-            });
-          }
-        } catch (itemErr: any) {
-          skipped.push({
-            issueId: issue.id,
-            brokenUrl,
-            reason: itemErr?.message || 'AI 탐색 중 오류 발생'
-          });
-        }
+      if (result.lockSkipped || !result.report) {
+        return res.status(409).json({
+          success: false,
+          error: "이미 다른 링크 교정 작업이 실행 중입니다. 잠시 후 다시 시도하세요."
+        });
       }
-
-      if (healedRecoveredLinks > 0) {
-        writeLocalCollection('issues', issues);
-      }
-
-      const mergedProposals = [...newlyCreated, ...existingProposals].slice(0, 500);
-      writeLinkRepairProposals(mergedProposals);
 
       res.json({
         success: true,
-        processedCount: workItems.length,
-        createdCount: newlyCreated.length,
-        created: newlyCreated,
-        skipped
+        processedCount: result.report.processedBrokenUrlsCount,
+        createdCount: result.newlyCreated.length,
+        autoAppliedCount: result.report.autoAppliedCount,
+        freeAiRepairedCount: result.report.freeAiRepairedCount,
+        geminiFallbackRepairedCount: result.report.geminiFallbackRepairedCount,
+        selfHealedCount: result.report.selfHealedCount,
+        githubSynced: result.report.githubSynced,
+        githubSyncNote: result.report.githubSyncNote,
+        created: result.newlyCreated,
+        skipped: result.skipped,
+        report: result.report,
+        autoRepairConfig: result.config
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message || "Official URL discovery failed" });
+    }
+  });
+
+  app.post("/api/admin/links/auto-repair", requireAdmin, async (req, res) => {
+    try {
+      const scanLimit = Math.min(60, Math.max(5, Number(req.body?.scanLimit) || 30));
+      const maxRepairs = Math.min(12, Math.max(1, Number(req.body?.maxRepairs) || 6));
+      const forceRetryCooldown = Boolean(req.body?.forceRetryCooldown ?? true);
+      const autoApply = typeof req.body?.autoApply === 'boolean' ? req.body.autoApply : undefined;
+
+      const result = await runServerLinkAutoRepair({
+        triggeredBy: 'manual',
+        skipScan: false,
+        scanLimit,
+        maxRepairs,
+        autoApply,
+        forceRetryCooldown
+      });
+
+      if (result.lockSkipped || !result.report) {
+        return res.status(409).json({
+          success: false,
+          error: "이미 다른 링크 자동 교정 작업이 실행 중입니다."
+        });
+      }
+
+      res.json({
+        success: true,
+        report: result.report,
+        created: result.newlyCreated,
+        skipped: result.skipped,
+        autoRepairConfig: result.config
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message || "Autonomous link repair failed" });
     }
   });
 
@@ -9379,6 +10104,7 @@ jobs:
           ...prop,
           proposedUrl: replacementUrl,
           status: 'approved',
+          ...(overrideUrl && !approveAllPending ? { aiTier: 'manual', aiProviderUsed: 'admin-override' } : {}),
           resolvedAt: nowIso
         };
       });
@@ -9388,12 +10114,21 @@ jobs:
       }
       writeLinkRepairProposals(updatedProposals);
 
+      let githubSynced = false;
+      const cfg = readLinkAutoRepairConfig(DATA_DIR);
+      if (appliedCount > 0 && cfg.autoSyncGithub !== false) {
+        const syncRes = await pushUpdatedIssuesToGithubIfConfigured(
+          `🔗 [Link Repair] Applied ${appliedCount} official Microsoft URL fix(es)`
+        );
+        githubSynced = syncRes.synced;
+      }
+
       addLocalLog("logs_admin", {
         action: action === 'reject' ? 'link_repair_reject' : 'link_repair_apply',
         target: 'issues_source_urls',
         details: action === 'reject'
           ? `참고 링크 교정 제안 ${rejectedCount}건 보류/거부 처리`
-          : `공식 Microsoft 참고 링크 ${appliedCount}건 교정 반영 완료`,
+          : `공식 Microsoft 참고 링크 ${appliedCount}건 교정 반영 완료${githubSynced ? ' (GitHub 동기화 완료)' : ''}`,
         severity: 'info',
         timestamp: nowIso,
         admin: 'ADMIN'
@@ -9411,6 +10146,7 @@ jobs:
         success: true,
         appliedCount,
         rejectedCount,
+        githubSynced,
         proposals: updatedProposals
       });
     } catch (err: any) {
@@ -10059,6 +10795,99 @@ jobs:
     }
   });
 
+  // 4-1. Test GitHub connection & validate PAT scopes (repo, workflow)
+  app.post("/api/github/test-connection", requireAdmin, async (req, res) => {
+    try {
+      const { repo, token } = req.body || {};
+      const ghConfig = readLocalCollection('github_config')[0] || {};
+      const targetRepo = (repo || ghConfig.repo || "AhBiYout-all/windows-fix-wizard").trim();
+      const cleanProvidedToken = (typeof token === 'string' && token.trim() && !token.includes('••••')) ? token.trim() : '';
+      const authToken = cleanProvidedToken || ghConfig.token || process.env.GITHUB_TOKEN;
+
+      if (!isValidGithubRepo(targetRepo)) {
+        return res.status(400).json({ success: false, error: "유효하지 않은 GitHub 저장소 형식('소유자/저장소명')입니다." });
+      }
+      if (!authToken) {
+        return res.status(400).json({ success: false, error: "테스트할 GitHub PAT 토큰이 입력되지 않았습니다. 토큰을 먼저 입력하거나 저장해 주세요." });
+      }
+
+      // 1. Verify user identity & scopes header
+      const userRes = await fetch("https://api.github.com/user", {
+        headers: {
+          'Authorization': `Bearer ${authToken}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'User-Agent': 'WindowsFixWizard-App'
+        },
+        signal: (AbortSignal as any).timeout(8000)
+      });
+
+      if (!userRes.ok) {
+        if (userRes.status === 401) {
+          return res.json({
+            success: true,
+            valid: false,
+            error: "GitHub 인증 실패 (401 Bad Credentials): PAT 토큰이 유효하지 않거나 만료되었습니다. 새 토큰을 발급받아 입력해주세요."
+          });
+        }
+        const errTxt = await userRes.text();
+        return res.json({
+          success: true,
+          valid: false,
+          error: `GitHub 사용자 인증 오류 (HTTP ${userRes.status}): ${errTxt || userRes.statusText}`
+        });
+      }
+
+      const userData: any = await userRes.json();
+      const scopesHeader = userRes.headers.get('x-oauth-scopes') || '';
+      const scopes = scopesHeader.split(',').map(s => s.trim()).filter(Boolean);
+
+      // Fine-grained PATs or server tokens might not return x-oauth-scopes header; test repo access directly
+      const repoRes = await fetch(`https://api.github.com/repos/${targetRepo}`, {
+        headers: {
+          'Authorization': `Bearer ${authToken}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'User-Agent': 'WindowsFixWizard-App'
+        },
+        signal: (AbortSignal as any).timeout(8000)
+      });
+
+      let repoAccessible = false;
+      let hasPushPermission = false;
+      if (repoRes.ok) {
+        const repoData: any = await repoRes.json();
+        repoAccessible = true;
+        hasPushPermission = Boolean(repoData?.permissions?.push || repoData?.permissions?.admin);
+      } else if (repoRes.status === 404) {
+        return res.json({
+          success: true,
+          valid: true,
+          username: userData.login || 'user',
+          scopes,
+          repoAccessible: false,
+          error: `저장소 '${targetRepo}'를 찾을 수 없거나 해당 토큰에 접근 권한이 없습니다.`
+        });
+      }
+
+      const hasRepoScope = scopes.length === 0 || scopes.includes('repo') || scopes.includes('public_repo');
+      const hasWorkflowScope = scopes.length === 0 || scopes.includes('workflow');
+
+      res.json({
+        success: true,
+        valid: true,
+        username: userData.login || 'user',
+        scopes,
+        hasRepoScope,
+        hasWorkflowScope,
+        repoAccessible,
+        hasPushPermission,
+        message: `✅ GitHub 연결 성공! (계정: @${userData.login || 'user'}, 저장소: ${targetRepo}, 권한: ${scopes.length > 0 ? scopes.join(', ') : 'fine-grained/server token'})`
+      });
+    } catch (err: any) {
+      console.error("[GitHub Test Connection] Failed:", err);
+      res.status(500).json({ success: false, error: err.message || "GitHub 연결 테스트 실패" });
+    }
+  });
+
   // 5-1. GitHub Auto-Collection Advanced Options Helpers & Endpoints
   const ALL_COLLECTOR_TOPICS = [
     '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱',
@@ -10069,7 +10898,7 @@ jobs:
 
   const getDefaultCollectorOptions = () => {
     const ghConfig = readLocalCollection('github_config')[0] || {};
-    let sysBatch = 2;
+    let sysBatch = 3;
     try {
       const parsed = readSystemConfigObject();
       if (typeof parsed?.engineBatchSize === 'number') {
@@ -10079,7 +10908,7 @@ jobs:
 
     return {
       enabled: true,
-      scheduleCron: '0 */6 * * *',
+      scheduleCron: '17 */3 * * *',
       batchSize: sysBatch,
       topicMode: 'all',
       fixedTopic: 'all',
@@ -10125,11 +10954,11 @@ jobs:
       cronExpr.split(' ').length !== 5 ||
       !cron.validate(cronExpr)
     ) {
-      throw new Error(`유효하지 않은 5필드 POSIX Cron 스케줄 표현식입니다: "${cronExpr}" (예: "0 */6 * * *")`);
+      throw new Error(`유효하지 않은 5필드 POSIX Cron 스케줄 표현식입니다: "${cronExpr}" (예: "17 */3 * * *")`);
     }
 
     const batchParsed = parseInt(String(input.batchSize ?? current.batchSize), 10);
-    const batchSize = Math.min(Math.max(isNaN(batchParsed) ? 2 : batchParsed, 1), 10);
+    const batchSize = Math.min(Math.max(isNaN(batchParsed) ? 3 : batchParsed, 1), 10);
     const topicMode = ['all', 'rotate', 'fixed'].includes(input.topicMode) ? input.topicMode : current.topicMode;
     const fixedTopic = typeof input.fixedTopic === 'string' && (input.fixedTopic === 'all' || ALL_COLLECTOR_TOPICS.includes(input.fixedTopic))
       ? input.fixedTopic
@@ -10179,7 +11008,7 @@ jobs:
       const cleaned = String(val ?? fallback).replace(/[\r\n'"]/g, '').trim();
       return cleaned || fallback;
     };
-    const safeCron = sanitizeYamlScalar(opts.scheduleCron, '0 */6 * * *');
+    const safeCron = sanitizeYamlScalar(opts.scheduleCron, '17 */3 * * *');
     const defaultTopic = opts.topicMode === 'fixed' && opts.fixedTopic
       ? sanitizeYamlScalar(opts.fixedTopic, 'all')
       : 'all';
@@ -10259,6 +11088,7 @@ jobs:
           OPENROUTER_API_KEY: \${{ secrets.OPENROUTER_API_KEY }}
           HF_TOKEN: \${{ secrets.HF_TOKEN }}
           CEREBRAS_API_KEY: \${{ secrets.CEREBRAS_API_KEY }}
+          DEEPINFRA_API_KEY: \${{ secrets.DEEPINFRA_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
           APP_WEBHOOK_URL: \${{ secrets.APP_WEBHOOK_URL }}
@@ -10277,10 +11107,16 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json src/data/knownIssues.ts)" ]; then
+          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json src/data/knownIssues.ts)" ]; then
             git add data/issues.json data/github-feed.json
             if [ -f data/ai-model-registry.json ]; then
               git add data/ai-model-registry.json || true
+            fi
+            if [ -f data/link_repair_proposals.json ]; then
+              git add data/link_repair_proposals.json || true
+            fi
+            if [ -f data/link_auto_repair_config.json ]; then
+              git add data/link_auto_repair_config.json || true
             fi
             if [ -f src/data/knownIssues.ts ]; then
               git add src/data/knownIssues.ts || true
@@ -10327,6 +11163,18 @@ jobs:
     try {
       const cleanOptions = sanitizeCollectorOptions(req.body || {});
       writeJsonFileAtomic(getCollectorOptionsPath(), cleanOptions);
+
+      // Keep local .github/workflows/windows-fix-collector.yml synchronized with saved scheduleCron
+      try {
+        const localWfDir = path.join(process.cwd(), '.github', 'workflows');
+        if (fs.existsSync(localWfDir)) {
+          fs.writeFileSync(
+            path.join(localWfDir, 'windows-fix-collector.yml'),
+            buildCollectorWorkflowYamlFromOptions(cleanOptions),
+            'utf8'
+          );
+        }
+      } catch (_) {}
 
       // Synchronize engineBatchSize to system_config.json (legacy script fallback) and autoDeployPages to github_config
       try {
@@ -10458,8 +11306,53 @@ jobs:
     }
   });
 
-  // 5-2. Server-side GitHub Actions Workflow Telemetry Proxies (avoids unauthenticated browser 403 & missing PAT on Preview)
+  // 5-2. Server-side GitHub Actions Workflow Telemetry Proxies (with memory + disk stale cache fallback on 403/429)
   const workflowTelemetryCache = new Map<string, { payload: any; cachedAt: number }>();
+  const WORKFLOW_TELEMETRY_CACHE_PATH = path.join(DATA_DIR, 'github_workflow_telemetry_cache.json');
+  try {
+    if (fs.existsSync(WORKFLOW_TELEMETRY_CACHE_PATH)) {
+      const savedCache = JSON.parse(fs.readFileSync(WORKFLOW_TELEMETRY_CACHE_PATH, 'utf8'));
+      if (savedCache && typeof savedCache === 'object' && !Array.isArray(savedCache)) {
+        for (const [k, v] of Object.entries(savedCache)) {
+          const entry = v as any;
+          if (entry && typeof entry.cachedAt === 'number' && entry.payload && workflowTelemetryCache.size < 60) {
+            workflowTelemetryCache.set(k, { payload: entry.payload, cachedAt: entry.cachedAt });
+          }
+        }
+      }
+    }
+  } catch (_) {}
+
+  const persistWorkflowTelemetryCache = () => {
+    try {
+      const obj: Record<string, { payload: any; cachedAt: number }> = {};
+      for (const [k, v] of workflowTelemetryCache.entries()) {
+        if (!k.startsWith('wf-job-log:')) {
+          obj[k] = v;
+        }
+      }
+      writeJsonFileAtomic(WORKFLOW_TELEMETRY_CACHE_PATH, obj);
+    } catch (_) {}
+  };
+
+  const setWorkflowTelemetryCache = (key: string, payload: any, now: number) => {
+    if (workflowTelemetryCache.size >= 60) {
+      const oldestKey = workflowTelemetryCache.keys().next().value;
+      if (oldestKey) workflowTelemetryCache.delete(oldestKey);
+    }
+    workflowTelemetryCache.set(key, { payload, cachedAt: now });
+    if (!key.startsWith('wf-job-log:')) {
+      persistWorkflowTelemetryCache();
+    }
+  };
+
+  const findStaleTelemetryEntry = (candidateKeys: string[]) => {
+    for (const k of candidateKeys) {
+      const hit = workflowTelemetryCache.get(k);
+      if (hit?.payload) return hit;
+    }
+    return null;
+  };
 
   app.get("/api/github/workflow-status", async (req, res) => {
     try {
@@ -10483,7 +11376,8 @@ jobs:
       const isAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
       const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || "";
       const canUseToken = Boolean(serverToken) && (isAdminCaller || targetRepo.toLowerCase() === configuredRepo.toLowerCase());
-      const cacheKey = `wf-status:${targetRepo.toLowerCase()}:${workflowFile}:${canUseToken ? 'auth' : 'pub'}`;
+      const baseKey = `wf-status:${targetRepo.toLowerCase()}:${workflowFile}`;
+      const cacheKey = `${baseKey}:${canUseToken ? 'auth' : 'pub'}`;
       const now = Date.now();
 
       if (!bypassCache) {
@@ -10502,16 +11396,34 @@ jobs:
       }
 
       const url = `https://api.github.com/repos/${targetRepo}/actions/workflows/${encodeURIComponent(workflowFile)}/runs?per_page=1`;
-      const ghRes = await fetch(url, { headers, signal: (AbortSignal as any).timeout(8000) });
+      let ghRes: globalThis.Response | null = null;
+      try {
+        ghRes = await fetch(url, { headers, signal: (AbortSignal as any).timeout(8000) });
+      } catch (_) {
+        ghRes = null;
+      }
 
-      if (!ghRes.ok) {
-        const rateLimited = ghRes.status === 403 || ghRes.status === 429;
+      if (!ghRes || !ghRes.ok) {
+        const status = ghRes ? ghRes.status : 504;
+        const rateLimited = status === 403 || status === 429;
+        const staleEntry = findStaleTelemetryEntry([cacheKey, `${baseKey}:auth`, `${baseKey}:pub`]);
+        if (staleEntry?.payload?.run) {
+          return res.json({
+            ...staleEntry.payload,
+            rateLimited,
+            stale: true,
+            cachedAt: new Date(staleEntry.cachedAt).toISOString(),
+            httpStatus: status,
+            hasServerToken: Boolean(serverToken)
+          });
+        }
         return res.json({
           success: true,
           run: null,
           rateLimited,
-          notFound: ghRes.status === 404,
-          httpStatus: ghRes.status,
+          stale: false,
+          notFound: status === 404,
+          httpStatus: status,
           hasServerToken: Boolean(serverToken),
           branch: ghConfig.branch || 'main'
         });
@@ -10526,15 +11438,12 @@ jobs:
         success: true,
         run: latestRun,
         rateLimited: false,
+        stale: false,
         hasServerToken: Boolean(serverToken),
         branch: ghConfig.branch || 'main'
       };
 
-      if (workflowTelemetryCache.size >= 30) {
-        const oldestKey = workflowTelemetryCache.keys().next().value;
-        if (oldestKey) workflowTelemetryCache.delete(oldestKey);
-      }
-      workflowTelemetryCache.set(cacheKey, { payload, cachedAt: now });
+      setWorkflowTelemetryCache(cacheKey, payload, now);
       res.json(payload);
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -10564,7 +11473,8 @@ jobs:
       const isAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
       const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || "";
       const canUseToken = Boolean(serverToken) && (isAdminCaller || targetRepo.toLowerCase() === configuredRepo.toLowerCase());
-      const cacheKey = `wf-runs:${targetRepo.toLowerCase()}:${workflowFile || 'all'}:${perPage}:${canUseToken ? 'auth' : 'pub'}`;
+      const baseKey = `wf-runs:${targetRepo.toLowerCase()}:${workflowFile || 'all'}:${perPage}`;
+      const cacheKey = `${baseKey}:${canUseToken ? 'auth' : 'pub'}`;
       const now = Date.now();
 
       if (!bypassCache) {
@@ -10586,15 +11496,33 @@ jobs:
       const url = workflowFile
         ? `https://api.github.com/repos/${targetRepo}/actions/workflows/${encodeURIComponent(workflowFile)}/runs?per_page=${perPage}`
         : `https://api.github.com/repos/${targetRepo}/actions/runs?per_page=${perPage}`;
-      const ghRes = await fetch(url, { headers, signal: (AbortSignal as any).timeout(8000) });
+      let ghRes: globalThis.Response | null = null;
+      try {
+        ghRes = await fetch(url, { headers, signal: (AbortSignal as any).timeout(8000) });
+      } catch (_) {
+        ghRes = null;
+      }
 
-      if (!ghRes.ok) {
-        const rateLimited = ghRes.status === 403 || ghRes.status === 429;
+      if (!ghRes || !ghRes.ok) {
+        const status = ghRes ? ghRes.status : 504;
+        const rateLimited = status === 403 || status === 429;
+        const staleEntry = findStaleTelemetryEntry([cacheKey, `${baseKey}:auth`, `${baseKey}:pub`]);
+        if (staleEntry?.payload && Array.isArray(staleEntry.payload.runs) && staleEntry.payload.runs.length > 0) {
+          return res.json({
+            ...staleEntry.payload,
+            rateLimited,
+            stale: true,
+            cachedAt: new Date(staleEntry.cachedAt).toISOString(),
+            httpStatus: status,
+            hasServerToken: Boolean(serverToken)
+          });
+        }
         return res.json({
           success: true,
           runs: [],
           rateLimited,
-          httpStatus: ghRes.status,
+          stale: false,
+          httpStatus: status,
           hasServerToken: Boolean(serverToken),
           branch: ghConfig.branch || 'main'
         });
@@ -10607,15 +11535,12 @@ jobs:
         success: true,
         runs,
         rateLimited: false,
+        stale: false,
         hasServerToken: Boolean(serverToken),
         branch: ghConfig.branch || 'main'
       };
 
-      if (workflowTelemetryCache.size >= 40) {
-        const oldestKey = workflowTelemetryCache.keys().next().value;
-        if (oldestKey) workflowTelemetryCache.delete(oldestKey);
-      }
-      workflowTelemetryCache.set(cacheKey, { payload, cachedAt: now });
+      setWorkflowTelemetryCache(cacheKey, payload, now);
       res.json(payload);
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -10641,7 +11566,8 @@ jobs:
       }
 
       const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || "";
-      const cacheKey = `wf-jobs:${targetRepo.toLowerCase()}:${runId}:${serverToken ? 'auth' : 'pub'}`;
+      const baseKey = `wf-jobs:${targetRepo.toLowerCase()}:${runId}`;
+      const cacheKey = `${baseKey}:${serverToken ? 'auth' : 'pub'}`;
       const now = Date.now();
 
       if (!bypassCache) {
@@ -10660,15 +11586,33 @@ jobs:
       }
 
       const url = `https://api.github.com/repos/${targetRepo}/actions/runs/${runId}/jobs?per_page=30`;
-      const ghRes = await fetch(url, { headers, signal: (AbortSignal as any).timeout(8000) });
+      let ghRes: globalThis.Response | null = null;
+      try {
+        ghRes = await fetch(url, { headers, signal: (AbortSignal as any).timeout(8000) });
+      } catch (_) {
+        ghRes = null;
+      }
 
-      if (!ghRes.ok) {
-        const rateLimited = ghRes.status === 403 || ghRes.status === 429;
+      if (!ghRes || !ghRes.ok) {
+        const status = ghRes ? ghRes.status : 504;
+        const rateLimited = status === 403 || status === 429;
+        const staleEntry = findStaleTelemetryEntry([cacheKey, `${baseKey}:auth`, `${baseKey}:pub`]);
+        if (staleEntry?.payload && Array.isArray(staleEntry.payload.jobs) && staleEntry.payload.jobs.length > 0) {
+          return res.json({
+            ...staleEntry.payload,
+            rateLimited,
+            stale: true,
+            cachedAt: new Date(staleEntry.cachedAt).toISOString(),
+            httpStatus: status,
+            hasServerToken: Boolean(serverToken)
+          });
+        }
         return res.json({
           success: true,
           jobs: [],
           rateLimited,
-          httpStatus: ghRes.status,
+          stale: false,
+          httpStatus: status,
           hasServerToken: Boolean(serverToken)
         });
       }
@@ -10701,14 +11645,11 @@ jobs:
         success: true,
         jobs,
         rateLimited: false,
+        stale: false,
         hasServerToken: Boolean(serverToken)
       };
 
-      if (workflowTelemetryCache.size >= 40) {
-        const oldestKey = workflowTelemetryCache.keys().next().value;
-        if (oldestKey) workflowTelemetryCache.delete(oldestKey);
-      }
-      workflowTelemetryCache.set(cacheKey, { payload, cachedAt: now });
+      setWorkflowTelemetryCache(cacheKey, payload, now);
       res.json(payload);
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });

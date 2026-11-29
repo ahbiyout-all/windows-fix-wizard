@@ -19,6 +19,7 @@ import {
   Terminal,
   XCircle
 } from 'lucide-react';
+import { parseJsonResponse } from '../utils/safeFetch';
 
 interface PagesWorkflowRun {
   id: number;
@@ -199,6 +200,7 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
   const [isTriggeringDeploy, setIsTriggeringDeploy] = useState<boolean>(false);
   const [triggerFeedback, setTriggerFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [rateLimitNotice, setRateLimitNotice] = useState<string | null>(null);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string>('');
 
   const logViewerRef = useRef<HTMLDivElement | null>(null);
@@ -208,6 +210,7 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
     setErrorMsg(null);
     try {
       let fetchedRuns: PagesWorkflowRun[] = [];
+      let hitRateLimit = false;
       if (isServerMode) {
         const headers = await getAuthHeaders();
         const params = new URLSearchParams({
@@ -217,19 +220,13 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
         });
         if (forceRefresh) params.set('refresh', '1');
         const res = await fetch(`/api/github/workflow-runs?${params.toString()}`, { headers });
-        const data = await res.json();
-        if (!res.ok || !data.success) {
+        const data = await parseJsonResponse<any>(res);
+        if (!data.success) {
           throw new Error(data.error || `HTTP ${res.status}`);
-        }
-        if (data.rateLimited) {
-          throw new Error(
-            isEn
-              ? 'GitHub API rate limit reached. Add a PAT in Admin GitHub settings for 5,000 req/hr.'
-              : 'GitHub API 호출 한도에 도달했습니다. 관리자 GitHub 설정에 PAT를 등록하면 즉시 복구됩니다.'
-          );
         }
         setServerTokenAvailable(Boolean(data.hasServerToken));
         fetchedRuns = Array.isArray(data.runs) ? data.runs : [];
+        hitRateLimit = Boolean(data.rateLimited);
       } else {
         const ghHeaders: Record<string, string> = {
           Accept: 'application/vnd.github.v3+json'
@@ -241,13 +238,38 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
           `https://api.github.com/repos/${cleanRepo}/actions/workflows/deploy-pages.yml/runs?per_page=15`,
           { headers: ghHeaders, cache: forceRefresh ? 'no-store' : 'default' }
         );
-        if (!res.ok) {
+        if (res.status === 403 || res.status === 429) {
+          hitRateLimit = true;
+        } else if (!res.ok) {
           throw new Error(`GitHub API HTTP ${res.status}`);
+        } else {
+          const data = await parseJsonResponse<any>(res);
+          fetchedRuns = Array.isArray(data?.workflow_runs) ? data.workflow_runs : [];
         }
-        const data = await res.json();
-        fetchedRuns = Array.isArray(data?.workflow_runs) ? data.workflow_runs : [];
       }
 
+      if (hitRateLimit) {
+        setRateLimitNotice(
+          fetchedRuns.length > 0
+            ? (isEn
+              ? 'GitHub API rate limit reached — displaying last cached workflow telemetry.'
+              : 'GitHub API 요청 한도에 도달하여 마지막으로 저장된 캐시 실행 이력을 표시 중입니다.')
+            : (isEn
+              ? 'GitHub API rate limit reached. Add a PAT in Admin GitHub settings for live deployment telemetry.'
+              : 'GitHub API 호출 한도에 도달했습니다. 관리자 GitHub 설정에 PAT를 등록하면 실시간 배포 로그가 즉시 복구됩니다.')
+        );
+        if (fetchedRuns.length > 0) {
+          setRuns(fetchedRuns);
+          setSelectedRunId((prev) => {
+            if (prev && fetchedRuns.some((r) => r.id === prev)) return prev;
+            return fetchedRuns[0].id;
+          });
+        }
+        setLastUpdatedAt(new Date().toISOString());
+        return;
+      }
+
+      setRateLimitNotice(null);
       setRuns(fetchedRuns);
       setLastUpdatedAt(new Date().toISOString());
       setSelectedRunId((prev) => {
@@ -273,8 +295,8 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
         });
         if (forceRefresh) params.set('refresh', '1');
         const res = await fetch(`/api/github/workflow-run-jobs?${params.toString()}`, { headers });
-        const data = await res.json();
-        if (!res.ok || !data.success) {
+        const data = await parseJsonResponse<any>(res);
+        if (!data.success) {
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         setServerTokenAvailable(Boolean(data.hasServerToken));
@@ -290,10 +312,7 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
           `https://api.github.com/repos/${cleanRepo}/actions/runs/${runId}/jobs?per_page=30`,
           { headers: ghHeaders, cache: forceRefresh ? 'no-store' : 'default' }
         );
-        if (!res.ok) {
-          throw new Error(`GitHub Jobs API HTTP ${res.status}`);
-        }
-        const data = await res.json();
+        const data = await parseJsonResponse<any>(res);
         fetchedJobs = Array.isArray(data?.jobs) ? data.jobs : [];
       }
 
@@ -324,8 +343,8 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
         });
         if (forceRefresh) params.set('refresh', '1');
         const res = await fetch(`/api/github/workflow-job-logs?${params.toString()}`, { headers });
-        const data = await res.json();
-        if (!res.ok || !data.success) {
+        const data = await parseJsonResponse<any>(res);
+        if (!data.success) {
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         setServerTokenAvailable(Boolean(data.hasServerToken));
@@ -430,13 +449,15 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
     [runs]
   );
 
+  const selectedRunStatus = selectedRun?.status;
+
   // Adaptive live polling: 10s when running/queued, 30s when idle
   useEffect(() => {
     if (!autoPoll) return;
     const intervalMs = hasActiveRun ? 10000 : 30000;
     const timer = setInterval(() => {
       void fetchRuns(true);
-      if (selectedRunId && (hasActiveRun || (selectedRun && selectedRun.status !== 'completed'))) {
+      if (selectedRunId && (hasActiveRun || (selectedRunStatus && selectedRunStatus !== 'completed'))) {
         void fetchRunJobs(selectedRunId, true);
         if (selectedJobId) {
           void fetchJobLogs(selectedJobId, true);
@@ -444,7 +465,7 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
       }
     }, intervalMs);
     return () => clearInterval(timer);
-  }, [autoPoll, hasActiveRun, selectedRunId, selectedRun, selectedJobId, fetchRuns, fetchRunJobs, fetchJobLogs]);
+  }, [autoPoll, hasActiveRun, selectedRunId, selectedRunStatus, selectedJobId, fetchRuns, fetchRunJobs, fetchJobLogs]);
 
   const handleManualRefresh = () => {
     void fetchRuns(true);
@@ -463,8 +484,8 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
           headers: { 'Content-Type': 'application/json', ...headers },
           body: JSON.stringify({ repo: cleanRepo, branch })
         });
-        const data = await res.json();
-        if (!res.ok || !data.success) {
+        const data = await parseJsonResponse<any>(res);
+        if (!data.success) {
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         setTriggerFeedback({
@@ -691,27 +712,32 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
         </div>
       </div>
 
-      {/* Feedback / Error Strip */}
-      {(triggerFeedback || errorMsg) && (
+      {/* Feedback / Rate-Limit / Error Strip */}
+      {(triggerFeedback || errorMsg || rateLimitNotice) && (
         <div
           className={`px-5 py-2.5 text-xs font-medium border-b flex items-center justify-between gap-3 ${
             errorMsg || triggerFeedback?.type === 'err'
               ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900/50 text-rose-700 dark:text-rose-300'
+              : rateLimitNotice && !triggerFeedback
+              ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/50 text-amber-800 dark:text-amber-300'
               : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-300'
           }`}
         >
           <span className="flex items-center gap-2">
             {errorMsg || triggerFeedback?.type === 'err' ? (
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            ) : rateLimitNotice && !triggerFeedback ? (
+              <Clock className="w-3.5 h-3.5 shrink-0" />
             ) : (
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
             )}
-            <span>{errorMsg || triggerFeedback?.text}</span>
+            <span>{errorMsg || triggerFeedback?.text || rateLimitNotice}</span>
           </span>
           <button
             type="button"
             onClick={() => {
               setErrorMsg(null);
+              setRateLimitNotice(null);
               setTriggerFeedback(null);
             }}
             className="text-[11px] opacity-70 hover:opacity-100 underline cursor-pointer"
