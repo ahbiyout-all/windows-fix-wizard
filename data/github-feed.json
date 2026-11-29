@@ -1,15 +1,15 @@
 {
-  "lastCollectedAt": "2026-11-28T23:31:56.197Z",
+  "lastCollectedAt": "2026-11-29T06:51:59.026Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
+  "targetCategory": "오디오/사운드",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 164,
+  "totalIssuesCount": 165,
   "newIssues": [
     {
-      "id": "gh-0xc0210000-mx11oty6",
-      "code": "0xC0210000",
-      "title": "Windows 11/10 HDR 동영상 스트리밍에서 DRM 보호 콘텐츠 재생 오류 (0xC0210000)",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x88890008-mx1heokz",
+      "code": "0x88890008",
+      "title": "Windows 10/11 오디오 엔진 초기화 실패 및 장치 형식 불일치 오류 (0x88890008)",
+      "category": "오디오/사운드"
     }
   ]
 }

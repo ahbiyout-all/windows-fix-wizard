@@ -7562,5 +7562,51 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-28T23:31:56.197Z",
     "verifiedAt": "2026-11-28T23:31:56.197Z",
     "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890008-mx1heokz",
+    "category": "오디오/사운드",
+    "code": "0x88890008",
+    "title": "Windows 10/11 오디오 엔진 초기화 실패 및 장치 형식 불일치 오류 (0x88890008)",
+    "title_en": "Windows 10/11 Audio Engine Initialization Failure and Device Format Mismatch (0x88890008)",
+    "symptoms": "오디오 앱에서 0x88890008 오류가 표시되거나 재생이 시작되지 않고, 특정 샘플링 속도·채널 형식에서만 소리가 나지 않을 수 있습니다. 이 값은 AUDCLNT_E_UNSUPPORTED_FORMAT에 해당하며, 앱이 요청한 오디오 스트림 형식을 출력 장치나 드라이버가 지원하지 않을 때 발생할 수 있습니다.",
+    "symptoms_en": "An audio app may report 0x88890008 or fail to start playback; sound may work at some sample rates or channel formats but not others. The code corresponds to AUDCLNT_E_UNSUPPORTED_FORMAT and can occur when the output device or driver does not support the stream format requested by the app.",
+    "script": "$ErrorActionPreference = 'Continue'\n$ErrorCode = '0x88890008'\nWrite-Output \"Diagnostic context: $ErrorCode (AUDCLNT_E_UNSUPPORTED_FORMAT)\"\nGet-PnpDevice -Class AudioEndpoint -ErrorAction SilentlyContinue | Format-Table Status, FriendlyName, InstanceId -AutoSize\nGet-PnpDevice -Class Media -ErrorAction SilentlyContinue | Format-Table Status, FriendlyName, InstanceId -AutoSize\nGet-CimInstance Win32_SoundDevice | Select-Object Name, Status, PNPDeviceID\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; StartTime = (Get-Date).AddDays(-2) } -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Audio|Kernel-PnP' -or $_.Message -match 'audio|format' } | Select-Object -First 20 TimeCreated, ProviderName, Id, LevelDisplayName, Message | Format-List\nWrite-Output 'This script only gathers diagnostic information; it makes no system changes.'",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 문제가 생기는 출력 장치를 선택하고, 앱의 출력 장치도 같은 장치로 지정합니다.",
+      "제어판 > 소리 > 재생 장치 > 속성 > 고급에서 지원되는 기본 형식(예: 16비트, 48000Hz)을 선택한 뒤 테스트합니다.",
+      "같은 고급 탭에서 오디오 향상 기능을 끄고, 공간 음향도 끈 상태로 재생을 확인합니다.",
+      "장치 제조사 또는 PC 제조사가 제공하는 해당 모델용 오디오 드라이버를 설치하거나, 문제가 업데이트 직후 시작됐다면 장치 관리자에서 드라이버 롤백을 시도합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, select the affected output device and set the app to use that same device.",
+      "Open Control Panel > Sound > Playback device > Properties > Advanced; select a supported default format, such as 16-bit, 48000 Hz, and test playback.",
+      "On the Advanced tab, disable audio enhancements and test with spatial sound turned off.",
+      "Install the audio driver supplied for the exact device by its manufacturer, or roll back the driver in Device Manager if the issue began immediately after an update."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/ne-audioclient-audio_client_errors",
+      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x88890008 오디오 형식 지원되지 않음",
+      "AUDCLNT_E_UNSUPPORTED_FORMAT 해결",
+      "Windows 오디오 기본 형식 변경",
+      "0x88890008 unsupported audio format",
+      "Windows audio device sample rate mismatch"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-11-29T06:51:59.026Z",
+    "updatedAt": "2026-11-29T06:51:59.026Z",
+    "verifiedAt": "2026-11-29T06:51:59.026Z",
+    "verificationStatus": "verified"
   }
 ];
