@@ -482,8 +482,15 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
         const res = await fetch('/api/github/deploy-pages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...headers },
-          body: JSON.stringify({ repo: cleanRepo, branch })
+          body: JSON.stringify({ repo: cleanRepo, branch, token: cleanClientToken || undefined })
         });
+        if (res.status === 401 || res.status === 403) {
+          throw new Error(
+            isEn
+              ? 'Admin session expired. Please sign in again.'
+              : '관리자 인증 세션이 만료되었습니다. 다시 로그인 후 시도해 주세요.'
+          );
+        }
         const data = await parseJsonResponse<any>(res);
         if (!data.success) {
           throw new Error(data.error || `HTTP ${res.status}`);

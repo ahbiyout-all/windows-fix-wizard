@@ -728,7 +728,14 @@ JSON Schema:
     }
 
     // Optional Webhook Push to Live Web Application (HMAC-SHA256 signed)
-    const webhookUrl = process.env.APP_WEBHOOK_URL;
+    const resolveLiveWebhookUrl = (): string => {
+      const raw = (process.env.APP_WEBHOOK_URL || '').trim().replace(/\/+$/, '');
+      if (!raw || !raw.startsWith('http') || /ais-(dev|pre)-/i.test(raw)) {
+        return 'https://windows-fix-wizard.ai.studio';
+      }
+      return raw;
+    };
+    const webhookUrl = resolveLiveWebhookUrl();
     const cronSecret = process.env.CRON_SECRET;
     const changedIssuesForWebhook = [
       ...newIssues,
@@ -793,7 +800,10 @@ JSON Schema:
     }
   } else {
     console.log('ℹ️ No new unique issues or link changes were recorded in this cycle.');
-    const webhookUrl = process.env.APP_WEBHOOK_URL;
+    const rawHbUrl = (process.env.APP_WEBHOOK_URL || '').trim().replace(/\/+$/, '');
+    const webhookUrl = (!rawHbUrl || !rawHbUrl.startsWith('http') || /ais-(dev|pre)-/i.test(rawHbUrl))
+      ? 'https://windows-fix-wizard.ai.studio'
+      : rawHbUrl;
     const cronSecret = process.env.CRON_SECRET;
     if (webhookUrl && webhookUrl.startsWith('http')) {
       try {

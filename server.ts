@@ -9752,9 +9752,10 @@ jobs:
       const derivedOrigin = reqHost && !reqHost.includes('localhost') && !reqHost.includes('127.0.0.1') && !/^ais-dev-/i.test(reqHost)
         ? `${reqProto}://${reqHost}`
         : DEFAULT_PUBLIC_APP_URL;
+      const candidateShared = process.env.SHARED_APP_URL?.trim() || ghConfig.sharedAppUrl || '';
       const rawSharedInput = typeof req.query.sharedUrl === 'string' && req.query.sharedUrl.trim()
         ? req.query.sharedUrl.trim()
-        : (process.env.SHARED_APP_URL?.trim() || ghConfig.sharedAppUrl || derivedOrigin);
+        : (candidateShared && !/ais-(dev|pre)-/i.test(candidateShared) ? candidateShared : derivedOrigin);
 
       const probeSharedWebhook = async () => {
         if (!rawSharedInput || !isSafeExternalHttpUrl(rawSharedInput)) {

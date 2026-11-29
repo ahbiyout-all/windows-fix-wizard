@@ -1,6 +1,19 @@
-# Patch Note - System Update (v3.119.0)
+# Patch Note - System Update (v3.119.1)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.119.1] - 2026-11-29
+
+### 🔧 Bug Fixes & Stability Improvements
+- **실서비스(`https://windows-fix-wizard.ai.studio`) ↔ GitHub 양방향 웹훅·배포 트리거 점검 및 보완 (`scripts/github-collector.ts`, `.github/workflows/deploy-pages.yml`, `server.ts`, `src/App.tsx`, `src/components/PagesDeploymentLogMonitor.tsx`)**:
+  - **GitHub Actions 웹훅 기본 대상 URL 실서비스 우선 교정**: `scripts/github-collector.ts` 및 `.github/workflows/deploy-pages.yml`에서 `APP_WEBHOOK_URL` 시크릿이 비어 있거나 만료된 프리뷰(`ais-dev-*`/`ais-pre-*`) 주소를 가리키는 경우에도 실서비스 엔드포인트(`https://windows-fix-wizard.ai.studio`)로 자동 전송되도록 폴백을 보강했습니다.
+  - **3각 연동 웹훅 진단 기본 주소 우선순위 교정 (`server.ts`)**: `/api/github/triangle-status` 프로브가 만료된 `ais-pre-*` 환경변수/설정값 대신 실서비스 오리진(`https://windows-fix-wizard.ai.studio`)을 우선 검증하도록 수정했습니다.
+  - **즉시 동기화·Pages 배포 트리거 인증 오류 전달 보강 (`App.tsx`, `PagesDeploymentLogMonitor.tsx`)**: `handleInstantSync`에서 서버 401/403 및 비-404 오류가 정적 폴백으로 가려지지 않도록 수정하고, `PagesDeploymentLogMonitor`의 원격 배포 호출 시 클라이언트 입력 PAT 전달 및 세션 만료 안내를 보강했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 일원화 (`v3.119.1`)**: `package.json`, `src/App.tsx` (`APP_VERSION`), `/docs/PATCH_NOTE.md` 버전을 `v3.119.1`으로 일괄 동기화했습니다.
 
 ---
 

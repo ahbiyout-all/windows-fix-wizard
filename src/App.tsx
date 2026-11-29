@@ -692,7 +692,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.119.0";
+const APP_VERSION = "3.119.1";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -4631,6 +4631,7 @@ export default function App() {
       );
 
       let pushedViaServer = false;
+      let serverResponded = false;
       if (!IS_GITHUB_PAGES) {
         try {
           const authHeaders = await getAuthHeaders();
@@ -4645,8 +4646,20 @@ export default function App() {
               deployPages: true
             })
           });
-          const serverData = await parseJsonResponse(serverResp);
-          if (serverResp.ok && serverData.success) {
+          if (serverResp.status !== 404) {
+            if (serverResp.status === 401 || serverResp.status === 403) {
+              serverResponded = true;
+              throw new Error(
+                language === 'en'
+                  ? 'Admin session expired. Please sign in again and retry.'
+                  : '관리자 인증 세션이 만료되어 푸시할 수 없습니다. 다시 로그인 후 시도해 주세요.'
+              );
+            }
+            const serverData = await parseJsonResponse(serverResp);
+            serverResponded = true;
+            if (!serverResp.ok || !serverData.success) {
+              throw new Error(serverData.error || `GitHub 푸시 서버 오류 (${serverResp.status})`);
+            }
             pushedViaServer = true;
             setInstantSyncStep(3);
             setInstantSyncMsg(
@@ -4654,11 +4667,9 @@ export default function App() {
                 ? 'Step 3/3: GitHub Pages deployment pipeline triggered via server...'
                 : 'Step 3/3: 서버 GitOps 경로로 GitHub Pages 배포 파이프라인 연동 완료...'
             );
-          } else if (serverResp.status !== 404 && !storedToken) {
-            throw new Error(serverData.error || `GitHub 푸시 서버 오류 (${serverResp.status})`);
           }
         } catch (serverErr: any) {
-          if (!storedToken) {
+          if (serverResponded || !storedToken) {
             throw serverErr;
           }
         }
