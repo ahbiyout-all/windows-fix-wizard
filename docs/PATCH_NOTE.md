@@ -1,6 +1,19 @@
-# Patch Note - System Update (v3.119.1)
+# Patch Note - System Update (v3.119.2)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.119.2] - 2026-11-30
+
+### 🔧 Bug Fixes & Stability Improvements
+- **실서비스(`windows-fix-wizard.ai.studio`) · AI Studio Preview · GitHub 3각 연동 정밀 진단 및 동기화 누락 방지 (`server.ts`)**:
+  - **동일 건수 Content Drift(내용 불일치) 탐지 도입 (`/api/github/triangle-status`)**: 로컬/실서비스와 GitHub 저장소·Pages가 우연히 같은 총 건수(`167건` 등)를 가질 때도 실제 이슈 ID 집합이 다르면(`로컬 전용 2건 · 원격 전용 2건`) 정상으로 오판하던 문제를 수정하고, 양쪽 차이를 정확히 구분해 경고 표시하도록 개선했습니다.
+  - **유휴 슬립 해제 시 자동 GitHub Catch-Up 동기화 보강 (`triggerStaleGithubAutoIntegrateIfNeeded`)**: Cloud Run 배포 인스턴스(`windows-fix-wizard.ai.studio`)가 유휴 상태에서 15분 크론을 건너뛴 채 재기동/트래픽 수신 시에도 `/api/issues` 및 `/api/github/feed` 요청을 계기로 지연된 GitHub 최신 수집본을 비동기 즉시 통합하도록 보강했습니다.
+  - **`GET /api/issues` 선택적 `limit` 필터링 및 `ais-pre-*` 404 안내 명확화**: `/api/issues`에서 `limit` 쿼리 파라미터를 지원하도록 보완하고, 비활성화된 `ais-pre-*` 공유 주소 대신 `https://windows-fix-wizard.ai.studio` 사용 안내를 명확화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 일원화 (`v3.119.2`)**: `package.json`, `src/App.tsx` (`APP_VERSION`), `/docs/PATCH_NOTE.md` 버전을 `v3.119.2`로 일괄 동기화했습니다.
 
 ---
 

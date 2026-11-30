@@ -3270,6 +3270,13 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
   }
 }
 
+function triggerStaleGithubAutoIntegrateIfNeeded(reason: string = 'wake-stale') {
+  const STALE_MS = 15 * 60 * 1000;
+  if (!isGithubAutoIntegrateRunning && Date.now() - lastGithubAutoIntegrateTime > STALE_MS) {
+    void syncGithubDatasetIntoMainData({ reason }).catch(() => {});
+  }
+}
+
 // Run GitHub-to-Main auto-integration shortly after server boot and every 15 minutes
 setTimeout(() => {
   syncGithubDatasetIntoMainData({ force: true, reason: 'boot' }).catch(() => {});
@@ -3496,9 +3503,11 @@ async function startServer() {
   app.get("/api/issues", async (req, res) => {
     try {
       await ensureIssuesSeeded();
+      triggerStaleGithubAutoIntegrateIfNeeded('issues-stale-wake');
       const category = (req.query.category as string || "전체").trim();
       const version = (req.query.version as string || "전체").trim();
       const rawQuery = ((req.query.q || req.query.query) as string || "").trim().toLowerCase();
+      const limitParam = parseInt(String(req.query.limit || ''), 10);
 
       let list = readLocalCollection('issues');
 
@@ -3528,7 +3537,9 @@ async function startServer() {
         });
       }
 
-      const enrichedList = list.map(i => {
+      const totalCount = list.length;
+      const slicedList = Number.isFinite(limitParam) && limitParam > 0 ? list.slice(0, limitParam) : list;
+      const enrichedList = slicedList.map(i => {
         if (!i.script || typeof i.script !== 'string' || i.script.trim().length < 15) {
           return {
             ...i,
@@ -3538,7 +3549,7 @@ async function startServer() {
         return i;
       });
 
-      res.json({ success: true, issues: enrichedList });
+      res.json({ success: true, totalCount, issues: enrichedList });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
     }
@@ -9559,6 +9570,9 @@ jobs:
 
       // Node 1: Local Server
       const localIssues = readLocalCollection('issues');
+      const localIdSet = new Set<string>(
+        localIssues.map((item: any) => String(item?.id || '').trim()).filter(Boolean)
+      );
       let localFeed: any = null;
       try {
         const fp = path.join(DATA_DIR, 'github-feed.json');
@@ -9587,7 +9601,22 @@ jobs:
         message: `로컬 JSON DB ${localIssues.length}건 활성 · v${getAppVersion()}`
       };
 
-      // Node 2: GitHub Public Repo (via server PAT if present + real remote data/issues.json count)
+      const diffIssueSets = (remotePayload: any[]) => {
+        const remoteIds = remotePayload.map((item: any) => String(item?.id || '').trim()).filter(Boolean);
+        const remoteIdSet = new Set<string>(remoteIds);
+        const missingInLocal = remoteIds.filter((id) => !localIdSet.has(id)).length;
+        let missingInRemote = 0;
+        for (const id of localIdSet) {
+          if (!remoteIdSet.has(id)) missingInRemote++;
+        }
+        return {
+          remoteCount: remotePayload.length,
+          missingInLocal,
+          missingInRemote
+        };
+      };
+
+      // Node 2: GitHub Public Repo (via server PAT if present + real remote data/issues.json diff)
       const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || '';
       const ghHeaders: Record<string, string> = {
         'Accept': 'application/vnd.github.v3+json',
@@ -9595,7 +9624,7 @@ jobs:
       };
       if (serverToken) ghHeaders['Authorization'] = `Bearer ${serverToken}`;
 
-      const fetchRemoteRepoIssueCount = async (): Promise<number | null> => {
+      const fetchRemoteRepoSnapshot = async (): Promise<{ remoteCount: number; missingInLocal: number; missingInRemote: number } | null> => {
         const rawUrl = `https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(branch)}/data/issues.json?t=${Date.now()}`;
         const apiUrl = `https://api.github.com/repos/${targetRepo}/contents/data/issues.json?ref=${encodeURIComponent(branch)}`;
         if (serverToken) {
@@ -9606,7 +9635,7 @@ jobs:
             });
             if (apiRes.ok) {
               const payload = await apiRes.json();
-              if (Array.isArray(payload)) return payload.length;
+              if (Array.isArray(payload)) return diffIssueSets(payload);
             }
           } catch {}
         }
@@ -9617,7 +9646,7 @@ jobs:
           });
           if (rawRes.ok) {
             const payload = await rawRes.json();
-            if (Array.isArray(payload)) return payload.length;
+            if (Array.isArray(payload)) return diffIssueSets(payload);
           }
         } catch {}
         return null;
@@ -9626,51 +9655,51 @@ jobs:
       const probeRepo = async () => {
         const t0 = Date.now();
         try {
-          const [commitRes, remoteRepoCount] = await Promise.all([
+          const [commitRes, remoteSnap] = await Promise.all([
             fetch(
               `https://api.github.com/repos/${targetRepo}/commits/${encodeURIComponent(branch)}`,
               { headers: ghHeaders, signal: (AbortSignal as any).timeout(6000) }
             ),
-            fetchRemoteRepoIssueCount()
+            fetchRemoteRepoSnapshot()
           ]);
           const latencyMs = Date.now() - t0;
           if (!commitRes.ok) {
             const isLimited = commitRes.status === 403 || commitRes.status === 429;
-            const repoDelta = typeof remoteRepoCount === 'number' ? localIssues.length - remoteRepoCount : null;
+            const repoDelta = remoteSnap ? localIssues.length - remoteSnap.remoteCount : null;
+            const hasDiff = remoteSnap ? (repoDelta !== 0 || remoteSnap.missingInLocal > 0 || remoteSnap.missingInRemote > 0) : false;
             return {
               id: 'githubRepo',
               label: 'GitHub Repository',
               status: isLimited ? 'warning' : 'error',
               httpStatus: commitRes.status,
               latencyMs,
-              issueCount: remoteRepoCount,
+              issueCount: remoteSnap ? remoteSnap.remoteCount : null,
               lastSyncedAt: null,
               diagnosticCode: isLimited ? 'RATE_LIMITED' : 'REPO_HTTP_ERROR',
               message: isLimited
-                ? `GitHub API 한도 대기 (HTTP ${commitRes.status})${typeof remoteRepoCount === 'number' ? ` · 원격 ${remoteRepoCount}건${repoDelta ? ` (로컬과 ${Math.abs(repoDelta)}건 차이)` : ''}` : ' — 서버 PAT 설정 권장'}`
+                ? `GitHub API 한도 대기 (HTTP ${commitRes.status})${remoteSnap ? ` · 원격 ${remoteSnap.remoteCount}건${hasDiff ? ` (원격 +${remoteSnap.missingInLocal} / 로컬 +${remoteSnap.missingInRemote})` : ''}` : ' — 서버 PAT 설정 권장'}`
                 : `GitHub 저장소 응답 오류 (HTTP ${commitRes.status})`,
               targetUrl: `https://github.com/${targetRepo}`
             };
           }
           const commitData: any = await commitRes.json();
           const shortSha = String(commitData?.sha || '').slice(0, 7);
-          const hasRemoteCount = typeof remoteRepoCount === 'number';
-          const delta = hasRemoteCount ? localIssues.length - remoteRepoCount : 0;
-          const isSynced = !hasRemoteCount || delta === 0;
+          const delta = remoteSnap ? localIssues.length - remoteSnap.remoteCount : 0;
+          const isSynced = !remoteSnap || (delta === 0 && remoteSnap.missingInLocal === 0 && remoteSnap.missingInRemote === 0);
           return {
             id: 'githubRepo',
             label: 'GitHub Repository',
             status: isSynced ? 'healthy' : 'warning',
             httpStatus: 200,
             latencyMs,
-            issueCount: hasRemoteCount ? remoteRepoCount : null,
+            issueCount: remoteSnap ? remoteSnap.remoteCount : null,
             lastSyncedAt: commitData?.commit?.committer?.date || null,
             diagnosticCode: isSynced ? 'REPO_OK' : 'REPO_DRIFT',
-            message: !hasRemoteCount
+            message: !remoteSnap
               ? `브랜치 ${branch} 최신 커밋 ${shortSha} 확인됨`
-              : delta === 0
-                ? `브랜치 ${branch} 커밋 ${shortSha} · ${remoteRepoCount}건 100% 일치`
-                : `브랜치 ${branch} 커밋 ${shortSha} · 원격 ${remoteRepoCount}건 (로컬과 ${Math.abs(delta)}건 차이 — Push/Pull 필요)`,
+              : isSynced
+                ? `브랜치 ${branch} 커밋 ${shortSha} · ${remoteSnap.remoteCount}건 100% 일치`
+                : `브랜치 ${branch} 커밋 ${shortSha} · 원격 ${remoteSnap.remoteCount}건 (원격 전용 ${remoteSnap.missingInLocal}건 · 로컬 전용 ${remoteSnap.missingInRemote}건 — 동기화 필요)`,
             targetUrl: `https://github.com/${targetRepo}`
           };
         } catch (err: any) {
@@ -9713,20 +9742,23 @@ jobs:
             };
           }
           const remoteIssues = await pRes.json();
-          const remoteCount = Array.isArray(remoteIssues) ? remoteIssues.length : 0;
-          const delta = localIssues.length - remoteCount;
+          const pagesSnap = Array.isArray(remoteIssues)
+            ? diffIssueSets(remoteIssues)
+            : { remoteCount: 0, missingInLocal: 0, missingInRemote: localIssues.length };
+          const delta = localIssues.length - pagesSnap.remoteCount;
+          const isSynced = delta === 0 && pagesSnap.missingInLocal === 0 && pagesSnap.missingInRemote === 0;
           return {
             id: 'githubPages',
             label: 'GitHub Pages Static Site',
-            status: delta === 0 ? 'healthy' : 'warning',
+            status: isSynced ? 'healthy' : 'warning',
             httpStatus: 200,
             latencyMs,
-            issueCount: remoteCount,
+            issueCount: pagesSnap.remoteCount,
             lastSyncedAt: null,
-            diagnosticCode: delta === 0 ? 'PAGES_SYNCED' : 'PAGES_DRIFT',
-            message: delta === 0
-              ? `Pages 실시간 ${remoteCount}건 100% 일치`
-              : `Pages ${remoteCount}건 (로컬과 ${Math.abs(delta)}건 차이 — Pages 배포 필요)`,
+            diagnosticCode: isSynced ? 'PAGES_SYNCED' : 'PAGES_DRIFT',
+            message: isSynced
+              ? `Pages 실시간 ${pagesSnap.remoteCount}건 100% 일치`
+              : `Pages ${pagesSnap.remoteCount}건 (Pages 전용 ${pagesSnap.missingInLocal}건 · 로컬 전용 ${pagesSnap.missingInRemote}건 — 동기화/배포 필요)`,
             targetUrl: `${pagesBaseUrl}/`
           };
         } catch (err: any) {
@@ -9813,7 +9845,7 @@ jobs:
               issueCount: null,
               lastSyncedAt: null,
               diagnosticCode: 'UNPUBLISHED_404',
-              message: '공유 URL(ais-pre-*)이 아직 Publish/Share 활성화되지 않았거나 슬립 상태여도 HTTP 404가 반환됩니다. (AI Studio Share 활성화 필요)',
+              message: '입력된 공유 URL(ais-pre-*)이 HTTP 404 상태입니다. 커스텀 도메인(https://windows-fix-wizard.ai.studio)을 사용 중이라면 해당 URL로 점검하세요.',
               targetUrl: normalizedShared
             };
           }
@@ -10232,6 +10264,7 @@ jobs:
   // 1-1. Get GitHub feed metadata and issues count (including KST daily collection stats)
   app.get("/api/github/feed", async (req, res) => {
     try {
+      triggerStaleGithubAutoIntegrateIfNeeded('feed-stale-wake');
       const feedPath = path.join(DATA_DIR, 'github-feed.json');
       let feedData: any = null;
       if (fs.existsSync(feedPath)) {
