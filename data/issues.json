@@ -126,7 +126,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/%EB%B8%94%EB%A3%A8%EC%8A%A4%ED%81%AC%EB%A6%B0-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0-31ce781f-3590-2c3b-556b-6269afd28742"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "seed-activation-error",
@@ -170,7 +170,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -214,7 +214,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -258,7 +258,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/microsoft-defender-%EB%B0%B1%EC%8B%A0%EC%9D%98-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0-9e6db3f2-d8ce-b24d-bfcd-ca8ed14995f9"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "seed-hardware-flicker",
@@ -345,7 +345,7 @@
     "brokenLinks": [
       "https://answers.microsoft.com/ko-kr/windows/forum/all/dwmexe-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EB%84%84%EC%88%98/f591cd64-bf6e-4ccb-b9fb-1c4b92b60bfe"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "seed-fs-system",
@@ -390,7 +390,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/topic/-0x80070057-%EC%98%A4%EB%A5%98%EB%8A%94-windows-7%EC%97%90%EC%84%9C-%EB%B0%B1%EC%97%85-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%B0%B1%EC%97%85%ED%95%98%EB%A0%A4%EA%B3%A0-%ED%95%A0-%EB%95%8C-%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4-b816cd9c-851f-50ab-d72b-8b5eaccc2073"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-update-0x80070003",
@@ -433,7 +433,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-update-0x80070422",
@@ -475,7 +475,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-update-0x800f081f",
@@ -519,7 +519,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error-0x800f081f"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-update-0x80070643",
@@ -562,7 +562,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -767,7 +767,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/app-install-issues"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -811,7 +811,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-0xc004f074"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-hardware-code43",
@@ -854,7 +854,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/error-codes-in-device-manager-in-windows-f0e86359-b4d3-41c9-9440-abb61604521f"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -898,7 +898,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -998,7 +998,7 @@
       "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
       "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1050,7 +1050,7 @@
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1104,7 +1104,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1159,7 +1159,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1211,7 +1211,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1266,7 +1266,7 @@
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1364,7 +1364,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1415,7 +1415,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1467,7 +1467,7 @@
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1519,7 +1519,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1571,7 +1571,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1623,7 +1623,7 @@
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1675,7 +1675,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1726,7 +1726,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1778,7 +1778,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1831,7 +1831,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-11-30T09:22:52.049+09:00"
+    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -7747,6 +7747,52 @@
     "createdAt": "2026-11-30T00:22:35.450Z",
     "updatedAt": "2026-11-30T00:22:35.450Z",
     "verifiedAt": "2026-11-30T00:22:35.450Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0005 (DXGI_ERROR_DEVICE_REMOVED)",
+    "title": "Windows 10/11 게임·그래픽 앱 실행 중 DXGI_ERROR_DEVICE_REMOVED (0x887A0005) 발생",
+    "title_en": "DXGI_ERROR_DEVICE_REMOVED (0x887A0005) During Games or Graphics Apps on Windows 10/11",
+    "symptoms": "게임이나 Direct3D 그래픽 앱이 갑자기 종료되며 DXGI_ERROR_DEVICE_REMOVED 또는 장치 제거 메시지가 표시될 수 있습니다. 그래픽 드라이버가 재설정되거나 GPU가 일시적으로 사용 불가 상태가 되는 경우 발생하며, 앱 로그의 DXGI_ERROR_DEVICE_REMOVED만으로 물리적 그래픽 카드 고장을 단정할 수는 없습니다.",
+    "symptoms_en": "A game or Direct3D graphics app may close unexpectedly with DXGI_ERROR_DEVICE_REMOVED. This can occur when the graphics driver resets or the GPU becomes temporarily unavailable; the message alone does not prove a hardware failure.",
+    "script": "$ErrorActionPreference = 'Continue'; Write-Output 'Display adapters and status:'; Get-PnpDevice -Class Display | Format-List Status, FriendlyName, InstanceId; Write-Output 'Recent display-driver events:'; Get-WinEvent -FilterHashtable @{LogName='System'; StartTime=(Get-Date).AddDays(-3)} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Display|nvlddmkm|amdkmdag|igfx' -or $_.Id -in 4101,14,17,18 } | Select-Object -First 20 TimeCreated, ProviderName, Id, LevelDisplayName, Message | Format-List",
+    "manualSteps": [
+      "오류가 특정 게임이나 앱에서만 발생하는지 확인하고, 앱과 Windows를 업데이트한 뒤 다시 실행합니다.",
+      "장치 관리자에서 디스플레이 어댑터의 속성과 장치 상태를 확인합니다. 문제가 드라이버 업데이트 직후 시작됐다면 드라이버 롤백을 시도합니다.",
+      "PC 제조업체 또는 GPU 제조업체가 해당 모델과 Windows 버전에 제공하는 그래픽 드라이버를 설치합니다. 설치 파일이 신뢰할 수 있는 제조사 출처인지 확인합니다.",
+      "오버클럭이나 GPU 튜닝을 적용했다면 기본 설정으로 되돌리고, 외장 GPU가 있는 노트북에서는 제조업체의 전원·그래픽 설정도 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check whether the issue occurs in only one game or app. Update the app and Windows, then test again.",
+      "Check the display adapter and device status in Device Manager. If the problem began after a driver update, try rolling back the driver.",
+      "Install a graphics driver supplied for your exact PC or GPU model and Windows version by the PC or GPU manufacturer.",
+      "Return GPU overclocking or tuning to default settings. On a laptop with a discrete GPU, also check the manufacturer's power and graphics settings."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-error",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_REMOVED 해결",
+      "0x887A0005 게임 종료",
+      "그래픽 장치 제거 오류",
+      "DXGI_ERROR_DEVICE_REMOVED Windows 11",
+      "DXGI_ERROR_DEVICE_REMOVED Windows 10"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-11-30T13:51:04.204Z",
+    "updatedAt": "2026-11-30T13:51:04.204Z",
+    "verifiedAt": "2026-11-30T13:51:04.204Z",
     "verificationStatus": "verified"
   }
 ]

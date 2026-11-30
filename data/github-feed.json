@@ -1,15 +1,15 @@
 {
-  "lastCollectedAt": "2026-11-30T00:22:35.450Z",
+  "lastCollectedAt": "2026-11-30T13:51:04.204Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "정품인증",
+  "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 167,
+  "totalIssuesCount": 168,
   "newIssues": [
     {
-      "id": "gh-0xc004f06c-mx2ixtqm-1",
-      "code": "0xC004F06C",
-      "title": "Windows 정품 인증 시 시스템 시각 불일치로 KMS 유효성 검사가 거부됨 (0xC004F06C)",
-      "category": "정품인증"
+      "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
+      "code": "0x887A0005 (DXGI_ERROR_DEVICE_REMOVED)",
+      "title": "Windows 10/11 게임·그래픽 앱 실행 중 DXGI_ERROR_DEVICE_REMOVED (0x887A0005) 발생",
+      "category": "디스플레이/그래픽"
     }
   ]
 }
