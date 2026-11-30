@@ -1,14 +1,14 @@
 {
-  "lastCollectedAt": "2026-11-29T17:55:33.121Z",
+  "lastCollectedAt": "2026-11-30T00:22:35.450Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "정품인증",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 166,
+  "totalIssuesCount": 167,
   "newIssues": [
     {
-      "id": "gh-0xc004f050-mx2540aa-1",
-      "code": "0xC004F050",
-      "title": "Windows 10/11 정품 인증 오류 0xC004F050: 제품 키가 유효하지 않거나 에디션과 맞지 않음",
+      "id": "gh-0xc004f06c-mx2ixtqm-1",
+      "code": "0xC004F06C",
+      "title": "Windows 정품 인증 시 시스템 시각 불일치로 KMS 유효성 검사가 거부됨 (0xC004F06C)",
       "category": "정품인증"
     }
   ]
