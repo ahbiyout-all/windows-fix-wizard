@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.111.0)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.120.0)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.111.0)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.120.0)
 
 ---
 
@@ -22,19 +22,18 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 2. **복구 스크립트 사전 안전 검증 & 자동 롤백 래퍼**: 실행 전 AST 보안 분석과 17종 품질 린트(`Pre-Flight`)를 통과한 스크립트만 제공하며, **자동 롤백 옵션**을 켜면 실행 직전 `Checkpoint-Computer` 복원 지점과 수정 대상 레지스트리 백업(`Restore_Registry.cmd`)을 스크립트 상단에 자동으로 결합합니다.
 3. **WebAssembly PowerShell 샌드박스 & 실행 기록 사이드바**: 내 PC에 스크립트를 바로 실행하기 전에 브라우저 격리 샌드박스에서 동작을 미리 시험해 보고, 성공한 진단 명령을 `localStorage` 실행 기록 사이드바에서 언제든 1-클릭 재실행·편집할 수 있습니다.
 4. **Google Gemini AI 실시간 검색 그라운딩 & 무키 다중 폴백**: 최신 Windows 11(24H2/23H2)·Windows 10 패치 이슈까지 실시간 검색 그라운딩과 다중 무료 AI 폴백 라우터로 끊김 없이 진단합니다.
-5. **160+ 공인 데이터베이스 & 3시간 주기 GitOps 자율 수집**: 검증된 내장 가이드북과 3시간마다 자동 업데이트되는 GitHub Actions 기반 해결책 피드를 IndexedDB 오프라인 캐시로 빠르게 검색할 수 있습니다.
+5. **170+ 공인 데이터베이스 & 3시간 주기 GitOps 자율 수집**: 검증된 내장 가이드북과 3시간마다(`17 */3 * * *`) 자동 업데이트되는 GitHub Actions 기반 해결책 피드를 IndexedDB 오프라인 캐시로 빠르게 검색할 수 있습니다.
 6. **100% 무료 무설치 오픈소스 웹 앱**: 별도 설치나 클라우드 DB 과금 없이 브라우저에서 즉시 사용 가능하며, 바탕화면 바로가기 및 PWA 앱 설치도 지원합니다.
 
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.111.0 최신 버전 주요 업데이트 안내
-- **증상 선택형 4단계 진단 마법사 (`SymptomDiagnosticWizard`) 탑재**: 문제 영역(Windows Update · 네트워크 · 부팅/BSOD · 성능/디스크 · 하드웨어/드라이버 · 보안/앱) 선택부터 세부 증상·발생 시점·OS 환경 설정까지 단계별 퍼널 진단을 제공합니다.
-- **Pre-Flight AST+린트 사전 안전 검증 & 자동 롤백 포인트 컴파일러 (`psRollback`) 적용**: 고위험 명령을 실행 전 단계에서 차단/경고하고, 복원 지점 생성 및 수정 대상 레지스트리 키 자동 백업·원클릭 복구 배치(`Restore_Registry.cmd`)를 자동으로 감싸 안전성을 높였습니다.
-- **PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바 신설**: 전체 스크립트와 `PS>` 단문 진단 명령 실행 이력을 최대 30건까지 자동 저장하며 실시간 검색·필터·원클릭 재실행·편집기 불러오기를 지원합니다.
-- **깨진 참고 링크 자동 탐지 & 공식 Microsoft URL 자가 치유**: `404/410` 등 끊어진 참고 문서를 자동 검출하고, Google Search Grounding과 Microsoft 공식 도메인(`learn.microsoft.com`, `support.microsoft.com`)·HTTP 200 실검증을 통해 최신 공식 URL로 교정합니다.
-- **GitHub · GitHub Pages · AI Studio 3각 실시간 관제 & HMAC-SHA256 웹훅 완성**: 3시간 주기(`0 */3 * * *`)로 `Windows 11`, `Windows 10` 이슈를 집중 수집하고, 원시 바이트 HMAC-SHA256 서명 웹훅 및 4노드 실시간 헬스 모니터로 동기화 상태를 투명하게 추적합니다.
-- **프론트엔드 번들·문서 경량화 (2026-11-26 최적화)**: 미사용 컴포넌트·중복 문서·미참조 정적 파일(약 2.1MB)·미사용 npm 패키지를 정리해 PWA 로딩 속도와 빌드 안정성을 높였습니다.
+### 🚀 이번 v3.120.0 최신 버전 주요 업데이트 안내
+- **AI 서킷 브레이커 일원화 & 시스템 심층 안정화 (v3.120.0)**: 13종 무료/무키 AI 프로바이더(`Gemini`, `Pollinations`, `OVHcloud`, `Duck.ai`, `Groq`, `Mistral`, `NVIDIA`, `Cohere`, `OpenRouter`, `Cloudflare`, `HF`, `Cerebras`, `DeepInfra` + Custom HTTPS) 서킷 브레이커 키 네임스페이스를 통합하고, 이슈 변경 시 내장 번들 시드(`knownIssues.ts`) 자동 동기화를 전 경로로 확장했습니다.
+- **실서비스(`windows-fix-wizard.ai.studio`) ↔ GitHub 3각 연동 정밀 동기화**: 동일 건수 ID 불일치(Content Drift) 탐지, 유휴 슬립 해제 자동 병합, PAT 권한 원클릭 검증 및 `deploy-pages.yml` 실시간 배포 로그 모니터를 탑재했습니다.
+- **6시간 주기 무료 AI 우선 깨진 링크 자가 치유 & 모델 자동 순환**: 6시간마다 13종 AI 한국어 JSON 벤치마크 자동 교체(`keyless-auto`)와 깨진 참고 링크의 공식 Microsoft URL 자동 교정·GitHub 푸시를 수행합니다.
+- **매 3시간(`17 */3 * * *`) 정기 수집 정합성 복구 & 30분 워치독**: 정시 러너 혼잡 회피 스케줄과 부족분 보충 루프·워치독으로 회당 3건(`batchSize: 3`) Windows 11/10 해결책을 안정적으로 축적합니다.
+- **증상 선택형 4단계 진단 마법사 & Pre-Flight AST+자동 롤백 래퍼**: 문제 영역→증상 칩→PC 환경→복구 처방 퍼널, `Checkpoint-Computer`·`Restore_Registry.cmd` 자동 백업 및 샌드박스 실행 기록(30건)을 제공합니다.
 
 ---
 
@@ -43,7 +42,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                   v3.111.0 [Online] │
+│  🛠️ Windows Fix Wizard                                   v3.120.0 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -58,7 +57,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 │    └────────────────────────────────────────────────────────────────────┘  │
 │    [📋 안전 복사]  [⚡ 샌드박스 시험(실행기록)]  [⭐ 추천]  [📄 PDF 리포트] │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  📚 160+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD]   │
+│  📚 170+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD]   │
 │  [네트워크] [성능/프리징] [파일시스템/SSD] [드라이버] [보안/스토어]         │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -67,14 +66,16 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 > - **1. 4단계 증상 진단 마법사**: 오류 코드를 몰라도 증상 칩을 골라 원인과 PowerShell 복구 스크립트를 즉시 도출합니다.
 > - **2. Pre-Flight 안전 게이트 & 자동 롤백**: 실행 전 AST 위협·린트 점수를 검사하고 시스템 복원 지점 및 레지스트리 백업 래퍼를 자동 삽입합니다.
 > - **3. PowerShell 샌드박스 & 실행 기록 사이드바**: 상하/좌우 분할 편집기에서 명령을 시뮬레이션하고 이전 실행 기록을 1-클릭으로 재실행합니다.
-> - **4. 3각 연동 모니터 & 링크 복구 워크벤치**: GitHub · GitHub Pages · 프리뷰 동기화 상태와 공식 Microsoft 참고 링크 무결성을 실시간 검증합니다.
+> - **4. 3각 연동 모니터 · 링크 자가치유 · Pages 배포 관제**: 실서비스 · GitHub · Pages 동기화, 실시간 배포 로그, 공식 Microsoft 링크 무결성을 통합 검증합니다.
 
 ---
 
 # [5. 다운로드]
 별도의 프로그램 설치 없이 웹 브라우저에서 바로 실행하거나 바탕화면 바로가기·PWA 앱으로 등록해 사용할 수 있습니다:
 
-- 🚀 **웹 브라우저에서 즉시 실행 (무설치 무료)**:  
+- 🚀 **실서비스 웹 브라우저 즉시 실행 (풀스택 AI 진단 · 무료)**:  
+  👉 [https://windows-fix-wizard.ai.studio/](https://windows-fix-wizard.ai.studio/)
+- 📄 **GitHub Pages 정적 PWA 미러 (오프라인 · 무설치 무료)**:  
   👉 [https://ahbiyout-all.github.io/windows-fix-wizard/](https://ahbiyout-all.github.io/windows-fix-wizard/)
 - 💻 **공식 GitHub 최신 릴리즈 및 소스코드**:  
   👉 [https://github.com/AhBiYout-all/windows-fix-wizard](https://github.com/AhBiYout-all/windows-fix-wizard)
@@ -86,12 +87,12 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.111.0 (Official Stable Release)** |
-| **최신 업데이트 일자** | 2026년 11월 26일 (KST) |
-| **소프트웨어 라이선스** | 오픈소스 (MIT License, 개인/기업 무료) |
+| **소프트웨어 버전** | **v3.120.0 (Official Stable Release)** |
+| **최신 업데이트 일자** | 2026년 11월 30일 (KST) |
+| **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
-| **AI 진단 엔진** | Google Gemini API (Search Grounding) + 다중 무료 AI 폴백 라우터 |
-| **데이터 및 보안 아키텍처** | Zero Cloud DB (`data/*.json` + IndexedDB) + 비공개 저장소 AES-256-GCM 금고 |
+| **AI 진단 엔진** | Google Gemini API (Search Grounding) + 13종 무료/무키 AI 6시간 벤치마크 라우터 (`keyless-auto`) |
+| **데이터 및 보안 아키텍처** | Zero Cloud DB (`data/*.json` + `knownIssues.ts` + IndexedDB) · AES-256-GCM 비공개 금고 |
 
 ---
 
@@ -102,7 +103,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 | **지원 웹 브라우저** | Google Chrome, Microsoft Edge, Mozilla Firefox, Naver Whale, Safari 최신 버전 |
 | **음성 인식 (STT)** | Chrome 또는 Edge 브라우저 (Web Speech API 지원) 권장 |
 | **스크립트 실행 권한** | Windows PowerShell 관리자 권한 (`Run as Administrator`) |
-| **오프라인 지원** | 최초 접속 후 160+ 내장 가이드북 및 IndexedDB 캐시 오프라인 검색 지원 |
+| **오프라인 지원** | 최초 접속 후 170+ 내장 가이드북 및 IndexedDB 캐시 오프라인 검색 지원 |
 
 ---
 
@@ -116,8 +117,14 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.111.0`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.120.0`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.120.0 (2026-11-30)**: 자아성찰 심층 감사 기반 AI 서킷 브레이커 네임스페이스 통합(`isProviderModelCircuitOpen`), Duck.ai JS 챌린지 오탐 격리 방지, 이슈 변경 전 경로 `knownIssues.ts` 자동 시드 동기화 일원화 및 전체 문서 일괄 최신화
+- **v3.119.0 ~ v3.119.2 (2026-11-29 ~ 2026-11-30)**: 실서비스(`windows-fix-wizard.ai.studio`) ↔ GitHub 양방향 웹훅/3각 연동 정밀 점검, 동일 건수 Content Drift(ID 집합 불일치) 감지 및 유휴 슬립 해제 자동 통합 보강
+- **v3.117.0 ~ v3.118.0 (2026-11-29)**: 관리자 콘솔 전수 검증 — Actions Rate Limit 디스크 캐시 보존, 3시간 주기 할당량 차트 정렬, AI 재분류 스코프 복구 및 로그 ZIP 백업 스피너 잠금 해제
+- **v3.116.0 (2026-11-29)**: 매 3시간(`17 */3 * * *`) 정시 혼잡 회피 수집 정렬, 5패스 부족분 보충 루프(`batchSize: 3`) 및 30분 주기 백엔드 보충 워치독 신설
+- **v3.114.0 ~ v3.115.0 (2026-11-28)**: 6시간 주기 13종 AI 한국어 JSON 벤치마크 모델 자동 순환(`keyless-auto` + Custom HTTPS 키리스) 및 6시간 주기 무료 AI 우선 깨진 링크 자가 치유·GitHub 자동 동기화 파이프라인 구축
+- **v3.112.0 ~ v3.113.0 (2026-11-27)**: GitHub Pages(`deploy-pages.yml`) 실시간 배포 로그 모니터 전용 탭 및 GitHub PAT 권한·저장소 접근 원클릭 검증(`Test Connection`) 추가
 - **v3.111.0 (2026-11-26)**: 증상 선택형 4단계 진단 마법사(`SymptomDiagnosticWizard`) 신설, Pre-Flight AST+린트 사전 검증 및 자동 복원 지점·레지스트리 롤백 래퍼(`psRollback`) 도입, 깨진 참고 링크 자동 탐지 및 Microsoft 공식 URL 교정 워크벤치 구축, 3각 연동 실시간 모니터(`TriangleSyncMonitor`) 및 원시 바이트 HMAC-SHA256 웹훅 완성, `Windows 11 · Windows 10` 기본 수집 대상 집중 및 미사용 자산/의존성 경량화
 - **v3.110.0 (2026-11-25)**: PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바(`localStorage` 30건 영속화 · 재실행/편집) 추가, GitHub · Pages · 프리뷰 3각 연동 일괄 복구 및 Workbox `/data/*.json` `NetworkOnly` 무결성 적용
 - **v3.109.0 (2026-11-21)**: 비공개 금고 일별 스냅샷·LKG 복원점·감사 로그 통합 보존 정책 모달 및 오프라인 지원 수동 긴급 AES-256-GCM 암호화 키 순환 기능 추가

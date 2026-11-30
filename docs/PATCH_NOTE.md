@@ -1,6 +1,21 @@
-# Patch Note - System Update (v3.119.2)
+# Patch Note - System Update (v3.120.0)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.120.0] - 2026-11-30
+
+### 🔧 Bug Fixes & Stability Improvements
+- **전체 시스템 자아성찰(Deep Self-Reflection Audit) 및 런타임 일관성 결함 일괄 수정 (`lib/ai-resilience-router.ts`, `server.ts`, `src/App.tsx`, `src/components/QuickSystemScanUtility.tsx`, `scripts/verify-sync-pipeline.sh`)**:
+  - **13종 AI 프로바이더 서킷 브레이커 네임스페이스 불일치 및 단건 초기화 누락 해결 (`lib/ai-resilience-router.ts`, `server.ts`)**: `benchmarkAndRotateModels`와 일부 프로바이더(`nvidia`, `cohere`, `deepinfra`, `ovh`, `pollinations`, `duckai`)는 `provider:model` 키를, `groq`/`mistral`/`openrouter`/`cloudflare`/`cerebras`는 bare `model` 키를, `huggingface`는 `hf:model` 키를 사용해 차단·초기화가 서로 엇갈리던 문제를 해결했습니다. 공용 헬퍼 `isProviderModelCircuitOpen`을 도입해 모든 키 형식(`provider:model`, `model`, `hf:model`)을 통합 검사하고 404 차단은 `provider:model`로 일원화했으며, `/api/ai/circuit-breaker/reset` 단건 리셋 시 bare/접두사 키 모두의 서킷 브레이커 및 벤치마크 실패 카운트가 함께 해제되도록 보강했습니다.
+  - **Duck.ai 브라우저 JS 챌린지(`x-vqd-hash-1`) HTTP 200 오판 및 과잉 격리 방지 (`lib/ai-resilience-router.ts`)**: Duck.ai 상태 엔드포인트가 `x-vqd-4` 대신 브라우저 DOM JS 챌린지 헤더(`x-vqd-hash-1`)를 포함한 `HTTP 200`을 반환할 때 일시 장애로 오인해 6시간 벤치마크 루프가 반복 호출 및 모델 격리(`quarantined`)를 유발하던 문제를 수정했습니다. 이제 `discoverLiveModels`, `callDuckAiCompletion`, `benchmarkAndRotateModels` 모두 JS 챌린지 응답을 감지하면 즉시 6시간 `duckaiCooldownUntil`을 적용하고 오탐 격리를 방지합니다.
+  - **이슈 변경 전 경로 `src/data/knownIssues.ts` 번들 시드 자동 동기화 일원화 (`server.ts`)**: 기존 AI 자동 수집(`runAiSyncInternal`) 경로만 갱신되던 `src/data/knownIssues.ts` 동기화를 `writeLocalCollection('issues', ...)` 내부의 `syncKnownIssuesTsIfEnabled`(원자적 임시파일 교체 + 변경 시에만 기록)로 통합해 수동 이슈 추가/수정/삭제, 링크 자동·수동 교정, 스캔 및 데이터 복원 후에도 정적 번들 시드가 항상 일치하도록 개선했습니다. 또한 `pushUpdatedIssuesToGithubIfConfigured`가 `autoIntegrateSeed` 활성화 시 `src/data/knownIssues.ts`도 함께 GitHub에 반영하도록 보완했습니다.
+  - **초기 배치 크기 폴백·엔진 스케줄러 폴백·버전 문자열 및 검증 스크립트 번호 정합성 교정**: `src/App.tsx`의 `dispatchBatchSize` 초기 폴백을 `DEFAULT_COLLECTOR_OPTIONS.batchSize`(`3`)로 통일하고, `server.ts`의 `applyRestoredSystemConfig` 엔진 주기 폴백을 `60`분(`|| 60`) 및 `getAppVersion()` 폴백을 `3.120.0`으로 정렬했으며, `lib/ai-resilience-router.ts` User-Agent·기본 레지스트리 버전, `QuickSystemScanUtility.tsx` 스캔 헤더 버전, `scripts/verify-sync-pipeline.sh`의 9단계 헤더(`[1/9]`~`[9/9]`)를 모두 현행화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 및 `/docs/*` 전체 운영·블로거 문서 동기화 (`v3.120.0`)**:
+  - `package.json`, `src/App.tsx` (`APP_VERSION`), `server.ts`, `lib/ai-resilience-router.ts`, `QuickSystemScanUtility.tsx`, 루트 `README.md`와 `/docs/` 디렉터리 내 11개 전체 문서(`PATCH_NOTE.md`, `PATCHNOTES.md`, `SYSTEM_OVERVIEW.md`, `AUTOMATED_SYNC.md`, `GITHUB_ACTIONS_GUIDE.md`, `GITHUB_README.md`, `SECURITY_AND_SMTP_GUIDE.md`, `BLOGGER_COMPOSE_MODE.md`, `BLOGGER_HTML_MODE.md`, `BLOGGER_POST_TEMPLATE.md`, `blogger_patch_guide.md`)를 `v3.120.0` (`2026-11-30 KST`) 기준으로 일괄 최신화했습니다(실서비스 주소 `https://windows-fix-wizard.ai.studio`, `17 */3 * * *` + 30분 워치독 `batchSize: 3`, 13종 AI 프로바이더 + 6시간 자동 순환, 6시간 링크 자동 교정 파이프라인 반영).
 
 ---
 

@@ -41,22 +41,22 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Cron as ⏰ GitHub Actions Scheduler (매 3시간 / 수동)
+    participant Cron as ⏰ GitHub Actions Scheduler (17 */3 * * * / 수동)
     participant Runner as 🐧 Ubuntu Runner (Node.js 22 LTS)
-    participant Gemini as 🤖 Google Gemini AI (Web Grounding)
+    participant Gemini as 🤖 Gemini + 13종 무료/무키 AI 라우터
     participant Git as 📦 GitHub Repo (data/issues.json)
-    participant Webhook as 📡 Live App Webhook (/sync · /heartbeat)
+    participant Webhook as 📡 Live App (windows-fix-wizard.ai.studio)
     participant Pages as 🌐 GitHub Pages PWA
 
     Cron->>Runner: 워크플로 트리거 (windows-fix-collector.yml)
     Runner->>Runner: git checkout & Node.js 22 의존성 설치
-    Runner->>Gemini: 최신 Windows 10/11 오류 트렌드 및 해결책 요청 (기존 코드 제외)
-    Gemini-->>Runner: Google Search 기반 검증된 해결책 + PowerShell 스크립트 반환
-    Runner->>Runner: JSON 스키마 유효성 검증 & 중복 필터링 (Deduplication)
-    Runner->>Git: data/issues.json & github-feed.json 커밋/푸시 (GitOps)
-    opt Live Webhook 활성화 시 (APP_WEBHOOK_URL = ais-pre-*)
-        Runner->>Webhook: HMAC-SHA256 서명 기반 POST 전송 (/sync 또는 0건 /heartbeat)
-        Webhook->>Webhook: 로컬 data/*.json upsert & 감사 로그(webhook_events.json) 기록
+    Runner->>Gemini: 최신 Windows 10/11 오류 트렌드 요청 (부족분 보충 최대 5패스)
+    Gemini-->>Runner: Google Search / Keyless 기반 해결책 + PowerShell 스크립트 반환
+    Runner->>Runner: JSON 스키마 검증 · 중복 제거 · broken link 점검
+    Runner->>Git: data/issues.json · github-feed.json · src/data/knownIssues.ts 푸시
+    opt Live Webhook 활성화 시 (기본: https://windows-fix-wizard.ai.studio)
+        Runner->>Webhook: HMAC-SHA256 서명 POST (/sync 또는 0건 /heartbeat)
+        Webhook->>Webhook: 로컬 data/*.json · knownIssues.ts 동기화 & 감사 로그 기록
     end
     Git->>Pages: deploy-pages.yml 정적 PWA 배포 & pages-deploy 하트비트 통지
 ```
@@ -73,9 +73,9 @@ sequenceDiagram
 name: Windows Fix Autonomous Collector & GitOps Sync
 
 on:
-  # 1. 자동 스케줄링 (매 3시간마다 정기 실행)
+  # 1. 자동 스케줄링 (매 3시간 :17 정시 혼잡 회피 정기 실행, 일 8회)
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '17 */3 * * *'
 
   # 2. GitHub 웹 UI, 앱 관리자 센터, 또는 REST API를 통한 수동 실행
   workflow_dispatch:
@@ -191,11 +191,11 @@ GitHub Actions의 스케줄 크론은 **UTC 기준**으로 동작합니다. 한�
 
 | UTC 설정값 | KST (한국 시간) | 주기 설명 |
 | :--- | :--- | :--- |
-| `0 */3 * * *` | **매 3시간 정각 (하루 8회)** | 기본 권장 주기 (`data/github-collector-options.json` 연동) |
+| `17 */3 * * *` | **매 3시간 17분 (하루 8회)** | **기본 권장 주기** (`:00` 러너 정체 회피 · 회당 `batchSize: 3` + 백엔드 30분 워치독 보완) |
 | `0 */6 * * *` | **09:00, 15:00, 21:00, 03:00** | 6시간 간격 하루 4회 실행 |
 | `0 0,12 * * *` | **09:00, 21:00** | 출근 및 퇴근 시간 하루 2회 집중 수집 |
 
-> 💡 **참고**: GitHub Actions 무료 러너의 부하 상황에 따라 스케줄 실행은 지정 시간으로부터 수 분에서 최대 15분 정도의 지연이 발생할 수 있으며 이는 정상 동작입니다. 또한 수집 완료 후 `data/github-collector-options.json`의 `autoDeployPages` 설정에 따라 `deploy-pages.yml`을 단일 트리거로 실행하므로 이중 배포가 발생하지 않습니다.
+> 💡 **참고**: GitHub Actions 무료 러너의 정시(`:00`) 혼잡을 피하기 위해 `17 */3 * * *` 주기를 기본 적용하며, 만약 러너 지연·중복 제거 등으로 3시간 구간 목표(`batchSize: 3`)를 채우지 못한 경우 백엔드 30분 워치독(`runCollectorCadenceWatchdog`)이 부족분을 자동 보충하고 GitHub에 푸시합니다.
 
 ---
 
@@ -220,11 +220,11 @@ GitHub Actions가 문제 없이 자동 커밋하고 AI API를 호출하려면 **
 
 | Secret 이름 | 설명 | 필수 여부 | 예시 값 |
 | :--- | :--- | :---: | :--- |
-| **`GEMINI_API_KEY`** | Google AI Studio에서 발급받은 Gemini API 키 | **필수** | `AIzaSy...` |
-| **`APP_WEBHOOK_URL`** | AI Studio에서 Share/Publish된 공개 **Shared App URL** (`ais-dev-*` 개발 URL 사용 금지) | 선택 (실시간 앱 동기화용) | `https://ais-pre-...run.app` |
+| **`GEMINI_API_KEY`** | Google AI Studio에서 발급받은 Gemini API 키 *(미설정 시에도 13종 무키/무료 AI 풀로 자동 우회 수집)* | 권장 | `AIzaSy...` |
+| **`APP_WEBHOOK_URL`** | 실서비스 공개 URL *(미입력 또는 만료된 `ais-pre-*`/`ais-dev-*` 설정 시 실서비스 URL로 자동 폴백)* | 선택 (실시간 앱 동기화용) | `https://windows-fix-wizard.ai.studio` |
 | **`CRON_SECRET`** | 웹훅 인증용 비밀 문자열 (앱 환경변수의 `CRON_SECRET`과 일치) | 선택 | 임의의 강력한 난수 문자열 |
 
-> ⚠️ **웹훅 URL 주의사항**: AI Studio 개발 프리뷰 URL(`https://ais-dev-...`)은 Google 로그인 인증으로 보호되어 GitHub Actions의 외부 POST 요청 시 HTML 로그인 페이지를 반환합니다. 반드시 Share/Publish 활성화 후 공개 공유 URL(`https://ais-pre-...`)을 `APP_WEBHOOK_URL`로 등록하세요 (`scripts/github-collector.ts`가 HTML 리다이렉트 수신 시 즉시 경고를 출력합니다).
+> ⚠️ **웹훅 URL 주의사항**: AI Studio 개발 프리뷰 URL(`https://ais-dev-...`)이나 만료된 임시 프리뷰(`ais-pre-*`) 대신 실서비스 도메인 **`https://windows-fix-wizard.ai.studio`**를 사용하세요. `scripts/github-collector.ts`와 `.github/workflows/deploy-pages.yml`은 `APP_WEBHOOK_URL`이 비어 있거나 `ais-dev-*`/`ais-pre-*`인 경우 실서비스 URL을 우선 사용하여 404/HTML 게이트 오류를 예방합니다.
 >
 > 🔒 **보안 안내**: GitHub Secrets에 등록된 값은 실행 로그에서 자동으로 `***`로 마스킹되며, 커밋이나 코드 외부로 노출되지 않습니다.
 
@@ -234,12 +234,11 @@ GitHub Actions가 문제 없이 자동 커밋하고 AI API를 호출하려면 **
 
 자율 수집 엔진인 `scripts/github-collector.ts`는 안정적인 수집을 위해 다층 방어 기법을 적용하고 있습니다.
 
-### 1) 다중 모델 자동 폴백 (Multi-Model & External AI Resilience)
-`lib/ai-resilience-router.ts` 기반 서킷 브레이커와 멀티 프로바이더 라우터가 동작하며, Gemini 모델 쿼터 소진 또는 장애 시 다음 순서로 자동 전환됩니다:
-1. `gemini-4-hydrogen` (최신 4세대 Flash · Google Search Grounding 기본 엔진)
-2. `gemini-3.8-flash` (Search Grounding 안정화 폴백)
-3. `gemini-3.1-flash-lite` (경량 고속 모델 폴백)
-4. 무료 외부 프로바이더 (`Groq`, `Mistral`, `OpenRouter`, `NVIDIA`, `Cohere`, `Cerebras`, `Cloudflare`, `HuggingFace`) 및 Keyless 폴백
+### 1) 다중 모델 자동 폴백 (13종 AI 프로바이더 & 6시간 벤치마크 순환)
+`lib/ai-resilience-router.ts` 기반 통합 서킷 브레이커(`isProviderModelCircuitOpen`)와 6시간 주기 한국어 JSON 벤치마크(`15 */6 * * *`)가 동작하며, Gemini 모델 쿼터 소진·키 부재 시 13종 외부 프로바이더 및 Custom HTTPS 키리스 엔드포인트로 자동 전환됩니다:
+1. `gemini-4-hydrogen` / `gemini-3.8-flash` / `gemini-3.1-flash-lite` (Search Grounding · 멀티키 회전)
+2. 키 기반 무료 티어 9종 (`Groq`, `Mistral`, `NVIDIA NIM`, `Cohere`, `OpenRouter :free`, `Cloudflare`, `Hugging Face`, `Cerebras`, `DeepInfra`)
+3. 무가입 키리스 풀 (`Pollinations`, `OVHcloud`, `Duck.ai` · Custom HTTPS) — `GEMINI_API_KEY` 미설정 시에도 서버 백엔드/러너 자동 수집 가능 (`maxTokens: 4096`, 부족분 보충 루프 최대 5패스)
 
 ### 2) 실시간 웹 그라운딩 (Google Search Grounding)
 `tools: [{ googleSearch: {} }]` 옵션을 활성화하여, 단순 사전 학습된 지식이 아니라 **Microsoft 공식 지원 문서(support.microsoft.com), Windows 11 24H2/23H2 최신 릴리즈 노트, TechNet 포럼**의 실시간 오류 해결책을 검색하고 반영합니다.
@@ -289,30 +288,28 @@ INPUT_TOPIC="네트워크" BATCH_SIZE=2 npm run collect:github
 
 ---
 
-## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.111.0 최신)
+## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.120.0 최신)
 
 Windows Fix Wizard 웹 애플리케이션의 **관리자 대시보드 (Admin Dashboard)** > **`GitHub Actions & GitOps 자율 데이터 수집 센터`**에서 모든 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
 
-### 1) 듀얼 인증 모드 지원 & 서버 PAT 프록시
-- **Personal Access Token (PAT)**:
-  - GitHub 계정의 Fine-grained 토큰 또는 Classic PAT(`workflow`, `repo` 권한)을 입력하여 REST API 및 디스패치를 수행합니다. 서버 모드(AI Studio 프리뷰)에서는 서버 `GITHUB_TOKEN` 또는 저장된 서버 PAT를 브라우저에 평문 노출하지 않고 프록시(`/api/github/workflow-status`, `/api/github/workflow-runs`)를 통해 안전하게 상태 조회 및 원클릭 실행을 수행합니다.
-- **SSH Private Key**:
-  - SSH 개인키(`id_ed25519` 또는 `id_rsa`)를 등록해 서버 측에서 마스킹(`•••••••• (SSH Private Key)`) 보관할 수 있습니다.
+### 1) 듀얼 인증 모드 · PAT 권한 검증('Test Connection') · 서버 PAT 프록시
+- **PAT 권한 검증 (`POST /api/github/test-connection`)**: 저장된 서버 PAT 또는 입력 토큰의 사용자명, `repo`/`workflow` 스코프, 대상 저장소 쓰기 접근 여부를 동기화 실행 없이 즉시 진단합니다.
+- **서버 PAT 프록시 & SSH Private Key**: 서버 모드(`https://windows-fix-wizard.ai.studio` / AI Studio 프리뷰)에서는 서버 `GITHUB_TOKEN` 또는 저장된 서버 PAT를 브라우저에 평문 노출하지 않고 프록시(`/api/github/workflow-status`, `workflow-runs`, `workflow-run-jobs`, `workflow-job-logs`)로 안전 조회하며 GitHub API Rate Limit(403/429) 시에도 디스크 캐시(`stale: true`)로 화면을 유지합니다.
 
-### 2) 원격 워크플로 가동 (Dispatch Workflow via API)
-- 앱 화면에서 원하는 카테고리(`업데이트`, `블루스크린`, `네트워크` 등)를 선택하고 **`워크플로 가동`** 또는 각 상태 카드의 **`실행(Run)`** 버튼을 누르면 GitHub REST API를 통해 클라우드 러너가 즉시 시작됩니다 (`deploy-pages.yml`처럼 입력 파라미터가 없는 워크플로는 `inputs` 없이 안전하게 디스패치됩니다).
-- *요구사항*: 서버 환경변수(`GITHUB_TOKEN`) 또는 저장소 접근 권한이 있는 PAT(`workflow` + `repo` 권한)가 등록되어 있어야 합니다.
+### 2) 원격 워크플로 가동 & Pages 실시간 배포 로그 모니터 (`PagesDeploymentLogMonitor`)
+- 관리자 상단 탭과 GitOps 허브에서 `deploy-pages.yml` 실행 목록·Job·Step 소요 시간·원시 콘솔 터미널 로그 검색/필터/`.log` 다운로드를 실시간 관제할 수 있습니다(진행 중 10초 · 대기 30초 적응형 폴링).
+- 원하는 카테고리(`업데이트`, `블루스크린`, `네트워크` 등)를 선택하고 **`워크플로 가동`** 또는 각 상태 카드의 **`실행(Run)`** 버튼으로 즉시 디스패치할 수 있습니다.
 
-### 3) 지금 데이터 불러와 동기화 & 백그라운드 자동 통합
-- **서버 모드(AI Studio 프리뷰)**: 부팅 및 브라우저 탭 복귀(`visibilitychange`) 시 `/api/github/auto-integrate`가 GitHub Contents API(`no-cache`)로 `data/issues.json`, `data/github-feed.json`, `data/github-collector-options.json`을 CDN 지연 없이 자동 병합합니다.
+### 3) 지금 데이터 불러와 동기화 & 유휴 슬립 해제 자동 통합
+- **서버 모드(실서비스 / AI Studio 프리뷰)**: 부팅, 탭 복귀(`visibilitychange`), 그리고 Cloud Run 유휴 슬립 해제 후 첫 `/api/issues`·`/api/github/feed` 요청 시(`triggerStaleGithubAutoIntegrateIfNeeded`) `/api/github/auto-integrate`가 GitHub Contents API(`no-cache`)로 `data/issues.json`, `data/github-feed.json`, `data/github-collector-options.json`을 자동 병합하고 `src/data/knownIssues.ts`까지 동기화합니다.
 - **GitHub Pages 정적 모드**: Workbox PWA 서비스 워커가 `/data/*.json`을 `NetworkOnly`로 조회하며, 사용자 지정 저장소·브랜치 기준으로 `data/issues.json`과 `data/github-feed.json`을 IndexedDB 캐시에 병합합니다.
 
-### 4) 실시간 3각 연동 모니터 & HMAC-SHA256 웹훅 감사 로그
-- 관리자 패널의 **3각 연동 실시간 상태 모니터(`TriangleSyncMonitor`)**가 **로컬 서버 · GitHub 저장소 · GitHub Pages · 공유 앱 웹훅(`ais-pre-*`)** 4개 노드를 동시 프로브해 HTTP 상태, 응답 지연, 데이터 건수 차이, 미발행 404/로그인 HTML 게이트 여부를 진단합니다.
+### 4) 실시간 3각 연동 모니터(`TriangleSyncMonitor`) · Content Drift 감지 & HMAC 웹훅
+- **로컬/실서비스(`windows-fix-wizard.ai.studio`) · GitHub 저장소 · GitHub Pages** 노드를 동시 프로브해 건수 차이뿐 아니라 동일 건수일 때 발생하는 **ID 집합 불일치(Content Drift)**, 미발행 404, 로그인 HTML 게이트 여부를 진단합니다.
 - **자율 수집 엔진 (`windows-fix-collector.yml`)**과 **웹 배포 워크플로 (`deploy-pages.yml`)**가 보내는 `dataset-sync`, `collector-heartbeat`, `pages-deploy` 웹훅의 HMAC-SHA256(`x-winfix-signature-256`) 검증 이력을 실시간 테이블로 확인할 수 있습니다.
 
 ### 5) GitHub Pages 정적 웹사이트와의 연동
-- `deploy-pages.yml`은 `dist/data/`에 `issues.json`, `github-feed.json`, `ai-model-registry.json`, `github-collector-options.json` 4종을 함께 배포하고, 완료 시 `/api/github/webhook/heartbeat`로 `pages-deploy` 이벤트를 보고해 정적 웹사이트(`https://ahbiyout-all.github.io/windows-fix-wizard/`)와 실시간 일치 상태를 유지합니다.
+- `deploy-pages.yml`은 `dist/data/`에 `issues.json`, `github-feed.json`, `ai-model-registry.json`, `github-collector-options.json` 4종을 함께 배포하고, 완료 시 `https://windows-fix-wizard.ai.studio/api/github/webhook/heartbeat`로 `pages-deploy` 이벤트를 보고해 정적 웹사이트(`https://ahbiyout-all.github.io/windows-fix-wizard/`)와 실시간 일치 상태를 유지합니다.
 
 ---
 
@@ -365,8 +362,8 @@ export interface KnownIssue {
 ### Q3. 여러 워크플로가 동시에 실행되거나 로컬에서 커밋을 올려서 충돌(Conflict)이 나면 어떻게 되나요?
 > **해결책**: 워크플로의 푸시 스텝에 `git pull --rebase origin ${{ github.ref_name }}` 재시도 루프가 3회 구현되어 있어, 최신 원격 변경사항을 자동으로 리베이스한 뒤 푸시하므로 충돌로 인한 워크플로 실패가 방지됩니다.
 
-### Q4. 스케줄 크론(`0 */3 * * *`)이 정각에 바로 돌지 않습니다.
-> **설명**: GitHub Actions의 스케줄 큐는 무료 공유 풀을 사용하므로 서버 부하에 따라 5분~15분 정도의 지연이 발생할 수 있습니다. 정상 동작이며 지연 후 반드시 실행됩니다. 즉시 수집을 원할 경우 Actions 탭의 **`Run workflow`** 버튼이나 앱 UI의 **`워크플로 가동`** 버튼을 누르시면 됩니다. (참고: 기본 대상 OS는 `data/github-collector-options.json`의 `Windows 11, Windows 10`으로 설정되어 있습니다.)
+### Q4. 스케줄 크론(`17 */3 * * *`)이 지연되거나 1회 수집 건수가 부족할 때는 어떻게 보완되나요?
+> **설명**: `:00` 정시 혼잡을 피하기 위해 매 3시간 17분(`17 */3 * * *`)에 실행하며, GitHub 러너가 해당 3시간 구간에서 목표(`batchSize: 3`)를 채우지 못하거나 건너뛴 경우에도 서버 백엔드의 30분 주기 워치독(`runCollectorCadenceWatchdog`)과 유휴 해제 자동 통합이 부족분을 자동 보충·동기화합니다. 즉시 수집을 원할 경우 Actions 탭의 **`Run workflow`** 버튼이나 앱 UI의 **`워크플로 가동`** 버튼을 누르시면 됩니다.
 
 ### Q5. 수집 결과를 한눈에 확인하려면 어디로 가야 하나요?
 > **확인 방법**:

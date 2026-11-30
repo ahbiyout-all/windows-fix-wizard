@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.111.0)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.120.0)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.111.0)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.120.0)
 
 ---
 
@@ -53,11 +53,10 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
-- **증상 선택형 4단계 진단 마법사 (`SymptomDiagnosticWizard`) 탑재**: 문제 영역(Windows Update · 네트워크 · 부팅/BSOD · 성능/디스크 · 하드웨어/드라이버 · 보안/앱) → 세부 증상·발생 시점 → Windows 11/10 환경·자동 롤백 설정 → 내장 DB 랭킹 처방 및 Gemini AI 심층 진단을 단계별로 진행합니다.
-- **Pre-Flight AST+린트 사전 안전 검증 & 자동 롤백 래퍼 (`psRollback`)**: 복사 및 샌드박스 실행 전 고위험 명령을 자동 점검하고, 실행 직전 `Checkpoint-Computer` 복원 지점 생성과 대상 레지스트리 키 자동 백업(`Restore_Registry.cmd`)을 스크립트 상단에 결합합니다.
-- **PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바**: 전체 스크립트 및 `PS>` 단문 진단 명령 실행 이력을 최대 30건까지 `localStorage`에 저장해 검색·필터·1-클릭 재실행 및 편집을 지원합니다.
-- **깨진 참고 링크 자동 탐지 & 공식 Microsoft URL 교정**: `404/410` 링크를 검출해 Google Search Grounding과 Microsoft 공식 도메인·HTTP 200 실검증으로 최신 공식 URL로 복구합니다.
-- **3각 연동 실시간 모니터 & HMAC-SHA256 웹훅 완성**: 3시간 주기(`0 */3 * * *`) `Windows 11 · Windows 10` 자율 수집, 원시 바이트 HMAC-SHA256 웹훅 및 미사용 자산(약 2.1MB) 경량화를 완료했습니다.
+- **AI 서킷 브레이커 일원화 & 시스템 심층 안정화 (v3.120.0)**: 13종 무료/무키 AI 프로바이더(`Gemini`, `Pollinations`, `OVHcloud`, `Duck.ai`, `Groq`, `Mistral`, `NVIDIA`, `Cohere`, `OpenRouter`, `Cloudflare`, `HF`, `Cerebras`, `DeepInfra` + Custom HTTPS) 서킷 브레이커 네임스페이스를 통합하고, 이슈 변경 시 `knownIssues.ts` 번들 시드 자동 동기화를 전 경로로 확장했습니다.
+- **실서비스(`windows-fix-wizard.ai.studio`) ↔ GitHub 3각 연동 정밀 동기화**: 동일 건수 Content Drift(ID 집합 불일치) 감지, 유휴 슬립 해제 자동 병합, PAT 권한 원클릭 검증 및 `deploy-pages.yml` 실시간 배포 로그 모니터를 탑재했습니다.
+- **6시간 주기 무료 AI 우선 깨진 링크 자가 치유 & 모델 자동 순환**: 6시간마다 13종 AI 한국어 JSON 벤치마크 자동 교체(`keyless-auto`)와 깨진 참고 링크의 공식 Microsoft URL 자동 교정·GitHub 푸시를 수행합니다.
+- **매 3시간(`17 */3 * * *`) 정기 수집 + 30분 워치독 & 4단계 마법사 · 자동 롤백**: 정시 혼잡 회피 수집(회당 `batchSize: 3`)과 4단계 진단 마법사·`Checkpoint-Computer`·`Restore_Registry.cmd` 자동 백업 및 샌드박스 실행 기록(30건)을 제공합니다.
 
 ---
 
@@ -65,7 +64,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                   v3.111.0 [Online] │
+│  🛠️ Windows Fix Wizard                                   v3.120.0 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -80,7 +79,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 │    └────────────────────────────────────────────────────────────────────┘  │
 │    [📋 안전 복사]  [⚡ 샌드박스 시험(실행기록)]  [⭐ 추천]  [📄 PDF 리포트] │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  📚 160+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD]   │
+│  📚 170+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD]   │
 │  [네트워크] [성능/프리징] [파일시스템/SSD] [드라이버] [보안/스토어]         │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -90,7 +89,9 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ### [5. Download Link]
 별도의 번거로운 프로그램 설치 없이 웹 브라우저에서 바로 사용하실 수 있습니다:
-- 🚀 **Windows Fix Wizard 무료 웹 서비스 바로가기**:  
+- 🚀 **실서비스 웹 앱 바로가기 (풀스택 AI 진단 · 무료)**:  
+  👉 [https://windows-fix-wizard.ai.studio/](https://windows-fix-wizard.ai.studio/)
+- 📄 **GitHub Pages 정적 PWA 미러 (오프라인 · 무설치 무료)**:  
   👉 [https://ahbiyout-all.github.io/windows-fix-wizard/](https://ahbiyout-all.github.io/windows-fix-wizard/)
 - 💻 **GitHub 공식 오픈소스 소스코드 저장소**:  
   👉 [https://github.com/AhBiYout-all/windows-fix-wizard](https://github.com/AhBiYout-all/windows-fix-wizard)
@@ -102,11 +103,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.111.0** (Official Stable Release) |
-| **최신 업데이트 일자** | 2026년 11월 26일 (KST) |
+| **소프트웨어 버전** | **v3.120.0** (Official Stable Release) |
+| **최신 업데이트 일자** | 2026년 11월 30일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
-| **데이터 및 보안 아키텍처** | Zero Cloud DB (`160+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 금고 |
-| **AI 진단 엔진** | Google Gemini API (Search Grounding) + 다중 무료 AI 폴백 라우터 |
+| **데이터 및 보안 아키텍처** | Zero Cloud DB (`170+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 금고 |
+| **AI 진단 엔진** | Google Gemini API (Search Grounding) + 13종 무료/무키 AI 6시간 벤치마크 라우터 (`keyless-auto`) |
 
 ---
 
@@ -130,6 +131,12 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.120.0 (2026-11-30)**: 자아성찰 심층 감사 기반 AI 서킷 브레이커 네임스페이스 통합(`isProviderModelCircuitOpen`), Duck.ai JS 챌린지 오탐 격리 방지, 이슈 변경 전 경로 `knownIssues.ts` 자동 시드 동기화 일원화 및 전체 문서 일괄 최신화
+- **v3.119.0 ~ v3.119.2 (2026-11-29 ~ 2026-11-30)**: 실서비스(`windows-fix-wizard.ai.studio`) ↔ GitHub 양방향 웹훅/3각 연동 점검, 동일 건수 Content Drift(ID 집합 불일치) 탐지 및 유휴 슬립 해제 자동 통합 보강
+- **v3.117.0 ~ v3.118.0 (2026-11-29)**: 관리자 콘솔 전수 검증 — Actions Rate Limit 디스크 캐시 보존, 3시간 주기 할당량 차트 정렬, AI 재분류 스코프 복구 및 로그 ZIP 백업 스피너 잠금 해제
+- **v3.116.0 (2026-11-29)**: 매 3시간(`17 */3 * * *`) 정시 혼잡 회피 수집 정렬, 5패스 부족분 보충 루프(`batchSize: 3`) 및 30분 주기 백엔드 보충 워치독 신설
+- **v3.114.0 ~ v3.115.0 (2026-11-28)**: 6시간 주기 13종 AI 한국어 JSON 벤치마크 모델 자동 순환(`keyless-auto` + Custom HTTPS 키리스) 및 6시간 주기 무료 AI 우선 깨진 링크 자가 치유·GitHub 자동 동기화 파이프라인 구축
+- **v3.112.0 ~ v3.113.0 (2026-11-27)**: GitHub Pages(`deploy-pages.yml`) 실시간 배포 로그 모니터 전용 탭 및 GitHub PAT 권한·저장소 접근 원클릭 검증(`Test Connection`) 추가
 - **v3.111.0 (2026-11-26)**: 증상 선택형 4단계 진단 마법사(`SymptomDiagnosticWizard`) 신설, Pre-Flight AST+린트 사전 검증 및 자동 복원 지점·레지스트리 롤백 래퍼(`psRollback`) 도입, 깨진 참고 링크 자동 탐지 및 Microsoft 공식 URL 교정 워크벤치 구축, 3각 연동 실시간 모니터(`TriangleSyncMonitor`) 및 원시 바이트 HMAC-SHA256 웹훅 완성, `Windows 11 · Windows 10` 기본 수집 대상 집중 및 미사용 자산/의존성 경량화
 - **v3.110.0 (2026-11-25)**: PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바(`localStorage` 30건 영속화 · 재실행/편집) 추가, GitHub · Pages · 프리뷰 3각 연동 일괄 복구 및 Workbox `/data/*.json` `NetworkOnly` 무결성 적용
 - **v3.109.0 (2026-11-21)**: 비공개 금고 일별 스냅샷·LKG 복원점·감사 로그 통합 보존 정책 모달 및 오프라인 지원 수동 긴급 AES-256-GCM 암호화 키 순환 기능 추가
@@ -167,7 +174,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.111.0
+      🚀 OFFICIAL SYSTEM RELEASE v3.120.0
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -216,15 +223,15 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.111.0 주요 업데이트 사항
+      🚀 최신 v3.120.0 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
-        <li><b>🎯 증상 선택형 4단계 진단 마법사 (`SymptomDiagnosticWizard`)</b>: 문제 영역(업데이트·네트워크·부팅/BSOD·성능/디스크·드라이버·보안/앱)부터 증상 칩·Windows 11/10 환경·롤백 옵션까지 단계별 처방을 제공합니다.</li>
-        <li><b>🛡️ Pre-Flight AST+린트 사전 검증 &amp; 자동 롤백 래퍼 (`psRollback`)</b>: 고위험 스크립트를 실행 전 단계에서 차단하고, 복원 지점 생성과 수정 대상 레지스트리 백업 스크립트를 멱등하게 결합합니다.</li>
-        <li><b>📜 PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바</b>: 전체 스크립트와 <code>PS&gt;</code> 단문 진단 명령을 최대 30건까지 자동 저장해 검색·필터·1-클릭 재실행 및 편집을 지원합니다.</li>
-        <li><b>🔗 깨진 참고 링크 자동 탐지 &amp; Microsoft 공식 URL 교정</b>: HTTP 404/410 링크를 자동 검출하고 Search Grounding과 HTTP 200 실검증을 거쳐 공식 문서(<code>learn.microsoft.com</code>, <code>support.microsoft.com</code>)로 교정합니다.</li>
-        <li><b>🔄 3각 연동 실시간 모니터 &amp; HMAC-SHA256 웹훅 완성</b>: 3시간 주기(`0 */3 * * *`) Windows 11/10 자율 수집, GitHub·Pages·프리뷰 4노드 상태 프로브 및 미사용 자산(약 2.1MB) 경량화를 완료했습니다.</li>
+        <li><b>🧠 13종 무료/무키 AI 6시간 벤치마크 순환 &amp; 서킷 브레이커 통합 (v3.120.0)</b>: Pollinations·OVHcloud·Duck.ai·Groq·Mistral·NVIDIA·Cohere·OpenRouter·Gemini 등 13종 프로바이더의 서킷 브레이커 네임스페이스와 <code>knownIssues.ts</code> 번들 시드 동기화를 전 경로에 일원화했습니다.</li>
+        <li><b>🔄 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 3각 연동 &amp; Content Drift 감지</b>: 매 3시간(<code>17 */3 * * *</code>, 회당 3건) 수집·30분 보충 워치독, 동일 건수 ID 불일치 탐지, <code>deploy-pages.yml</code> 실시간 배포 로그 모니터를 지원합니다.</li>
+        <li><b>🔗 6시간 주기 무료 AI 우선 깨진 참고 링크 자가 치유</b>: 무키/무료 AI와 Search Grounding으로 공식 Microsoft URL(<code>learn.microsoft.com</code>, <code>support.microsoft.com</code>) HTTP 200 실검증 후 자동 반영·GitHub 푸시까지 완전자동화했습니다.</li>
+        <li><b>🎯 증상 선택형 4단계 진단 마법사 &amp; Pre-Flight AST+자동 롤백 래퍼</b>: 문제 영역(업데이트·네트워크·부팅/BSOD·성능/디스크·드라이버·보안/앱)부터 <code>Checkpoint-Computer</code>·<code>Restore_Registry.cmd</code> 자동 백업까지 단계별 처방을 제공합니다.</li>
+        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 170+ 공인 DB</b>: 최대 30건 실행 이력 저장·재실행 및 IndexedDB 오프라인 검색을 지원합니다.</li>
       </ul>
     </div>
   </div>
@@ -243,7 +250,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://ahbiyout-all.github.io/windows-fix-wizard/ (v3.111.0)
+          https://windows-fix-wizard.ai.studio/ (v3.120.0)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -310,11 +317,14 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       </p>
 
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
-        <a href="https://ahbiyout-all.github.io/windows-fix-wizard/" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; padding: 14px 26px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(37,99,235,0.3); display: inline-flex; align-items: center; gap: 8px;">
-          🚀 웹 서비스 즉시 무료 접속하기
+        <a href="https://windows-fix-wizard.ai.studio/" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; padding: 14px 26px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(37,99,235,0.3); display: inline-flex; align-items: center; gap: 8px;">
+          🚀 실서비스 웹 앱 바로 실행하기
+        </a>
+        <a href="https://ahbiyout-all.github.io/windows-fix-wizard/" target="_blank" rel="noopener noreferrer" style="background-color: #1e293b; color: #ffffff; text-decoration: none; padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(30,41,59,0.2); display: inline-flex; align-items: center; gap: 8px;">
+          📄 GitHub Pages 미러 접속
         </a>
         <a href="https://github.com/AhBiYout-all/windows-fix-wizard" target="_blank" rel="noopener noreferrer" style="background-color: #0f172a; color: #ffffff; text-decoration: none; padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(15,23,42,0.2); display: inline-flex; align-items: center; gap: 8px;">
-          💻 GitHub 오픈소스 저장소 방문
+          💻 GitHub 오픈소스 저장소
         </a>
       </div>
 
@@ -333,11 +343,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.111.0</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.120.0</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 11월 26일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 11월 30일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -349,11 +359,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">AI 진단 엔진</th>
-          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding) + 다중 무료 AI 폴백 라우터</td>
+          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding) + 13종 무료/무키 AI 6시간 벤치마크 라우터</td>
         </tr>
         <tr>
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">데이터 및 보안 아키텍처</th>
-          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (160+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 백업 금고</td>
+          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (170+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 백업 금고</td>
         </tr>
       </tbody>
     </table>
@@ -407,6 +417,12 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.120.0 (2026-11-30)</b>: 자아성찰 심층 감사 기반 13종 AI 서킷 브레이커 네임스페이스 통합(<code>isProviderModelCircuitOpen</code>), Duck.ai JS 챌린지 오탐 격리 방지, 이슈 변경 전 경로 <code>knownIssues.ts</code> 자동 시드 동기화 일원화 및 전체 문서 최신화</li>
+        <li><b>v3.119.0 ~ v3.119.2 (2026-11-29 ~ 2026-11-30)</b>: 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 양방향 웹훅/3각 연동 점검, 동일 건수 Content Drift(ID 집합 불일치) 탐지 및 유휴 슬립 해제 자동 통합 보강</li>
+        <li><b>v3.117.0 ~ v3.118.0 (2026-11-29)</b>: 관리자 콘솔 전수 점검 — Actions Rate Limit 디스크 캐시 보존, 3시간 주기 할당량 차트 정렬, AI 재분류 스코프 복구 및 로그 ZIP 백업 스피너 잠금 해제</li>
+        <li><b>v3.116.0 (2026-11-29)</b>: 매 3시간(<code>17 */3 * * *</code>) 정시 혼잡 회피 수집 정렬, 5패스 부족분 보충 루프(<code>batchSize: 3</code>) 및 30분 주기 백엔드 보충 워치독 신설</li>
+        <li><b>v3.114.0 ~ v3.115.0 (2026-11-28)</b>: 6시간 주기 13종 AI 한국어 JSON 벤치마크 모델 자동 순환(<code>keyless-auto</code> + Custom HTTPS 키리스) 및 6시간 주기 무료 AI 우선 깨진 링크 자가 치유·GitHub 자동 동기화 파이프라인 구축</li>
+        <li><b>v3.112.0 ~ v3.113.0 (2026-11-27)</b>: GitHub Pages(<code>deploy-pages.yml</code>) 실시간 배포 로그 모니터 전용 탭 및 GitHub PAT 권한·저장소 접근 원클릭 검증(<code>Test Connection</code>) 추가</li>
         <li><b>v3.111.0 (2026-11-26)</b>: 증상 선택형 4단계 진단 마법사(<code>SymptomDiagnosticWizard</code>) 도입, Pre-Flight AST+린트 사전 검증 및 자동 복원 지점·레지스트리 롤백 래퍼(<code>psRollback</code>) 구현, 깨진 참고 링크 자동 탐지·공식 Microsoft URL 교정 워크벤치 구축, 3각 연동 실시간 모니터 및 원시 바이트 HMAC-SHA256 웹훅 완성, <code>Windows 11 · Windows 10</code> 기본 수집 집중 및 미사용 자산/의존성 경량화</li>
         <li><b>v3.110.0 (2026-11-25)</b>: PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바(<code>localStorage</code> 30건 영속화 · 재실행/편집) 추가, GitHub·Pages·프리뷰 3각 연동 일괄 복구 및 Workbox <code>/data/*.json</code> <code>NetworkOnly</code> 적용</li>
         <li><b>v3.109.0 (2026-11-21)</b>: 비공개 금고 일별 스냅샷·LKG 복원점·감사 로그 통합 보존 정책 모달 및 오프라인 지원 수동 긴급 AES-256-GCM 암호화 키 순환 기능 추가</li>

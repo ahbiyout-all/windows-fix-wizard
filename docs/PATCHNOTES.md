@@ -1,6 +1,58 @@
-# Patch Note - System Update (v3.112.0)
+# Patch Note - System Update (v3.120.0)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.112.0`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.120.0`.)
+
+---
+
+## [v3.120.0] - 2026-11-30
+
+### 🔧 자아성찰 심층 점검 오류 수정 · 전체 문서(`v3.120.0`) 최신화
+- **AI 서킷 브레이커 키 네임스페이스 일원화 & Duck.ai JS 챌린지 오탐 차단 (`lib/ai-resilience-router.ts`, `server.ts`)**: `isProviderModelCircuitOpen`으로 `provider:model`/`model`/`hf:model` 키를 통합 검사하고 단건 리셋(`/api/ai/circuit-breaker/reset`)도 접두사·bare 키를 일괄 해제하도록 수정했습니다. Duck.ai의 `HTTP 200` `x-vqd-hash-1` JS 챌린지를 감지해 6시간 쿨다운으로 안전 우회하며 불필요한 벤치마크 격리를 차단했습니다.
+- **이슈 변경 전 경로 `src/data/knownIssues.ts` 번들 시드 동기화 통합 & 잔여 불일치 교정 (`server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `verify-sync-pipeline.sh`)**: `writeLocalCollection('issues', ...)` 내부 원자적 시드 동기화(`syncKnownIssuesTsIfEnabled`) 및 GitHub 푸시 동시 반영을 적용하고, `dispatchBatchSize` 초기 폴백(`3`), `engineIntervalMin` 복원 폴백(`60`), 검증 스크립트 9단계 헤더(`[1/9]`~`[9/9]`) 및 전체 `/docs/*.md`·`README.md`를 `v3.120.0` 기준으로 일괄 동기화했습니다.
+
+---
+
+## [v3.119.0 ~ v3.119.2] - 2026-11-29 ~ 2026-11-30
+
+### 🔧 실서비스(`windows-fix-wizard.ai.studio`) · AI Studio Preview · GitHub 3각 연동 정밀 교정
+- **동일 건수 Content Drift 탐지 & 유휴 슬립 해제 자동 통합 (`server.ts`)**: `GET /api/github/triangle-status`가 건수가 우연히 같을 때도 이슈 ID 집합 차이를 탐지해 경고하며, Cloud Run 슬립 해제 시 `/api/issues`·`/api/github/feed` 요청을 계기로 지연된 원격 수집본을 비동기 통합(`triggerStaleGithubAutoIntegrateIfNeeded`)하도록 보강했습니다(`/api/issues?limit=` 지원 포함).
+- **실서비스 웹훅 우선 폴백 & 정적 폴백 오작동 차단 (`scripts/github-collector.ts`, `deploy-pages.yml`, `App.tsx`, `PagesDeploymentLogMonitor.tsx`)**: 만료된 `ais-pre-*` 대신 `https://windows-fix-wizard.ai.studio`를 우선 검증/전송하고, PAT 권한 검증(`testGithubConnection`) 판정 오류, 비-404 서버 오류의 정적 폴백 은폐, 비공개 저장소 헬스체크 URL 기본값을 바로잡았습니다.
+
+---
+
+## [v3.117.0 ~ v3.118.0] - 2026-11-29
+
+### 🔧 관리자 콘솔 전수 점검 및 다중 결함 수정
+- **워크플로 텔레메트리 캐시 보존 & 할당량 3시간 주기 정렬 (`server.ts`, `DailyQuotaUsageChart.tsx`, `PagesDeploymentLogMonitor.tsx`)**: GitHub API 403/429 한도 시 디스크 캐시(`stale: true`)로 화면 공백화를 막고, 일일 8회(`17 */3 * * *`) 기준 할당량 차트와 `DATA_DIR` 기반 API 키 경로, 10개 관리자 컴포넌트의 `sessionStorage`/`localStorage` 인증·`parseJsonResponse` 안전 파싱을 통일했습니다.
+- **미분류 AI 재분류 스코프 복원 & ZIP 백업 스피너 잠금 해제 (`App.tsx`)**: `officialNames` 섀도잉을 제거해 오디오/디스플레이 재분류를 복구하고, 로그 ZIP 내보내기 `finally` 누락·로그 삭제 오류 처리·관리자 세션 초기화 순서를 교정했습니다.
+
+---
+
+## [v3.116.0] - 2026-11-29
+
+### 🔧 3시간 정기 크론 수집량 정합성 근본 복구 (`17 */3 * * *`, 회당 3건)
+- **정시 러너 혼잡 회피(`17 */3 * * *`) & 보충 루프 복구 (`github-collector.ts`, `server.ts`, `windows-fix-collector.yml`)**: 조기 `break` 버그(회당 1건 수집)를 최대 5회 부족분 보충 패스로 해결하고, `GEMINI_API_KEY` 부재 시 무키 AI 도달 전 반환 버그 제거 및 30분 주기 3시간 윈도우 부족분 워치독(`runCollectorCadenceWatchdog`)을 신설했습니다.
+
+---
+
+## [v3.115.0] - 2026-11-28
+
+### 🚀 6시간 주기 무료 AI 우선 깨진 링크 자동 교정·GitHub 자동 동기화
+- **자율 링크 교정 엔진 (`lib/link-repair-engine.ts`, `server.ts`, `LinkRepairWorkbench.tsx`)**: 6시간 크론(`30 */6 * * *`)이 깨진 참고 링크를 탐지해 무키·무료 AI 풀을 우선 호출하고 미해결 건만 Gemini Search Grounding으로 공식 Microsoft URL(`learn.microsoft.com`, `support.microsoft.com`)을 검증·즉시 교정(`autoApplied`) 후 GitHub까지 자동 커밋·푸시합니다(정상 복구 URL 자가 치유 · 미해결 24시간 쿨다운 포함).
+
+---
+
+## [v3.114.0] - 2026-11-28
+
+### 🚀 6시간 주기 무키/무료 AI 13종 모델 자동 수집 · 한국어 JSON 벤치마크 순환
+- **하이브리드 AI 복원력 라우터 고도화 (`lib/ai-resilience-router.ts`, `FreeAiExplorerAndKeyPanel.tsx`)**: 6시간 크론(`15 */6 * * *`)이 Pollinations, OVHcloud, Duck.ai, OpenRouter `:free`, NVIDIA NIM, HF, DeepInfra 모델 카탈로그를 수집해 100점 만점 한국어 JSON 벤치마크로 자동 교체(`keyless-auto` 라우팅 정책 · Custom HTTPS 키리스 엔드포인트 SSRF 차단 · 연속 3회 실패 6시간 자동 격리 지원)합니다.
+
+---
+
+## [v3.113.0] - 2026-11-27
+
+### 🚀 GitHub PAT 권한 & 저장소 접근 자동 검증('Test Connection') 추가
+- **`POST /api/github/test-connection` (`server.ts`, `App.tsx`)**: 전체 동기화를 실행하지 않고도 PAT 토큰의 `repo`/`workflow` 스코프 및 대상 저장소 쓰기 접근 가능 여부를 즉시 검증합니다.
 
 ---
 

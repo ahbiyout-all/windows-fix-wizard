@@ -138,7 +138,7 @@ echo " Local Dataset : ${LOCAL_ISSUES_COUNT} issues"
 echo "========================================================================"
 
 echo ""
-echo "[1/8] Server Health, Version & Security Headers"
+echo "[1/9] Server Health, Version & Security Headers"
 H_BODY="$TMP_DIR/health.body"
 H_HDR="$TMP_DIR/health.hdr"
 H_CODE="$(http_req GET "${BASE_URL}/api/health" "$H_BODY" "$H_HDR")"
@@ -158,7 +158,7 @@ else
 fi
 
 echo ""
-echo "[2/8] Version Parity (/api/github/check-update)"
+echo "[2/9] Version Parity (/api/github/check-update)"
 U_BODY="$TMP_DIR/update.body"
 U_HDR="$TMP_DIR/update.hdr"
 U_CODE="$(http_req GET "${BASE_URL}/api/github/check-update" "$U_BODY" "$U_HDR")"
@@ -169,7 +169,7 @@ else
 fi
 
 echo ""
-echo "[3/8] Public Issues & Category Counts Integrity"
+echo "[3/9] Public Issues & Category Counts Integrity"
 I_BODY="$TMP_DIR/issues.body"
 I_HDR="$TMP_DIR/issues.hdr"
 I_CODE="$(http_req GET "${BASE_URL}/api/issues" "$I_BODY" "$I_HDR")"
@@ -189,7 +189,7 @@ else
 fi
 
 echo ""
-echo "[4/8] GitHub Feed Integrity (/api/github/feed)"
+echo "[4/9] GitHub Feed Integrity (/api/github/feed)"
 F_BODY="$TMP_DIR/feed.body"
 F_HDR="$TMP_DIR/feed.hdr"
 F_CODE="$(http_req GET "${BASE_URL}/api/github/feed" "$F_BODY" "$F_HDR")"
@@ -200,7 +200,7 @@ else
 fi
 
 echo ""
-echo "[5/8] Webhook Auth & HTML-Redirect Gate Guard (/api/github/sync)"
+echo "[5/9] Webhook Auth & HTML-Redirect Gate Guard (/api/github/sync)"
 S1_BODY="$TMP_DIR/sync1.body"
 S1_HDR="$TMP_DIR/sync1.hdr"
 S1_CODE="$(http_req POST "${BASE_URL}/api/github/sync" "$S1_BODY" "$S1_HDR" -H "Content-Type: application/json" -d '{"issues":[]}')"
@@ -231,7 +231,7 @@ if [[ -n "$CRON_SECRET_VAL" ]]; then
 fi
 
 echo ""
-echo "[6/8] Admin Mutation Endpoints Auth Guard & Masked Token Isolation"
+echo "[6/9] Admin Mutation Endpoints Auth Guard & Masked Token Isolation"
 for route in \
   "POST:/api/github/deploy-pages" \
   "POST:/api/github/dispatch-workflow" \
@@ -258,7 +258,7 @@ do
 done
 
 echo ""
-echo "[7/8] Server PAT Proxy Telemetry & Input Validation"
+echo "[7/9] Server PAT Proxy Telemetry & Input Validation"
 for wf in "windows-fix-collector.yml" "deploy-pages.yml"; do
   W_BODY="$TMP_DIR/wf_${wf}.body"
   W_HDR="$TMP_DIR/wf_${wf}.hdr"
@@ -293,7 +293,7 @@ else
 fi
 
 echo ""
-echo "[8/8] Auto-Integrate Endpoint & Local Dataset Preservation"
+echo "[8/9] Auto-Integrate Endpoint & Local Dataset Preservation"
 A_BODY="$TMP_DIR/autoint.body"
 A_HDR="$TMP_DIR/autoint.hdr"
 A_CODE="$(http_req POST "${BASE_URL}/api/github/auto-integrate" "$A_BODY" "$A_HDR" -H "Content-Type: application/json" -d '{}')"

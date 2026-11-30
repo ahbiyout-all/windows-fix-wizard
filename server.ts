@@ -264,7 +264,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.112.0';
+  return '3.120.0';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -556,10 +556,47 @@ function readLocalCollection(collection: string): any[] {
   }
 }
 
+function readJsonFileSafe<T>(filePath: string, fallback: T): T {
+  try {
+    if (!fs.existsSync(filePath)) return fallback;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function syncKnownIssuesTsIfEnabled(issuesList: any[]) {
+  try {
+    if (!Array.isArray(issuesList)) return;
+    const collectorOptsPath = path.join(DATA_DIR, 'github-collector-options.json');
+    const collectorOpts = readJsonFileSafe(collectorOptsPath, { autoIntegrateSeed: true });
+    if (collectorOpts?.autoIntegrateSeed === false) return;
+
+    const srcDataDir = path.resolve(process.cwd(), 'src', 'data');
+    if (!fs.existsSync(srcDataDir)) return;
+
+    const knownIssuesTsPath = path.join(srcDataDir, 'knownIssues.ts');
+    const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(issuesList, null, 2)};\n`;
+    if (fs.existsSync(knownIssuesTsPath)) {
+      const prevContent = fs.readFileSync(knownIssuesTsPath, 'utf8');
+      if (prevContent === tsContent) return;
+    }
+    const tmpPath = `${knownIssuesTsPath}.tmp.${process.pid}.${Date.now()}`;
+    fs.writeFileSync(tmpPath, tsContent, 'utf8');
+    fs.renameSync(tmpPath, knownIssuesTsPath);
+  } catch (e) {
+    console.warn('Failed to sync src/data/knownIssues.ts:', e);
+  }
+}
+
 function writeLocalCollection(collection: string, data: any[]) {
   const filePath = getJsonFilePath(collection);
   try {
     writeJsonFileAtomic(filePath, data);
+    if (collection === 'issues' && Array.isArray(data)) {
+      syncKnownIssuesTsIfEnabled(data);
+    }
   } catch (e) {
     console.error(`Error writing File DB collection ${collection}:`, e);
   }
@@ -2147,12 +2184,6 @@ IMPORTANT JSON FORMATTING RULES:
         newIssues: addedSummaryItems
       };
       writeJsonFileAtomic(feedPath, feedData);
-
-      if (collectorOpts.autoIntegrateSeed !== false) {
-        const knownIssuesTsPath = path.resolve(process.cwd(), 'src', 'data', 'knownIssues.ts');
-        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(localIssues, null, 2)};\n`;
-        fs.writeFileSync(knownIssuesTsPath, tsContent, 'utf-8');
-      }
     } catch (_) {}
 
     await logSyncEvent({
@@ -2345,6 +2376,19 @@ async function pushUpdatedIssuesToGithubIfConfigured(
       JSON.stringify(issues, null, 2),
       commitMessage
     );
+
+    const collectorOptsPath = path.join(DATA_DIR, 'github-collector-options.json');
+    const collectorOpts = readJsonFileSafe(collectorOptsPath, { autoIntegrateSeed: true });
+    if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(issues)) {
+      try {
+        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(issues, null, 2)};\n`;
+        await pushSingleRepoFile(
+          'src/data/knownIssues.ts',
+          tsContent,
+          `${commitMessage} (sync seed bundle)`
+        );
+      } catch (_) {}
+    }
 
     if (includeRepairLog) {
       try {
@@ -4529,10 +4573,24 @@ async function startServer() {
       const { modelId } = req.body || {};
       const registry = loadAiModelRegistry();
       if (modelId && typeof modelId === 'string') {
-        delete registry.circuitBreakers[modelId];
-        if (registry.modelBenchmarks?.[modelId]) {
-          registry.modelBenchmarks[modelId].consecutiveFailures = 0;
-          registry.modelBenchmarks[modelId].status = 'warning';
+        const bareModelId = modelId.includes(':') ? modelId.slice(modelId.indexOf(':') + 1) : modelId;
+        const keysToReset = new Set<string>([modelId, bareModelId]);
+        for (const existingKey of Object.keys(registry.circuitBreakers || {})) {
+          if (existingKey === modelId || existingKey === bareModelId || existingKey.endsWith(`:${bareModelId}`)) {
+            keysToReset.add(existingKey);
+          }
+        }
+        for (const existingKey of Object.keys(registry.modelBenchmarks || {})) {
+          if (existingKey === modelId || existingKey === bareModelId || existingKey.endsWith(`:${bareModelId}`)) {
+            keysToReset.add(existingKey);
+          }
+        }
+        for (const k of keysToReset) {
+          if (registry.circuitBreakers) delete registry.circuitBreakers[k];
+          if (registry.modelBenchmarks?.[k]) {
+            registry.modelBenchmarks[k].consecutiveFailures = 0;
+            registry.modelBenchmarks[k].status = 'warning';
+          }
         }
       } else {
         registry.circuitBreakers = {};
@@ -6277,7 +6335,7 @@ async function startServer() {
         : { ...currentMaint, ...cleanMaint, updatedAt: getKSTISOString() };
       writeJsonFileAtomic(path.join(DATA_DIR, 'maintenance_config.json'), nextMaint);
       try {
-        setupEngineScheduler(Number(nextMaint.engineIntervalMin) || 30, nextMaint.engineEnabled === true);
+        setupEngineScheduler(Number(nextMaint.engineIntervalMin) || 60, nextMaint.engineEnabled === true);
         setupMaintenanceScheduler(nextMaint);
       } catch (_) {}
       restoredSections.push('Maintenance Scheduler');

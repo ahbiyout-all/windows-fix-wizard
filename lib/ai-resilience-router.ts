@@ -230,7 +230,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.114.0',
+  version: '3.120.0',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -813,7 +813,7 @@ export function loadAiModelRegistry(): AiModelRegistry {
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.114.0',
+        version: '3.120.0',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -980,6 +980,18 @@ export function isCircuitOpen(registry: AiModelRegistry, modelId: string): boole
     return false;
   }
   return true;
+}
+
+export function isProviderModelCircuitOpen(
+  registry: AiModelRegistry,
+  provider: ProviderId,
+  modelId: string
+): boolean {
+  const candidates = [`${provider}:${modelId}`, modelId];
+  if (provider === 'huggingface') {
+    candidates.push(`hf:${modelId}`);
+  }
+  return candidates.some((key) => isCircuitOpen(registry, key));
 }
 
 export function tripCircuitBreaker(
@@ -1164,7 +1176,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -1188,7 +1200,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -1219,7 +1231,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -1252,6 +1264,7 @@ export async function discoverLiveModels(options?: {
           }
         });
         const vqd = statusResp.headers.get('x-vqd-4');
+        const vqdHash = statusResp.headers.get('x-vqd-hash-1');
         if (statusResp.ok && vqd) {
           duckaiCooldownUntil = 0;
           duckaiCooldownMessage = '';
@@ -1261,7 +1274,11 @@ export async function discoverLiveModels(options?: {
           registry.duckaiModels = curated;
           registry.providerModels.duckai = curated;
           duckaiDiscoveredCount = curated.length;
-        } else if (statusResp.status === 418 || statusResp.status === 429) {
+        } else if (statusResp.ok && (vqdHash || !vqd)) {
+          duckaiCooldownUntil = Date.now() + 6 * 3600 * 1000;
+          duckaiCooldownMessage = 'Duck.ai 브라우저 JS 챌린지(x-vqd-hash-1) 전환으로 서버 직접 호출 보류 (6시간 쿨다운)';
+          errors.push('Duck.ai keyless status: browser JS challenge (x-vqd-hash-1) active');
+        } else if (statusResp.status === 418 || statusResp.status === 429 || statusResp.status === 403) {
           duckaiCooldownUntil = Date.now() + 10 * 60 * 1000;
           duckaiCooldownMessage = `Duck.ai handshake rate/challenge limited (HTTP ${statusResp.status})`;
           errors.push(`Duck.ai keyless status: HTTP ${statusResp.status} challenge`);
@@ -1274,7 +1291,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -1298,7 +1315,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -1322,7 +1339,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -1350,7 +1367,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0'
           }
         });
         if (cohereResp.ok) {
@@ -1381,7 +1398,7 @@ export async function discoverLiveModels(options?: {
     try {
       const mResp = await fetch(candidateModelsUrl, {
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.114.0' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.0' }
       });
       if (mResp.ok) {
         const json: any = await mResp.json().catch(() => null);
@@ -1565,7 +1582,17 @@ async function callDuckAiCompletion(
     }
   });
   const vqd4 = statusResp.headers.get('x-vqd-4') || '';
+  const vqdHash = statusResp.headers.get('x-vqd-hash-1') || '';
   if (!statusResp.ok || !vqd4) {
+    if (statusResp.ok && (vqdHash || !vqd4)) {
+      duckaiCooldownUntil = Date.now() + 6 * 3600 * 1000;
+      duckaiCooldownMessage = 'Duck.ai 브라우저 JS 챌린지(x-vqd-hash-1) 전환으로 서버 직접 호출 보류 (6시간 쿨다운)';
+      return {
+        text: '',
+        status: statusResp.status,
+        errorReason: 'Duck.ai 브라우저 JS 챌린지(x-vqd-hash-1) 전환으로 서버 직접 호출 보류'
+      };
+    }
     if (statusResp.status === 418 || statusResp.status === 429 || statusResp.status === 403) {
       duckaiCooldownUntil = Date.now() + 10 * 60 * 1000;
       duckaiCooldownMessage = `Duck.ai handshake blocked (HTTP ${statusResp.status})`;
@@ -1656,7 +1683,7 @@ export async function callExternalFreeProvider(
     if (!creds.key) return null;
     const models = prioritizePreferred(
       (registry.providerModels.groq || DEFAULT_AI_MODEL_REGISTRY.providerModels.groq)
-        .filter((m) => !isCircuitOpen(registry, m))
+        .filter((m) => !isProviderModelCircuitOpen(registry, 'groq', m))
     );
     for (const model of models) {
       try {
@@ -1676,7 +1703,7 @@ export async function callExternalFreeProvider(
           const text = data?.choices?.[0]?.message?.content || '';
           if (text.trim()) return { text, modelUsed: `Groq (${model})`, keyUsed: 'GROQ_API_KEY', provider: 'groq' };
         } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, model, 'groq', 404, `Groq HTTP 404`);
+          tripCircuitBreaker(registry, `groq:${model}`, 'groq', 404, `Groq HTTP 404`);
         }
       } catch (_) {}
     }
@@ -1686,7 +1713,7 @@ export async function callExternalFreeProvider(
     if (!creds.key) return null;
     const models = prioritizePreferred(
       (registry.providerModels.mistral || DEFAULT_AI_MODEL_REGISTRY.providerModels.mistral)
-        .filter((m) => !isCircuitOpen(registry, m))
+        .filter((m) => !isProviderModelCircuitOpen(registry, 'mistral', m))
     );
     for (const model of models) {
       try {
@@ -1706,7 +1733,7 @@ export async function callExternalFreeProvider(
           const text = data?.choices?.[0]?.message?.content || '';
           if (text.trim()) return { text, modelUsed: `Mistral (${model})`, keyUsed: 'MISTRAL_API_KEY', provider: 'mistral' };
         } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, model, 'mistral', 404, `Mistral HTTP 404`);
+          tripCircuitBreaker(registry, `mistral:${model}`, 'mistral', 404, `Mistral HTTP 404`);
         }
       } catch (_) {}
     }
@@ -1716,7 +1743,7 @@ export async function callExternalFreeProvider(
     if (!creds.key) return null;
     const models = prioritizePreferred(
       (registry.providerModels.nvidia || DEFAULT_AI_MODEL_REGISTRY.providerModels.nvidia)
-        .filter((m) => !isCircuitOpen(registry, `nvidia:${m}`))
+        .filter((m) => !isProviderModelCircuitOpen(registry, 'nvidia', m))
     );
     for (const model of models.slice(0, 4)) {
       try {
@@ -1752,7 +1779,7 @@ export async function callExternalFreeProvider(
     if (!creds.key) return null;
     const models = prioritizePreferred(
       (registry.providerModels.cohere || DEFAULT_AI_MODEL_REGISTRY.providerModels.cohere)
-        .filter((m) => !isCircuitOpen(registry, `cohere:${m}`))
+        .filter((m) => !isProviderModelCircuitOpen(registry, 'cohere', m))
     );
     for (const model of models.slice(0, 3)) {
       try {
@@ -1789,7 +1816,7 @@ export async function callExternalFreeProvider(
     const rawModels = registry.openrouterFreeModels?.length
       ? registry.openrouterFreeModels
       : registry.providerModels.openrouter;
-    const models = prioritizePreferred(rawModels.filter((m) => !m.includes('gemini-2.0') && !isCircuitOpen(registry, m)));
+    const models = prioritizePreferred(rawModels.filter((m) => !m.includes('gemini-2.0') && !isProviderModelCircuitOpen(registry, 'openrouter', m)));
     for (const model of models.slice(0, 5)) {
       try {
         const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -1813,7 +1840,7 @@ export async function callExternalFreeProvider(
           const text = data?.choices?.[0]?.message?.content || '';
           if (text.trim()) return { text, modelUsed: `OpenRouter (${model})`, keyUsed: 'OPENROUTER_API_KEY', provider: 'openrouter' };
         } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, model, 'openrouter', 404, `OpenRouter HTTP 404`);
+          tripCircuitBreaker(registry, `openrouter:${model}`, 'openrouter', 404, `OpenRouter HTTP 404`);
         }
       } catch (_) {}
     }
@@ -1825,7 +1852,7 @@ export async function callExternalFreeProvider(
     if (!accountId || !token) return null;
     const models = prioritizePreferred(
       (registry.providerModels.cloudflare || DEFAULT_AI_MODEL_REGISTRY.providerModels.cloudflare)
-        .filter((m) => typeof m === 'string' && /^[@a-zA-Z0-9._/-]+$/.test(m) && !m.includes('..') && !isCircuitOpen(registry, m))
+        .filter((m) => typeof m === 'string' && /^[@a-zA-Z0-9._/-]+$/.test(m) && !m.includes('..') && !isProviderModelCircuitOpen(registry, 'cloudflare', m))
     );
     for (const model of models) {
       try {
@@ -1845,7 +1872,7 @@ export async function callExternalFreeProvider(
             return { text: String(text), modelUsed: `Cloudflare (${model})`, keyUsed: 'CLOUDFLARE_API_TOKEN', provider: 'cloudflare' };
           }
         } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, model, 'cloudflare', 404, `Cloudflare HTTP 404`);
+          tripCircuitBreaker(registry, `cloudflare:${model}`, 'cloudflare', 404, `Cloudflare HTTP 404`);
         }
       } catch (_) {}
     }
@@ -1855,7 +1882,7 @@ export async function callExternalFreeProvider(
     if (!creds.key || Date.now() < huggingface402Until) return null;
     const models = prioritizePreferred(
       (registry.providerModels.huggingface || DEFAULT_AI_MODEL_REGISTRY.providerModels.huggingface)
-        .filter((m) => !isCircuitOpen(registry, `hf:${m}`))
+        .filter((m) => !isProviderModelCircuitOpen(registry, 'huggingface', m))
     );
     for (const model of models.slice(0, 4)) {
       try {
@@ -1881,7 +1908,7 @@ export async function callExternalFreeProvider(
           huggingface402Until = Date.now() + 6 * 3600 * 1000;
           break;
         } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, `hf:${model}`, 'huggingface', 404, `Hugging Face Router HTTP 404`);
+          tripCircuitBreaker(registry, `huggingface:${model}`, 'huggingface', 404, `Hugging Face Router HTTP 404`);
         } else if (resp.status === 401 || resp.status === 403) {
           break;
         }
@@ -1893,7 +1920,7 @@ export async function callExternalFreeProvider(
     if (!creds.key) return null;
     const models = prioritizePreferred(
       (registry.providerModels.cerebras || DEFAULT_AI_MODEL_REGISTRY.providerModels.cerebras)
-        .filter((m) => !isCircuitOpen(registry, m))
+        .filter((m) => !isProviderModelCircuitOpen(registry, 'cerebras', m))
     );
     for (const model of models) {
       try {
@@ -1913,7 +1940,7 @@ export async function callExternalFreeProvider(
           const text = data?.choices?.[0]?.message?.content || '';
           if (text.trim()) return { text, modelUsed: `Cerebras (${model})`, keyUsed: 'CEREBRAS_API_KEY', provider: 'cerebras' };
         } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, model, 'cerebras', 404, `Cerebras HTTP 404`);
+          tripCircuitBreaker(registry, `cerebras:${model}`, 'cerebras', 404, `Cerebras HTTP 404`);
         }
       } catch (_) {}
     }
@@ -1924,7 +1951,7 @@ export async function callExternalFreeProvider(
     const rawModels = registry.deepinfraModels?.length
       ? registry.deepinfraModels
       : (registry.providerModels.deepinfra || DEFAULT_AI_MODEL_REGISTRY.providerModels.deepinfra);
-    const models = prioritizePreferred(rawModels.filter((m) => !isCircuitOpen(registry, `deepinfra:${m}`)));
+    const models = prioritizePreferred(rawModels.filter((m) => !isProviderModelCircuitOpen(registry, 'deepinfra', m)));
     for (const model of models.slice(0, 4)) {
       try {
         const resp = await fetch('https://api.deepinfra.com/v1/openai/chat/completions', {
@@ -1972,7 +1999,7 @@ export async function callExternalFreeProvider(
           signal: AbortSignal.timeout(ovhTimeoutMs),
           headers: {
             'Content-Type': 'application/json',
-            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.114.0'
+            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.0'
           },
           body: JSON.stringify({
             model,
@@ -2040,7 +2067,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.114.0'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.0'
             },
             body: JSON.stringify({
               model,
@@ -2173,7 +2200,7 @@ export async function callCustomKeylessEndpoints(
           signal: AbortSignal.timeout(timeoutMs),
           headers: {
             'Content-Type': 'application/json',
-            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.114.0'
+            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.0'
           },
           body: JSON.stringify({
             model,
@@ -2237,7 +2264,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.114.0'
+        'User-Agent': 'WindowsFixWizard-Probe/3.120.0'
       },
       body: JSON.stringify({
         model,
@@ -2423,11 +2450,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.114.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.120.0' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.114.0' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.120.0' },
           extraBody: { private: true }
         }
       };
@@ -2792,6 +2819,9 @@ export async function benchmarkAndRotateModels(options?: {
             promptText: KOREAN_JSON_BENCHMARK_PROMPT,
             maxTokens: 320
           });
+          if (!res.isValid && res.reason?.includes('x-vqd-hash-1')) {
+            return;
+          }
           results.push(updateBenchmarkRecord(registry, {
             key: `duckai:${duckModel}`,
             provider: 'duckai',

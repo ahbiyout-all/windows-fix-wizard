@@ -1,6 +1,6 @@
-# WinFix Security Hardening & Real SMTP Gateway Guide (v3.111.0)
+# WinFix Security Hardening & Real SMTP Gateway Guide (v3.120.0)
 
-This document provides a detailed technical reference for the application security mechanisms, rate limiting policies, HTTP response headers, and the real SMTP email delivery gateway implemented in Windows Fix Wizard.
+This document provides a detailed technical reference for the application security mechanisms, rate limiting policies, HTTP response headers, outbound SSRF protections, and the real SMTP email delivery gateway implemented in Windows Fix Wizard.
 
 ---
 
@@ -40,12 +40,15 @@ When an IP exceeds the allowed threshold within the time window, the server retu
 ## 3. Administrative Route Access Controls, Webhook Signing & URL Safeguards
 
 All administrative endpoints are guarded by the `requireAdmin` Express middleware (`Zero Cloud DB` architecture):
-1. Extracts the HTTP `Authorization: Bearer <SESSION_TOKEN>` header sent from the client.
+1. Extracts the HTTP `Authorization: Bearer <SESSION_TOKEN>` header sent from the client (validated cleanly across `localStorage` and `sessionStorage` with automatic cleanup on invalidation/logout).
 2. Verifies the token against persisted server-side session records (`data/admin_sessions.json`), expiration timestamps, and verified admin user roles (`data/users.json` / `ADMIN_EMAILS`).
-3. Enforces secret isolation: plaintext GitHub PATs, Private Vault encryption keys, SMTP passwords, and AI API keys remain server-side only (masked as `'••••••••'` in client API responses).
+3. Enforces secret isolation: plaintext GitHub PATs (guarded against `'••••'` masked token overwrite and verified via `POST /api/github/test-connection`), Private Vault encryption keys (`AES-256-GCM`), SMTP passwords, and AI API keys remain server-side only.
 4. Rejects unauthorized or missing token requests with HTTP `401 Unauthorized` or `403 Forbidden`.
 5. **Webhook Raw-Body HMAC-SHA256 Verification**: `POST /api/github/sync` and `POST /api/github/webhook/heartbeat` verify `x-winfix-signature-256` (`sha256=<hex>`) over exact `req.rawBody` bytes using `crypto.timingSafeEqual` and record outcomes in `data/webhook_events.json`.
-6. **Outbound URL & Redirect Hop Validation**: Server link scanning and official Microsoft URL repair (`POST /api/admin/links/*`) validate every redirect hop manually (`fetchWithValidatedRedirects`) against private/loopback/IPv6 ranges and enforce official `microsoft.com` domain allowlists.
+6. **Outbound URL, Keyless AI & Actions Log Redirect Validation**:
+   - Link scanning and 6-hour autonomous official Microsoft URL repair (`lib/link-repair-engine.ts`, `/api/admin/links/*`) manually inspect every redirect hop (`fetchWithValidatedRedirects`) against private/loopback/CGNAT/IPv6 ranges and enforce official `microsoft.com` domain allowlists.
+   - Custom HTTPS keyless AI endpoints (`lib/ai-resilience-router.ts`) enforce `isSafePublicHttpsUrl` and prompt secret scrubbing (`sanitizePromptForKeylessEndpoint`), while `GET /api/github/workflow-job-logs` restricts `302` log redirects to verified HTTPS GitHub/Azure blob domains.
+   - Private repo healthcheck workflows validate target URLs (`isValidHealthcheckUrl`) and sanitize YAML scalars before deployment.
 7. **PowerShell Pre-Flight AST+Lint & Auto-Rollback Wrapper (`POST /api/scripts/preflight`)**: Evaluates scripts before copy/sandbox execution and wraps approved scripts with non-fatal `Checkpoint-Computer` Restore Point creation and automatic `reg.exe export` backups (`Restore_Registry.cmd`).
 
 ---

@@ -1,4 +1,4 @@
-# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.111.0)
+# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.120.0)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[HTML 편집 모드 (`<>`)]** 에디터에 그대로 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있는 반응형 인라인 HTML 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -9,7 +9,7 @@
 
 ```html
 <!-- ========================================================================== -->
-<!-- 🛠️ Windows Fix Wizard v3.111.0 Official Google Blogger Template -->
+<!-- 🛠️ Windows Fix Wizard v3.120.0 Official Google Blogger Template -->
 <!-- 순서: 1.제목 - 2.본문 - 3.업데이트 - 4.앱 그림 - 5.다운로드 - 6.버전정보 - 7.시스템 요구 사항 - 8.제작자 및 공식 채널 안내 - 9.전체 업데이트 - 10.추천 태그 -->
 <!-- ========================================================================== -->
 
@@ -18,7 +18,7 @@
   <!-- [1. 제목 (Title Header Card)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.111.0
+      🚀 OFFICIAL SYSTEM RELEASE v3.120.0
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -67,15 +67,15 @@
   <!-- [3. 업데이트 (Latest Updates)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.111.0 주요 업데이트 사항
+      🚀 최신 v3.120.0 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
-        <li><b>🎯 증상 선택형 4단계 진단 마법사 (`SymptomDiagnosticWizard`)</b>: 문제 영역(업데이트·네트워크·부팅/BSOD·성능/디스크·드라이버·보안/앱)부터 증상 칩·Windows 11/10 환경·롤백 옵션까지 단계별 처방을 제공합니다.</li>
-        <li><b>🛡️ Pre-Flight AST+린트 사전 검증 &amp; 자동 롤백 래퍼 (`psRollback`)</b>: 고위험 스크립트를 실행 전 단계에서 차단하고, 복원 지점 생성과 수정 대상 레지스트리 백업 스크립트를 멱등하게 결합합니다.</li>
-        <li><b>📜 PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바</b>: 전체 스크립트와 <code>PS&gt;</code> 단문 진단 명령을 최대 30건까지 자동 저장해 검색·필터·1-클릭 재실행 및 편집을 지원합니다.</li>
-        <li><b>🔗 깨진 참고 링크 자동 탐지 &amp; Microsoft 공식 URL 교정</b>: HTTP 404/410 링크를 자동 검출하고 Search Grounding과 HTTP 200 실검증을 거쳐 공식 문서(<code>learn.microsoft.com</code>, <code>support.microsoft.com</code>)로 교정합니다.</li>
-        <li><b>🔄 3각 연동 실시간 모니터 &amp; HMAC-SHA256 웹훅 완성</b>: 3시간 주기(`0 */3 * * *`) Windows 11/10 자율 수집, GitHub·Pages·프리뷰 4노드 상태 프로브 및 미사용 자산(약 2.1MB) 경량화를 완료했습니다.</li>
+        <li><b>🧠 13종 무료/무키 AI 6시간 벤치마크 순환 &amp; 서킷 브레이커 통합 (v3.120.0)</b>: Pollinations·OVHcloud·Duck.ai·Groq·Mistral·NVIDIA·Cohere·OpenRouter·Gemini 등 13종 프로바이더의 서킷 브레이커 네임스페이스와 <code>knownIssues.ts</code> 번들 시드 동기화를 전 경로에 일원화했습니다.</li>
+        <li><b>🔄 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 3각 연동 &amp; Content Drift 감지</b>: 매 3시간(<code>17 */3 * * *</code>, 회당 3건) 수집·30분 보충 워치독, 동일 건수 ID 불일치 탐지, <code>deploy-pages.yml</code> 실시간 배포 로그 모니터를 지원합니다.</li>
+        <li><b>🔗 6시간 주기 무료 AI 우선 깨진 참고 링크 자가 치유</b>: 무키/무료 AI와 Search Grounding으로 공식 Microsoft URL(<code>learn.microsoft.com</code>, <code>support.microsoft.com</code>) HTTP 200 실검증 후 자동 반영·GitHub 푸시까지 완전자동화했습니다.</li>
+        <li><b>🎯 증상 선택형 4단계 진단 마법사 &amp; Pre-Flight AST+자동 롤백 래퍼</b>: 오류 코드 없이도 단계별 진단과 <code>Checkpoint-Computer</code>·<code>Restore_Registry.cmd</code> 자동 백업을 제공합니다.</li>
+        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 170+ 공인 DB</b>: 브라우저 샌드박스 실행 이력 30건 저장·재실행과 IndexedDB 오프라인 초고속 검색을 지원합니다.</li>
       </ul>
     </div>
   </div>
@@ -96,7 +96,7 @@
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://ahbiyout-all.github.io/windows-fix-wizard/ (v3.111.0)
+          https://windows-fix-wizard.ai.studio/ (v3.120.0)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -168,11 +168,14 @@
       </p>
 
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
-        <a href="https://ahbiyout-all.github.io/windows-fix-wizard/" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; padding: 14px 26px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(37,99,235,0.3); display: inline-flex; align-items: center; gap: 8px;">
-          🚀 웹 서비스 즉시 무료 접속하기
+        <a href="https://windows-fix-wizard.ai.studio/" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; text-decoration: none; padding: 14px 26px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(37,99,235,0.3); display: inline-flex; align-items: center; gap: 8px;">
+          🚀 실서비스 웹 앱 바로 실행하기
+        </a>
+        <a href="https://ahbiyout-all.github.io/windows-fix-wizard/" target="_blank" rel="noopener noreferrer" style="background-color: #1e293b; color: #ffffff; text-decoration: none; padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(30,41,59,0.2); display: inline-flex; align-items: center; gap: 8px;">
+          📄 GitHub Pages 미러 접속
         </a>
         <a href="https://github.com/AhBiYout-all/windows-fix-wizard" target="_blank" rel="noopener noreferrer" style="background-color: #0f172a; color: #ffffff; text-decoration: none; padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 800; box-shadow: 0 8px 18px rgba(15,23,42,0.2); display: inline-flex; align-items: center; gap: 8px;">
-          💻 GitHub 오픈소스 저장소 방문
+          💻 GitHub 오픈소스 저장소
         </a>
       </div>
 
@@ -191,11 +194,11 @@
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.111.0</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.120.0</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 11월 26일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 11월 30일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -207,11 +210,11 @@
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">AI 진단 엔진</th>
-          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding) + 다중 무료 AI 폴백 라우터</td>
+          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding) + 13종 무료/무키 AI 6시간 벤치마크 라우터</td>
         </tr>
         <tr>
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">데이터 및 보안 아키텍처</th>
-          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (160+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 백업 금고</td>
+          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (170+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 백업 금고</td>
         </tr>
       </tbody>
     </table>
@@ -265,6 +268,12 @@
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.120.0 (2026-11-30)</b>: 자아성찰 심층 감사 기반 13종 AI 서킷 브레이커 네임스페이스 통합(<code>isProviderModelCircuitOpen</code>), Duck.ai JS 챌린지 오탐 격리 방지, 이슈 변경 전 경로 <code>knownIssues.ts</code> 자동 시드 동기화 일원화 및 전체 문서 최신화</li>
+        <li><b>v3.119.0 ~ v3.119.2 (2026-11-29 ~ 2026-11-30)</b>: 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 양방향 웹훅/3각 연동 점검, 동일 건수 Content Drift(ID 집합 불일치) 탐지 및 유휴 슬립 해제 자동 통합 보강</li>
+        <li><b>v3.117.0 ~ v3.118.0 (2026-11-29)</b>: 관리자 콘솔 전수 점검 — Actions Rate Limit 디스크 캐시 보존, 3시간 주기 할당량 차트 정렬, AI 재분류 스코프 복구 및 로그 ZIP 백업 스피너 잠금 해제</li>
+        <li><b>v3.116.0 (2026-11-29)</b>: 매 3시간(<code>17 */3 * * *</code>) 정시 혼잡 회피 수집 정렬, 5패스 부족분 보충 루프(<code>batchSize: 3</code>) 및 30분 주기 백엔드 보충 워치독 신설</li>
+        <li><b>v3.114.0 ~ v3.115.0 (2026-11-28)</b>: 6시간 주기 13종 AI 한국어 JSON 벤치마크 모델 자동 순환(<code>keyless-auto</code> + Custom HTTPS 키리스) 및 6시간 주기 무료 AI 우선 깨진 링크 자가 치유·GitHub 자동 동기화 파이프라인 구축</li>
+        <li><b>v3.112.0 ~ v3.113.0 (2026-11-27)</b>: GitHub Pages(<code>deploy-pages.yml</code>) 실시간 배포 로그 모니터 전용 탭 및 GitHub PAT 권한·저장소 접근 원클릭 검증(<code>Test Connection</code>) 추가</li>
         <li><b>v3.111.0 (2026-11-26)</b>: 증상 선택형 4단계 진단 마법사(<code>SymptomDiagnosticWizard</code>) 도입, Pre-Flight AST+린트 사전 검증 및 자동 복원 지점·레지스트리 롤백 래퍼(<code>psRollback</code>) 구현, 깨진 참고 링크 자동 탐지·공식 Microsoft URL 교정 워크벤치 구축, 3각 연동 실시간 모니터 및 원시 바이트 HMAC-SHA256 웹훅 완성, <code>Windows 11 · Windows 10</code> 기본 수집 집중 및 미사용 자산/의존성 경량화</li>
         <li><b>v3.110.0 (2026-11-25)</b>: PowerShell 샌드박스 '실행 기록(Execution History)' 사이드바(<code>localStorage</code> 30건 영속화 · 재실행/편집) 추가, GitHub·Pages·프리뷰 3각 연동 일괄 복구 및 Workbox <code>/data/*.json</code> <code>NetworkOnly</code> 적용</li>
         <li><b>v3.109.0 (2026-11-21)</b>: 비공개 금고 일별 스냅샷·LKG 복원점·감사 로그 통합 보존 정책 모달 및 오프라인 지원 수동 긴급 AES-256-GCM 암호화 키 순환 기능 추가</li>
