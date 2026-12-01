@@ -288,7 +288,7 @@ INPUT_TOPIC="네트워크" BATCH_SIZE=2 npm run collect:github
 
 ---
 
-## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.120.0 최신)
+## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.120.2 최신)
 
 Windows Fix Wizard 웹 애플리케이션의 **관리자 대시보드 (Admin Dashboard)** > **`GitHub Actions & GitOps 자율 데이터 수집 센터`**에서 모든 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
 

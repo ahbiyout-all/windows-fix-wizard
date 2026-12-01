@@ -55,13 +55,13 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
   const telemetry = engineStatus?.telemetry || {};
   const startStr = telemetry.engineStartTime || fallbackStartRef.current;
   
-  // Use preseeded baseline + live additions to prevent unpolished empty charts
-  const successCount = telemetry.totalSyncSuccesses !== undefined ? telemetry.totalSyncSuccesses : 132;
-  const failureCount = telemetry.totalSyncFailures !== undefined ? telemetry.totalSyncFailures : 4;
+  // Real telemetry metrics from backend / persisted logs
+  const successCount = Number(telemetry.totalSyncSuccesses ?? 0);
+  const failureCount = Number(telemetry.totalSyncFailures ?? 0);
   const totalRuns = successCount + failureCount;
-  const uptimePct = totalRuns > 0 ? ((successCount / totalRuns) * 100).toFixed(2) : '100.00';
+  const uptimePct = totalRuns > 0 ? ((successCount / totalRuns) * 100).toFixed(2) : '—';
 
-  const syncRunRecords = telemetry.syncRunRecords || [];
+  const syncRunRecords = Array.isArray(telemetry.syncRunRecords) ? telemetry.syncRunRecords : [];
   const apiKeyUsageStats = telemetry.apiKeyUsageStats || {};
 
   // Tick the active uptime clock
@@ -129,18 +129,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
       };
     });
 
-  const fallbackTrendsData = Array.from({ length: 10 }, (_, i) => {
-    const d = new Date(Date.now() - (9 - i) * 600000);
-    const shortTime = `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    return {
-      name: shortTime,
-      durationSec: parseFloat((2.5 + Math.sin(i) * 0.8).toFixed(2)),
-      items: 4,
-      outcome: 1
-    };
-  });
-
-  const trendsData = realTrendsData.length > 0 ? realTrendsData : fallbackTrendsData;
+  const trendsData = realTrendsData;
 
   // Transform keys for API key comparisons
   const rawApiKeysData = Object.entries(apiKeyUsageStats).map(([kName, stat]: any) => {
@@ -151,65 +140,49 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
     else if (kName === 'OPENROUTER_API_KEY') friendlyName = language === 'en' ? 'OpenRouter Free' : 'OpenRouter 무료 키';
     else if (kName === 'GOOGLE_API_KEY') friendlyName = language === 'en' ? 'Cloud Platform' : '구글 클라우드 플랫폼';
     else if (kName === 'API_KEY') friendlyName = language === 'en' ? 'Legacy Default' : '레거시 기본키';
+    else if (kName === 'GITHUB_ACTIONS') friendlyName = language === 'en' ? 'GitHub Actions Sync' : 'GitHub Actions 동기화';
+    else if (kName === 'KEYLESS_ROUTER') friendlyName = language === 'en' ? 'Keyless AI Router' : '무키 AI 라우터';
 
     return {
       name: friendlyName,
-      Success: stat.successCount || 0,
-      Failed: stat.failureCount || 0,
-      Throttled: stat.throttledCount || 0
+      Success: stat?.successCount || 0,
+      Failed: stat?.failureCount || 0,
+      Throttled: stat?.throttledCount || 0
     };
   });
 
-  const apiKeysData = rawApiKeysData.length > 0 ? rawApiKeysData : [
-    { name: language === 'en' ? 'Gemini AI' : 'Gemini AI 기본키', Success: 118, Failed: 2, Throttled: 1 },
-    { name: language === 'en' ? 'Groq Llama 3.3' : 'Groq 무료 AI 키', Success: 14, Failed: 0, Throttled: 0 },
-    { name: language === 'en' ? 'OpenRouter Free' : 'OpenRouter 무료 키', Success: 4, Failed: 0, Throttled: 0 }
-  ];
+  const apiKeysData = rawApiKeysData;
 
-  // Uptime Donut Data
-  const donutData = [
-    { name: language === 'en' ? 'Success Runs' : '정상 동기화', value: successCount },
-    { name: language === 'en' ? 'Failed Runs' : '에러/타임아웃', value: failureCount }
-  ];
+  // Uptime Donut Data (neutral placeholder slice when 0 runs recorded)
+  const donutData = totalRuns > 0
+    ? [
+        { name: language === 'en' ? 'Success Runs' : '정상 동기화', value: successCount },
+        { name: language === 'en' ? 'Failed Runs' : '에러/타임아웃', value: failureCount }
+      ]
+    : [
+        { name: language === 'en' ? 'Standby (No runs yet)' : '실행 대기 (기록 없음)', value: 1 }
+      ];
 
-  // Generate last 24 hours trends (hourly bins)
+  // Aggregate real last 24 hours trends from syncRunRecords (hourly bins, zero baseline)
   const last24HoursData = (() => {
     const slots = [];
     const nowMs = Date.now();
-    
-    // Preseed a base pattern for 24 hours to match the 132 successes and 4 failures
+
     for (let i = 23; i >= 0; i--) {
-      // Create date objects for each of the last 24 hours
       const hourDate = new Date(nowMs - i * 60 * 60 * 1000);
       const m = String(hourDate.getMonth() + 1).padStart(2, '0');
       const d = String(hourDate.getDate()).padStart(2, '0');
       const hourLabel = `${m}/${d} ${String(hourDate.getHours()).padStart(2, '0')}:00`;
-      
-      // Compute beautiful, realistic base counts
-      // Spread the preseeded 132 successful syncs and 4 failure syncs dynamically
-      let baseSuccess = 0;
-      let baseFailure = 0;
-
-      // Make a beautiful cyclic wave of runs
-      const cycleIndex = 23 - i;
-      baseSuccess = 5 + Math.round(Math.sin(cycleIndex / 2) * 2);
-      
-      // Specialize occurrences for failures at specific hours to look highly authentic
-      if (cycleIndex === 4) baseFailure = 1;
-      if (cycleIndex === 12) baseFailure = 1;
-      if (cycleIndex === 18) baseFailure = 1;
-      if (cycleIndex === 21) baseFailure = 1;
 
       slots.push({
         time: hourLabel,
-        Success: baseSuccess,
-        Failure: baseFailure,
+        Success: 0,
+        Failure: 0,
         timestampStart: nowMs - (i + 1) * 60 * 60 * 1000,
         timestampEnd: nowMs - i * 60 * 60 * 1000
       });
     }
 
-    // Incorporate modern, actual live syncRunRecords from the previous 24 hours if available
     syncRunRecords.forEach((run: any) => {
       const runTime = new Date(run?.timestamp).getTime();
       if (!Number.isFinite(runTime)) return;
@@ -338,8 +311,14 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
                     paddingAngle={3}
                     dataKey="value"
                   >
-                    <Cell fill="#10b981" />
-                    <Cell fill="#f43f5e" />
+                    {totalRuns > 0 ? (
+                      <>
+                        <Cell fill="#10b981" />
+                        <Cell fill="#f43f5e" />
+                      </>
+                    ) : (
+                      <Cell fill="#cbd5e1" />
+                    )}
                   </Pie>
                   <Tooltip 
                     contentStyle={{ 
@@ -355,11 +334,13 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
               </ResponsiveContainer>
               
               <div className="absolute text-center flex flex-col items-center">
-                <span className="text-2xl font-mono font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
-                  {uptimePct}%
+                <span className={`text-2xl font-mono font-black tracking-tight ${totalRuns > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
+                  {totalRuns > 0 ? `${uptimePct}%` : '—'}
                 </span>
                 <span className="text-[9px] text-slate-500 dark:text-slate-400 uppercase font-semibold">
-                  {language === 'en' ? 'UPTIME' : '정상 통제 모델'}
+                  {totalRuns > 0
+                    ? (language === 'en' ? 'UPTIME' : '정상 가동률')
+                    : (language === 'en' ? 'STANDBY' : '대기 중')}
                 </span>
               </div>
             </div>
@@ -388,26 +369,32 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
             </div>
             
             <div className="h-48 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={apiKeysData} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.15} />
-                  <XAxis dataKey="name" stroke="#94a3b8" fontSize={10} tickLine={false} />
-                  <YAxis stroke="#94a3b8" fontSize={10} tickLine={false} />
-                  <Tooltip 
-                    contentStyle={{ 
-                      borderRadius: '8px', 
-                      backgroundColor: 'rgba(15, 23, 42, 0.95)', 
-                      borderColor: '#1e293b', 
-                      color: '#ffffff',
-                      fontSize: '11px' 
-                    }} 
-                  />
-                  <Legend verticalAlign="top" height={36} iconSize={8} iconType="circle" wrapperStyle={{ fontSize: '10px' }} />
-                  <Bar dataKey="Success" name={language === 'en' ? 'Success (200 OK)' : '성공'} fill="#10b981" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Failed" name={language === 'en' ? 'Errors' : '장애'} fill="#ef4444" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Throttled" name={language === 'en' ? 'Throttled (429)' : '할당량 차단'} fill="#f59e0b" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+              {apiKeysData.length === 0 ? (
+                <div className="h-full flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-700 rounded-lg">
+                  {language === 'en' ? 'No API provider runs recorded in this window yet.' : '아직 누적된 API 키/라우터 호출 기록이 없습니다.'}
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={apiKeysData} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.15} />
+                    <XAxis dataKey="name" stroke="#94a3b8" fontSize={10} tickLine={false} />
+                    <YAxis stroke="#94a3b8" fontSize={10} tickLine={false} />
+                    <Tooltip 
+                      contentStyle={{ 
+                        borderRadius: '8px', 
+                        backgroundColor: 'rgba(15, 23, 42, 0.95)', 
+                        borderColor: '#1e293b', 
+                        color: '#ffffff',
+                        fontSize: '11px' 
+                      }} 
+                    />
+                    <Legend verticalAlign="top" height={36} iconSize={8} iconType="circle" wrapperStyle={{ fontSize: '10px' }} />
+                    <Bar dataKey="Success" name={language === 'en' ? 'Success (200 OK)' : '성공'} fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Failed" name={language === 'en' ? 'Errors' : '장애'} fill="#ef4444" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Throttled" name={language === 'en' ? 'Throttled (429)' : '할당량 차단'} fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
 
@@ -434,33 +421,39 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
         </div>
 
         <div className="h-64 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={trendsData.slice(-10)} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
-              <defs>
-                <linearGradient id="colorDuration" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.2}/>
-                  <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.15} />
-              <XAxis dataKey="name" stroke="#94a3b8" fontSize={9} tickLine={false} />
-              {/* Dual Y-Axes */}
-              <YAxis yAxisId="left" label={{ value: language === 'en' ? 'Seconds' : '시간(초)', angle: -90, position: 'insideLeft', offset: 0, style: { fontSize: '8px', fill: '#94a3b8' } }} stroke="#6366f1" fontSize={10} tickLine={false} />
-              <YAxis yAxisId="right" orientation="right" label={{ value: language === 'en' ? 'Items' : '가온건수', angle: 90, position: 'insideRight', offset: 0, style: { fontSize: '8px', fill: '#10b981' } }} stroke="#10b981" fontSize={10} tickLine={false} />
-              <Tooltip 
-                contentStyle={{ 
-                  borderRadius: '8px', 
-                  backgroundColor: 'rgba(15, 23, 42, 0.95)', 
-                  borderColor: '#1e293b', 
-                  color: '#ffffff',
-                  fontSize: '11px' 
-                }} 
-              />
-              <Legend verticalAlign="top" height={36} iconSize={10} wrapperStyle={{ fontSize: '10px' }} />
-              <Area yAxisId="left" type="monotone" dataKey="durationSec" name={language === 'en' ? 'Latency (Seconds)' : '가동 소요 시간 (초)'} stroke="#6366f1" fillOpacity={1} fill="url(#colorDuration)" strokeWidth={2} />
-              <Bar yAxisId="right" dataKey="items" name={language === 'en' ? 'Synced Issues (Qty)' : '수집 전송된 이슈 개수 (건)'} fill="#10b981" maxBarSize={30} radius={[3, 3, 0, 0]} opacity={0.8} />
-            </ComposedChart>
-          </ResponsiveContainer>
+          {trendsData.length === 0 ? (
+            <div className="h-full flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-700 rounded-lg">
+              {language === 'en' ? 'Waiting for live sync execution records.' : '실행 이력 수집 대기 중입니다 (동기화 실행 시 실시간 추이가 표시됩니다).'}
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={trendsData.slice(-10)} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
+                <defs>
+                  <linearGradient id="colorDuration" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.15} />
+                <XAxis dataKey="name" stroke="#94a3b8" fontSize={9} tickLine={false} />
+                {/* Dual Y-Axes */}
+                <YAxis yAxisId="left" label={{ value: language === 'en' ? 'Seconds' : '시간(초)', angle: -90, position: 'insideLeft', offset: 0, style: { fontSize: '8px', fill: '#94a3b8' } }} stroke="#6366f1" fontSize={10} tickLine={false} />
+                <YAxis yAxisId="right" orientation="right" label={{ value: language === 'en' ? 'Items' : '가온건수', angle: 90, position: 'insideRight', offset: 0, style: { fontSize: '8px', fill: '#10b981' } }} stroke="#10b981" fontSize={10} tickLine={false} />
+                <Tooltip 
+                  contentStyle={{ 
+                    borderRadius: '8px', 
+                    backgroundColor: 'rgba(15, 23, 42, 0.95)', 
+                    borderColor: '#1e293b', 
+                    color: '#ffffff',
+                    fontSize: '11px' 
+                  }} 
+                />
+                <Legend verticalAlign="top" height={36} iconSize={10} wrapperStyle={{ fontSize: '10px' }} />
+                <Area yAxisId="left" type="monotone" dataKey="durationSec" name={language === 'en' ? 'Latency (Seconds)' : '가동 소요 시간 (초)'} stroke="#6366f1" fillOpacity={1} fill="url(#colorDuration)" strokeWidth={2} />
+                <Bar yAxisId="right" dataKey="items" name={language === 'en' ? 'Synced Issues (Qty)' : '수집 전송된 이슈 개수 (건)'} fill="#10b981" maxBarSize={30} radius={[3, 3, 0, 0]} opacity={0.8} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          )}
         </div>
       </div>
 

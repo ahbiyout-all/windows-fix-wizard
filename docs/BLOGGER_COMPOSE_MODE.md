@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.120.0)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.120.1)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.120.0)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.120.1)
 
 ---
 
@@ -28,8 +28,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.120.0 최신 버전 주요 업데이트 안내
-- **AI 서킷 브레이커 일원화 & 시스템 심층 안정화 (v3.120.0)**: 13종 무료/무키 AI 프로바이더(`Gemini`, `Pollinations`, `OVHcloud`, `Duck.ai`, `Groq`, `Mistral`, `NVIDIA`, `Cohere`, `OpenRouter`, `Cloudflare`, `HF`, `Cerebras`, `DeepInfra` + Custom HTTPS) 서킷 브레이커 키 네임스페이스를 통합하고, 이슈 변경 시 내장 번들 시드(`knownIssues.ts`) 자동 동기화를 전 경로로 확장했습니다.
+### 🚀 이번 v3.120.1 최신 버전 주요 업데이트 안내
+- **AI 서킷 브레이커 일원화 · 3각 동기화 정합성 & 실측 대시보드 (v3.120.1)**: 13종 무료/무키 AI 프로바이더(`Gemini`, `Pollinations`, `OVHcloud`, `Duck.ai`, `Groq`, `Mistral`, `NVIDIA`, `Cohere`, `OpenRouter`, `Cloudflare`, `HF`, `Cerebras`, `DeepInfra` + Custom HTTPS) 서킷 브레이커 통합, 워치독 GitOps Drift 차단·워크플로/프리뷰 프록시 교정 및 실측 텔레메트리 대시보드를 적용했습니다.
 - **실서비스(`windows-fix-wizard.ai.studio`) ↔ GitHub 3각 연동 정밀 동기화**: 동일 건수 ID 불일치(Content Drift) 탐지, 유휴 슬립 해제 자동 병합, PAT 권한 원클릭 검증 및 `deploy-pages.yml` 실시간 배포 로그 모니터를 탑재했습니다.
 - **6시간 주기 무료 AI 우선 깨진 링크 자가 치유 & 모델 자동 순환**: 6시간마다 13종 AI 한국어 JSON 벤치마크 자동 교체(`keyless-auto`)와 깨진 참고 링크의 공식 Microsoft URL 자동 교정·GitHub 푸시를 수행합니다.
 - **매 3시간(`17 */3 * * *`) 정기 수집 정합성 복구 & 30분 워치독**: 정시 러너 혼잡 회피 스케줄과 부족분 보충 루프·워치독으로 회당 3건(`batchSize: 3`) Windows 11/10 해결책을 안정적으로 축적합니다.
@@ -42,7 +42,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                   v3.120.0 [Online] │
+│  🛠️ Windows Fix Wizard                                   v3.120.1 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -87,8 +87,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.120.0 (Official Stable Release)** |
-| **최신 업데이트 일자** | 2026년 11월 30일 (KST) |
+| **소프트웨어 버전** | **v3.120.2 (Official Stable Release)** |
+| **최신 업데이트 일자** | 2026년 12월 01일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding) + 13종 무료/무키 AI 6시간 벤치마크 라우터 (`keyless-auto`) |
@@ -117,8 +117,10 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.120.0`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.120.2`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.120.2 (2026-12-01)**: 관리자 배포 대시보드 오류 배너·재시도 UI 복구(`DeploymentDashboardWidget`) 및 할당량 차트 실측/기준치 추정 배지 구분 표기(`DailyQuotaUsageChart`)
+- **v3.120.1 (2026-12-01)**: 워치독 GitOps Drift 차단(`runCollectorCadenceWatchdog`), 워크플로 조회 `?workflow=` 별칭·`ais-dev-*` 공개 도메인 매핑 교정 및 대시보드 합성 텔레메트리 제거·실측 영속화
 - **v3.120.0 (2026-11-30)**: 자아성찰 심층 감사 기반 AI 서킷 브레이커 네임스페이스 통합(`isProviderModelCircuitOpen`), Duck.ai JS 챌린지 오탐 격리 방지, 이슈 변경 전 경로 `knownIssues.ts` 자동 시드 동기화 일원화 및 전체 문서 일괄 최신화
 - **v3.119.0 ~ v3.119.2 (2026-11-29 ~ 2026-11-30)**: 실서비스(`windows-fix-wizard.ai.studio`) ↔ GitHub 양방향 웹훅/3각 연동 정밀 점검, 동일 건수 Content Drift(ID 집합 불일치) 감지 및 유휴 슬립 해제 자동 통합 보강
 - **v3.117.0 ~ v3.118.0 (2026-11-29)**: 관리자 콘솔 전수 검증 — Actions Rate Limit 디스크 캐시 보존, 3시간 주기 할당량 차트 정렬, AI 재분류 스코프 복구 및 로그 ZIP 백업 스피너 잠금 해제

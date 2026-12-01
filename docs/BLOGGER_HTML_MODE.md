@@ -1,4 +1,4 @@
-# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.120.0)
+# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.120.1)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[HTML 편집 모드 (`<>`)]** 에디터에 그대로 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있는 반응형 인라인 HTML 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -9,7 +9,7 @@
 
 ```html
 <!-- ========================================================================== -->
-<!-- 🛠️ Windows Fix Wizard v3.120.0 Official Google Blogger Template -->
+<!-- 🛠️ Windows Fix Wizard v3.120.1 Official Google Blogger Template -->
 <!-- 순서: 1.제목 - 2.본문 - 3.업데이트 - 4.앱 그림 - 5.다운로드 - 6.버전정보 - 7.시스템 요구 사항 - 8.제작자 및 공식 채널 안내 - 9.전체 업데이트 - 10.추천 태그 -->
 <!-- ========================================================================== -->
 
@@ -18,7 +18,7 @@
   <!-- [1. 제목 (Title Header Card)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.120.0
+      🚀 OFFICIAL SYSTEM RELEASE v3.120.1
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -67,11 +67,11 @@
   <!-- [3. 업데이트 (Latest Updates)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.120.0 주요 업데이트 사항
+      🚀 최신 v3.120.1 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
-        <li><b>🧠 13종 무료/무키 AI 6시간 벤치마크 순환 &amp; 서킷 브레이커 통합 (v3.120.0)</b>: Pollinations·OVHcloud·Duck.ai·Groq·Mistral·NVIDIA·Cohere·OpenRouter·Gemini 등 13종 프로바이더의 서킷 브레이커 네임스페이스와 <code>knownIssues.ts</code> 번들 시드 동기화를 전 경로에 일원화했습니다.</li>
+        <li><b>🧠 13종 무료/무키 AI 6시간 벤치마크 순환 &amp; 실측 대시보드 (v3.120.1)</b>: Pollinations·OVHcloud·Duck.ai·Groq·Mistral·NVIDIA·Cohere·OpenRouter·Gemini 등 13종 프로바이더의 서킷 브레이커 통합, 워치독 GitOps Drift 차단 및 실측 텔레메트리를 적용했습니다.</li>
         <li><b>🔄 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 3각 연동 &amp; Content Drift 감지</b>: 매 3시간(<code>17 */3 * * *</code>, 회당 3건) 수집·30분 보충 워치독, 동일 건수 ID 불일치 탐지, <code>deploy-pages.yml</code> 실시간 배포 로그 모니터를 지원합니다.</li>
         <li><b>🔗 6시간 주기 무료 AI 우선 깨진 참고 링크 자가 치유</b>: 무키/무료 AI와 Search Grounding으로 공식 Microsoft URL(<code>learn.microsoft.com</code>, <code>support.microsoft.com</code>) HTTP 200 실검증 후 자동 반영·GitHub 푸시까지 완전자동화했습니다.</li>
         <li><b>🎯 증상 선택형 4단계 진단 마법사 &amp; Pre-Flight AST+자동 롤백 래퍼</b>: 오류 코드 없이도 단계별 진단과 <code>Checkpoint-Computer</code>·<code>Restore_Registry.cmd</code> 자동 백업을 제공합니다.</li>
@@ -96,7 +96,7 @@
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.120.0)
+          https://windows-fix-wizard.ai.studio/ (v3.120.1)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -194,11 +194,11 @@
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.120.0</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.120.1</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 11월 30일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 01일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -268,6 +268,7 @@
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.120.1 (2026-12-01)</b>: 워치독 GitOps Drift 차단(<code>runCollectorCadenceWatchdog</code>), 워크플로 조회 <code>?workflow=</code> 별칭·<code>ais-dev-*</code> 공개 도메인 매핑 교정 및 대시보드 합성 텔레메트리 제거·실측 영속화</li>
         <li><b>v3.120.0 (2026-11-30)</b>: 자아성찰 심층 감사 기반 13종 AI 서킷 브레이커 네임스페이스 통합(<code>isProviderModelCircuitOpen</code>), Duck.ai JS 챌린지 오탐 격리 방지, 이슈 변경 전 경로 <code>knownIssues.ts</code> 자동 시드 동기화 일원화 및 전체 문서 최신화</li>
         <li><b>v3.119.0 ~ v3.119.2 (2026-11-29 ~ 2026-11-30)</b>: 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 양방향 웹훅/3각 연동 점검, 동일 건수 Content Drift(ID 집합 불일치) 탐지 및 유휴 슬립 해제 자동 통합 보강</li>
         <li><b>v3.117.0 ~ v3.118.0 (2026-11-29)</b>: 관리자 콘솔 전수 점검 — Actions Rate Limit 디스크 캐시 보존, 3시간 주기 할당량 차트 정렬, AI 재분류 스코프 복구 및 로그 ZIP 백업 스피너 잠금 해제</li>

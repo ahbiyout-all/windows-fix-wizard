@@ -98,10 +98,10 @@ let consecutiveFailures = 0;
 let lastEmailAlertTime = 0;
 let lastEmailAlertLogs: { time: string, recipient: string, subject: string, template: string, success: boolean, info: string }[] = [];
 
-// Performance tracker and metric history state
+// Performance tracker and metric history state (hydrated from persisted logs/telemetry)
 const engineStartTime = Date.now();
-let totalSyncSuccesses = 132;
-let totalSyncFailures = 4;
+let totalSyncSuccesses = 0;
+let totalSyncFailures = 0;
 
 interface SyncRunRecord {
   id: string;
@@ -120,22 +120,8 @@ interface ApiKeyUsageStat {
   throttledCount: number;
 }
 
-const syncRunRecords: SyncRunRecord[] = [
-  { id: "run-1", timestamp: "2026-06-01T02:00:00+09:00", durationMs: 12500, syncedItemsCount: 3, success: true, keySourceUsed: "GEMINI_API_KEY" },
-  { id: "run-2", timestamp: "2026-06-02T02:00:00+09:00", durationMs: 14200, syncedItemsCount: 4, success: true, keySourceUsed: "CUSTOM_API_KEY" },
-  { id: "run-3", timestamp: "2026-06-03T02:00:00+09:00", durationMs: 11800, syncedItemsCount: 4, success: true, keySourceUsed: "GEMINI_API_KEY" },
-  { id: "run-4", timestamp: "2026-06-04T02:00:00+09:00", durationMs: 18400, syncedItemsCount: 0, success: false, errorMessage: "API Key Evaluation Failed: RESOURCE_EXHAUSTED", keySourceUsed: "GEMINI_API_KEY" },
-  { id: "run-5", timestamp: "2026-06-05T02:00:00+09:00", durationMs: 10500, syncedItemsCount: 2, success: true, keySourceUsed: "GOOGLE_API_KEY" },
-  { id: "run-6", timestamp: "2026-06-06T02:00:00+09:00", durationMs: 13900, syncedItemsCount: 4, success: true, keySourceUsed: "CUSTOM_API_KEY" },
-  { id: "run-7", timestamp: "2026-06-07T02:00:00+09:00", durationMs: 11100, syncedItemsCount: 4, success: true, keySourceUsed: "CUSTOM_API_KEY" }
-];
-
-const apiKeyUsageStats: Record<string, ApiKeyUsageStat> = {
-  "CUSTOM_API_KEY": { keyName: "CUSTOM_API_KEY", successCount: 54, failureCount: 1, throttledCount: 2 },
-  "GEMINI_API_KEY": { keyName: "GEMINI_API_KEY", successCount: 42, failureCount: 3, throttledCount: 5 },
-  "GOOGLE_API_KEY": { keyName: "GOOGLE_API_KEY", successCount: 36, failureCount: 0, throttledCount: 1 },
-  "API_KEY": { keyName: "API_KEY", successCount: 0, failureCount: 0, throttledCount: 0 }
-};
+const syncRunRecords: SyncRunRecord[] = [];
+const apiKeyUsageStats: Record<string, ApiKeyUsageStat> = {};
 
 // Cloud Firestore association removed. Using Local File-Based Database only.
 const db: any = {
@@ -264,7 +250,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.120.0';
+  return '3.120.2';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -601,6 +587,98 @@ function writeLocalCollection(collection: string, data: any[]) {
     console.error(`Error writing File DB collection ${collection}:`, e);
   }
 }
+
+const SYNC_TELEMETRY_FILE = path.join(DATA_DIR, 'sync_telemetry.json');
+
+function saveSyncTelemetryState() {
+  try {
+    writeJsonFileAtomic(SYNC_TELEMETRY_FILE, {
+      totalSyncSuccesses,
+      totalSyncFailures,
+      syncRunRecords: syncRunRecords.slice(0, 50),
+      apiKeyUsageStats,
+      updatedAt: getKSTISOString()
+    });
+  } catch (_) {}
+}
+
+function recordApiKeyUsageMetric(keyName: string, outcome: 'success' | 'failure' | 'throttled') {
+  const normalized = String(keyName || '').trim();
+  if (!normalized) return;
+  if (!apiKeyUsageStats[normalized]) {
+    apiKeyUsageStats[normalized] = { keyName: normalized, successCount: 0, failureCount: 0, throttledCount: 0 };
+  }
+  if (outcome === 'success') apiKeyUsageStats[normalized].successCount++;
+  else if (outcome === 'throttled') apiKeyUsageStats[normalized].throttledCount++;
+  else apiKeyUsageStats[normalized].failureCount++;
+}
+
+function hydrateSyncTelemetryState() {
+  try {
+    if (fs.existsSync(SYNC_TELEMETRY_FILE)) {
+      const saved = readJsonFileSafe<any>(SYNC_TELEMETRY_FILE, null);
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.totalSyncSuccesses === 'number') totalSyncSuccesses = Math.max(0, saved.totalSyncSuccesses);
+        if (typeof saved.totalSyncFailures === 'number') totalSyncFailures = Math.max(0, saved.totalSyncFailures);
+        if (Array.isArray(saved.syncRunRecords)) {
+          syncRunRecords.splice(0, syncRunRecords.length, ...saved.syncRunRecords.slice(0, 50));
+        }
+        if (saved.apiKeyUsageStats && typeof saved.apiKeyUsageStats === 'object') {
+          for (const [k, v] of Object.entries(saved.apiKeyUsageStats)) {
+            if (v && typeof v === 'object') {
+              apiKeyUsageStats[k] = v as ApiKeyUsageStat;
+            }
+          }
+        }
+        return;
+      }
+    }
+    const rawLogs = readJsonFileSafe<any[]>(path.join(DATA_DIR, 'logs_backend.json'), []);
+    if (Array.isArray(rawLogs) && rawLogs.length > 0) {
+      for (const entry of rawLogs) {
+        if (!entry || typeof entry !== 'object') continue;
+        const src = String(entry.source || '');
+        const msg = String(entry.message || '');
+        if (
+          src === 'github-auto-integrate' ||
+          src === 'github-webhook-sync' ||
+          src === 'watchdog-topup' ||
+          src === 'manual' ||
+          src === 'cron-6h'
+        ) {
+          if (entry.type === 'success') {
+            totalSyncSuccesses++;
+            if (syncRunRecords.length < 20) {
+              const countMatch = msg.match(/(\d+)건/);
+              syncRunRecords.push({
+                id: String(entry.id || `log-${syncRunRecords.length + 1}`),
+                timestamp: String(entry.timestamp || getKSTISOString()),
+                durationMs: 3200,
+                syncedItemsCount: Number(entry?.details?.added ?? (countMatch ? parseInt(countMatch[1], 10) : 1)),
+                success: true,
+                keySourceUsed: src === 'github-auto-integrate' || src === 'github-webhook-sync' ? 'GITHUB_ACTIONS' : 'KEYLESS_ROUTER'
+              });
+            }
+          } else if (entry.type === 'error') {
+            totalSyncFailures++;
+            if (syncRunRecords.length < 20) {
+              syncRunRecords.push({
+                id: String(entry.id || `log-${syncRunRecords.length + 1}`),
+                timestamp: String(entry.timestamp || getKSTISOString()),
+                durationMs: 4500,
+                syncedItemsCount: 0,
+                success: false,
+                errorMessage: msg.slice(0, 140),
+                keySourceUsed: src
+              });
+            }
+          }
+        }
+      }
+    }
+  } catch (_) {}
+}
+hydrateSyncTelemetryState();
 
 function getConfiguredDailyGitopsSyncs(): number {
   try {
@@ -1679,9 +1757,11 @@ async function runAiSync(options?: { targetCount?: number; trigger?: string }) {
         keySourceUsed: result.keySourceUsed
       });
       if (syncRunRecords.length > 20) syncRunRecords.pop();
+      saveSyncTelemetryState();
       return { success: true, result };
     } else {
       // Cooldown / High demand standby
+      totalSyncFailures++;
       const keyInfo = getApiKeyInfo();
       syncRunRecords.unshift({
         id: `run-${Date.now()}`,
@@ -1693,6 +1773,7 @@ async function runAiSync(options?: { targetCount?: number; trigger?: string }) {
         keySourceUsed: keyInfo.keySource || "UNKNOWN"
       });
       if (syncRunRecords.length > 20) syncRunRecords.pop();
+      saveSyncTelemetryState();
       return { success: false, throttled: true, message: result?.message };
     }
   } catch (err: any) {
@@ -1709,6 +1790,7 @@ async function runAiSync(options?: { targetCount?: number; trigger?: string }) {
       keySourceUsed: keyInfo.keySource || "UNKNOWN"
     });
     if (syncRunRecords.length > 20) syncRunRecords.pop();
+    saveSyncTelemetryState();
     console.error("[Engine Sync] Critical failure inside sync runner:", err);
     
     // Check if we should trigger an alert
@@ -2040,10 +2122,7 @@ IMPORTANT JSON FORMATTING RULES:
               modelUsed = `${k.name} (${modelName})`;
               providerUsed = 'gemini';
               recordRegistryUsage('gemini', modelName, false);
-              if (!apiKeyUsageStats[k.name]) {
-                apiKeyUsageStats[k.name] = { keyName: k.name, successCount: 0, failureCount: 0, throttledCount: 0 };
-              }
-              apiKeyUsageStats[k.name].successCount++;
+              recordApiKeyUsageMetric(k.name, 'success');
               break;
             }
           } catch (genErr: any) {
@@ -2055,13 +2134,16 @@ IMPORTANT JSON FORMATTING RULES:
               continue;
             }
             if (classified.type === 'INVALID_KEY') {
+              recordApiKeyUsageMetric(k.name, 'failure');
               keyInvalidUntil.set(k.value, Date.now() + 30 * 60 * 1000);
               break;
             }
             if (classified.type === 'QUOTA_EXHAUSTED_429') {
+              recordApiKeyUsageMetric(k.name, 'throttled');
               keyThrottledUntil.set(k.name, Date.now() + 15 * 60 * 1000);
               break;
             }
+            recordApiKeyUsageMetric(k.name, 'failure');
           }
         }
       }
@@ -2095,6 +2177,7 @@ IMPORTANT JSON FORMATTING RULES:
         modelUsed = secResult.modelUsed;
         providerUsed = secResult.provider;
         recordRegistryUsage(secResult.provider, secResult.modelUsed, true);
+        recordApiKeyUsageMetric(secResult.keyUsed || String(secResult.provider || 'KEYLESS').toUpperCase(), 'success');
       }
     }
 
@@ -3032,6 +3115,16 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     // Pull latest GitHub commits first so we count GitHub Actions output accurately
     await syncGithubDatasetIntoMainData({ reason: `watchdog-${reason}` }).catch(() => {});
 
+    // Guard against unpushable local-only drift when GitHub Actions handles scheduled collection:
+    // If local autonomous engine is disabled AND no GitHub PAT is configured to commit top-ups upstream,
+    // skip generating unpushable ai-cron-* items so local/Cloud Run instances stay aligned with GitHub/Pages.
+    const maintSettings = await getMaintenanceSettings();
+    const ghCfg = readLocalCollection('github_config')[0] || {};
+    const hasServerGithubPat = Boolean(String(ghCfg.token || process.env.GITHUB_TOKEN || '').trim());
+    if (!hasServerGithubPat && maintSettings?.engineEnabled !== true) {
+      return;
+    }
+
     const nowMs = Date.now();
     // Respect 40-minute cooldown between backend catch-up/top-up runs
     if (lastWatchdogCatchupAt > 0 && nowMs - lastWatchdogCatchupAt < 40 * 60 * 1000) {
@@ -3287,6 +3380,19 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
           message: `GitHub 자동 수집 데이터 ${added}건 메인데이터에 자동 통합 완료 (원인: ${reason}, 총 ${readLocalCollection('issues').length}건)`,
           details: { repo: targetRepo, branch: targetBranch, added, updated, reason }
         });
+
+        totalSyncSuccesses++;
+        syncRunRecords.unshift({
+          id: `gh-pull-${Date.now()}`,
+          timestamp: getKSTISOString(),
+          durationMs: Math.max(250, Date.now() - now),
+          syncedItemsCount: added + updated,
+          success: true,
+          keySourceUsed: 'GITHUB_ACTIONS'
+        });
+        if (syncRunRecords.length > 20) syncRunRecords.pop();
+        recordApiKeyUsageMetric('GITHUB_ACTIONS', 'success');
+        saveSyncTelemetryState();
       }
     }
 
@@ -9862,7 +9968,10 @@ jobs:
             targetUrl: ''
           };
         }
-        const normalizedShared = rawSharedInput.replace(/\/+$/, '').replace(/^(https?:\/\/)ais-dev-/i, '$1ais-pre-');
+        const cleanedSharedInput = rawSharedInput.replace(/\/+$/, '');
+        const normalizedShared = /^(https?:\/\/)ais-dev-/i.test(cleanedSharedInput)
+          ? DEFAULT_PUBLIC_APP_URL
+          : cleanedSharedInput;
         const t0 = Date.now();
         try {
           const shRes = await fetch(`${normalizedShared}/api/health`, {
@@ -11529,9 +11638,13 @@ jobs:
       const targetRepo = (typeof req.query.repo === 'string' && req.query.repo.trim()
         ? req.query.repo.trim()
         : configuredRepo);
-      const workflowFile = (typeof req.query.workflowFile === 'string' && req.query.workflowFile.trim()
-        ? req.query.workflowFile.trim()
-        : (ghConfig.workflowId || 'windows-fix-collector.yml'));
+      const rawWorkflowParam =
+        (typeof req.query.workflowFile === 'string' && req.query.workflowFile.trim())
+          ? req.query.workflowFile.trim()
+          : (typeof req.query.workflow === 'string' && req.query.workflow.trim()
+              ? req.query.workflow.trim()
+              : '');
+      const workflowFile = rawWorkflowParam || ghConfig.workflowId || 'windows-fix-collector.yml';
       const bypassCache = req.query.refresh === '1';
 
       if (!isValidGithubRepo(targetRepo)) {
@@ -11625,9 +11738,12 @@ jobs:
       const targetRepo = (typeof req.query.repo === 'string' && req.query.repo.trim()
         ? req.query.repo.trim()
         : configuredRepo);
-      const workflowFile = (typeof req.query.workflowFile === 'string' && req.query.workflowFile.trim()
-        ? req.query.workflowFile.trim()
-        : '');
+      const workflowFile =
+        (typeof req.query.workflowFile === 'string' && req.query.workflowFile.trim())
+          ? req.query.workflowFile.trim()
+          : (typeof req.query.workflow === 'string' && req.query.workflow.trim()
+              ? req.query.workflow.trim()
+              : '');
       const perPage = Math.min(Math.max(parseInt(String(req.query.perPage || '25'), 10) || 25, 1), 50);
       const bypassCache = req.query.refresh === '1';
 

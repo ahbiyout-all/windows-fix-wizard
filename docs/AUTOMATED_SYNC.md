@@ -1,4 +1,4 @@
-# Automated AI & GitOps Sync Documentation (v3.120.0)
+# Automated AI & GitOps Sync Documentation (v3.120.1)
 
 This document explains how automated data collection, HMAC-signed webhooks, Content Drift triangle telemetry, 6-hour AI model rotation / link repair schedules, and 3-way synchronization (**Live Service `https://windows-fix-wizard.ai.studio` ↔ GitHub Repository ↔ GitHub Pages**) work in Windows Fix Wizard.
 

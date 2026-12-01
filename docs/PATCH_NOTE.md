@@ -1,6 +1,33 @@
-# Patch Note - System Update (v3.120.0)
+# Patch Note - System Update (v3.120.2)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.120.2] - 2026-12-01
+
+### 🔧 Bug Fixes & Stability Improvements
+- **관리자 대시보드 배포 오류 배너 누락 및 할당량 차트 상태 표기 결함 수정 (`DeploymentDashboardWidget.tsx`, `DailyQuotaUsageChart.tsx`)**:
+  - **GitHub 배포 대시보드 API/Rate-Limit 경고 UI 복구 (`DeploymentDashboardWidget.tsx`)**: `setError` 상태는 기록하면서도 `error` 값을 버려 rate limit(HTTP 403/429) 및 네트워크 실패 안내가 화면에 노출되지 않던 문제를 해결해, 헤더 하단 인라인 경고 배너와 원클릭 재시도(`Retry`) 버튼을 표시하도록 수정했습니다.
+  - **할당량 차트 실측/기준치 추정 상태 분리 표기 (`DailyQuotaUsageChart.tsx`)**: `/api/admin/daily-quota-stats` 미응답·정적 호스팅 폴백(`generateBaselineRecords`) 시에도 녹색 `Recharts Live` 배지를 고정 표시하던 불일치를 개선해, `sessionStorage` 캐시 포함 `dataSourceMode`(`live` / `baseline`)를 분리 추적하고 추정 모델 사용 시 황색 `기준치 추정 모델(Baseline Estimate)` 배지로 정직하게 구분 표기하도록 수정했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 및 `/docs/*` 문서 일원화 (`v3.120.2`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `QuickSystemScanUtility.tsx`, `README.md` 및 `/docs/` 문서를 `v3.120.2` (`2026-12-01 KST`) 기준으로 동기화했습니다.
+
+---
+
+## [v3.120.1] - 2026-12-01
+
+### 🔧 Bug Fixes & Stability Improvements
+- **실서비스(`windows-fix-wizard.ai.studio`) · AI Studio Preview · GitHub 3각 연동 및 관리자 콘솔 심층 점검 오류 수정 (`server.ts`, `src/components/DashboardWidget.tsx`, `src/components/GitHubPagesDeployDoc.tsx`, `src/App.tsx`)**:
+  - **로컬/Cloud Run 워치독 Drift 근본 차단 (`server.ts`, `runCollectorCadenceWatchdog`)**: `maintenance_config.json`의 `engineEnabled`가 `false`(GitHub Actions 일원화 모드)이고 서버 GitHub PAT가 미설정된 상태에서 30분 워치독이 업스트림에 커밋 불가능한 로컬 전용 `ai-cron-*` 이슈를 생성해 GitHub/Pages(`169건`) 및 Cloud Run 인스턴스 간 데이터 건수 불일치(`REPO_DRIFT`/`PAGES_DRIFT`)를 유발하던 문제를 수정했습니다. 또한 세션 중 생성된 미푸시 `ai-cron-1796114366507-0` 항목을 정리해 `data/issues.json`과 `src/data/knownIssues.ts`를 원격(`169건`)과 일치시켰습니다.
+  - **GitHub Actions 프록시 `workflow` 쿼리 별칭 지원 (`server.ts`)**: `/api/github/workflow-status` 및 `/api/github/workflow-runs`가 `?workflowFile=`뿐 아니라 `?workflow=` 파라미터도 정상 인식하도록 보완해 `deploy-pages.yml` 직접 조회 시 collector 워크플로가 대신 반환되던 불일치를 해결했습니다.
+  - **`ais-dev-*` 프리뷰 URL 자동 매핑 교정 (`server.ts`, `/api/github/triangle-status`)**: 비활성 `ais-pre-*` 대신 `https://windows-fix-wizard.ai.studio`가 실서비스 공개 엔드포인트임을 반영해 `?sharedUrl=`에 `ais-dev-*`가 전달될 때 `DEFAULT_PUBLIC_APP_URL`로 안전 매핑하도록 수정했습니다(`ais-pre-*` 직접 입력 시 기존 404 안내 유지).
+  - **AI 엔진 대시보드 합성(Mock) 텔레메트리 제거 및 실측 영속화 (`server.ts`, `DashboardWidget.tsx`)**: `server.ts` 초기 132/4·`2026-06` 더미 시드와 `DashboardWidget.tsx`의 사인파 가상 추이·가짜 API 키 카운트를 제거하고, `data/sync_telemetry.json` 영속화 및 `logs_backend.json` 부트스트랩 기반의 실측 동기화 카운터·빈 상태 UI로 전환했습니다.
+  - **관리자 콘솔 3시간 수집 주기 안내 문구 현행화 (`GitHubPagesDeployDoc.tsx`, `src/App.tsx`)**: GitOps 수집 배지 설명(`6시간` → `3시간 주기 17 */3 * * *`) 및 정적 호스팅 모델 순환/수집 구분 안내 문구를 정확히 교정했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 및 `/docs/*` 문서 일원화 (`v3.120.1`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `QuickSystemScanUtility.tsx`, `README.md` 및 `/docs/` 문서를 `v3.120.1` (`2026-12-01 KST`) 기준으로 동기화했습니다.
 
 ---
 

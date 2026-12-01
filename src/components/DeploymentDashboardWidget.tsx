@@ -25,7 +25,8 @@ import {
   Play, 
   Zap,
   Activity,
-  Layers
+  Layers,
+  AlertTriangle
 } from 'lucide-react';
 import { GitHubWorkflowStatus, WorkflowRun } from './GitHubWorkflowStatus';
 
@@ -65,7 +66,7 @@ export const DeploymentDashboardWidget: React.FC<DeploymentDashboardWidgetProps>
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [serverTokenDetected, setServerTokenDetected] = useState<boolean>(false);
-  const [, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [selectedWorkflow, setSelectedWorkflow] = useState<'all' | 'pages' | 'collector'>('all');
   const [lastUpdated, setLastUpdated] = useState<string>('');
 
@@ -419,6 +420,22 @@ export const DeploymentDashboardWidget: React.FC<DeploymentDashboardWidgetProps>
           </button>
         </div>
       </div>
+
+      {error && (
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/90 dark:bg-amber-950/30 text-xs text-amber-800 dark:text-amber-200">
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span className="truncate font-medium">{error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => fetchWorkflowRuns(true)}
+            className="shrink-0 px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 dark:hover:bg-amber-900 text-amber-900 dark:text-amber-100 font-semibold transition-colors cursor-pointer"
+          >
+            {language === 'en' ? 'Retry' : '다시 시도'}
+          </button>
+        </div>
+      )}
 
       {/* Live Workflow Status Badges (Uses existing GitHubWorkflowStatus component) */}
       {showStatusBadges && (

@@ -692,7 +692,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.120.0";
+const APP_VERSION = "3.120.2";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -3828,7 +3828,7 @@ export default function App() {
   const handleRotateModelsNow = async () => {
     if (!isAdmin) return;
     if (IS_GITHUB_PAGES) {
-      setResilienceNotice({ type: 'info', message: '정적 호스팅에서는 GitHub Actions가 6시간마다 자동으로 수집 및 모델 교체를 커밋합니다.' });
+      setResilienceNotice({ type: 'info', message: '정적 호스팅에서는 GitHub Actions가 주기적으로 데이터 수집(3시간) 및 모델 교체(6시간)를 자동 커밋합니다.' });
       return;
     }
     setIsRotatingModels(true);

@@ -613,8 +613,8 @@ export const GitHubPagesDeployDoc: React.FC<GitHubPagesDeployDocProps> = ({
             </div>
             <p className="text-[11px] text-slate-500">
               {language === 'en'
-                ? 'Monitors 6-hour automated AI diagnostic collection workflow health.'
-                : '6시간 주기로 동작하는 AI 수집 크론 워크플로의 헬스 상태를 표시합니다.'}
+                ? 'Monitors 3-hour automated AI diagnostic collection workflow health (17 */3 * * *).'
+                : '3시간 주기(17 */3 * * *)로 동작하는 AI 수집 크론 워크플로의 헬스 상태를 표시합니다.'}
             </p>
           </div>
         </div>

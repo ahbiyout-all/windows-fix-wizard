@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.120.0)
+# Patch Note - System Update (v3.120.2)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.120.0`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.120.2`.)
+
+---
+
+## [v3.120.2] - 2026-12-01
+
+### 🔧 관리자 콘솔 배포 경고 및 할당량 차트 상태 표기 교정
+- **배포 성능 대시보드 경고 배너 복구 (`DeploymentDashboardWidget.tsx`)**: 버려지던 `error` 상태를 복구해 GitHub API 403/429 한도 초과 및 연결 실패 시 인라인 경고 배너와 재시도 버튼을 표시합니다.
+- **할당량 모니터 실측/기준치 상태 분리 (`DailyQuotaUsageChart.tsx`)**: 클라이언트 폴백(`generateBaselineRecords`) 시 `Recharts Live` 대신 `기준치 추정 모델(Baseline Estimate)` 배지로 구분 표시해 오인 가능성을 제거했습니다.
+
+---
+
+## [v3.120.1] - 2026-12-01
+
+### 🔧 실서비스 · 프리뷰 · GitHub 연동 및 관리자 대시보드 정합성 교정
+- **워치독 로컬 Drift 차단 & 워크플로/프리뷰 프록시 교정 (`server.ts`)**: `engineEnabled: false` 및 서버 GitHub PAT 미설정 환경에서 `runCollectorCadenceWatchdog`가 커밋 불가 로컬 전용 `ai-cron-*` 이슈를 생성하지 않도록 가드를 추가하고(`169건` 완전 일치 복원), `/api/github/workflow-status`·`workflow-runs`의 `?workflow=` 별칭 및 `/api/github/triangle-status`의 `ais-dev-*` → `https://windows-fix-wizard.ai.studio` 매핑을 교정했습니다.
+- **대시보드 합성 텔레메트리 제거 & 3시간 수집 문구 최신화 (`DashboardWidget.tsx`, `GitHubPagesDeployDoc.tsx`, `src/App.tsx`)**: 하드코딩된 `132/4`·`2026-06` 시드 및 사인파 가상 차트를 제거해 `data/sync_telemetry.json` 실측 기반으로 전환하고, 수집 크론 안내(`17 */3 * * *`) 및 `v3.120.1` 문서·버전을 동기화했습니다.
 
 ---
 

@@ -63,6 +63,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
   const [records, setRecords] = useState<DailyQuotaRecord[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [lastRefreshed, setLastRefreshed] = useState<string>('');
+  const [dataSourceMode, setDataSourceMode] = useState<'live' | 'baseline'>('live');
   const [chartType, setChartType] = useState<'composed' | 'bar' | 'area'>('composed');
   const [gitopsSchedule, setGitopsSchedule] = useState<{ enabled: boolean; scheduleCron: string; expectedDailySyncs: number }>({
     enabled: true,
@@ -134,6 +135,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
           const parsed = JSON.parse(cached);
           if (parsed && Array.isArray(parsed.records) && (Date.now() - parsed.timestamp < 10 * 60 * 1000)) {
             setRecords(parsed.records);
+            setDataSourceMode(parsed.sourceMode === 'baseline' ? 'baseline' : 'live');
             setLastRefreshed(parsed.lastRefreshed || new Date().toLocaleTimeString());
             setIsLoading(false);
             return;
@@ -183,21 +185,24 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
             };
           });
           setRecords(normalized);
+          setDataSourceMode('live');
           const timeStr = new Date().toLocaleTimeString();
           setLastRefreshed(timeStr);
           try {
-            sessionStorage.setItem(cacheKey, JSON.stringify({ records: normalized, lastRefreshed: timeStr, timestamp: Date.now() }));
+            sessionStorage.setItem(cacheKey, JSON.stringify({ records: normalized, sourceMode: 'live', lastRefreshed: timeStr, timestamp: Date.now() }));
           } catch (_) {}
           return;
         }
       }
       const baseline = generateBaselineRecords(parseInt(timeRange, 10));
       setRecords(baseline);
+      setDataSourceMode('baseline');
       setLastRefreshed(new Date().toLocaleTimeString());
     } catch (err) {
       console.warn('Loading client baseline for Jamstack & Gemini metrics:', err);
       const baseline = generateBaselineRecords(parseInt(timeRange, 10));
       setRecords(baseline);
+      setDataSourceMode('baseline');
       setLastRefreshed(new Date().toLocaleTimeString());
     } finally {
       setIsLoading(false);
@@ -260,8 +265,14 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
               <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                 {language === 'en' ? 'Daily Jamstack & Gemini API Quota Monitor' : 'Jamstack 정적 피드 & Gemini API 사용량 모니터'}
               </h2>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                Recharts Live
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                dataSourceMode === 'live'
+                  ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                  : 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+              }`}>
+                {dataSourceMode === 'live'
+                  ? 'Recharts Live'
+                  : (language === 'en' ? 'Baseline Estimate' : '기준치 추정 모델')}
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
