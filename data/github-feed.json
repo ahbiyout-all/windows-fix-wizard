@@ -1,14 +1,14 @@
 {
-  "lastCollectedAt": "2026-11-30T13:51:04.204Z",
+  "lastCollectedAt": "2026-12-01T05:51:05.155Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 168,
+  "totalIssuesCount": 169,
   "newIssues": [
     {
-      "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
-      "code": "0x887A0005 (DXGI_ERROR_DEVICE_REMOVED)",
-      "title": "Windows 10/11 게임·그래픽 앱 실행 중 DXGI_ERROR_DEVICE_REMOVED (0x887A0005) 발생",
+      "id": "gh-0xc000009a--status-insufficient-resources--mx4a4ac6-1",
+      "code": "0xC000009A (STATUS_INSUFFICIENT_RESOURCES)",
+      "title": "Windows 10/11 그래픽 앱 실행 중 시스템 리소스 부족 오류 (0xC000009A)",
       "category": "디스플레이/그래픽"
     }
   ]

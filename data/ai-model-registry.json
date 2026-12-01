@@ -1,13 +1,13 @@
 {
   "version": "3.120.0",
-  "updatedAt": "2026-11-30T13:51:04.201Z",
-  "lastDiscoveryAt": "2026-11-30T13:50:35.357Z",
+  "updatedAt": "2026-12-01T05:51:05.151Z",
+  "lastDiscoveryAt": "2026-12-01T05:50:58.682Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
   "autoRotateEnabled": true,
   "rotationIntervalHours": 6,
-  "lastRotationAt": "2026-11-30T13:51:04.201Z",
-  "nextRotationAt": "2026-11-30T19:51:04.201Z",
+  "lastRotationAt": "2026-12-01T05:51:05.151Z",
+  "nextRotationAt": "2026-12-01T11:51:05.151Z",
   "activePrimaryProvider": "gemini",
   "activePrimaryModel": "gemini-4-hydrogen",
   "providerOrder": [
@@ -196,11 +196,11 @@
     "gemma-4-26b-a4b",
     "DeepSeek-V4.1-Flash-1017",
     "qwen3.6-35b-a3b",
-    "Qwen3.8-27B",
     "Qwen3.5-397B-A17B",
     "Qwen3.6-27B",
     "Qwen3.5-9B",
-    "clef-flash"
+    "Qwen3.8-27B",
+    "Olala-v1.0-translate"
   ],
   "duckaiModels": [
     "gpt-4o-mini",
@@ -211,15 +211,15 @@
   ],
   "deepinfraModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "deepseek-ai/DeepSeek-V3.2",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "deepseek-ai/DeepSeek-V3.1",
-    "deepseek-ai/DeepSeek-V4-Pro",
-    "deepseek-ai/DeepSeek-V4-Flash",
-    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "deepseek-ai/DeepSeek-V4-Pro-0813",
     "deepseek-ai/DeepSeek-V4-Flash-0731",
-    "deepseek-ai/DeepSeek-V3",
-    "deepseek-ai/DeepSeek-V4.1-Flash"
+    "deepseek-ai/DeepSeek-V3.2",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "deepseek-ai/DeepSeek-V3.1",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "deepseek-ai/DeepSeek-V4-Pro",
+    "deepseek-ai/DeepSeek-V4-Flash"
   ],
   "providerModels": {
     "groq": [
@@ -273,7 +273,7 @@
       "deepseek-ai/DeepSeek-V4.1-Flash",
       "deepseek-ai/DeepSeek-V4-Flash",
       "deepseek-ai/DeepSeek-V4-Pro",
-      "deepseek-ai/DeepSeek-V4-Flash-0731"
+      "deepseek-ai/DeepSeek-V3.2"
     ],
     "cerebras": [
       "gpt-oss-120b",
@@ -281,15 +281,15 @@
     ],
     "deepinfra": [
       "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "deepseek-ai/DeepSeek-V3.2",
-      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "deepseek-ai/DeepSeek-V3.1",
-      "deepseek-ai/DeepSeek-V4-Pro",
-      "deepseek-ai/DeepSeek-V4-Flash",
-      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "deepseek-ai/DeepSeek-V4-Pro-0813",
       "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "deepseek-ai/DeepSeek-V3",
-      "deepseek-ai/DeepSeek-V4.1-Flash"
+      "deepseek-ai/DeepSeek-V3.2",
+      "deepseek-ai/DeepSeek-V4.1-Flash",
+      "deepseek-ai/DeepSeek-V3.1",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "deepseek-ai/DeepSeek-V4-Pro",
+      "deepseek-ai/DeepSeek-V4-Flash"
     ],
     "ovh": [
       "Mistral-Small-3.2-24B-Instruct-2506",
@@ -297,11 +297,11 @@
       "gemma-4-26b-a4b",
       "DeepSeek-V4.1-Flash-1017",
       "qwen3.6-35b-a3b",
-      "Qwen3.8-27B",
       "Qwen3.5-397B-A17B",
       "Qwen3.6-27B",
       "Qwen3.5-9B",
-      "clef-flash"
+      "Qwen3.8-27B",
+      "Olala-v1.0-translate"
     ],
     "pollinations": [
       "openai-fast"
@@ -321,28 +321,27 @@
       "modelId": "openai-fast",
       "isKeyless": true,
       "koreanJsonScore": 100,
-      "latencyMs": 293,
+      "latencyMs": 289,
       "jsonPassRate": 100,
-      "attempts": 3,
-      "successes": 3,
+      "attempts": 4,
+      "successes": 4,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-11-30T13:50:36.492Z"
+      "lastBenchmarkedAt": "2026-12-01T05:50:59.945Z"
     },
     "ovh:Meta-Llama-3_3-70B-Instruct": {
       "key": "ovh:Meta-Llama-3_3-70B-Instruct",
       "provider": "ovh",
       "modelId": "Meta-Llama-3_3-70B-Instruct",
       "isKeyless": true,
-      "koreanJsonScore": 50,
-      "latencyMs": 28000,
-      "jsonPassRate": 67,
-      "attempts": 3,
-      "successes": 2,
-      "consecutiveFailures": 1,
-      "status": "warning",
-      "lastBenchmarkedAt": "2026-11-30T13:51:04.200Z",
-      "lastError": "연결 오류 또는 시간 초과: The operation was aborted due to timeout"
+      "koreanJsonScore": 78,
+      "latencyMs": 5492,
+      "jsonPassRate": 75,
+      "attempts": 4,
+      "successes": 3,
+      "consecutiveFailures": 0,
+      "status": "verified",
+      "lastBenchmarkedAt": "2026-12-01T05:51:05.150Z"
     },
     "ovh:Mistral-Small-3.2-24B-Instruct-2506": {
       "key": "ovh:Mistral-Small-3.2-24B-Instruct-2506",
@@ -350,13 +349,13 @@
       "modelId": "Mistral-Small-3.2-24B-Instruct-2506",
       "isKeyless": true,
       "koreanJsonScore": 97,
-      "latencyMs": 3756,
+      "latencyMs": 2708,
       "jsonPassRate": 100,
-      "attempts": 3,
-      "successes": 3,
+      "attempts": 4,
+      "successes": 4,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-11-30T13:50:39.956Z"
+      "lastBenchmarkedAt": "2026-12-01T05:51:02.368Z"
     },
     "duckai:gpt-4o-mini": {
       "key": "duckai:gpt-4o-mini",
@@ -375,6 +374,17 @@
     }
   },
   "rotationHistory": [
+    {
+      "id": "rot-mx4a3sn3",
+      "rotatedAt": "2026-12-01T05:51:05.151Z",
+      "trigger": "github-actions",
+      "provider": "gemini",
+      "fromModel": "gemini-4-hydrogen",
+      "toModel": "gemini-4-hydrogen",
+      "score": 100,
+      "latencyMs": 289,
+      "reason": "6h benchmark verification completed (3 probed, top keyless: pollinations:openai-fast)"
+    },
     {
       "id": "rot-mx3bt7gp",
       "rotatedAt": "2026-11-30T13:51:04.201Z",

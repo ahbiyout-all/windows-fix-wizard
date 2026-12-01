@@ -128,7 +128,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/%EB%B8%94%EB%A3%A8%EC%8A%A4%ED%81%AC%EB%A6%B0-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0-31ce781f-3590-2c3b-556b-6269afd28742"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "seed-activation-error",
@@ -172,7 +172,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -216,7 +216,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -260,7 +260,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/microsoft-defender-%EB%B0%B1%EC%8B%A0%EC%9D%98-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0-9e6db3f2-d8ce-b24d-bfcd-ca8ed14995f9"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "seed-hardware-flicker",
@@ -347,7 +347,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://answers.microsoft.com/ko-kr/windows/forum/all/dwmexe-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EB%84%84%EC%88%98/f591cd64-bf6e-4ccb-b9fb-1c4b92b60bfe"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "seed-fs-system",
@@ -392,7 +392,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/topic/-0x80070057-%EC%98%A4%EB%A5%98%EB%8A%94-windows-7%EC%97%90%EC%84%9C-%EB%B0%B1%EC%97%85-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%B0%B1%EC%97%85%ED%95%98%EB%A0%A4%EA%B3%A0-%ED%95%A0-%EB%95%8C-%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4-b816cd9c-851f-50ab-d72b-8b5eaccc2073"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-update-0x80070003",
@@ -435,7 +435,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-update-0x80070422",
@@ -477,7 +477,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-update-0x800f081f",
@@ -521,7 +521,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error-0x800f081f"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-update-0x80070643",
@@ -564,7 +564,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -769,7 +769,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/app-install-issues"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -813,7 +813,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-0xc004f074"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-hardware-code43",
@@ -856,7 +856,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/error-codes-in-device-manager-in-windows-f0e86359-b4d3-41c9-9440-abb61604521f"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -900,7 +900,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -1000,7 +1000,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
       "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1052,7 +1052,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1106,7 +1106,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1161,7 +1161,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1213,7 +1213,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1268,7 +1268,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1366,7 +1366,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1417,7 +1417,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1469,7 +1469,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1521,7 +1521,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1573,7 +1573,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1625,7 +1625,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1677,7 +1677,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1728,7 +1728,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1780,7 +1780,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1833,7 +1833,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-11-30T22:51:20.994+09:00"
+    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -7795,6 +7795,52 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-30T13:51:04.204Z",
     "updatedAt": "2026-11-30T13:51:04.204Z",
     "verifiedAt": "2026-11-30T13:51:04.204Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc000009a--status-insufficient-resources--mx4a4ac6-1",
+    "category": "디스플레이/그래픽",
+    "code": "0xC000009A (STATUS_INSUFFICIENT_RESOURCES)",
+    "title": "Windows 10/11 그래픽 앱 실행 중 시스템 리소스 부족 오류 (0xC000009A)",
+    "title_en": "System Resource Exhaustion When Launching Graphics Apps (0xC000009A) on Windows 10/11",
+    "symptoms": "그래픽 편집기나 3D 앱을 실행할 때 시작에 실패하거나 예기치 않게 종료되고, 이벤트 로그에 0xC000009A 또는 STATUS_INSUFFICIENT_RESOURCES가 기록될 수 있습니다. 사용 가능한 메모리·커밋 한도 부족, 과도한 백그라운드 앱 또는 드라이버·앱의 리소스 누수가 원인일 수 있습니다. 이 상태 코드는 그래픽 전용 오류가 아니라 리소스 부족을 나타내므로, 로그와 메모리 상태를 함께 확인해야 합니다.",
+    "symptoms_en": "A graphics editor or 3D application may fail to launch or close unexpectedly, with 0xC000009A or STATUS_INSUFFICIENT_RESOURCES recorded in an event log. Low available memory or commit headroom, excessive background processes, or a driver or application resource leak may contribute. This is a general resource status, not a graphics-specific diagnosis, so check memory conditions and logs together.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output '=== Memory and commit status ==='\nGet-CimInstance Win32_OperatingSystem | Select-Object @{N='FreePhysicalMemoryMB';E={[math]::Round($_.FreePhysicalMemory/1024)}}, @{N='TotalVisibleMemoryMB';E={[math]::Round($_.TotalVisibleMemorySize/1024)}}\nGet-Counter '\\Memory\\% Committed Bytes In Use','\\Memory\\Available MBytes' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty CounterSamples | Select-Object Path, CookedValue\nWrite-Output '=== Recent application errors ==='\nGet-WinEvent -FilterHashtable @{LogName='Application'; StartTime=(Get-Date).AddDays(-3); Level=2} -MaxEvents 30 -ErrorAction SilentlyContinue | Select-Object TimeCreated, ProviderName, Id, Message\nWrite-Output 'Diagnostic only: no settings or files were changed.'",
+    "manualSteps": [
+      "작업 관리자에서 메모리 사용량이 높은 앱을 확인하고, 저장하지 않은 작업을 먼저 저장한 뒤 불필요한 앱을 닫습니다.",
+      "설정 > 시스템 > 정보 > 고급 시스템 설정 > 성능 설정 > 고급 > 가상 메모리에서 페이징 파일이 시스템 관리 크기로 설정되어 있는지 확인합니다. 변경 전 현재 설정을 기록하고, 관리되는 회사 PC라면 관리자에게 문의합니다.",
+      "이벤트 뷰어에서 Windows 로그 > 응용 프로그램을 열고 오류 시각의 앱·드라이버 오류를 확인합니다. 오류가 특정 그래픽 앱에 한정되는지 확인합니다.",
+      "PC를 다시 시작한 뒤 해당 앱만 실행해 재현 여부를 확인하고, 문제가 지속되면 앱과 그래픽 드라이버를 제조사 또는 PC 제조사의 공식 지원 경로로 업데이트합니다."
+    ],
+    "manualSteps_en": [
+      "Check memory usage in Task Manager. Save open work, then close unnecessary applications.",
+      "Open Settings > System > About > Advanced system settings > Performance Settings > Advanced > Virtual memory and check whether the paging file is system managed. Note the existing setting before changing it; consult an administrator on a managed PC.",
+      "In Event Viewer, inspect Windows Logs > Application around the failure time for application or driver errors, and determine whether the issue is limited to one graphics app.",
+      "Restart the PC and test the app by itself. If the problem persists, update the app and graphics driver through the vendor's or PC manufacturer's official support channel."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+      "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4baf4fd6d5b7"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC000009A 그래픽 앱 메모리 부족",
+      "STATUS_INSUFFICIENT_RESOURCES Windows",
+      "Windows graphics app resource exhaustion",
+      "Windows commit limit graphics application",
+      "이벤트 뷰어 그래픽 앱 오류"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-01T05:51:05.155Z",
+    "updatedAt": "2026-12-01T05:51:05.155Z",
+    "verifiedAt": "2026-12-01T05:51:05.155Z",
     "verificationStatus": "verified"
   }
 ];
