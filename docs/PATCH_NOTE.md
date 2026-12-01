@@ -1,6 +1,19 @@
-# Patch Note - System Update (v3.120.2)
+# Patch Note - System Update (v3.120.3)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.120.3] - 2026-12-01
+
+### 🔧 Bug Fixes & Stability Improvements
+- **자율 데이터 수집 1일 수집량 저하 근본 원인 개선 (`scripts/github-collector.ts`, `lib/ai-resilience-router.ts`, `server.ts`, `data/github-collector-options.json`, `.github/workflows/windows-fix-collector.yml`, `src/App.tsx`)**:
+  - **키리스 완료 할당량 선소모 방지 (`scripts/github-collector.ts`)**: 수집 시작 직전에 실행되던 `6h Auto-Rotation` 완료형 벤치마크 프로브(`benchmarkAndRotateModels`)를 수집 완료 후(`post-collection`)로 이동하고 수집 전에는 GET 전용 카탈로그 동기화(`discoverLiveModels`)만 수행하도록 변경해, 매 실행의 fresh `Pollinations`/`OVH` 무료 요청 여유분이 100% 실제 이슈 수집에 우선 투입되도록 개선했습니다.
+  - **Top-Up 패스 키리스 프로바이더 순환 교대 & 쿨다운 대기 지원 (`scripts/github-collector.ts`, `lib/ai-resilience-router.ts`, `server.ts`)**: `callExternalFreeProvider`에 `maxCooldownWaitMs` 옵션을 도입하고 `ovh`·`pollinations`가 배치 수집 컨텍스트(`48000ms` / `35000ms`)에서 20~45초 429/FREE_LIMIT 쿨다운을 대기 후 재시도할 수 있도록 보강했으며, 연속 Top-Up 패스마다 직전 성공 키리스 프로바이더(`pollinations` ↔ `ovh`)를 교대 배치하고 프롬프트 회피 코드 목록 상한·최대 시도 횟수(`batchSize + 3`)를 조정해 실행당 `batchSize: 3` 달성률을 높였습니다.
+  - **전체 11개 공식 카테고리 수집 대상 확장**: `data/github-collector-options.json`의 `preferredTopics`, `.github/workflows/windows-fix-collector.yml`의 `workflow_dispatch` 선택지, `server.ts` 및 `src/App.tsx`의 `ALL_COLLECTOR_TOPICS`에 누락되어 있던 `하드웨어/드라이버`, `성능/프리징`, `파일 시스템/저장소` 3개 카테고리를 추가해 11개 전체 카테고리 균형 수집이 가능하도록 교정했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 및 `/docs/*` 문서 일원화 (`v3.120.3`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `QuickSystemScanUtility.tsx`, `data/ai-model-registry.json`, `README.md` 및 `/docs/` 문서를 `v3.120.3` (`2026-12-01 KST`) 기준으로 동기화했습니다.
 
 ---
 

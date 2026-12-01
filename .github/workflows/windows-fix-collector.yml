@@ -23,6 +23,9 @@ on:
           - '보안/백신'
           - '오디오/사운드'
           - '디스플레이/그래픽'
+          - '하드웨어/드라이버'
+          - '성능/프리징'
+          - '파일 시스템/저장소'
       batch_size:
         description: 'Number of fixes to collect (1-10)'
         required: false

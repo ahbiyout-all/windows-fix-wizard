@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.120.2)
+# Patch Note - System Update (v3.120.3)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.120.2`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.120.3`.)
+
+---
+
+## [v3.120.3] - 2026-12-01
+
+### 🔧 자율 수집 수율 저하 개선 및 11개 전체 카테고리 수집 확장
+- **키리스 할당량 선소모 방지 & Top-Up 순환 교대 (`scripts/github-collector.ts`, `lib/ai-resilience-router.ts`, `server.ts`)**: 수집 전 `benchmarkAndRotateModels` 완료형 프로브를 수집 이후로 이동하고 Top-Up 패스마다 `pollinations` ↔ `ovh`를 교대 호출하며 `maxCooldownWaitMs` 대기를 지원해 매 실행 `batchSize: 3` 확보율을 개선했습니다.
+- **11개 전체 카테고리 확장 (`github-collector-options.json`, `windows-fix-collector.yml`, `App.tsx`, `server.ts`)**: 누락된 `하드웨어/드라이버`·`성능/프리징`·`파일 시스템/저장소` 3개 카테고리를 `preferredTopics` 및 워크플로 선택지에 추가했습니다.
 
 ---
 

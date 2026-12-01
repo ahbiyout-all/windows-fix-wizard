@@ -1,6 +1,6 @@
-# 📝 구글 블로거 (Google Blogger / Blogspot) 공식 포스팅 통합 가이드 (v3.120.2)
+# 📝 구글 블로거 (Google Blogger / Blogspot) 공식 포스팅 통합 가이드 (v3.120.3)
 
-본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사 v3.120.2)** 서비스를 구글 블로거(Google Blogger / Blogspot)에 공식 소개·릴리즈 공지하기 위한 종합 관리 템플릿입니다.
+본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사 v3.120.3)** 서비스를 구글 블로거(Google Blogger / Blogspot)에 공식 소개·릴리즈 공지하기 위한 종합 관리 템플릿입니다.
 
 블로거의 에디터 작성 모드에 맞추어 아래 전용 문서를 그대로 복사해 사용하세요:
 
@@ -17,15 +17,15 @@
 
 구글 블로그 포스팅 시 아래의 10단계 순서를 엄격히 준수하여 발행합니다:
 
-1. **제목**: `[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.120.2)`
+1. **제목**: `[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.120.3)`
 2. **본문**: Windows 11/10 사용 중 마주치는 BSOD, 업데이트 실패, 네트워크/디스크 오류의 위험성과 무설치 자가치료 마법사의 해결 가치 소개
-3. **업데이트**: `v3.120.2` 최신 핵심 기능 (13종 무료/무키 AI 6시간 벤치마크 순환 및 통합 서킷 브레이커, 실서비스 `windows-fix-wizard.ai.studio` ↔ GitHub Content Drift·워치독 Drift 방지 및 `deploy-pages.yml` 실시간 배포 로그 모니터, 실측 텔레메트리 대시보드, 6시간 주기 무료 AI 우선 공식 Microsoft URL 자가 치유, `17 */3 * * *` 3시간 수집, 증상 선택형 4단계 진단 마법사 및 Pre-Flight AST+자동 롤백 래퍼)
+3. **업데이트**: `v3.120.3` 최신 핵심 기능 (13종 무료/무키 AI 6시간 벤치마크 순환 및 키리스 Top-Up 교대·통합 서킷 브레이커, 실서비스 `windows-fix-wizard.ai.studio` ↔ GitHub Content Drift·워치독 Drift 방지 및 `deploy-pages.yml` 실시간 배포 로그 모니터, 실측 텔레메트리 대시보드, 6시간 주기 무료 AI 우선 공식 Microsoft URL 자가 치유, `17 */3 * * *` 11개 전체 카테고리 수집, 증상 선택형 4단계 진단 마법사 및 Pre-Flight AST+자동 롤백 래퍼)
 4. **앱 그림**: 4단계 진단 마법사, Pre-Flight 안전 검증, PowerShell 샌드박스 UI 목업
 5. **다운로드**: 실서비스 웹 앱(`https://windows-fix-wizard.ai.studio/`), GitHub Pages 미러, GitHub 공식 저장소, 바탕화면 바로가기 안내
-6. **버전정보**: 소프트웨어 버전(`v3.120.2`), 릴리즈 일자(`2026-12-01 KST`), 라이선스(`MIT`), 기술 스택, 데이터셋 규모(`169+ 공인 DB + 3시간 주기 GitOps 자율 수집`)
+6. **버전정보**: 소프트웨어 버전(`v3.120.3`), 릴리즈 일자(`2026-12-01 KST`), 라이선스(`MIT`), 기술 스택, 데이터셋 규모(`169+ 공인 DB + 3시간 주기 GitOps 자율 수집`)
 7. **시스템 요구 사항**: 지원 OS (`Windows 11 · Windows 10`), 브라우저, Web Speech API 음성 인식, PowerShell 관리자 권한
 8. **제작자 및 공식 채널 안내**: 개발자 `AhBiYout` (`@AhBiYout-all`), 공식 블로그 `AhBiYout Vibe`, GitHub 저장소, 공식 협력 네트워크 `CISNet`, 문의 이메일
-9. **전체 업데이트**: `v3.0.0`부터 `v3.120.2`까지의 주요 **기능 개선(Feature Improvements)** 히스토리
+9. **전체 업데이트**: `v3.0.0`부터 `v3.120.3`까지의 주요 **기능 개선(Feature Improvements)** 히스토리
 10. **추천 태그**: 한글 및 영문 혼합 20개, 200자 이내 규격 태그 (`129자`)
 
 ---

@@ -250,7 +250,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.120.2';
+  return '3.120.3';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1914,7 +1914,8 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
     : ['Windows 11', 'Windows 10'];
   const allCategories = [
     '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱',
-    '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽'
+    '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽',
+    '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
   ];
   const activePool: string[] = Array.isArray(collectorOpts.preferredTopics) && collectorOpts.preferredTopics.length > 0
     ? collectorOpts.preferredTopics.filter((c: string) => allCategories.includes(c))
@@ -1971,7 +1972,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
       ? categoryPool[new Date().getUTCHours() % categoryPool.length]
       : sortedCategories[0]);
 
-  const maxPasses = Math.max(4, Math.min(6, targetBatchSize + 2));
+  const maxPasses = Math.max(5, Math.min(8, targetBatchSize + 3));
   const passCategories = isPinnedCategory
     ? Array.from({ length: maxPasses }, () => primaryCategory)
     : Array.from({ length: maxPasses }, (_, idx) => sortedCategories[idx % sortedCategories.length] || primaryCategory);
@@ -1983,6 +1984,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   let lastModelUsed = '';
   let lastCategoryUsed = primaryCategory;
   let lastFailureReason = '';
+  let lastWinningKeylessProvider: ProviderId | null = null;
 
   const syncRegistry = loadAiModelRegistry();
   const modelsToTry = getHealthyGeminiCandidates(collectorOpts.modelPreference, syncRegistry);
@@ -2053,17 +2055,31 @@ IMPORTANT JSON FORMATTING RULES:
     let providerUsed: ProviderId | null = null;
     const latestRegistry = loadAiModelRegistry();
 
+    const getRotatedKeylessSyncList = (orderSource: ProviderId[] | undefined) => {
+      const base = (orderSource || KEYLESS_PROVIDER_IDS).filter(
+        (p): p is Exclude<ProviderId, 'gemini'> => p !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(p)
+      );
+      if (lastWinningKeylessProvider && lastWinningKeylessProvider !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(lastWinningKeylessProvider) && base.includes(lastWinningKeylessProvider)) {
+        return [...base.filter((p) => p !== lastWinningKeylessProvider), lastWinningKeylessProvider];
+      }
+      return base;
+    };
+
     // 1. Keyless-Auto primary if selected
     if (latestRegistry.routingPolicy === 'keyless-auto' && latestRegistry.keylessFallbackEnabled !== false) {
-      const keylessList = (latestRegistry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
-        (p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p)
-      );
+      const keylessList = getRotatedKeylessSyncList(latestRegistry.providerOrder);
       for (const keylessPid of keylessList) {
-        const kr = await callExternalFreeProvider(keylessPid, externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 36000 });
+        const kr = await callExternalFreeProvider(keylessPid, externalSyncPrompt, {
+          registry: latestRegistry,
+          maxTokens: 4096,
+          timeoutMs: 36000,
+          maxCooldownWaitMs: 35000
+        });
         if (kr?.text) {
           rawText = kr.text;
           modelUsed = kr.modelUsed;
           providerUsed = keylessPid;
+          lastWinningKeylessProvider = keylessPid;
           recordRegistryUsage(kr.provider, kr.modelUsed, false);
           break;
         }
@@ -2153,12 +2169,18 @@ IMPORTANT JSON FORMATTING RULES:
     if (!rawText) {
       let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 4096 });
       if (!secResult && latestRegistry.keylessFallbackEnabled !== false) {
-        const keylessList = (latestRegistry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
-          (p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p)
-        );
+        const keylessList = getRotatedKeylessSyncList(latestRegistry.providerOrder);
         for (const keylessPid of keylessList) {
-          secResult = await callExternalFreeProvider(keylessPid, externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 36000 });
-          if (secResult) break;
+          secResult = await callExternalFreeProvider(keylessPid, externalSyncPrompt, {
+            registry: latestRegistry,
+            maxTokens: 4096,
+            timeoutMs: 36000,
+            maxCooldownWaitMs: 35000
+          });
+          if (secResult) {
+            lastWinningKeylessProvider = keylessPid;
+            break;
+          }
         }
         if (!secResult) {
           const customRes = await callCustomKeylessEndpoints(externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 30000 });
@@ -11168,7 +11190,8 @@ jobs:
   // 5-1. GitHub Auto-Collection Advanced Options Helpers & Endpoints
   const ALL_COLLECTOR_TOPICS = [
     '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱',
-    '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽'
+    '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽',
+    '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
   ];
 
   const getCollectorOptionsPath = () => path.join(DATA_DIR, 'github-collector-options.json');
@@ -11315,6 +11338,9 @@ on:
           - '보안/백신'
           - '오디오/사운드'
           - '디스플레이/그래픽'
+          - '하드웨어/드라이버'
+          - '성능/프리징'
+          - '파일 시스템/저장소'
       batch_size:
         description: 'Number of fixes to collect (1-10)'
         required: false

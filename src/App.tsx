@@ -692,7 +692,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.120.2";
+const APP_VERSION = "3.120.3";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1010,7 +1010,10 @@ const ALL_COLLECTOR_TOPICS: string[] = [
   '정품인증',
   '보안/백신',
   '오디오/사운드',
-  '디스플레이/그래픽'
+  '디스플레이/그래픽',
+  '하드웨어/드라이버',
+  '성능/프리징',
+  '파일 시스템/저장소'
 ];
 
 const COLLECTOR_WINDOWS_TARGETS: string[] = [

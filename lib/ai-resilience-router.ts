@@ -230,7 +230,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.120.2',
+  version: '3.120.3',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -813,7 +813,7 @@ export function loadAiModelRegistry(): AiModelRegistry {
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.120.2',
+        version: '3.120.3',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -1176,7 +1176,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -1200,7 +1200,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -1231,7 +1231,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -1291,7 +1291,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -1315,7 +1315,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -1339,7 +1339,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -1367,7 +1367,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3'
           }
         });
         if (cohereResp.ok) {
@@ -1398,7 +1398,7 @@ export async function discoverLiveModels(options?: {
     try {
       const mResp = await fetch(candidateModelsUrl, {
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.2' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.120.3' }
       });
       if (mResp.ok) {
         const json: any = await mResp.json().catch(() => null);
@@ -1665,10 +1665,12 @@ export async function callExternalFreeProvider(
     registry?: AiModelRegistry;
     bypassEnabledCheck?: boolean;
     preferredModel?: string;
+    maxCooldownWaitMs?: number;
   }
 ): Promise<{ text: string; modelUsed: string; keyUsed: string; provider: ProviderId } | null> {
   const registry = options?.registry || loadAiModelRegistry();
   const timeoutMs = Math.min(Math.max(Number(options?.timeoutMs) || 18000, 6000), 45000);
+  const maxCooldownWaitMs = Math.min(Math.max(Number(options?.maxCooldownWaitMs ?? 18000), 0), 65000);
   const creds = resolveProviderCredentials(provider, {
     customKey: options?.customKey,
     cloudflareAccountId: options?.cloudflareAccountId
@@ -1982,9 +1984,6 @@ export async function callExternalFreeProvider(
     if (!options?.bypassEnabledCheck && registry.keylessFallbackEnabled === false) {
       return null;
     }
-    if (Date.now() < ovhCooldownUntil) {
-      return null;
-    }
     const sanitizedPrompt = sanitizePromptForKeylessEndpoint(promptText);
     const rawModels = registry.ovhModels?.length
       ? registry.ovhModels
@@ -1993,49 +1992,65 @@ export async function callExternalFreeProvider(
     const ovhTimeoutMs = Math.min(Math.max(Number(options?.timeoutMs) || 26000, 10000), 40000);
 
     for (const model of models.slice(0, 3)) {
-      try {
-        const resp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', {
-          method: 'POST',
-          signal: AbortSignal.timeout(ovhTimeoutMs),
-          headers: {
-            'Content-Type': 'application/json',
-            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.2'
-          },
-          body: JSON.stringify({
-            model,
-            messages: [{ role: 'user', content: sanitizedPrompt }],
-            temperature: 0.3,
-            ...(options?.maxTokens ? { max_tokens: options.maxTokens } : {})
-          })
-        });
-        if (resp.ok) {
-          ovhCooldownUntil = 0;
-          ovhCooldownMessage = '';
-          const contentType = (resp.headers.get('content-type') || '').toLowerCase();
-          const rawBody = await resp.text();
-          const text = parseNonHtmlCompletionBody(rawBody, contentType);
-          if (text.trim()) {
-            return {
-              text,
-              modelUsed: `OVHcloud (${model}) [Keyless]`,
-              keyUsed: 'KEYLESS_NO_AUTH',
-              provider: 'ovh'
-            };
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const remainingOvhMs = ovhCooldownUntil - Date.now();
+        if (remainingOvhMs > 0) {
+          if (remainingOvhMs <= maxCooldownWaitMs && attempt === 0) {
+            await new Promise((r) => setTimeout(r, remainingOvhMs + 500));
+          } else {
+            return null;
           }
-        } else if (resp.status === 429) {
-          const headerRetry = parseInt(resp.headers.get('retry-after') || '', 10);
-          const waitSec = Math.min(Math.max(Number.isFinite(headerRetry) ? headerRetry : 45, 5), 90);
-          ovhCooldownUntil = Date.now() + waitSec * 1000;
-          ovhCooldownMessage = `OVHcloud Anonymous limit (${waitSec}s cooldown)`;
-          break;
-        } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, `ovh:${model}`, 'ovh', 404, 'OVHcloud HTTP 404', 6);
-        } else {
-          break;
         }
-      } catch (err: any) {
-        ovhCooldownMessage = err?.message || 'OVHcloud request timeout';
-        break;
+        try {
+          const resp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', {
+            method: 'POST',
+            signal: AbortSignal.timeout(ovhTimeoutMs),
+            headers: {
+              'Content-Type': 'application/json',
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.3'
+            },
+            body: JSON.stringify({
+              model,
+              messages: [{ role: 'user', content: sanitizedPrompt }],
+              temperature: 0.3,
+              ...(options?.maxTokens ? { max_tokens: options.maxTokens } : {})
+            })
+          });
+          if (resp.ok) {
+            ovhCooldownUntil = 0;
+            ovhCooldownMessage = '';
+            const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+            const rawBody = await resp.text();
+            const text = parseNonHtmlCompletionBody(rawBody, contentType);
+            if (text.trim()) {
+              return {
+                text,
+                modelUsed: `OVHcloud (${model}) [Keyless]`,
+                keyUsed: 'KEYLESS_NO_AUTH',
+                provider: 'ovh'
+              };
+            }
+            break;
+          } else if (resp.status === 429) {
+            const headerRetry = parseInt(resp.headers.get('retry-after') || '', 10);
+            const waitSec = Math.min(Math.max(Number.isFinite(headerRetry) ? headerRetry : 30, 5), 90);
+            ovhCooldownUntil = Date.now() + waitSec * 1000;
+            ovhCooldownMessage = `OVHcloud Anonymous limit (${waitSec}s cooldown)`;
+            if (waitSec * 1000 <= maxCooldownWaitMs && attempt === 0) {
+              await new Promise((r) => setTimeout(r, (waitSec + 1) * 1000));
+              continue;
+            }
+            return null;
+          } else if (resp.status === 404) {
+            tripCircuitBreaker(registry, `ovh:${model}`, 'ovh', 404, 'OVHcloud HTTP 404', 6);
+            break;
+          } else {
+            return null;
+          }
+        } catch (err: any) {
+          ovhCooldownMessage = err?.message || 'OVHcloud request timeout';
+          return null;
+        }
       }
     }
   }
@@ -2055,7 +2070,7 @@ export async function callExternalFreeProvider(
       for (let attempt = 0; attempt < 2; attempt++) {
         const remainingCooldownMs = pollinationsCooldownUntil - Date.now();
         if (remainingCooldownMs > 0) {
-          if (remainingCooldownMs <= 18000 && attempt === 0) {
+          if (remainingCooldownMs <= maxCooldownWaitMs && attempt === 0) {
             await new Promise((r) => setTimeout(r, remainingCooldownMs + 500));
           } else {
             break;
@@ -2067,7 +2082,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.2'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.3'
             },
             body: JSON.stringify({
               model,
@@ -2102,7 +2117,7 @@ export async function callExternalFreeProvider(
             );
             pollinationsCooldownUntil = Date.now() + waitSec * 1000;
             pollinationsCooldownMessage = `Pollinations FREE_LIMIT (${waitSec}s cooldown)`;
-            if (waitSec <= 18 && attempt === 0) {
+            if (waitSec * 1000 <= maxCooldownWaitMs && attempt === 0) {
               await new Promise((r) => setTimeout(r, (waitSec + 1) * 1000));
               continue;
             }
@@ -2200,7 +2215,7 @@ export async function callCustomKeylessEndpoints(
           signal: AbortSignal.timeout(timeoutMs),
           headers: {
             'Content-Type': 'application/json',
-            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.2'
+            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.120.3'
           },
           body: JSON.stringify({
             model,
@@ -2264,7 +2279,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.120.2'
+        'User-Agent': 'WindowsFixWizard-Probe/3.120.3'
       },
       body: JSON.stringify({
         model,
@@ -2450,11 +2465,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.120.2' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.120.3' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.120.2' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.120.3' },
           extraBody: { private: true }
         }
       };

@@ -12,7 +12,10 @@
     "정품인증",
     "보안/백신",
     "오디오/사운드",
-    "디스플레이/그래픽"
+    "디스플레이/그래픽",
+    "하드웨어/드라이버",
+    "성능/프리징",
+    "파일 시스템/저장소"
   ],
   "targetWindowsVersions": [
     "Windows 11",
@@ -22,5 +25,5 @@
   "dedupStrictness": "strict",
   "autoDeployPages": true,
   "autoIntegrateSeed": true,
-  "updatedAt": "2026-11-29T00:38:00.000Z"
+  "updatedAt": "2026-12-01T10:35:00.000Z"
 }

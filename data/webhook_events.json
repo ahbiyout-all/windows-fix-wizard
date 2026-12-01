@@ -1,5 +1,38 @@
 [
   {
+    "id": "wh-1796121460348-b68o5",
+    "eventType": "signature-rejected",
+    "source": "curl/7.88.1",
+    "status": "error",
+    "signatureValid": false,
+    "authMode": "hmac-sha256",
+    "httpStatus": 401,
+    "summary": "Unauthorized: Invalid webhook HMAC-SHA256 signature",
+    "timestamp": "2026-12-01T19:37:40.348+09:00"
+  },
+  {
+    "id": "wh-1796121455665-d8ycu",
+    "eventType": "signature-rejected",
+    "source": "curl/7.88.1",
+    "status": "error",
+    "signatureValid": false,
+    "authMode": "cron-secret",
+    "httpStatus": 401,
+    "summary": "Unauthorized: Invalid or missing secret header 'x-cron-secret'",
+    "timestamp": "2026-12-01T19:37:35.665+09:00"
+  },
+  {
+    "id": "wh-1796121455591-z7qjw",
+    "eventType": "signature-rejected",
+    "source": "curl/7.88.1",
+    "status": "error",
+    "signatureValid": false,
+    "authMode": "cron-secret",
+    "httpStatus": 401,
+    "summary": "Unauthorized: Invalid or missing secret header 'x-cron-secret'",
+    "timestamp": "2026-12-01T19:37:35.591+09:00"
+  },
+  {
     "id": "wh-1796119132028-kwng5",
     "eventType": "signature-rejected",
     "source": "curl/7.88.1",

@@ -19,7 +19,7 @@ import {
   classifyAiError,
   tripCircuitBreaker,
   discoverLiveModels,
-  discoverAndRotateModels,
+  benchmarkAndRotateModels,
   callExternalFreeProvider,
   callCustomKeylessEndpoints,
   buildExternalFallbackPrompt,
@@ -108,23 +108,22 @@ async function runCollector() {
   }
 
   // Periodic 6-Hour Keyless Model Auto-Discovery & Korean JSON Benchmark Rotation
+  // Refresh lightweight model catalogs (GET-only, 0 completion quota) before collection,
+  // and defer completion benchmark probes until AFTER issue collection so fresh keyless burst
+  // capacity is reserved for generating the full batchSize first.
   const intervalHours = registry.rotationIntervalHours || 6;
   const lastRotMs = registry.lastRotationAt ? new Date(registry.lastRotationAt).getTime() : 0;
   const isRotationDue = !lastRotMs || isNaN(lastRotMs) || (Date.now() - lastRotMs) >= intervalHours * 0.9 * 3600 * 1000;
-  if (registry.autoRotateEnabled !== false && isRotationDue) {
+  const shouldRunRotationBenchmark = registry.autoRotateEnabled !== false && isRotationDue;
+  if (shouldRunRotationBenchmark) {
     try {
-      console.log(`🔄 [6h Auto-Rotation] Running live keyless model collection + Korean JSON benchmark rotation...`);
-      const rotRes = await discoverAndRotateModels({
-        geminiApiKey: hasGeminiKey ? apiKey : undefined,
-        trigger: 'github-actions',
-        rotate: true
+      console.log(`🔎 [6h Auto-Discovery] Syncing live model catalogs (GET-only, preserving completion quota)...`);
+      const discRes = await discoverLiveModels({
+        geminiApiKey: hasGeminiKey ? apiKey : undefined
       });
-      registry = rotRes.discovery.registry;
-      if (rotRes.rotation) {
-        console.log(`✅ [6h Auto-Rotation] Benchmarked ${rotRes.rotation.benchmarkedCount} models. Top keyless: ${rotRes.rotation.topKeylessProvider}:${rotRes.rotation.topKeylessModel || 'auto'}`);
-      }
-    } catch (rotErr: any) {
-      console.warn(`⚠️ [6h Auto-Rotation] Skipped due to transient error: ${rotErr?.message || rotErr}`);
+      registry = discRes.registry;
+    } catch (discErr: any) {
+      console.warn(`⚠️ [6h Auto-Discovery] Skipped due to transient error: ${discErr?.message || discErr}`);
     }
   }
 
@@ -307,8 +306,8 @@ function generateDefaultPowerShellScript(code: string = '', category: string = '
       .join(', ');
     const conciseCodesList = Array.from(
       new Set([
-        ...categoryCodes,
-        ...allUniqueCodesDisplay.slice(-70),
+        ...categoryCodes.slice(-30),
+        ...allUniqueCodesDisplay.slice(-35),
         ...rejectedCodesThisRun,
         ...newIssues.map((i) => i.code)
       ])
@@ -357,7 +356,10 @@ JSON Schema:
 ]`;
   };
 
-  const runAiGenerationOnce = async (promptText: string): Promise<{ text: string; model: string; provider: ProviderId } | null> => {
+  const runAiGenerationOnce = async (
+    promptText: string,
+    preferAlternateAfter?: ProviderId | null
+  ): Promise<{ text: string; model: string; provider: ProviderId } | null> => {
     let textOut = '';
     let modelOut = '';
     let providerOut: ProviderId = 'gemini';
@@ -414,12 +416,24 @@ JSON Schema:
 
     const externalPrompt = buildExternalFallbackPrompt(promptText, { responseMimeType: 'application/json' });
     const orderList = (registry.providerOrder || ['groq', 'mistral', 'nvidia', 'cohere', 'openrouter', 'cloudflare', 'huggingface', 'cerebras', 'deepinfra', 'pollinations', 'ovh', 'duckai']);
+    const getRotatedKeylessList = () => {
+      const base = orderList.filter((p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p as Exclude<ProviderId, 'gemini'>));
+      if (preferAlternateAfter && preferAlternateAfter !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(preferAlternateAfter) && base.includes(preferAlternateAfter)) {
+        return [...base.filter((p) => p !== preferAlternateAfter), preferAlternateAfter];
+      }
+      return base;
+    };
 
     if (registry.routingPolicy === 'keyless-auto' && registry.keylessFallbackEnabled !== false) {
-      const keylessPrimary = orderList.filter((p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p));
+      const keylessPrimary = getRotatedKeylessList();
       for (const keylessPid of keylessPrimary) {
         console.log(`🔄 [Keyless-Auto] Attempting primary keyless model via ${keylessPid.toUpperCase()}...`);
-        const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, { registry, maxTokens: 4096, timeoutMs: 36000 });
+        const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, {
+          registry,
+          maxTokens: 4096,
+          timeoutMs: 36000,
+          maxCooldownWaitMs: 48000
+        });
         if (keylessRes && keylessRes.text) {
           textOut = keylessRes.text;
           modelOut = keylessRes.modelUsed;
@@ -470,10 +484,15 @@ JSON Schema:
       }
 
       if (!textOut && registry.keylessFallbackEnabled !== false) {
-        const keylessProviders = orderList.filter((p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p));
+        const keylessProviders = getRotatedKeylessList();
         for (const keylessPid of keylessProviders) {
           console.log(`🔄 Attempting last-resort keyless failover via ${keylessPid.toUpperCase()}...`);
-          const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, { registry, maxTokens: 4096, timeoutMs: 36000 });
+          const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, {
+            registry,
+            maxTokens: 4096,
+            timeoutMs: 36000,
+            maxCooldownWaitMs: 48000
+          });
           if (keylessRes && keylessRes.text) {
             textOut = keylessRes.text;
             modelOut = keylessRes.modelUsed;
@@ -497,7 +516,7 @@ JSON Schema:
   };
 
   // Multi-pass top-up loop: keep collecting across underrepresented categories until newIssues.length === batchSize
-  const maxAttempts = Math.max(4, Math.min(6, batchSize + 2));
+  const maxAttempts = Math.max(5, Math.min(8, batchSize + 3));
   const rotationPool = isPinnedCategory
     ? Array.from({ length: maxAttempts }, () => targetCategory)
     : Array.from({ length: maxAttempts }, (_, idx) =>
@@ -515,11 +534,14 @@ JSON Schema:
 
     const attemptCategory = rotationPool[attemptIdx];
     if (attemptIdx > 0) {
+      if (lastWinningProvider && lastWinningProvider !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(lastWinningProvider)) {
+        await new Promise((r) => setTimeout(r, 2500));
+      }
       console.log(`\n🔁 Top-Up Pass #${attemptIdx + 1}: collecting remaining ${remainingNeeded} issue(s) in [${attemptCategory}] (collected so far: ${newIssues.length}/${batchSize})...`);
     }
 
     const promptForAttempt = buildCategoryPrompt(attemptCategory, attemptIdx + 1, remainingNeeded);
-    const aiResult = await runAiGenerationOnce(promptForAttempt);
+    const aiResult = await runAiGenerationOnce(promptForAttempt, lastWinningProvider);
     if (!aiResult) {
       continue;
     }
@@ -685,6 +707,21 @@ JSON Schema:
       );
     } catch (linkErr: any) {
       console.warn(`⚠️ [6h Link Auto-Repair] Pass skipped due to error: ${linkErr?.message || linkErr}`);
+    }
+  }
+
+  // Run 6h benchmark rotation AFTER issue & link collection so probes never starve collection quota
+  if (shouldRunRotationBenchmark) {
+    try {
+      console.log(`\n🔄 [6h Auto-Rotation] Running post-collection Korean JSON benchmark rotation...`);
+      const rotRes = await benchmarkAndRotateModels({
+        trigger: 'github-actions',
+        registry
+      });
+      registry = rotRes.registry;
+      console.log(`✅ [6h Auto-Rotation] Benchmarked ${rotRes.benchmarkedCount} models. Top keyless: ${rotRes.topKeylessProvider}:${rotRes.topKeylessModel || 'auto'}`);
+    } catch (rotErr: any) {
+      console.warn(`⚠️ [6h Auto-Rotation] Skipped due to transient error: ${rotErr?.message || rotErr}`);
     }
   }
 
