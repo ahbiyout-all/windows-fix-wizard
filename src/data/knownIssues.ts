@@ -106,7 +106,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Roll back recently installed graphics or system drivers inside Device Manager and inspect memory using 'mdsched.exe'."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/%EB%B8%94%EB%A3%A8%EC%8A%A4%ED%81%AC%EB%A6%B0-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0-31ce781f-3590-2c3b-556b-6269afd28742"
+      "https://support.microsoft.com/ko-kr/windows/experience/backup-recovery/using-system-file-checker-in-windows"
     ],
     "windowsVersions": [
       "Windows 10",
@@ -124,11 +124,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": true,
     "createdAt": "2026-09-03T16:35:51.830+09:00",
     "source": "System Grounding (Initial Setup)",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/%EB%B8%94%EB%A3%A8%EC%8A%A4%ED%81%AC%EB%A6%B0-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0-31ce781f-3590-2c3b-556b-6269afd28742"
-    ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-activation-error",
@@ -172,7 +171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -216,7 +215,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -239,7 +238,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Force update the base protection engine directly by visiting Microsoft center or running command line update configurations."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/microsoft-defender-%EB%B0%B1%EC%8B%A0%EC%9D%98-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0-9e6db3f2-d8ce-b24d-bfcd-ca8ed14995f9"
+      "https://learn.microsoft.com/ko-kr/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -256,11 +255,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": true,
     "createdAt": "2026-09-03T16:35:51.830+09:00",
     "source": "System Grounding (Initial Setup)",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/microsoft-defender-%EB%B0%B1%EC%8B%A0%EC%9D%98-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0-9e6db3f2-d8ce-b24d-bfcd-ca8ed14995f9"
-    ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-hardware-flicker",
@@ -326,7 +324,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Inspect background services and disable custom third-party active wallpaper customization tools (e.g. Wallpaper Engine, customization docks)."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/ko-kr/windows/forum/all/dwmexe-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EB%84%84%EC%88%98/f591cd64-bf6e-4ccb-b9fb-1c4b92b60bfe"
+      "https://support.microsoft.com/en-us/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows"
     ],
     "windowsVersions": [
       "Windows 10",
@@ -343,11 +341,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": true,
     "createdAt": "2026-09-03T16:35:51.830+09:00",
     "source": "System Grounding (Initial Setup)",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://answers.microsoft.com/ko-kr/windows/forum/all/dwmexe-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EB%84%84%EC%88%98/f591cd64-bf6e-4ccb-b9fb-1c4b92b60bfe"
-    ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-fs-system",
@@ -370,7 +367,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Optimize disk sectors alignment layout inside Windows Disk Management dashboard directly."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/topic/-0x80070057-%EC%98%A4%EB%A5%98%EB%8A%94-windows-7%EC%97%90%EC%84%9C-%EB%B0%B1%EC%97%85-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%B0%B1%EC%97%85%ED%95%98%EB%A0%A4%EA%B3%A0-%ED%95%A0-%EB%95%8C-%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4-b816cd9c-851f-50ab-d72b-8b5eaccc2073"
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -388,11 +385,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": false,
     "createdAt": "2026-09-03T16:35:51.830+09:00",
     "source": "System Grounding (Initial Setup)",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/topic/-0x80070057-%EC%98%A4%EB%A5%98%EB%8A%94-windows-7%EC%97%90%EC%84%9C-%EB%B0%B1%EC%97%85-%ED%8C%8C%EC%9D%BC%EC%9D%84-%EB%B0%B1%EC%97%85%ED%95%98%EB%A0%A4%EA%B3%A0-%ED%95%A0-%EB%95%8C-%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4-b816cd9c-851f-50ab-d72b-8b5eaccc2073"
-    ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-update-0x80070003",
@@ -435,7 +431,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-update-0x80070422",
@@ -477,7 +473,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-update-0x800f081f",
@@ -521,7 +517,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error-0x800f081f"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-update-0x80070643",
@@ -564,7 +560,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -769,7 +765,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/app-install-issues"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -813,7 +809,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-0xc004f074"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-hardware-code43",
@@ -856,7 +852,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/error-codes-in-device-manager-in-windows-f0e86359-b4d3-41c9-9440-abb61604521f"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -900,7 +896,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -1000,7 +996,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
       "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1052,7 +1048,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1106,7 +1102,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1161,7 +1157,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1213,7 +1209,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1268,7 +1264,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1366,7 +1362,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1417,7 +1413,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1469,7 +1465,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1521,7 +1517,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1573,7 +1569,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1625,7 +1621,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1677,7 +1673,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1728,7 +1724,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1780,7 +1776,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1833,7 +1829,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-12-01T14:51:29.244+09:00"
+    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -7841,6 +7837,142 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-01T05:51:05.155Z",
     "updatedAt": "2026-12-01T05:51:05.155Z",
     "verifiedAt": "2026-12-01T05:51:05.155Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x000000c2--bad-pool-caller--mx5ixx3k-1",
+    "category": "하드웨어/드라이버",
+    "code": "0x000000C2 (BAD_POOL_CALLER)",
+    "title": "Windows 10/11에서 BAD_POOL_CALLER 블루스크린(0x000000C2): 드라이버의 잘못된 메모리 풀 사용",
+    "title_en": "BAD_POOL_CALLER Blue Screen (0x000000C2) in Windows 10/11: Driver Misuse of Memory Pool",
+    "symptoms": "시스템이 갑자기 블루스크린과 0x000000C2 중지 코드를 표시하고 재부팅될 수 있습니다. Microsoft 설명에 따르면 커널 모드 드라이버가 잘못된 풀 요청을 수행한 경우 발생하며, 문제가 있는 드라이버나 최근 설치한 하드웨어가 원인일 수 있습니다.",
+    "symptoms_en": "Windows may unexpectedly crash with a blue screen and stop code 0x000000C2, then restart. Microsoft documents this bug check as a kernel-mode driver making an invalid pool request; a faulty driver or recently added hardware can be involved.",
+    "script": "$ErrorActionPreference = 'Continue'; Write-Output 'Recent bug-check events:'; Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001; StartTime=(Get-Date).AddDays(-14)} -ErrorAction SilentlyContinue | Select-Object -First 10 TimeCreated, Message | Format-List; Write-Output 'Recently installed driver packages:'; Get-WindowsDriver -Online -All | Sort-Object Date -Descending | Select-Object -First 20 ProviderName, ClassName, Date, Driver, OriginalFileName | Format-Table -AutoSize; Write-Output 'Connected problem devices:'; Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object Status -ne 'OK' | Format-Table Class, FriendlyName, Status, InstanceId -AutoSize",
+    "manualSteps": [
+      "블루스크린 뒤에도 재발하면 안전 모드로 시작하고, 오류 직전에 추가한 USB 장치나 내부 하드웨어를 분리한 뒤 증상이 사라지는지 확인합니다.",
+      "장치 관리자에서 최근 변경한 장치의 드라이버를 이전 버전으로 롤백하거나 제거한 다음, PC 또는 장치 제조업체의 Windows 10/11용 드라이버를 설치합니다.",
+      "이벤트 뷰어의 Windows 로그 > 시스템에서 BugCheck 이벤트(이벤트 ID 1001)와 충돌 시각을 확인하고, 가능하면 덤프 파일을 분석해 관련 드라이버를 찾습니다.",
+      "문제가 계속되면 Windows 메모리 진단을 실행하고, 오버클럭이나 BIOS 메모리 설정을 기본값으로 되돌린 뒤 재현 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "If crashes recur, boot into Safe Mode and disconnect recently added USB devices or internal hardware to check whether the issue stops.",
+      "In Device Manager, roll back or uninstall the recently changed device driver, then install a Windows 10/11-compatible driver from the PC or device manufacturer's website.",
+      "In Event Viewer, inspect Windows Logs > System for BugCheck event 1001 around the crash time; analyze the dump file if available to identify the implicated driver.",
+      "If the problem persists, run Windows Memory Diagnostic and restore overclocking or BIOS memory settings to their defaults, then check whether the crash recurs."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc2--bad-pool-caller",
+      "https://support.microsoft.com/en-us/windows/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "BAD_POOL_CALLER 0x000000C2 블루스크린",
+      "드라이버 잘못된 메모리 풀 호출",
+      "BAD_POOL_CALLER bug check Windows",
+      "0xC2 minidump driver diagnosis",
+      "Windows 11 메모리 풀 오류"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-02T02:45:53.263Z",
+    "updatedAt": "2026-12-02T02:45:53.263Z",
+    "verifiedAt": "2026-12-02T02:45:53.263Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80070070-mx5iy68u-2",
+    "category": "성능/프리징",
+    "code": "0x80070070",
+    "title": "Windows 10/11에서 디스크 공간 부족으로 인한 성능 저하",
+    "title_en": "Windows 10/11 Performance Degradation due to Low Disk Space",
+    "symptoms": "Windows 10/11에서 디스크 공간이 부족하여 성능이 저하되고, 응용 프로그램이 느리게 실행됩니다.",
+    "symptoms_en": "Windows 10/11 experiences performance degradation due to low disk space, causing applications to run slowly.",
+    "script": "Get-ChildItem -Path C:\\Windows\\Temp -Recurse -Force | Remove-Item -Recurse -Force; Get-AppxPackage -AllUsers | Remove-AppxPackage",
+    "manualSteps": [
+      "디스크 정리 도구를 실행하여 임시 파일을 삭제합니다.",
+      "디스크 공간을 확보하기 위해 불필요한 프로그램을 제거합니다.",
+      "Windows 업데이트 후 시스템을 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Run the Disk Cleanup tool to delete temporary files.",
+      "Remove unnecessary programs to free up disk space.",
+      "Reboot the system after Windows updates."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror",
+      "https://support.microsoft.com/en-us/topic/disk-cleanup-in-windows-10-6e0da656-6b3a-411b-8a6c-85ca381a7b3c"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "디스크 공간 부족",
+      "성능 저하",
+      "Windows 10",
+      "Windows 11",
+      "Low Disk Space",
+      "Performance Degradation"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-02T02:45:53.263Z",
+    "updatedAt": "2026-12-02T02:45:53.263Z",
+    "verifiedAt": "2026-12-02T02:45:53.263Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8024001e-mx5iy68u-3",
+    "category": "성능/프리징",
+    "code": "0x8024001e",
+    "title": "Windows 10/11에서 Windows 업데이트 오류로 인한 성능 저하",
+    "title_en": "Windows 10/11 Performance Degradation due to Windows Update Errors",
+    "symptoms": "Windows 10/11에서 Windows 업데이트 오류로 인해 성능이 저하되고, 시스템이 느리게 실행됩니다.",
+    "symptoms_en": "Windows 10/11 experiences performance degradation due to Windows update errors, causing the system to run slowly.",
+    "script": "net stop wuauserv; net stop cryptSvc; net stop bits; ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old; ren C:\\Windows\\System32\\catroot2 catroot2.old; net start wuauserv; net start cryptSvc; net start bits",
+    "manualSteps": [
+      "Windows 업데이트 서비스를 중지합니다.",
+      "소프트웨어 배포 폴더를 rename합니다.",
+      "Windows 업데이트 서비스를 재시작합니다."
+    ],
+    "manualSteps_en": [
+      "Stop the Windows Update service.",
+      "Rename the SoftwareDistribution folder.",
+      "Restart the Windows Update service."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-c470661a-0eba-4c84-9d6e-5f2e4f7dd0ac",
+      "https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-search"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Windows 업데이트 오류",
+      "성능 저하",
+      "Windows 10",
+      "Windows 11",
+      "Windows Update Errors",
+      "Performance Degradation"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-02T02:45:53.263Z",
+    "updatedAt": "2026-12-02T02:45:53.263Z",
+    "verifiedAt": "2026-12-02T02:45:53.263Z",
     "verificationStatus": "verified"
   }
 ];

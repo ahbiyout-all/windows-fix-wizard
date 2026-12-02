@@ -1,15 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-01T05:51:05.155Z",
-  "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 169,
+  "lastCollectedAt": "2026-12-02T02:45:53.263Z",
+  "modelUsed": "OVHcloud (Meta-Llama-3_3-70B-Instruct) [Keyless]",
+  "targetCategory": "성능/프리징",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 172,
   "newIssues": [
     {
-      "id": "gh-0xc000009a--status-insufficient-resources--mx4a4ac6-1",
-      "code": "0xC000009A (STATUS_INSUFFICIENT_RESOURCES)",
-      "title": "Windows 10/11 그래픽 앱 실행 중 시스템 리소스 부족 오류 (0xC000009A)",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x000000c2--bad-pool-caller--mx5ixx3k-1",
+      "code": "0x000000C2 (BAD_POOL_CALLER)",
+      "title": "Windows 10/11에서 BAD_POOL_CALLER 블루스크린(0x000000C2): 드라이버의 잘못된 메모리 풀 사용",
+      "category": "하드웨어/드라이버"
+    },
+    {
+      "id": "gh-0x80070070-mx5iy68u-2",
+      "code": "0x80070070",
+      "title": "Windows 10/11에서 디스크 공간 부족으로 인한 성능 저하",
+      "category": "성능/프리징"
+    },
+    {
+      "id": "gh-0x8024001e-mx5iy68u-3",
+      "code": "0x8024001e",
+      "title": "Windows 10/11에서 Windows 업데이트 오류로 인한 성능 저하",
+      "category": "성능/프리징"
     }
   ]
 }
