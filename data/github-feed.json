@@ -1,27 +1,28 @@
 {
-  "lastCollectedAt": "2026-12-03T02:28:09.496Z",
+  "lastCollectedAt": "2026-12-03T09:15:15.479Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
+  "targetCategory": "하드웨어/드라이버",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 175,
+  "totalIssuesCount": 178,
+  "source": "watchdog-catchup",
   "newIssues": [
     {
-      "id": "gh-0x8007045d-mx6xrva7-1",
-      "code": "0x8007045D",
-      "title": "Windows 10/11에서 파일 복사·설치 중 I/O 장치 오류 0x8007045D 발생",
+      "id": "ai-cron-1796289271300-0",
+      "code": "0x80070079",
+      "title": "네트워크 드라이브 파일 복사 중 세마포 시간 초과 오류 0x80070079",
       "category": "파일 시스템/저장소"
     },
     {
-      "id": "gh-0x0000007e--system-thread-exception-not-handled--mx6xt7p0-2",
-      "code": "0x0000007E (SYSTEM_THREAD_EXCEPTION_NOT_HANDLED)",
-      "title": "Windows 10/11에서 SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (0x0000007E) 블루스크린: 드라이버 예외 확인",
-      "category": "하드웨어/드라이버"
+      "id": "ai-cron-1796289271300-1",
+      "code": "0x800701B1",
+      "title": "외장 드라이브 접근·복사 시 장치가 존재하지 않는 오류 0x800701B1",
+      "category": "파일 시스템/저장소"
     },
     {
-      "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
-      "code": "0xC0000374 (STATUS_HEAP_CORRUPTION)",
-      "title": "Windows 10/11 그래픽 앱 실행 중 힙 손상 오류 (0xC0000374) 진단",
-      "category": "디스플레이/그래픽"
+      "id": "ai-cron-1796289315440-0",
+      "code": "0xA (IRQL_NOT_LESS_OR_EQUAL)",
+      "title": "Windows 10/11의 IRQL_NOT_LESS_OR_EQUAL 블루스크린(0xA): 드라이버 또는 커널 메모리 접근 문제",
+      "category": "하드웨어/드라이버"
     }
   ]
 }
