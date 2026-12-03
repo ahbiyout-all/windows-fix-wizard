@@ -8127,5 +8127,73 @@
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070079",
+    "title": "네트워크 드라이브 파일 복사 중 세마포 시간 초과 오류 0x80070079",
+    "title_en": "Semaphore Timeout During Network Drive File Copy (0x80070079)",
+    "symptoms": "네트워크 드라이브나 SMB 공유 폴더로 대용량 파일을 복사할 때 작업이 멈추거나 실패하고, Windows에서 세마포 시간 초과 오류 0x80070079를 표시할 수 있습니다. 연결 불안정, 공유 서버 응답 지연 또는 저장 장치의 처리 지연이 원인일 수 있습니다.",
+    "symptoms_en": "Copying a large file to a network drive or SMB share may stall or fail with semaphore timeout error 0x80070079. An unstable connection, a delayed file-server response, or storage latency may contribute.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Checking the selected network path without changing files.'\n$path = Read-Host 'Enter the affected UNC path, for example \\\\server\\share'\nif (-not $path.StartsWith('\\\\')) { Write-Error 'Enter a UNC path beginning with \\\\.'; exit 1 }\ntry { Get-Item -LiteralPath $path -ErrorAction Stop | Select-Object FullName,Attributes,LastWriteTime; Get-PSDrive -PSProvider FileSystem | Select-Object Name,Root,Used,Free } catch { Write-Warning $_.Exception.Message }\nWrite-Output 'No files or settings were modified.'",
+    "manualSteps": [
+      "복사 작업을 취소하고 원본 파일이 로컬에서 정상적으로 열리는지 확인합니다.",
+      "공유 폴더 연결을 다시 설정하고, 가능하면 유선 네트워크로 연결한 뒤 대상 공유 폴더에 여유 공간이 있는지 확인합니다.",
+      "작은 파일 하나를 복사해 연결을 확인한 다음, 문제가 지속되면 파일을 더 작은 단위로 나누어 복사합니다.",
+      "서버 관리자는 SMB 서버와 클라이언트의 연결 상태 및 저장 장치 응답 지연을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Cancel the copy and confirm that the source file opens correctly from its local location.",
+      "Reconnect to the share, use a wired connection if available, and check that the destination has free space.",
+      "Test with a small file; if the problem persists, copy the data in smaller batches.",
+      "Have the server administrator check the SMB connection and storage response latency."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-smb",
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/troubleshooting-smb"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-03T18:14:31.293+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796289271300-0"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x800701B1",
+    "title": "외장 드라이브 접근·복사 시 장치가 존재하지 않는 오류 0x800701B1",
+    "title_en": "A Device Which Does Not Exist Was Specified (0x800701B1)",
+    "symptoms": "USB 외장 드라이브나 다른 저장 장치에서 파일을 복사하거나 열 때 작업이 실패하고, 장치가 존재하지 않는다는 메시지와 오류 0x800701B1이 나타날 수 있습니다. 케이블·포트 연결 불량, 전원 부족 또는 장치 연결 끊김이 관련될 수 있습니다.",
+    "symptoms_en": "Opening or copying files from a USB external drive or other storage device may fail with error 0x800701B1, stating that a device that does not exist was specified. A faulty cable or port, insufficient power, or a device disconnect may be involved.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Read-only storage-device inventory; no disks will be changed.'\nGet-CimInstance Win32_DiskDrive | Select-Object Model,InterfaceType,Status,Size,PNPDeviceID\nGet-Disk | Select-Object Number,FriendlyName,OperationalStatus,HealthStatus,BusType,IsOffline,IsReadOnly\nWrite-Output 'If a disk is missing or reports errors, reconnect it and check its cable and power. This script does not initialize, format, or repair disks.'",
+    "manualSteps": [
+      "반복해서 연결을 끊었다 붙이기 전에 가능한 경우 중요한 파일을 다른 정상 드라이브로 복사합니다.",
+      "외장 드라이브를 안전하게 제거한 뒤 다른 USB 포트에 직접 연결하고, 허브 대신 별도 전원 공급을 사용해 봅니다.",
+      "다른 케이블이나 컴퓨터에서 장치가 인식되는지 확인하고, 디스크 관리에서 용량과 상태를 확인합니다. 초기화 또는 포맷을 제안하면 취소합니다.",
+      "장치가 계속 사라지거나 비정상 소리가 나면 사용을 중지하고 제조업체 진단 또는 데이터 복구 지원을 이용합니다."
+    ],
+    "manualSteps_en": [
+      "Before repeatedly reconnecting the drive, copy important files to another healthy drive if possible.",
+      "Safely remove the drive, connect it directly to another USB port, and try a powered connection instead of a hub.",
+      "Test another cable or computer and inspect the drive’s capacity and status in Disk Management. Cancel any prompt to initialize or format it.",
+      "If the device keeps disconnecting or makes unusual noises, stop using it and consult the manufacturer’s diagnostics or a data-recovery service."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy",
+      "https://support.microsoft.com/en-us/windows/safely-remove-hardware-in-windows-10-11-"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-03T18:14:31.293+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796289271300-1"
   }
 ]
