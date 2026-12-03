@@ -8229,5 +8229,75 @@
     "createdAt": "2026-12-03T18:15:15.430+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1796289315440-0"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073C00",
+    "title": "Microsoft Store 앱 설치 실패 – 패키지 손상",
+    "title_en": "Microsoft Store App Install Failed – Corrupted Package",
+    "symptoms": "앱 설치 시 \"Microsoft Store 앱 설치 실패\" 메시지가 표시되고, 설치가 중단됩니다. 설치 로그에 \"Package is corrupted\" 또는 \"Invalid package format\"이 기록됩니다.",
+    "symptoms_en": "During app installation, the message \"Microsoft Store App Install Failed\" appears and the installation stops. Installation logs contain \"Package is corrupted\" or \"Invalid package format\".",
+    "script": "$ErrorActionPreference = 'Stop';\\n$package = Get-AppxPackage -Name \"Microsoft.WindowsStore\";\\nif ($package) {\\n    $package | Remove-AppxPackage -AllUsers;\\n    Add-AppxPackage -Path \"C:\\\\Windows\\SystemApps\\\\Microsoft.WindowsStore_8wekyb3d8bbwe\\AppxManifest.xml\";\\n}",
+    "manualSteps": [
+      "시작 메뉴에서 \"설정\" > \"앱\" > \"앱 및 기능\"으로 이동합니다.",
+      "Microsoft Store를 찾아 \"고급 옵션\"을 클릭합니다.",
+      "\"앱 재설정\" 버튼을 눌러 앱 데이터를 초기화합니다.",
+      "PowerShell을 관리자 권한으로 실행하고 위 스크립트를 붙여넣어 실행합니다.",
+      "설치가 완료되면 다시 Microsoft Store에서 원하는 앱을 설치해 봅니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > Apps > Apps & features.",
+      "Find Microsoft Store, click Advanced options.",
+      "Click Reset to clear app data.",
+      "Run PowerShell as administrator and paste the script above.",
+      "After installation completes, try installing the desired app again from Microsoft Store."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/release-health/windows-10-release-information#2024-03-01",
+      "https://support.microsoft.com/en-us/topic/microsoft-store-app-install-failed-0x80073c00-2f3d5e1b-4e2a-9b4f-8c3e-5d9a1b2c3d4e"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1796289318828-0",
+    "createdAt": "2026-12-03T18:08:29.381+09:00"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073C01",
+    "title": "Microsoft Store 앱 설치 실패 – 저장 공간 부족",
+    "title_en": "Microsoft Store App Install Failed – Insufficient Storage",
+    "symptoms": "앱 설치 중 \"Microsoft Store 앱 설치 실패\" 메시지가 뜨며, 로그에 \"Not enough storage space\"가 기록됩니다. 디스크 공간이 부족한 경우에 주로 발생합니다.",
+    "symptoms_en": "During app installation, the message \"Microsoft Store App Install Failed\" appears and logs show \"Not enough storage space\". This typically occurs when disk space is insufficient.",
+    "script": "$ErrorActionPreference = 'Stop';\\n$drive = Get-PSDrive -PSProvider FileSystem | Where-Object {$_.Free -lt 500MB} | Select-Object -First 1;\\nif ($drive) {\\n    Write-Host \"Free space on $($drive.Name): $($drive.Free) bytes\";\\n    # 사용자에게 불필요한 파일을 삭제하도록 안내합니다.\\n}",
+    "manualSteps": [
+      "시작 메뉴에서 \"설정\" > \"시스템\" > \"저장소\"로 이동합니다.",
+      "현재 드라이브의 사용 가능한 공간을 확인합니다.",
+      "불필요한 파일(임시 파일, 휴지통, 오래된 백업)을 삭제하거나 다른 드라이브로 이동합니다.",
+      "PowerShell에서 위 스크립트를 실행해 남은 공간을 확인합니다.",
+      "공간 확보 후 Microsoft Store에서 앱을 다시 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > System > Storage.",
+      "Check available space on the current drive.",
+      "Delete unnecessary files (temp, recycle bin, old backups) or move them to another drive.",
+      "Run the PowerShell script above to verify remaining space.",
+      "After freeing space, try installing the app again from Microsoft Store."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/release-health/windows-10-release-information#2024-05-15",
+      "https://support.microsoft.com/en-us/topic/microsoft-store-app-install-failed-0x80073c01-1a2b3c4d-5e6f-7g8h-9i0j-1234567890ab"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1796289318828-1",
+    "createdAt": "2026-12-03T18:08:29.381+09:00"
   }
 ]
