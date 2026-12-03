@@ -1,6 +1,53 @@
-# Patch Note - System Update (v3.120.3)
+# Patch Note - System Update (v3.121.0)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.121.0] - 2026-12-03
+
+### 🚀 Major New Features & Integrations
+- **관리자 콘솔 5대 기능별 상단 서브탭 재구조화 (`src/App.tsx`)**:
+  - 기존 수직 4등급 아코디언 구조를 **`GitOps · 수집 제어` (기본 랜딩)** · **`Pages 배포 로그`** · **`AI 라우터 · 키 관리`** · **`모니터링 · 복구`** · **`이슈 DB · 백업 · 회원`** 5개 기능별 상단 서브탭으로 분리 개편해 스크롤 피로를 줄이고 핵심 제어 화면 접근성을 대폭 개선했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **통합 API 키 관리 및 하이브리드 저장 안내 일원화 (`src/App.tsx`)**:
+  - **`AI 라우터 · 키 관리`** 탭 내에 AI 복원력 전략 허브(`#ai-resilience-strategy-hub`) · **통합 API 키 관리**(`Gemini API 키` + `<SecondaryFreeAiKeysPanel>` 9종 보조 AI 키) · Sentinel & SMTP 설정(`#ai-engine-sentinel-panel`)을 한 흐름으로 통합하고, 하이브리드 서버 우선 저장 구조를 명확히 표기했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **중복 UI · 미사용 수익 설정 · 레거시 일괄 AI 패널 정리 (`src/App.tsx`)**:
+  - `#github-actions-gitops-panel` 내부에 중복 배치되어 중복 폴링을 유발하던 `<PagesDeploymentLogMonitor>`를 제거하고 **`Pages 배포 로그`** 전용 탭으로 일원화했습니다(`onViewLogs` 클릭 시 해당 탭으로 전환).
+  - 현재 운영에서 사용하지 않는 **`Google AdSense 수익 설정(Module 2.8)`** 관리자 패널을 숨김/제거하고(스키마·공개 슬롯 하위 호환 유지), GitOps 3각 수집으로 대체된 레거시 **`AI 자동 수집` · `AI 자동 카테고리 분류` · `데이터 재검증` 카드 및 검증 모달(`showVerificationModal`)**을 제거해 상태 복잡도와 데드 코드를 정리했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **이슈 DB · 백업 · 접이식 스테이징 · 비공개 금고 & 회원 관리 통합 (`src/App.tsx`)**:
+  - **`중복 데이터 정리(O(1))`** 버튼을 **`이슈 DB 관리`** 상단 툴바에 통합해 검색·필터·편집/삭제와 함께 한 곳에서 관리하도록 개선했습니다.
+  - 일괄 수집·로컬 스테이징 큐 영역을 평상시 접힘 상태(`stagingSectionExpanded`)의 컴팩트 배너로 간소화하고(진행·대기 항목 존재 시 자동 펼침), 하단에 비공개 금고(`<PrivateRepoOpsHub>`)와 회원 관리(`<MemberManagementPanel>`)를 직관적으로 배치했습니다.
+- **시스템 버전 및 `/docs/*` 문서 일원화 (`v3.121.0`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `QuickSystemScanUtility.tsx`, `data/ai-model-registry.json`, `README.md` 및 `/docs/` 문서를 `v3.121.0` (`2026-12-03 KST`) 기준으로 동기화했습니다.
+
+---
+
+## [v3.120.4] - 2026-12-03
+
+### 🚀 Major New Features & Integrations
+- **웹 애플리케이션 관리자 페이지 내 `CRON_SECRET` / GitHub PAT 통합 설정 및 자동 보존 (`server.ts`, `src/App.tsx`)**:
+  - 관리자 대시보드의 **GitHub 설정** 카드에 **`웹훅 비밀 키 (CRON_SECRET · 웹 앱 서버)`** 입력·마스킹 토글·저장/삭제 UI를 추가해, 배포 환경변수 접근 없이도 웹 앱 서버에서 GitHub Actions의 HMAC-SHA256(`x-winfix-signature-256`) 및 `x-cron-secret` 인증을 직접 설정·검증할 수 있도록 개선했습니다.
+  - 서버 토큰/시크릿 통합 리졸버(`resolveServerGithubToken`, `resolveServerCronAndWebhookSecret`)를 도입해 `GITHUB_TOKEN`, `GITHUB_PAT`, `GH_TOKEN`, `CRON_SECRET`, `GITHUB_WEBHOOK_SECRET`, `system_config.json`, `github_config.json` 전반에서 일관되게 참조하도록 통일했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **서버 비밀키 마스킹·금고 직렬화 및 감사 로그 보호 (`server.ts`, `src/components/TriangleSyncMonitor.tsx`)**:
+  - `maskSystemConfigSecrets`, `BACKUP_SENSITIVE_KEY_EXACT`, `/api/system_config/update` 보호 키 목록에 `githubToken`, `cronSecret`, `webhookSecret`을 편입해 GET 응답 및 일반 백업 내보내기에 평문이 노출되지 않도록 차단했습니다.
+  - `POST /api/github/webhook-events/clear`(`requireAdmin`)와 감사 로그 테이블의 **발신 주체(`source`, 예: `curl/7.88.1` vs `GitHub Actions Collector`)** 표시 및 **`로그 비우기`** 버튼을 추가해, 자체 검증 스크립트(`verify-sync-pipeline.sh`)의 의도된 `401 signature-rejected` 테스트 프로브를 실제 GitHub Actions 장애와 명확히 구분할 수 있습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **관리자 대시보드 저장된 GitHub PAT 유실(망각) 근본 해결 (`server.ts`, `src/App.tsx`)**:
+  - **`PAT 권한 검증` 클릭 시 자동 서버 저장 (`POST /api/github/test-connection`)**: 새로 입력한 유효한 PAT(`valid && repoAccessible`)를 검증만 하고 버리던 문제를 해결해, 검증 통과 즉시 `github_config.json`, `system_config.json`, 비공개 AES-256-GCM 금고까지 자동 영속화(`savedToServer: true`)하도록 수정했습니다.
+  - **비손실 비밀키 병합 헬퍼(`updateGithubConfigPreserveSecrets`) & 콜드 스타트 비공개 금고 자동 복원(`rehydrateSystemFromPrivateVaultIfNeeded`)**: 백그라운드 메타데이터 갱신 시 기존 `token`/`sshPrivateKey` 누락 위험을 차단하고, Cloud Run 재시작으로 로컬 `data/github_config.json`이 초기화된 경우 `GITHUB_TOKEN` 환경변수로 비공개 시스템 금고(`system`)에서 PAT·시크릿을 자동 재복원하도록 보강했습니다.
+  - **HTTP 403 GitHub API 한도 안내 개선 (`server.ts`)**: 서버 미인증 공유 IP 한도(`HTTP 403`) 발생 시 PAT 저장 여부(`serverTokenSource`)와 함께 관리자 설정 및 환경변수(`GITHUB_TOKEN`/`GITHUB_PAT`) 영구 등록 가이드를 명확히 안내합니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **관리자 4등급 '이슈 DB 관리' 목록 단순화 (`src/App.tsx`)**: 불필요한 AI 일괄·개별 검증 버튼과 검증완료 숨김 토글을 제거하고, 전체 이슈 대상 실시간 검색(제목·오류 코드·증상·ID), 카테고리 필터 및 편집/삭제 액션 중심의 경량 관리 목록으로 정리했습니다.
+- **시스템 버전 및 `/docs/*` 문서 일원화 (`v3.120.4`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `QuickSystemScanUtility.tsx`, `data/ai-model-registry.json`, `README.md` 및 `/docs/` 문서를 `v3.120.4` (`2026-12-03 KST`) 기준으로 동기화했습니다.
 
 ---
 

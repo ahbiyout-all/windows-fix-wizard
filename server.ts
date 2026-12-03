@@ -250,7 +250,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.120.3';
+  return '3.121.0';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -258,6 +258,12 @@ function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> 
     ...cfg,
     hasSmtpPass: Boolean(cfg.smtpPass),
     smtpPass: cfg.smtpPass ? '••••••••' : '',
+    hasCronSecret: Boolean(String(cfg.cronSecret || '').trim()),
+    cronSecret: String(cfg.cronSecret || '').trim() ? '••••••••' : '',
+    hasWebhookSecret: Boolean(String(cfg.webhookSecret || '').trim()),
+    webhookSecret: String(cfg.webhookSecret || '').trim() ? '••••••••' : '',
+    hasGithubToken: Boolean(String(cfg.githubToken || '').trim()),
+    githubToken: String(cfg.githubToken || '').trim() ? '••••••••' : '',
     hasGroqKey: Boolean(String(cfg.groqApiKey || '').trim()),
     hasMistralKey: Boolean(String(cfg.mistralApiKey || '').trim()),
     hasNvidiaKey: Boolean(String(cfg.nvidiaApiKey || '').trim()),
@@ -281,6 +287,9 @@ const BACKUP_SENSITIVE_KEY_EXACT = new Set([
   'password',
   'smtppass',
   'token',
+  'githubtoken',
+  'cronsecret',
+  'webhooksecret',
   'sshprivatekey',
   'apikey',
   'apitoken',
@@ -406,6 +415,103 @@ function writeSystemConfigObject(updates: Record<string, any>): Record<string, a
   const sysPath = path.join(DATA_DIR, 'system_config.json');
   writeJsonFileAtomic(sysPath, merged);
   return merged;
+}
+
+function cleanSecretInput(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.includes('••••') || trimmed === '****') return '';
+  return trimmed;
+}
+
+function resolveServerGithubToken(
+  ghConfig?: Record<string, any> | null,
+  providedToken?: unknown
+): {
+  token: string;
+  source: 'request' | 'config-file' | 'system-config' | 'env' | 'none';
+  envVarName: 'GITHUB_TOKEN' | 'GITHUB_PAT' | 'GH_TOKEN' | null;
+} {
+  const cleanProvided = cleanSecretInput(providedToken);
+  if (cleanProvided) {
+    return { token: cleanProvided, source: 'request', envVarName: null };
+  }
+  const activeGhConfig = ghConfig || (readLocalCollection('github_config')[0] || {});
+  const cfgToken = cleanSecretInput(activeGhConfig?.token);
+  if (cfgToken) {
+    return { token: cfgToken, source: 'config-file', envVarName: null };
+  }
+  const sysCfg = readSystemConfigObject();
+  const sysToken = cleanSecretInput(sysCfg?.githubToken);
+  if (sysToken) {
+    return { token: sysToken, source: 'system-config', envVarName: null };
+  }
+  const envGithubToken = cleanSecretInput(process.env.GITHUB_TOKEN);
+  if (envGithubToken) {
+    return { token: envGithubToken, source: 'env', envVarName: 'GITHUB_TOKEN' };
+  }
+  const envGithubPat = cleanSecretInput(process.env.GITHUB_PAT);
+  if (envGithubPat) {
+    return { token: envGithubPat, source: 'env', envVarName: 'GITHUB_PAT' };
+  }
+  const envGhToken = cleanSecretInput(process.env.GH_TOKEN);
+  if (envGhToken) {
+    return { token: envGhToken, source: 'env', envVarName: 'GH_TOKEN' };
+  }
+  return { token: '', source: 'none', envVarName: null };
+}
+
+function resolveServerCronAndWebhookSecret(): {
+  cronSecret: string;
+  hmacSecret: string;
+  source: 'env' | 'system-config' | 'none';
+} {
+  const envCron = cleanSecretInput(process.env.CRON_SECRET);
+  const envWebhook = cleanSecretInput(process.env.GITHUB_WEBHOOK_SECRET);
+  const sysCfg = readSystemConfigObject();
+  const cfgCron = cleanSecretInput(sysCfg?.cronSecret);
+  const cfgWebhook = cleanSecretInput(sysCfg?.webhookSecret);
+
+  const cronSecret = envCron || cfgCron;
+  const hmacSecret = envWebhook || envCron || cfgWebhook || cfgCron;
+  const source: 'env' | 'system-config' | 'none' =
+    (envCron || envWebhook) ? 'env' : ((cfgCron || cfgWebhook) ? 'system-config' : 'none');
+  return { cronSecret, hmacSecret, source };
+}
+
+function updateGithubConfigPreserveSecrets(
+  patch: Record<string, any>,
+  options: { mirrorSystemConfig?: boolean } = {}
+): Record<string, any> {
+  const current = readLocalCollection('github_config')[0] || {};
+  const sysCfg = readSystemConfigObject();
+  const fallbackToken = cleanSecretInput(current.token) || cleanSecretInput(sysCfg.githubToken);
+  const resolvedToken =
+    patch.token !== undefined
+      ? (typeof patch.token === 'string' ? (patch.token.includes('••••') ? fallbackToken : patch.token.trim()) : '')
+      : fallbackToken;
+  const resolvedSshKey =
+    patch.sshPrivateKey !== undefined
+      ? (typeof patch.sshPrivateKey === 'string' ? (patch.sshPrivateKey.includes('••••') ? (current.sshPrivateKey || '') : patch.sshPrivateKey.trim()) : '')
+      : (current.sshPrivateKey || '');
+
+  const next = {
+    ...current,
+    ...patch,
+    token: resolvedToken,
+    sshPrivateKey: resolvedSshKey,
+    updatedAt: patch.updatedAt || getKSTISOString()
+  };
+  writeLocalCollection('github_config', [next]);
+  if (options.mirrorSystemConfig && patch.token !== undefined) {
+    try {
+      writeSystemConfigObject({
+        githubToken: resolvedToken,
+        updatedAt: next.updatedAt
+      });
+    } catch (_) {}
+  }
+  return next;
 }
 
 function generateInitialSystemEventLogs(limit: number = 50): any[] {
@@ -2427,7 +2533,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
       : (process.env.GITHUB_REPO && isValidGithubRepo(process.env.GITHUB_REPO) ? process.env.GITHUB_REPO.trim() : '');
     const rawBranch = typeof ghConfig.branch === 'string' ? ghConfig.branch.trim() : '';
     const targetBranch = isValidGitRef(rawBranch) ? rawBranch : 'main';
-    const authToken = String(ghConfig.token || process.env.GITHUB_TOKEN || '').trim();
+    const { token: authToken } = resolveServerGithubToken(ghConfig);
 
     if (!targetRepo || !authToken) {
       return { synced: false, skippedReason: 'github_unconfigured' };
@@ -2508,14 +2614,12 @@ async function pushUpdatedIssuesToGithubIfConfigured(
 
     if (issuesRes.changed) {
       try {
-        const ghConfigs = readLocalCollection('github_config');
-        writeLocalCollection('github_config', [
-          {
-            ...(ghConfigs[0] || { repo: targetRepo, branch: targetBranch }),
-            lastSyncAt: getKSTISOString(),
-            lastSyncStatus: `Link Auto-Repair Sync: ${String(issuesRes.sha || '').slice(0, 7) || 'OK'}`
-          }
-        ]);
+        updateGithubConfigPreserveSecrets({
+          repo: targetRepo,
+          branch: targetBranch,
+          lastSyncAt: getKSTISOString(),
+          lastSyncStatus: `Link Auto-Repair Sync: ${String(issuesRes.sha || '').slice(0, 7) || 'OK'}`
+        });
       } catch (_) {}
     }
 
@@ -3142,7 +3246,8 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     // skip generating unpushable ai-cron-* items so local/Cloud Run instances stay aligned with GitHub/Pages.
     const maintSettings = await getMaintenanceSettings();
     const ghCfg = readLocalCollection('github_config')[0] || {};
-    const hasServerGithubPat = Boolean(String(ghCfg.token || process.env.GITHUB_TOKEN || '').trim());
+    const { token: resolvedPat } = resolveServerGithubToken(ghCfg);
+    const hasServerGithubPat = Boolean(resolvedPat);
     if (!hasServerGithubPat && maintSettings?.engineEnabled !== true) {
       return;
     }
@@ -3235,7 +3340,7 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
       : (process.env.GITHUB_REPO && isValidGithubRepo(process.env.GITHUB_REPO) ? process.env.GITHUB_REPO.trim() : 'AhBiYout-all/windows-fix-wizard');
     const rawCandidateBranch = typeof ghConfig.branch === 'string' ? ghConfig.branch.trim() : '';
     const targetBranch = isValidGitRef(rawCandidateBranch) ? rawCandidateBranch : 'main';
-    const authToken = ghConfig.token || process.env.GITHUB_TOKEN;
+    const { token: authToken } = resolveServerGithubToken(ghConfig);
 
     const headers: Record<string, string> = {
       'User-Agent': 'WindowsFixWizard-AutoIntegrator',
@@ -3385,15 +3490,13 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
 
         try {
           const latestGhConfig = readLocalCollection('github_config')[0] || ghConfig || {};
-          const nextConfig = {
-            ...latestGhConfig,
+          updateGithubConfigPreserveSecrets({
             repo: latestGhConfig.repo || targetRepo,
             branch: latestGhConfig.branch || targetBranch,
             lastSyncAt: getKSTISOString(),
             lastSyncCount: added + updated,
             lastSyncStatus: `Auto-Integrated (${reason}): +${added} new, ~${updated} updated`
-          };
-          writeLocalCollection('github_config', [nextConfig]);
+          });
         } catch {}
 
         await logSyncEvent({
@@ -4816,7 +4919,7 @@ async function startServer() {
       const ghConfig = readLocalCollection('github_config')[0] || {};
       const targetRepo = (repo || ghConfig.repo || "AhBiYout-all/windows-fix-wizard").trim();
       const targetBranch = typeof branch === 'string' && branch.trim() ? branch.trim() : 'main';
-      const authToken = token || ghConfig.token || process.env.GITHUB_TOKEN;
+      const { token: authToken } = resolveServerGithubToken(ghConfig, token);
 
       if (!isValidGithubRepo(targetRepo)) {
         return res.status(400).json({ success: false, error: "유효한 GitHub 저장소 이름('소유자/저장소명')이 필요합니다." });
@@ -6485,10 +6588,16 @@ async function startServer() {
     if (payload.publicGithubConfig && typeof payload.publicGithubConfig === 'object' && !Array.isArray(payload.publicGithubConfig)) {
       const cleanGh = sanitizePlainObject(payload.publicGithubConfig) || {};
       const curGh = readLocalCollection('github_config')[0] || {};
+      const restoredToken = cleanSecretInput(cleanGh.token) || cleanSecretInput(curGh.token);
       const nextGh = mode === 'replace'
-        ? { ...cleanGh, updatedAt: getKSTISOString() }
-        : { ...curGh, ...cleanGh, token: cleanGh.token || curGh.token || '', updatedAt: getKSTISOString() };
+        ? { ...cleanGh, token: restoredToken, updatedAt: getKSTISOString() }
+        : { ...curGh, ...cleanGh, token: restoredToken, updatedAt: getKSTISOString() };
       writeLocalCollection('github_config', [nextGh]);
+      if (restoredToken) {
+        try {
+          writeSystemConfigObject({ githubToken: restoredToken, updatedAt: getKSTISOString() });
+        } catch (_) {}
+      }
       restoredSections.push('GitHub Integration');
     }
 
@@ -9210,11 +9319,11 @@ jobs:
 
   app.all("/api/cron-sync", async (req, res) => {
     const secretInput = req.headers['x-cron-secret'] || req.query.secret || (req.body && req.body.secret);
-    const cronSecret = process.env.CRON_SECRET?.trim();
+    const { cronSecret } = resolveServerCronAndWebhookSecret();
     
     if (!cronSecret) {
-      console.warn("[Cron Sync] CRON_SECRET is not configured in environment variables. Access denied.");
-      return res.status(500).json({ success: false, error: "CRON_SECRET is not configured on the server. Set CRON_SECRET in AI Studio Secrets." });
+      console.warn("[Cron Sync] CRON_SECRET is not configured in environment variables or system settings. Access denied.");
+      return res.status(500).json({ success: false, error: "CRON_SECRET is not configured on the server. Set CRON_SECRET in AI Studio Secrets or Admin Settings." });
     }
     
     if (typeof secretInput !== 'string' || !timingSafeEqualStrings(secretInput, cronSecret)) {
@@ -9484,7 +9593,7 @@ jobs:
       if (!rawUpdates || typeof rawUpdates !== 'object' || Array.isArray(rawUpdates)) {
         return res.status(400).json({ success: false, error: "Invalid config payload: must be a JSON object." });
       }
-      const protectedSecretKeys = new Set<string>(['smtpPass', ...SYSTEM_CONFIG_KEY_FIELDS]);
+      const protectedSecretKeys = new Set<string>(['smtpPass', 'cronSecret', 'webhookSecret', 'githubToken', ...SYSTEM_CONFIG_KEY_FIELDS]);
       const sanitizedUpdates: Record<string, any> = {};
       for (const [k, v] of Object.entries(rawUpdates)) {
         if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
@@ -9516,8 +9625,7 @@ jobs:
     signatureValid: boolean;
     error?: string;
   } => {
-    const cronSecret = process.env.CRON_SECRET?.trim() || '';
-    const hmacSecret = process.env.GITHUB_WEBHOOK_SECRET?.trim() || cronSecret;
+    const { cronSecret, hmacSecret } = resolveServerCronAndWebhookSecret();
     const sigHeader = req.headers['x-winfix-signature-256'] || req.headers['x-hub-signature-256'];
     const rawSecret = req.headers['x-cron-secret'] || req.query.secret || (req.body && req.body.secret);
     const secretInput = typeof rawSecret === 'string' ? rawSecret : '';
@@ -9642,11 +9750,11 @@ jobs:
 
       // Record in github_config last sync
       try {
-        const ghConfig = readLocalCollection('github_config')[0] || {};
-        ghConfig.lastSyncAt = getKSTISOString();
-        ghConfig.lastSyncCount = incomingIssues.length;
-        ghConfig.lastSyncStatus = `Webhook Sync (${webhookAuth.authMode}): +${syncResult.added} new, ~${syncResult.updated} updated`;
-        writeLocalCollection('github_config', [ghConfig]);
+        updateGithubConfigPreserveSecrets({
+          lastSyncAt: getKSTISOString(),
+          lastSyncCount: incomingIssues.length,
+          lastSyncStatus: `Webhook Sync (${webhookAuth.authMode}): +${syncResult.added} new, ~${syncResult.updated} updated`
+        });
       } catch (e) {
         // Non-blocking
       }
@@ -9718,10 +9826,10 @@ jobs:
 
       if (eventType === 'pages-deploy') {
         try {
-          const ghConfig = readLocalCollection('github_config')[0] || {};
-          ghConfig.lastPagesDeployAt = getKSTISOString();
-          ghConfig.lastPagesDeploySummary = summary;
-          writeLocalCollection('github_config', [ghConfig]);
+          updateGithubConfigPreserveSecrets({
+            lastPagesDeployAt: getKSTISOString(),
+            lastPagesDeploySummary: summary
+          });
         } catch {}
       }
 
@@ -9734,6 +9842,21 @@ jobs:
       res.json({ success: true, eventType, authMode: webhookAuth.authMode, timestamp: getKSTISOString() });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message || "Heartbeat processing failed" });
+    }
+  });
+
+  // 1-0a. Clear webhook audit log events (Admin only)
+  app.post("/api/github/webhook-events/clear", requireAdmin, (_req, res) => {
+    try {
+      writeJsonFileAtomic(getWebhookEventsPath(), []);
+      addLocalLog('logs_admin', {
+        category: 'GITHUB',
+        action: 'WEBHOOK_EVENTS_CLEARED',
+        details: '관리자가 최근 서명 검증 웹훅 수신 감사 로그를 초기화했습니다.'
+      });
+      res.json({ success: true, webhookEvents: [] });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message || "Failed to clear webhook audit events" });
     }
   });
 
@@ -9803,7 +9926,7 @@ jobs:
       };
 
       // Node 2: GitHub Public Repo (via server PAT if present + real remote data/issues.json diff)
-      const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || '';
+      const { token: serverToken, source: serverTokenSource } = resolveServerGithubToken(ghConfig);
       const ghHeaders: Record<string, string> = {
         'Accept': 'application/vnd.github.v3+json',
         'User-Agent': 'WindowsFixWizard-App'
@@ -9863,7 +9986,7 @@ jobs:
               lastSyncedAt: null,
               diagnosticCode: isLimited ? 'RATE_LIMITED' : 'REPO_HTTP_ERROR',
               message: isLimited
-                ? `GitHub API 한도 대기 (HTTP ${commitRes.status})${remoteSnap ? ` · 원격 ${remoteSnap.remoteCount}건${hasDiff ? ` (원격 +${remoteSnap.missingInLocal} / 로컬 +${remoteSnap.missingInRemote})` : ''}` : ' — 서버 PAT 설정 권장'}`
+                ? `GitHub API 한도 대기 (HTTP ${commitRes.status})${remoteSnap ? ` · 원격 ${remoteSnap.remoteCount}건${hasDiff ? ` (원격 +${remoteSnap.missingInLocal} / 로컬 +${remoteSnap.missingInRemote})` : ''}` : ''}${!serverToken ? ' — 공용 한도(60회/h) 초과: 아래 GitHub 설정에서 PAT 저장 또는 Secrets GITHUB_TOKEN 등록 권장' : ''}`
                 : `GitHub 저장소 응답 오류 (HTTP ${commitRes.status})`,
               targetUrl: `https://github.com/${targetRepo}`
             };
@@ -10087,13 +10210,16 @@ jobs:
       ]);
 
       const webhookEvents = readWebhookTelemetryEvents().slice(0, 20);
+      const webhookSecretInfo = resolveServerCronAndWebhookSecret();
       res.json({
         success: true,
         checkedAt: getKSTISOString(),
         repo: targetRepo,
         branch,
-        hasWebhookSecret: Boolean(process.env.CRON_SECRET?.trim() || process.env.GITHUB_WEBHOOK_SECRET?.trim()),
+        hasWebhookSecret: Boolean(webhookSecretInfo.cronSecret || webhookSecretInfo.hmacSecret),
+        webhookSecretSource: webhookSecretInfo.source,
         hasServerGithubToken: Boolean(serverToken),
+        serverTokenSource,
         nodes: [localNode, repoNode, pagesNode, webhookNode],
         webhookEvents
       });
@@ -10554,8 +10680,7 @@ jobs:
       };
       
       const ghConfigSaved = readLocalCollection('github_config')[0] || {};
-      const cleanToken = (typeof token === 'string' && token.trim() && !token.includes('••••')) ? token.trim() : '';
-      const authToken = cleanToken || ghConfigSaved.token || process.env.GITHUB_TOKEN;
+      const { token: authToken } = resolveServerGithubToken(ghConfigSaved, token);
       if (authToken) {
         headers['Authorization'] = `Bearer ${authToken}`;
       }
@@ -10637,13 +10762,13 @@ jobs:
       
       // Update config log
       try {
-        const ghConfig = readLocalCollection('github_config')[0] || {};
-        ghConfig.repo = cleanRepo;
-        ghConfig.branch = targetBranch;
-        ghConfig.lastSyncAt = getKSTISOString();
-        ghConfig.lastSyncCount = parsed.length;
-        ghConfig.lastSyncStatus = `Manual Pull: +${syncResult.added} new, ~${syncResult.updated} updated`;
-        writeLocalCollection('github_config', [ghConfig]);
+        updateGithubConfigPreserveSecrets({
+          repo: cleanRepo,
+          branch: targetBranch,
+          lastSyncAt: getKSTISOString(),
+          lastSyncCount: parsed.length,
+          lastSyncStatus: `Manual Pull: +${syncResult.added} new, ~${syncResult.updated} updated`
+        });
       } catch (e) {
         // Non-blocking
       }
@@ -10681,12 +10806,11 @@ jobs:
       if (!isValidGitRef(workflowId)) {
         return res.status(400).json({ success: false, error: "유효하지 않은 워크플로 파일명입니다." });
       }
-      const cleanProvidedToken = (typeof token === 'string' && token.trim() && !token.includes('••••')) ? token.trim() : '';
-      const cleanAuthToken = cleanProvidedToken || ghConfig.token || process.env.GITHUB_TOKEN;
+      const { token: cleanAuthToken } = resolveServerGithubToken(ghConfig, token);
       if (!cleanAuthToken) {
         return res.status(400).json({
           success: false,
-          error: "GitHub Actions를 원격 트리거하려면 GitHub Personal Access Token(PAT - 'repo' 또는 'workflow' 권한)이 필요합니다. 설정창에 토큰을 입력하거나 서버 환경변수 GITHUB_TOKEN을 설정해 주세요."
+          error: "GitHub Actions를 원격 트리거하려면 GitHub Personal Access Token(PAT - 'repo' 또는 'workflow' 권한)이 필요합니다. 설정창에 토큰을 입력하거나 서버 환경변수(GITHUB_TOKEN / GITHUB_PAT)를 설정해 주세요."
         });
       }
 
@@ -10751,8 +10875,7 @@ jobs:
       const ghConfig = readLocalCollection('github_config')[0] || {};
       const targetRepo = (repo || ghConfig.repo || "AhBiYout-all/windows-fix-wizard").trim();
       const targetBranch = typeof branch === 'string' && isValidGitRef(branch) ? branch.trim() : 'main';
-      const cleanProvidedToken = (typeof token === 'string' && token.trim() && !token.includes('••••')) ? token.trim() : '';
-      const authToken = cleanProvidedToken || ghConfig.token || process.env.GITHUB_TOKEN;
+      const { token: authToken } = resolveServerGithubToken(ghConfig, token);
 
       if (!isValidGithubRepo(targetRepo)) {
         return res.status(400).json({ success: false, error: "저장소 이름('소유자/저장소명', 예: user/winfix)이 필요합니다." });
@@ -10815,8 +10938,7 @@ jobs:
       const ghConfig = readLocalCollection('github_config')[0] || {};
       const targetRepo = (repo || ghConfig.repo || "AhBiYout-all/windows-fix-wizard").trim();
       const targetBranch = typeof branch === 'string' && isValidGitRef(branch) ? branch.trim() : 'main';
-      const cleanProvidedToken = (typeof token === 'string' && token.trim() && !token.includes('••••')) ? token.trim() : '';
-      const authToken = cleanProvidedToken || ghConfig.token || process.env.GITHUB_TOKEN;
+      const { token: authToken } = resolveServerGithubToken(ghConfig, token);
       const shouldAutoDeploy = typeof deployPages === 'boolean' ? deployPages : (ghConfig.autoDeployPages !== false);
 
       if (!isValidGithubRepo(targetRepo)) {
@@ -10948,13 +11070,12 @@ jobs:
       const pagesUrl = buildGithubPagesUrl(targetRepo);
 
       try {
-        const ghConfigs = readLocalCollection('github_config');
-        const nextGhCfg = {
-          ...(ghConfigs[0] || { repo: targetRepo, branch: targetBranch }),
+        updateGithubConfigPreserveSecrets({
+          repo: targetRepo,
+          branch: targetBranch,
           lastSyncAt: getKSTISOString(),
           lastSyncStatus: `GitOps Push: ${issues.length} issues committed (${String(putData?.commit?.sha || '').slice(0, 7) || 'OK'})`
-        };
-        writeLocalCollection('github_config', [nextGhCfg]);
+        });
       } catch (_) {}
 
       await logSyncEvent({
@@ -10995,22 +11116,31 @@ jobs:
         authMode: "PAT",
         autoDeployPages: true,
         sshPrivateKey: "",
-        hasToken: !!process.env.GITHUB_TOKEN,
         lastSyncAt: null,
         lastSyncStatus: null
       };
+      const tokenInfo = resolveServerGithubToken(config);
+      const envOnlyTokenInfo = cleanSecretInput(process.env.GITHUB_TOKEN || process.env.GITHUB_PAT || process.env.GH_TOKEN);
+      const cronInfo = resolveServerCronAndWebhookSecret();
       res.json({
         success: true,
         config: {
           ...config,
           repo: config.repo || "AhBiYout-all/windows-fix-wizard",
+          branch: config.branch || "main",
+          workflowId: config.workflowId || "windows-fix-collector.yml",
           authMode: config.authMode || "PAT",
           autoDeployPages: config.autoDeployPages !== false,
-          hasToken: !!(config.token || process.env.GITHUB_TOKEN),
-          token: config.token ? "••••••••" : "",
-          hasSshKey: !!(config.sshPrivateKey),
+          hasToken: Boolean(tokenInfo.token),
+          tokenSource: tokenInfo.source,
+          envTokenVarName: tokenInfo.envVarName,
+          token: tokenInfo.token ? "••••••••" : "",
+          hasSshKey: Boolean(config.sshPrivateKey),
           sshPrivateKey: config.sshPrivateKey ? "•••••••• (SSH Private Key)" : "",
-          hasServerToken: !!process.env.GITHUB_TOKEN
+          hasServerToken: Boolean(envOnlyTokenInfo),
+          hasCronSecret: Boolean(cronInfo.cronSecret || cronInfo.hmacSecret),
+          cronSecretSource: cronInfo.source,
+          cronSecret: (cronInfo.cronSecret || cronInfo.hmacSecret) ? "••••••••" : ""
         }
       });
     } catch (err: any) {
@@ -11021,7 +11151,20 @@ jobs:
   // 5. Save GitHub integration configuration
   app.post("/api/github/config", requireAdmin, async (req, res) => {
     try {
-      const { repo, branch, workflowId, token, authMode, sshPrivateKey, autoDeployPages, sharedAppUrl, clearToken, clearSshKey } = req.body || {};
+      const {
+        repo,
+        branch,
+        workflowId,
+        token,
+        authMode,
+        sshPrivateKey,
+        autoDeployPages,
+        sharedAppUrl,
+        clearToken,
+        clearSshKey,
+        cronSecret,
+        clearCronSecret
+      } = req.body || {};
       const current = readLocalCollection('github_config')[0] || {};
       if (repo !== undefined && String(repo).trim() !== '' && !isValidGithubRepo(String(repo))) {
         return res.status(400).json({ success: false, error: "유효한 GitHub 저장소 형식('소유자/저장소명')이 아닙니다." });
@@ -11036,26 +11179,34 @@ jobs:
       if (cleanSharedUrl && !isSafeExternalHttpUrl(cleanSharedUrl)) {
         return res.status(400).json({ success: false, error: "유효하지 않은 공개 앱 URL 형식입니다." });
       }
-      const nextToken = clearToken === true
-        ? ""
-        : ((typeof token === 'string' && token.trim() && !token.includes("••••")) ? token.trim() : (current.token || ""));
-      const nextSshKey = clearSshKey === true
-        ? ""
-        : ((typeof sshPrivateKey === 'string' && sshPrivateKey.trim() && !sshPrivateKey.includes("••••")) ? sshPrivateKey.trim() : (current.sshPrivateKey || ""));
+      const cleanProvidedPat = cleanSecretInput(token);
+      const tokenShouldUpdate = clearToken === true || Boolean(cleanProvidedPat);
+      const cleanProvidedSsh = cleanSecretInput(sshPrivateKey);
+      const sshShouldUpdate = clearSshKey === true || Boolean(cleanProvidedSsh);
       const updatedAt = getKSTISOString();
-      const updated = {
-        ...current,
-        repo: repo !== undefined && String(repo).trim() ? String(repo).trim() : current.repo || "AhBiYout-all/windows-fix-wizard",
-        branch: branch !== undefined && String(branch).trim() ? String(branch).trim() : current.branch || "main",
-        workflowId: workflowId !== undefined && String(workflowId).trim() ? String(workflowId).trim() : current.workflowId || "windows-fix-collector.yml",
-        authMode: authMode === 'SSH' ? 'SSH' : (authMode === 'PAT' ? 'PAT' : (current.authMode || "PAT")),
-        autoDeployPages: autoDeployPages !== undefined ? Boolean(autoDeployPages) : (current.autoDeployPages !== false),
-        sharedAppUrl: cleanSharedUrl !== undefined ? cleanSharedUrl : (current.sharedAppUrl || ""),
-        token: nextToken,
-        sshPrivateKey: nextSshKey,
-        updatedAt
-      };
-      writeLocalCollection('github_config', [updated]);
+
+      const updated = updateGithubConfigPreserveSecrets(
+        {
+          repo: repo !== undefined && String(repo).trim() ? String(repo).trim() : current.repo || "AhBiYout-all/windows-fix-wizard",
+          branch: branch !== undefined && String(branch).trim() ? String(branch).trim() : current.branch || "main",
+          workflowId: workflowId !== undefined && String(workflowId).trim() ? String(workflowId).trim() : current.workflowId || "windows-fix-collector.yml",
+          authMode: authMode === 'SSH' ? 'SSH' : (authMode === 'PAT' ? 'PAT' : (current.authMode || "PAT")),
+          autoDeployPages: autoDeployPages !== undefined ? Boolean(autoDeployPages) : (current.autoDeployPages !== false),
+          sharedAppUrl: cleanSharedUrl !== undefined ? cleanSharedUrl : (current.sharedAppUrl || ""),
+          ...(tokenShouldUpdate ? { token: clearToken === true ? "" : cleanProvidedPat } : {}),
+          ...(sshShouldUpdate ? { sshPrivateKey: clearSshKey === true ? "" : cleanProvidedSsh } : {}),
+          updatedAt
+        },
+        { mirrorSystemConfig: tokenShouldUpdate }
+      );
+
+      // Update optional admin-configured webhook / CRON_SECRET in system_config.json
+      const cleanProvidedCron = cleanSecretInput(cronSecret);
+      if (clearCronSecret === true) {
+        writeSystemConfigObject({ cronSecret: '', webhookSecret: '', updatedAt });
+      } else if (cleanProvidedCron) {
+        writeSystemConfigObject({ cronSecret: cleanProvidedCron, webhookSecret: cleanProvidedCron, updatedAt });
+      }
 
       // Keep autoDeployPages synchronized with data/github-collector-options.json
       if (autoDeployPages !== undefined) {
@@ -11070,10 +11221,13 @@ jobs:
         } catch (_) {}
       }
 
+      const finalTokenInfo = resolveServerGithubToken(updated);
+      const finalCronInfo = resolveServerCronAndWebhookSecret();
+
       addLocalLog('logs_admin', {
         category: 'GITHUB',
         action: 'GITHUB_CONFIG_UPDATE',
-        details: `GitHub 연동 설정 저장: ${updated.repo} (${updated.branch}, 인증: ${updated.authMode}, PAT: ${updated.token ? '설정됨' : '미설정'})`
+        details: `GitHub 연동 설정 저장: ${updated.repo} (${updated.branch}, 인증: ${updated.authMode}, PAT: ${finalTokenInfo.token ? finalTokenInfo.source : '미설정'}, WebhookSecret: ${finalCronInfo.source})`
       });
 
       void schedulePrivateVaultSync('system', 'public-github-config-update');
@@ -11083,10 +11237,15 @@ jobs:
         config: { 
           ...updated, 
           autoDeployPages: updated.autoDeployPages !== false,
-          hasToken: !!(updated.token || process.env.GITHUB_TOKEN),
-          token: updated.token ? "••••••••" : "",
-          hasSshKey: !!(updated.sshPrivateKey),
-          sshPrivateKey: updated.sshPrivateKey ? "•••••••• (SSH Private Key)" : ""
+          hasToken: Boolean(finalTokenInfo.token),
+          tokenSource: finalTokenInfo.source,
+          envTokenVarName: finalTokenInfo.envVarName,
+          token: finalTokenInfo.token ? "••••••••" : "",
+          hasSshKey: Boolean(updated.sshPrivateKey),
+          sshPrivateKey: updated.sshPrivateKey ? "•••••••• (SSH Private Key)" : "",
+          hasCronSecret: Boolean(finalCronInfo.cronSecret || finalCronInfo.hmacSecret),
+          cronSecretSource: finalCronInfo.source,
+          cronSecret: (finalCronInfo.cronSecret || finalCronInfo.hmacSecret) ? "••••••••" : ""
         } 
       });
     } catch (err: any) {
@@ -11094,14 +11253,17 @@ jobs:
     }
   });
 
-  // 4-1. Test GitHub connection & validate PAT scopes (repo, workflow)
+  // 4-1. Test GitHub connection & validate PAT scopes (repo, workflow), auto-saving newly verified PATs
   app.post("/api/github/test-connection", requireAdmin, async (req, res) => {
     try {
-      const { repo, token } = req.body || {};
+      const { repo, branch, token, autoSave = true } = req.body || {};
       const ghConfig = readLocalCollection('github_config')[0] || {};
       const targetRepo = (repo || ghConfig.repo || "AhBiYout-all/windows-fix-wizard").trim();
-      const cleanProvidedToken = (typeof token === 'string' && token.trim() && !token.includes('••••')) ? token.trim() : '';
-      const authToken = cleanProvidedToken || ghConfig.token || process.env.GITHUB_TOKEN;
+      const targetBranch = (typeof branch === 'string' && branch.trim() && isValidGitRef(branch))
+        ? branch.trim()
+        : (ghConfig.branch || "main");
+      const cleanProvidedToken = cleanSecretInput(token);
+      const { token: authToken } = resolveServerGithubToken(ghConfig, cleanProvidedToken);
 
       if (!isValidGithubRepo(targetRepo)) {
         return res.status(400).json({ success: false, error: "유효하지 않은 GitHub 저장소 형식('소유자/저장소명')입니다." });
@@ -11170,16 +11332,45 @@ jobs:
       const hasRepoScope = scopes.length === 0 || scopes.includes('repo') || scopes.includes('public_repo');
       const hasWorkflowScope = scopes.length === 0 || scopes.includes('workflow');
 
+      // Auto-persist a newly provided, verified PAT so verification alone never leaves an unsaved token
+      let savedToServer = false;
+      let tokenInfoAfter = resolveServerGithubToken(ghConfig);
+      if (cleanProvidedToken && repoAccessible && autoSave !== false) {
+        const savedCfg = updateGithubConfigPreserveSecrets(
+          {
+            repo: targetRepo,
+            branch: targetBranch,
+            authMode: 'PAT',
+            token: cleanProvidedToken
+          },
+          { mirrorSystemConfig: true }
+        );
+        savedToServer = true;
+        tokenInfoAfter = resolveServerGithubToken(savedCfg);
+        addLocalLog('logs_admin', {
+          category: 'GITHUB',
+          action: 'GITHUB_PAT_VERIFIED_AND_SAVED',
+          details: `GitHub PAT 검증 통과 및 서버 자동 저장 완료 (@${userData.login || 'user'} · ${targetRepo})`
+        });
+        void schedulePrivateVaultSync('system', 'test-connection-autosave');
+      }
+
       res.json({
         success: true,
         valid: true,
+        savedToServer,
+        hasToken: Boolean(tokenInfoAfter.token),
+        tokenSource: tokenInfoAfter.source,
+        envTokenVarName: tokenInfoAfter.envVarName,
         username: userData.login || 'user',
         scopes,
         hasRepoScope,
         hasWorkflowScope,
         repoAccessible,
         hasPushPermission,
-        message: `✅ GitHub 연결 성공! (계정: @${userData.login || 'user'}, 저장소: ${targetRepo}, 권한: ${scopes.length > 0 ? scopes.join(', ') : 'fine-grained/server token'})`
+        message: savedToServer
+          ? `✅ GitHub 연결 검증 및 서버 저장 완료! (계정: @${userData.login || 'user'}, 저장소: ${targetRepo}, 권한: ${scopes.length > 0 ? scopes.join(', ') : 'fine-grained/server token'})`
+          : `✅ GitHub 연결 성공! (계정: @${userData.login || 'user'}, 저장소: ${targetRepo}, 권한: ${scopes.length > 0 ? scopes.join(', ') : 'fine-grained/server token'})`
       });
     } catch (err: any) {
       console.error("[GitHub Test Connection] Failed:", err);
@@ -11485,10 +11676,10 @@ jobs:
           engineBatchSize: cleanOptions.batchSize,
           updatedAt: cleanOptions.updatedAt
         });
-        const ghConfig = readLocalCollection('github_config')[0] || {};
-        ghConfig.autoDeployPages = cleanOptions.autoDeployPages;
-        ghConfig.updatedAt = cleanOptions.updatedAt;
-        writeLocalCollection('github_config', [ghConfig]);
+        updateGithubConfigPreserveSecrets({
+          autoDeployPages: cleanOptions.autoDeployPages,
+          updatedAt: cleanOptions.updatedAt
+        });
       } catch (_) {}
 
       await logSyncEvent({
@@ -11512,8 +11703,7 @@ jobs:
       const ghConfig = readLocalCollection('github_config')[0] || {};
       const targetRepo = (repo || ghConfig.repo || "AhBiYout-all/windows-fix-wizard").trim();
       const targetBranch = typeof branch === 'string' && branch.trim() ? branch.trim() : 'main';
-      const cleanProvidedToken = (typeof token === 'string' && token.trim() && !token.includes('••••')) ? token.trim() : '';
-      const authToken = cleanProvidedToken || ghConfig.token || process.env.GITHUB_TOKEN;
+      const { token: authToken } = resolveServerGithubToken(ghConfig, token);
 
       if (!isValidGithubRepo(targetRepo)) {
         return res.status(400).json({ success: false, error: "저장소 이름('소유자/저장소명')이 필요합니다." });
@@ -11681,7 +11871,7 @@ jobs:
       }
 
       const isAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
-      const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || "";
+      const { token: serverToken } = resolveServerGithubToken(ghConfig);
       const canUseToken = Boolean(serverToken) && (isAdminCaller || targetRepo.toLowerCase() === configuredRepo.toLowerCase());
       const baseKey = `wf-status:${targetRepo.toLowerCase()}:${workflowFile}`;
       const cacheKey = `${baseKey}:${canUseToken ? 'auth' : 'pub'}`;
@@ -11781,7 +11971,7 @@ jobs:
       }
 
       const isAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
-      const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || "";
+      const { token: serverToken } = resolveServerGithubToken(ghConfig);
       const canUseToken = Boolean(serverToken) && (isAdminCaller || targetRepo.toLowerCase() === configuredRepo.toLowerCase());
       const baseKey = `wf-runs:${targetRepo.toLowerCase()}:${workflowFile || 'all'}:${perPage}`;
       const cacheKey = `${baseKey}:${canUseToken ? 'auth' : 'pub'}`;
@@ -11875,7 +12065,7 @@ jobs:
         return res.status(400).json({ success: false, error: "유효하지 않은 workflow runId입니다." });
       }
 
-      const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || "";
+      const { token: serverToken } = resolveServerGithubToken(ghConfig);
       const baseKey = `wf-jobs:${targetRepo.toLowerCase()}:${runId}`;
       const cacheKey = `${baseKey}:${serverToken ? 'auth' : 'pub'}`;
       const now = Date.now();
@@ -11984,7 +12174,7 @@ jobs:
         return res.status(400).json({ success: false, error: "유효하지 않은 workflow jobId입니다." });
       }
 
-      const serverToken = ghConfig.token || process.env.GITHUB_TOKEN || "";
+      const { token: serverToken } = resolveServerGithubToken(ghConfig);
       if (!serverToken) {
         return res.json({
           success: true,
@@ -12103,7 +12293,7 @@ jobs:
         return res.status(400).json({ success: false, error: "유효하지 않은 GitHub 저장소 형식입니다." });
       }
       const isAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
-      const token = ghConfig.token || process.env.GITHUB_TOKEN || "";
+      const { token } = resolveServerGithubToken(ghConfig);
       // Only attach configured admin GitHub PAT for the configured repo or verified admin requests
       const canUseToken = Boolean(token) && (isAdminCaller || targetRepo.toLowerCase() === configuredRepo.toLowerCase());
       const cacheKey = `${targetRepo.toLowerCase()}:${canUseToken ? 'auth' : 'pub'}`;
@@ -12589,10 +12779,30 @@ jobs:
     });
   }
 
+  const rehydrateSystemFromPrivateVaultIfNeeded = async () => {
+    try {
+      const { token: existingPat } = resolveServerGithubToken();
+      if (existingPat) return;
+      const cfg = loadPrivateBackupConfig();
+      const { authToken, passphrase } = resolvePrivateVaultCredentials(cfg);
+      if (!authToken || !passphrase || !isValidGithubRepo(cfg.repo)) return;
+      const vaultJson = await fetchJsonFromPrivateRepo({
+        repo: cfg.repo,
+        branch: cfg.branch,
+        filePath: cfg.systemBackupPath,
+        authToken
+      });
+      const { payload } = decryptVaultEnvelope(vaultJson, passphrase, ['system']);
+      const stats = applyRestoredSystemConfig(payload, 'merge');
+      console.log(`[Private Vault Boot Rehydrate] Restored system config sections: ${stats.restoredSections.join(', ')}`);
+    } catch (_) {}
+  };
+
   serverRef = app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on http://localhost:${PORT}`);
     setImmediate(() => {
       void ensureIssuesSeeded();
+      void rehydrateSystemFromPrivateVaultIfNeeded();
       initializeBackgroundSchedulers();
       if (process.env.NODE_ENV !== "production") {
         void getViteServer().catch(() => {});

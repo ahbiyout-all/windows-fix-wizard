@@ -288,13 +288,14 @@ INPUT_TOPIC="네트워크" BATCH_SIZE=2 npm run collect:github
 
 ---
 
-## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.120.3 최신)
+## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.121.0 최신)
 
-Windows Fix Wizard 웹 애플리케이션의 **관리자 대시보드 (Admin Dashboard)** > **`GitHub Actions & GitOps 자율 데이터 수집 센터`**에서 모든 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
+Windows Fix Wizard 웹 애플리케이션의 **관리자 대시보드 (Admin Dashboard)** > **`GitOps · 수집 제어`** 탭(`GitHub Actions & GitOps 자율 데이터 수집 센터`)에서 모든 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
 
-### 1) 듀얼 인증 모드 · PAT 권한 검증('Test Connection') · 서버 PAT 프록시
-- **PAT 권한 검증 (`POST /api/github/test-connection`)**: 저장된 서버 PAT 또는 입력 토큰의 사용자명, `repo`/`workflow` 스코프, 대상 저장소 쓰기 접근 여부를 동기화 실행 없이 즉시 진단합니다.
-- **서버 PAT 프록시 & SSH Private Key**: 서버 모드(`https://windows-fix-wizard.ai.studio` / AI Studio 프리뷰)에서는 서버 `GITHUB_TOKEN` 또는 저장된 서버 PAT를 브라우저에 평문 노출하지 않고 프록시(`/api/github/workflow-status`, `workflow-runs`, `workflow-run-jobs`, `workflow-job-logs`)로 안전 조회하며 GitHub API Rate Limit(403/429) 시에도 디스크 캐시(`stale: true`)로 화면을 유지합니다.
+### 1) 듀얼 인증 모드 · PAT 권한 검증('Test Connection' 자동 저장) · `CRON_SECRET` 웹 설정
+- **PAT 권한 검증 (`POST /api/github/test-connection`)**: 저장된 서버 PAT 또는 입력 토큰의 사용자명, `repo`/`workflow` 스코프, 대상 저장소 쓰기 접근 여부를 즉시 진단하며, 새로 입력한 유효 PAT는 검증 성공 시 서버 설정과 비공개 금고에 자동 저장됩니다.
+- **웹훅 비밀 키 (`CRON_SECRET`) 관리자 UI 입력**: 서버 환경변수(`CRON_SECRET` / `GITHUB_WEBHOOK_SECRET`) 외에 관리자 **GitHub 설정** 카드에서도 웹훅 서명 검증용 `CRON_SECRET`을 직접 저장·삭제할 수 있습니다(서버 저장소에 안전 보관, GET 마스킹).
+- **서버 PAT 프록시 & SSH Private Key**: 서버 모드(`https://windows-fix-wizard.ai.studio` / AI Studio 프리뷰)에서는 서버 `GITHUB_TOKEN`/`GITHUB_PAT` 또는 저장된 서버 PAT를 브라우저에 평문 노출하지 않고 프록시(`/api/github/workflow-status`, `workflow-runs`, `workflow-run-jobs`, `workflow-job-logs`)로 안전 조회하며 GitHub API Rate Limit(403/429) 시에도 디스크 캐시(`stale: true`)로 화면을 유지합니다.
 
 ### 2) 원격 워크플로 가동 & Pages 실시간 배포 로그 모니터 (`PagesDeploymentLogMonitor`)
 - 관리자 상단 탭과 GitOps 허브에서 `deploy-pages.yml` 실행 목록·Job·Step 소요 시간·원시 콘솔 터미널 로그 검색/필터/`.log` 다운로드를 실시간 관제할 수 있습니다(진행 중 10초 · 대기 30초 적응형 폴링).

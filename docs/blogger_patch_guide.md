@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.120.3)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.121.0)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.120.3)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.121.0)
 
 ---
 
@@ -53,7 +53,9 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
-- **AI 서킷 브레이커 일원화 · 키리스 수집 안정화 & 관리자 콘솔 검증 (v3.120.3)**: 13종 무료/무키 AI 프로바이더(`Gemini`, `Pollinations`, `OVHcloud`, `Duck.ai`, `Groq`, `Mistral`, `NVIDIA`, `Cohere`, `OpenRouter`, `Cloudflare`, `HF`, `Cerebras`, `DeepInfra` + Custom HTTPS) 서킷 브레이커 통합·Top-Up 교대 순환, 11개 전체 카테고리 확장 및 관리자 배포/할당량 콘솔 정합성을 적용했습니다.
+- **관리자 콘솔 5대 기능별 상단 서브탭 개편 및 중복·레거시 정리 (v3.121.0)**: `GitOps · 수집 제어` · `Pages 배포 로그` · `AI 라우터 · 키 관리` · `모니터링 · 복구` · `이슈 DB · 백업 · 회원` 5개 서브탭으로 재구조화하고, 중복 배포 모니터·레거시 AI 수집/검증·미사용 AdSense 패널을 정리하며 통합 API 키·DB·접이식 스테이징 UI를 간소화했습니다.
+- **관리자 GitHub PAT 영속화 · 웹 UI `CRON_SECRET` 설정 & 웹훅 감사 강화 (v3.120.4)**: `PAT 권한 검증` 통과 시 자동 저장·비공개 금고 콜드 스타트 복원(`GITHUB_TOKEN`/`GITHUB_PAT` 지원), 관리자 페이지 내 `CRON_SECRET` 직접 입력·마스킹 관리 및 웹훅 감사 로그 발신 주체 표기·정리 기능을 추가했습니다.
+- **AI 서킷 브레이커 일원화 · 키리스 수집 안정화 & 11개 카테고리 확장**: 13종 무료/무키 AI 프로바이더(`Gemini`, `Pollinations`, `OVHcloud`, `Duck.ai`, `Groq`, `Mistral`, `NVIDIA`, `Cohere`, `OpenRouter`, `Cloudflare`, `HF`, `Cerebras`, `DeepInfra` + Custom HTTPS) 서킷 브레이커 통합·Top-Up 교대 순환과 11개 전체 카테고리 수집을 지원합니다.
 - **실서비스(`windows-fix-wizard.ai.studio`) ↔ GitHub 3각 연동 정밀 동기화**: 동일 건수 Content Drift(ID 집합 불일치) 감지, 유휴 슬립 해제 자동 병합, PAT 권한 원클릭 검증 및 `deploy-pages.yml` 실시간 배포 로그 모니터를 탑재했습니다.
 - **6시간 주기 무료 AI 우선 깨진 링크 자가 치유 & 모델 자동 순환**: 6시간마다 13종 AI 한국어 JSON 벤치마크 자동 교체(`keyless-auto`)와 깨진 참고 링크의 공식 Microsoft URL 자동 교정·GitHub 푸시를 수행합니다.
 - **매 3시간(`17 */3 * * *`) 정기 수집 + 30분 워치독 & 4단계 마법사 · 자동 롤백**: 정시 혼잡 회피 수집(회당 `batchSize: 3`)과 4단계 진단 마법사·`Checkpoint-Computer`·`Restore_Registry.cmd` 자동 백업 및 샌드박스 실행 기록(30건)을 제공합니다.
@@ -64,7 +66,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                   v3.120.3 [Online] │
+│  🛠️ Windows Fix Wizard                                   v3.121.0 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -103,8 +105,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.120.3** (Official Stable Release) |
-| **최신 업데이트 일자** | 2026년 12월 01일 (KST) |
+| **소프트웨어 버전** | **v3.121.0** (Official Stable Release) |
+| **최신 업데이트 일자** | 2026년 12월 03일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
 | **데이터 및 보안 아키텍처** | Zero Cloud DB (`170+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 금고 |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding) + 13종 무료/무키 AI 6시간 벤치마크 라우터 (`keyless-auto`) |
@@ -131,6 +133,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.121.0 (2026-12-03)**: 관리자 콘솔 5대 기능별 상단 서브탭(`GitOps · 수집 제어` 기본) 개편, 중복 Pages 모니터·레거시 AI 검증·미사용 AdSense 정리 및 통합 AI 키·DB·접이식 스테이징 큐 간소화
+- **v3.120.4 (2026-12-03)**: 관리자 대시보드 GitHub PAT 검증 자동 저장·비공개 금고 콜드 스타트 복원, 웹 UI 내 `CRON_SECRET` 직접 입력·삭제 및 웹훅 감사 로그 발신 주체 표기/정리 기능 추가
 - **v3.120.3 (2026-12-01)**: 자율 수집 Top-Up 패스 키리스 프로바이더 순환 교대·쿨다운 대기(`maxCooldownWaitMs`), 수집 전 완료형 벤치마크 분리 및 11개 전체 카테고리 확장
 - **v3.120.2 (2026-12-01)**: 관리자 배포 대시보드 오류 배너·재시도 UI 복구(`DeploymentDashboardWidget`) 및 할당량 차트 실측/기준치 추정 배지 구분 표기(`DailyQuotaUsageChart`)
 - **v3.120.1 (2026-12-01)**: 워치독 GitOps Drift 차단(`runCollectorCadenceWatchdog`), 워크플로 조회 `?workflow=` 별칭·`ais-dev-*` 공개 도메인 매핑 교정 및 대시보드 합성 텔레메트리 제거·실측 영속화
@@ -177,7 +181,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.120.3
+      🚀 OFFICIAL SYSTEM RELEASE v3.121.0
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -226,11 +230,13 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.120.3 주요 업데이트 사항
+      🚀 최신 v3.121.0 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
-        <li><b>🧠 13종 무료/무키 AI 6시간 벤치마크 순환 &amp; Top-Up 교대 수집 (v3.120.3)</b>: Pollinations·OVHcloud·Duck.ai·Groq·Mistral·NVIDIA·Cohere·OpenRouter·Gemini 등 13종 프로바이더의 서킷 브레이커 통합, 키리스 Top-Up 교대·쿨다운 대기 및 11개 전체 카테고리 수집 확장을 적용했습니다.</li>
+        <li><b>🎛️ 관리자 콘솔 5대 기능별 상단 서브탭 개편 &amp; 중복 정리 (v3.121.0)</b>: <code>GitOps · 수집 제어</code>(기본)·<code>Pages 배포 로그</code>·<code>AI 라우터 · 키 관리</code>·<code>모니터링 · 복구</code>·<code>이슈 DB · 백업 · 회원</code> 5대 서브탭으로 재편하고, 중복 배포 모니터·레거시 일괄 AI 패널을 정리하며 통합 API 키·DB·접이식 스테이징 UI를 간소화했습니다.</li>
+        <li><b>🔑 관리자 PAT 영속화 · 웹 UI <code>CRON_SECRET</code> 설정 &amp; 웹훅 감사 로그 구분 (v3.120.4)</b>: PAT 권한 검증 통과 시 자동 저장·비공개 금고 콜드 스타트 복원, 웹 UI 내 <code>CRON_SECRET</code> 직접 저장/삭제 및 감사 로그 발신 주체(<code>source</code>) 표시·정리 기능을 추가했습니다.</li>
+        <li><b>🧠 13종 무료/무키 AI 6시간 벤치마크 순환 &amp; Top-Up 교대 수집</b>: Pollinations·OVHcloud·Duck.ai·Groq·Mistral·NVIDIA·Cohere·OpenRouter·Gemini 등 13종 프로바이더의 서킷 브레이커 통합, 키리스 Top-Up 교대·쿨다운 대기 및 11개 전체 카테고리 수집 확장을 적용했습니다.</li>
         <li><b>🔄 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 3각 연동 &amp; Content Drift 감지</b>: 매 3시간(<code>17 */3 * * *</code>, 회당 3건) 수집·30분 보충 워치독, 동일 건수 ID 불일치 탐지, <code>deploy-pages.yml</code> 실시간 배포 로그 모니터를 지원합니다.</li>
         <li><b>🔗 6시간 주기 무료 AI 우선 깨진 참고 링크 자가 치유</b>: 무키/무료 AI와 Search Grounding으로 공식 Microsoft URL(<code>learn.microsoft.com</code>, <code>support.microsoft.com</code>) HTTP 200 실검증 후 자동 반영·GitHub 푸시까지 완전자동화했습니다.</li>
         <li><b>🎯 증상 선택형 4단계 진단 마법사 &amp; Pre-Flight AST+자동 롤백 래퍼</b>: 문제 영역(업데이트·네트워크·부팅/BSOD·성능/디스크·드라이버·보안/앱)부터 <code>Checkpoint-Computer</code>·<code>Restore_Registry.cmd</code> 자동 백업까지 단계별 처방을 제공합니다.</li>
@@ -253,7 +259,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.120.3)
+          https://windows-fix-wizard.ai.studio/ (v3.121.0)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -346,11 +352,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.120.3</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.121.0</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 01일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 03일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -420,6 +426,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.121.0 (2026-12-03)</b>: 관리자 콘솔 5대 기능별 상단 서브탭(<code>GitOps · 수집 제어</code> 기본) 개편, 중복 Pages 모니터·레거시 AI 검증·미사용 AdSense 정리 및 통합 AI 키·DB·접이식 스테이징 큐 간소화</li>
+        <li><b>v3.120.4 (2026-12-03)</b>: 관리자 대시보드 GitHub PAT 검증 자동 저장·비공개 금고 콜드 스타트 복원, 웹 UI 내 <code>CRON_SECRET</code> 직접 입력·삭제 및 웹훅 감사 로그 발신 주체 표기/정리 기능 추가</li>
         <li><b>v3.120.3 (2026-12-01)</b>: 자율 수집 Top-Up 패스 키리스 프로바이더 순환 교대·쿨다운 대기(<code>maxCooldownWaitMs</code>), 수집 전 완료형 벤치마크 분리 및 11개 전체 카테고리 확장</li>
         <li><b>v3.120.2 (2026-12-01)</b>: 관리자 배포 대시보드 오류 배너·재시도 UI 복구(<code>DeploymentDashboardWidget</code>) 및 할당량 차트 실측/기준치 추정 배지 구분 표기(<code>DailyQuotaUsageChart</code>)</li>
         <li><b>v3.120.1 (2026-12-01)</b>: 워치독 GitOps Drift 차단(<code>runCollectorCadenceWatchdog</code>), 워크플로 조회 <code>?workflow=</code> 별칭·<code>ais-dev-*</code> 공개 도메인 매핑 교정 및 대시보드 합성 텔레메트리 제거·실측 영속화</li>

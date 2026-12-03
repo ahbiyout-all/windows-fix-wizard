@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.120.3)
+# Patch Note - System Update (v3.121.0)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.120.3`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.121.0`.)
+
+---
+
+## [v3.121.0] - 2026-12-03
+
+### 📈 관리자 콘솔 5대 기능별 서브탭 개편 및 중복·레거시 기능 통합 정리
+- **5대 기능별 상단 서브탭 재구조화 (`src/App.tsx`)**: 기존 4등급 아코디언 대신 **`GitOps · 수집 제어` (기본)** · **`Pages 배포 로그`** · **`AI 라우터 · 키 관리`** · **`모니터링 · 복구`** · **`이슈 DB · 백업 · 회원`** 5개 서브탭으로 분리해 핵심 제어 접근성을 개선했습니다.
+- **중복 모니터 · 미사용 AdSense · 레거시 AI 수집/검증 정리 및 키/저장소 통합 (`src/App.tsx`)**: GitOps 탭의 중복 `<PagesDeploymentLogMonitor>`·AdSense 관리자 설정·레거시 AI 수집/재분류/재검증 카드 및 검증 모달을 제거하고, Gemini+9종 무료 AI 키 관리 통합, `중복 데이터 정리(O(1))` DB 툴바 편입 및 접이식 스테이징 큐 간소화를 완료했습니다.
+
+---
+
+## [v3.120.4] - 2026-12-03
+
+### 🔧 관리자 GitHub PAT 영속화 · 웹 UI `CRON_SECRET` 입력 · 웹훅 감사 로그 구분 개선
+- **PAT 검증 자동 저장 & 콜드 스타트 비공개 금고 복원 (`server.ts`, `src/App.tsx`)**: `POST /api/github/test-connection` 통과 시 유효 PAT를 자동 저장(`savedToServer`)하고, `GITHUB_TOKEN`/`GITHUB_PAT`/`GH_TOKEN`·`system_config.json`·비공개 금고 자동 재복원(`rehydrateSystemFromPrivateVaultIfNeeded`) 및 `updateGithubConfigPreserveSecrets` 비손실 병합을 적용해 토큰 유실 문제를 해결했습니다.
+- **관리자 페이지 `CRON_SECRET` 직접 입력 · 웹훅 감사 로그 구분 & 4등급 이슈 관리 단순화 (`server.ts`, `App.tsx`, `TriangleSyncMonitor.tsx`)**: 웹 앱 GitHub 설정 카드에서 `CRON_SECRET`을 직접 저장/삭제할 수 있도록 하고(GET 응답 마스킹 유지), `최근 서명 검증 웹훅 수신 감사 로그`에 호출 `source` 표기·`로그 비우기` 버튼을 추가했으며, 4등급 이슈 관리 UI에서 번거로운 AI 일괄 검증을 제거하고 검색·카테고리 필터·편집/삭제 목록으로 단순화했습니다.
 
 ---
 

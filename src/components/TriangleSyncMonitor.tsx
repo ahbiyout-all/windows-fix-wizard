@@ -12,6 +12,7 @@ import {
   RefreshCw,
   Server,
   ShieldCheck,
+  Trash2,
   Webhook
 } from 'lucide-react';
 import { TriangleNodeTelemetry, WebhookTelemetryEvent } from '../types';
@@ -49,9 +50,12 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
   const [nodes, setNodes] = useState<TriangleNodeTelemetry[]>([]);
   const [webhookEvents, setWebhookEvents] = useState<WebhookTelemetryEvent[]>([]);
   const [hasWebhookSecret, setHasWebhookSecret] = useState<boolean>(false);
+  const [webhookSecretSource, setWebhookSecretSource] = useState<string>('none');
   const [hasServerToken, setHasServerToken] = useState<boolean>(false);
+  const [serverTokenSource, setServerTokenSource] = useState<string>('none');
   const [checkedAt, setCheckedAt] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isClearingEvents, setIsClearingEvents] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const runTriangleProbe = useCallback(async () => {
@@ -74,7 +78,9 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
       setNodes(Array.isArray(data.nodes) ? data.nodes : []);
       setWebhookEvents(Array.isArray(data.webhookEvents) ? data.webhookEvents : []);
       setHasWebhookSecret(Boolean(data.hasWebhookSecret));
+      setWebhookSecretSource(String(data.webhookSecretSource || (data.hasWebhookSecret ? 'env' : 'none')));
       setHasServerToken(Boolean(data.hasServerGithubToken));
+      setServerTokenSource(String(data.serverTokenSource || (data.hasServerGithubToken ? 'config-file' : 'none')));
       setCheckedAt(data.checkedAt || new Date().toISOString());
     } catch (err: any) {
       setError(err?.message || (isEn ? 'Failed to probe 3-way pipeline' : '3각 연동 상태 조회 실패'));
@@ -82,6 +88,27 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
       setIsLoading(false);
     }
   }, [repo, branch, sharedUrlInput, getAuthHeaders, isEn]);
+
+  const handleClearWebhookEvents = async () => {
+    if (isClearingEvents) return;
+    setIsClearingEvents(true);
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/github/webhook-events/clear', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers }
+      });
+      const data = await parseJsonResponse<any>(res);
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      setWebhookEvents([]);
+    } catch (err: any) {
+      setError(err?.message || (isEn ? 'Failed to clear webhook logs' : '웹훅 감사 로그 초기화 실패'));
+    } finally {
+      setIsClearingEvents(false);
+    }
+  };
 
   useEffect(() => {
     void runTriangleProbe();
@@ -151,11 +178,15 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
             <span>{branch}</span>
             <span>·</span>
             <span className={hasWebhookSecret ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>
-              {hasWebhookSecret ? 'HMAC/CRON Secret Active' : 'CRON_SECRET Unset'}
+              {hasWebhookSecret
+                ? `HMAC/CRON Secret Active (${webhookSecretSource === 'env' ? 'Env' : 'Admin Config'})`
+                : 'CRON_SECRET Unset'}
             </span>
             <span>·</span>
             <span className={hasServerToken ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}>
-              {hasServerToken ? 'Server PAT Connected' : 'Public API Mode'}
+              {hasServerToken
+                ? `Server PAT Connected (${serverTokenSource === 'env' ? 'Env' : 'Config'})`
+                : 'Public API Mode'}
             </span>
             {checkedAt && (
               <>
@@ -270,14 +301,28 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
 
       {/* Webhook Audit Log Table */}
       <div className="pt-2 space-y-2.5">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 text-indigo-500" />
             <span>{isEn ? 'Recent Signed Webhook Audit Events' : '최근 서명 검증 웹훅 수신 감사 로그'}</span>
           </h4>
-          <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-            {webhookEvents.length} {isEn ? 'events' : '건'}
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              {webhookEvents.length} {isEn ? 'events' : '건'}
+            </span>
+            {webhookEvents.length > 0 && (
+              <button
+                type="button"
+                disabled={isClearingEvents}
+                onClick={() => void handleClearWebhookEvents()}
+                className="text-[11px] font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                title={isEn ? 'Clear webhook audit log' : '테스트 및 과거 웹훅 감사 로그 초기화'}
+              >
+                <Trash2 className="w-3 h-3" />
+                <span>{isEn ? 'Clear Log' : '로그 비우기'}</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {webhookEvents.length === 0 ? (
@@ -292,7 +337,7 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
               <thead>
                 <tr className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                   <th className="py-2 px-3 font-medium">{isEn ? 'Time' : '수신 시각'}</th>
-                  <th className="py-2 px-3 font-medium">{isEn ? 'Event' : '유형'}</th>
+                  <th className="py-2 px-3 font-medium">{isEn ? 'Event / Caller' : '유형 · 요청원'}</th>
                   <th className="py-2 px-3 font-medium">{isEn ? 'Auth / Signature' : '인증 · 서명'}</th>
                   <th className="py-2 px-3 font-medium">{isEn ? 'Summary' : '요약'}</th>
                 </tr>
@@ -304,7 +349,12 @@ export const TriangleSyncMonitor: React.FC<TriangleSyncMonitorProps> = ({
                       {ev.timestamp && !Number.isNaN(Date.parse(ev.timestamp)) ? new Date(ev.timestamp).toLocaleString() : '-'}
                     </td>
                     <td className="py-2 px-3 font-mono text-[11px] text-slate-700 dark:text-slate-200 whitespace-nowrap">
-                      {ev.eventType}
+                      <div>{ev.eventType}</div>
+                      {ev.source && (
+                        <div className="text-[10px] text-slate-400 dark:text-slate-500 truncate max-w-[160px]" title={ev.source}>
+                          {ev.source}
+                        </div>
+                      )}
                     </td>
                     <td className="py-2 px-3 whitespace-nowrap">
                       <span
