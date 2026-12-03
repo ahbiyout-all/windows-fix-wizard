@@ -1,13 +1,13 @@
 {
   "version": "3.120.3",
-  "updatedAt": "2026-12-02T02:46:37.220Z",
-  "lastDiscoveryAt": "2026-12-02T02:45:52.230Z",
+  "updatedAt": "2026-12-03T02:31:55.126Z",
+  "lastDiscoveryAt": "2026-12-03T02:28:08.602Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
   "autoRotateEnabled": true,
   "rotationIntervalHours": 6,
-  "lastRotationAt": "2026-12-02T02:46:37.219Z",
-  "nextRotationAt": "2026-12-02T08:46:37.219Z",
+  "lastRotationAt": "2026-12-03T02:31:55.126Z",
+  "nextRotationAt": "2026-12-03T08:31:55.126Z",
   "activePrimaryProvider": "gemini",
   "activePrimaryModel": "gemini-4-hydrogen",
   "providerOrder": [
@@ -179,10 +179,11 @@
   "openrouterFreeModels": [
     "google/gemma-4-26b-a4b-it:free",
     "google/gemma-4-31b-it:free",
+    "~recursive/flint-latest:free",
+    "recursive/flint-v1.1:free",
     "scaledown/toolcall:free",
     "baidu/ernie-5.5-flash-preview:free",
     "liquid/lfm-3-1.7b:free",
-    "recursive/flint-v1.0:free",
     "nvidia/nemotron-3.5-lightning:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
@@ -195,12 +196,12 @@
     "Meta-Llama-3_3-70B-Instruct",
     "gemma-4-26b-a4b",
     "DeepSeek-V4.1-Flash-1017",
-    "Qwen3.6-27B",
     "Qwen3.5-9B",
+    "Qwen3.6-27B",
+    "qwen3.6-35b-a3b",
     "Qwen3.5-397B-A17B",
     "Qwen3.8-27B",
-    "qwen3.6-35b-a3b",
-    "solaria-3"
+    "clef-flash"
   ],
   "duckaiModels": [
     "gpt-4o-mini",
@@ -211,15 +212,15 @@
   ],
   "deepinfraModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
     "deepseek-ai/DeepSeek-V3.1",
-    "deepseek-ai/DeepSeek-V4.1-Flash",
     "deepseek-ai/DeepSeek-V4-Flash-0731",
-    "deepseek-ai/DeepSeek-V3.2",
-    "deepseek-ai/DeepSeek-V3",
+    "deepseek-ai/DeepSeek-R1-0528",
     "deepseek-ai/DeepSeek-V4-Pro-0813",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "deepseek-ai/DeepSeek-R1-0528"
+    "deepseek-ai/DeepSeek-V3",
+    "deepseek-ai/DeepSeek-V4-Flash",
+    "deepseek-ai/DeepSeek-V3.2",
+    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "deepseek-ai/DeepSeek-V4.1-Flash"
   ],
   "providerModels": {
     "groq": [
@@ -251,10 +252,11 @@
     "openrouter": [
       "google/gemma-4-26b-a4b-it:free",
       "google/gemma-4-31b-it:free",
+      "~recursive/flint-latest:free",
+      "recursive/flint-v1.1:free",
       "scaledown/toolcall:free",
       "baidu/ernie-5.5-flash-preview:free",
       "liquid/lfm-3-1.7b:free",
-      "recursive/flint-v1.0:free",
       "nvidia/nemotron-3.5-lightning:free",
       "nvidia/nemotron-3-ultra-550b-a55b:free",
       "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
@@ -271,8 +273,8 @@
       "mistralai/Mistral-Large-4-1T-A52B",
       "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "deepseek-ai/DeepSeek-V4.1-Flash",
-      "deepseek-ai/DeepSeek-V3.2",
       "deepseek-ai/DeepSeek-V4-Flash",
+      "deepseek-ai/DeepSeek-V4-Pro",
       "deepseek-ai/DeepSeek-V4-Flash-0731"
     ],
     "cerebras": [
@@ -281,27 +283,27 @@
     ],
     "deepinfra": [
       "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
       "deepseek-ai/DeepSeek-V3.1",
-      "deepseek-ai/DeepSeek-V4.1-Flash",
       "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "deepseek-ai/DeepSeek-V3.2",
-      "deepseek-ai/DeepSeek-V3",
+      "deepseek-ai/DeepSeek-R1-0528",
       "deepseek-ai/DeepSeek-V4-Pro-0813",
-      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "deepseek-ai/DeepSeek-R1-0528"
+      "deepseek-ai/DeepSeek-V3",
+      "deepseek-ai/DeepSeek-V4-Flash",
+      "deepseek-ai/DeepSeek-V3.2",
+      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "deepseek-ai/DeepSeek-V4.1-Flash"
     ],
     "ovh": [
       "Mistral-Small-3.2-24B-Instruct-2506",
       "Meta-Llama-3_3-70B-Instruct",
       "gemma-4-26b-a4b",
       "DeepSeek-V4.1-Flash-1017",
-      "Qwen3.6-27B",
       "Qwen3.5-9B",
+      "Qwen3.6-27B",
+      "qwen3.6-35b-a3b",
       "Qwen3.5-397B-A17B",
       "Qwen3.8-27B",
-      "qwen3.6-35b-a3b",
-      "solaria-3"
+      "clef-flash"
     ],
     "pollinations": [
       "openai-fast"
@@ -321,42 +323,43 @@
       "modelId": "openai-fast",
       "isKeyless": true,
       "koreanJsonScore": 100,
-      "latencyMs": 255,
+      "latencyMs": 228,
       "jsonPassRate": 100,
-      "attempts": 5,
-      "successes": 5,
+      "attempts": 6,
+      "successes": 6,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-12-02T02:46:35.111Z"
+      "lastBenchmarkedAt": "2026-12-03T02:31:54.862Z"
     },
     "ovh:Meta-Llama-3_3-70B-Instruct": {
       "key": "ovh:Meta-Llama-3_3-70B-Instruct",
       "provider": "ovh",
       "modelId": "Meta-Llama-3_3-70B-Instruct",
       "isKeyless": true,
-      "koreanJsonScore": 39,
-      "latencyMs": 131,
-      "jsonPassRate": 60,
-      "attempts": 5,
+      "koreanJsonScore": 20,
+      "latencyMs": 493,
+      "jsonPassRate": 50,
+      "attempts": 6,
       "successes": 3,
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "status": "warning",
-      "lastBenchmarkedAt": "2026-12-02T02:46:34.986Z",
-      "lastError": "호출 속도 제한 (HTTP 429 · 2582006s 후 재시도): 잠시 후 다시 시도하세요."
+      "lastBenchmarkedAt": "2026-12-03T02:31:55.126Z",
+      "lastError": "호출 속도 제한 (HTTP 429 · 2496485s 후 재시도): 잠시 후 다시 시도하세요."
     },
     "ovh:Mistral-Small-3.2-24B-Instruct-2506": {
       "key": "ovh:Mistral-Small-3.2-24B-Instruct-2506",
       "provider": "ovh",
       "modelId": "Mistral-Small-3.2-24B-Instruct-2506",
       "isKeyless": true,
-      "koreanJsonScore": 97,
-      "latencyMs": 2363,
-      "jsonPassRate": 100,
-      "attempts": 5,
+      "koreanJsonScore": 49,
+      "latencyMs": 490,
+      "jsonPassRate": 83,
+      "attempts": 6,
       "successes": 5,
-      "consecutiveFailures": 0,
-      "status": "verified",
-      "lastBenchmarkedAt": "2026-12-02T02:46:37.219Z"
+      "consecutiveFailures": 1,
+      "status": "warning",
+      "lastBenchmarkedAt": "2026-12-03T02:31:55.125Z",
+      "lastError": "호출 속도 제한 (HTTP 429 · 2496485s 후 재시도): 잠시 후 다시 시도하세요."
     },
     "duckai:gpt-4o-mini": {
       "key": "duckai:gpt-4o-mini",
@@ -375,6 +378,17 @@
     }
   },
   "rotationHistory": [
+    {
+      "id": "rot-mx6xvd9y",
+      "rotatedAt": "2026-12-03T02:31:55.126Z",
+      "trigger": "github-actions",
+      "provider": "gemini",
+      "fromModel": "gemini-4-hydrogen",
+      "toModel": "gemini-4-hydrogen",
+      "score": 100,
+      "latencyMs": 228,
+      "reason": "6h benchmark verification completed (3 probed, top keyless: pollinations:openai-fast)"
+    },
     {
       "id": "rot-mx5iyf8j",
       "rotatedAt": "2026-12-02T02:46:37.219Z",

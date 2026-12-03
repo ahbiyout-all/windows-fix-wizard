@@ -1,27 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-02T02:45:53.263Z",
-  "modelUsed": "OVHcloud (Meta-Llama-3_3-70B-Instruct) [Keyless]",
-  "targetCategory": "성능/프리징",
+  "lastCollectedAt": "2026-12-03T02:28:09.496Z",
+  "modelUsed": "Pollinations (openai-fast) [Keyless]",
+  "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 172,
+  "totalIssuesCount": 175,
   "newIssues": [
     {
-      "id": "gh-0x000000c2--bad-pool-caller--mx5ixx3k-1",
-      "code": "0x000000C2 (BAD_POOL_CALLER)",
-      "title": "Windows 10/11에서 BAD_POOL_CALLER 블루스크린(0x000000C2): 드라이버의 잘못된 메모리 풀 사용",
+      "id": "gh-0x8007045d-mx6xrva7-1",
+      "code": "0x8007045D",
+      "title": "Windows 10/11에서 파일 복사·설치 중 I/O 장치 오류 0x8007045D 발생",
+      "category": "파일 시스템/저장소"
+    },
+    {
+      "id": "gh-0x0000007e--system-thread-exception-not-handled--mx6xt7p0-2",
+      "code": "0x0000007E (SYSTEM_THREAD_EXCEPTION_NOT_HANDLED)",
+      "title": "Windows 10/11에서 SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (0x0000007E) 블루스크린: 드라이버 예외 확인",
       "category": "하드웨어/드라이버"
     },
     {
-      "id": "gh-0x80070070-mx5iy68u-2",
-      "code": "0x80070070",
-      "title": "Windows 10/11에서 디스크 공간 부족으로 인한 성능 저하",
-      "category": "성능/프리징"
-    },
-    {
-      "id": "gh-0x8024001e-mx5iy68u-3",
-      "code": "0x8024001e",
-      "title": "Windows 10/11에서 Windows 업데이트 오류로 인한 성능 저하",
-      "category": "성능/프리징"
+      "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
+      "code": "0xC0000374 (STATUS_HEAP_CORRUPTION)",
+      "title": "Windows 10/11 그래픽 앱 실행 중 힙 손상 오류 (0xC0000374) 진단",
+      "category": "디스플레이/그래픽"
     }
   ]
 }

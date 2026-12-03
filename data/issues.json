@@ -169,7 +169,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -213,7 +213,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -410,7 +410,7 @@
     ],
     "script": "Stop-Service -Name wuauserv -Force; Stop-Service -Name bits -Force; Rename-Item -Path \"C:\\Windows\\SoftwareDistribution\" -NewName \"SoftwareDistribution.bak\" -ErrorAction SilentlyContinue; Start-Service -Name wuauserv; Start-Service -Name bits",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter"
+      "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -425,11 +425,10 @@
     ],
     "isLatest": true,
     "createdAt": "2026-09-03T07:45:54.488Z",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter"
-    ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00",
+    "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-update-0x80070422",
@@ -453,7 +452,7 @@
     ],
     "script": "Set-Service -Name wuauserv -StartupType Automatic; Start-Service -Name wuauserv; Set-Service -Name bits -StartupType Automatic; Start-Service -Name bits",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
+      "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -467,11 +466,10 @@
     ],
     "isLatest": false,
     "createdAt": "2026-09-03T07:45:54.488Z",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
-    ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00",
+    "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-update-0x800f081f",
@@ -495,7 +493,7 @@
     ],
     "script": "Dism.exe /Online /Cleanup-Image /RestoreHealth; sfc /scannow",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error-0x800f081f"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshooting"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -511,11 +509,10 @@
     ],
     "isLatest": true,
     "createdAt": "2026-09-03T07:45:54.488Z",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error-0x800f081f"
-    ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00",
+    "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-update-0x80070643",
@@ -558,7 +555,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -763,7 +760,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/app-install-issues"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -807,7 +804,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-0xc004f074"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-hardware-code43",
@@ -850,7 +847,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/error-codes-in-device-manager-in-windows-f0e86359-b4d3-41c9-9440-abb61604521f"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -894,7 +891,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -994,7 +991,7 @@
       "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
       "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1046,7 +1043,7 @@
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1100,7 +1097,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1155,7 +1152,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1207,7 +1204,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1262,7 +1259,7 @@
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1360,7 +1357,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1411,7 +1408,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1463,7 +1460,7 @@
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1515,7 +1512,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1567,7 +1564,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1619,7 +1616,7 @@
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1671,7 +1668,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1722,7 +1719,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1774,7 +1771,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1827,7 +1824,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1873,7 +1870,12 @@
     "createdAt": "2026-10-27T03:52:21.084Z",
     "updatedAt": "2026-10-27T03:52:21.084Z",
     "verifiedAt": "2026-10-27T03:52:21.084Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
+    ],
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1922,7 +1924,12 @@
     "createdAt": "2026-10-27T11:40:25.456Z",
     "updatedAt": "2026-10-27T11:40:25.456Z",
     "verifiedAt": "2026-10-27T11:40:25.456Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
+    ],
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -1970,7 +1977,10 @@
     "createdAt": "2026-10-27T11:40:25.456Z",
     "updatedAt": "2026-10-27T11:40:25.456Z",
     "verifiedAt": "2026-10-27T11:40:25.456Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x80070035-mvqyr8s5",
@@ -2017,7 +2027,13 @@
     "createdAt": "2026-10-27T17:32:41.141Z",
     "updatedAt": "2026-10-27T17:32:41.141Z",
     "verifiedAt": "2026-10-27T17:32:41.141Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
+      "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
+    ],
+    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -7971,6 +7987,145 @@
     "createdAt": "2026-12-02T02:45:53.263Z",
     "updatedAt": "2026-12-02T02:45:53.263Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8007045d-mx6xrva7-1",
+    "category": "파일 시스템/저장소",
+    "code": "0x8007045D",
+    "title": "Windows 10/11에서 파일 복사·설치 중 I/O 장치 오류 0x8007045D 발생",
+    "title_en": "I/O Device Error 0x8007045D During File Copy or Installation on Windows 10/11",
+    "symptoms": "파일을 복사하거나 앱·Windows 업데이트를 설치할 때 작업이 중단되고 0x8007045D 또는 'I/O 장치 오류로 인해 요청을 수행할 수 없습니다'가 표시될 수 있습니다. 저장 장치, 연결 케이블·포트 또는 파일 시스템에서 읽기/쓰기 문제가 발생할 때 나타납니다.",
+    "symptoms_en": "File copies or app and Windows update installations may stop with 0x8007045D or a message that the request could not be performed because of an I/O device error. The cause can involve the storage device, its cable or port, or file-system read/write problems.",
+    "script": "$ErrorActionPreference = 'Continue'\n$drive = (Get-CimInstance Win32_OperatingSystem).SystemDrive\nWrite-Output \"Checking Windows volume $drive (read-only scan)...\"\nchkdsk $drive",
+    "manualSteps": [
+      "1. 오류가 반복되면 먼저 중요한 파일을 다른 저장 장치에 백업하고, 외장 드라이브라면 케이블과 USB 포트를 바꿔 연결합니다.",
+      "2. 관리자 권한 터미널에서 `chkdsk C:`를 실행해 파일 시스템 상태를 확인합니다. 검사 결과 오류가 표시되면 백업 후 `chkdsk C: /f`를 실행하고, 시스템 드라이브를 예약 검사하라는 메시지가 나오면 재부팅합니다.",
+      "3. 디스크 관리에서 대상 드라이브가 정상적으로 표시되는지 확인하고, 가능하면 다른 포트나 컴퓨터에서 드라이브를 시험합니다.",
+      "4. 오류가 계속되거나 SMART/진단 도구에서 하드웨어 경고가 나오면 해당 드라이브에 쓰기를 최소화하고 제조업체 진단 및 교체 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "1. If the error recurs, back up important files to another device first. For an external drive, try a different cable and USB port.",
+      "2. In an elevated terminal, run `chkdsk C:` to inspect the file system. If errors are reported, back up first, then run `chkdsk C: /f`; restart if Windows asks to schedule the system-volume check.",
+      "3. Check that the target drive appears normally in Disk Management and, if possible, test it on another port or computer.",
+      "4. If the error persists or SMART/diagnostic tools report hardware warnings, minimize writes to the drive and check the manufacturer's diagnostics and replacement guidance."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk",
+      "https://support.microsoft.com/en-us/windows/open-disk-management-a33a5b0b-6c7d-4d13-9e26-5a9e3f9b3c3f"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x8007045D I/O 장치 오류",
+      "파일 복사 오류 Windows",
+      "0x8007045D I/O device error",
+      "Windows disk read write error",
+      "chkdsk 저장 장치 검사"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-03T02:28:09.496Z",
+    "updatedAt": "2026-12-03T02:28:09.496Z",
+    "verifiedAt": "2026-12-03T02:28:09.496Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x0000007e--system-thread-exception-not-handled--mx6xt7p0-2",
+    "category": "하드웨어/드라이버",
+    "code": "0x0000007E (SYSTEM_THREAD_EXCEPTION_NOT_HANDLED)",
+    "title": "Windows 10/11에서 SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (0x0000007E) 블루스크린: 드라이버 예외 확인",
+    "title_en": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (0x0000007E) Blue Screen on Windows 10/11: Investigate Driver Exceptions",
+    "symptoms": "시스템 스레드에서 처리되지 않은 예외가 발생하면 Windows가 0x0000007E 중지 코드를 표시하고 재부팅할 수 있습니다. 화면에 특정 드라이버 파일이 표시되거나, 드라이버 설치·업데이트 후 문제가 시작되면 해당 드라이버의 호환성 또는 손상이 원인일 수 있습니다. 코드만으로 원인을 단정할 수는 없습니다.",
+    "symptoms_en": "When a system thread raises an unhandled exception, Windows may stop with bug check 0x0000007E and restart. A driver file named on the blue screen, or a problem that began after a driver installation or update, can point to an incompatible or damaged driver. The code alone does not establish the cause.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Recent system bug-check events:'\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 10 | Select-Object TimeCreated, ProviderName, Message | Format-List\nWrite-Output 'Present problem devices:'\nGet-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Error' -or $_.Problem -ne 0 } | Select-Object Class, FriendlyName, InstanceId, Status, Problem | Format-Table -AutoSize\nWrite-Output 'Recent minidump files (if available):'\nGet-ChildItem -LiteralPath \"$env:SystemRoot\\Minidump\" -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 FullName, LastWriteTime",
+    "manualSteps": [
+      "블루스크린에 표시된 드라이버 파일 이름과 발생 시점을 기록하고, 재부팅 후에도 반복되는지 확인합니다.",
+      "문제가 특정 드라이버 업데이트 직후 시작됐다면 설정 > Windows 업데이트 > 업데이트 기록 > 업데이트 제거에서 해당 드라이버 업데이트를 제거하거나 장치 관리자에서 드라이버 롤백을 시도합니다.",
+      "장치 관리자에서 오류 표시가 있는 장치를 확인하고, PC 또는 장치 제조업체가 제공하는 Windows 10/11용 호환 드라이버를 설치합니다.",
+      "안전 모드에서도 문제가 반복되는지 확인합니다. 필요하면 관리자 터미널에서 DISM.exe /Online /Cleanup-Image /RestoreHealth 실행 후 sfc /scannow를 실행하고 재시작합니다."
+    ],
+    "manualSteps_en": [
+      "Record any driver filename shown on the blue screen and when the failure began; check whether it recurs after restarting.",
+      "If the issue began immediately after a driver update, try Settings > Windows Update > Update history > Uninstall updates, or roll back the driver in Device Manager.",
+      "Check Device Manager for devices marked with an error and install a Windows 10/11-compatible driver from the PC or device manufacturer's support site.",
+      "Check whether the issue also occurs in Safe Mode. If appropriate, run DISM.exe /Online /Cleanup-Image /RestoreHealth followed by sfc /scannow in an elevated terminal, then restart."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7e--system-thread-exception-not-handled",
+      "https://support.microsoft.com/en-us/windows/start-your-pc-in-safe-mode-in-windows-92c27cff-db89-8644-1ce4-b3e5e56fe234"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x0000007E 블루스크린",
+      "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED 드라이버",
+      "Windows 11 드라이버 예외",
+      "0x0000007E blue screen",
+      "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED driver",
+      "Windows 10 minidump troubleshooting"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-03T02:28:09.496Z",
+    "updatedAt": "2026-12-03T02:28:09.496Z",
+    "verifiedAt": "2026-12-03T02:28:09.496Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
+    "category": "디스플레이/그래픽",
+    "code": "0xC0000374 (STATUS_HEAP_CORRUPTION)",
+    "title": "Windows 10/11 그래픽 앱 실행 중 힙 손상 오류 (0xC0000374) 진단",
+    "title_en": "Diagnosing Heap Corruption (0xC0000374) in Graphics Apps on Windows 10/11",
+    "symptoms": "게임이나 그래픽 앱이 예기치 않게 종료되거나, 응용 프로그램 로그에 예외 코드 0xC0000374가 기록될 수 있습니다. 이 코드는 프로세스 힙 손상을 나타내며, 특정 그래픽 드라이버나 앱의 결함·호환성 문제가 원인일 수 있지만 코드만으로 그래픽 하드웨어 결함을 단정할 수는 없습니다.",
+    "symptoms_en": "A game or graphics application may close unexpectedly, with exception code 0xC0000374 recorded in the application log. The code indicates heap corruption in the process; a graphics driver or application defect or compatibility issue may be involved, but the code alone does not establish a graphics hardware fault.",
+    "script": "$ErrorActionPreference = 'Continue'\n$since = (Get-Date).AddDays(-7)\n$events = Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = $since; Id = 1000, 1001 } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match '0xc0000374|c0000374|STATUS_HEAP_CORRUPTION' }\nif ($events) { $events | Select-Object TimeCreated, Id, ProviderName, Message | Format-List } else { 'No matching Application Error or Windows Error Reporting events found in the last 7 days.' }\n'Installed display adapters:'\nGet-PnpDevice -Class Display -ErrorAction SilentlyContinue | Select-Object Status, FriendlyName, InstanceId | Format-Table -AutoSize\n'No system settings or files were changed.'",
+    "manualSteps": [
+      "이벤트 뷰어에서 Windows 로그 > 응용 프로그램을 열고, 오류 발생 시각의 Application Error 또는 Windows Error Reporting 항목에서 예외 코드와 충돌한 앱을 확인합니다.",
+      "문제가 특정 앱에서만 발생하면 해당 앱을 업데이트하고, 앱 설정에서 오버레이·플러그인·모드를 일시적으로 끈 뒤 재현 여부를 확인합니다.",
+      "장치 관리자 > 디스플레이 어댑터에서 그래픽 장치의 드라이버 속성을 확인합니다. 문제가 드라이버 업데이트 직후 시작됐다면 드라이버 롤백을 시도하고, 그렇지 않으면 PC 또는 GPU 제조업체가 제공하는 호환 드라이버를 설치합니다.",
+      "Windows 업데이트를 적용하고 재부팅한 다음 앱을 다시 시험합니다. 계속되면 이벤트 로그에서 반복적으로 기록되는 충돌 모듈 이름을 확인해 앱 또는 그래픽 드라이버 지원 담당자에게 제공합니다."
+    ],
+    "manualSteps_en": [
+      "Open Event Viewer > Windows Logs > Application and inspect the Application Error or Windows Error Reporting entry at the time of the crash for the exception code and failing application.",
+      "If only one application is affected, update it and temporarily disable its overlays, plug-ins, or mods to check whether the crash recurs.",
+      "In Device Manager > Display adapters, inspect the graphics device driver. If the issue began after a driver update, try Roll Back Driver; otherwise install a compatible driver supplied by the PC or GPU manufacturer.",
+      "Install Windows updates and restart, then test the application again. If the issue persists, note any repeatedly reported faulting module in Event Viewer and provide it to the application or graphics-driver support team."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--400-499-",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC0000374 힙 손상 그래픽 앱",
+      "Windows 게임 예외 코드 C0000374",
+      "0xC0000374 heap corruption graphics app",
+      "Windows Event Viewer graphics application crash",
+      "디스플레이 드라이버 앱 충돌 진단"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-03T02:28:09.496Z",
+    "updatedAt": "2026-12-03T02:28:09.496Z",
+    "verifiedAt": "2026-12-03T02:28:09.496Z",
     "verificationStatus": "verified"
   }
 ]
