@@ -8195,5 +8195,39 @@
     "createdAt": "2026-12-03T18:14:31.293+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1796289271300-1"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0xA (IRQL_NOT_LESS_OR_EQUAL)",
+    "title": "Windows 10/11의 IRQL_NOT_LESS_OR_EQUAL 블루스크린(0xA): 드라이버 또는 커널 메모리 접근 문제",
+    "title_en": "IRQL_NOT_LESS_OR_EQUAL Blue Screen (0xA) on Windows 10/11: Driver or Kernel Memory Access Issue",
+    "symptoms": "블루스크린에 IRQL_NOT_LESS_OR_EQUAL 또는 중지 코드 0xA가 표시되고, 재부팅 후에도 특정 장치나 드라이버 사용 중 문제가 반복될 수 있습니다. 최근 설치한 드라이버, 시스템 서비스 또는 하드웨어가 원인일 수 있습니다.",
+    "symptoms_en": "A blue screen displays IRQL_NOT_LESS_OR_EQUAL or stop code 0xA. The issue may recur while using a particular device or driver; a recently installed driver, system service, or hardware component may be involved.",
+    "script": "$ErrorActionPreference = 'Continue'\n# Non-destructive diagnostics: collect recent bugcheck events and driver inventory; makes no system changes.\n$since = (Get-Date).AddDays(-7)\n$events = Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001; StartTime=$since} -MaxEvents 20 | Where-Object { $_.Message -match '0x0000000a|0xA\\b|IRQL_NOT_LESS_OR_EQUAL' }\n$drivers = Get-CimInstance Win32_PnPSignedDriver | Select-Object DeviceName, DriverProviderName, DriverVersion, DriverDate, InfName\n$out = Join-Path $env:USERPROFILE 'Desktop\\IRQL-0xA-diagnostics.txt'\n\"Recent matching bugcheck events:\" | Out-File -FilePath $out -Encoding utf8\n$events | Format-List TimeCreated, ProviderName, Message | Out-File -FilePath $out -Append -Encoding utf8\n\"`nSigned device driver inventory:\" | Out-File -FilePath $out -Append -Encoding utf8\n$drivers | Format-Table -AutoSize | Out-String -Width 240 | Out-File -FilePath $out -Append -Encoding utf8\nWrite-Output \"Diagnostics saved to $out\"",
+    "manualSteps": [
+      "블루스크린에 표시된 중지 코드와 발생 시점을 기록하고, 최근 연결한 장치나 설치·업데이트한 드라이버가 있는지 확인합니다.",
+      "안전 모드로 부팅한 뒤 장치 관리자를 열고, 문제가 시작된 시점에 변경된 장치의 드라이버를 롤백하거나 제조업체의 Windows 10/11용 드라이버로 업데이트합니다.",
+      "외부 주변 장치를 분리하고 정상 작동 여부를 확인합니다. 문제가 사라지면 장치를 하나씩 다시 연결해 원인을 좁힙니다.",
+      "관리자 권한 터미널에서 DISM.exe /Online /Cleanup-Image /RestoreHealth를 실행한 다음 sfc /scannow를 실행하고 PC를 다시 시작합니다."
+    ],
+    "manualSteps_en": [
+      "Record the stop code and when the blue screen occurs; check for devices recently connected and drivers recently installed or updated.",
+      "Boot into Safe Mode and open Device Manager. Roll back the driver changed around the time the issue began, or install a Windows 10/11 driver from the device manufacturer's website.",
+      "Disconnect external peripherals and check whether the system stabilizes. If it does, reconnect devices one at a time to help identify the cause.",
+      "In an elevated Terminal, run DISM.exe /Online /Cleanup-Image /RestoreHealth, then run sfc /scannow and restart the PC."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xa--irql-not-less-or-equal",
+      "https://support.microsoft.com/en-us/windows/start-your-pc-in-safe-mode-in-windows-92c27cff-db89-8644-1ce4-b3e5e56fe234"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-03T18:15:15.430+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796289315440-0"
   }
 ]
