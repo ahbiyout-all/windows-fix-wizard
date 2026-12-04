@@ -171,7 +171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -215,7 +215,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -557,7 +557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -760,8 +760,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-05T00:00:17.956+09:00",
-    "updatedAt": "2026-12-05T00:00:17.956+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00",
+    "updatedAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -803,8 +803,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-05T00:00:17.956+09:00",
-    "updatedAt": "2026-12-05T00:00:17.956+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00",
+    "updatedAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "kb-hardware-code43",
@@ -845,8 +845,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-05T00:00:17.956+09:00",
-    "updatedAt": "2026-12-05T00:00:17.956+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00",
+    "updatedAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -889,7 +889,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00",
-    "updatedAt": "2026-12-05T07:35:58.629+09:00"
+    "updatedAt": "2026-12-05T07:36:08.667+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -989,7 +990,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
       "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1041,7 +1042,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1093,9 +1094,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x133-dpc-watchdog-violation",
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1150,7 +1152,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1200,9 +1202,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi",
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1257,7 +1260,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1355,7 +1358,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1406,7 +1409,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1458,7 +1461,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1510,7 +1513,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1562,7 +1565,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1614,7 +1617,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1666,7 +1669,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1715,9 +1718,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1769,7 +1773,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1820,9 +1824,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
+      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36",
+      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1871,9 +1876,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://www.microsoft.com/en-us/wdsi/definitions",
       "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1927,7 +1933,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -2031,7 +2037,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2084,7 +2090,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2136,7 +2142,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2187,7 +2193,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2239,7 +2245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2293,7 +2299,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-521a123e-ed10-759c-7607-160bf2e6d97e",
       "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/troubleshoot-packaged-apps"
     ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "lastLinkCheckAt": "2026-12-05T07:37:05.591+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2339,13 +2345,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T12:12:06.389Z",
     "updatedAt": "2026-10-28T12:12:06.389Z",
     "verifiedAt": "2026-10-28T12:12:06.389Z",
-    "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f",
-      "https://learn.microsoft.com/en-us/windows/deployment/troubleshoot/windows-activation-error-codes"
-    ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2391,13 +2391,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T12:12:06.389Z",
     "updatedAt": "2026-10-28T12:12:06.389Z",
     "verifiedAt": "2026-10-28T12:12:06.389Z",
-    "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-kms-activation-code-0xc004f074",
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f"
-    ],
-    "lastLinkCheckAt": "2026-12-05T07:35:58.629+09:00"
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -8338,147 +8332,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1796289318828-1",
     "createdAt": "2026-12-03T18:08:29.381+09:00"
-  },
-  {
-    "id": "gh-0x000000ef--critical-process-died--mx93wzze-1",
-    "category": "성능/프리징",
-    "code": "0x000000EF (CRITICAL_PROCESS_DIED)",
-    "title": "Windows 10/11에서 CRITICAL_PROCESS_DIED (0x000000EF)로 발생하는 반복 프리징·재부팅 진단",
-    "title_en": "Diagnosing Repeated Freezes and Restarts from CRITICAL_PROCESS_DIED (0x000000EF) on Windows 10/11",
-    "symptoms": "중요한 Windows 시스템 프로세스가 종료되면 시스템이 멈추거나 0x000000EF 블루스크린과 함께 재부팅될 수 있습니다. 손상된 시스템 파일, 저장 장치 오류 또는 드라이버 문제 등이 원인일 수 있으며, 이 코드는 단독으로 원인을 특정하지 않습니다.",
-    "symptoms_en": "If a critical Windows system process terminates, the system may freeze or restart with a 0x000000EF bug check. System-file corruption, storage problems, or driver issues can contribute; the code alone does not identify the cause.",
-    "script": "Write-Host 'Checking and repairing Windows component files...'; DISM.exe /Online /Cleanup-Image /RestoreHealth; if ($LASTEXITCODE -ne 0) { Write-Warning \"DISM exited with code $LASTEXITCODE\" }; sfc.exe /scannow",
-    "manualSteps": [
-      "관리자 권한 터미널에서 제공된 DISM 및 SFC 검사를 실행하고 완료될 때까지 기다립니다.",
-      "오류가 시작되기 직전에 설치한 드라이버나 시스템 유틸리티가 있다면 장치 관리자에서 해당 드라이버를 롤백하거나 제거한 뒤 재부팅합니다.",
-      "Windows 메모리 진단을 실행하고, 제조업체의 저장 장치 진단 도구로 드라이브 상태를 확인합니다.",
-      "계속 발생하면 블루스크린 덤프와 이벤트 뷰어의 시스템 로그를 확인해 종료된 프로세스와 관련 드라이버를 좁힙니다."
-    ],
-    "manualSteps_en": [
-      "Run the supplied DISM and SFC checks in an elevated terminal and let them finish.",
-      "If the issue began after a driver or system utility change, roll back or uninstall that driver in Device Manager, then restart.",
-      "Run Windows Memory Diagnostic and check the drive with its manufacturer's diagnostic utility.",
-      "If crashes continue, inspect the crash dump and System event log to narrow down the failed process and related driver."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died",
-      "https://support.microsoft.com/en-us/windows/using-system-file-checker-in-windows-9e2f8a2b-7f5a-4b75-8c3b-3b5f4b0f5b3b"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "CRITICAL_PROCESS_DIED 0x000000EF",
-      "중요 프로세스 종료 블루스크린",
-      "Windows 시스템 파일 복구 DISM SFC",
-      "critical process died freeze Windows",
-      "블루스크린 덤프 분석"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-04T14:56:27.944Z",
-    "updatedAt": "2026-12-04T14:56:27.944Z",
-    "verifiedAt": "2026-12-04T14:56:27.944Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0x0000009e--user-mode-health-monitor--mx93xz9r-2",
-    "category": "하드웨어/드라이버",
-    "code": "0x0000009E (USER_MODE_HEALTH_MONITOR)",
-    "title": "Windows 10/11 블루스크린 0x0000009E: 사용자 모드 상태 모니터 시간 초과 진단",
-    "title_en": "Windows 10/11 Bug Check 0x0000009E: Diagnose a User-Mode Health Monitor Timeout",
-    "symptoms": "시스템이 블루스크린과 함께 USER_MODE_HEALTH_MONITOR(0x0000009E)를 표시하고 재시작할 수 있습니다. 사용자 모드 상태 모니터가 제한 시간 안에 응답하지 않을 때 발생하며, 특정 드라이버나 장치의 정지 여부를 덤프 파일과 이벤트 로그에서 확인해야 합니다. 이 코드는 하드웨어 고장을 단정하지 않습니다.",
-    "symptoms_en": "Windows may crash and restart with USER_MODE_HEALTH_MONITOR (0x0000009E). It indicates that a user-mode health monitor did not respond within its timeout; crash dumps and event logs can help identify a stalled driver or device. The code alone does not prove hardware failure.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Recent bugcheck and hardware-related system events:'\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 1001, 17, 18, 19, 41, 6008; StartTime = (Get-Date).AddDays(-7) } -ErrorAction SilentlyContinue | Select-Object -First 30 TimeCreated, Id, ProviderName, Message | Format-List\nWrite-Output 'Available recent crash dumps:'\nGet-ChildItem -LiteralPath 'C:\\Windows\\Minidump' -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 10 FullName, Length, LastWriteTime\nif (Test-Path -LiteralPath 'C:\\Windows\\MEMORY.DMP') { Get-Item -LiteralPath 'C:\\Windows\\MEMORY.DMP' | Select-Object FullName, Length, LastWriteTime }",
-    "manualSteps": [
-      "설정 > 시스템 > 정보에서 Windows 빌드와 최근 문제 발생 시점을 확인하고, 블루스크린에 표시된 0x0000009E 코드를 기록합니다.",
-      "PowerShell 스크립트 결과에서 BugCheck 이벤트(이벤트 ID 1001)와 문제 발생 직전의 장치·드라이버 이벤트를 확인합니다.",
-      "C:\\Windows\\Minidump의 최신 덤프 파일을 보존하고, WinDbg의 !analyze -v 결과에서 반복적으로 지목되는 모듈이나 드라이버를 확인합니다.",
-      "문제 직전에 설치한 드라이버나 장치를 확인합니다. 해당 장치의 제조사 또는 Windows Update에서 제공하는 호환 드라이버를 설치하거나, 장치 관리자에서 이전 드라이버로 롤백합니다.",
-      "BIOS/펌웨어와 장치 연결 상태를 점검하고 재발 여부를 확인합니다. 덤프에 드라이버가 특정되지 않으면 임의로 드라이버를 제거하지 말고 덤프와 이벤트 로그를 함께 진단합니다."
-    ],
-    "manualSteps_en": [
-      "Check the Windows build and when the issue began in Settings > System > About; record the 0x0000009E stop code.",
-      "Review the PowerShell output for BugCheck event 1001 and device or driver events immediately before the crash.",
-      "Preserve the latest dump in C:\\Windows\\Minidump and inspect WinDbg !analyze -v output for a repeatedly implicated module or driver.",
-      "Identify recently installed devices or drivers. Install a compatible driver from the device manufacturer or Windows Update, or use Device Manager to roll back the driver.",
-      "Check firmware and device connections, then monitor for recurrence. If the dump does not identify a driver, do not remove drivers speculatively; diagnose using the dump and event logs together."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9e--user-mode-health-monitor",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/analyzing-a-kernel-mode-dump-file-with-windbg"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "0x0000009E 블루스크린",
-      "USER_MODE_HEALTH_MONITOR 덤프 분석",
-      "Windows BugCheck 1001 드라이버",
-      "bug check 0x9E Windows",
-      "WinDbg analyze -v crash dump"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-04T14:56:27.944Z",
-    "updatedAt": "2026-12-04T14:56:27.944Z",
-    "verifiedAt": "2026-12-04T14:56:27.944Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0xc00d4e85-mx94082h-3",
-    "category": "오디오/사운드",
-    "code": "0xC00D4E85",
-    "title": "Windows 10/11 오디오 녹음 중 미디어 캡처 시간 초과 오류 (0xC00D4E85)",
-    "title_en": "Windows 10/11 Audio Recording Media Capture Timeout (0xC00D4E85)",
-    "symptoms": "마이크 녹음이나 앱의 오디오 캡처가 시작되지 않거나, 녹음 도중 중단되면서 0xC00D4E85가 표시될 수 있습니다. 캡처 장치가 응답하지 않거나, 마이크 접근 권한·입력 장치 선택·오디오 캡처 서비스 상태에 문제가 있을 때 발생할 수 있습니다.",
-    "symptoms_en": "Microphone recording or an app's audio capture may fail to start or stop unexpectedly with 0xC00D4E85. This can occur when the capture device does not respond, microphone access is blocked, the wrong input device is selected, or audio capture components are not responding.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output '=== Audio capture diagnostic (read-only) ==='\nGet-PnpDevice -Class AudioEndpoint -PresentOnly | Format-Table Status, FriendlyName, InstanceId -AutoSize\nWrite-Output '=== Audio services ==='\nGet-Service Audiosrv,AudioEndpointBuilder | Format-Table Name, Status, StartType -AutoSize\nWrite-Output '=== Microphone privacy policy values ==='\n$paths = @('HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone', 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone')\nforeach ($path in $paths) { if (Test-Path $path) { Get-ItemProperty $path | Select-Object PSPath, Value } }\nWrite-Output 'Diagnostic only: no settings or devices were changed.'",
-    "manualSteps": [
-      "열려 있는 녹음 앱을 닫고 설정 > 시스템 > 소리에서 올바른 입력 장치를 선택한 뒤 입력 레벨이 반응하는지 확인합니다.",
-      "설정 > 개인 정보 및 보안 > 마이크(Windows 10에서는 설정 > 개인 정보 > 마이크)에서 마이크 접근과 해당 앱의 접근을 허용합니다.",
-      "설정 > 시스템 > 문제 해결 > 기타 문제 해결사에서 오디오 녹음 문제 해결사를 실행합니다. Windows 10에서는 설정 > 업데이트 및 보안 > 문제 해결에서 관련 문제 해결사를 찾습니다.",
-      "장치 관리자에서 오디오 입력 및 출력 항목의 마이크를 사용 안 함으로 설정한 뒤 다시 사용하도록 설정합니다. 문제가 계속되면 PC 제조업체의 Windows용 오디오 드라이버를 확인하고 설치합니다."
-    ],
-    "manualSteps_en": [
-      "Close recording apps. In Settings > System > Sound, select the intended input device and check whether its input level responds.",
-      "Allow microphone access and the affected app under Settings > Privacy & security > Microphone (Windows 10: Settings > Privacy > Microphone).",
-      "Run the Recording Audio troubleshooter under Settings > System > Troubleshoot > Other troubleshooters. In Windows 10, look under Settings > Update & Security > Troubleshoot.",
-      "In Device Manager, disable and then re-enable the microphone under Audio inputs and outputs. If the issue persists, check the PC manufacturer's Windows audio driver and install an appropriate update."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/medfound/mf-err-codes",
-      "https://support.microsoft.com/en-us/windows/fix-microphone-problems"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "0xC00D4E85 녹음 오류",
-      "Windows 오디오 캡처 시간 초과",
-      "마이크 녹음 중단 해결",
-      "0xC00D4E85 recording error",
-      "Windows audio capture timeout",
-      "microphone recording troubleshooting"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-04T14:56:27.944Z",
-    "updatedAt": "2026-12-04T14:56:27.944Z",
-    "verifiedAt": "2026-12-04T14:56:27.944Z",
-    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800f0825-mx9k9env-1",
