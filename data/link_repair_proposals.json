@@ -1,5 +1,27 @@
 [
   {
+    "id": "lrp-1796423764606-fd05",
+    "issueId": "kb-performance-disk100",
+    "issueCode": "DISK_USAGE_100",
+    "issueTitle": "Windows 10/11 작업 관리자 디스크 사용률 100% 프리징",
+    "originalUrl": "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
+    "proposedTitle": "Free up drive space in Windows",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "support.microsoft.com",
+    "reason": "저장 공간을 확보하는 방법을 안내해 디스크 공간 부족으로 인한 성능 저하를 점검하는 데 도움이 됩니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "pollinations",
+    "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "github-actions",
+    "githubSynced": true,
+    "checkedAt": "2026-12-05T07:35:58.629+09:00",
+    "resolvedAt": "2026-12-05T07:35:58.629+09:00"
+  },
+  {
     "id": "lrp-1796396545586-da0m",
     "issueId": "kb-store-0x80073d05",
     "issueCode": "0x80073D05",
