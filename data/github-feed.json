@@ -1,27 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-04T04:25:22.284Z",
+  "lastCollectedAt": "2026-12-04T14:56:27.944Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "파일 시스템/저장소",
+  "targetCategory": "오디오/사운드",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 183,
+  "totalIssuesCount": 186,
   "newIssues": [
     {
-      "id": "gh-0x000000a5--acpi-bios-error--mx8hdcga-1",
-      "code": "0x000000A5 (ACPI_BIOS_ERROR)",
-      "title": "Windows 10/11 설치·부팅 중 ACPI_BIOS_ERROR (0x000000A5): BIOS와 ACPI 호환성 점검",
-      "category": "하드웨어/드라이버"
-    },
-    {
-      "id": "gh-0x80004005-mx8hdo1m-2",
-      "code": "0x80004005",
-      "title": "Windows 10/11에서 레지스트리 오류로 인한 성능 저하",
+      "id": "gh-0x000000ef--critical-process-died--mx93wzze-1",
+      "code": "0x000000EF (CRITICAL_PROCESS_DIED)",
+      "title": "Windows 10/11에서 CRITICAL_PROCESS_DIED (0x000000EF)로 발생하는 반복 프리징·재부팅 진단",
       "category": "성능/프리징"
     },
     {
-      "id": "gh-0x80042306-mx8hecfr-3",
-      "code": "0x80042306",
-      "title": "Windows 10/11 백업·복원 중 볼륨 섀도 복사본 오류 0x80042306: VSS 공급자 충돌 진단",
-      "category": "파일 시스템/저장소"
+      "id": "gh-0x0000009e--user-mode-health-monitor--mx93xz9r-2",
+      "code": "0x0000009E (USER_MODE_HEALTH_MONITOR)",
+      "title": "Windows 10/11 블루스크린 0x0000009E: 사용자 모드 상태 모니터 시간 초과 진단",
+      "category": "하드웨어/드라이버"
+    },
+    {
+      "id": "gh-0xc00d4e85-mx94082h-3",
+      "code": "0xC00D4E85",
+      "title": "Windows 10/11 오디오 녹음 중 미디어 캡처 시간 초과 오류 (0xC00D4E85)",
+      "category": "오디오/사운드"
     }
   ]
 }
