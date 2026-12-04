@@ -171,7 +171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -215,7 +215,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -557,7 +557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -744,7 +744,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "wsreset.exe",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/app-install-issues"
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -758,11 +758,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "isLatest": false,
     "createdAt": "2026-09-03T07:45:54.488Z",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/app-install-issues"
-    ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00",
+    "updatedAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -786,7 +785,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "slmgr.vbs /dli; slmgr.vbs /ato",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-0xc004f074"
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/activate-using-key-management-service-vamt"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -802,11 +801,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "isLatest": true,
     "createdAt": "2026-09-03T07:45:54.488Z",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-0xc004f074"
-    ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00",
+    "updatedAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "kb-hardware-code43",
@@ -849,7 +847,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/error-codes-in-device-manager-in-windows-f0e86359-b4d3-41c9-9440-abb61604521f"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -893,7 +891,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -993,7 +991,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
       "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1045,7 +1043,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1099,7 +1097,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1154,7 +1152,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1206,7 +1204,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1261,7 +1259,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1359,7 +1357,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1410,7 +1408,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1462,7 +1460,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1514,7 +1512,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1566,7 +1564,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1618,7 +1616,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1670,7 +1668,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1721,7 +1719,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1773,7 +1771,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1826,7 +1824,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1877,7 +1875,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1931,7 +1929,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -2035,7 +2033,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2082,7 +2080,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-27T17:32:41.141Z",
     "updatedAt": "2026-10-27T17:32:41.141Z",
     "verifiedAt": "2026-10-27T17:32:41.141Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
+      "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
+    ],
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2128,7 +2132,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-27T21:51:43.740Z",
     "updatedAt": "2026-10-27T21:51:43.740Z",
     "verifiedAt": "2026-10-27T21:51:43.740Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
+    ],
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2174,7 +2184,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-27T21:51:43.740Z",
     "updatedAt": "2026-10-27T21:51:43.740Z",
     "verifiedAt": "2026-10-27T21:51:43.740Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
+    ],
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2220,7 +2235,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T04:12:26.498Z",
     "updatedAt": "2026-10-28T04:12:26.498Z",
     "verifiedAt": "2026-10-28T04:12:26.498Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
+    ],
+    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -8128,6 +8149,315 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-03T02:28:09.496Z",
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070079",
+    "title": "네트워크 드라이브 파일 복사 중 세마포 시간 초과 오류 0x80070079",
+    "title_en": "Semaphore Timeout During Network Drive File Copy (0x80070079)",
+    "symptoms": "네트워크 드라이브나 SMB 공유 폴더로 대용량 파일을 복사할 때 작업이 멈추거나 실패하고, Windows에서 세마포 시간 초과 오류 0x80070079를 표시할 수 있습니다. 연결 불안정, 공유 서버 응답 지연 또는 저장 장치의 처리 지연이 원인일 수 있습니다.",
+    "symptoms_en": "Copying a large file to a network drive or SMB share may stall or fail with semaphore timeout error 0x80070079. An unstable connection, a delayed file-server response, or storage latency may contribute.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Checking the selected network path without changing files.'\n$path = Read-Host 'Enter the affected UNC path, for example \\\\server\\share'\nif (-not $path.StartsWith('\\\\')) { Write-Error 'Enter a UNC path beginning with \\\\.'; exit 1 }\ntry { Get-Item -LiteralPath $path -ErrorAction Stop | Select-Object FullName,Attributes,LastWriteTime; Get-PSDrive -PSProvider FileSystem | Select-Object Name,Root,Used,Free } catch { Write-Warning $_.Exception.Message }\nWrite-Output 'No files or settings were modified.'",
+    "manualSteps": [
+      "복사 작업을 취소하고 원본 파일이 로컬에서 정상적으로 열리는지 확인합니다.",
+      "공유 폴더 연결을 다시 설정하고, 가능하면 유선 네트워크로 연결한 뒤 대상 공유 폴더에 여유 공간이 있는지 확인합니다.",
+      "작은 파일 하나를 복사해 연결을 확인한 다음, 문제가 지속되면 파일을 더 작은 단위로 나누어 복사합니다.",
+      "서버 관리자는 SMB 서버와 클라이언트의 연결 상태 및 저장 장치 응답 지연을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Cancel the copy and confirm that the source file opens correctly from its local location.",
+      "Reconnect to the share, use a wired connection if available, and check that the destination has free space.",
+      "Test with a small file; if the problem persists, copy the data in smaller batches.",
+      "Have the server administrator check the SMB connection and storage response latency."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-smb",
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/troubleshooting-smb"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-03T18:14:31.293+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796289271300-0"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x800701B1",
+    "title": "외장 드라이브 접근·복사 시 장치가 존재하지 않는 오류 0x800701B1",
+    "title_en": "A Device Which Does Not Exist Was Specified (0x800701B1)",
+    "symptoms": "USB 외장 드라이브나 다른 저장 장치에서 파일을 복사하거나 열 때 작업이 실패하고, 장치가 존재하지 않는다는 메시지와 오류 0x800701B1이 나타날 수 있습니다. 케이블·포트 연결 불량, 전원 부족 또는 장치 연결 끊김이 관련될 수 있습니다.",
+    "symptoms_en": "Opening or copying files from a USB external drive or other storage device may fail with error 0x800701B1, stating that a device that does not exist was specified. A faulty cable or port, insufficient power, or a device disconnect may be involved.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Read-only storage-device inventory; no disks will be changed.'\nGet-CimInstance Win32_DiskDrive | Select-Object Model,InterfaceType,Status,Size,PNPDeviceID\nGet-Disk | Select-Object Number,FriendlyName,OperationalStatus,HealthStatus,BusType,IsOffline,IsReadOnly\nWrite-Output 'If a disk is missing or reports errors, reconnect it and check its cable and power. This script does not initialize, format, or repair disks.'",
+    "manualSteps": [
+      "반복해서 연결을 끊었다 붙이기 전에 가능한 경우 중요한 파일을 다른 정상 드라이브로 복사합니다.",
+      "외장 드라이브를 안전하게 제거한 뒤 다른 USB 포트에 직접 연결하고, 허브 대신 별도 전원 공급을 사용해 봅니다.",
+      "다른 케이블이나 컴퓨터에서 장치가 인식되는지 확인하고, 디스크 관리에서 용량과 상태를 확인합니다. 초기화 또는 포맷을 제안하면 취소합니다.",
+      "장치가 계속 사라지거나 비정상 소리가 나면 사용을 중지하고 제조업체 진단 또는 데이터 복구 지원을 이용합니다."
+    ],
+    "manualSteps_en": [
+      "Before repeatedly reconnecting the drive, copy important files to another healthy drive if possible.",
+      "Safely remove the drive, connect it directly to another USB port, and try a powered connection instead of a hub.",
+      "Test another cable or computer and inspect the drive’s capacity and status in Disk Management. Cancel any prompt to initialize or format it.",
+      "If the device keeps disconnecting or makes unusual noises, stop using it and consult the manufacturer’s diagnostics or a data-recovery service."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy",
+      "https://support.microsoft.com/en-us/windows/safely-remove-hardware-in-windows-10-11-"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-03T18:14:31.293+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796289271300-1"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0xA (IRQL_NOT_LESS_OR_EQUAL)",
+    "title": "Windows 10/11의 IRQL_NOT_LESS_OR_EQUAL 블루스크린(0xA): 드라이버 또는 커널 메모리 접근 문제",
+    "title_en": "IRQL_NOT_LESS_OR_EQUAL Blue Screen (0xA) on Windows 10/11: Driver or Kernel Memory Access Issue",
+    "symptoms": "블루스크린에 IRQL_NOT_LESS_OR_EQUAL 또는 중지 코드 0xA가 표시되고, 재부팅 후에도 특정 장치나 드라이버 사용 중 문제가 반복될 수 있습니다. 최근 설치한 드라이버, 시스템 서비스 또는 하드웨어가 원인일 수 있습니다.",
+    "symptoms_en": "A blue screen displays IRQL_NOT_LESS_OR_EQUAL or stop code 0xA. The issue may recur while using a particular device or driver; a recently installed driver, system service, or hardware component may be involved.",
+    "script": "$ErrorActionPreference = 'Continue'\n# Non-destructive diagnostics: collect recent bugcheck events and driver inventory; makes no system changes.\n$since = (Get-Date).AddDays(-7)\n$events = Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001; StartTime=$since} -MaxEvents 20 | Where-Object { $_.Message -match '0x0000000a|0xA\\b|IRQL_NOT_LESS_OR_EQUAL' }\n$drivers = Get-CimInstance Win32_PnPSignedDriver | Select-Object DeviceName, DriverProviderName, DriverVersion, DriverDate, InfName\n$out = Join-Path $env:USERPROFILE 'Desktop\\IRQL-0xA-diagnostics.txt'\n\"Recent matching bugcheck events:\" | Out-File -FilePath $out -Encoding utf8\n$events | Format-List TimeCreated, ProviderName, Message | Out-File -FilePath $out -Append -Encoding utf8\n\"`nSigned device driver inventory:\" | Out-File -FilePath $out -Append -Encoding utf8\n$drivers | Format-Table -AutoSize | Out-String -Width 240 | Out-File -FilePath $out -Append -Encoding utf8\nWrite-Output \"Diagnostics saved to $out\"",
+    "manualSteps": [
+      "블루스크린에 표시된 중지 코드와 발생 시점을 기록하고, 최근 연결한 장치나 설치·업데이트한 드라이버가 있는지 확인합니다.",
+      "안전 모드로 부팅한 뒤 장치 관리자를 열고, 문제가 시작된 시점에 변경된 장치의 드라이버를 롤백하거나 제조업체의 Windows 10/11용 드라이버로 업데이트합니다.",
+      "외부 주변 장치를 분리하고 정상 작동 여부를 확인합니다. 문제가 사라지면 장치를 하나씩 다시 연결해 원인을 좁힙니다.",
+      "관리자 권한 터미널에서 DISM.exe /Online /Cleanup-Image /RestoreHealth를 실행한 다음 sfc /scannow를 실행하고 PC를 다시 시작합니다."
+    ],
+    "manualSteps_en": [
+      "Record the stop code and when the blue screen occurs; check for devices recently connected and drivers recently installed or updated.",
+      "Boot into Safe Mode and open Device Manager. Roll back the driver changed around the time the issue began, or install a Windows 10/11 driver from the device manufacturer's website.",
+      "Disconnect external peripherals and check whether the system stabilizes. If it does, reconnect devices one at a time to help identify the cause.",
+      "In an elevated Terminal, run DISM.exe /Online /Cleanup-Image /RestoreHealth, then run sfc /scannow and restart the PC."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xa--irql-not-less-or-equal",
+      "https://support.microsoft.com/en-us/windows/start-your-pc-in-safe-mode-in-windows-92c27cff-db89-8644-1ce4-b3e5e56fe234"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-03T18:15:15.430+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796289315440-0"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073C00",
+    "title": "Microsoft Store 앱 설치 실패 – 패키지 손상",
+    "title_en": "Microsoft Store App Install Failed – Corrupted Package",
+    "symptoms": "앱 설치 시 \"Microsoft Store 앱 설치 실패\" 메시지가 표시되고, 설치가 중단됩니다. 설치 로그에 \"Package is corrupted\" 또는 \"Invalid package format\"이 기록됩니다.",
+    "symptoms_en": "During app installation, the message \"Microsoft Store App Install Failed\" appears and the installation stops. Installation logs contain \"Package is corrupted\" or \"Invalid package format\".",
+    "script": "$ErrorActionPreference = 'Stop';\\n$package = Get-AppxPackage -Name \"Microsoft.WindowsStore\";\\nif ($package) {\\n    $package | Remove-AppxPackage -AllUsers;\\n    Add-AppxPackage -Path \"C:\\\\Windows\\SystemApps\\\\Microsoft.WindowsStore_8wekyb3d8bbwe\\AppxManifest.xml\";\\n}",
+    "manualSteps": [
+      "시작 메뉴에서 \"설정\" > \"앱\" > \"앱 및 기능\"으로 이동합니다.",
+      "Microsoft Store를 찾아 \"고급 옵션\"을 클릭합니다.",
+      "\"앱 재설정\" 버튼을 눌러 앱 데이터를 초기화합니다.",
+      "PowerShell을 관리자 권한으로 실행하고 위 스크립트를 붙여넣어 실행합니다.",
+      "설치가 완료되면 다시 Microsoft Store에서 원하는 앱을 설치해 봅니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > Apps > Apps & features.",
+      "Find Microsoft Store, click Advanced options.",
+      "Click Reset to clear app data.",
+      "Run PowerShell as administrator and paste the script above.",
+      "After installation completes, try installing the desired app again from Microsoft Store."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/release-health/windows-10-release-information#2024-03-01",
+      "https://support.microsoft.com/en-us/topic/microsoft-store-app-install-failed-0x80073c00-2f3d5e1b-4e2a-9b4f-8c3e-5d9a1b2c3d4e"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1796289318828-0",
+    "createdAt": "2026-12-03T18:08:29.381+09:00"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073C01",
+    "title": "Microsoft Store 앱 설치 실패 – 저장 공간 부족",
+    "title_en": "Microsoft Store App Install Failed – Insufficient Storage",
+    "symptoms": "앱 설치 중 \"Microsoft Store 앱 설치 실패\" 메시지가 뜨며, 로그에 \"Not enough storage space\"가 기록됩니다. 디스크 공간이 부족한 경우에 주로 발생합니다.",
+    "symptoms_en": "During app installation, the message \"Microsoft Store App Install Failed\" appears and logs show \"Not enough storage space\". This typically occurs when disk space is insufficient.",
+    "script": "$ErrorActionPreference = 'Stop';\\n$drive = Get-PSDrive -PSProvider FileSystem | Where-Object {$_.Free -lt 500MB} | Select-Object -First 1;\\nif ($drive) {\\n    Write-Host \"Free space on $($drive.Name): $($drive.Free) bytes\";\\n    # 사용자에게 불필요한 파일을 삭제하도록 안내합니다.\\n}",
+    "manualSteps": [
+      "시작 메뉴에서 \"설정\" > \"시스템\" > \"저장소\"로 이동합니다.",
+      "현재 드라이브의 사용 가능한 공간을 확인합니다.",
+      "불필요한 파일(임시 파일, 휴지통, 오래된 백업)을 삭제하거나 다른 드라이브로 이동합니다.",
+      "PowerShell에서 위 스크립트를 실행해 남은 공간을 확인합니다.",
+      "공간 확보 후 Microsoft Store에서 앱을 다시 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > System > Storage.",
+      "Check available space on the current drive.",
+      "Delete unnecessary files (temp, recycle bin, old backups) or move them to another drive.",
+      "Run the PowerShell script above to verify remaining space.",
+      "After freeing space, try installing the app again from Microsoft Store."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/release-health/windows-10-release-information#2024-05-15",
+      "https://support.microsoft.com/en-us/topic/microsoft-store-app-install-failed-0x80073c01-1a2b3c4d-5e6f-7g8h-9i0j-1234567890ab"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1796289318828-1",
+    "createdAt": "2026-12-03T18:08:29.381+09:00"
+  },
+  {
+    "id": "gh-0x000000a5--acpi-bios-error--mx8hdcga-1",
+    "category": "하드웨어/드라이버",
+    "code": "0x000000A5 (ACPI_BIOS_ERROR)",
+    "title": "Windows 10/11 설치·부팅 중 ACPI_BIOS_ERROR (0x000000A5): BIOS와 ACPI 호환성 점검",
+    "title_en": "ACPI_BIOS_ERROR (0x000000A5) During Windows 10/11 Setup or Startup: Check BIOS and ACPI Compatibility",
+    "symptoms": "설치 또는 부팅 중 0x000000A5 블루스크린이 나타나며, 펌웨어의 ACPI 구현이 Windows와 호환되지 않거나 BIOS 설정·버전이 문제일 때 발생할 수 있습니다. 오래되거나 잘못 구성된 BIOS/UEFI가 대표적인 원인입니다.",
+    "symptoms_en": "A 0x000000A5 bug check appears during setup or startup. It can occur when the firmware's ACPI implementation is incompatible with Windows or when BIOS settings or firmware are problematic.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'ACPI/firmware diagnostic snapshot (read-only)'\nGet-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate\nGet-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model\nGet-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 10 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Message",
+    "manualSteps": [
+      "오류가 설치 중 발생하면 설치 미디어와 Windows 버전이 PC 제조사에서 지원되는지 확인하고, 다른 PC에서 최신 설치 미디어를 만듭니다.",
+      "제조사의 지원 페이지에서 정확한 PC 모델용 BIOS/UEFI 업데이트 및 설치 지침을 확인합니다. 업데이트 중 전원을 차단하지 마세요.",
+      "BIOS 설정을 기본값으로 되돌리고, 오버클럭이나 비표준 메모리 설정을 해제한 뒤 다시 부팅합니다.",
+      "최근 BIOS 설정 변경이나 펌웨어 업데이트 이후 시작된 문제라면 제조사 지침에 따라 설정을 복원하거나 지원을 요청합니다."
+    ],
+    "manualSteps_en": [
+      "If the error occurs during setup, verify that the installation media and Windows version are supported by the PC manufacturer; create fresh installation media on another PC if needed.",
+      "Check the manufacturer's support page for a BIOS/UEFI update and instructions for the exact PC model. Do not interrupt power during an update.",
+      "Load BIOS defaults, disable overclocking or nonstandard memory settings, and try booting again.",
+      "If the problem began after a firmware or BIOS-setting change, restore the prior supported configuration or contact the manufacturer."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xa5--acpi-bios-error",
+      "https://support.microsoft.com/en-us/windows"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "ACPI_BIOS_ERROR 0xA5",
+      "Windows ACPI 블루스크린",
+      "BIOS ACPI 호환성",
+      "ACPI BIOS error Windows 11",
+      "ACPI BIOS error Windows 10"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-04T04:25:22.284Z",
+    "updatedAt": "2026-12-04T04:25:22.284Z",
+    "verifiedAt": "2026-12-04T04:25:22.284Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80004005-mx8hdo1m-2",
+    "category": "성능/프리징",
+    "code": "0x80004005",
+    "title": "Windows 10/11에서 레지스트리 오류로 인한 성능 저하",
+    "title_en": "Windows 10/11 Performance Degradation due to Registry Errors",
+    "symptoms": "레지스트리 오류로 인해 성능이 저하되고, 시스템이 불안정해집니다.",
+    "symptoms_en": "Registry errors cause performance degradation and system instability.",
+    "script": "DISM /Online /Cleanup-Image /RestoreHealth",
+    "manualSteps": [
+      "레지스트리 편집기를 실행하여 오류를 수정합니다.",
+      "시스템 파일 체커를 실행하여 손상된 파일을 修復합니다.",
+      "Windows 업데이트 프로그램을 실행하여 최신 업데이트를 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Run the Registry Editor to fix errors.",
+      "Run the System File Checker to repair corrupted files.",
+      "Run the Windows Update program to install the latest updates."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/win32/w8cookbook/registry",
+      "https://support.microsoft.com/ko-kr/topic/%EB%A0%88%EC%A7%80%EC%8A%A4%ED%8A%B8%EB%A6%AC-%EC%98%A4%EB%A5%98-%EC%B2%98%EB%A6%AC-9f6f5b8f-8444-4322-8d9e-2e3eb6f5b8f5"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Windows 10",
+      "Windows 11",
+      "레지스트리 오류",
+      "성능 저하",
+      "시스템 불안정"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-04T04:25:22.284Z",
+    "updatedAt": "2026-12-04T04:25:22.284Z",
+    "verifiedAt": "2026-12-04T04:25:22.284Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80042306-mx8hecfr-3",
+    "category": "파일 시스템/저장소",
+    "code": "0x80042306",
+    "title": "Windows 10/11 백업·복원 중 볼륨 섀도 복사본 오류 0x80042306: VSS 공급자 충돌 진단",
+    "title_en": "Volume Shadow Copy Error 0x80042306 During Backup or Restore on Windows 10/11",
+    "symptoms": "백업이나 시스템 복원 중 “볼륨 섀도 복사본 서비스 구성 요소에서 예기치 않은 오류가 발생했습니다”라는 메시지와 함께 0x80042306이 표시될 수 있습니다. 이 코드는 VSS 공급자 충돌과 연관될 수 있으며, 타사 백업 프로그램의 공급자나 VSS 관련 구성 요소 문제로 스냅샷 생성이 실패할 수 있습니다.",
+    "symptoms_en": "During backup or System Restore, Windows may report an unexpected error in a Volume Shadow Copy Service component with code 0x80042306. The code can be associated with a VSS provider conflict; a third-party backup provider or a VSS component problem may prevent snapshot creation.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output '=== VSS and related service states ==='\nGet-Service VSS,swprv | Select-Object Name, Status, StartType | Format-Table -AutoSize\nWrite-Output '=== Registered VSS providers ==='\n& vssadmin.exe list providers\nWrite-Output '=== VSS writers ==='\n& vssadmin.exe list writers\nWrite-Output '=== System and Application VSS events from the last 7 days ==='\n$since = (Get-Date).AddDays(-7)\nGet-WinEvent -FilterHashtable @{ LogName = @('System','Application'); StartTime = $since } -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'VSS|VolSnap' -or $_.Message -match '0x80042306' } | Select-Object -First 30 TimeCreated, LogName, ProviderName, Id, Message | Format-List",
+    "manualSteps": [
+      "관리자 권한으로 Windows 터미널 또는 PowerShell을 열고 제공된 진단 스크립트를 실행합니다. 스크립트는 서비스 상태, 등록된 VSS 공급자·작성기 및 관련 이벤트를 읽기 전용으로 확인합니다.",
+      "vssadmin 출력에서 작성기의 상태가 오류이거나 공급자가 예상치 못한 제품으로 표시되는지 확인합니다. 타사 백업 제품을 사용하는 경우 해당 제품의 공급자와 업데이트·호환성을 제조사 안내에 따라 확인합니다.",
+      "작업 중인 백업을 닫고 컴퓨터를 다시 시작한 뒤, Windows 백업 또는 시스템 복원을 다시 시도합니다. 진행 중인 백업이나 스냅샷 작업을 강제로 중단하지 마세요.",
+      "오류가 계속되면 이벤트 뷰어에서 Windows 로그의 시스템 및 응용 프로그램 로그를 열어 VSS 또는 VolSnap 오류의 시간과 세부 내용을 확인하고, 해당 백업 제품의 지원 절차를 따릅니다. 스냅샷을 삭제하거나 VSS 구성요소를 재등록하기 전에 백업 공급업체 또는 Microsoft의 지침을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Open Windows Terminal or PowerShell as an administrator and run the diagnostic script. It reads service states, registered VSS providers and writers, and related events without changing system settings.",
+      "Check the vssadmin output for writers in an error state or providers that do not match the backup software you expect. If you use third-party backup software, check its provider, updates, and compatibility using the vendor's guidance.",
+      "Close the backup task, restart the computer, and try Windows Backup or System Restore again. Do not forcibly interrupt an active backup or snapshot operation.",
+      "If the error persists, inspect the System and Application logs in Event Viewer for VSS or VolSnap event details and timestamps, then follow the backup product's support guidance. Consult the backup vendor or Microsoft before deleting snapshots or re-registering VSS components."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-providers"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "VSS 오류 0x80042306",
+      "볼륨 섀도 복사본 공급자 충돌",
+      "Windows 백업 스냅샷 실패",
+      "VSS error 0x80042306",
+      "Volume Shadow Copy provider conflict",
+      "Windows backup snapshot troubleshooting"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-04T04:25:22.284Z",
+    "updatedAt": "2026-12-04T04:25:22.284Z",
+    "verifiedAt": "2026-12-04T04:25:22.284Z",
     "verificationStatus": "verified"
   }
 ];

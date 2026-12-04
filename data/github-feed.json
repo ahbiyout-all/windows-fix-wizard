@@ -1,28 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-03T09:15:15.479Z",
+  "lastCollectedAt": "2026-12-04T04:25:22.284Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "하드웨어/드라이버",
+  "targetCategory": "파일 시스템/저장소",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 178,
-  "source": "watchdog-catchup",
+  "totalIssuesCount": 183,
   "newIssues": [
     {
-      "id": "ai-cron-1796289271300-0",
-      "code": "0x80070079",
-      "title": "네트워크 드라이브 파일 복사 중 세마포 시간 초과 오류 0x80070079",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "ai-cron-1796289271300-1",
-      "code": "0x800701B1",
-      "title": "외장 드라이브 접근·복사 시 장치가 존재하지 않는 오류 0x800701B1",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "ai-cron-1796289315440-0",
-      "code": "0xA (IRQL_NOT_LESS_OR_EQUAL)",
-      "title": "Windows 10/11의 IRQL_NOT_LESS_OR_EQUAL 블루스크린(0xA): 드라이버 또는 커널 메모리 접근 문제",
+      "id": "gh-0x000000a5--acpi-bios-error--mx8hdcga-1",
+      "code": "0x000000A5 (ACPI_BIOS_ERROR)",
+      "title": "Windows 10/11 설치·부팅 중 ACPI_BIOS_ERROR (0x000000A5): BIOS와 ACPI 호환성 점검",
       "category": "하드웨어/드라이버"
+    },
+    {
+      "id": "gh-0x80004005-mx8hdo1m-2",
+      "code": "0x80004005",
+      "title": "Windows 10/11에서 레지스트리 오류로 인한 성능 저하",
+      "category": "성능/프리징"
+    },
+    {
+      "id": "gh-0x80042306-mx8hecfr-3",
+      "code": "0x80042306",
+      "title": "Windows 10/11 백업·복원 중 볼륨 섀도 복사본 오류 0x80042306: VSS 공급자 충돌 진단",
+      "category": "파일 시스템/저장소"
     }
   ]
 }
