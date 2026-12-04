@@ -171,7 +171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -215,7 +215,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -557,7 +557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -742,7 +742,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Find the problematic app folder and append '.old' or delete it.",
       "Re-open Microsoft Store and retry the download."
     ],
-    "script": "wsreset.exe",
+    "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
@@ -761,7 +761,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00",
-    "updatedAt": "2026-12-04T13:26:19.384+09:00"
+    "updatedAt": "2026-12-04T13:26:30.388+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -804,7 +805,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00",
-    "updatedAt": "2026-12-04T13:26:19.384+09:00"
+    "updatedAt": "2026-12-04T13:26:30.388+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-hardware-code43",
@@ -847,7 +849,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/error-codes-in-device-manager-in-windows-f0e86359-b4d3-41c9-9440-abb61604521f"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -891,7 +893,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -991,7 +993,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
       "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1016,7 +1018,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
+      "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1035,15 +1037,14 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-21T09:16:26.485Z",
-    "updatedAt": "2026-10-21T18:16:26.641+09:00",
+    "updatedAt": "2026-12-04T13:27:26.163+09:00",
     "verifiedAt": "2026-10-21T09:16:26.485Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
+      "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1097,7 +1098,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1152,7 +1153,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1204,7 +1205,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1259,7 +1260,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1357,7 +1358,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1408,7 +1409,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1460,7 +1461,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1512,7 +1513,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1564,7 +1565,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1616,7 +1617,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1668,7 +1669,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1719,7 +1720,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1771,7 +1772,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1824,7 +1825,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1875,7 +1876,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1929,7 +1930,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -2033,7 +2034,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2086,7 +2087,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2138,7 +2139,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2189,7 +2190,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2241,7 +2242,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
     ],
-    "lastLinkCheckAt": "2026-12-04T13:26:19.384+09:00"
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2289,7 +2290,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T04:12:26.498Z",
     "updatedAt": "2026-10-28T04:12:26.498Z",
     "verifiedAt": "2026-10-28T04:12:26.498Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-521a123e-ed10-759c-7607-160bf2e6d97e",
+      "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/troubleshoot-packaged-apps"
+    ],
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2335,7 +2342,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T12:12:06.389Z",
     "updatedAt": "2026-10-28T12:12:06.389Z",
     "verifiedAt": "2026-10-28T12:12:06.389Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f",
+      "https://learn.microsoft.com/en-us/windows/deployment/troubleshoot/windows-activation-error-codes"
+    ],
+    "lastLinkCheckAt": "2026-12-04T13:27:26.163+09:00"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
