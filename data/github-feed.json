@@ -1,26 +1,14 @@
 {
-  "lastCollectedAt": "2026-12-04T22:33:07.378Z",
+  "lastCollectedAt": "2026-12-05T18:04:30.861Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 186,
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 187,
   "newIssues": [
     {
-      "id": "gh-0x800f0825-mx9k9env-1",
-      "code": "0x800f0825",
-      "title": "Windows 10/11 업데이트 후 NTFS 볼륨에서 파일 시스템 필터 드라이버 오류 0x800f0825 진단",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "gh-0x000000fe--bugcode-usb-driver--mx9kacqs-2",
-      "code": "0x000000FE (BUGCODE_USB_DRIVER)",
-      "title": "Windows 10/11에서 BUGCODE_USB_DRIVER (0x000000FE) 블루스크린: USB 드라이버 또는 장치 충돌 진단",
-      "category": "하드웨어/드라이버"
-    },
-    {
-      "id": "gh-0x8007001f-0x20006-mx9kbndw-3",
-      "code": "0x8007001F-0x20006",
-      "title": "Windows 10/11 업그레이드 중 SAFE_OS 단계의 0x8007001F-0x20006 오류: 오디오 드라이버 충돌 진단",
+      "id": "gh-0x8889000a-mxaq2p03-1",
+      "code": "0x8889000A",
+      "title": "Windows 10/11 오디오 재생 중 WASAPI 버퍼 언더런 오류(0x8889000A) 진단",
       "category": "오디오/사운드"
     }
   ]
