@@ -1,50 +1,6 @@
 [
   {
-    "id": "lrp-1796493904757-wjea",
-    "issueId": "kb-performance-disk100",
-    "issueCode": "DISK_USAGE_100",
-    "issueTitle": "Windows 10/11 작업 관리자 디스크 사용률 100% 프리징",
-    "originalUrl": "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0",
-    "originalHttpStatus": 404,
-    "proposedUrl": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/free-up-drive-space-in-windows",
-    "proposedTitle": "Free up drive space in Windows",
-    "verifiedHttpStatus": 200,
-    "groundingDomain": "support.microsoft.com",
-    "reason": "저장 공간을 확보하는 방법을 안내해 디스크 공간 부족으로 인한 성능 저하를 점검하는 데 도움이 됩니다.",
-    "status": "approved",
-    "autoApplied": true,
-    "aiProviderUsed": "pollinations",
-    "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
-    "aiTier": "keyless",
-    "triggerSource": "github-actions",
-    "githubSynced": true,
-    "checkedAt": "2026-12-06T03:04:59.324+09:00",
-    "resolvedAt": "2026-12-06T03:04:59.324+09:00"
-  },
-  {
-    "id": "lrp-1796493905355-0gjd",
-    "issueId": "gh-0x00000124--whea-uncorrectable-error--mvhwcok6",
-    "issueCode": "0x00000124 (WHEA_UNCORRECTABLE_ERROR)",
-    "issueTitle": "WHEA_UNCORRECTABLE_ERROR 블루스크린 오류 (0x00000124) 발생 및 해결 방법",
-    "originalUrl": "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
-    "originalHttpStatus": 404,
-    "proposedUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error",
-    "proposedTitle": "Bug Check 0x124: WHEA_UNCORRECTABLE_ERROR",
-    "verifiedHttpStatus": 200,
-    "groundingDomain": "learn.microsoft.com",
-    "reason": "Microsoft의 공식 디버거 문서로 중지 코드 0x124의 의미와 하드웨어 오류 분석 방법을 설명합니다.",
-    "status": "approved",
-    "autoApplied": true,
-    "aiProviderUsed": "pollinations",
-    "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
-    "aiTier": "keyless",
-    "triggerSource": "github-actions",
-    "githubSynced": true,
-    "checkedAt": "2026-12-06T03:04:59.324+09:00",
-    "resolvedAt": "2026-12-06T03:04:59.324+09:00"
-  },
-  {
-    "id": "lrp-1796462122471-fkih",
+    "id": "lrp-1796494055851-id71",
     "issueId": "kb-store-0x80073d05",
     "issueCode": "0x80073D05",
     "issueTitle": "Windows 앱 패키지 배포 데이터 삭제 실패 (0x80073D05)",
@@ -62,11 +18,11 @@
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
     "githubSynced": false,
-    "checkedAt": "2026-12-05T18:12:06.007+09:00",
-    "resolvedAt": "2026-12-05T18:12:06.007+09:00"
+    "checkedAt": "2026-12-06T03:06:12.452+09:00",
+    "resolvedAt": "2026-12-06T03:06:12.452+09:00"
   },
   {
-    "id": "lrp-1796462124806-257r",
+    "id": "lrp-1796494058451-lub8",
     "issueId": "kb-activation-0xc004f074",
     "issueCode": "0xC004F074",
     "issueTitle": "KMS 정품 인증 서버에 연결할 수 없음 (0xC004F074)",
@@ -84,11 +40,11 @@
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
     "githubSynced": false,
-    "checkedAt": "2026-12-05T18:12:06.007+09:00",
-    "resolvedAt": "2026-12-05T18:12:06.007+09:00"
+    "checkedAt": "2026-12-06T03:06:12.452+09:00",
+    "resolvedAt": "2026-12-06T03:06:12.452+09:00"
   },
   {
-    "id": "lrp-1796462127775-jveq",
+    "id": "lrp-1796494061351-825e",
     "issueId": "kb-hardware-code43",
     "issueCode": "Code 43",
     "issueTitle": "문제가 보고되었기 때문에 이 장치를 중지했습니다 (코드 43)",
@@ -106,8 +62,8 @@
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
     "githubSynced": false,
-    "checkedAt": "2026-12-05T18:12:06.007+09:00",
-    "resolvedAt": "2026-12-05T18:12:06.007+09:00"
+    "checkedAt": "2026-12-06T03:06:12.452+09:00",
+    "resolvedAt": "2026-12-06T03:06:12.452+09:00"
   },
   {
     "id": "lrp-1796265111700-6cet",
