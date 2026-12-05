@@ -759,7 +759,7 @@
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-05T16:55:27.992+09:00",
-    "updatedAt": "2026-12-05T18:13:43.751+09:00",
+    "updatedAt": "2026-12-05T18:35:34.198+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
   {
@@ -803,7 +803,7 @@
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-05T16:55:27.992+09:00",
-    "updatedAt": "2026-12-05T18:13:43.751+09:00",
+    "updatedAt": "2026-12-05T18:35:34.198+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
   {
@@ -846,7 +846,7 @@
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-05T16:55:27.992+09:00",
-    "updatedAt": "2026-12-05T18:13:43.751+09:00",
+    "updatedAt": "2026-12-05T18:35:34.198+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
   {
@@ -8468,5 +8468,39 @@
     "source": "AI Auto-Search",
     "id": "ai-cron-1796462166011-1",
     "createdAt": "2026-12-05T18:11:09.970+09:00"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x0000009E (USER_MODE_HEALTH_MONITOR)",
+    "title": "Windows 10/11에서 USER_MODE_HEALTH_MONITOR 블루스크린(0x0000009E): 응답하지 않는 사용자 모드 구성 요소 점검",
+    "title_en": "USER_MODE_HEALTH_MONITOR Blue Screen (0x0000009E) on Windows 10/11: Troubleshoot an Unresponsive User-Mode Component",
+    "symptoms": "시스템이 응답하지 않는 사용자 모드 구성 요소를 감지하면 0x0000009E 블루스크린과 함께 재시작될 수 있습니다. 최근 설치한 드라이버나 장치 유틸리티가 원인일 수 있으며, 덤프 파일과 이벤트 로그를 확인해 문제 구성 요소를 좁힙니다.",
+    "symptoms_en": "Windows may restart with a 0x0000009E blue screen after detecting an unresponsive user-mode component. A recently installed driver or device utility may be involved; dump files and event logs can help identify the component.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Recent bug-check events:'\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=1001; StartTime=(Get-Date).AddDays(-14)} -ErrorAction SilentlyContinue | Select-Object -First 10 TimeCreated, Id, Message | Format-List\nWrite-Host 'Recent Windows Error Reporting events:'\nGet-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Windows Error Reporting'; StartTime=(Get-Date).AddDays(-14)} -ErrorAction SilentlyContinue | Select-Object -First 10 TimeCreated, Id, Message | Format-List\nWrite-Host 'Available crash dumps:'\nGet-ChildItem -Path \"$env:SystemRoot\\Minidump\" -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 FullName, LastWriteTime\nWrite-Host 'This diagnostic script makes no system changes.'",
+    "manualSteps": [
+      "블루스크린이 반복되면 오류 화면의 중지 코드를 기록하고, 최근 추가한 하드웨어나 드라이버를 확인합니다.",
+      "장치 관리자에서 최근 업데이트한 장치를 찾아 속성 > 드라이버 > 드라이버 롤백을 선택할 수 있는지 확인합니다. 또는 PC 제조업체의 Windows 10/11용 드라이버를 설치합니다.",
+      "관리자 권한 터미널에서 `verifier /querysettings`를 실행해 Driver Verifier 설정을 확인합니다. 직접 설정한 경우 `verifier /reset`으로 해제한 다음 재시작합니다.",
+      "이벤트 뷰어에서 Windows 로그 > 시스템의 BugCheck 이벤트와 `C:\\Windows\\Minidump` 덤프를 확인합니다. 덤프가 없으면 시스템 속성 > 시작 및 복구에서 작은 메모리 덤프 저장을 설정합니다."
+    ],
+    "manualSteps_en": [
+      "If the blue screen recurs, record its stop code and check for recently added hardware or drivers.",
+      "In Device Manager, inspect recently updated devices and, when available, select Properties > Driver > Roll Back Driver. Alternatively, install the Windows 10/11 driver provided by the PC manufacturer.",
+      "In an elevated terminal, run `verifier /querysettings` to inspect Driver Verifier settings. If you enabled it manually, run `verifier /reset` and restart.",
+      "Check BugCheck events under Event Viewer > Windows Logs > System and inspect dumps in `C:\\Windows\\Minidump`. If no dump is created, enable Small memory dump in System Properties > Startup and Recovery."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9e--user-mode-health-monitor",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-05T20:11:38.002+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796469098010-0"
   }
 ]
