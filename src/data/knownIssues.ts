@@ -8610,5 +8610,101 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-04T22:33:07.378Z",
     "verifiedAt": "2026-12-04T22:33:07.378Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x80070006 (ERROR_INVALID_HANDLE, Windows Search)",
+    "title": "Windows 검색 인덱서 오류 0x80070006으로 인한 검색 지연과 탐색기 멈춤",
+    "title_en": "Windows Search error 0x80070006 causing slow searches and File Explorer freezes",
+    "symptoms": "Windows 검색 결과가 늦게 나타나거나 비어 있고, 검색 인덱싱 중 탐색기가 느려지거나 멈출 수 있습니다. 0x80070006은 잘못된 핸들 오류이며, 검색 서비스나 인덱스 손상이 원인일 수 있습니다.",
+    "symptoms_en": "Windows search results may be delayed or missing, and File Explorer may become sluggish or freeze during indexing. Error 0x80070006 means an invalid handle and can occur with a problem in the search service or index.",
+    "script": "$ErrorActionPreference = 'Continue'\n$svc = Get-Service -Name WSearch -ErrorAction SilentlyContinue\nif ($svc) { if ($svc.Status -eq 'Running') { Restart-Service -Name WSearch -Force } else { Start-Service -Name WSearch } }\n$control = 'HKLM:\\SOFTWARE\\Microsoft\\Windows Search'\nif (Test-Path $control) { Start-Process -FilePath \"$env:WINDIR\\System32\\control.exe\" -ArgumentList '/name Microsoft.IndexingOptions' }\nWrite-Output 'Search service restart attempted. Review Indexing Options and use Advanced > Rebuild if needed.'",
+    "manualSteps": [
+      "설정에서 개인정보 및 보안(Windows 11) 또는 업데이트 및 보안(Windows 10)의 검색 관련 설정을 열고, 검색 대상 위치와 제외 항목을 확인합니다.",
+      "Win+R을 누르고 services.msc를 실행한 뒤 Windows Search 서비스를 다시 시작합니다.",
+      "제어판에서 인덱싱 옵션을 열고 고급을 선택한 다음 문제 해결 섹션의 다시 빌드를 선택합니다. 다시 빌드하는 동안 검색 결과가 늦게 나타날 수 있습니다."
+    ],
+    "manualSteps_en": [
+      "Open the search settings under Privacy & security in Windows 11 or Update & Security in Windows 10; review indexed locations and exclusions.",
+      "Press Win+R, run services.msc, and restart the Windows Search service.",
+      "Open Indexing Options in Control Panel, select Advanced, then choose Rebuild under troubleshooting. Search results may be delayed while the index is rebuilt."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/search-indexing-in-windows-faq-1f9c3e0f-9a70-4e63-9b24-4df4c46b3c1c"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-05T16:54:23.477+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796457263484-0"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x80070020 (ERROR_SHARING_VIOLATION, Windows Update)",
+    "title": "Windows Update 오류 0x80070020으로 업데이트가 반복 실패하고 시스템이 버벅임",
+    "title_en": "Windows Update error 0x80070020 repeatedly fails updates and causes system sluggishness",
+    "symptoms": "업데이트 설치가 0x80070020 오류로 실패하거나 재시도되며, 백그라운드 업데이트 작업 중 CPU·디스크 사용량이 늘어 시스템 응답이 느려질 수 있습니다. 이 코드는 다른 프로세스가 업데이트에 필요한 파일을 사용 중임을 나타냅니다.",
+    "symptoms_en": "An update may fail or retry with error 0x80070020, and background update activity can increase CPU or disk use and slow system response. The code indicates that another process is using a file needed by the update.",
+    "script": "$ErrorActionPreference = 'Continue'\n$services = 'bits','wuauserv','cryptsvc'\nforeach ($name in $services) { $s = Get-Service -Name $name -ErrorAction SilentlyContinue; if ($s -and $s.Status -eq 'Running') { Restart-Service -Name $name -Force } }\nStart-Process -FilePath \"$env:WINDIR\\System32\\control.exe\" -ArgumentList '/name Microsoft.Troubleshooting' -ErrorAction SilentlyContinue\nWrite-Output 'Update-related services restart attempted. Run the Windows Update troubleshooter if the issue persists.'",
+    "manualSteps": [
+      "PC를 다시 시작하고 업데이트를 방해할 수 있는 설치 프로그램이나 백업 작업이 실행 중이지 않은지 확인합니다.",
+      "설정의 Windows Update 문제 해결사를 실행합니다. Windows 11에서는 설정 > 시스템 > 문제 해결 > 기타 문제 해결사, Windows 10에서는 설정 > 업데이트 및 보안 > 문제 해결에서 찾을 수 있습니다.",
+      "Windows Update에서 업데이트 확인을 다시 선택합니다. 오류가 계속되면 클린 부팅 상태에서 업데이트를 시도해 충돌하는 백그라운드 프로그램을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Restart the PC and check that no installer or backup task that could be holding update files is running.",
+      "Run the Windows Update troubleshooter. In Windows 11, find it under Settings > System > Troubleshoot > Other troubleshooters; in Windows 10, use Settings > Update & Security > Troubleshoot.",
+      "Select Check for updates again. If the error persists, try updating in a clean boot state to identify conflicting background software."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/fix-windows-update-errors-7d7f5e2b-3c7a-4b3b-9e5c-8b4b8e8e5d5a"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-05T16:54:23.477+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796457263484-1"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070017 (ERROR_CRC)",
+    "title": "파일 복사 또는 설치 중 CRC 데이터 오류 0x80070017",
+    "title_en": "CRC Data Error 0x80070017 During File Copy or Installation",
+    "symptoms": "파일을 복사하거나 앱·Windows를 설치하는 중 “데이터 오류(CRC)”가 표시될 수 있습니다. 특정 파일이나 저장 장치를 읽을 때 반복되기도 합니다. 이 코드는 데이터 무결성 검사 실패를 나타내며, 원인은 손상된 파일, 읽기 오류 또는 저장 장치 문제일 수 있습니다.",
+    "symptoms_en": "A “Data error (cyclic redundancy check)” message may appear while copying files or installing an app or Windows. It may recur when reading a particular file or storage device. The code indicates a data-integrity check failure; possible causes include a damaged file, read errors, or a storage-device problem.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Checking the Windows volume (read-only scan)...'\n$volume = Get-Volume -DriveLetter $env:SystemDrive.TrimEnd(':') -ErrorAction SilentlyContinue\nif ($null -eq $volume) { Write-Error 'Could not identify the Windows volume.'; exit 1 }\n$drive = $volume.DriveLetter + ':'\n& chkdsk.exe $drive /scan\nWrite-Host \"`nScan finished. Review the output above; this script makes no repairs or changes.\"",
+    "manualSteps": [
+      "오류가 발생한 파일이 외장 드라이브나 네트워크 위치에 있다면 연결·케이블을 확인하고, 가능하면 다른 포트나 PC에서 읽기를 시험합니다. 중요한 데이터는 복구 작업 전에 접근 가능한 다른 저장 장치로 복사합니다.",
+      "관리자 권한으로 터미널을 열고 해당 드라이브에서 `chkdsk E: /scan`을 실행합니다. `E:`를 문제가 있는 드라이브 문자로 바꿉니다. 이 명령은 온라인 검사를 수행합니다.",
+      "검사 결과 오류가 발견되면 먼저 백업을 확보한 뒤, 사용 중인 드라이브에 대한 수리 여부를 판단합니다. `/r` 검사는 오래 걸리고 드라이브에 부담을 줄 수 있으므로, 디스크 고장 징후가 있거나 데이터가 중요하면 수리보다 데이터 복구 또는 전문가 점검을 우선합니다.",
+      "파일을 다시 복사하거나 설치할 때 원본 파일을 다시 다운로드·복사해 비교합니다. 오류가 여러 파일이나 드라이브에서 계속되면 저장 장치 상태를 확인하고 교체를 고려합니다."
+    ],
+    "manualSteps_en": [
+      "If the affected file is on an external or network drive, check the connection and cable, and try another port or PC if available. Copy accessible important data to another storage device before attempting repairs.",
+      "Open Terminal as administrator and run `chkdsk E: /scan` on the affected drive, replacing `E:` with its drive letter. This performs an online scan.",
+      "If the scan reports errors, secure a backup before deciding whether to repair the drive. A `/r` scan can take a long time and stress the drive; if the drive appears to be failing or the data is important, prioritize data recovery or professional assessment.",
+      "Retry the copy or installation using a freshly downloaded or copied source file. If errors recur across files or drives, check storage-device health and consider replacing the device."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-05T16:55:47.999+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796457348006-0"
   }
 ];
