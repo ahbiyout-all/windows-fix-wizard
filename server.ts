@@ -253,7 +253,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.3';
+  return '3.123.5';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -2611,10 +2611,113 @@ const writeLinkRepairProposals = (proposals: any[]) => writeLinkRepairProposalsE
 
 let isLinkAutoRepairRunning = false;
 
+function mergeRemoteIssuesSafe(
+  localIssues: any[],
+  remoteIssues: any[]
+): { merged: any[]; addedFromRemote: number; updatedFromRemote: number } {
+  const safeLocal = Array.isArray(localIssues) ? [...localIssues] : [];
+  if (!Array.isArray(remoteIssues) || remoteIssues.length === 0) {
+    return { merged: safeLocal, addedFromRemote: 0, updatedFromRemote: 0 };
+  }
+
+  const indexById = new Map<string, number>();
+  const indexByCodeTitle = new Map<string, number>();
+  safeLocal.forEach((item: any, idx: number) => {
+    if (item?.id) indexById.set(String(item.id), idx);
+    const key = `${String(item?.code || '').toUpperCase().trim()}::${String(item?.title || '').toLowerCase().trim()}`;
+    if (key !== '::') indexByCodeTitle.set(key, idx);
+  });
+
+  let addedFromRemote = 0;
+  let updatedFromRemote = 0;
+
+  for (const rawRemote of remoteIssues) {
+    const cleanRemote = sanitizePlainObject(rawRemote);
+    if (!cleanRemote || !cleanRemote.title || !cleanRemote.code || !cleanRemote.category || !cleanRemote.symptoms) {
+      continue;
+    }
+    const remoteId = cleanRemote.id ? String(cleanRemote.id) : '';
+    const remoteKey = `${String(cleanRemote.code || '').toUpperCase().trim()}::${String(cleanRemote.title || '').toLowerCase().trim()}`;
+    let matchedIdx = remoteId && indexById.has(remoteId) ? indexById.get(remoteId)! : -1;
+    if (matchedIdx === -1 && remoteKey !== '::' && indexByCodeTitle.has(remoteKey)) {
+      matchedIdx = indexByCodeTitle.get(remoteKey)!;
+    }
+
+    if (matchedIdx === -1) {
+      const nextIdx = safeLocal.length;
+      safeLocal.push(cleanRemote);
+      if (remoteId) indexById.set(remoteId, nextIdx);
+      if (remoteKey !== '::') indexByCodeTitle.set(remoteKey, nextIdx);
+      addedFromRemote++;
+    } else {
+      const existing = safeLocal[matchedIdx];
+      const remoteTime = cleanRemote.updatedAt ? new Date(cleanRemote.updatedAt).getTime() : 0;
+      const localTime = existing?.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
+      if (Number.isFinite(remoteTime) && remoteTime > (Number.isFinite(localTime) ? localTime : 0)) {
+        safeLocal[matchedIdx] = {
+          ...existing,
+          ...cleanRemote,
+          id: existing?.id || cleanRemote.id
+        };
+        updatedFromRemote++;
+      }
+    }
+  }
+
+  return { merged: safeLocal, addedFromRemote, updatedFromRemote };
+}
+
+function mergeRemoteLinkProposalsSafe(localProposals: any[], remoteProposals: any[]): any[] {
+  const safeLocal = Array.isArray(localProposals) ? [...localProposals] : [];
+  if (!Array.isArray(remoteProposals) || remoteProposals.length === 0) return safeLocal;
+  const byId = new Map<string, number>();
+  safeLocal.forEach((p: any, idx: number) => {
+    if (p?.id) byId.set(String(p.id), idx);
+  });
+  for (const rawRemote of remoteProposals) {
+    const clean = sanitizePlainObject(rawRemote);
+    if (!clean || !clean.id) continue;
+    const idx = byId.get(String(clean.id));
+    if (idx === undefined) {
+      byId.set(String(clean.id), safeLocal.length);
+      safeLocal.push(clean);
+    } else {
+      const rt = new Date(clean.resolvedAt || clean.updatedAt || clean.createdAt || 0).getTime();
+      const lt = new Date(safeLocal[idx]?.resolvedAt || safeLocal[idx]?.updatedAt || safeLocal[idx]?.createdAt || 0).getTime();
+      if (Number.isFinite(rt) && rt > (Number.isFinite(lt) ? lt : 0)) {
+        safeLocal[idx] = clean;
+      }
+    }
+  }
+  return safeLocal;
+}
+
+async function decodeGithubFileJson(
+  info: any,
+  headers: Record<string, string>,
+  targetRepo: string,
+  targetBranch: string,
+  repoFilePath: string
+): Promise<any | null> {
+  try {
+    if (info?.content && typeof info.content === 'string') {
+      const decoded = Buffer.from(info.content.replace(/\s+/g, ''), 'base64').toString('utf8');
+      return JSON.parse(decoded);
+    }
+    const fallbackUrl = info?.download_url || `https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/${repoFilePath}?t=${Date.now()}`;
+    const rawRes = await fetch(fallbackUrl, { headers, signal: AbortSignal.timeout(10000) });
+    if (rawRes.ok) {
+      return await rawRes.json();
+    }
+  } catch {}
+  return null;
+}
+
 async function pushUpdatedIssuesToGithubIfConfigured(
   commitMessage: string,
-  includeRepairLog = true
-): Promise<{ synced: boolean; skippedReason?: string; commitSha?: string; commitUrl?: string }> {
+  includeRepairLog = true,
+  options: { syncFeed?: boolean } = {}
+): Promise<{ synced: boolean; skippedReason?: string; commitSha?: string; commitUrl?: string; mergedRemoteCount?: number }> {
   try {
     const ghConfig = readLocalCollection('github_config')[0] || {};
     const rawRepo = typeof ghConfig.repo === 'string' ? ghConfig.repo.trim() : '';
@@ -2629,7 +2732,6 @@ async function pushUpdatedIssuesToGithubIfConfigured(
       return { synced: false, skippedReason: 'github_unconfigured' };
     }
 
-    const issues = readLocalCollection('issues');
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${authToken}`,
       'Accept': 'application/vnd.github.v3+json',
@@ -2637,55 +2739,90 @@ async function pushUpdatedIssuesToGithubIfConfigured(
       'Content-Type': 'application/json'
     };
 
-    const pushSingleRepoFile = async (repoFilePath: string, contentText: string, message: string) => {
+    const pushSingleRepoFileWithMerge = async (
+      repoFilePath: string,
+      buildContent: (remoteParsed: any | null) => { contentText: string; onAfterMerge?: () => void },
+      message: string
+    ) => {
       const fileUrl = `https://api.github.com/repos/${targetRepo}/contents/${repoFilePath}?ref=${encodeURIComponent(targetBranch)}`;
-      let fileSha: string | undefined;
-      let remoteContentClean = '';
-      const getRes = await fetch(fileUrl, { headers, signal: AbortSignal.timeout(10000) });
-      if (getRes.status === 401 || getRes.status === 403) {
-        throw new Error(`GitHub auth/permission rejected (${getRes.status})`);
+      const maxAttempts = 3;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        let fileSha: string | undefined;
+        let remoteContentClean = '';
+        let remoteParsed: any | null = null;
+        const getRes = await fetch(fileUrl, { headers, signal: AbortSignal.timeout(10000) });
+        if (getRes.status === 401 || getRes.status === 403) {
+          throw new Error(`GitHub auth/permission rejected (${getRes.status})`);
+        }
+        if (getRes.ok) {
+          const info: any = await getRes.json();
+          fileSha = info.sha;
+          remoteContentClean = String(info.content || '').replace(/\s+/g, '');
+          remoteParsed = await decodeGithubFileJson(info, headers, targetRepo, targetBranch, repoFilePath);
+        }
+
+        const { contentText, onAfterMerge } = buildContent(remoteParsed);
+        const contentBase64 = Buffer.from(contentText, 'utf8').toString('base64');
+        if (remoteContentClean && remoteContentClean === contentBase64.replace(/\s+/g, '')) {
+          if (onAfterMerge) onAfterMerge();
+          return { changed: false as const };
+        }
+        const putRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${repoFilePath}`, {
+          method: 'PUT',
+          headers,
+          signal: AbortSignal.timeout(12000),
+          body: JSON.stringify({
+            message,
+            content: contentBase64,
+            branch: targetBranch,
+            ...(fileSha ? { sha: fileSha } : {})
+          })
+        });
+        if ((putRes.status === 409 || putRes.status === 422) && attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 600 * attempt));
+          continue;
+        }
+        if (!putRes.ok) {
+          throw new Error(`GitHub push failed (${putRes.status})`);
+        }
+        if (onAfterMerge) onAfterMerge();
+        const putJson: any = await putRes.json();
+        return { changed: true as const, sha: putJson?.commit?.sha, url: putJson?.commit?.html_url };
       }
-      if (getRes.ok) {
-        const info: any = await getRes.json();
-        fileSha = info.sha;
-        remoteContentClean = String(info.content || '').replace(/\s+/g, '');
-      }
-      const contentBase64 = Buffer.from(contentText, 'utf8').toString('base64');
-      if (remoteContentClean && remoteContentClean === contentBase64.replace(/\s+/g, '')) {
-        return { changed: false as const };
-      }
-      const putRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${repoFilePath}`, {
-        method: 'PUT',
-        headers,
-        signal: AbortSignal.timeout(12000),
-        body: JSON.stringify({
-          message,
-          content: contentBase64,
-          branch: targetBranch,
-          ...(fileSha ? { sha: fileSha } : {})
-        })
-      });
-      if (!putRes.ok) {
-        throw new Error(`GitHub push failed (${putRes.status})`);
-      }
-      const putJson: any = await putRes.json();
-      return { changed: true as const, sha: putJson?.commit?.sha, url: putJson?.commit?.html_url };
+      throw new Error('GitHub push conflict retry exhausted');
     };
 
-    const issuesRes = await pushSingleRepoFile(
+    let finalIssues = readLocalCollection('issues');
+    let mergedRemoteCount = 0;
+
+    const issuesRes = await pushSingleRepoFileWithMerge(
       'data/issues.json',
-      JSON.stringify(issues, null, 2),
+      (remoteParsed) => {
+        const remoteArr = Array.isArray(remoteParsed) ? remoteParsed : (Array.isArray(remoteParsed?.issues) ? remoteParsed.issues : []);
+        const latestLocal = readLocalCollection('issues');
+        const mergedRes = mergeRemoteIssuesSafe(latestLocal, remoteArr);
+        finalIssues = mergedRes.merged;
+        mergedRemoteCount = mergedRes.addedFromRemote + mergedRes.updatedFromRemote;
+        return {
+          contentText: JSON.stringify(finalIssues, null, 2),
+          onAfterMerge: () => {
+            if (mergedRemoteCount > 0) {
+              writeLocalCollection('issues', finalIssues);
+            }
+          }
+        };
+      },
       commitMessage
     );
 
     const collectorOptsPath = path.join(DATA_DIR, 'github-collector-options.json');
     const collectorOpts = readJsonFileSafe(collectorOptsPath, { autoIntegrateSeed: true });
-    if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(issues)) {
+    if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(finalIssues)) {
       try {
-        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(issues, null, 2)};\n`;
-        await pushSingleRepoFile(
+        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(finalIssues, null, 2)};\n`;
+        await pushSingleRepoFileWithMerge(
           'src/data/knownIssues.ts',
-          tsContent,
+          () => ({ contentText: tsContent }),
           `${commitMessage} (sync seed bundle)`
         );
       } catch (_) {}
@@ -2693,11 +2830,47 @@ async function pushUpdatedIssuesToGithubIfConfigured(
 
     if (includeRepairLog) {
       try {
-        const proposals = readLinkRepairProposals();
-        await pushSingleRepoFile(
+        await pushSingleRepoFileWithMerge(
           'data/link_repair_proposals.json',
-          JSON.stringify(proposals, null, 2),
+          (remoteParsed) => {
+            const localProposals = readLinkRepairProposals();
+            const remoteProposals = Array.isArray(remoteParsed) ? remoteParsed : [];
+            const mergedProposals = mergeRemoteLinkProposalsSafe(localProposals, remoteProposals);
+            return {
+              contentText: JSON.stringify(mergedProposals, null, 2),
+              onAfterMerge: () => {
+                if (mergedProposals.length !== localProposals.length) {
+                  writeLinkRepairProposals(mergedProposals);
+                }
+              }
+            };
+          },
           '🔗 [Auto-Repair] Sync official Microsoft link repair audit log'
+        );
+      } catch (_) {}
+    }
+
+    if (options?.syncFeed || issuesRes.changed) {
+      try {
+        const feedPath = path.join(DATA_DIR, 'github-feed.json');
+        const localFeed = fs.existsSync(feedPath) ? readJsonFileSafe<any>(feedPath, null) : null;
+        await pushSingleRepoFileWithMerge(
+          'data/github-feed.json',
+          (remoteParsed) => {
+            const remoteFeed = remoteParsed && typeof remoteParsed === 'object' ? remoteParsed : null;
+            const localAt = localFeed?.lastCollectedAt ? new Date(localFeed.lastCollectedAt).getTime() : 0;
+            const remoteAt = remoteFeed?.lastCollectedAt ? new Date(remoteFeed.lastCollectedAt).getTime() : 0;
+            const chosenFeed = (options?.syncFeed && localFeed) || localAt >= remoteAt
+              ? { ...(remoteFeed || {}), ...(localFeed || {}), totalIssuesCount: finalIssues.length }
+              : { ...(remoteFeed || {}), totalIssuesCount: finalIssues.length };
+            return {
+              contentText: JSON.stringify(chosenFeed, null, 2),
+              onAfterMerge: () => {
+                writeJsonFileAtomic(feedPath, chosenFeed);
+              }
+            };
+          },
+          `📊 [GitOps] Sync github-feed.json metadata (${finalIssues.length} issues)`
         );
       } catch (_) {}
     }
@@ -2708,7 +2881,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
           repo: targetRepo,
           branch: targetBranch,
           lastSyncAt: getKSTISOString(),
-          lastSyncStatus: `Link Auto-Repair Sync: ${String(issuesRes.sha || '').slice(0, 7) || 'OK'}`
+          lastSyncStatus: `GitOps Union-Merged Sync: ${String(issuesRes.sha || '').slice(0, 7) || 'OK'}`
         });
       } catch (_) {}
     }
@@ -2716,7 +2889,8 @@ async function pushUpdatedIssuesToGithubIfConfigured(
     return {
       synced: true,
       commitSha: issuesRes.sha,
-      commitUrl: issuesRes.url
+      commitUrl: issuesRes.url,
+      mergedRemoteCount
     };
   } catch (err: any) {
     return { synced: false, skippedReason: err?.message || 'github_sync_error' };
@@ -2747,6 +2921,8 @@ async function runServerLinkAutoRepair(options: {
   }
   isLinkAutoRepairRunning = true;
   try {
+    // Pull latest GitHub commits before scanning/repairing so we don't push stale datasets
+    await syncGithubDatasetIntoMainData({ force: true, reason: 'pre-link-repair' }).catch(() => {});
     const validKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder);
     const currentIssues = readLocalCollection('issues');
     const cfg = readLinkAutoRepairConfig(DATA_DIR);
@@ -3330,8 +3506,8 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     const intervalHours = getIntervalHoursFromCronExpr(collectorOpts.scheduleCron || '17 */3 * * *');
     const windowMs = intervalHours * 3600 * 1000;
 
-    // Pull latest GitHub commits first so we count GitHub Actions output accurately
-    await syncGithubDatasetIntoMainData({ reason: `watchdog-${reason}` }).catch(() => {});
+    // Pull latest GitHub commits via Contents API first (bypassing 5m Raw CDN cache) so we count GitHub Actions output accurately
+    await syncGithubDatasetIntoMainData({ force: true, reason: `watchdog-${reason}` }).catch(() => {});
 
     // Guard against unpushable local-only drift when GitHub Actions handles scheduled collection:
     // If local autonomous engine is disabled AND no GitHub PAT is configured to commit top-ups upstream,
@@ -3390,7 +3566,8 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     if (addedCount > 0) {
       await pushUpdatedIssuesToGithubIfConfigured(
         `🤖 [Cadence Watchdog] Auto-synced ${addedCount} top-up solution(s)`,
-        false
+        false,
+        { syncFeed: true }
       ).catch(() => {});
     }
   } catch (wdErr: any) {
@@ -3443,7 +3620,7 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
     }
 
     const fetchGithubRepoJson = async (filePath: string, timeoutMs = 8000): Promise<any | null> => {
-      const preferContentsApi = Boolean(authToken) || force;
+      const preferContentsApi = Boolean(authToken) || force || reason.startsWith('watchdog') || reason === 'cron-15m';
       const apiUrl = `https://api.github.com/repos/${targetRepo}/contents/${filePath}?ref=${encodeURIComponent(targetBranch)}`;
       const rawUrl = `https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/${filePath}?t=${Date.now()}`;
 
@@ -3613,13 +3790,25 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
       }
     }
 
+    const actualTotalCount = readLocalCollection('issues').length;
+    try {
+      const feedPath = path.join(DATA_DIR, 'github-feed.json');
+      if (fs.existsSync(feedPath)) {
+        const currentFeed = sanitizePlainObject(JSON.parse(fs.readFileSync(feedPath, 'utf8')));
+        if (currentFeed && currentFeed.totalIssuesCount !== actualTotalCount) {
+          writeJsonFileAtomic(feedPath, { ...currentFeed, totalIssuesCount: actualTotalCount });
+          feedUpdated = true;
+        }
+      }
+    } catch {}
+
     return {
       success: true,
       skipped: false,
       added,
       updated,
       feedUpdated,
-      totalIssuesCount: readLocalCollection('issues').length,
+      totalIssuesCount: actualTotalCount,
       lastSyncAt: getKSTISOString()
     };
   } catch (err: any) {
@@ -11004,14 +11193,18 @@ jobs:
         ? new Date(effectiveLatestMs + 9 * 3600000).toISOString().slice(0, 10)
         : null;
 
+      const normalizedFeed = feedData && typeof feedData === 'object'
+        ? { ...feedData, totalIssuesCount: issues.length }
+        : feedData;
+
       res.json({
         success: true,
         count: githubIssues.length > 0
           ? githubIssues.length
-          : (typeof feedData?.newlyAddedCount === 'number' ? feedData.newlyAddedCount : 0),
+          : (typeof normalizedFeed?.newlyAddedCount === 'number' ? normalizedFeed.newlyAddedCount : 0),
         totalIssuesCount: issues.length,
-        feed: feedData,
-        lastCollectedAt: effectiveLatestMs > 0 ? new Date(effectiveLatestMs).toISOString() : (feedData?.lastCollectedAt || null),
+        feed: normalizedFeed,
+        lastCollectedAt: effectiveLatestMs > 0 ? new Date(effectiveLatestMs).toISOString() : (normalizedFeed?.lastCollectedAt || null),
         latestCollectedDate,
         latestDayCount: latestCollectedDate ? (dailyMap[latestCollectedDate] || 0) : 0,
         todayDateKst: todayKst,
@@ -11137,7 +11330,11 @@ jobs:
           if (feedRes.ok) {
             const remoteFeed = sanitizePlainObject(await feedRes.json());
             if (remoteFeed) {
-              writeJsonFileAtomic(path.join(DATA_DIR, 'github-feed.json'), remoteFeed);
+              const actualPullTotal = syncResult.totalCount || readLocalCollection('issues').length;
+              writeJsonFileAtomic(path.join(DATA_DIR, 'github-feed.json'), {
+                ...remoteFeed,
+                totalIssuesCount: actualPullTotal
+              });
             }
           }
         } catch (_) {}
@@ -11317,7 +11514,7 @@ jobs:
   // 3-2. Push local database directly to GitHub repository & optionally auto-deploy Pages
   app.post("/api/github/push-to-repo", requireAdmin, async (req, res) => {
     try {
-      const { repo, branch = 'main', token, commitMessage, deployPages } = req.body || {};
+      const { repo, branch = 'main', token, commitMessage, deployPages, overwriteRemote = false } = req.body || {};
       const ghConfig = readLocalCollection('github_config')[0] || {};
       const targetRepo = (repo || ghConfig.repo || "AhBiYout-all/windows-fix-wizard").trim();
       const targetBranch = typeof branch === 'string' && isValidGitRef(branch) ? branch.trim() : 'main';
@@ -11334,7 +11531,7 @@ jobs:
         });
       }
 
-      const issues = readLocalCollection('issues');
+      let issues = readLocalCollection('issues');
       const filePath = 'data/issues.json';
       const fileUrl = `https://api.github.com/repos/${targetRepo}/contents/${filePath}?ref=${encodeURIComponent(targetBranch)}`;
       
@@ -11344,7 +11541,7 @@ jobs:
         'User-Agent': 'WindowsFixWizard-App'
       };
 
-      // 1. Get current file sha & content if it exists
+      // 1. Get current file sha & content if it exists (union-merge remote items unless overwriteRemote=true)
       let fileSha: string | undefined = undefined;
       let remoteContentClean = '';
       try {
@@ -11356,6 +11553,17 @@ jobs:
           const fileInfo: any = await getRes.json();
           fileSha = fileInfo.sha;
           remoteContentClean = String(fileInfo.content || '').replace(/\s+/g, '');
+          if (!overwriteRemote) {
+            const remoteParsed = await decodeGithubFileJson(fileInfo, headers, targetRepo, targetBranch, filePath);
+            const remoteArr = Array.isArray(remoteParsed) ? remoteParsed : (Array.isArray(remoteParsed?.issues) ? remoteParsed.issues : []);
+            if (remoteArr.length > 0) {
+              const mergeRes = mergeRemoteIssuesSafe(issues, remoteArr);
+              issues = mergeRes.merged;
+              if (mergeRes.addedFromRemote > 0 || mergeRes.updatedFromRemote > 0) {
+                writeLocalCollection('issues', issues);
+              }
+            }
+          }
         }
       } catch (e: any) {
         if (e.message?.includes('GitHub 인증')) throw e;
@@ -11396,12 +11604,18 @@ jobs:
         putData = await putRes.json();
       }
 
-      // Best-effort sync of local data/github-feed.json if changed
+      // Best-effort sync of local data/github-feed.json (aligned totalIssuesCount) if changed
       try {
         const localFeedPath = path.join(DATA_DIR, 'github-feed.json');
         if (fs.existsSync(localFeedPath)) {
-          const localFeedRaw = fs.readFileSync(localFeedPath, 'utf8');
-          const feedBase64 = Buffer.from(localFeedRaw, 'utf8').toString('base64');
+          const parsedFeed = JSON.parse(fs.readFileSync(localFeedPath, 'utf8'));
+          const syncedFeed = parsedFeed && typeof parsedFeed === 'object'
+            ? { ...parsedFeed, totalIssuesCount: issues.length }
+            : parsedFeed;
+          if (syncedFeed && syncedFeed.totalIssuesCount !== parsedFeed?.totalIssuesCount) {
+            writeJsonFileAtomic(localFeedPath, syncedFeed);
+          }
+          const feedBase64 = Buffer.from(JSON.stringify(syncedFeed, null, 2), 'utf8').toString('base64');
           const feedUrl = `https://api.github.com/repos/${targetRepo}/contents/data/github-feed.json?ref=${encodeURIComponent(targetBranch)}`;
           let feedSha: string | undefined;
           let remoteFeedClean = '';

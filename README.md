@@ -1,6 +1,6 @@
 # 🛠️ Windows Fix Wizard (윈도우 문제 해결 마법사)
 
-[![Version](https://img.shields.io/badge/version-v3.123.3-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
+[![Version](https://img.shields.io/badge/version-v3.123.5-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](LICENSE)
 [![GitHub Pages Deploy](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml)
 [![GitOps Collector](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml)

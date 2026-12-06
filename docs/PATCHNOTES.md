@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.123.3)
+# Patch Note - System Update (v3.123.5)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.3`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.5`.)
+
+---
+
+## [v3.123.5] - 2026-12-06 (KST)
+
+### 🔧 GitHub 푸시 원격 합집합 병합·유실 7건 복구·AI 일괄 수집 JSON 복원 (`v3.123.5`)
+- **원격 합집합 병합(Union-Merge) 푸시 및 CDN 우회 (`server.ts`)**: `pushUpdatedIssuesToGithubIfConfigured`와 `POST /api/github/push-to-repo`에 `mergeRemoteIssuesSafe`/`409·422` 재시도·`github-feed.json` 총량 동기화를 적용해 다중 인스턴스 간 덮어쓰기 유실을 차단하고, `runServerLinkAutoRepair`·`runCollectorCadenceWatchdog`·`cron-15m`이 `raw.githubusercontent.com` 캐시 대신 GitHub Contents API 최신본을 선조회하도록 개선했습니다.
+- **24h 유실 GitHub Actions 수집분 7건 복구 및 일괄 AI 수집 강화 (`data/issues.json`, `src/data/knownIssues.ts`, `data/github-feed.json`, `src/App.tsx`)**: 덮어쓰기로 누락됐던 7건을 복구(`190건`)해 피드 메타데이터와 일치시켰으며, 클라이언트 일괄 AI 수집이 `{ items/guides/results/... }` 래퍼 객체와 별칭 필드를 안전하게 추출·재시도하도록 수정했습니다.
+
+---
+
+## [v3.123.4] - 2026-12-06 (KST)
+
+### 🔧 AI 오류 진단 DB 보유 건수 중복 집계 해소 및 풀·피드 수량 동기화 (`v3.123.4`)
+- **진단 마법사 6대 영역 1:1 상호 배타 분류·DB 총계 표시 (`src/components/SymptomDiagnosticWizard.tsx`)**: 키워드·부분 문자열 중복 매칭(`379건` 부풀림)을 제거하고 11개 공식 카테고리를 6개 증상 영역에 중복 없이 1:1 매핑하여 합계가 실제 DB(`183건`)와 정확히 일치하며, 마법사 헤더에 동기화된 DB 건수(`DB 183건`)를 표시합니다.
+- **라이브 DB 풀·카운트 캐시·GitHub 피드 총량 정합화 (`src/App.tsx`, `server.ts`, `data/github-feed.json`)**: `hasLiveFullPool` 및 `fetchCategoryCounts` 총계 불일치 자동 재동기화, `dbSourceBreakdown` 구형 캐시 우선 버그 제거, 정적 모드 `winfix_db_issues_cache` 200건 절단 해제 및 `github-feed.json` `totalIssuesCount`(`183`) 일치를 적용했습니다.
 
 ---
 

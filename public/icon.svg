@@ -1,7 +1,57 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="64" fill="#2563EB"/>
-  <path d="M120 160L240 145V245H120V160Z" fill="white"/>
-  <path d="M120 352L240 367V267H120V352Z" fill="white"/>
-  <path d="M260 142L400 120V245H260V142Z" fill="white"/>
-  <path d="M260 370L400 392V267H260V370Z" fill="white"/>
+  <defs>
+    <linearGradient id="winfix-bg" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="wand-shaft" x1="112" y1="398" x2="310" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="wand-tip" x1="316" y1="194" x2="364" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <filter id="wand-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <mask id="window-cutout">
+      <rect width="512" height="512" fill="white"/>
+      <line x1="96" y1="414" x2="378" y2="132" stroke="black" stroke-width="58" stroke-linecap="round"/>
+      <circle cx="332" cy="112" r="24" fill="black"/>
+      <circle cx="408" cy="108" r="38" fill="black"/>
+      <circle cx="402" cy="184" r="26" fill="black"/>
+    </mask>
+  </defs>
+
+  <!-- Rounded Squircle Background -->
+  <rect width="512" height="512" rx="116" fill="url(#winfix-bg)"/>
+
+  <!-- 4-Pane Window Grid (cleanly masked behind wand & sparkles) -->
+  <g mask="url(#window-cutout)">
+    <rect x="128" y="130" width="248" height="248" rx="22" stroke="#FFFFFF" stroke-width="26"/>
+    <line x1="252" y1="130" x2="252" y2="378" stroke="#FFFFFF" stroke-width="24"/>
+    <line x1="128" y1="254" x2="376" y2="254" stroke="#FFFFFF" stroke-width="24"/>
+  </g>
+
+  <!-- Diagonal Magic Wand (Shaft + Tip with crisp ring split) -->
+  <g filter="url(#wand-glow)">
+    <line x1="112" y1="398" x2="296" y2="214" stroke="url(#wand-shaft)" stroke-width="32" stroke-linecap="round"/>
+    <line x1="322" y1="188" x2="358" y2="152" stroke="url(#wand-tip)" stroke-width="32" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bright Cyan 4-Point AI Sparkles -->
+  <g filter="url(#wand-glow)">
+    <!-- Large main sparkle (top right) -->
+    <path d="M408 66L418 98L450 108L418 118L408 150L398 118L366 108L398 98L408 66Z" fill="#67E8F9"/>
+    <!-- Medium upper-left sparkle -->
+    <path d="M332 86L339 107L360 114L339 121L332 142L325 121L304 114L325 107L332 86Z" fill="#22D3EE"/>
+    <!-- Medium lower-right sparkle -->
+    <path d="M402 158L408 178L428 184L408 190L402 210L396 190L376 184L396 178L402 158Z" fill="#22D3EE"/>
+  </g>
 </svg>

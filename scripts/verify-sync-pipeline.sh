@@ -78,7 +78,19 @@ PAGES_URL="${PAGES_URL%/}"
 SHARED_URL="${SHARED_URL%/}"
 
 TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TMP_DIR"' EXIT
+WEBHOOK_EVENTS_FILE="data/webhook_events.json"
+RESTORE_WEBHOOK_EVENTS=0
+if [[ "$BASE_URL" =~ ^https?://(127\.0\.0\.1|localhost)(:[0-9]+)?$ ]] && [[ -f "$WEBHOOK_EVENTS_FILE" ]]; then
+  cp "$WEBHOOK_EVENTS_FILE" "$TMP_DIR/webhook_events.backup.json"
+  RESTORE_WEBHOOK_EVENTS=1
+fi
+cleanup_verify_tmp() {
+  if [[ "$RESTORE_WEBHOOK_EVENTS" == "1" ]] && [[ -f "$TMP_DIR/webhook_events.backup.json" ]]; then
+    cp "$TMP_DIR/webhook_events.backup.json" "$WEBHOOK_EVENTS_FILE"
+  fi
+  rm -rf "$TMP_DIR"
+}
+trap cleanup_verify_tmp EXIT
 
 PASS_COUNT=0
 FAIL_COUNT=0

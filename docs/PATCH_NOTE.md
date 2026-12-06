@@ -1,6 +1,36 @@
-# Patch Note - System Update (v3.123.3)
+# Patch Note - System Update (v3.123.5)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.5] - 2026-12-06 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **GitHub 자동 푸시 원격 합집합 병합(Union-Merge) 및 덮어쓰기 경합 차단 (`server.ts`)**:
+  - `pushUpdatedIssuesToGithubIfConfigured`와 `POST /api/github/push-to-repo`가 원격 `data/issues.json` 및 `data/link_repair_proposals.json`을 병합하지 않은 채 로컬 배열 전체를 최신 SHA 위에 그대로 `PUT`해 GitHub Actions·타 인스턴스 신규 수집분을 덮어쓰던 경합 버그를 수정했습니다.
+  - 푸시 직전 `mergeRemoteIssuesSafe`·`mergeRemoteLinkProposalsSafe`로 원격 신규/최신 항목을 자동 병합하고, HTTP `409/422` SHA 충돌 시 최대 3회 재병합 후 재시도하며, 푸시 후 `data/github-feed.json` 총량(`totalIssuesCount`)도 함께 동기화합니다.
+- **링크 자동 교정·워치독 Raw CDN 5분 지연 우회 및 유실 수집분 7건 복구 (`server.ts`, `data/issues.json`, `src/data/knownIssues.ts`, `data/github-feed.json`)**:
+  - `runServerLinkAutoRepair` 실행 전과 `runCollectorCadenceWatchdog` 실행 시 `syncGithubDatasetIntoMainData({ force: true })`를 우선 호출하고, `cron-15m`/`watchdog` 주기에서 `raw.githubusercontent.com` Fastly 캐시 대신 GitHub Contents API를 우선 조회해 불필요한 중복 보충 수집을 방지했습니다.
+  - 최근 24시간 GitHub Actions 수집 사이클에서 덮어쓰기 소실된 공인 해결책 7건(`0x8889000A`, `0x8007007E`, `0x80070055`, `0x80042306`, `0x8007001F-0x20006`, `0x80070017`, `0x887A0006`)을 중복 검증 후 `data/issues.json`(`190건`)·`src/data/knownIssues.ts`·`data/github-feed.json`에 복구·정합화했습니다.
+- **클라이언트 일괄 AI 자동 수집 JSON 언래핑·필드 별칭·재시도 보강 (`src/App.tsx`)**:
+  - OpenAI 호환 무키 모델(`json_object` 모드)이 배열 대신 `{ items/guides/results/solutions/... }` 래퍼 객체나 `errorCode`/`issueTitle`/`description`/`steps` 별칭을 반환해 `AI 응답에서 유효한 오류 코드/제목 항목을 추출하지 못했습니다` 오류로 즉시 실패하던 문제를 언래핑·별칭 매핑 및 빈 추출 재시도로 개선했습니다.
+
+---
+
+## [v3.123.4] - 2026-12-06 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **AI 오류 진단 마법사 영역별 보유 건수 중복 집계·불일치 수정 (`src/components/SymptomDiagnosticWizard.tsx`)**:
+  - Step 1의 6개 증상 영역 카드가 키워드 부분 일치(`update`/`ip` 등) 및 중복 카테고리(`'시스템'` 부분 문자열의 `'파일 시스템/저장소'` 매칭, `performance` 영역의 `'시스템/블루스크린'` 중복 포함)로 인해 실제 183건 DB를 379건으로 부풀려 표시하던 버그를 수정했습니다.
+  - 11개 공식 카테고리를 6개 증상 영역으로 1:1 상호 배타 분할하고 미분류 항목만 단어 경계 기반 키워드 1회 배정으로 전환해, 영역 카드 합계가 전체 DB 건수(`183건`)와 정확히 일치하도록 개선했습니다.
+- **실시간 DB 풀·카테고리 건수·GitHub 피드 메타데이터 동기화 (`src/App.tsx`, `server.ts`, `data/github-feed.json`)**:
+  - `hasLiveFullPool` 상태 추적과 `fetchCategoryCounts` 자동 보정(`/api/issues/counts` 총계 불일치 시 전체 풀 재동기화), `dbSourceBreakdown` 구형 캐시 우선 버그 제거, `myLabIssuesPool` 삭제·복원·중복정리 동기화 및 정적 모드 200건 캐시 절단 해소를 적용했습니다.
+  - `GET /api/github/feed`, `syncGithubDatasetIntoMainData`, `pull-from-repo` 및 `data/github-feed.json`의 `totalIssuesCount`를 실제 `data/issues.json` 레코드 수(`183`)로 일치시켰습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **AI 오류 진단 마법사 연동 DB 총계 배지 표시 (`src/components/SymptomDiagnosticWizard.tsx`, `src/App.tsx`)**:
+  - 진단 마법사 상단에 가이드북·관리자 콘솔과 동일한 실시간 DB 총계(`DB 183건`)를 함께 표기해 탭 간 수량 정합성을 즉시 확인할 수 있습니다.
 
 ---
 

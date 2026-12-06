@@ -1,7 +1,7 @@
 {
-  "version": "3.123.3",
-  "updatedAt": "2026-12-06T08:11:38.959Z",
-  "lastDiscoveryAt": "2026-12-06T08:11:24.193Z",
+  "version": "3.123.5",
+  "updatedAt": "2026-12-06T09:24:50.915Z",
+  "lastDiscoveryAt": "2026-12-06T09:24:48.090Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
   "autoRotateEnabled": true,
@@ -193,18 +193,18 @@
     "openai-fast"
   ],
   "ovhModels": [
-    "qwen3.6-35b-a3b",
-    "Qwen3.5-9B",
-    "Mistral-Small-3.2-24B-Instruct-2506",
     "gemma-4-26b-a4b",
-    "Qwen3.5-397B-A17B",
-    "Qwen3.6-27B",
     "Qwen3.8-27B",
-    "Meta-Llama-3_3-70B-Instruct",
+    "qwen3.6-35b-a3b",
+    "Qwen3.5-397B-A17B",
+    "Qwen3.5-9B",
+    "Qwen3.6-27B",
+    "Mistral-Small-3.2-24B-Instruct-2506",
     "DeepSeek-V4.1-Flash-1017",
-    "Olala-v1.0-translate",
-    "nemotron3-omni-30b",
-    "gpt-oss-20b"
+    "Meta-Llama-3_3-70B-Instruct",
+    "Olala-v1.0-mini-7A1B",
+    "gpt-oss-120b",
+    "nemotron3-nano-30b"
   ],
   "duckaiModels": [
     "gpt-4o-mini",
@@ -215,15 +215,15 @@
   ],
   "deepinfraModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "deepseek-ai/DeepSeek-R1-0528",
     "deepseek-ai/DeepSeek-V3.1",
-    "deepseek-ai/DeepSeek-V3",
-    "deepseek-ai/DeepSeek-V4-Flash",
-    "deepseek-ai/DeepSeek-V3.2",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "deepseek-ai/DeepSeek-R1-0528",
     "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "deepseek-ai/DeepSeek-V3.2",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "deepseek-ai/DeepSeek-V4-Flash-0731",
     "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    "deepseek-ai/DeepSeek-V4-Pro"
   ],
   "providerModels": {
     "groq": [
@@ -287,29 +287,29 @@
     ],
     "deepinfra": [
       "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "deepseek-ai/DeepSeek-R1-0528",
       "deepseek-ai/DeepSeek-V3.1",
-      "deepseek-ai/DeepSeek-V3",
-      "deepseek-ai/DeepSeek-V4-Flash",
-      "deepseek-ai/DeepSeek-V3.2",
+      "deepseek-ai/DeepSeek-V4.1-Flash",
+      "deepseek-ai/DeepSeek-R1-0528",
       "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "deepseek-ai/DeepSeek-V3.2",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "deepseek-ai/DeepSeek-V4-Flash-0731",
       "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-      "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      "deepseek-ai/DeepSeek-V4-Pro"
     ],
     "ovh": [
-      "qwen3.6-35b-a3b",
-      "Qwen3.5-9B",
-      "Mistral-Small-3.2-24B-Instruct-2506",
       "gemma-4-26b-a4b",
-      "Qwen3.5-397B-A17B",
-      "Qwen3.6-27B",
       "Qwen3.8-27B",
-      "Meta-Llama-3_3-70B-Instruct",
+      "qwen3.6-35b-a3b",
+      "Qwen3.5-397B-A17B",
+      "Qwen3.5-9B",
+      "Qwen3.6-27B",
+      "Mistral-Small-3.2-24B-Instruct-2506",
       "DeepSeek-V4.1-Flash-1017",
-      "Olala-v1.0-translate",
-      "nemotron3-omni-30b",
-      "gpt-oss-20b"
+      "Meta-Llama-3_3-70B-Instruct",
+      "Olala-v1.0-mini-7A1B",
+      "gpt-oss-120b",
+      "nemotron3-nano-30b"
     ],
     "pollinations": [
       "openai-fast"
@@ -646,11 +646,11 @@
     }
   ],
   "keylessDiscoverySummary": {
-    "lastRunAt": "2026-12-06T08:11:24.193Z",
+    "lastRunAt": "2026-12-06T09:24:48.090Z",
     "catalogCandidatesFound": 4,
     "webSearchCandidatesFound": 0,
     "securityRejectedCount": 1,
-    "autoActivatedCount": 1,
+    "autoActivatedCount": 0,
     "quarantinedCount": 0,
     "topKeylessKey": "pollinations:openai-fast",
     "sourcesChecked": [

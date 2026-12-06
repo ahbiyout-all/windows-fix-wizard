@@ -69,7 +69,7 @@ const SYMPTOM_DOMAINS: SymptomDomainConfig[] = [
     labelEn: 'Boot · Blue Screen (BSOD)',
     descKo: '무한 재부팅, 자동 복구 루프, INACCESSIBLE_BOOT_DEVICE 등',
     descEn: 'Boot loops, automatic repair failure, stop codes',
-    matchCategories: ['시스템/블루스크린', '시스템', 'Boot', 'BSOD'],
+    matchCategories: ['시스템/블루스크린', 'Boot', 'BSOD'],
     keywords: ['bsod', '블루스크린', '부팅', 'boot', 'bcd', 'kernel', 'critical', 'memory'],
     symptoms: [
       { id: 'bsod-reboot', ko: '갑작스런 블루스크린 후 재부팅 반복', en: 'Sudden BSOD & reboot loop', queryTerms: ['블루스크린', 'bsod', 'critical_process_died', 'kernel'] },
@@ -84,7 +84,7 @@ const SYMPTOM_DOMAINS: SymptomDomainConfig[] = [
     labelEn: 'Performance · Disk · Memory',
     descKo: '디스크 100% 점유, CPU/메모리 누수, 저장소 공간 부족',
     descEn: '100% disk usage, high CPU/RAM spikes, storage corruption',
-    matchCategories: ['성능/최적화', '성능/프리징', '파일 시스템/저장소', '디스크', '시스템/블루스크린', 'Performance'],
+    matchCategories: ['성능/최적화', '성능/프리징', '파일 시스템/저장소', '디스크', 'Performance'],
     keywords: ['디스크', 'disk', 'cpu', '메모리', 'memory', '느려짐', '100%', 'chkdsk', 'ntfs'],
     symptoms: [
       { id: 'perf-disk100', ko: '작업 관리자 디스크 사용량 100% 고정', en: '100% Disk usage in Task Manager', queryTerms: ['디스크', 'disk', 'sysmain', 'storahci'] },
@@ -138,11 +138,53 @@ interface SymptomDiagnosticWizardProps {
   onChangeVersion: (v: string) => void;
   windowsVersions: string[];
   issuesPool: KnownIssue[];
+  totalDbCount?: number;
   onSelectIssueSolution: (issue: KnownIssue, includeRollback: boolean) => void;
   onRunAiDiagnosis: (structuredPrompt: string, includeRollback: boolean) => void;
   onSendToSandbox: (script: string) => void;
   isLoadingAi: boolean;
 }
+
+const matchesDomainCategory = (rawCategory: string | undefined, domain: SymptomDomainConfig): boolean => {
+  const cat = (rawCategory || '').trim().toLowerCase();
+  if (!cat) return false;
+  const targets = domain.matchCategories.map((mc) => mc.toLowerCase());
+  if (targets.includes(cat)) return true;
+  const segments = cat.split(/[/,·]+/).map((s) => s.trim()).filter(Boolean);
+  return segments.some((seg) => targets.includes(seg));
+};
+
+const matchesKeywordToken = (blob: string, kw: string): boolean => {
+  const token = kw.trim().toLowerCase();
+  if (!token) return false;
+  if (/^[a-z0-9]{1,3}$/.test(token)) {
+    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`).test(blob);
+  }
+  return blob.includes(token);
+};
+
+const resolveIssuePrimaryDomainId = (issue: KnownIssue): string => {
+  for (const domain of SYMPTOM_DOMAINS) {
+    if (matchesDomainCategory(issue.category, domain)) {
+      return domain.id;
+    }
+  }
+  const blob = `${issue.category || ''} ${issue.title || ''} ${issue.title_en || ''} ${issue.symptoms || ''} ${issue.code || ''}`.toLowerCase();
+  let bestDomainId = 'boot-bsod';
+  let bestHits = 0;
+  for (const domain of SYMPTOM_DOMAINS) {
+    let hits = 0;
+    for (const kw of domain.keywords) {
+      if (matchesKeywordToken(blob, kw)) hits++;
+    }
+    if (hits > bestHits) {
+      bestHits = hits;
+      bestDomainId = domain.id;
+    }
+  }
+  return bestDomainId;
+};
 
 export const SymptomDiagnosticWizard: React.FC<SymptomDiagnosticWizardProps> = ({
   language,
@@ -150,6 +192,7 @@ export const SymptomDiagnosticWizard: React.FC<SymptomDiagnosticWizardProps> = (
   onChangeVersion,
   windowsVersions,
   issuesPool,
+  totalDbCount,
   onSelectIssueSolution,
   onRunAiDiagnosis,
   onSendToSandbox,
@@ -169,17 +212,19 @@ export const SymptomDiagnosticWizard: React.FC<SymptomDiagnosticWizardProps> = (
     [selectedDomainId]
   );
 
+  const effectiveDbTotal = useMemo(() => {
+    if (typeof totalDbCount === 'number' && totalDbCount > 0) return totalDbCount;
+    return issuesPool.length;
+  }, [totalDbCount, issuesPool.length]);
+
   const domainCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const domain of SYMPTOM_DOMAINS) {
-      counts[domain.id] = issuesPool.filter((issue) => {
-        const cat = (issue.category || '').toLowerCase();
-        const blob = `${issue.title} ${issue.title_en || ''} ${issue.symptoms} ${issue.code}`.toLowerCase();
-        return (
-          domain.matchCategories.some((mc) => cat.includes(mc.toLowerCase())) ||
-          domain.keywords.some((kw) => blob.includes(kw.toLowerCase()))
-        );
-      }).length;
+      counts[domain.id] = 0;
+    }
+    for (const issue of issuesPool) {
+      const domainId = resolveIssuePrimaryDomainId(issue);
+      counts[domainId] = (counts[domainId] || 0) + 1;
     }
     return counts;
   }, [issuesPool]);
@@ -200,10 +245,9 @@ export const SymptomDiagnosticWizard: React.FC<SymptomDiagnosticWizardProps> = (
     const scored = issuesPool
       .map((issue) => {
         let score = 0;
-        const cat = (issue.category || '').toLowerCase();
         const textBlob = `${issue.code || ''} ${issue.title || ''} ${issue.title_en || ''} ${issue.symptoms || ''} ${issue.symptoms_en || ''} ${(issue.searchKeywords || []).join(' ')}`.toLowerCase();
 
-        if (selectedDomain.matchCategories.some((mc) => cat.includes(mc.toLowerCase()))) {
+        if (matchesDomainCategory(issue.category, selectedDomain)) {
           score += 35;
         }
         for (const sym of activeSymptoms) {
@@ -291,13 +335,17 @@ export const SymptomDiagnosticWizard: React.FC<SymptomDiagnosticWizardProps> = (
       {/* Header & 4-Step Progress Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Wrench className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100">
               {isEn ? 'Guided Symptom Diagnostic Wizard' : '증상 선택형 단계별 진단 마법사'}
             </h2>
             <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
               {step}/4
+            </span>
+            <span className="text-slate-300 dark:text-slate-700">·</span>
+            <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              DB {effectiveDbTotal.toLocaleString()}{isEn ? '' : '건'}
             </span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">

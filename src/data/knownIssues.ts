@@ -8434,5 +8434,330 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T17:30:59.829+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1796545859835-0"
+  },
+  {
+    "id": "gh-0x8889000a-mxaq2p03-1",
+    "category": "오디오/사운드",
+    "code": "0x8889000A",
+    "title": "Windows 10/11 오디오 재생 중 WASAPI 버퍼 언더런 오류(0x8889000A) 진단",
+    "title_en": "Diagnosing WASAPI Audio Buffer Underruns (0x8889000A) During Playback on Windows 10/11",
+    "symptoms": "오디오 재생이 끊기거나 짧은 잡음이 들리고, WASAPI 기반 앱이 AUDCLNT_E_OUT_OF_ORDER 또는 버퍼 언더런 관련 오류를 기록할 수 있습니다. 앱이 실시간 오디오 버퍼를 제때 공급하지 못하거나 드라이버·전원 관리 지연이 발생할 때 나타날 수 있습니다. 이 코드는 특정 원인을 단정하지 않으므로 이벤트와 장치 상태를 함께 확인해야 합니다.",
+    "symptoms_en": "Playback may stutter or produce brief clicks, and WASAPI-based applications may report AUDCLNT_E_OUT_OF_ORDER or buffer-underrun-related errors. This can occur when an application does not supply real-time audio buffers promptly or when driver or power-management latency intervenes. The code alone does not prove a single cause, so check event logs and device status.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Recent audio-related events:'\nGet-WinEvent -FilterHashtable @{LogName='System'; StartTime=(Get-Date).AddDays(-3)} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Audio|Kernel-PnP|DriverFrameworks' -or $_.Message -match 'audio|WASAPI|buffer' } | Select-Object -First 30 TimeCreated, ProviderName, Id, LevelDisplayName, Message | Format-List\nWrite-Output 'Present audio endpoint devices:'\nGet-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Class -eq 'AudioEndpoint' -or $_.Class -eq 'Media' } | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize",
+    "manualSteps": [
+      "문제가 발생하는 앱을 다시 열어 같은 파일이나 스트림에서 끊김이 반복되는지 확인하고, 다른 앱에서도 재현되는지 비교합니다.",
+      "설정 > 시스템 > 소리에서 올바른 출력 장치를 선택하고, 장치 속성의 오디오 향상 기능을 일시적으로 끕니다.",
+      "장치 관리자에서 오디오 장치의 드라이버 공급자와 날짜를 확인합니다. 문제가 드라이버 업데이트 직후 시작됐다면 드라이버 속성의 드라이버 롤백을 시도합니다.",
+      "오디오 앱의 버퍼 크기 또는 지연 시간 설정을 높여 테스트하고, 노트북에서는 전원 모드를 균형 조정 또는 최고 성능으로 바꿔 재생을 비교합니다."
+    ],
+    "manualSteps_en": [
+      "Reopen the affected application and test the same file or stream; compare whether the issue also occurs in another app.",
+      "In Settings > System > Sound, select the intended output device and temporarily turn off audio enhancements in its device properties.",
+      "In Device Manager, check the audio device driver provider and date. If the issue began after a driver update, try Roll Back Driver in the driver properties.",
+      "Increase the audio application's buffer size or latency setting for a test. On a laptop, compare playback using the Balanced or Best performance power mode."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/ne-audioclient-audiosessionstate",
+      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "WASAPI 버퍼 언더런",
+      "0x8889000A 오디오 끊김",
+      "Windows 오디오 지연 진단",
+      "WASAPI buffer underrun",
+      "audio playback stutter Windows",
+      "audio endpoint event log"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-05T18:04:30.861Z",
+    "updatedAt": "2026-12-05T18:04:30.861Z",
+    "verifiedAt": "2026-12-05T18:04:30.861Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8007007e-mxb358k5-1",
+    "category": "오디오/사운드",
+    "code": "0x8007007E",
+    "title": "Windows 10/11 Bluetooth 헤드셋 오디오 연결 실패: Bluetooth 지원 서비스 오류 0x8007007E",
+    "title_en": "Windows 10/11 Bluetooth Headset Audio Connection Failure: Bluetooth Support Service Error 0x8007007E",
+    "symptoms": "Bluetooth 헤드셋을 연결하거나 오디오 장치로 전환할 때 연결이 실패하고, Bluetooth 관련 구성 요소를 찾을 수 없다는 0x8007007E 오류가 나타날 수 있습니다. 손상되거나 누락된 시스템 구성 요소, 드라이버 또는 Bluetooth 서비스 문제를 점검해야 합니다.",
+    "symptoms_en": "Connecting a Bluetooth headset or switching it to an audio device may fail with 0x8007007E, indicating that a required Bluetooth component could not be found. Missing or damaged system components, drivers, or Bluetooth services may be involved.",
+    "script": "Write-Host 'Bluetooth service status:'; Get-Service bthserv | Format-List Name,Status,StartType; Write-Host 'Bluetooth devices:'; Get-PnpDevice -Class Bluetooth -ErrorAction SilentlyContinue | Format-Table Status,Class,FriendlyName,InstanceId -AutoSize; Write-Host 'Checking and repairing Windows component files (may take several minutes)...'; DISM.exe /Online /Cleanup-Image /RestoreHealth; sfc.exe /scannow",
+    "manualSteps": [
+      "설정 > Bluetooth 및 장치에서 Bluetooth를 껐다가 다시 켜고, 헤드셋을 연결 해제한 뒤 다시 페어링합니다.",
+      "장치 관리자에서 Bluetooth 어댑터와 헤드셋을 찾아 장치 사용 여부와 오류 상태를 확인합니다. PC 제조업체가 제공한 호환 드라이버가 있으면 설치합니다.",
+      "services.msc를 열어 Bluetooth 지원 서비스가 실행 중인지 확인하고, 중지되어 있으면 시작합니다.",
+      "관리자 권한 터미널에서 스크립트의 DISM 및 SFC 검사를 실행한 다음 PC를 다시 시작합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Bluetooth & devices, toggle Bluetooth off and on, disconnect the headset, and pair it again.",
+      "In Device Manager, inspect the Bluetooth adapter and headset for disabled status or device errors. Install a compatible driver from the PC manufacturer if available.",
+      "Open services.msc and check that Bluetooth Support Service is running; start it if it is stopped.",
+      "Run the script's DISM and SFC checks in an elevated terminal, then restart the PC."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/fix-bluetooth-problems-in-windows-723e092f-03fa-858b-5c80-131ec3fba75c",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/system-error-codes--0-499-"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Bluetooth 헤드셋 오류 0x8007007E",
+      "Windows Bluetooth 오디오 연결 실패",
+      "Bluetooth Support Service error 0x8007007E",
+      "Windows Bluetooth headset audio troubleshooting",
+      "Bluetooth 드라이버 점검",
+      "DISM SFC Bluetooth 문제"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-06T00:10:25.747Z",
+    "updatedAt": "2026-12-06T00:10:25.747Z",
+    "verifiedAt": "2026-12-06T00:10:25.747Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80070055-mxb35nh4-2",
+    "category": "성능/프리징",
+    "code": "0x80070055",
+    "title": "Windows 10/11에서 파일 시스템 오류로 인한 성능 저하",
+    "title_en": "Windows 10/11 File System Error Causing Performance Degradation",
+    "symptoms": "Windows 10/11에서 파일 시스템 오류로 인한 성능 저하로 인해 시스템이 느려지거나 프리징 현상이 발생할 수 있습니다.",
+    "symptoms_en": "Windows 10/11 may experience performance degradation or freezing due to file system errors.",
+    "script": "Get-ChildItem -Path C:\\\\Windows\\\\System32 -Recurse | Where-Object { $_.Length -gt 1GB } | Remove-Item -Force",
+    "manualSteps": [
+      "시스템 파일 체커를 실행하여 파일 시스템을 검사합니다.",
+      "디스크 청소기를 실행하여 임시 파일과 시스템 파일을 정리합니다.",
+      "파일 시스템 오류를 수정하기 위해 체크 디스크를 실행합니다."
+    ],
+    "manualSteps_en": [
+      "Run the System File Checker to inspect the file system.",
+      "Run the Disk Cleanup to remove temporary files and system files.",
+      "Run the Check Disk to fix file system errors."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror",
+      "https://support.microsoft.com/en-us/topic/how-to-use-check-disk-chkdsk-to-check-for-disk-errors-7f0ba4a8-7d3b-4e2e-9cef-73d9a804ffd6"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Windows 10 파일 시스템 오류",
+      "Windows 11 성능 저하",
+      "파일 시스템 오류 해결",
+      "Windows 성능 개선"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-06T00:10:25.747Z",
+    "updatedAt": "2026-12-06T00:10:25.747Z",
+    "verifiedAt": "2026-12-06T00:10:25.747Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80042306-mxb3775e-3",
+    "category": "파일 시스템/저장소",
+    "code": "0x80042306",
+    "title": "Windows 10/11 시스템 보호에서 VSS 오류 0x80042306: 볼륨 섀도 복사본 공급자 충돌 진단",
+    "title_en": "VSS Error 0x80042306 in Windows 10/11 System Protection: Diagnose Shadow Copy Provider Conflicts",
+    "symptoms": "시스템 복원 지점을 만들거나 백업을 수행할 때 “섀도 복사본 공급자에 오류가 발생했습니다”라는 메시지와 함께 0x80042306이 표시될 수 있습니다. VSS 공급자 간 충돌이나 공급자 등록·상태 문제로 섀도 복사본 생성이 실패하면 보호된 볼륨의 백업 또는 복원 지점 생성이 중단됩니다.",
+    "symptoms_en": "Creating a restore point or running a backup may fail with error 0x80042306 and a message that an error occurred in the shadow copy provider. A conflict between VSS providers, or a provider registration or state problem, can prevent shadow-copy creation and interrupt backups or restore-point creation for protected volumes.",
+    "script": "# Read-only VSS and shadow-copy provider diagnostic; does not change system settings or delete snapshots.\n$ErrorActionPreference = 'Continue'\nWrite-Output '=== VSS service ==='\nGet-Service -Name VSS, swprv | Select-Object Name, Status, StartType | Format-Table -AutoSize\nWrite-Output '=== Registered VSS providers ==='\n& \"$env:SystemRoot\\System32\\vssadmin.exe\" list providers\nWrite-Output '=== Shadow-copy storage ==='\n& \"$env:SystemRoot\\System32\\vssadmin.exe\" list shadowstorage\nWrite-Output '=== Recent VSS/VolSnap events ==='\nGet-WinEvent -FilterHashtable @{LogName='System'; ProviderName='VSS','VolSnap'; StartTime=(Get-Date).AddDays(-7)} -MaxEvents 30 -ErrorAction SilentlyContinue | Select-Object TimeCreated, ProviderName, Id, LevelDisplayName, Message | Format-List",
+    "manualSteps": [
+      "관리자 권한 터미널에서 제공된 진단 스크립트를 실행하고, VSS 공급자 목록 및 최근 VSS/VolSnap 이벤트에서 오류 시각과 관련 공급자를 확인합니다.",
+      "타사 백업 또는 디스크 이미징 소프트웨어를 설치·업데이트한 직후 문제가 시작됐다면 해당 제품의 로그와 업데이트를 확인하고, 제품 공급업체의 VSS 호환성 안내를 따릅니다.",
+      "서비스에서 Volume Shadow Copy와 Microsoft Software Shadow Copy Provider가 사용 안 함으로 설정되어 있지 않은지 확인합니다. 필요할 때 시작되는 서비스이므로 임의로 시작 유형을 변경하지 않습니다.",
+      "시스템 보호에서 복원 지점 생성을 다시 시도합니다. 계속 실패하면 이벤트 뷰어의 Windows 로그 > 시스템에서 같은 시각의 VSS 및 VolSnap 이벤트 ID를 확인합니다.",
+      "섀도 복사본이나 섀도 저장소를 삭제하는 명령은 실행하지 마세요. 추가 조치가 필요하면 관련 이벤트와 백업 제품 정보를 Microsoft 또는 제품 공급업체 지원팀에 제공합니다."
+    ],
+    "manualSteps_en": [
+      "Run the supplied diagnostic script in an elevated terminal. Check the VSS provider list and recent VSS/VolSnap events for the failure time and any provider named in the errors.",
+      "If the issue began after installing or updating third-party backup or disk-imaging software, check that product's logs and updates and follow its vendor's VSS compatibility guidance.",
+      "In Services, verify that Volume Shadow Copy and Microsoft Software Shadow Copy Provider are not disabled. These services are demand-started; do not change their startup types arbitrarily.",
+      "Retry restore-point creation in System Protection. If it still fails, inspect the System log in Event Viewer for VSS and VolSnap events at the same time.",
+      "Do not run commands that delete shadow copies or shadow storage. If further help is needed, provide the relevant events and backup-product details to Microsoft or the product vendor."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot-vss",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-providers"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "VSS 오류 0x80042306",
+      "볼륨 섀도 복사본 공급자 오류",
+      "Windows 시스템 복원 지점 생성 실패",
+      "VSS error 0x80042306",
+      "Volume Shadow Copy provider troubleshooting"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-06T00:10:25.747Z",
+    "updatedAt": "2026-12-06T00:10:25.747Z",
+    "verifiedAt": "2026-12-06T00:10:25.747Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8007001f-0x20006-mxbj8pj5-1",
+    "category": "오디오/사운드",
+    "code": "0x8007001F-0x20006",
+    "title": "Windows 10/11 기능 업데이트 중 SAFE_OS 단계 오디오 드라이버 호환성 오류 (0x8007001F-0x20006)",
+    "title_en": "Audio Driver Compatibility Error During the SAFE_OS Phase of a Windows 10/11 Feature Update (0x8007001F-0x20006)",
+    "symptoms": "기능 업데이트가 SAFE_OS 단계의 REPLICATE_OC 작업 중 0x8007001F-0x20006으로 실패하고 이전 Windows 버전으로 되돌아갈 수 있습니다. 연결된 오디오 장치나 호환되지 않는 오디오 드라이버가 업데이트 과정에 영향을 줄 수 있지만, 이 코드는 오디오 문제만을 특정하지는 않습니다.",
+    "symptoms_en": "A feature update may fail during the SAFE_OS phase while performing the REPLICATE_OC operation with error 0x8007001F-0x20006, then roll back to the previous Windows version. A connected audio device or incompatible audio driver may affect setup, although this code does not uniquely identify an audio fault.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Audio devices and driver details:'\nGet-PnpDevice -Class AudioEndpoint,Media -ErrorAction SilentlyContinue | Format-Table Status,Class,FriendlyName,InstanceId -AutoSize\nWrite-Output 'Signed audio drivers:'\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -in @('MEDIA','AudioEndpoint') } | Select-Object DeviceName,Manufacturer,DriverVersion,InfName | Format-Table -AutoSize\nWrite-Output 'Recent Windows setup failure log entries:'\n$log = Join-Path $env:windir 'Panther\\setuperr.log'\nif (Test-Path $log) { Get-Content $log -Tail 80 } else { Write-Output \"Not found: $log\" }",
+    "manualSteps": [
+      "업데이트를 다시 시도하기 전에 USB 오디오 인터페이스, 헤드셋 도크 등 불필요한 외부 장치를 분리합니다.",
+      "PC 또는 오디오 장치 제조업체의 지원 페이지에서 해당 Windows 버전용 최신 오디오 드라이버와 펌웨어를 확인합니다.",
+      "장치 관리자에서 오디오 장치의 드라이버 날짜와 버전을 확인하고, 문제가 시작된 시점이 업데이트 또는 드라이버 변경과 일치하면 제조업체의 권장 드라이버로 업데이트하거나 이전 드라이버로 되돌립니다.",
+      "재부팅 후 업데이트를 다시 실행합니다. 계속 실패하면 C:\\Windows\\Panther\\setuperr.log와 setupact.log에서 실패한 장치 또는 드라이버를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Disconnect nonessential external devices, such as USB audio interfaces and headset docks, before retrying the update.",
+      "Check the PC or audio-device manufacturer's support page for the latest audio driver and firmware for your Windows version.",
+      "In Device Manager, check the audio device's driver date and version. If the failure began after a driver change, update to the manufacturer's recommended driver or roll back the driver.",
+      "Restart and retry the update. If it still fails, inspect setuperr.log and setupact.log under C:\\Windows\\Panther for the failing device or driver."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-error-0x8007001f-0x20006"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x8007001F-0x20006 업데이트 실패",
+      "SAFE_OS REPLICATE_OC 오디오 드라이버",
+      "Windows 기능 업데이트 롤백 오디오",
+      "Windows feature update audio driver failure",
+      "Panther setuperr.log"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-06T07:41:03.202Z",
+    "updatedAt": "2026-12-06T07:41:03.202Z",
+    "verifiedAt": "2026-12-06T07:41:03.202Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80070017-mxbjaogl-2",
+    "category": "파일 시스템/저장소",
+    "code": "0x80070017",
+    "title": "Windows 10/11에서 파일 복사·설치 중 CRC 데이터 오류(0x80070017) 진단",
+    "title_en": "Diagnose CRC Data Error 0x80070017 During File Copy or Installation",
+    "symptoms": "파일 복사, Windows 설치 또는 백업 중 0x80070017이 표시되고 작업이 중단될 수 있습니다. 이 코드는 데이터의 순환 중복 검사(CRC)가 일치하지 않을 때 발생하며, 손상된 원본 매체나 저장 장치·연결 경로의 읽기 오류가 원인일 수 있습니다.",
+    "symptoms_en": "File copying, Windows Setup, or backup may stop with error 0x80070017. The code indicates a cyclic redundancy check (CRC) mismatch, which can result from damaged source media or read errors involving a storage device or connection.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Checking the system volume for file-system errors (online scan; no repair is applied).'\nchkdsk $env:SystemDrive /scan\nWrite-Output 'Checking Windows component-store health.'\nDISM.exe /Online /Cleanup-Image /CheckHealth",
+    "manualSteps": [
+      "원본 파일을 다른 정상적인 디스크나 매체에서 다시 가져와 같은 작업을 재현해 원본 손상 여부를 구분합니다.",
+      "관리자 권한 터미널에서 제공된 스크립트를 실행합니다. CHKDSK 온라인 검사는 파일 시스템을 검사하며 자동 복구를 수행하지 않습니다.",
+      "디스크에서 오류가 보고되면 중요한 파일을 먼저 백업하고, 제조업체 저장 장치 진단 도구와 케이블·포트를 확인합니다.",
+      "광학 매체나 USB 설치 매체를 사용한다면 다시 만들거나 다른 포트와 매체로 시도합니다. 디스크 복구가 필요하면 백업 후 chkdsk /f 실행을 검토합니다."
+    ],
+    "manualSteps_en": [
+      "Retry the operation using a known-good copy of the source file or installation media to help distinguish source corruption.",
+      "Run the supplied script in an elevated terminal. The CHKDSK online scan checks the file system without applying repairs.",
+      "If disk errors are reported, back up important files first, then check the drive with its manufacturer’s diagnostic tool and inspect the cable or port.",
+      "If using optical or USB installation media, recreate it or try another port and medium. If disk repair is needed, consider chkdsk /f after backing up data."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk",
+      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "CRC 데이터 오류 0x80070017",
+      "Windows 파일 복사 CRC 오류",
+      "CHKDSK 온라인 검사",
+      "CRC data error Windows",
+      "0x80070017 file copy",
+      "Windows storage read error"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-06T07:41:03.202Z",
+    "updatedAt": "2026-12-06T07:41:03.202Z",
+    "verifiedAt": "2026-12-06T07:41:03.202Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006 (DXGI_ERROR_DEVICE_HUNG)",
+    "title": "Windows 10/11 그래픽 앱에서 DXGI_ERROR_DEVICE_HUNG (0x887A0006) 발생: GPU 작업 중단 진단",
+    "title_en": "DXGI_ERROR_DEVICE_HUNG (0x887A0006) in Windows 10/11 Graphics Apps: Diagnose a Hung GPU Workload",
+    "symptoms": "게임이나 Direct3D 앱이 멈추거나 종료되면서 DXGI_ERROR_DEVICE_HUNG 또는 0x887A0006이 기록될 수 있습니다. Microsoft 문서에서 이 코드는 애플리케이션이 잘못된 형식의 그래픽 명령을 보내 GPU가 응답하지 않는 경우를 가리킵니다. 오버클럭, 앱별 렌더링 문제 또는 그래픽 드라이버 문제도 조사 대상이지만, 이 코드만으로 하드웨어 고장을 단정할 수는 없습니다.",
+    "symptoms_en": "A game or Direct3D app may freeze or exit with DXGI_ERROR_DEVICE_HUNG or 0x887A0006. Microsoft documents this code as indicating that the application sent badly formed graphics commands and the GPU stopped responding. App-specific rendering problems, overclocking, or a graphics-driver issue may also merit investigation; the code alone does not prove hardware failure.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output '=== Display adapters ==='\nGet-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, DriverDate, Status, PNPDeviceID | Format-List\nWrite-Output '=== Display-related Plug and Play devices with problems ==='\nGet-PnpDevice -Class Display -PresentOnly:$false | Select-Object Status, FriendlyName, InstanceId | Format-Table -AutoSize\nWrite-Output '=== Recent display-driver events (last 7 days) ==='\n$since = (Get-Date).AddDays(-7)\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Display'; StartTime = $since } -ErrorAction SilentlyContinue | Select-Object -First 20 TimeCreated, Id, LevelDisplayName, Message | Format-List\nWrite-Output 'Diagnostic only: no settings or drivers were changed.'",
+    "manualSteps": [
+      "오류가 특정 게임이나 앱에서만 발생하는지 확인하고, 앱과 Windows를 업데이트한 뒤 같은 작업을 다시 시도합니다.",
+      "GPU 또는 VRAM 오버클럭·언더볼트를 사용 중이면 기본값으로 되돌리고 재현 여부를 확인합니다.",
+      "장치 관리자에서 디스플레이 어댑터의 드라이버 날짜와 상태를 확인합니다. 문제가 드라이버 업데이트 직후 시작됐다면 드라이버 속성의 드라이버 롤백을 시도합니다.",
+      "제조사 또는 PC 제조업체가 제공하는 호환 드라이버를 설치해 테스트합니다. 변경 전 복원 지점을 만들고, 안정적인 드라이버가 확인될 때까지 선택적 그래픽 튜닝을 끕니다.",
+      "여러 Direct3D 앱에서 계속 발생하면 앱 로그와 스크립트 진단 결과를 저장하고 GPU 제조업체 또는 PC 지원팀에 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Check whether the error occurs only in one game or app. Update the app and Windows, then retry the same workload.",
+      "If the GPU or VRAM is overclocked or undervolted, restore default settings and test again.",
+      "In Device Manager, check the display adapter's driver date and status. If the issue began after a driver update, try Roll Back Driver in the driver properties.",
+      "Test a compatible driver from the GPU or PC manufacturer. Create a restore point before changing drivers, and disable optional graphics tuning while testing.",
+      "If the error continues across multiple Direct3D apps, save the app logs and script diagnostics and contact the GPU or PC manufacturer's support."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/direct3d9/dxgi-error"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_HUNG 해결",
+      "0x887A0006 그래픽 오류",
+      "Direct3D GPU 응답 중단",
+      "DXGI_ERROR_DEVICE_HUNG Windows 11",
+      "DXGI_ERROR_DEVICE_HUNG Windows 10",
+      "GPU hung workload troubleshooting"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-06T07:41:03.202Z",
+    "updatedAt": "2026-12-06T07:41:03.202Z",
+    "verifiedAt": "2026-12-06T07:41:03.202Z",
+    "verificationStatus": "verified"
   }
 ];

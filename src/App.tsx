@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.3";
+const APP_VERSION = "3.123.5";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -2064,6 +2064,15 @@ export default function App() {
 
   const [fullIssuesPool, setFullIssuesPool] = useState<KnownIssue[]>(() => {
     try {
+      if (IS_GITHUB_PAGES) {
+        const merged = localStorage.getItem('winfix_github_pages_merged_issues');
+        if (merged) {
+          const parsedMerged = JSON.parse(merged);
+          if (Array.isArray(parsedMerged) && parsedMerged.length > 0) {
+            return parsedMerged;
+          }
+        }
+      }
       const saved = localStorage.getItem('winfix_db_issues_cache');
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -2074,6 +2083,7 @@ export default function App() {
     } catch {}
     return KNOWN_ISSUES;
   });
+  const [hasLiveFullPool, setHasLiveFullPool] = useState<boolean>(false);
 
   const knownIssuesFallbackDataset = useMemo(() => {
     return computeFullDatasetBreakdown(KNOWN_ISSUES, githubLastSync?.at);
@@ -2085,27 +2095,40 @@ export default function App() {
 
   const dbSourceBreakdown = useMemo<DatabaseSourceBreakdown>(() => {
     const totalFromCounts = categoryCounts['전체'] || 0;
-    if (fullDatasetBreakdown?.sourceBreakdown && fullDatasetBreakdown.sourceBreakdown.total >= dbIssues.length) {
+    if (
+      fullDatasetBreakdown?.sourceBreakdown &&
+      (totalFromCounts === 0 || fullDatasetBreakdown.sourceBreakdown.total === totalFromCounts)
+    ) {
       return fullDatasetBreakdown.sourceBreakdown;
     }
-    if (dbIssues.length >= totalFromCounts && dbIssues.length > 0) {
+    if (fullIssuesPool.length > 0 && (totalFromCounts === 0 || fullIssuesPool.length === totalFromCounts)) {
+      return computeFullDatasetBreakdown(fullIssuesPool, githubLastSync?.at).sourceBreakdown;
+    }
+    if (dbIssues.length > 0 && (totalFromCounts === 0 || dbIssues.length === totalFromCounts)) {
       return clientComputedDataset.sourceBreakdown;
     }
-    if (fullIssuesPool.length >= totalFromCounts && fullIssuesPool.length > 0) {
-      return computeFullDatasetBreakdown(fullIssuesPool, githubLastSync?.at).sourceBreakdown;
+    if (fullDatasetBreakdown?.sourceBreakdown) {
+      return fullDatasetBreakdown.sourceBreakdown;
     }
     return knownIssuesFallbackDataset.sourceBreakdown;
   }, [fullDatasetBreakdown, clientComputedDataset, knownIssuesFallbackDataset, categoryCounts, dbIssues.length, fullIssuesPool, githubLastSync]);
 
   const githubHarvestStats = useMemo<DatabaseHarvestStats>(() => {
-    if (fullDatasetBreakdown?.harvestStats && fullDatasetBreakdown.sourceBreakdown.total >= dbIssues.length) {
+    const totalFromCounts = categoryCounts['전체'] || 0;
+    if (
+      fullDatasetBreakdown?.harvestStats &&
+      (totalFromCounts === 0 || fullDatasetBreakdown.sourceBreakdown.total === totalFromCounts)
+    ) {
       return fullDatasetBreakdown.harvestStats;
     }
-    if (dbIssues.length >= (categoryCounts['전체'] || 0) && dbIssues.length > 0) {
+    if (fullIssuesPool.length > 0 && (totalFromCounts === 0 || fullIssuesPool.length === totalFromCounts)) {
+      return computeFullDatasetBreakdown(fullIssuesPool, githubLastSync?.at).harvestStats;
+    }
+    if (dbIssues.length > 0 && (totalFromCounts === 0 || dbIssues.length === totalFromCounts)) {
       return clientComputedDataset.harvestStats;
     }
-    if (fullIssuesPool.length >= (categoryCounts['전체'] || 0) && fullIssuesPool.length > 0) {
-      return computeFullDatasetBreakdown(fullIssuesPool, githubLastSync?.at).harvestStats;
+    if (fullDatasetBreakdown?.harvestStats) {
+      return fullDatasetBreakdown.harvestStats;
     }
     return knownIssuesFallbackDataset.harvestStats;
   }, [fullDatasetBreakdown, clientComputedDataset, knownIssuesFallbackDataset, categoryCounts, dbIssues.length, fullIssuesPool, githubLastSync]);
@@ -2117,8 +2140,11 @@ export default function App() {
   }, [dbSourceBreakdown.total, categoryCounts, fullIssuesPool.length, dbIssues.length]);
 
   const myLabIssuesPool = useMemo(() => {
-    return mergeIssuesDeduplicated([...KNOWN_ISSUES, ...fullIssuesPool], dbIssues).merged;
-  }, [fullIssuesPool, dbIssues]);
+    if (hasLiveFullPool && fullIssuesPool.length > 0) {
+      return fullIssuesPool;
+    }
+    return mergeIssuesDeduplicated(fullIssuesPool, KNOWN_ISSUES).merged;
+  }, [hasLiveFullPool, fullIssuesPool]);
 
   const issuesDatasetSizeKb = useMemo(() => {
     const target = fullIssuesPool.length > 0 ? fullIssuesPool : (dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES);
@@ -2260,6 +2286,7 @@ export default function App() {
   const dbIssuesRef = useRef<KnownIssue[]>(dbIssues);
   dbIssuesRef.current = dbIssues;
   const fullIssuesPoolRef = useRef<KnownIssue[]>(fullIssuesPool);
+  const hasLiveFullPoolRef = useRef<boolean>(hasLiveFullPool);
   const pendingGitOpsRef = useRef<boolean>(pendingGitOpsCommit);
   const handleSyncStagedIssuesRef = useRef<(triggerType?: 'threshold' | 'interval' | 'manual' | 'retry') => Promise<void>>(async () => {});
   const handleTriggerAiSearchRef = useRef<(isAuto?: boolean, count?: number) => Promise<{
@@ -2902,6 +2929,10 @@ export default function App() {
   useEffect(() => {
     fullIssuesPoolRef.current = fullIssuesPool;
   }, [fullIssuesPool]);
+
+  useEffect(() => {
+    hasLiveFullPoolRef.current = hasLiveFullPool;
+  }, [hasLiveFullPool]);
 
   useEffect(() => {
     batchIntervalSecondsRef.current = Math.max(10, Math.min(3600, Math.round(Number(batchIntervalSeconds) || 60)));
@@ -4425,6 +4456,8 @@ export default function App() {
           } catch (_) {}
 
           setDbIssues(fetchedIssues);
+          setFullIssuesPool(fetchedIssues);
+          setHasLiveFullPool(true);
           pulledCount = fetchedIssues.length;
           pulledMessage = `GitHub Pages 정적 웹 모드: GitHub 저장소(${targetRepo})에서 최신 ${pulledCount}개 데이터셋(data/issues.json)을 동기화했습니다!`;
           success = true;
@@ -5135,7 +5168,7 @@ export default function App() {
           if (effectiveSyncAt && effectiveSyncAt !== githubLastSync?.at) {
             setGithubLastSync({
               at: effectiveSyncAt,
-              count: latestFeedCount || mergedIssues.length,
+              count: mergedIssues.length > 0 ? mergedIssues.length : (latestFeedCount || 0),
               status: 'GitHub Pages Sync'
             });
           }
@@ -5144,10 +5177,10 @@ export default function App() {
             await idbSet('winfix_merged_issues', mergedIssues);
             try {
               localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(mergedIssues));
-              localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergedIssues.slice(0, 200)));
+              localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergedIssues));
             } catch (_) {
               try {
-                localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergedIssues.slice(0, 100)));
+                localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergedIssues.slice(0, 200)));
               } catch (_) {}
             }
 
@@ -5168,6 +5201,7 @@ export default function App() {
             setCategoryCounts(counts);
             setFullDatasetBreakdown(pagesBreakdown);
             setFullIssuesPool(mergedIssues);
+            setHasLiveFullPool(true);
             try {
               localStorage.setItem('winfix_dataset_breakdown_cache', JSON.stringify(pagesBreakdown));
             } catch (_) {}
@@ -5196,6 +5230,20 @@ export default function App() {
               setFullDatasetBreakdown(serverBreakdown);
               try {
                 localStorage.setItem('winfix_dataset_breakdown_cache', JSON.stringify(serverBreakdown));
+              } catch (_) {}
+            }
+            const expectedTotal = typeof data.counts?.['전체'] === 'number' ? data.counts['전체'] : -1;
+            if (!hasLiveFullPoolRef.current || (expectedTotal >= 0 && fullIssuesPoolRef.current.length !== expectedTotal)) {
+              try {
+                const fullResp = await fetch('/api/issues?category=%EC%A0%84%EC%B2%B4&version=%EC%A0%84%EC%B2%B4&q=');
+                if (fullResp.ok) {
+                  const fullData = await parseJsonResponse(fullResp);
+                  if (fullData?.success && Array.isArray(fullData.issues)) {
+                    setFullIssuesPool(fullData.issues);
+                    setHasLiveFullPool(true);
+                    hasLiveFullPoolRef.current = true;
+                  }
+                }
               } catch (_) {}
             }
             setDbStatus('connected');
@@ -5242,6 +5290,7 @@ export default function App() {
             setCategoryCounts(counts);
             setFullDatasetBreakdown(staticBreakdown);
             setFullIssuesPool(staticIssues);
+            setHasLiveFullPool(true);
             try {
               localStorage.setItem('winfix_dataset_breakdown_cache', JSON.stringify(staticBreakdown));
             } catch (_) {}
@@ -5589,6 +5638,7 @@ export default function App() {
               }
               setDbIssues(merged);
               setFullIssuesPool(merged);
+              setHasLiveFullPool(true);
               setSearchCache({});
               await fetchCategoryCounts(true);
             }
@@ -5600,9 +5650,10 @@ export default function App() {
           if (feedResp.ok && !cancelled) {
             const feedParsed = await parseJsonResponse(feedResp);
             if (feedParsed?.lastSyncAt) {
+              const actualPoolCount = fullIssuesPoolRef.current.length || dbIssuesRef.current.length;
               setGithubLastSync({
                 at: feedParsed.lastSyncAt,
-                count: feedParsed.totalIssuesCount || feedParsed.totalCollected,
+                count: actualPoolCount > 0 ? actualPoolCount : (feedParsed.totalIssuesCount || feedParsed.totalCollected),
                 status: 'GitHub Pages Sync'
               });
             }
@@ -7597,6 +7648,11 @@ export default function App() {
           : i
       );
       setDbIssues(updatedIssues);
+      setFullIssuesPool(prev => prev.map(i =>
+        i.id === issueId
+          ? { ...i, upvotedBy: newUpvotedBy, downvotedBy: newDownvotedBy, upvoteCount: newUpvotedBy.length } as KnownIssue
+          : i
+      ));
       syncItemsToLocalCache(updatedIssues);
       
       // Update popularIssues locally
@@ -8516,6 +8572,10 @@ export default function App() {
               );
             }
             setDbIssues(filtered);
+            if (selectedCategory === '전체' && selectedVersionFilter === '전체' && !searchQuery) {
+              setFullIssuesPool(mergedIssues);
+              setHasLiveFullPool(true);
+            }
             setHasMore(false);
             setDbStatus('connected');
             setSearchCache(prev => ({
@@ -8533,8 +8593,9 @@ export default function App() {
         const data = await parseJsonResponse(response);
         if (data.success) {
           setDbIssues(data.issues);
-          if (selectedCategory === '전체' && selectedVersionFilter === '전체' && !searchQuery && Array.isArray(data.issues) && data.issues.length > 0) {
+          if (selectedCategory === '전체' && selectedVersionFilter === '전체' && !searchQuery && Array.isArray(data.issues)) {
             setFullIssuesPool(data.issues);
+            setHasLiveFullPool(true);
           }
           setHasMore(false);
           setDbStatus('connected');
@@ -8684,6 +8745,10 @@ export default function App() {
         const data = await parseJsonResponse(resp);
         if (data.success && Array.isArray(data.issues) && data.issues.length > 0) {
           setDbIssues(data.issues);
+          if (selectedCategory === '전체' && selectedVersionFilter === '전체' && !searchQuery) {
+            setFullIssuesPool(data.issues);
+            setHasLiveFullPool(true);
+          }
           setHasMore(false);
           setLoadingDb(false);
           setLoadingMore(false);
@@ -8965,59 +9030,9 @@ export default function App() {
           }
         ]`;
 
-      let text = "";
-      const retries = 2;
-      
-      for (let i = 0; i < retries; i++) {
-        try {
-          const response = await callAiWithFallback(ai, prompt, {
-            tools: [{ googleSearch: {} }],
-            responseMimeType: "application/json",
-            purpose: "collection"
-          });
-          text = response;
-          break;
-        } catch (err: any) {
-          const msg = String(err?.message || '');
-          const isImmediateCooldown =
-            msg.includes('FREE_LIMIT') ||
-            msg.includes('간격 제한') ||
-            msg.includes('unavailable or throttled') ||
-            msg.includes('429');
-          if (isImmediateCooldown || i === retries - 1) throw err;
-          await new Promise(r => setTimeout(r, 1500));
-        }
-      }
-      if (!text) throw new Error("No response from AI");
-      
-      let rawIssuesData: any[];
-      try {
-        const parsed = parseAiJson(text);
-        if (Array.isArray(parsed)) {
-          rawIssuesData = parsed;
-        } else if (parsed && typeof parsed === 'object') {
-          if (Array.isArray(parsed.issues)) {
-            rawIssuesData = parsed.issues;
-          } else if (Array.isArray(parsed.data)) {
-            rawIssuesData = parsed.data;
-          } else if (parsed.diagnosis && !parsed.code && !parsed.title) {
-            throw new Error(language === 'en'
-              ? "AI Service is currently in standby mode (local fallback diagnosis returned)."
-              : "AI 서비스가 대기 상태이므로 신규 이슈를 수집할 수 없습니다.");
-          } else {
-            rawIssuesData = [parsed];
-          }
-        } else {
-          throw new Error("Parsed AI result is neither an array nor an object");
-        }
-      } catch (parseErr: any) {
-        console.warn("AI JSON Parse & Recovery Warning:", parseErr?.message || parseErr);
-        throw parseErr;
-      }
-
       const normalizeCollectedCategory = (rawCat: unknown): string => {
         const val = String(rawCat || '').trim();
-        const canonical = ['업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증', '보안/백신'];
+        const canonical = ['업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'];
         if (canonical.includes(val)) return val;
         const lower = val.toLowerCase();
         if (lower.includes('update') || lower.includes('업데이트')) return '업데이트';
@@ -9025,37 +9040,108 @@ export default function App() {
         if (lower.includes('store') || lower.includes('app') || lower.includes('스토어') || lower.includes('앱')) return '스토어/앱';
         if (lower.includes('activ') || lower.includes('licens') || lower.includes('정품')) return '정품인증';
         if (lower.includes('secur') || lower.includes('defend') || lower.includes('보안') || lower.includes('백신')) return '보안/백신';
+        if (lower.includes('audio') || lower.includes('sound') || lower.includes('오디오') || lower.includes('사운드')) return '오디오/사운드';
+        if (lower.includes('display') || lower.includes('gpu') || lower.includes('graphic') || lower.includes('디스플레이') || lower.includes('그래픽')) return '디스플레이/그래픽';
+        if (lower.includes('driver') || lower.includes('hardware') || lower.includes('하드웨어') || lower.includes('드라이버')) return '하드웨어/드라이버';
+        if (lower.includes('perf') || lower.includes('freez') || lower.includes('성능') || lower.includes('프리징')) return '성능/프리징';
+        if (lower.includes('disk') || lower.includes('storage') || lower.includes('file') || lower.includes('저장소') || lower.includes('파일')) return '파일 시스템/저장소';
         return '시스템/블루스크린';
       };
 
-      const issuesData = rawIssuesData
-        .filter((item: any) => item && typeof item === 'object' && !Array.isArray(item))
-        .map((item: any) => {
-          const title = String(item.title || item.title_en || '').trim();
-          const code = String(item.code || '').trim();
-          const symptoms = String(item.symptoms || item.symptoms_en || title).trim();
-          return {
-            ...item,
-            category: normalizeCollectedCategory(item.category),
-            code,
-            title,
-            title_en: String(item.title_en || title).trim(),
-            symptoms,
-            symptoms_en: String(item.symptoms_en || symptoms).trim(),
-            manualSteps: Array.isArray(item.manualSteps) && item.manualSteps.length > 0
-              ? item.manualSteps.map((s: any) => String(s))
+      const extractValidIssuesFromAiText = (rawText: string): any[] => {
+        const parsed = parseAiJson(rawText);
+        let rawList: any[] = [];
+        if (Array.isArray(parsed)) {
+          rawList = parsed;
+        } else if (parsed && typeof parsed === 'object') {
+          const wrapperKeys = ['issues', 'data', 'items', 'guides', 'results', 'solutions', 'errors', 'entries', 'troubleshootingGuides', 'records'];
+          const matchedArrayKey = wrapperKeys.find((k) => Array.isArray((parsed as any)[k]));
+          if (matchedArrayKey) {
+            rawList = (parsed as any)[matchedArrayKey];
+          } else {
+            const firstArrayVal = Object.values(parsed).find((v) => Array.isArray(v));
+            if (Array.isArray(firstArrayVal)) {
+              rawList = firstArrayVal;
+            } else if ((parsed as any).diagnosis && !(parsed as any).code && !(parsed as any).errorCode && !(parsed as any).title) {
+              throw new Error(language === 'en'
+                ? "AI Service is currently in standby mode (local fallback diagnosis returned)."
+                : "AI 서비스가 대기 상태이므로 신규 이슈를 수집할 수 없습니다.");
+            } else {
+              rawList = [parsed];
+            }
+          }
+        } else {
+          throw new Error("Parsed AI result is neither an array nor an object");
+        }
+
+        return rawList
+          .filter((item: any) => item && typeof item === 'object' && !Array.isArray(item))
+          .map((item: any) => {
+            const title = String(item.title || item.title_en || item.issueTitle || item.name || '').trim();
+            const code = String(item.code || item.errorCode || item.error_code || item.id || '').trim();
+            const symptoms = String(item.symptoms || item.symptoms_en || item.description || item.summary || title).trim();
+            const rawSteps = Array.isArray(item.manualSteps) && item.manualSteps.length > 0
+              ? item.manualSteps
               : (Array.isArray(item.manualSteps_en) && item.manualSteps_en.length > 0
-                ? item.manualSteps_en.map((s: any) => String(s))
-                : ['Windows 설정 > 문제 해결사 실행', '관리자 권한 PowerShell에서 sfc /scannow 실행']),
-            sourceUrls: Array.isArray(item.sourceUrls) ? item.sourceUrls.map((u: any) => String(u)).filter(Boolean) : [],
-            windowsVersions: Array.isArray(item.windowsVersions) && item.windowsVersions.length > 0
-              ? item.windowsVersions.map((v: any) => String(v))
-              : ['Windows 11', 'Windows 10'],
-            isLatest: item.isLatest !== false,
-            source: String(item.source || 'AI Auto-Search'),
-          };
-        })
-        .filter((item: any) => item.code.length > 0 && item.title.length > 0 && item.symptoms.length > 0);
+                ? item.manualSteps_en
+                : (Array.isArray(item.steps) && item.steps.length > 0 ? item.steps : item.resolutionSteps));
+            return {
+              ...item,
+              category: normalizeCollectedCategory(item.category),
+              code,
+              title,
+              title_en: String(item.title_en || title).trim(),
+              symptoms,
+              symptoms_en: String(item.symptoms_en || symptoms).trim(),
+              manualSteps: Array.isArray(rawSteps) && rawSteps.length > 0
+                ? rawSteps.map((s: any) => String(s))
+                : ['Windows 설정 > 문제 해결사 실행', '관리자 권한 PowerShell에서 sfc /scannow 실행'],
+              sourceUrls: Array.isArray(item.sourceUrls) ? item.sourceUrls.map((u: any) => String(u)).filter(Boolean) : [],
+              windowsVersions: Array.isArray(item.windowsVersions) && item.windowsVersions.length > 0
+                ? item.windowsVersions.map((v: any) => String(v))
+                : ['Windows 11', 'Windows 10'],
+              isLatest: item.isLatest !== false,
+              source: String(item.source || 'AI Auto-Search'),
+            };
+          })
+          .filter((item: any) => item.code.length > 0 && item.title.length > 0 && item.symptoms.length > 0);
+      };
+
+      let issuesData: any[] = [];
+      const retries = 2;
+
+      for (let i = 0; i < retries; i++) {
+        try {
+          const response = await callAiWithFallback(ai, prompt, {
+            tools: [{ googleSearch: {} }],
+            responseMimeType: "application/json",
+            purpose: "collection"
+          });
+          if (!response) throw new Error("No response from AI");
+          const extracted = extractValidIssuesFromAiText(response);
+          if (extracted.length > 0) {
+            issuesData = extracted;
+            break;
+          }
+          if (i === retries - 1) {
+            throw new Error(language === 'en'
+              ? "AI response did not contain any valid issue items with code and title"
+              : "AI 응답에서 유효한 오류 코드/제목 항목을 추출하지 못했습니다.");
+          }
+          await new Promise(r => setTimeout(r, 1200));
+        } catch (err: any) {
+          const msg = String(err?.message || '');
+          const isImmediateCooldown =
+            msg.includes('FREE_LIMIT') ||
+            msg.includes('간격 제한') ||
+            msg.includes('unavailable or throttled') ||
+            msg.includes('대기 상태') ||
+            msg.includes('standby mode') ||
+            msg.includes('429');
+          if (isImmediateCooldown || i === retries - 1) throw err;
+          await new Promise(r => setTimeout(r, 1500));
+        }
+      }
 
       if (!Array.isArray(issuesData) || issuesData.length === 0) {
         throw new Error(language === 'en'
@@ -9356,7 +9442,20 @@ export default function App() {
   };
 
   const getFullUnfilteredIssuesPool = async (): Promise<KnownIssue[]> => {
-    let basePool: KnownIssue[] = mergeIssuesDeduplicated([...KNOWN_ISSUES, ...fullIssuesPool], dbIssues).merged;
+    if (!IS_GITHUB_PAGES) {
+      try {
+        const resp = await fetch('/api/issues?category=%EC%A0%84%EC%B2%B4&version=%EC%A0%84%EC%B2%B4&q=');
+        const data = await parseJsonResponse(resp);
+        if (resp.ok && data.success && Array.isArray(data.issues)) {
+          setFullIssuesPool(data.issues);
+          setHasLiveFullPool(true);
+          return data.issues;
+        }
+      } catch (_) {}
+      return fullIssuesPoolRef.current.length > 0 ? fullIssuesPoolRef.current : dbIssuesRef.current;
+    }
+
+    let basePool: KnownIssue[] = mergeIssuesDeduplicated(fullIssuesPool, KNOWN_ISSUES).merged;
 
     try {
       const idbMerged = await idbGet<KnownIssue[]>('winfix_merged_issues');
@@ -9374,17 +9473,6 @@ export default function App() {
         }
       }
     } catch (_) {}
-
-    if (!IS_GITHUB_PAGES) {
-      try {
-        const resp = await fetch('/api/issues?category=%EC%A0%84%EC%B2%B4&version=%EC%A0%84%EC%B2%B4&q=');
-        const data = await parseJsonResponse(resp);
-        if (resp.ok && data.success && Array.isArray(data.issues) && data.issues.length > 0) {
-          basePool = mergeIssuesDeduplicated(data.issues, basePool).merged;
-          setFullIssuesPool(basePool);
-        }
-      } catch (_) {}
-    }
 
     return basePool;
   };
@@ -9923,6 +10011,8 @@ export default function App() {
 
     customConfirm(msg, async () => {
       setDbIssues(snapshot.data);
+      setFullIssuesPool(snapshot.data);
+      setHasLiveFullPool(true);
       await idbSet('winfix_merged_issues', snapshot.data);
       try {
         localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(snapshot.data.slice(0, 100)));
@@ -10129,6 +10219,8 @@ export default function App() {
 
                 // Always ensure UI and local cache state are restored as well
                 setDbIssues(clientSnapshot.issues);
+                setFullIssuesPool(clientSnapshot.issues);
+                setHasLiveFullPool(true);
                 localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(clientSnapshot.issues));
                 localStorage.setItem(ISSUES_CACHE_KEY + '_time', Date.now().toString());
                 if (!restoredSuccessfully) {
@@ -10252,6 +10344,7 @@ export default function App() {
         // Update local memory and cache
         setDbIssues(uniqueList);
         setFullIssuesPool(uniqueList);
+        setHasLiveFullPool(true);
         localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(uniqueList.slice(0, 100)));
         try {
           await idbSet('winfix_merged_issues', uniqueList);
@@ -10519,6 +10612,8 @@ export default function App() {
       localStorage.setItem(ISSUES_CACHE_KEY + '_time', Date.now().toString());
 
       setDbIssues(currentList);
+      setFullIssuesPool(currentList);
+      setHasLiveFullPool(true);
       fetchCategoryCounts(true);
 
       const downloadBlob = new Blob([JSON.stringify(currentList, null, 2)], { type: 'application/json' });
@@ -10952,6 +11047,9 @@ export default function App() {
 
       // Update state
       setDbIssues(finalMerged);
+      setFullIssuesPool(finalMerged);
+      setHasLiveFullPool(true);
+      setFullDatasetBreakdown(computeFullDatasetBreakdown(finalMerged, githubLastSync?.at));
 
       // Recalculate Category Counts
       const counts: Record<string, number> = { '전체': totalCount };
@@ -11231,6 +11329,9 @@ export default function App() {
           } catch (_) {}
 
           setDbIssues(finalIssues);
+          setFullIssuesPool(finalIssues);
+          setHasLiveFullPool(true);
+          setFullDatasetBreakdown(computeFullDatasetBreakdown(finalIssues, githubLastSync?.at));
           fetchCategoryCounts(true);
 
           // Auto-download merged issues.json
@@ -12999,6 +13100,7 @@ export default function App() {
                   onChangeVersion={setVersion}
                   windowsVersions={WINDOWS_VERSIONS}
                   issuesPool={myLabIssuesPool}
+                  totalDbCount={githubRepoTotalCount}
                   isLoadingAi={loading}
                   onSelectIssueSolution={(issue, includeRollback) => {
                     const isEn = language === 'en';
