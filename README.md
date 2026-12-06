@@ -1,11 +1,11 @@
 # 🛠️ Windows Fix Wizard (윈도우 문제 해결 마법사)
 
-[![Version](https://img.shields.io/badge/version-v3.121.0-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
+[![Version](https://img.shields.io/badge/version-v3.123.3-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](LICENSE)
 [![GitHub Pages Deploy](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml)
 [![GitOps Collector](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml)
 
-> **Google Gemini AI 실시간 웹 그라운딩 · 13종 무료/무키 AI 복원력 라우터 · Zero Cloud DB (`data/*.json` + AES-256-GCM 비공개 백업 금고) · 실서비스(`windows-fix-wizard.ai.studio`)와 GitHub Actions/Pages 3각 자동 연동 파이프라인을 결합한 Windows 11 · Windows 10 시스템 복구 플랫폼**
+> **Google Gemini AI 실시간 웹 그라운딩 · 13종 무료/무키 AI 자동 발굴·교체 라우터 · 무가입 공개 도구 & 관리자 전용 콘솔 · Zero Cloud DB (`data/*.json` + AES-256-GCM 비공개 백업 금고) · 실서비스(`windows-fix-wizard.ai.studio`)와 GitHub Actions/Pages 3각 자동 연동 파이프라인을 결합한 Windows 11 · Windows 10 시스템 복구 플랫폼**
 
 ---
 
@@ -20,9 +20,9 @@
 
 ## 💡 주요 핵심 기능 (Key Features)
 
-### 1. 🎯 증상 선택형 4단계 진단 마법사 & 13종 AI 복원력 라우터 (`keyless-auto`)
-- 오류 코드를 몰라도 **문제 영역 → 세부 증상·발생 시점 → PC 환경·자동 롤백 옵션 → 내장 DB 랭킹 처방 / AI 복합 진단**의 4단계 퍼널을 따라 맞춤형 해결책을 제시합니다.
-- `lib/ai-resilience-router.ts`가 6시간마다(`15 */6 * * *`) 13종 AI 프로바이더(Pollinations · OVHcloud · Duck.ai · Custom HTTPS 무키 엔드포인트 + Groq · Mistral · NVIDIA NIM · Cohere · OpenRouter `:free` · Cloudflare · Hugging Face · Cerebras · DeepInfra + Gemini 멀티키)를 한국어 JSON 벤치마크로 자동 순환하며 통합 서킷 브레이커로 장애 모델을 자동 우회합니다.
+### 1. 🎯 증상 선택형 4단계 진단 마법사 & 13종 AI 자동 발굴·교체 라우터 (`keyless-auto`)
+- 모든 방문자는 별도 회원가입 없이 가이드북·AI 오류 진단·PS 샌드박스·스크립트 검증기·나의 실험실(로컬 보관함)을 즉시 이용할 수 있으며, 오류 코드를 몰라도 **문제 영역 → 세부 증상·발생 시점 → PC 환경·자동 롤백 옵션 → 내장 DB 랭킹 처방 / AI 복합 진단**의 4단계 퍼널을 따라 맞춤형 해결책을 제시합니다.
+- `lib/ai-resilience-router.ts`가 6시간마다(`15 */6 * * *`) 공개 카탈로그·웹 검색으로 신규 무키 엔드포인트를 보안·한국어 JSON 검증 후 자동 활성화하며, 13종 AI 프로바이더(Pollinations · OVHcloud · Duck.ai · 자동발굴/커스텀 HTTPS 무키 게이트웨이 + Groq · Mistral · NVIDIA NIM · Cohere · OpenRouter `:free` · Cloudflare · Hugging Face · Cerebras · DeepInfra + Gemini 멀티키)를 순환·장애 격리(`429` 공용 쿨다운 포함) 및 우선순위 자동 교체합니다.
 
 ### 2. 🛡️ 복구 스크립트 사전 안전 검증(Pre-Flight AST+린트) & 자동 롤백 포인트 래퍼
 - 스크립트 복사 또는 WebAssembly 샌드박스 모의 실행 전 **AST 보안 분석(`psVerifier`) + 17종 품질 린트(`psLinter`)** 사전 게이트를 실행합니다.

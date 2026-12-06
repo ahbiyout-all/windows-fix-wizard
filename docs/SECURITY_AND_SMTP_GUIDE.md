@@ -1,6 +1,6 @@
-# WinFix Security Hardening & Real SMTP Gateway Guide (v3.120.1)
+# WinFix Security Hardening & Real SMTP Gateway Guide (v3.123.3)
 
-This document provides a detailed technical reference for the application security mechanisms, rate limiting policies, HTTP response headers, outbound SSRF protections, and the real SMTP email delivery gateway implemented in Windows Fix Wizard.
+This document provides a detailed technical reference for the application security mechanisms, admin-only authentication boundaries, rate limiting policies, HTTP response headers, outbound URL/keyless-AI protections, and the real SMTP email delivery gateway implemented in Windows Fix Wizard.
 
 ---
 
@@ -37,19 +37,18 @@ When an IP exceeds the allowed threshold within the time window, the server retu
 
 ---
 
-## 3. Administrative Route Access Controls, Webhook Signing & URL Safeguards
+## 3. Admin-Only Authentication, Access Controls, Webhook Signing & URL Safeguards
 
-All administrative endpoints are guarded by the `requireAdmin` Express middleware (`Zero Cloud DB` architecture):
-1. Extracts the HTTP `Authorization: Bearer <SESSION_TOKEN>` header sent from the client (validated cleanly across `localStorage` and `sessionStorage` with automatic cleanup on invalidation/logout).
-2. Verifies the token against persisted server-side session records (`data/admin_sessions.json`), expiration timestamps, and verified admin user roles (`data/users.json` / `ADMIN_EMAILS`).
-3. Enforces secret isolation: plaintext GitHub PATs (guarded against `'••••'` masked token overwrite and verified via `POST /api/github/test-connection`), Private Vault encryption keys (`AES-256-GCM`), SMTP passwords, and AI API keys remain server-side only.
-4. Rejects unauthorized or missing token requests with HTTP `401 Unauthorized` or `403 Forbidden`.
-5. **Webhook Raw-Body HMAC-SHA256 Verification**: `POST /api/github/sync` and `POST /api/github/webhook/heartbeat` verify `x-winfix-signature-256` (`sha256=<hex>`) over exact `req.rawBody` bytes using `crypto.timingSafeEqual` and record outcomes in `data/webhook_events.json`.
-6. **Outbound URL, Keyless AI & Actions Log Redirect Validation**:
-   - Link scanning and 6-hour autonomous official Microsoft URL repair (`lib/link-repair-engine.ts`, `/api/admin/links/*`) manually inspect every redirect hop (`fetchWithValidatedRedirects`) against private/loopback/CGNAT/IPv6 ranges and enforce official `microsoft.com` domain allowlists.
-   - Custom HTTPS keyless AI endpoints (`lib/ai-resilience-router.ts`) enforce `isSafePublicHttpsUrl` and prompt secret scrubbing (`sanitizePromptForKeylessEndpoint`), while `GET /api/github/workflow-job-logs` restricts `302` log redirects to verified HTTPS GitHub/Azure blob domains.
-   - Private repo healthcheck workflows validate target URLs (`isValidHealthcheckUrl`) and sanitize YAML scalars before deployment.
-7. **PowerShell Pre-Flight AST+Lint & Auto-Rollback Wrapper (`POST /api/scripts/preflight`)**: Evaluates scripts before copy/sandbox execution and wraps approved scripts with non-fatal `Checkpoint-Computer` Restore Point creation and automatic `reg.exe export` backups (`Restore_Registry.cmd`).
+Public user signup has been permanently removed so visitor diagnostic tools work without accounts while all administrative operations remain strictly authenticated:
+1. **Signup Shutdown & Admin-Only Boundaries (`server.ts`)**: `POST /api/auth/register` returns `403 SIGNUP_DISABLED`. `POST /api/auth/login`, `POST /api/auth/google-sync`, and `/api/admin/users*` accept verified administrator accounts only, forbid creating non-admin accounts or demoting admins, and provide `DELETE /api/admin/users/legacy-members` to purge legacy member records cleanly.
+2. **Unified Client & Server `requireAdmin` Verification**: Unauthenticated requests to the `admin` tab render the Administrator Authentication Required gate instead of mounting privileged child panels (`MemberManagementPanel`, `DailyQuotaUsageChart`, `PrivateRepoOpsHub`, `AdminBackupPolicyModal`, `SystemEventLogPanel`, `PowerShellVerifierPanel`). All admin components delegate auth headers and session cleanup to `src/utils/adminAuth.ts` (`getAdminAuthHeaders()`, `clearStoredAdminSession()`) verifying `winfix_admin_passkey_active === 'true'` / `adm_sess_*` / `passkey:*` tokens and auto-clearing stale sessions on `401/403`. Server `requireAdmin` verifies signed session tokens (`data/admin_sessions.json`), constant-time `ADMIN_PASSKEY`, and verified admin roles (`data/users.json` / `ADMIN_EMAILS`).
+3. **Secret Isolation**: Plaintext GitHub PATs (guarded against `'••••'` masked token overwrite and verified via `POST /api/github/test-connection`), Private Vault encryption keys (`AES-256-GCM`), SMTP passwords, `CRON_SECRET`, and AI API keys (`GEMINI_API_KEY`, `DEEPINFRA_API_KEY`, etc.) remain server-side only. Unauthorized or missing token requests receive HTTP `401 Unauthorized` or `403 Forbidden`.
+4. **Webhook Raw-Body HMAC-SHA256 Verification**: `POST /api/github/sync` and `POST /api/github/webhook/heartbeat` verify `x-winfix-signature-256` (`sha256=<hex>`) over exact `req.rawBody` bytes using `crypto.timingSafeEqual` and record outcomes in `data/webhook_events.json`.
+5. **Outbound URL, Hybrid Keyless AI & Actions Log Redirect Validation**:
+   - Link scanning and 6-hour autonomous official Microsoft URL repair (`lib/link-repair-engine.ts`, `/api/admin/links/*`) inspect up to 6 redirect hops (`fetchWithValidatedRedirects` + standard `GET` fallback when servers block `HEAD`/`Range`) against private/loopback/CGNAT/IPv6 ranges and enforce official `microsoft.com` domain allowlists.
+   - Built-in, custom, and auto-discovered keyless HTTPS AI endpoints (`lib/ai-resilience-router.ts`) enforce `isSafePublicHttpsUrl`, reject commercial key-required domains and HTML/challenge payloads, verify final redirect targets (`resp.url`), scrub sensitive credentials from prompts (`sanitizePromptForKeylessEndpoint`), and require passing Korean JSON verification (`score >= 55`) before automatic activation.
+   - `GET /api/github/workflow-job-logs` restricts `302` log redirects to verified HTTPS GitHub/Azure blob domains, and private repo healthcheck workflows validate target URLs (`isValidHealthcheckUrl`) and sanitize YAML scalars before deployment.
+6. **PowerShell Pre-Flight AST+Lint & Auto-Rollback Wrapper (`POST /api/scripts/preflight`)**: Evaluates scripts before copy/sandbox execution and wraps approved scripts with non-fatal `Checkpoint-Computer` Restore Point creation and automatic `reg.exe export` backups (`Restore_Registry.cmd`).
 
 ---
 
@@ -72,6 +71,7 @@ Before saving SMTP settings, administrators can verify the connection:
 2. Executes `await transporter.verify()` to perform a socket connection, TLS negotiation, and SMTP `AUTH LOGIN` handshake.
 3. Returns instant feedback to the frontend banner (`HANDSHAKE OK` vs `VERIFY FAILED`).
 
-### 🔄 Settings Reset & Fallback Mode
+### 🔄 Settings Reset, Test Alert & Fallback Mode
+- **`POST /api/engine/test-alert`**: Accepts an optional validated `recipient` override (falling back to configured `alertEmail` / `ALERT_EMAIL`), uses saved SMTP settings (displaying the active `smtpHost`), and dispatches a live verification email with delivery status feedback in the AI Engine Sentinel panel.
 - Clicking **설정 초기화 (Reset Settings)** clears the saved SMTP configuration (`smtpHost`, `smtpPort`, `smtpUser`, `smtpPass`).
 - The system gracefully falls back to **Virtual Sandbox Mode**, where email payloads are safely logged to system logs without throwing runtime errors.

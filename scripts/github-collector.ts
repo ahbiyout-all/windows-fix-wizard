@@ -19,11 +19,10 @@ import {
   classifyAiError,
   tripCircuitBreaker,
   discoverLiveModels,
-  benchmarkAndRotateModels,
+  discoverAndRotateModels,
   callExternalFreeProvider,
-  callCustomKeylessEndpoints,
+  callUnifiedKeylessPool,
   buildExternalFallbackPrompt,
-  recordRegistryUsage,
   KEYLESS_PROVIDER_IDS,
   type ProviderId
 } from '../lib/ai-resilience-router';
@@ -119,7 +118,8 @@ async function runCollector() {
     try {
       console.log(`🔎 [6h Auto-Discovery] Syncing live model catalogs (GET-only, preserving completion quota)...`);
       const discRes = await discoverLiveModels({
-        geminiApiKey: hasGeminiKey ? apiKey : undefined
+        geminiApiKey: hasGeminiKey ? apiKey : undefined,
+        verifyNewKeylessCandidates: false
       });
       registry = discRes.registry;
     } catch (discErr: any) {
@@ -356,13 +356,16 @@ JSON Schema:
 ]`;
   };
 
+  let ranEmergencyReplenish = false;
+
   const runAiGenerationOnce = async (
     promptText: string,
-    preferAlternateAfter?: ProviderId | null
-  ): Promise<{ text: string; model: string; provider: ProviderId } | null> => {
+    preferAlternateAfter?: string | null
+  ): Promise<{ text: string; model: string; provider: ProviderId | 'custom'; sourceKey: string } | null> => {
     let textOut = '';
     let modelOut = '';
-    let providerOut: ProviderId = 'gemini';
+    let providerOut: ProviderId | 'custom' = 'gemini';
+    let sourceKeyOut = 'gemini';
     let encountered404 = false;
 
     const tryGeminiList = async (candidates: string[]) => {
@@ -397,6 +400,7 @@ JSON Schema:
             textOut = response.text;
             modelOut = model;
             providerOut = 'gemini';
+            sourceKeyOut = 'gemini';
             console.log(`✅ Successfully generated response using model: ${model}`);
             return true;
           }
@@ -416,39 +420,22 @@ JSON Schema:
 
     const externalPrompt = buildExternalFallbackPrompt(promptText, { responseMimeType: 'application/json' });
     const orderList = (registry.providerOrder || ['groq', 'mistral', 'nvidia', 'cohere', 'openrouter', 'cloudflare', 'huggingface', 'cerebras', 'deepinfra', 'pollinations', 'ovh', 'duckai']);
-    const getRotatedKeylessList = () => {
-      const base = orderList.filter((p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p as Exclude<ProviderId, 'gemini'>));
-      if (preferAlternateAfter && preferAlternateAfter !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(preferAlternateAfter) && base.includes(preferAlternateAfter)) {
-        return [...base.filter((p) => p !== preferAlternateAfter), preferAlternateAfter];
-      }
-      return base;
-    };
 
     if (registry.routingPolicy === 'keyless-auto' && registry.keylessFallbackEnabled !== false) {
-      const keylessPrimary = getRotatedKeylessList();
-      for (const keylessPid of keylessPrimary) {
-        console.log(`🔄 [Keyless-Auto] Attempting primary keyless model via ${keylessPid.toUpperCase()}...`);
-        const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, {
-          registry,
-          maxTokens: 4096,
-          timeoutMs: 36000,
-          maxCooldownWaitMs: 48000
-        });
-        if (keylessRes && keylessRes.text) {
-          textOut = keylessRes.text;
-          modelOut = keylessRes.modelUsed;
-          providerOut = keylessPid;
-          console.log(`✅ [Keyless-Auto] Successfully generated response via ${keylessRes.modelUsed}!`);
-          break;
-        }
-      }
-      if (!textOut) {
-        const customPrimary = await callCustomKeylessEndpoints(externalPrompt, { registry, maxTokens: 4096, timeoutMs: 30000 });
-        if (customPrimary && customPrimary.text) {
-          textOut = customPrimary.text;
-          modelOut = customPrimary.modelUsed;
-          providerOut = customPrimary.provider;
-        }
+      console.log(`🔄 [Keyless-Auto] Attempting unified ranked keyless pool...`);
+      const unifiedPrimary = await callUnifiedKeylessPool(externalPrompt, {
+        registry,
+        maxTokens: 4096,
+        timeoutMs: 36000,
+        maxCooldownWaitMs: 48000,
+        preferAlternateAfter
+      });
+      if (unifiedPrimary && unifiedPrimary.text) {
+        textOut = unifiedPrimary.text;
+        modelOut = unifiedPrimary.modelUsed;
+        providerOut = unifiedPrimary.provider;
+        sourceKeyOut = unifiedPrimary.sourceKey;
+        console.log(`✅ [Keyless-Auto] Successfully generated response via ${unifiedPrimary.modelUsed}!`);
       }
     }
 
@@ -457,7 +444,7 @@ JSON Schema:
       if (!textOut && encountered404) {
         console.log('🔎 404 model error detected; running live Gemini model auto-discovery...');
         try {
-          const discovery = await discoverLiveModels({ geminiApiKey: apiKey });
+          const discovery = await discoverLiveModels({ geminiApiKey: apiKey, verifyNewKeylessCandidates: false });
           registry = discovery.registry;
           const freshCandidates = getHealthyGeminiCandidates(preferredModel, registry).filter((m) => !modelsToTry.includes(m));
           if (freshCandidates.length > 0) {
@@ -478,41 +465,60 @@ JSON Schema:
           textOut = extRes.text;
           modelOut = extRes.modelUsed;
           providerOut = providerId;
+          sourceKeyOut = providerId;
           console.log(`✅ Successfully generated response via ${extRes.modelUsed}!`);
           break;
         }
       }
 
       if (!textOut && registry.keylessFallbackEnabled !== false) {
-        const keylessProviders = getRotatedKeylessList();
-        for (const keylessPid of keylessProviders) {
-          console.log(`🔄 Attempting last-resort keyless failover via ${keylessPid.toUpperCase()}...`);
-          const keylessRes = await callExternalFreeProvider(keylessPid, externalPrompt, {
+        console.log(`🔄 Attempting unified ranked keyless failover pool...`);
+        const unifiedFallback = await callUnifiedKeylessPool(externalPrompt, {
+          registry,
+          maxTokens: 4096,
+          timeoutMs: 36000,
+          maxCooldownWaitMs: 48000,
+          preferAlternateAfter
+        });
+        if (unifiedFallback && unifiedFallback.text) {
+          textOut = unifiedFallback.text;
+          modelOut = unifiedFallback.modelUsed;
+          providerOut = unifiedFallback.provider;
+          sourceKeyOut = unifiedFallback.sourceKey;
+          console.log(`✅ Successfully generated response via ${unifiedFallback.modelUsed}!`);
+        }
+      }
+
+      if (!textOut && registry.keylessFallbackEnabled !== false && !ranEmergencyReplenish) {
+        ranEmergencyReplenish = true;
+        console.log('🔎 All active keyless providers throttled/exhausted — running emergency new keyless discovery & verification...');
+        try {
+          const emergDisc = await discoverLiveModels({
+            geminiApiKey: hasGeminiKey ? apiKey : undefined,
+            verifyNewKeylessCandidates: true
+          });
+          registry = emergDisc.registry;
+          console.log(`🆕 Emergency keyless discovery complete (catalog: ${emergDisc.catalogCandidatesFound}, web: ${emergDisc.webSearchCandidatesFound}, auto-activated: ${emergDisc.autoActivatedCount}, security-rejected: ${emergDisc.securityRejectedCount})`);
+          const retryUnified = await callUnifiedKeylessPool(externalPrompt, {
             registry,
             maxTokens: 4096,
             timeoutMs: 36000,
-            maxCooldownWaitMs: 48000
+            maxCooldownWaitMs: 12000
           });
-          if (keylessRes && keylessRes.text) {
-            textOut = keylessRes.text;
-            modelOut = keylessRes.modelUsed;
-            providerOut = keylessPid;
-            console.log(`✅ Successfully generated response via ${keylessRes.modelUsed}!`);
-            break;
+          if (retryUnified && retryUnified.text) {
+            textOut = retryUnified.text;
+            modelOut = retryUnified.modelUsed;
+            providerOut = retryUnified.provider;
+            sourceKeyOut = retryUnified.sourceKey;
+            console.log(`✅ Emergency newly-discovered keyless endpoint succeeded: ${retryUnified.modelUsed}`);
           }
-        }
-        if (!textOut) {
-          const customFallback = await callCustomKeylessEndpoints(externalPrompt, { registry, maxTokens: 4096, timeoutMs: 30000 });
-          if (customFallback && customFallback.text) {
-            textOut = customFallback.text;
-            modelOut = customFallback.modelUsed;
-            providerOut = customFallback.provider;
-          }
+        } catch (emergErr: any) {
+          console.warn(`⚠️ Emergency keyless discovery skipped: ${emergErr?.message || emergErr}`);
         }
       }
     }
 
-    return textOut ? { text: textOut, model: modelOut, provider: providerOut } : null;
+    return textOut ? { text: textOut, model: modelOut, provider: providerOut, sourceKey: sourceKeyOut } : null;
   };
 
   // Multi-pass top-up loop: keep collecting across underrepresented categories until newIssues.length === batchSize
@@ -526,7 +532,8 @@ JSON Schema:
       );
 
   let activeCategoryUsed = targetCategory;
-  let lastWinningProvider: ProviderId | null = null;
+  let lastWinningProvider: ProviderId | 'custom' | null = null;
+  let lastWinningSourceKey: string | null = null;
 
   for (let attemptIdx = 0; attemptIdx < rotationPool.length; attemptIdx++) {
     const remainingNeeded = batchSize - newIssues.length;
@@ -534,14 +541,17 @@ JSON Schema:
 
     const attemptCategory = rotationPool[attemptIdx];
     if (attemptIdx > 0) {
-      if (lastWinningProvider && lastWinningProvider !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(lastWinningProvider)) {
+      if (
+        (lastWinningProvider && lastWinningProvider !== 'gemini' && lastWinningProvider !== 'custom' && KEYLESS_PROVIDER_IDS.includes(lastWinningProvider)) ||
+        (lastWinningSourceKey || '').startsWith('custom:')
+      ) {
         await new Promise((r) => setTimeout(r, 2500));
       }
       console.log(`\n🔁 Top-Up Pass #${attemptIdx + 1}: collecting remaining ${remainingNeeded} issue(s) in [${attemptCategory}] (collected so far: ${newIssues.length}/${batchSize})...`);
     }
 
     const promptForAttempt = buildCategoryPrompt(attemptCategory, attemptIdx + 1, remainingNeeded);
-    const aiResult = await runAiGenerationOnce(promptForAttempt, lastWinningProvider);
+    const aiResult = await runAiGenerationOnce(promptForAttempt, lastWinningSourceKey);
     if (!aiResult) {
       continue;
     }
@@ -549,6 +559,7 @@ JSON Schema:
     generatedAtLeastOnce = true;
     successfulModel = aiResult.model;
     lastWinningProvider = aiResult.provider;
+    lastWinningSourceKey = aiResult.sourceKey;
     activeCategoryUsed = attemptCategory;
 
     let parsedItems: any[] = [];
@@ -710,16 +721,17 @@ JSON Schema:
     }
   }
 
-  // Run 6h benchmark rotation AFTER issue & link collection so probes never starve collection quota
-  if (shouldRunRotationBenchmark) {
+  // Run 6h new-keyless discovery & Korean JSON benchmark rotation AFTER issue & link collection so probes never starve collection quota
+  if (shouldRunRotationBenchmark || ranEmergencyReplenish) {
     try {
-      console.log(`\n🔄 [6h Auto-Rotation] Running post-collection Korean JSON benchmark rotation...`);
-      const rotRes = await benchmarkAndRotateModels({
+      console.log(`\n🔄 [6h Auto-Rotation] Running post-collection new keyless discovery & Korean JSON benchmark rotation...`);
+      const rotBundle = await discoverAndRotateModels({
+        geminiApiKey: hasGeminiKey ? apiKey : undefined,
         trigger: 'github-actions',
-        registry
+        rotate: true
       });
-      registry = rotRes.registry;
-      console.log(`✅ [6h Auto-Rotation] Benchmarked ${rotRes.benchmarkedCount} models. Top keyless: ${rotRes.topKeylessProvider}:${rotRes.topKeylessModel || 'auto'}`);
+      registry = rotBundle.rotation?.registry || rotBundle.discovery.registry;
+      console.log(`✅ [6h Auto-Rotation] Catalog=${rotBundle.discovery.catalogCandidatesFound}, Web=${rotBundle.discovery.webSearchCandidatesFound}, AutoActivated=${rotBundle.discovery.autoActivatedCount}, Benchmarked=${rotBundle.rotation?.benchmarkedCount || 0}. Top keyless: ${rotBundle.rotation?.topKeylessProvider}:${rotBundle.rotation?.topKeylessModel || 'auto'}`);
     } catch (rotErr: any) {
       console.warn(`⚠️ [6h Auto-Rotation] Skipped due to transient error: ${rotErr?.message || rotErr}`);
     }
@@ -876,6 +888,10 @@ JSON Schema:
     if (linkRepairRes?.report) {
       const lr = linkRepairRes.report;
       md += `- **Broken Link Auto-Repair**: Scanned \`${lr.scannedIssuesCount}\` · Auto-Applied \`${lr.autoAppliedCount}\` (Free AI: \`${lr.freeAiRepairedCount}\`, Gemini Fallback: \`${lr.geminiFallbackRepairedCount}\`, Self-Healed: \`${lr.selfHealedCount}\`)\n`;
+    }
+    if (registry.keylessDiscoverySummary?.lastRunAt) {
+      const kds = registry.keylessDiscoverySummary;
+      md += `- **Keyless Auto-Discovery & Swap**: Catalog \`${kds.catalogCandidatesFound}\` · Web \`${kds.webSearchCandidatesFound}\` · Auto-Activated \`${kds.autoActivatedCount}\` · Security Blocked \`${kds.securityRejectedCount}\` · Top Keyless \`${kds.topKeylessKey || 'auto'}\`\n`;
     }
     md += `\n`;
 

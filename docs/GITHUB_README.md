@@ -1,6 +1,6 @@
-# 🛠️ Windows Fix Wizard - GitHub Repository Documentation (v3.121.0)
+# 🛠️ Windows Fix Wizard - GitHub Repository Documentation (v3.123.3)
 
-[![Version](https://img.shields.io/badge/version-v3.121.0-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
+[![Version](https://img.shields.io/badge/version-v3.123.3-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](../LICENSE)
 [![GitHub Pages Deploy](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml)
 [![GitOps Collector](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml)
@@ -19,15 +19,15 @@
 ---
 
 ## 🌟 핵심 기술 스택 및 아키텍처
-1. **Frontend**: React 19, Vite, Tailwind CSS v4, Workbox PWA (`NetworkOnly` 정적 JSON), 4단계 증상 선택형 진단 마법사(`SymptomDiagnosticWizard`), Pre-Flight AST·린트 및 자동 롤백 컴파일러(`src/utils/psRollback.ts`), PowerShell 샌드박스·실행 기록 사이드바, 실시간 `PagesDeploymentLogMonitor`
-2. **Backend**: Express (TypeScript/Node.js), esbuild, Nodemailer, Zero Cloud DB (`data/*.json` 원자적 로컬 저장 + `src/data/knownIssues.ts` 자동 시드 동기화), 6시간 주기(`30 */6 * * *`) 무료 AI 우선 깨진 참고 링크 자동 교정 엔진(`lib/link-repair-engine.ts`)
-3. **AI Engine**: 13종 AI 프로바이더 복원력 라우터(`lib/ai-resilience-router.ts`: Gemini 멀티키 + Groq · Mistral · NVIDIA · Cohere · OpenRouter `:free` · Cloudflare · HF · Cerebras · DeepInfra · Pollinations · OVHcloud · Duck.ai + Custom HTTPS 키리스) · 6시간 주기(`15 */6 * * *`) 한국어 JSON 벤치마크 자동 순환 · 통합 서킷 브레이커(`isProviderModelCircuitOpen`)
+1. **Frontend**: React 19, Vite, Tailwind CSS v4, Workbox PWA (`NetworkOnly` 정적 JSON), 무로그인 즉시 이용 체계(익명 `winfix_client_voter_id` 추천 · `LocalStorage`+`IndexedDB` `나의 실험실`), 2탭 관리자 전용 인증(`관리자 이메일 로그인` / `관리자 비상 인증`), 5대 관리자 콘솔 서브탭(`이슈 DB · 백업 · 관리자` 포함), 4단계 증상 선택형 진단 마법사(`SymptomDiagnosticWizard`), Pre-Flight AST·린트 및 자동 롤백 컴파일러(`src/utils/psRollback.ts`), PowerShell 샌드박스·실행 기록 사이드바, 실시간 `PagesDeploymentLogMonitor`
+2. **Backend**: Express (TypeScript/Node.js), esbuild, Nodemailer, `DATA_DIR` 일관 스토리지, Zero Cloud DB (`data/*.json` `185+` 이슈 원자적 로컬 저장 + `src/data/knownIssues.ts` 자동 시드 동기화), `ensureDailyQuotaStatsUpToToday` 일일 할당량 자동 보정, 6시간 주기(`30 */6 * * *`) 무료 AI 우선 깨진 참고 링크 자동 교정 엔진(`lib/link-repair-engine.ts` · 6홉 리다이렉트 & GET 폴백)
+3. **AI Engine**: 13종 AI 프로바이더 + 하이브리드 무가입·무키 자동 발굴/자동 교체 라우터(`lib/ai-resilience-router.ts`: Gemini 멀티키 페일오버 + Groq · Mistral · NVIDIA · Cohere · OpenRouter `:free` · Cloudflare · HF · Cerebras · DeepInfra · Pollinations · OVHcloud · Duck.ai + `LLM7`/공개 디렉터리/웹 검색 자동 발굴 `custom:*` 키리스) · 6시간 주기(`15 */6 * * *`) 한국어 JSON 벤치마크 자동 순환 · HTTP 429 공용 쿨다운 · 통합 서킷 브레이커(`isProviderModelCircuitOpen`) · 진단 응답 정규화(`normalizeDiagnosticJsonResponse`)
 4. **Data Persistence & 3각 자동 연동**:
    - **Jamstack Static CDN & PWA**: `data/issues.json`, `data/github-feed.json`, `data/ai-model-registry.json`, `data/github-collector-options.json`을 GitHub Pages 정적 빌드에 포함해 0원 서빙
    - **Browser Storage**: High-Capacity IndexedDB (`src/utils/idbStorage.ts`) 기반 고속 인메모리 검색 및 사용자 지정 저장소·브랜치 병합
    - **GitOps Automation & HMAC Webhooks**: `.github/workflows/windows-fix-collector.yml`(매 3시간 `17 */3 * * *`, 회당 3건 목표 + 백엔드 30분 워치독, 기본 대상 `Windows 11, Windows 10`)과 `deploy-pages.yml`이 원시 바이트 기반 HMAC-SHA256(`x-winfix-signature-256`) 서명으로 `https://windows-fix-wizard.ai.studio`에 웹훅을 전송하고, 관리자 `TriangleSyncMonitor`가 건수 및 ID 집합 Content Drift를 실시간 관제합니다.
    - **Preview Wake-Up Catch-Up**: 서버 부팅·유휴 슬립 해제·탭 복귀(`visibilitychange`) 시 `/api/github/auto-integrate`가 GitHub Contents API로 CDN 지연 없이 이슈·피드·수집 옵션을 동기화합니다.
-   - **Private Admin Vault**: 별도 비공개 저장소(`windows-fix-wizard-admin`)에 회원·설정·보안 금고 및 일별 스냅샷을 AES-256-GCM으로 암호화 백업·복원 (긴급 키 순환 정책 · 실서비스 헬스체크 지원)
+   - **Private Admin Vault**: 별도 비공개 저장소(`windows-fix-wizard-admin`)에 관리자 계정·시스템 설정·보안 금고 및 일별 스냅샷을 AES-256-GCM으로 암호화 백업·복원 (긴급 키 순환 정책 · 실서비스 헬스체크 지원, 공개 회원가입 비활성화 `403 SIGNUP_DISABLED`)
 
 ---
 

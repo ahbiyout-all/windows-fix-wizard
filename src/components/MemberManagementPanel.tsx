@@ -25,6 +25,7 @@ import {
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
+import { getAdminAuthHeaders, triggerBlobDownload } from '../utils/adminAuth';
 
 interface PrivateBackupConfigState {
   repo: string;
@@ -80,14 +81,16 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'blocked'>('all');
   const [actionMessage, setActionMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmPurgeLegacy, setConfirmPurgeLegacy] = useState<boolean>(false);
+  const [isPurgingLegacy, setIsPurgingLegacy] = useState<boolean>(false);
 
-  // Add / Edit Member Modal State
+  // Add / Edit Admin Account Drawer State
   const [editorMode, setEditorMode] = useState<'create' | 'edit' | null>(null);
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
   const [formEmail, setFormEmail] = useState<string>('');
   const [formDisplayName, setFormDisplayName] = useState<string>('');
   const [formPassword, setFormPassword] = useState<string>('');
-  const [formRole, setFormRole] = useState<'admin' | 'member'>('member');
+  const [formRole, setFormRole] = useState<'admin' | 'member'>('admin');
   const [formStatus, setFormStatus] = useState<'active' | 'blocked'>('active');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [formError, setFormError] = useState<string>('');
@@ -121,11 +124,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
     };
   }, []);
 
-  const getAuthHeader = (): Record<string, string> => {
-    const rawToken = localStorage.getItem('winfix_admin_token') || sessionStorage.getItem('winfix_admin_token');
-    const token = rawToken && rawToken !== 'local-admin-token' ? rawToken : '';
-    return token ? { 'Authorization': `Bearer ${token}` } : {};
-  };
+  const getAuthHeader = (): Record<string, string> => getAdminAuthHeaders();
 
   const fetchUsers = async () => {
     setIsLoading(true);
@@ -143,15 +142,15 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
       }
       setActionMessage({
         text: data?.error || (res.status === 401
-          ? (isEn ? 'Admin authentication required to view members.' : '회원 목록을 조회하려면 관리자 인증이 필요합니다.')
-          : (isEn ? `Failed to load members (HTTP ${res.status}).` : `회원 목록 조회 실패 (HTTP ${res.status})`)),
+          ? (isEn ? 'Admin authentication required to view accounts.' : '계정 목록을 조회하려면 관리자 인증이 필요합니다.')
+          : (isEn ? `Failed to load accounts (HTTP ${res.status}).` : `계정 목록 조회 실패 (HTTP ${res.status})`)),
         type: 'error'
       });
     } catch (e: any) {
       if (!isMountedRef.current) return;
       console.warn("Failed to fetch users from server DB:", e);
       setActionMessage({
-        text: isEn ? 'Unable to reach member database API.' : '서버 회원 데이터베이스에 연결할 수 없습니다.',
+        text: isEn ? 'Unable to reach account database API.' : '서버 계정 데이터베이스에 연결할 수 없습니다.',
         type: 'error'
       });
     }
@@ -374,12 +373,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
         return;
       }
       const blob = new Blob([JSON.stringify(data.vault, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `winfix-admin-vault-${new Date().toISOString().slice(0, 10)}.enc.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      triggerBlobDownload(blob, `winfix-admin-vault-${new Date().toISOString().slice(0, 10)}.enc.json`);
       setVaultMessage({
         text: isEn
           ? `Downloaded AES-256-GCM encrypted vault (${data.usersCount} users).`
@@ -443,7 +437,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
     setFormEmail(clean);
     setFormDisplayName(looksLikeEmail ? clean.split('@')[0] : '');
     setFormPassword('');
-    setFormRole(PROTECTED_ADMIN_EMAILS.has(clean) ? 'admin' : 'member');
+    setFormRole('admin');
     setFormStatus('active');
     setShowPassword(false);
     setFormError('');
@@ -518,7 +512,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
         const data = await res.json().catch(() => ({}));
         if (!isMountedRef.current) return;
         if (!res.ok || !data.success || !data.user) {
-          setFormError(data?.error || (isEn ? `Registration failed (HTTP ${res.status})` : `회원 등록 실패 (HTTP ${res.status})`));
+          setFormError(data?.error || (isEn ? `Registration failed (HTTP ${res.status})` : `관리자 등록 실패 (HTTP ${res.status})`));
           setIsSubmitting(false);
           return;
         }
@@ -531,7 +525,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
         setFormPassword('');
         setEditorMode(null);
         setActionMessage({
-          text: isEn ? `Registered ${data.user.email} successfully.` : `회원 '${data.user.email}' 계정이 등록되었습니다. 전체 회원 목록에서 바로 확인할 수 있습니다.`,
+          text: isEn ? `Registered admin ${data.user.email} successfully.` : `관리자 '${data.user.email}' 계정이 등록되었습니다.`,
           type: 'success'
         });
         scheduleClearMessage();
@@ -553,7 +547,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
         const data = await res.json().catch(() => ({}));
         if (!isMountedRef.current) return;
         if (!res.ok || !data.success || !data.user) {
-          setFormError(data?.error || (isEn ? `Update failed (HTTP ${res.status})` : `회원 수정 실패 (HTTP ${res.status})`));
+          setFormError(data?.error || (isEn ? `Update failed (HTTP ${res.status})` : `계정 수정 실패 (HTTP ${res.status})`));
           setIsSubmitting(false);
           return;
         }
@@ -561,7 +555,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
         setEditorMode(null);
         setEditingUserId(null);
         setActionMessage({
-          text: isEn ? `Updated ${data.user.email} successfully.` : `회원 '${data.user.email}' 정보가 수정되었습니다.`,
+          text: isEn ? `Updated ${data.user.email} successfully.` : `계정 '${data.user.email}' 정보가 수정되었습니다.`,
           type: 'success'
         });
         scheduleClearMessage();
@@ -627,14 +621,39 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
     scheduleClearMessage();
   };
 
+  const handlePurgeLegacyMembers = async () => {
+    setConfirmPurgeLegacy(false);
+    setIsPurgingLegacy(true);
+    try {
+      const res = await fetch('/api/admin/users/legacy-members', {
+        method: 'DELETE',
+        headers: getAuthHeader()
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!isMountedRef.current) return;
+      if (res.ok && data.success) {
+        await fetchUsers();
+        setActionMessage({
+          text: isEn
+            ? `Purged ${data.removedCount ?? 0} legacy member records.`
+            : `레거시 일반 회원 계정 ${data.removedCount ?? 0}건을 정리했습니다.`,
+          type: 'success'
+        });
+      } else {
+        setActionMessage({ text: data.error || 'Failed to purge legacy members', type: 'error' });
+      }
+    } catch (e: any) {
+      if (!isMountedRef.current) return;
+      setActionMessage({ text: e?.message || 'Error purging legacy members', type: 'error' });
+    } finally {
+      if (isMountedRef.current) setIsPurgingLegacy(false);
+    }
+    scheduleClearMessage();
+  };
+
   const handleExportJson = () => {
     const blob = new Blob([JSON.stringify(users, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `winfix_users_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    triggerBlobDownload(blob, `winfix_users_${new Date().toISOString().slice(0, 10)}.json`);
   };
 
   const filteredUsers = users.filter(u => {
@@ -671,16 +690,16 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                {isEn ? 'Member & Account Management' : '회원 및 계정 데이터 관리 (Zero Cloud DB)'}
+                {isEn ? 'Admin Accounts & Legacy Cleanup' : '관리자 계정 및 레거시 데이터 관리 (Zero Cloud DB)'}
               </h3>
               <span className="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 rounded-full text-[10px] font-mono font-bold border border-emerald-200 dark:border-emerald-800">
-                Local DB: data/users.json
+                Admin Only · data/users.json
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {isEn 
-                ? 'Register, edit, and manage Google OAuth and email members stored permanently in the local file database.' 
-                : '클라우드 과금 없이 로컬 파일 DB(data/users.json)에 영구 저장된 Google 및 이메일 회원 계정을 등록·수정·관리합니다.'}
+                ? 'Manage administrator email credentials stored in data/users.json and clean up any legacy member records.' 
+                : '공개 회원가입 종료에 따라 관리자 전용 계정을 등록·수정하며, 기존에 남은 일반 회원 레거시 기록을 정리합니다.'}
             </p>
           </div>
         </div>
@@ -692,7 +711,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
             className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
             <UserPlus className="w-3.5 h-3.5" />
-            <span>{isEn ? 'Add Member' : '회원 등록'}</span>
+            <span>{isEn ? 'Add Admin' : '관리자 추가'}</span>
           </button>
 
           <button
@@ -745,8 +764,8 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
               )}
               <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {editorMode === 'create'
-                  ? (isEn ? 'Register New Member' : '신규 회원 / 관리자 계정 등록')
-                  : (isEn ? 'Edit Member Details' : '회원 정보 및 비밀번호 수정')}
+                  ? (isEn ? 'Register New Administrator' : '신규 관리자 계정 등록')
+                  : (isEn ? 'Edit Account Details' : '계정 정보 및 비밀번호 수정')}
               </h4>
             </div>
             <button
@@ -802,10 +821,12 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
               <select
                 value={formRole}
                 onChange={(e) => setFormRole(e.target.value as 'admin' | 'member')}
-                disabled={editorMode === 'edit' && isEditingProtectedAdmin}
+                disabled={editorMode === 'create' || (editorMode === 'edit' && (isEditingProtectedAdmin || editingTargetUser?.role === 'admin'))}
                 className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60"
               >
-                <option value="member">{isEn ? 'Member (Standard)' : '일반 회원 (MEMBER)'}</option>
+                {editorMode === 'edit' && editingTargetUser?.role === 'member' && (
+                  <option value="member">{isEn ? 'Legacy Member (Disabled)' : '레거시 일반회원 (로그인 비활성)'}</option>
+                )}
                 <option value="admin">{isEn ? 'Administrator (ADMIN)' : '관리자 (ADMIN)'}</option>
               </select>
             </div>
@@ -877,7 +898,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
                   {isSubmitting
                     ? (isEn ? 'Saving...' : '저장 중...')
                     : editorMode === 'create'
-                      ? (isEn ? 'Register Account' : '회원 등록 저장')
+                      ? (isEn ? 'Register Admin' : '관리자 등록 저장')
                       : (isEn ? 'Save Changes' : '수정 내용 저장')}
                 </span>
               </button>
@@ -889,15 +910,15 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
       {/* Status Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800">
-          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{isEn ? 'Total Members' : '전체 등록 회원'}</div>
+          <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{isEn ? 'Total Accounts' : '전체 저장 계정'}</div>
           <div className="text-xl font-black text-slate-900 dark:text-slate-100 font-mono">{counts.total}명</div>
         </div>
         <div className="p-3.5 rounded-xl border bg-amber-50/60 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/50">
-          <div className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider mb-1">{isEn ? 'Super Admins' : '최고 관리자'}</div>
+          <div className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider mb-1">{isEn ? 'Admin Accounts' : '관리자 계정'}</div>
           <div className="text-xl font-black text-amber-600 dark:text-amber-400 font-mono">{counts.admins}명</div>
         </div>
         <div className="p-3.5 rounded-xl border bg-blue-50/60 dark:bg-blue-950/20 border-blue-200 dark:border-blue-800/50">
-          <div className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-1">{isEn ? 'Standard Members' : '일반 회원'}</div>
+          <div className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-1">{isEn ? 'Legacy Members' : '레거시 일반회원'}</div>
           <div className="text-xl font-black text-blue-600 dark:text-blue-400 font-mono">{counts.members}명</div>
         </div>
         <div className="p-3.5 rounded-xl border bg-rose-50/60 dark:bg-rose-950/20 border-rose-200 dark:border-rose-800/50">
@@ -905,6 +926,59 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
           <div className="text-xl font-black text-rose-600 dark:text-rose-400 font-mono">{counts.blocked}명</div>
         </div>
       </div>
+
+      {/* Legacy Member Cleanup Banner */}
+      {counts.members > 0 && (
+        <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
+            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold">
+                {isEn
+                  ? `${counts.members} legacy member record(s) found`
+                  : `기존에 생성된 레거시 일반 회원 계정 ${counts.members}건이 남아 있습니다.`}
+              </p>
+              <p className="text-[11px] text-amber-700/90 dark:text-amber-300/80 mt-0.5">
+                {isEn
+                  ? 'Member login is already disabled on the server. You may keep them for records or purge them in one click.'
+                  : '서버에서 일반 회원 로그인은 이미 차단되었습니다. 기록 보존이 필요 없다면 아래 버튼으로 일괄 정리할 수 있습니다.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            {confirmPurgeLegacy ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePurgeLegacyMembers}
+                  disabled={isPurgingLegacy}
+                  className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  {isPurgingLegacy ? (isEn ? 'Purging...' : '정리 중...') : (isEn ? 'Confirm Purge' : '예, 일괄 삭제')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmPurgeLegacy(false)}
+                  disabled={isPurgingLegacy}
+                  className="px-2.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold cursor-pointer"
+                >
+                  {isEn ? 'Cancel' : '취소'}
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmPurgeLegacy(true)}
+                className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>{isEn ? `Purge ${counts.members} Legacy` : `레거시 ${counts.members}건 일괄 정리`}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Filters Toolbar */}
       <div className="flex flex-col md:flex-row items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
@@ -946,7 +1020,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
           >
             <option value="all">{isEn ? "All Roles" : "전체 역할"}</option>
             <option value="admin">{isEn ? "Admins" : "관리자"}</option>
-            <option value="member">{isEn ? "Members" : "일반회원"}</option>
+            <option value="member">{isEn ? "Legacy Members" : "레거시 일반"}</option>
           </select>
 
           <div className="flex items-center gap-1.5 text-xs text-slate-500 ml-2">
@@ -1005,7 +1079,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-slate-400">
                     <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-indigo-500" />
-                    {isEn ? "Loading member database..." : "회원 데이터베이스를 불러오는 중..."}
+                    {isEn ? "Loading account database..." : "계정 데이터베이스를 불러오는 중..."}
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
@@ -1013,7 +1087,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
                   <td colSpan={7} className="py-10 text-center text-slate-400">
                     <Users className="w-8 h-8 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
                     <div className="mb-3">
-                      {isEn ? "No members match criteria." : "해당 조건의 회원이 없습니다."}
+                      {isEn ? "No accounts match criteria." : "해당 조건의 계정이 없습니다."}
                     </div>
                     {searchQuery.trim() && (
                       <button
@@ -1024,8 +1098,8 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
                         <UserPlus className="w-3.5 h-3.5" />
                         <span>
                           {isEn
-                            ? `Register "${searchQuery.trim()}"`
-                            : `'${searchQuery.trim()}' 계정 바로 등록하기`}
+                            ? `Register Admin "${searchQuery.trim()}"`
+                            : `'${searchQuery.trim()}' 관리자 계정 추가하기`}
                         </span>
                       </button>
                     )}
@@ -1100,7 +1174,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
                             type="button"
                             onClick={() => openEditModal(u)}
                             className="p-1.5 text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-indigo-950/40 rounded-lg transition-colors cursor-pointer"
-                            title={isEn ? 'Edit member' : '회원 정보 / 비밀번호 수정'}
+                            title={isEn ? 'Edit admin account' : '관리자 정보 / 비밀번호 수정'}
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
@@ -1184,8 +1258,8 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 {isEn
-                  ? `Encrypts member credentials (including password hashes) with AES-256-GCM before pushing to private GitHub repo (${vaultConfig.repo}).`
-                  : `회원 DB(비밀번호 해시 포함)와 감사 로그를 AES-256-GCM으로 암호화해 비공개 저장소(${vaultConfig.repo})에 영구 백업하고 즉시 복원합니다.`}
+                  ? `Encrypts admin account credentials (including password hashes) with AES-256-GCM before pushing to private GitHub repo (${vaultConfig.repo}).`
+                  : `관리자 계정 DB(비밀번호 해시 포함)와 감사 로그를 AES-256-GCM으로 암호화해 비공개 저장소(${vaultConfig.repo})에 영구 백업하고 즉시 복원합니다.`}
               </p>
             </div>
           </div>
@@ -1426,7 +1500,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
                     onChange={(e) => setVaultConfig(prev => ({ ...prev, autoSyncOnUserChange: e.target.checked }))}
                     className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
                   />
-                  <span>{isEn ? 'Auto-backup on member create/edit/delete' : '회원 등록·수정·삭제 시 자동 암호화 백업'}</span>
+                  <span>{isEn ? 'Auto-backup on admin create/edit/delete' : '관리자 계정 등록·수정·삭제 시 자동 암호화 백업'}</span>
                 </label>
 
                 <label className="inline-flex items-center gap-2 cursor-pointer">

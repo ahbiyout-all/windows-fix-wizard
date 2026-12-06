@@ -73,6 +73,7 @@ import { TriangleSyncMonitor } from './components/TriangleSyncMonitor';
 import { LinkRepairWorkbench } from './components/LinkRepairWorkbench';
 import { PagesDeploymentLogMonitor } from './components/PagesDeploymentLogMonitor';
 import { compileScriptWithRollback, stripRollbackPreamble, evaluatePreFlightSafety } from './utils/psRollback';
+import { getAdminAuthHeaders, clearStoredAdminSession } from './utils/adminAuth';
 
 interface AppErrorLog {
   id?: string;
@@ -86,21 +87,7 @@ interface AppErrorLog {
 }
 
 async function getAuthHeaders(): Promise<Record<string, string>> {
-  const isPasskeyActive =
-    localStorage.getItem('winfix_admin_passkey_active') === 'true' ||
-    sessionStorage.getItem('winfix_admin_passkey_active') === 'true';
-  const rawToken =
-    localStorage.getItem('winfix_admin_token') ||
-    sessionStorage.getItem('winfix_admin_token');
-  const adminToken = rawToken && rawToken !== 'local-admin-token' ? rawToken : '';
-
-  if (adminToken && (adminToken.startsWith('passkey:') || isPasskeyActive)) {
-    return {
-      'Authorization': `Bearer ${adminToken}`
-    };
-  }
-
-  return {};
+  return getAdminAuthHeaders();
 }
 
 export const isValidApiKeyFormat = (key: string): boolean => {
@@ -692,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.121.0";
+const APP_VERSION = "3.123.3";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1240,6 +1227,17 @@ jobs:
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
+  const clientVoterId = useMemo(() => {
+    try {
+      const existing = localStorage.getItem('winfix_client_voter_id');
+      if (existing && existing.trim()) return existing;
+      const generated = `anon-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      localStorage.setItem('winfix_client_voter_id', generated);
+      return generated;
+    } catch {
+      return 'anon-browser';
+    }
+  }, []);
   const [isAdmin, setIsAdmin] = useState(false);
   const [activeTab, setActiveTab] = useState<'wizard' | 'guidebook' | 'admin' | 'library' | 'threat-verifier' | 'powershell-sandbox'>('guidebook');
   const [triggerAutoSearch, setTriggerAutoSearch] = useState(false);
@@ -1450,6 +1448,8 @@ export default function App() {
     toModel: string;
     score: number;
     latencyMs: number;
+    discoveredActivated?: number;
+    quarantinedCount?: number;
     reason: string;
   }
   interface ResilienceCustomKeylessEndpoint {
@@ -1461,6 +1461,10 @@ export default function App() {
     discoveredModels?: string[];
     enabled: boolean;
     addedAt: string;
+    origin?: 'manual' | 'auto-catalog' | 'auto-web-search';
+    discoverySource?: string;
+    consecutiveFailures?: number;
+    lastAutoPromotedAt?: string;
     lastVerifiedAt?: string;
     lastLatencyMs?: number;
     lastScore?: number;
@@ -1507,6 +1511,17 @@ export default function App() {
       modelBenchmarks?: Record<string, ResilienceBenchmarkRecord>;
       rotationHistory?: ResilienceRotationEntry[];
       customKeylessEndpoints?: ResilienceCustomKeylessEndpoint[];
+      keylessDiscoverySummary?: {
+        lastRunAt: string | null;
+        catalogCandidatesFound: number;
+        webSearchCandidatesFound: number;
+        securityRejectedCount: number;
+        autoActivatedCount: number;
+        quarantinedCount: number;
+        topKeylessKey: string | null;
+        sourcesChecked: string[];
+        lastErrors: string[];
+      };
       circuitBreakers: Record<string, ResilienceCircuitBreaker>;
       telemetry: {
         totalRequests: number;
@@ -1518,7 +1533,7 @@ export default function App() {
         lastProviderUsed: string | null;
         lastModelUsed: string | null;
         lastUpdatedAt: string | null;
-        perProviderUsage: Record<ResilienceProviderId, number>;
+        perProviderUsage: Record<ResilienceProviderId, number> & { custom?: number };
       };
     };
     readiness: Record<ResilienceProviderId, { configured: boolean; envHint: string; keyless?: boolean }>;
@@ -1531,7 +1546,7 @@ export default function App() {
   const [isDiscoveringModels, setIsDiscoveringModels] = useState<boolean>(false);
   const [isRotatingModels, setIsRotatingModels] = useState<boolean>(false);
   const [promotingModelKey, setPromotingModelKey] = useState<string | null>(null);
-  const [benchmarkFilter, setBenchmarkFilter] = useState<'all' | 'keyless' | 'verified' | 'quarantined'>('all');
+  const [benchmarkFilter, setBenchmarkFilter] = useState<'all' | 'keyless' | 'auto' | 'verified' | 'quarantined'>('all');
   const [customEpForm, setCustomEpForm] = useState({ name: '', baseUrl: '', modelsUrl: '', defaultModel: '' });
   const [isMutatingCustomEp, setIsMutatingCustomEp] = useState<string | null>(null);
   const [isSavingResilience, setIsSavingResilience] = useState<boolean>(false);
@@ -1717,6 +1732,17 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<any>(null);
+  const diagRequestSeqRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.abort();
+        } catch (_) {}
+      }
+    };
+  }, []);
 
   const handleToggleSpeechRecognition = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -1761,6 +1787,19 @@ export default function App() {
       recognition.onerror = (event: any) => {
         console.warn("Speech recognition error:", event.error);
         setIsListening(false);
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          setError(language === 'en'
+            ? 'Microphone permission is blocked. Allow microphone access in browser settings to use voice dictation.'
+            : '마이크 권한이 차단되어 음성 인식을 사용할 수 없습니다. 브라우저 설정에서 마이크 권한을 허용해 주세요.');
+        } else if (event.error === 'audio-capture') {
+          setError(language === 'en'
+            ? 'No working microphone device was detected.'
+            : '사용 가능한 마이크 장치를 감지하지 못했습니다.');
+        } else if (event.error && event.error !== 'aborted' && event.error !== 'no-speech') {
+          setError(language === 'en'
+            ? `Voice dictation stopped unexpectedly (${event.error}).`
+            : `음성 인식 중 오류가 발생했습니다 (${event.error}).`);
+        }
       };
 
       recognition.onend = () => {
@@ -1831,7 +1870,47 @@ export default function App() {
   const [showHelpCenter, setShowHelpCenter] = useState(false);
   const [showSystemRestoreModal, setShowSystemRestoreModal] = useState(false);
   const [showQuickScanModal, setShowQuickScanModal] = useState(false);
-  const [sandboxScriptOverride, setSandboxScriptOverride] = useState<string | undefined>(undefined);
+  const [sandboxScriptOverride, setSandboxScriptOverride] = useState<{ script: string; nonce: number } | undefined>(undefined);
+  const [validatorScriptOverride, setValidatorScriptOverride] = useState<{ script: string; nonce: number } | undefined>(undefined);
+
+  const sendScriptToSandbox = useCallback((script: string, switchTab: boolean = true) => {
+    if (!script || !script.trim()) return;
+    setSandboxScriptOverride({ script, nonce: Date.now() + Math.random() });
+    if (switchTab) {
+      setActiveTab('powershell-sandbox');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const sendScriptToValidator = useCallback((script: string, switchTab: boolean = true) => {
+    if (!script || !script.trim()) return;
+    setValidatorScriptOverride({ script, nonce: Date.now() + Math.random() });
+    if (switchTab) {
+      setActiveTab('threat-verifier');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const onGlobalSandboxBridge = (e: Event) => {
+      const custom = e as CustomEvent;
+      if (custom?.detail?.script && typeof custom.detail.script === 'string') {
+        sendScriptToSandbox(custom.detail.script, true);
+      }
+    };
+    const onGlobalValidatorBridge = (e: Event) => {
+      const custom = e as CustomEvent;
+      if (custom?.detail?.script && typeof custom.detail.script === 'string') {
+        sendScriptToValidator(custom.detail.script, true);
+      }
+    };
+    window.addEventListener('uwes-set-sandbox-script', onGlobalSandboxBridge);
+    window.addEventListener('uwes-set-validator-script', onGlobalValidatorBridge);
+    return () => {
+      window.removeEventListener('uwes-set-sandbox-script', onGlobalSandboxBridge);
+      window.removeEventListener('uwes-set-validator-script', onGlobalValidatorBridge);
+    };
+  }, [sendScriptToSandbox, sendScriptToValidator]);
   
   const [dbIssues, setDbIssues] = useState<KnownIssue[]>(() => {
     // Try to load from LocalStorage on initialization
@@ -1876,7 +1955,7 @@ export default function App() {
   const [adminIssueSearchQuery, setAdminIssueSearchQuery] = useState('');
   const [adminIssueCategoryFilter, setAdminIssueCategoryFilter] = useState<string>('ALL');
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [authMode, setAuthMode] = useState<'login' | 'signup' | 'admin'>('login');
+  const [authMode, setAuthMode] = useState<'login' | 'admin'>('login');
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
   const [authError, setAuthError] = useState('');
@@ -2039,6 +2118,11 @@ export default function App() {
 
   const myLabIssuesPool = useMemo(() => {
     return mergeIssuesDeduplicated([...KNOWN_ISSUES, ...fullIssuesPool], dbIssues).merged;
+  }, [fullIssuesPool, dbIssues]);
+
+  const issuesDatasetSizeKb = useMemo(() => {
+    const target = fullIssuesPool.length > 0 ? fullIssuesPool : (dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES);
+    return (JSON.stringify(target).length / 1024).toFixed(1);
   }, [fullIssuesPool, dbIssues]);
 
   const [showFeedbackModal, setShowFeedbackModal] = useState<string | null>(null);
@@ -3882,7 +3966,7 @@ export default function App() {
       }));
       setResilienceNotice({
         type: 'success',
-        message: `실시간 모델 탐색 완료: Gemini ${data.geminiDiscoveredCount || 0} · Pollinations ${data.pollinationsDiscoveredCount || 0} · OVH ${data.ovhDiscoveredCount || 0} · Duck.ai ${data.duckaiDiscoveredCount || 0} · DeepInfra ${data.deepinfraDiscoveredCount || 0} · OpenRouter :free ${data.openrouterDiscoveredCount || 0}`
+        message: `실시간 모델 탐색 완료: 카탈로그 후보 ${data.catalogCandidatesFound || 0} · 웹검색 ${data.webSearchCandidatesFound || 0} · 신규 무키 활성 ${data.autoActivatedCount || 0} · 보안차단 ${data.securityRejectedCount || 0} · Gemini ${data.geminiDiscoveredCount || 0} · OVH ${data.ovhDiscoveredCount || 0} · Pollinations ${data.pollinationsDiscoveredCount || 0}`
       });
     } catch (err: any) {
       setResilienceNotice({ type: 'error', message: `실시간 모델 탐색 실패: ${err.message}` });
@@ -3916,9 +4000,10 @@ export default function App() {
         strategyCatalog: prev?.strategyCatalog || []
       }));
       const rot = data.rotation;
+      const disc = data.discovery;
       setResilienceNotice({
         type: 'success',
-        message: `무키 탐색·한국어 JSON 벤치마크 교체 완료 (${rot?.benchmarkedCount || 0}개 검증 · 최적 키리스: ${rot?.topKeylessProvider || '-'}:${rot?.topKeylessModel || '-'})`
+        message: `신규 무키 탐색·자동교체 완료 (카탈로그 ${disc?.catalogCandidatesFound || 0} · 웹검색 ${disc?.webSearchCandidatesFound || 0} · 자동활성 ${disc?.autoActivatedCount || 0} · ${rot?.benchmarkedCount || 0}개 검증 · 최적 키리스: ${rot?.topKeylessProvider || '-'}:${rot?.topKeylessModel || '-'})`
       });
     } catch (err: any) {
       setResilienceNotice({ type: 'error', message: `모델 자동 교체 실행 실패: ${err.message}` });
@@ -6464,14 +6549,15 @@ export default function App() {
     setIsTestingAlert(true);
     setTestAlertResult(null);
     try {
+      const targetRecipient = (maintenanceSettings.alertEmail || testAlertRecipient || '').trim();
       const authHeaders = await getAuthHeaders();
       const resp = await fetch("/api/engine/test-alert", {
         method: "POST",
-        headers: { 
+        headers: {
           "Content-Type": "application/json",
           ...authHeaders
         },
-        body: JSON.stringify({ recipient: testAlertRecipient })
+        body: JSON.stringify({ recipient: targetRecipient })
       });
       const data = await parseJsonResponse(resp);
       setTestAlertResult(data);
@@ -6709,12 +6795,12 @@ export default function App() {
       const q = firestoreQuery(
         collection(db, 'backend_logs'),
         orderBy('timestamp', 'desc'),
-        limit(isModal ? 100 : 100)
+        limit(100)
       );
       const snap = await getDocs(q);
       if (!snap.empty) {
-        const logs = snap.docs.map(d => ({ 
-          id: d.id, 
+        const logs = snap.docs.map(d => ({
+          id: d.id,
           ...d.data(),
           timestamp: typeof d.data().timestamp?.toDate === 'function' ? d.data().timestamp.toDate() : new Date(d.data().timestamp)
         } as BackendLog));
@@ -6725,50 +6811,71 @@ export default function App() {
       console.warn("Backend logs fetch from Firestore skipped/failed, trying local server API:", e.message || e);
     }
 
-    // 2. Resilient Dual-Source Fallback: Fetch from server-side local File Database
-    if (!logsLoaded) {
+    // 2. Resilient Server API Fallback
+    if (!logsLoaded && !IS_GITHUB_PAGES) {
       try {
         const authHeaders = await getAuthHeaders();
-        // Prevent unauthorized fetch if no token is available
         if (!authHeaders.Authorization) {
           console.warn("Skipping local backend logs fetch: No authorization token available.");
-          setIsLoadingBackendLogs(false);
-          return;
-        }
+        } else {
+          const resp = await fetch('/api/logs/backend', {
+            headers: authHeaders
+          });
 
-        const resp = await fetch('/api/logs/backend', {
-          headers: authHeaders
-        });
-        
-        if (resp.status === 401) {
-          console.warn("Local backend logs fetch unauthorized (401).");
-          setIsLoadingBackendLogs(false);
-          return;
-        }
+          if (resp.status === 401 || resp.status === 403) {
+            console.warn("Local backend logs fetch unauthorized (401/403).");
+            clearStoredAdminSession();
+            setIsAdmin(false);
+            setAdminSessionEmail('');
+            setIsLoadingBackendLogs(false);
+            return;
+          }
 
-        const json = await parseJsonResponse(resp);
-        if (json.success && Array.isArray(json.logs)) {
-          const logs = json.logs.slice(0, isModal ? 100 : 100).map((log: any, idx: number) => ({
+          const json = await parseJsonResponse(resp);
+          if (resp.ok && json.success && Array.isArray(json.logs)) {
+            const logs = json.logs.slice(0, 100).map((log: any, idx: number) => ({
+              ...log,
+              id: log.id ? `${log.id}-${idx}` : `backend-log-${idx}-${Date.now()}`,
+              timestamp: new Date(log.timestamp)
+            }));
+            setBackendLogs(logs);
+            logsLoaded = true;
+          }
+        }
+      } catch (localErr: any) {
+        console.warn("Local backend logs fetch fallback skipped/failed:", localErr.message || localErr);
+      }
+    }
+
+    // 3. Static GitHub Pages or Offline JSON Feed Fallback
+    if (!logsLoaded) {
+      try {
+        const staticResp = await fetch(`./data/logs_backend.json?t=${Date.now()}`);
+        if (staticResp.ok) {
+          const rawList = await parseJsonResponse(staticResp);
+          const logsArr = Array.isArray(rawList) ? rawList : (Array.isArray(rawList?.logs) ? rawList.logs : []);
+          const logs = logsArr.slice(0, 100).map((log: any, idx: number) => ({
             ...log,
-            id: log.id ? `${log.id}-${idx}` : `backend-log-${idx}-${Date.now()}`,
+            id: log.id ? `${log.id}-${idx}` : `backend-static-${idx}`,
             timestamp: new Date(log.timestamp)
           }));
           setBackendLogs(logs);
           logsLoaded = true;
         }
-      } catch (localErr: any) {
-        console.warn("Local backend logs fetch fallback skipped/failed:", localErr.message || localErr);
-        if (isModal) {
-          customAlert(language === 'en' ? "Failed to load backend logs from all sources." : "모든 경로에서 엔진 로그를 불러오는데 실패했습니다.");
-        }
+      } catch (staticErr: any) {
+        console.warn("Static backend logs fallback skipped:", staticErr?.message || staticErr);
       }
+    }
+
+    if (isModal && !logsLoaded) {
+      customAlert(language === 'en' ? "Failed to load backend logs from all sources." : "모든 경로에서 엔진 로그를 불러오는데 실패했습니다.");
     }
 
     if (isModal && logsLoaded) {
       fetchEngineStatus();
       setShowLogsModal('backend_logs');
     }
-    
+
     setIsLoadingBackendLogs(false);
   };
 
@@ -6804,12 +6911,35 @@ export default function App() {
     return () => clearInterval(interval);
   }, [showLogsModal, isAdmin]);
 
+  const logsFallbackRef = useRef({
+    adminLogs,
+    searchLogs,
+    feedbackLogs,
+    appErrorLogs,
+    backendLogs,
+    visitorLogs
+  });
+  logsFallbackRef.current = {
+    adminLogs,
+    searchLogs,
+    feedbackLogs,
+    appErrorLogs,
+    backendLogs,
+    visitorLogs
+  };
+
   const fetchLogSummary = useCallback(async () => {
     if (!isAdmin) return;
     setIsFetchingLogSummary(true);
     try {
       const authHeaders = await getAuthHeaders();
       const resp = await fetch('/api/logs/summary', { headers: authHeaders });
+      if ((resp.status === 401 || resp.status === 403) && !IS_GITHUB_PAGES) {
+        clearStoredAdminSession();
+        setIsAdmin(false);
+        setAdminSessionEmail('');
+        return;
+      }
       const data = await parseJsonResponse(resp);
       if (data.success) {
         setLogSummaryData({
@@ -6830,13 +6960,14 @@ export default function App() {
         { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', labelEn: 'Visitor & Security Logs', icon: 'Users', color: 'cyan' }
       ];
 
+      const currentLogs = logsFallbackRef.current;
       const localLogsMap: Record<string, any[]> = {
-        admin: adminLogs,
-        search: searchLogs,
-        feedback: feedbackLogs,
-        error: appErrorLogs,
-        backend: backendLogs,
-        visitor: visitorLogs
+        admin: currentLogs.adminLogs,
+        search: currentLogs.searchLogs,
+        feedback: currentLogs.feedbackLogs,
+        error: currentLogs.appErrorLogs,
+        backend: currentLogs.backendLogs,
+        visitor: currentLogs.visitorLogs
       };
 
       let grandTotalCount = 0;
@@ -6868,14 +6999,19 @@ export default function App() {
     } finally {
       setIsFetchingLogSummary(false);
     }
-  }, [isAdmin, adminLogs, searchLogs, feedbackLogs, appErrorLogs, backendLogs, visitorLogs]);
+  }, [isAdmin]);
 
   useEffect(() => {
     if (activeTab === 'admin' && isAdmin) {
       fetchLogSummary();
+    }
+  }, [activeTab, isAdmin, fetchLogSummary]);
+
+  useEffect(() => {
+    if (activeTab === 'admin' && isAdmin) {
       fetchResilienceStatus();
     }
-  }, [activeTab, isAdmin, fetchLogSummary, fetchResilienceStatus]);
+  }, [activeTab, isAdmin, fetchResilienceStatus]);
 
   const handleExportAllLogsZip = async () => {
     if (!isAdmin) return;
@@ -7420,11 +7556,7 @@ export default function App() {
   };
 
   const handleVote = async (issueId: string, voteType: 'up' | 'down') => {
-    if (!user) {
-      customAlert(language === 'en' ? "Please log in to vote." : "투표하려면 로그인이 필요합니다.");
-      return;
-    }
-
+    const voterId = clientVoterId;
     const issue = dbIssues.find(i => i.id === issueId);
     if (!issue) return;
 
@@ -7435,18 +7567,18 @@ export default function App() {
     let newDownvotedBy = [...downvotedBy];
 
     if (voteType === 'up') {
-      if (upvotedBy.includes(user.uid)) {
-        newUpvotedBy = newUpvotedBy.filter(id => id !== user.uid);
+      if (upvotedBy.includes(voterId)) {
+        newUpvotedBy = newUpvotedBy.filter(id => id !== voterId);
       } else {
-        newUpvotedBy.push(user.uid);
-        newDownvotedBy = newDownvotedBy.filter(id => id !== user.uid);
+        newUpvotedBy.push(voterId);
+        newDownvotedBy = newDownvotedBy.filter(id => id !== voterId);
       }
     } else {
-      if (downvotedBy.includes(user.uid)) {
-        newDownvotedBy = newDownvotedBy.filter(id => id !== user.uid);
+      if (downvotedBy.includes(voterId)) {
+        newDownvotedBy = newDownvotedBy.filter(id => id !== voterId);
       } else {
-        newDownvotedBy.push(user.uid);
-        newUpvotedBy = newUpvotedBy.filter(id => id !== user.uid);
+        newDownvotedBy.push(voterId);
+        newUpvotedBy = newUpvotedBy.filter(id => id !== voterId);
       }
     }
 
@@ -7689,38 +7821,26 @@ export default function App() {
         return '';
       }
     };
-    const clearStoredAdminKeys = () => {
-      try {
-        localStorage.removeItem('winfix_admin_passkey_active');
-        localStorage.removeItem('winfix_admin_token');
-        localStorage.removeItem('winfix_admin_email');
-        sessionStorage.removeItem('winfix_admin_passkey_active');
-        sessionStorage.removeItem('winfix_admin_token');
-        sessionStorage.removeItem('winfix_admin_email');
-      } catch (_) {}
-    };
 
     const savedPasskey = readStoredAdminKey('winfix_admin_passkey_active') === 'true';
-    const savedToken = readStoredAdminKey('winfix_admin_token');
+    const savedToken = readStoredAdminKey('winfix_admin_token').trim();
     const savedEmail = readStoredAdminKey('winfix_admin_email') || 'ahbiyoutwinfix@gmail.com';
     const hasUsableToken = Boolean(savedToken && savedToken !== 'local-admin-token');
 
-    if (savedPasskey && !IS_GITHUB_PAGES && !hasUsableToken) {
-      clearStoredAdminKeys();
+    if ((savedPasskey || hasUsableToken) && !IS_GITHUB_PAGES && !hasUsableToken) {
+      clearStoredAdminSession();
     }
 
-    // Check if general user session is active
+    // Clear any leftover legacy general-user session state (admin-only authentication mode)
     try {
-      const savedUserSession = localStorage.getItem('winfix_user_session') || sessionStorage.getItem('winfix_user_session');
-      if (savedUserSession) {
-        const parsed = JSON.parse(savedUserSession);
-        if (parsed && parsed.email) {
-          setUser({ email: parsed.email, displayName: parsed.displayName || parsed.email.split('@')[0] });
-        }
-      }
+      localStorage.removeItem('winfix_user_session');
+      sessionStorage.removeItem('winfix_user_session');
     } catch (_) {}
+    setUser(null);
 
-    const hasPasskeyAdmin = readStoredAdminKey('winfix_admin_passkey_active') === 'true' && (IS_GITHUB_PAGES || hasUsableToken);
+    const hasPasskeyAdmin =
+      (savedPasskey && (IS_GITHUB_PAGES || hasUsableToken)) ||
+      (!IS_GITHUB_PAGES && hasUsableToken && (savedToken.startsWith('adm_sess_') || savedToken.startsWith('passkey:')));
     setIsAdmin(hasPasskeyAdmin);
     if (hasPasskeyAdmin) {
       setAdminSessionEmail(savedEmail);
@@ -7728,7 +7848,7 @@ export default function App() {
         fetch('/api/admin/session', { headers: { Authorization: `Bearer ${savedToken}` } })
           .then((res) => {
             if (res.status === 401 || res.status === 403) {
-              clearStoredAdminKeys();
+              clearStoredAdminSession();
               setIsAdmin(false);
               setAdminSessionEmail('');
             } else if (res.ok) {
@@ -7759,7 +7879,7 @@ export default function App() {
   useEffect(() => {
     const loadGuestData = () => {
       try {
-        const guestBookmarks = localStorage.getItem('guest_bookmarks');
+        const guestBookmarks = localStorage.getItem('guest_bookmarks') || localStorage.getItem('winfix_bookmarks');
         if (guestBookmarks) {
           setBookmarkedIds(new Set(JSON.parse(guestBookmarks)));
         } else {
@@ -7773,21 +7893,12 @@ export default function App() {
           setUserActivity([]);
         }
       } catch (e) {
-        console.warn("Failed to load guest data:", e);
+        console.warn("Failed to load local My Lab data:", e);
       }
     };
 
-    const initializeUser = async () => {
-      await syncLocalDataToFirestore();
-      await fetchUserPersonalData();
-    };
-
-    if (user) {
-      initializeUser();
-    } else {
-      loadGuestData();
-    }
-  }, [user]);
+    loadGuestData();
+  }, []);
 
   useEffect(() => {
     if (activeTab === 'admin' && isAdmin) {
@@ -7913,9 +8024,7 @@ export default function App() {
             .sort((a, b) => new Date((b as any).timestamp).getTime() - new Date((a as any).timestamp).getTime())
             .slice(0, 50);
 
-          if (!user) {
-            localStorage.setItem('guest_history', JSON.stringify(merged));
-          }
+          localStorage.setItem('guest_history', JSON.stringify(merged));
           setUserActivity(merged);
         }
 
@@ -7980,41 +8089,18 @@ export default function App() {
       metadata: metadata || null
     };
 
-    if (!user) {
-      // Store in LocalStorage for guests
-      try {
-        const guestHistory = localStorage.getItem('guest_history');
-        const history = guestHistory ? JSON.parse(guestHistory) : [];
-        // Keep unique queries if it's search/diagnosis
-        let newHistory = [...history];
-        if (type === 'search' || type === 'diagnosis') {
-          newHistory = newHistory.filter(a => !(a.type === type && a.query === queryText));
-        }
-        newHistory = [activityData, ...newHistory.slice(0, 49)]; // Increased history limit to 50
-        localStorage.setItem('guest_history', JSON.stringify(newHistory));
-        setUserActivity(newHistory);
-      } catch (e) {
-        console.warn("Guest activity recording failed:", e);
-      }
-      return;
-    }
-
     try {
-      const activityRef = collection(db, 'user_activities');
-      await setDoc(doc(activityRef), {
-        ...activityData,
-        userId: user.uid,
-      });
-      // Update local state
-      setUserActivity(prev => {
-        let filtered = prev;
-        if (type === 'search' || type === 'diagnosis') {
-          filtered = prev.filter(a => !(a.type === type && a.query === queryText));
-        }
-        return [activityData, ...filtered.slice(0, 49)];
-      });
-    } catch (err) {
-      console.warn("Failed to record activity:", err);
+      const guestHistory = localStorage.getItem('guest_history');
+      const history = guestHistory ? JSON.parse(guestHistory) : [];
+      let newHistory = [...history];
+      if (type === 'search' || type === 'diagnosis') {
+        newHistory = newHistory.filter(a => !(a.type === type && a.query === queryText));
+      }
+      newHistory = [activityData, ...newHistory.slice(0, 49)];
+      localStorage.setItem('guest_history', JSON.stringify(newHistory));
+      setUserActivity(newHistory);
+    } catch (e) {
+      console.warn("Local activity recording failed:", e);
     }
   };
 
@@ -8035,99 +8121,42 @@ export default function App() {
     setBookmarkedIds(next);
 
     const bookmarksArr = Array.from(next);
-    // 1. Persist to LocalStorage synchronously
     try {
       localStorage.setItem('winfix_bookmarks', JSON.stringify(bookmarksArr));
-      if (user) {
-        localStorage.setItem(`user_bookmarks_${user.uid}`, JSON.stringify(bookmarksArr));
-      } else {
-        localStorage.setItem('guest_bookmarks', JSON.stringify(bookmarksArr));
-      }
+      localStorage.setItem('guest_bookmarks', JSON.stringify(bookmarksArr));
     } catch (_) {}
 
-    // 2. Persist to IndexedDB asynchronously
     try {
       await idbSet('winfix_bookmarks', bookmarksArr);
-      if (user) {
-        await idbSet(`user_bookmarks_${user.uid}`, bookmarksArr);
-      }
     } catch (_) {}
-
-    // 3. If user is logged in, attempt background sync with Firestore if configured
-    if (user && db) {
-      try {
-        if (!willBookmark) {
-          const q = firestoreQuery(collection(db, 'bookmarks'), where('userId', '==', user.uid), where('issueId', '==', issueId));
-          const snap = await getDocs(q);
-          const batch = writeBatch(db);
-          snap.docs.forEach(d => batch.delete(d.ref));
-          await batch.commit();
-        } else {
-          const bookmarkRef = doc(collection(db, 'bookmarks'));
-          await setDoc(bookmarkRef, {
-            userId: user.uid,
-            issueId,
-            timestamp: getKSTISOString()
-          });
-        }
-      } catch (err) {
-        console.warn("Firestore bookmark sync deferred (local profile active):", err);
-      }
-    }
   };
 
   const handleClearAllBookmarks = () => {
     if (bookmarkedIds.size === 0) return;
     const confirmMsg = language === 'en'
-      ? `Are you sure you want to remove all ${bookmarkedIds.size} saved issues from your profile bookmarks?`
+      ? `Are you sure you want to remove all ${bookmarkedIds.size} saved issues from your bookmarks?`
       : `북마크된 ${bookmarkedIds.size}개 문제 항목을 모두 보관 해제하시겠습니까?`;
     customConfirm(confirmMsg, () => {
       setBookmarkedIds(new Set());
       try {
         localStorage.removeItem('guest_bookmarks');
         localStorage.removeItem('winfix_bookmarks');
-        if (user) {
-          localStorage.removeItem(`user_bookmarks_${user.uid}`);
-          idbRemove(`user_bookmarks_${user.uid}`);
-        }
         idbRemove('winfix_bookmarks');
       } catch (_) {}
     });
   };
 
-  const handleDeleteSingleActivity = async (activityToRemove: any, index: number) => {
-    if (!user) {
-      try {
-        const guestHistory = localStorage.getItem('guest_history');
-        if (guestHistory) {
-          const history = JSON.parse(guestHistory) as any[];
-          const nextHistory = history.filter((_, idx) => idx !== index);
-          localStorage.setItem('guest_history', JSON.stringify(nextHistory));
-          setUserActivity(nextHistory);
-        }
-      } catch (e) {
-        console.warn("Failed to delete guest activity:", e);
-      }
-      return;
-    }
-
+  const handleDeleteSingleActivity = async (_activityToRemove: any, index: number) => {
     try {
-      if (activityToRemove.id) {
-        await deleteDoc(doc(db, 'user_activities', activityToRemove.id));
-      } else {
-        const q = firestoreQuery(
-          collection(db, 'user_activities'),
-          where('userId', '==', user.uid),
-          where('timestamp', '==', activityToRemove.timestamp)
-        );
-        const snap = await getDocs(q);
-        const batch = writeBatch(db);
-        snap.docs.forEach(d => batch.delete(d.ref));
-        await batch.commit();
+      const guestHistory = localStorage.getItem('guest_history');
+      if (guestHistory) {
+        const history = JSON.parse(guestHistory) as any[];
+        const nextHistory = history.filter((_, idx) => idx !== index);
+        localStorage.setItem('guest_history', JSON.stringify(nextHistory));
+        setUserActivity(nextHistory);
       }
-      setUserActivity(prev => prev.filter((_, idx) => idx !== index));
-    } catch (err) {
-      console.error("Failed to delete activity:", err);
+    } catch (e) {
+      console.warn("Failed to delete local activity:", e);
     }
   };
 
@@ -8137,55 +8166,9 @@ export default function App() {
       : "모든 최근 활동 내역을 삭제하시겠습니까?";
     
     customConfirm(msg, async () => {
-      if (!user) {
-        localStorage.removeItem('guest_history');
-        setUserActivity([]);
-        return;
-      }
-
-      setIsLoadingPersonal(true);
-      try {
-        const q = firestoreQuery(
-          collection(db, 'user_activities'),
-          where('userId', '==', user.uid),
-          limit(100)
-        );
-        const snap = await getDocs(q);
-        const batch = writeBatch(db);
-        snap.docs.forEach(d => batch.delete(d.ref));
-        await batch.commit();
-        setUserActivity([]);
-      } catch (err) {
-        console.error("Failed to clear all user activities:", err);
-      } finally {
-        setIsLoadingPersonal(false);
-      }
+      localStorage.removeItem('guest_history');
+      setUserActivity([]);
     });
-  };
-
-  const fetchUserPersonalData = async () => {
-    if (!user) return;
-    setIsLoadingPersonal(true);
-    try {
-      const bq = firestoreQuery(collection(db, 'bookmarks'), where('userId', '==', user.uid));
-      const bSnap = await getDocs(bq);
-      const ids = new Set(bSnap.docs.map(d => d.data().issueId));
-      setBookmarkedIds(ids);
-
-      const hq = firestoreQuery(
-        collection(db, 'user_activities'), 
-        where('userId', '==', user.uid), 
-        limit(20)
-      ); // Note: Simple query to avoid index errors initially, can add orderBy later
-      const hSnap = await getDocs(hq);
-      const hData = hSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      hData.sort((a: any, b: any) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-      setUserActivity(hData);
-    } catch (err: any) {
-      console.warn("Failed to fetch personal data:", err);
-    } finally {
-      setIsLoadingPersonal(false);
-    }
   };
 
   const handleEmailAuth = async (e: React.FormEvent) => {
@@ -8194,22 +8177,20 @@ export default function App() {
     setAuthError('');
     setAuthRequiresPasskey(false);
     try {
-      const endpoint = authMode === 'signup' ? '/api/auth/register' : '/api/auth/login';
       const cleanEmail = authEmail.trim().toLowerCase();
 
-      const res = await fetch(endpoint, {
+      const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: cleanEmail,
-          password: authPassword,
-          displayName: cleanEmail.split('@')[0]
+          password: authPassword
         })
       });
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) {
-        const msg = data?.error || (authMode === 'signup' ? "회원가입에 실패했습니다." : "로그인에 실패했습니다.");
+        const msg = data?.error || "관리자 로그인에 실패했습니다.";
         setAuthRequiresPasskey(
           Boolean(data?.requiresPasskey) ||
           msg.includes('비상 패스키') ||
@@ -8217,7 +8198,7 @@ export default function App() {
         );
         setAuthError(msg);
         if (res.status >= 500) {
-          console.warn("Email auth server warning:", res.status, msg);
+          console.warn("Admin email auth server warning:", res.status, msg);
         }
         return;
       }
@@ -8225,38 +8206,27 @@ export default function App() {
       const loggedUser = data.user;
       const token = data.token;
 
-      if (loggedUser.role === 'admin') {
-        setIsAdmin(true);
-        setAdminSessionEmail(loggedUser.email);
-        localStorage.setItem('winfix_admin_email', loggedUser.email);
-        localStorage.setItem('winfix_admin_passkey_active', 'true');
-        if (token) {
-          localStorage.setItem('winfix_admin_token', token);
-        }
-        setActiveTab('admin');
-      } else {
-        setIsAdmin(false);
-        setAdminSessionEmail('');
-        localStorage.removeItem('winfix_admin_passkey_active');
-        localStorage.removeItem('winfix_admin_token');
-        localStorage.removeItem('winfix_admin_email');
-        try {
-          sessionStorage.removeItem('winfix_admin_passkey_active');
-          sessionStorage.removeItem('winfix_admin_token');
-          sessionStorage.removeItem('winfix_admin_email');
-        } catch (_) {}
+      if (!loggedUser || loggedUser.role !== 'admin' || !token) {
+        setAuthError(language === 'en' ? 'Only administrator accounts can sign in.' : '관리자 전용 로그인입니다. 관리자 계정으로만 로그인할 수 있습니다.');
+        return;
       }
 
-      setUser({ email: loggedUser.email, displayName: loggedUser.displayName || loggedUser.email.split('@')[0] });
-      localStorage.setItem('winfix_user_session', JSON.stringify({ email: loggedUser.email, displayName: loggedUser.displayName }));
+      setIsAdmin(true);
+      setAdminSessionEmail(loggedUser.email);
+      localStorage.setItem('winfix_admin_email', loggedUser.email);
+      localStorage.setItem('winfix_admin_passkey_active', 'true');
+      localStorage.setItem('winfix_admin_token', token);
+      localStorage.removeItem('winfix_user_session');
+      setUser(null);
+      setActiveTab('admin');
 
       setShowAuthModal(false);
       setAuthEmail('');
       setAuthPassword('');
       setAuthRequiresPasskey(false);
     } catch (error: any) {
-      console.warn("Email auth network failure:", error?.message || error);
-      setAuthError(error?.message || (authMode === 'signup' ? "회원가입 처리 중 네트워크 오류가 발생했습니다." : "로그인 서버에 연결할 수 없습니다."));
+      console.warn("Admin email auth network failure:", error?.message || error);
+      setAuthError(error?.message || "로그인 서버에 연결할 수 없습니다.");
     } finally {
       setAuthLoading(false);
     }
@@ -8277,7 +8247,7 @@ export default function App() {
     setAdminPasswordNotice(null);
     try {
       const authHeaders = await getAuthHeaders();
-      const targetEmail = (adminSessionEmail || user?.email || 'ahbiyoutwinfix@gmail.com').trim();
+      const targetEmail = (adminSessionEmail || 'ahbiyoutwinfix@gmail.com').trim();
       const resp = await fetch('/api/admin/set-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
@@ -8375,22 +8345,20 @@ export default function App() {
     }
   };
 
-  const handleLoginStatus = (mode: 'login' | 'signup' | 'admin' = 'login') => {
+  const handleLoginStatus = (mode: 'login' | 'admin' = 'login') => {
     setShowAuthModal(true);
     setAuthMode(mode);
     setAuthError('');
+    setAuthRequiresPasskey(false);
     setAdminPasskeyError('');
   };
 
   const handleLogout = async () => {
     try {
-      localStorage.removeItem('winfix_admin_passkey_active');
-      localStorage.removeItem('winfix_admin_token');
-      localStorage.removeItem('winfix_admin_email');
-      localStorage.removeItem('winfix_user_session');
+      clearStoredAdminSession();
       try {
-        sessionStorage.removeItem('winfix_admin_passkey_active');
-        sessionStorage.removeItem('winfix_admin_token');
+        localStorage.removeItem('winfix_user_session');
+        sessionStorage.removeItem('winfix_user_session');
       } catch (_) {}
       setIsAdmin(false);
       setUser(null);
@@ -8919,9 +8887,9 @@ export default function App() {
     rateLimitWaitSec?: number;
     skippedBusy?: boolean;
   }> => {
-    if (!isAuto && !user && !isAdmin) {
-      customAlert(language === 'en' ? "Login required." : "로그인이 필요합니다.");
-      return { added: 0, updated: 0, error: "Login required" };
+    if (!isAuto && !isAdmin) {
+      customAlert(language === 'en' ? "Administrator login required." : "관리자 로그인이 필요합니다.");
+      return { added: 0, updated: 0, error: "Administrator login required" };
     }
     
     if (triggeringAi) return { added: 0, updated: 0, skippedBusy: true };
@@ -11567,10 +11535,110 @@ export default function App() {
     return issue.manualSteps;
   };
 
-  const findLocalTroubleshootingGuide = (q: string, ver: string): TroubleshootingResult | null => {
+  const extractHttpUrlsList = (items: unknown[]): string[] => {
+    const out: string[] = [];
+    const seen = new Set<string>();
+    for (const entry of items) {
+      const candidate =
+        typeof entry === 'string'
+          ? entry
+          : entry && typeof entry === 'object'
+            ? (entry as any).url || (entry as any).uri
+            : '';
+      if (typeof candidate !== 'string') continue;
+      const trimmed = candidate.trim();
+      if (!trimmed) continue;
+      try {
+        const u = new URL(trimmed);
+        if ((u.protocol === 'https:' || u.protocol === 'http:') && !seen.has(u.href)) {
+          seen.add(u.href);
+          out.push(u.href);
+          if (out.length >= 12) break;
+        }
+      } catch (_) {}
+    }
+    return out;
+  };
+
+  const normalizeTroubleshootingResult = (
+    raw: any,
+    cleanQuery: string,
+    meta?: {
+      modelUsed?: string;
+      isLocalFallback?: boolean;
+      fallbackReason?: string;
+      groundingUrls?: string[];
+      sourceLabel?: string;
+    }
+  ): TroubleshootingResult | null => {
+    if (!raw || typeof raw !== 'object') return null;
+    const isEn = language === 'en';
+    const diagnosis = typeof raw.diagnosis === 'string' ? raw.diagnosis.trim() : '';
+    if (!diagnosis) return null;
+
+    const cleanScript = typeof raw.script === 'string'
+      ? raw.script.replace(/^```(?:powershell|ps1)?\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim()
+      : '';
+    const isScriptApplicable = Boolean(raw.isScriptApplicable && cleanScript.length > 0);
+    const title = typeof raw.title === 'string' && raw.title.trim() ? raw.title.trim() : undefined;
+    const hexInQuery = cleanQuery.match(/\b0x[0-9a-f]{4,8}\b/i)?.[0];
+    const code = typeof raw.code === 'string' && raw.code.trim() ? raw.code.trim() : hexInQuery;
+
+    const rawSteps = Array.isArray(raw.manualSteps)
+      ? raw.manualSteps.map((s: any) => String(s || '').trim()).filter(Boolean)
+      : (typeof raw.manualSteps === 'string'
+          ? raw.manualSteps.split(/\n+/).map((s: string) => s.trim()).filter(Boolean)
+          : []);
+    const manualSteps = rawSteps.length > 0
+      ? rawSteps
+      : [
+          isEn
+            ? '1. Open Settings > System > Troubleshoot and run the built-in Windows troubleshooter.'
+            : '1. Windows 설정 > 시스템 > 문제 해결에서 관련 Windows 문제 해결사를 실행합니다.',
+          isEn
+            ? '2. Run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth in Terminal (Admin).'
+            : '2. 관리자 권한 터미널에서 sfc /scannow 및 DISM /Online /Cleanup-Image /RestoreHealth를 실행합니다.',
+          isEn
+            ? '3. Restart your system and verify whether the issue is resolved.'
+            : '3. 시스템을 재부팅한 후 문제가 해결되었는지 확인합니다.'
+        ];
+
+    const mergedUrls = extractHttpUrlsList([
+      ...(Array.isArray(raw.sourceUrls) ? raw.sourceUrls : []),
+      ...(Array.isArray(raw.sources) ? raw.sources : []),
+      ...(Array.isArray(meta?.groundingUrls) ? meta!.groundingUrls : [])
+    ]);
+
+    return {
+      ...(code ? { code } : {}),
+      ...(title ? { title } : {}),
+      diagnosis,
+      isScriptApplicable,
+      script: isScriptApplicable ? cleanScript : '',
+      scriptSafetyWarning: typeof raw.scriptSafetyWarning === 'string' && raw.scriptSafetyWarning.trim()
+        ? raw.scriptSafetyWarning.trim()
+        : (isScriptApplicable
+            ? (isEn
+                ? 'Execute in Administrator PowerShell after creating a System Restore Point.'
+                : '시스템 복원 지점을 생성한 후 관리자 권한 PowerShell에서 신중하게 실행하십시오.')
+            : (isEn
+                ? 'Manual verification is recommended for this issue instead of an automated script.'
+                : '이 증상은 자동 스크립트 적용 대신 수동 점검이 권장됩니다.')),
+      manualSteps,
+      sourceUrls: mergedUrls.length > 0 ? mergedUrls : ['https://support.microsoft.com/windows'],
+      brokenLinks: Array.isArray(raw.brokenLinks) ? raw.brokenLinks : undefined,
+      modelUsed: meta?.modelUsed || raw.modelUsed,
+      isLocalFallback: meta?.isLocalFallback ?? raw.isLocalFallback,
+      fallbackReason: meta?.fallbackReason || raw.fallbackReason,
+      sourceLabel: meta?.sourceLabel || raw.sourceLabel
+    };
+  };
+
+  const findLocalTroubleshootingGuide = (q: string, ver: string, fallbackReason?: string): TroubleshootingResult | null => {
     const list = dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
     const qLower = q.toLowerCase().trim();
     const tokens = qLower.split(/[\s,;:?!\n\r]+/).filter(t => t.length >= 2);
+    const verFamily = /windows 10/i.test(ver) ? 'windows 10' : 'windows 11';
 
     let bestMatch: KnownIssue | null = null;
     let highestScore = 0;
@@ -11582,17 +11650,34 @@ export default function App() {
       const titleEn = (issue.title_en || '').toLowerCase();
       const symptoms = (issue.symptoms || '').toLowerCase();
       const symptomsEn = (issue.symptoms_en || '').toLowerCase();
+      const category = (issue.category || '').toLowerCase();
+      const keywords = Array.isArray(issue.searchKeywords)
+        ? issue.searchKeywords.map(k => String(k || '').toLowerCase())
+        : [];
+      const winVersions = Array.isArray(issue.windowsVersions)
+        ? issue.windowsVersions.map(v => String(v || '').toLowerCase())
+        : [];
 
-      if (code && qLower.includes(code)) score += 60;
-      if (title && qLower.includes(title)) score += 40;
-      if (titleEn && qLower.includes(titleEn)) score += 30;
+      if (code && code.length >= 3 && qLower.includes(code)) score += 60;
+      if (title && title.length >= 4 && qLower.includes(title)) score += 40;
+      if (titleEn && titleEn.length >= 4 && qLower.includes(titleEn)) score += 35;
+
+      for (const kw of keywords) {
+        if (kw && kw.length >= 2 && qLower.includes(kw)) score += 18;
+      }
 
       for (const t of tokens) {
-        if (code.includes(t)) score += 15;
+        if (code && code.includes(t)) score += 15;
         if (title.includes(t)) score += 10;
-        if (titleEn.includes(t)) score += 8;
+        if (titleEn.includes(t)) score += 9;
+        if (keywords.some(kw => kw.includes(t))) score += 8;
         if (symptoms.includes(t)) score += 5;
-        if (symptomsEn.includes(t)) score += 4;
+        if (symptomsEn.includes(t)) score += 5;
+        if (category.includes(t)) score += 4;
+      }
+
+      if (score > 0 && winVersions.some(v => v.includes(verFamily))) {
+        score += 5;
       }
 
       if (score > highestScore) {
@@ -11601,40 +11686,79 @@ export default function App() {
       }
     }
 
-    if (!bestMatch && list.length > 0) {
-      bestMatch = list[0];
-    }
+    const isEn = language === 'en';
 
-    if (bestMatch) {
-      const isEn = language === 'en';
+    if (bestMatch && highestScore >= 5) {
+      const displayTitle = isEn ? (bestMatch.title_en || bestMatch.title) : bestMatch.title;
+      const displaySymptoms = isEn ? (bestMatch.symptoms_en || bestMatch.symptoms || displayTitle) : (bestMatch.symptoms || bestMatch.title);
       const steps = isEn && bestMatch.manualSteps_en && bestMatch.manualSteps_en.length > 0
         ? bestMatch.manualSteps_en
-        : (bestMatch.manualSteps || [
-            isEn ? "1. Run Windows Troubleshooter: Settings > System > Troubleshoot" : "1. Windows 설정 > 시스템 > 문제 해결을 실행합니다.",
-            isEn ? "2. Execute System File Checker: sfc /scannow in Admin PowerShell" : "2. 관리자 PowerShell에서 시스템 파일 검사기(sfc /scannow)를 실행합니다.",
-            isEn ? "3. Reboot the system and verify resolution." : "3. 시스템을 재부팅한 후 문제가 해결되었는지 확인합니다."
-          ]);
+        : (Array.isArray(bestMatch.manualSteps) && bestMatch.manualSteps.length > 0
+            ? bestMatch.manualSteps
+            : [
+                isEn ? "1. Run Windows Troubleshooter: Settings > System > Troubleshoot" : "1. Windows 설정 > 시스템 > 문제 해결을 실행합니다.",
+                isEn ? "2. Execute System File Checker: sfc /scannow in Admin PowerShell" : "2. 관리자 PowerShell에서 시스템 파일 검사기(sfc /scannow)를 실행합니다.",
+                isEn ? "3. Reboot the system and verify resolution." : "3. 시스템을 재부팅한 후 문제가 해결되었는지 확인합니다."
+              ]);
+      const safeUrls = extractHttpUrlsList(Array.isArray(bestMatch.sourceUrls) ? bestMatch.sourceUrls : []);
 
       return {
         code: bestMatch.code,
-        diagnosis: `[${isEn ? 'Microsoft Knowledge Base' : '내장 Microsoft 해결 가이드'}: ${isEn ? (bestMatch.title_en || bestMatch.title) : bestMatch.title}]\n${isEn ? (bestMatch.symptoms_en || bestMatch.symptoms) : (bestMatch.symptoms || bestMatch.title)}`,
-        isScriptApplicable: !!bestMatch.script,
-        script: bestMatch.script || "",
-        scriptSafetyWarning: bestMatch.script 
+        title: displayTitle,
+        diagnosis: `[${isEn ? 'Microsoft Knowledge Base' : '내장 Microsoft 해결 가이드'}: ${displayTitle}]\n${displaySymptoms}`,
+        isScriptApplicable: Boolean(bestMatch.script && bestMatch.script.trim().length > 0),
+        script: bestMatch.script ? bestMatch.script.trim() : "",
+        scriptSafetyWarning: bestMatch.script
           ? (isEn ? "Execute with Administrator privileges in PowerShell after creating a system restore point." : "시스템 복원 지점을 생성한 후 관리자 권한 PowerShell에서 신중하게 실행하십시오.")
           : (isEn ? "No automated script required." : "스크립트가 제공되지 않는 가이드입니다."),
         manualSteps: steps,
-        sourceUrls: bestMatch.sourceUrls && bestMatch.sourceUrls.length > 0 ? bestMatch.sourceUrls : ["https://support.microsoft.com/windows"],
-        brokenLinks: bestMatch.brokenLinks
+        sourceUrls: safeUrls.length > 0 ? safeUrls : ["https://support.microsoft.com/windows"],
+        brokenLinks: bestMatch.brokenLinks,
+        modelUsed: 'local-kb-fallback',
+        isLocalFallback: true,
+        fallbackReason,
+        sourceLabel: isEn ? 'Local Knowledge Base' : '내장 해결 가이드북'
       };
     }
 
-    return null;
+    const snippet = q.replace(/\s+/g, ' ').trim().slice(0, 80);
+    return {
+      code: q.match(/\b0x[0-9a-f]{4,8}\b/i)?.[0],
+      title: isEn ? 'Standard Windows System Integrity Check' : 'Windows 표준 시스템 무결성 점검 가이드',
+      diagnosis: isEn
+        ? `[Standard Windows Diagnostic Guide]\nNo exact pre-stored error code matched "${snippet || ver}". Run System File Checker (SFC) and DISM component store repair first.`
+        : `[Windows 표준 점검 가이드]\n입력하신 증상(${snippet || ver})과 정확히 일치하는 내장 코드가 없어 표준 시스템 파일(SFC) 및 구성 요소 저장소(DISM) 복구 절차를 안내합니다.`,
+      isScriptApplicable: true,
+      script: "sfc /scannow\r\nDISM /Online /Cleanup-Image /RestoreHealth",
+      scriptSafetyWarning: isEn
+        ? "Execute sequentially in an elevated Terminal (Admin) or PowerShell (Admin) session."
+        : "관리자 권한 PowerShell 또는 터미널에서 순차적으로 실행하십시오.",
+      manualSteps: isEn
+        ? [
+            "1. Right-click Start and open Terminal (Admin) or PowerShell (Admin).",
+            "2. Run sfc /scannow and wait for system integrity verification to complete.",
+            "3. Run DISM /Online /Cleanup-Image /RestoreHealth to repair Windows servicing files.",
+            "4. Restart your computer and verify if the symptom persists."
+          ]
+        : [
+            "1. 시작 버튼을 마우스 우클릭하고 '터미널(관리자)' 또는 'PowerShell(관리자)'을 실행합니다.",
+            "2. sfc /scannow 명령을 입력해 손상된 시스템 파일을 복구합니다.",
+            "3. DISM /Online /Cleanup-Image /RestoreHealth 명령을 실행하여 Windows 구성 요소를 복구합니다.",
+            "4. PC를 재부팅하여 문제가 해결되었는지 확인합니다."
+          ],
+      sourceUrls: ["https://support.microsoft.com/windows"],
+      modelUsed: 'local-kb-fallback',
+      isLocalFallback: true,
+      fallbackReason,
+      sourceLabel: isEn ? 'Standard System Integrity Guide' : 'Windows 표준 점검 가이드'
+    };
   };
 
   const executeDiagnosis = async (targetQuery: string, targetVersion: string = version) => {
     const cleanQuery = targetQuery.trim();
     if (!cleanQuery) return;
+
+    const reqSeq = ++diagRequestSeqRef.current;
 
     // Record activity
     recordUserActivity('diagnosis', undefined, cleanQuery, { windowsVersion: targetVersion });
@@ -11645,40 +11769,77 @@ export default function App() {
     setWizardSafetyOverride(false);
 
     let parsedResult: TroubleshootingResult | null = null;
+    let standbyNotice: string | undefined;
 
-    try {
-      const knowledgeContext = aiOptimizedKnowledge 
-        ? `\n\n[Advanced Knowledge Base - High Priority]\n${aiOptimizedKnowledge}\n\nApply the patterns above to your diagnosis if relevant.`
-        : '';
+    if (!IS_GITHUB_PAGES) {
+      try {
+        const knowledgeContext = aiOptimizedKnowledge
+          ? `\n\n[Advanced Knowledge Base - High Priority]\n${aiOptimizedKnowledge}\n\nApply the patterns above to your diagnosis if relevant.`
+          : '';
 
-      const promptData = `Windows Version: ${targetVersion}\nError/Symptom: ${cleanQuery}${knowledgeContext}\n\nPlease provide the official Microsoft solution or highly trusted community solutions for this specific error. Provide a clear diagnosis, a safe PowerShell fix script (if applicable).\n\nCRITICAL SAFETY RULES:\n1. If you provide a script, you MUST explicitly detail all potential risks in the 'scriptSafetyWarning' field. This includes registry modifications, system service changes, file deletions, or security settings changes.\n2. If a script is too risky or not applicable, leave the 'script' field empty and set 'isScriptApplicable' to false, then explain why in 'scriptSafetyWarning'.\n3. Ensure any provided script is safe, effective, and follows best practices.\n\nReturn strictly valid raw JSON with keys: {"title": string, "diagnosis": string, "isScriptApplicable": boolean, "script": string, "scriptSafetyWarning": string, "manualSteps": string[], "sources": [{"title": string, "url": string}]}. Respond in ${language === 'en' ? 'English' : 'Korean'}.`;
+        const promptData = `Windows Version: ${targetVersion}\nError/Symptom: ${cleanQuery}${knowledgeContext}\n\nPlease provide the official Microsoft solution or highly trusted community solutions for this specific error. Provide a clear diagnosis, a safe PowerShell fix script (if applicable).\n\nCRITICAL SAFETY RULES:\n1. If you provide a script, you MUST explicitly detail all potential risks in the 'scriptSafetyWarning' field. This includes registry modifications, system service changes, file deletions, or security settings changes.\n2. If a script is too risky or not applicable, leave the 'script' field empty and set 'isScriptApplicable' to false, then explain why in 'scriptSafetyWarning'.\n3. Ensure any provided script is safe, effective, and follows best practices.\n\nReturn strictly valid raw JSON with keys: {"title": string, "diagnosis": string, "isScriptApplicable": boolean, "script": string, "scriptSafetyWarning": string, "manualSteps": string[], "sources": [{"title": string, "url": string}]}. Respond in ${language === 'en' ? 'English' : 'Korean'}.`;
 
-      const diagResp = await fetch('/api/ai/diagnose', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: promptData, query: cleanQuery, version: targetVersion })
-      });
+        let clientKey = '';
+        try {
+          const activeKeys = getApiKeyConfig().keys.filter(k => k.isActive && isValidApiKeyFormat(k.key));
+          if (activeKeys.length > 0) clientKey = activeKeys[0].key;
+        } catch (_) {}
 
-      if (diagResp.ok) {
-        const diagData = await parseJsonResponse(diagResp).catch(() => null);
-        if (diagData && diagData.text) {
-          try {
-            parsedResult = parseAiJson(diagData.text);
-          } catch (_) {}
+        const diagResp = await fetch('/api/ai/diagnose', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(clientKey ? { 'x-gemini-api-key': clientKey } : {})
+          },
+          body: JSON.stringify({
+            prompt: promptData,
+            query: cleanQuery,
+            version: targetVersion,
+            language
+          })
+        });
+
+        if (diagResp.ok) {
+          const diagData = await parseJsonResponse(diagResp).catch(() => null);
+          if (diagData) {
+            standbyNotice = typeof diagData.notice === 'string' ? diagData.notice : undefined;
+            const rawObj = diagData.result && typeof diagData.result === 'object'
+              ? diagData.result
+              : (diagData.text ? parseAiJson(diagData.text) : null);
+            parsedResult = normalizeTroubleshootingResult(rawObj, cleanQuery, {
+              modelUsed: diagData.modelUsed,
+              isLocalFallback: Boolean(diagData.isLocalFallback),
+              fallbackReason: diagData.isLocalFallback ? standbyNotice : undefined,
+              groundingUrls: Array.isArray(diagData.groundingUrls) ? diagData.groundingUrls : undefined,
+              sourceLabel: diagData.isLocalFallback
+                ? (language === 'en' ? 'Server KB Fallback' : '서버 내장 가이드 폴백')
+                : (diagData.modelUsed ? `Live AI · ${diagData.modelUsed}` : 'Live AI')
+            });
+          }
         }
+      } catch (netErr: any) {
+        standbyNotice = netErr?.message;
+        console.info("Server AI diagnose standby, using client local match:", netErr?.message);
       }
-    } catch (netErr: any) {
-      console.info("Server AI diagnose standby, using client local match:", netErr.message);
+    } else {
+      standbyNotice = language === 'en'
+        ? 'Static GitHub Pages host: using local synchronized Knowledge Base.'
+        : '정적 GitHub Pages 호스트: 동기화된 내장 지식 베이스로 진단했습니다.';
+    }
+
+    if (diagRequestSeqRef.current !== reqSeq) {
+      return;
     }
 
     // Seamless Local Knowledge Base Fallback
     if (!parsedResult) {
-      parsedResult = findLocalTroubleshootingGuide(cleanQuery, targetVersion);
+      parsedResult = findLocalTroubleshootingGuide(cleanQuery, targetVersion, standbyNotice);
     }
 
     if (parsedResult) {
       setResult(parsedResult);
       await logSearch(cleanQuery, targetVersion);
+      if (diagRequestSeqRef.current !== reqSeq) return;
       setTimeout(() => {
         wizardResultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
@@ -11720,6 +11881,16 @@ export default function App() {
     const safeUrls = (result.sourceUrls || [])
       .map(sanitizeHttpUrl)
       .filter((u): u is string => Boolean(u));
+    const rawReportScript = result.script ? stripRollbackPreamble(result.script) : '';
+    const effectiveReportScript = rawReportScript && result.isScriptApplicable
+      ? (wizardRollbackEnabled
+          ? compileScriptWithRollback(rawReportScript, { issueCode: result.code || query || 'WinFix' })
+          : rawReportScript)
+      : '';
+    const provenanceLabel = result.sourceLabel
+      || (result.isLocalFallback
+        ? (isEn ? 'Standard Built-in KB Fallback' : '표준 내장 가이드(폴백)')
+        : (result.modelUsed ? `Live AI (${result.modelUsed})` : (isEn ? 'AI Health Check: Verified' : 'AI 시스템 무결성 검증 완료')));
 
     const pdfHtml = `
 <!DOCTYPE html>
@@ -11958,22 +12129,23 @@ export default function App() {
     <div class="query-highlight">
       ${escapeHtml(query)}
     </div>
-    <div style="display: flex; gap: 8px; align-items: center;">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
       <span class="badge badge-blue">${escapeHtml(version)}</span>
-      <span class="badge badge-emerald">${isEn ? 'AI Health Check: Verified' : 'AI 시스템 무결성 검증 완료'}</span>
+      ${result.code ? `<span class="badge badge-blue">${escapeHtml(result.code)}</span>` : ''}
+      <span class="badge badge-emerald">${escapeHtml(provenanceLabel)}</span>
     </div>
   </div>
 
   <!-- Section 2: Diagnosis -->
   <div class="section-card">
     <div class="section-title">
-      <span>🔍 ${isEn ? 'AI Cause Analysis & Technical Diagnosis' : 'AI 원인 분석 및 전문 진단'}</span>
+      <span>🔍 ${escapeHtml(result.title || (isEn ? 'AI Cause Analysis & Technical Diagnosis' : 'AI 원인 분석 및 전문 진단'))}</span>
     </div>
     <p style="white-space: pre-line; color: #334155; line-height: 1.6;">${escapeHtml(result.diagnosis)}</p>
   </div>
 
   <!-- Section 3: PowerShell Script -->
-  ${result.script && result.isScriptApplicable ? `
+  ${effectiveReportScript ? `
     <div class="section-card">
       <div class="section-title">
         <span>⚡ ${isEn ? 'Automated PowerShell Fix Script' : '자동 해결 PowerShell 스크립트 (관리자 권한)'}</span>
@@ -11982,7 +12154,7 @@ export default function App() {
       <p style="font-size: 11px; color: #64748b; margin-bottom: 4px;">
         ${isEn ? 'How to run: Press Win + X, select "Terminal (Admin)" or "PowerShell (Admin)", copy and paste the code below:' : '실행 방법: 시작 단추 우클릭 > "터미널(관리자)" 또는 "PowerShell(관리자)" 실행 후 아래 명령어를 입력하십시오:'}
       </p>
-      <div class="code-block">${escapeHtml(result.script)}</div>
+      <div class="code-block">${escapeHtml(effectiveReportScript)}</div>
     </div>
   ` : ''}
 
@@ -12295,7 +12467,7 @@ export default function App() {
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => { setActiveTab('admin'); }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-amber-500/15 hover:from-amber-500/25 hover:to-orange-500/25 text-amber-700 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/70 rounded-lg text-xs font-bold transition-all shadow-2xs group"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-amber-500/15 hover:from-amber-500/25 hover:to-orange-500/25 text-amber-700 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/70 rounded-lg text-xs font-bold transition-all shadow-2xs group cursor-pointer"
                     title={language === 'ko' ? "관리자 콘솔 바로가기" : "Open Admin Console"}
                   >
                     <ShieldCheck className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
@@ -12304,7 +12476,7 @@ export default function App() {
                   </button>
                   <button 
                     onClick={handleLogout}
-                    className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors text-xs font-medium"
+                    className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors text-xs font-medium cursor-pointer"
                     title={language === 'en' ? 'Admin Logout' : '관리자 로그아웃'}
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -12312,31 +12484,14 @@ export default function App() {
                   </button>
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5">
-                  {user ? (
-                    <>
-                      <span className="text-xs text-slate-600 dark:text-slate-300 truncate max-w-[110px]" title={user.email || ''}>
-                        {user.email}
-                      </span>
-                      <button 
-                        onClick={handleLogout}
-                        className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors text-xs"
-                        title={language === 'en' ? 'Logout' : '로그아웃'}
-                      >
-                        <LogOut className="w-3.5 h-3.5" />
-                      </button>
-                    </>
-                  ) : (
-                    <button 
-                      onClick={() => handleLoginStatus('login')}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-lg transition-all text-xs font-semibold shadow-xs hover:shadow-md cursor-pointer"
-                      title={language === 'ko' ? "스마트 통합 로그인 (Google 1클릭 / 관리자 자동 감지)" : "Smart Unified Login (Google 1-Click / Role Auto Detection)"}
-                    >
-                      <LogIn className="w-3.5 h-3.5" />
-                      <span>{language === 'en' ? 'Sign In' : '로그인'}</span>
-                    </button>
-                  )}
-                </div>
+                <button 
+                  onClick={() => handleLoginStatus('login')}
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white rounded-lg border border-slate-700/60 transition-all text-xs font-semibold shadow-xs cursor-pointer"
+                  title={language === 'ko' ? "관리자 전용 로그인 (이메일 또는 마스터 패스키)" : "Administrator Login (Email or Master Passkey)"}
+                >
+                  <Shield className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{language === 'en' ? 'Admin Login' : '관리자 로그인'}</span>
+                </button>
               )}
             </div>
           </div>
@@ -12446,11 +12601,6 @@ export default function App() {
                 >
                   <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>{language === 'en' ? 'My Lab' : '나의 실험실'}</span>
-                  {!user && (
-                    <span className="text-[9px] bg-slate-200/70 dark:bg-slate-800 px-1 py-0.5 rounded text-slate-500 ml-0.5">
-                      Guest
-                    </span>
-                  )}
                 </button>
 
                 {isAdmin && (
@@ -12506,33 +12656,33 @@ export default function App() {
               </div>
 
               <div className="px-4 py-4 space-y-4 overflow-y-auto flex-1">
-                {/* User Account / Profile status */}
+                {/* Admin / Visitor Access Status */}
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
                         isAdmin 
                           ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300' 
-                          : 'bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-400'
+                          : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
                       }`}>
-                        {isAdmin ? 'ADMIN' : (user ? (user.email?.[0]?.toUpperCase() || 'U') : 'G')}
+                        {isAdmin ? 'ADMIN' : <Shield className="w-4 h-4" />}
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
                           {isAdmin 
-                            ? (adminSessionEmail || user?.email || 'Super Administrator')
-                            : (user ? user.email : (language === 'en' ? 'Guest User' : '게스트 사용자'))}
+                            ? (adminSessionEmail || 'Super Administrator')
+                            : (language === 'en' ? 'Open Tool Mode' : '공개 이용 모드')}
                         </p>
                         <div className="flex items-center gap-1.5 mt-0.5">
                           <span className={`text-[11px] font-medium ${isAdmin ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-500 dark:text-slate-400'}`}>
                             {isAdmin
-                              ? (language === 'en' ? 'Super Admin' : '최고 관리자')
-                              : (user ? (language === 'en' ? 'Online Account' : '로그인됨') : (language === 'en' ? 'Guest Mode' : '게스트 모드'))}
+                              ? (language === 'en' ? 'Super Admin' : '최고 관리자 인증됨')
+                              : (language === 'en' ? 'No login required for visitors' : '일반 기능은 로그인 없이 즉시 이용')}
                           </span>
                         </div>
                       </div>
                     </div>
-                    {user || isAdmin ? (
+                    {isAdmin && (
                       <button
                         type="button"
                         onClick={() => { handleLogout(); setMobileMenuOpen(false); }}
@@ -12541,18 +12691,18 @@ export default function App() {
                         <LogOut className="w-3.5 h-3.5" />
                         <span>{language === 'en' ? 'Logout' : '로그아웃'}</span>
                       </button>
-                    ) : null}
+                    )}
                   </div>
 
-                  {!isAdmin && !user && (
+                  {!isAdmin && (
                     <div className="pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
                       <button
                         type="button"
                         onClick={() => { handleLoginStatus('login'); setMobileMenuOpen(false); }}
-                        className="w-full min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <LogIn className="w-4 h-4" />
-                        <span>{language === 'en' ? 'Sign In / Register' : '스마트 통합 로그인'}</span>
+                        <Shield className="w-4 h-4 text-amber-400" />
+                        <span>{language === 'en' ? 'Administrator Login' : '관리자 로그인'}</span>
                       </button>
                     </div>
                   )}
@@ -12862,6 +13012,7 @@ export default function App() {
                     setQuery(issue.code ? `${issue.code} ${isEn ? (issue.title_en || issue.title) : issue.title}` : issue.title);
                     setResult({
                       code: issue.code,
+                      title: isEn ? (issue.title_en || issue.title) : issue.title,
                       diagnosis: `[${isEn ? 'Guided KB Match' : '증상 마법사 검증 가이드'}: ${issue.code ? `${issue.code} · ` : ''}${isEn ? (issue.title_en || issue.title) : issue.title}]\n${isEn ? (issue.symptoms_en || issue.symptoms) : (issue.symptoms || issue.title)}`,
                       isScriptApplicable: Boolean(issue.script && issue.script.trim().length > 0),
                       script: issue.script || '',
@@ -12872,7 +13023,9 @@ export default function App() {
                         : (isEn ? 'Manual steps recommended for this symptom.' : '자동 스크립트가 필요 없는 수동 점검 가이드입니다.'),
                       manualSteps: localizedSteps,
                       sourceUrls: issue.sourceUrls && issue.sourceUrls.length > 0 ? issue.sourceUrls : ['https://support.microsoft.com/windows'],
-                      brokenLinks: issue.brokenLinks
+                      brokenLinks: issue.brokenLinks,
+                      isLocalFallback: false,
+                      sourceLabel: isEn ? '4-Step Guided KB Match' : '4단계 증상 마법사 검증 가이드'
                     });
                     void logSearch(issue.code || issue.title, version);
                     setTimeout(() => {
@@ -12885,8 +13038,7 @@ export default function App() {
                     void executeDiagnosis(structuredPrompt, version);
                   }}
                   onSendToSandbox={(scriptText) => {
-                    window.dispatchEvent(new CustomEvent('uwes-set-sandbox-script', { detail: { script: scriptText } }));
-                    setActiveTab('powershell-sandbox');
+                    sendScriptToSandbox(scriptText, true);
                   }}
                 />
               </div>
@@ -13062,10 +13214,38 @@ export default function App() {
                   {/* Diagnosis Card */}
                   <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                      <h2 className="text-lg font-semibold flex items-center gap-2 text-slate-900 dark:text-slate-100">
-                        <AlertCircle className="w-5 h-5 text-amber-500" />
-                        {language === 'en' ? 'Diagnosis' : '원인 진단'}
-                      </h2>
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h2 className="text-lg font-semibold flex items-center gap-2 text-slate-900 dark:text-slate-100">
+                            <AlertCircle className="w-5 h-5 text-amber-500" />
+                            <span>{language === 'en' ? 'Diagnosis' : '원인 진단'}</span>
+                          </h2>
+                          {result.code && (
+                            <span className="px-2 py-0.5 text-[11px] font-mono font-bold rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
+                              {result.code}
+                            </span>
+                          )}
+                          {(result.sourceLabel || result.modelUsed) && (
+                            <span className={`px-2 py-0.5 text-[11px] font-semibold rounded-md border ${
+                              result.isLocalFallback
+                                ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+                                : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                            }`}>
+                              {result.sourceLabel || result.modelUsed}
+                            </span>
+                          )}
+                        </div>
+                        {result.title && (
+                          <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                            {result.title}
+                          </p>
+                        )}
+                        {result.isLocalFallback && result.fallbackReason && (
+                          <p className="text-[11px] text-amber-700 dark:text-amber-400">
+                            {language === 'en' ? `AI fallback notice: ${result.fallbackReason}` : `AI 대기 안내: ${result.fallbackReason}`}
+                          </p>
+                        )}
+                      </div>
                       <button
                         onClick={handleGeneratePdfReport}
                         className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/80 transition-all font-semibold text-xs shadow-2xs active:scale-95 cursor-pointer"
@@ -13075,7 +13255,7 @@ export default function App() {
                         <span>{language === 'en' ? 'Export PDF Report' : 'PDF 리포트 출력'}</span>
                       </button>
                     </div>
-                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{result.diagnosis}</p>
+                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">{result.diagnosis}</p>
                   </div>
 
                   {/* Script Safety Warning banner */}
@@ -13095,16 +13275,16 @@ export default function App() {
 
                   {/* System Restore Point Pre-Execution Recommendation */}
                   {result.script && result.isScriptApplicable && (
-                    <div className="p-3.5 sm:p-4 rounded-2xl bg-indigo-950/40 border border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
                       <div className="flex items-center gap-3">
-                        <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-xl border border-indigo-500/30 shrink-0">
+                        <div className="p-2 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-200 dark:border-indigo-500/30 shrink-0">
                           <RotateCcw className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="text-xs font-bold text-indigo-200">
+                          <h4 className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
                             {language === 'en' ? 'Safety Precaution: Create a Restore Point' : '사전 안전 권장: 시스템 복원 지점 생성'}
                           </h4>
-                          <p className="text-[11px] text-indigo-300/80 mt-0.5 leading-relaxed">
+                          <p className="text-[11px] text-indigo-800/80 dark:text-indigo-300/80 mt-0.5 leading-relaxed">
                             {language === 'en' 
                               ? 'Take an instant system snapshot before executing any PowerShell script so you can rollback anytime.'
                               : '자동 복구 스크립트를 실행하기 전 즉시 복원 지점을 만들어 두면 문제 발생 시 100% 롤백할 수 있습니다.'}
@@ -13141,12 +13321,7 @@ export default function App() {
                         <div className="flex flex-wrap items-center gap-2">
                           <button
                             onClick={() => {
-                              const scriptToSend = effectiveWizardScript;
-                              const event = new CustomEvent('uwes-set-validator-script', {
-                                detail: { script: scriptToSend }
-                              });
-                              window.dispatchEvent(event);
-                              setActiveTab('threat-verifier');
+                              sendScriptToValidator(effectiveWizardScript, true);
                             }}
                             className="text-indigo-300 hover:text-white hover:bg-indigo-700/60 transition-colors flex items-center gap-1.5 text-xs font-medium bg-indigo-950/40 border border-indigo-900/50 px-2.5 py-1.5 rounded-md cursor-pointer"
                             title={language === 'ko' ? '이 해결 스크립트를 안심 검사소 가상 편집기로 즉시 보내 검증 및 롤백 스크립트를 컴파일합니다.' : 'Transmit this resolution script straight to the secure sandbox verifier code block.'}
@@ -13157,12 +13332,7 @@ export default function App() {
                           <button
                             disabled={executionLocked}
                             onClick={() => {
-                              const scriptToSend = effectiveWizardScript;
-                              const event = new CustomEvent('uwes-set-sandbox-script', {
-                                detail: { script: scriptToSend }
-                              });
-                              window.dispatchEvent(event);
-                              setActiveTab('powershell-sandbox');
+                              sendScriptToSandbox(effectiveWizardScript, true);
                             }}
                             className="text-cyan-300 hover:text-white hover:bg-cyan-700/60 transition-colors flex items-center gap-1.5 text-xs font-medium bg-cyan-950/40 border border-cyan-900/50 px-2.5 py-1.5 rounded-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                             title={language === 'ko' ? '이 해결 스크립트를 격리된 WebAssembly 가상 환경에서 모의 실행하고 시스템 상태 변화를 관찰합니다.' : 'Transmit this resolution script to the isolated WebAssembly sandbox to simulate execution.'}
@@ -13603,8 +13773,8 @@ export default function App() {
                             ? 'What should I do if the Windows error persists after applying the fix?'
                             : '해결법을 적용한 후에도 오류가 해결되지 않으면 어떻게 해야 하나요?',
                           answer: language === 'en'
-                            ? '1) Restart your computer to apply system service registry updates. 2) Use the AI Sentinel Diagnosis tab to describe additional symptoms and error codes for custom AI troubleshooting. 3) If needed, restore your system to a previous state using the created Restore Point.'
-                            : '1) 스크립트 실행 후 컴퓨터를 재부팅하여 변경된 시스템 서비스 및 레지스트리가 올바르게 적용되었는지 확인하세요. 2) 문제가 지속되면 [AI Sentinel 진단] 탭에서 구체적인 증상을 입력하여 2차 정밀 AI 진단을 받아보세요. 3) 필요시 [시스템 복원 지점]으로 안전하게 복구할 수 있습니다.'
+                            ? '1) Restart your computer to apply system service registry updates. 2) Use the AI Diagnostic tab (or Known Issues guide) to describe additional symptoms and error codes for tailored troubleshooting. 3) If needed, restore your system to a previous state using the created Restore Point.'
+                            : '1) 스크립트 실행 후 컴퓨터를 재부팅하여 변경된 시스템 서비스 및 레지스트리가 올바르게 적용되었는지 확인하세요. 2) 문제가 지속되면 [AI 오류 진단] 탭(또는 가이드북)에서 구체적인 증상을 입력하여 2차 정밀 진단을 받아보세요. 3) 필요시 [시스템 복원 지점]으로 안전하게 복구할 수 있습니다.'
                         },
                         {
                           id: 'faq-4',
@@ -14154,26 +14324,26 @@ export default function App() {
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleVote(issue.id, 'up'); }}
                                 className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center px-2.5 py-1.5 border rounded-lg text-xs font-semibold transition-all active:scale-95 ${
-                                  issue.upvotedBy?.includes(user?.uid || '')
+                                  issue.upvotedBy?.includes(clientVoterId)
                                     ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border-blue-200 dark:border-blue-800 shadow-xs'
                                     : 'text-slate-600 dark:text-slate-400 border-slate-200/70 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400'
                                 }`}
                                 title={language === 'en' ? 'Upvote' : '추천하기'}
                               >
-                                <ThumbsUp className={`w-3.5 h-3.5 ${issue.upvotedBy?.includes(user?.uid || '') ? 'fill-current' : ''}`} />
+                                <ThumbsUp className={`w-3.5 h-3.5 ${issue.upvotedBy?.includes(clientVoterId) ? 'fill-current' : ''}`} />
                                 <span className="ml-1 font-mono tabular-nums">{issue.upvotedBy?.length || 0}</span>
                               </button>
                               
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleVote(issue.id, 'down'); }}
                                 className={`min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center px-2.5 py-1.5 border rounded-lg text-xs font-semibold transition-all active:scale-95 ${
-                                  issue.downvotedBy?.includes(user?.uid || '')
+                                  issue.downvotedBy?.includes(clientVoterId)
                                     ? 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 border-rose-200 dark:border-rose-800 shadow-xs'
                                     : 'text-slate-600 dark:text-slate-400 border-slate-200/70 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-rose-600 dark:hover:text-rose-400'
                                 }`}
                                 title={language === 'en' ? 'Downvote' : '비추천하기'}
                               >
-                                <ThumbsDown className={`w-3.5 h-3.5 ${issue.downvotedBy?.includes(user?.uid || '') ? 'fill-current' : ''}`} />
+                                <ThumbsDown className={`w-3.5 h-3.5 ${issue.downvotedBy?.includes(clientVoterId) ? 'fill-current' : ''}`} />
                                 <span className="ml-1 font-mono tabular-nums">{issue.downvotedBy?.length || 0}</span>
                               </button>
 
@@ -14270,11 +14440,7 @@ export default function App() {
                                           onClick={() => {
                                             const scriptToSend = scriptSignedOverrides[issue.id] || ((issue.script && typeof issue.script === 'string' && issue.script.trim().length >= 15) ? issue.script : generateDefaultPowerShellScript(issue.code, issue.category, getLocalizedText(issue, 'title')));
                                             copyToClipboard(scriptToSend, issue.id);
-                                            const event = new CustomEvent('uwes-set-validator-script', {
-                                              detail: { script: scriptToSend }
-                                            });
-                                            window.dispatchEvent(event);
-                                            setActiveTab('threat-verifier');
+                                            sendScriptToValidator(scriptToSend, true);
                                           }}
                                           className="min-h-[44px] sm:min-h-0 text-indigo-300 hover:text-white hover:bg-indigo-700/60 transition-colors flex items-center gap-1.5 text-xs font-medium bg-indigo-950/40 border border-indigo-900/50 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md whitespace-nowrap"
                                           title={language === 'ko' ? '이 해결 스크립트를 안심 검사소 가상 편집기로 즉시 보내 검증 및 롤백 스크립트를 컴파일합니다.' : 'Transmit this resolution script straight to the secure sandbox verifier code block.'}
@@ -14285,11 +14451,7 @@ export default function App() {
                                         <button
                                           onClick={() => {
                                             const scriptToSend = scriptSignedOverrides[issue.id] || ((issue.script && typeof issue.script === 'string' && issue.script.trim().length >= 15) ? issue.script : generateDefaultPowerShellScript(issue.code, issue.category, getLocalizedText(issue, 'title')));
-                                            const event = new CustomEvent('uwes-set-sandbox-script', {
-                                              detail: { script: scriptToSend }
-                                            });
-                                            window.dispatchEvent(event);
-                                            setActiveTab('powershell-sandbox');
+                                            sendScriptToSandbox(scriptToSend, true);
                                           }}
                                           className="min-h-[44px] sm:min-h-0 text-cyan-300 hover:text-white hover:bg-cyan-700/60 transition-colors flex items-center gap-1.5 text-xs font-medium bg-cyan-950/40 border border-cyan-900/50 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-md whitespace-nowrap"
                                           title={language === 'ko' ? '이 해결 스크립트를 격리된 WebAssembly 가상 환경에서 모의 실행하고 시스템 상태 변화를 관찰합니다.' : 'Transmit this resolution script to the isolated WebAssembly sandbox to simulate execution.'}
@@ -14607,27 +14769,25 @@ export default function App() {
                 {language === 'en' ? 'Review your saved fixes and recent search history.' : '저장된 해결법과 최근 활동 내역을 확인하세요.'}
               </p>
 
-              {!user && (
-                <motion.div 
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  className="mt-4 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 rounded-xl flex items-center gap-3 shadow-sm"
-                >
-                  <Info className="w-5 h-5 text-amber-500 flex-shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-sm text-amber-700 dark:text-amber-400 font-medium leading-snug">
-                      {language === 'en' 
-                        ? 'Guest Mode: Your library is temporarily saved in this browser.' 
-                        : '게스트 모드: 현재 브라우저에 임시 저장 중입니다.'}
-                    </p>
-                    <p className="text-[11px] text-amber-600/80 dark:text-amber-500/80 mt-0.5">
-                      {language === 'en'
-                        ? 'Log in to sync your data and access it from any device.'
-                        : '로그인하면 모든 기기에서 동기화된 데이터를 확인할 수 있습니다.'}
-                    </p>
-                  </div>
-                </motion.div>
-              )}
+              <motion.div 
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="mt-4 p-4 bg-blue-50/80 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/50 rounded-xl flex items-center gap-3 shadow-sm"
+              >
+                <Info className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                <div className="flex-1">
+                  <p className="text-sm text-blue-800 dark:text-blue-300 font-medium leading-snug">
+                    {language === 'en' 
+                      ? 'Browser Local Storage Mode: Your bookmarks and recent history are automatically saved in this browser without any login.' 
+                      : '브라우저 로컬 보관함: 회원가입이나 로그인 없이도 북마크와 최근 활동 내역이 현재 브라우저에 안전하게 자동 저장됩니다.'}
+                  </p>
+                  <p className="text-[11px] text-blue-600/85 dark:text-blue-400/85 mt-0.5">
+                    {language === 'en'
+                      ? 'Use the JSON Export / Import controls below whenever you want to back up or move your library to another device.'
+                      : '다른 기기나 브라우저로 옮기려면 아래의 활동 내역 JSON 내보내기/불러오기 기능을 이용하세요.'}
+                  </p>
+                </div>
+              </motion.div>
             </div>
 
 
@@ -15014,9 +15174,11 @@ export default function App() {
 
                 <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg overflow-hidden relative">
                    <Sparkles className="absolute -right-4 -top-4 w-24 h-24 text-white/10 rotate-12" />
-                   <h4 className="font-bold relative z-10">{language === 'en' ? 'Sync Ready' : '계정 동기화 완료'}</h4>
+                   <h4 className="font-bold relative z-10">{language === 'en' ? 'Local Storage Ready' : '로컬 보관함 준비 완료'}</h4>
                    <p className="text-xs text-white/80 mt-2 relative z-10">
-                     {language === 'en' ? 'Your bookmarks and activity history are synced to your account.' : '계정에 로그인하여 북마크와 활동 내역을 안전하게 동기화했습니다.'}
+                     {language === 'en'
+                       ? 'Your bookmarks and activity history are saved safely in this browser. Export a JSON backup anytime to move across devices.'
+                       : '북마크와 활동 내역이 현재 브라우저에 안전하게 저장됩니다. JSON 백업으로 다른 기기에서도 복원할 수 있습니다.'}
                    </p>
                 </div>
               </div>
@@ -15044,6 +15206,53 @@ export default function App() {
 
         {/* ADMIN TAB */}
         {activeTab === 'admin' && (
+          !isAdmin ? (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="bg-white dark:bg-slate-900 rounded-2xl p-8 sm:p-10 border border-slate-200 dark:border-slate-800 text-center max-w-xl mx-auto my-8 space-y-5 shadow-sm"
+            >
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <Lock className="w-7 h-7" />
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
+                  {language === 'en' ? 'Administrator Authentication Required' : '관리자 인증이 필요합니다'}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {language === 'en'
+                    ? 'The Admin Operations Console is restricted to verified administrators. Please sign in with an admin account or security passkey.'
+                    : '통합 운영 콘솔, 백엔드 로그, GitOps 및 AI 키 관리는 관리자 인증 후에만 접근할 수 있습니다.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleLoginStatus('login')}
+                  className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>{language === 'en' ? 'Admin Email Sign In' : '관리자 이메일 로그인'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLoginStatus('admin')}
+                  className="px-4 py-2.5 bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs sm:text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Key className="w-4 h-4" />
+                  <span>{language === 'en' ? 'Passkey Auth' : '보안 패스키 인증'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('guidebook')}
+                  className="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+                >
+                  {language === 'en' ? 'Back to Guidebook' : '가이드북으로 돌아가기'}
+                </button>
+              </div>
+            </motion.div>
+          ) : (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -15163,7 +15372,7 @@ export default function App() {
                 >
                   <Database className="w-3.5 h-3.5" />
                   <span>
-                    {language === 'en' ? 'DB, Backup & Vault' : '이슈 DB · 백업 · 회원'}
+                    {language === 'en' ? 'DB, Backup & Admins' : '이슈 DB · 백업 · 관리자'}
                     {stagedIssues.length > 0 && (
                       <span className="ml-1 font-mono tabular-nums opacity-80">({stagedIssues.length})</span>
                     )}
@@ -15319,7 +15528,7 @@ export default function App() {
                                  {language === 'en' ? ' to get your free API key.' : '에서 무료 API 키를 발급받으세요.'}
                                </li>
                                <li>{language === 'en' ? 'Open Settings menu (Gear icon in top right of editor)' : '에디터 우측 상단의 Settings(톱니바퀴) 메뉴를 엽니다.'}</li>
-                               <li>{language === 'en' ? 'Go to "Secrets" tab and add "CUSTOM_API_KEY" with your key' : '"Secrets" 탭으로 이동하여 "CUSTOM_API_KEY"라는 이름으로 키를 등록합니다.'}</li>
+                               <li>{language === 'en' ? 'Go to "Secrets" tab and add "GEMINI_API_KEY" (or "CUSTOM_API_KEY") with your key' : '"Secrets" 탭으로 이동하여 "GEMINI_API_KEY"(또는 "CUSTOM_API_KEY")라는 이름으로 키를 등록합니다.'}</li>
                              </ol>
                              <p className="mt-2 text-[10px] italic">{language === 'en' ? '* AI Search uses "Google Search" tool which has stricter limits on shared keys.' : '* AI 검색 기능은 공유 키에서 제한이 엄격한 "Google 검색" 도구를 사용합니다.'}</p>
                            </div>
@@ -15683,6 +15892,515 @@ export default function App() {
                 </div>
               </div>
               </div>
+
+              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/50 rounded-xl p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-blue-100 dark:bg-blue-900/40 p-2 rounded-lg">
+                      <Wrench className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                          {language === 'en' ? 'Server Maintenance & Scheduler Settings' : '서버 유지보수 설정 (자동 스케줄러)'}
+                        </h3>
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight ${
+                          (isRunningMaintenance || maintenanceSchedulerStatus?.isMaintenanceRunning)
+                            ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
+                            : maintenanceSettings.maintenanceEnabled === false
+                              ? 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                              : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                        }`}>
+                          {(isRunningMaintenance || maintenanceSchedulerStatus?.isMaintenanceRunning)
+                            ? (language === 'en' ? 'Running Now' : '작업 실행 중')
+                            : maintenanceSettings.maintenanceEnabled === false
+                              ? (language === 'en' ? 'Scheduler Paused' : '스케줄 일시중지')
+                              : (language === 'en' ? 'Auto-Schedule Active' : '자동 스케줄 활성')}
+                        </span>
+                      </div>
+                      {maintenanceSchedulerStatus?.scheduleDescription && (
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+                          {maintenanceSchedulerStatus.scheduleDescription}
+                          {maintenanceSchedulerStatus.cronPattern ? ` · cron(${maintenanceSchedulerStatus.cronPattern})` : ''}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleRunMaintenanceNow}
+                      disabled={isRunningMaintenance || isSavingSettings}
+                      className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    >
+                      {isRunningMaintenance ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
+                      {language === 'en' ? (isRunningMaintenance ? 'Running...' : 'Run Maintenance Now') : (isRunningMaintenance ? '실행 중...' : '유지보수 즉시 실행')}
+                    </button>
+                    <button 
+                      type="button"
+                      onClick={handleSaveMaintenanceSettings}
+                      disabled={isSavingSettings || isRunningMaintenance}
+                      className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-2 shadow-sm cursor-pointer"
+                    >
+                      {isSavingSettings ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
+                      {language === 'en' ? 'Save Settings' : '설정 저장'}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Automated Maintenance Scheduler Controls */}
+                <div className="bg-white/90 dark:bg-slate-800/70 p-4 rounded-xl border border-blue-200/80 dark:border-blue-900/40 mb-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-100 dark:border-slate-700/60">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-indigo-500" />
+                      <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                        {language === 'en' ? 'Automated DB Cleanup & Link Check Schedule' : 'DB 정리 · 링크 검증 자동 스케줄 정책'}
+                      </span>
+                    </div>
+                    <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={maintenanceSettings.maintenanceEnabled !== false}
+                        onChange={(e) => setMaintenanceSettings(prev => ({ ...prev, maintenanceEnabled: e.target.checked }))}
+                        className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      />
+                      <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                        {language === 'en' ? 'Enable Automated Scheduler' : '자동 유지보수 스케줄러 활성화'}
+                      </span>
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        {language === 'en' ? 'Schedule Cadence' : '실행 주기 모드'}
+                      </label>
+                      <select
+                        value={maintenanceSettings.maintenanceScheduleMode || 'daily'}
+                        disabled={maintenanceSettings.maintenanceEnabled === false}
+                        onChange={(e) => setMaintenanceSettings(prev => ({
+                          ...prev,
+                          maintenanceScheduleMode: e.target.value as 'daily' | 'interval' | 'weekly'
+                        }))}
+                        className="w-full bg-slate-50 dark:bg-slate-900 disabled:opacity-50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-blue-500"
+                      >
+                        <option value="daily">{language === 'en' ? 'Daily (Once a day)' : '매일 1회 실행'}</option>
+                        <option value="interval">{language === 'en' ? 'Interval (Every N hours)' : '시간 간격 반복 (매 N시간)'}</option>
+                        <option value="weekly">{language === 'en' ? 'Weekly (Every Sunday)' : '매주 1회 실행 (일요일)'}</option>
+                      </select>
+                    </div>
+
+                    {maintenanceSettings.maintenanceScheduleMode === 'interval' ? (
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                          {language === 'en' ? 'Repeat Every (Hours)' : '반복 간격 (시간 단위)'}
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            min={1}
+                            max={168}
+                            disabled={maintenanceSettings.maintenanceEnabled === false}
+                            value={maintenanceSettings.maintenanceIntervalHours ?? 24}
+                            onChange={(e) => setMaintenanceSettings(prev => ({
+                              ...prev,
+                              maintenanceIntervalHours: Math.max(1, Math.min(168, parseInt(e.target.value, 10) || 24))
+                            }))}
+                            className="w-24 bg-slate-50 dark:bg-slate-900 disabled:opacity-50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500"
+                          />
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {language === 'en' ? 'hr(s) (1–168)' : '시간마다 (1~168)'}
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                          {language === 'en' ? 'Execution Hour (KST)' : '실행 시각 (한국시간 KST)'}
+                        </label>
+                        <select
+                          value={maintenanceSettings.maintenanceRunHour ?? 0}
+                          disabled={maintenanceSettings.maintenanceEnabled === false}
+                          onChange={(e) => setMaintenanceSettings(prev => ({
+                            ...prev,
+                            maintenanceRunHour: Math.max(0, Math.min(23, parseInt(e.target.value, 10) || 0))
+                          }))}
+                          className="w-full bg-slate-50 dark:bg-slate-900 disabled:opacity-50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                          {Array.from({ length: 24 }, (_, hr) => (
+                            <option key={hr} value={hr}>
+                              {`${String(hr).padStart(2, '0')}:00 KST`}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                        {language === 'en' ? 'Link Check Batch Size / Run' : '1회 순환 링크 검증 문서 상한'}
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          min={5}
+                          max={100}
+                          value={maintenanceSettings.linkVerifyBatchLimit ?? 30}
+                          onChange={(e) => setMaintenanceSettings(prev => ({
+                            ...prev,
+                            linkVerifyBatchLimit: Math.max(5, Math.min(100, parseInt(e.target.value, 10) || 30))
+                          }))}
+                          className="w-24 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {language === 'en' ? 'issues/run (5–100)' : '건/회 (오래된 순 순환)'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Cleanup Period */}
+                  <div className="bg-white dark:bg-slate-800/50 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Trash2 className="w-4 h-4 text-amber-500" />
+                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{language === 'en' ? 'Log Cleanup Period' : '로그 정리 기간 설정'}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <select 
+                        value={maintenanceSettings.cleanupMonths}
+                        onChange={(e) => setMaintenanceSettings(prev => ({ ...prev, cleanupMonths: parseInt(e.target.value) }))}
+                        className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 select-auto appearance-none"
+                      >
+                        <option value={1}>{language === 'en' ? '1 Month' : '1개월 (30일)'}</option>
+                        <option value={3}>{language === 'en' ? '3 Months' : '3개월 (90일)'}</option>
+                        <option value={6}>{language === 'en' ? '6 Months' : '6개월 (180일)'}</option>
+                        <option value={12}>{language === 'en' ? '12 Months' : '12개월 (365일)'}</option>
+                        <option value={0}>{language === 'en' ? 'Disable Cleanup' : '정리 사용 안함'}</option>
+                      </select>
+                      <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                        {language === 'en' ? (
+                          maintenanceSettings.cleanupMonths === 0 ? 'Log cleanup disabled (All logs kept)' :
+                          `Automatically discard logs older than ${maintenanceSettings.cleanupMonths} Month${maintenanceSettings.cleanupMonths > 1 ? 's' : ''}`
+                        ) : (
+                          maintenanceSettings.cleanupMonths === 0 ? '오래된 로그 자동 파기 중단 (모두 유지)' :
+                          `${maintenanceSettings.cleanupMonths}개월 (${maintenanceSettings.cleanupMonths * 30}일) 경과시 오래된 로그 자동 파기됨`
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Link Verification Period */}
+                  <div className="bg-white dark:bg-slate-800/50 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
+                    <div className="flex items-center gap-2 mb-3">
+                      <ExternalLink className="w-4 h-4 text-blue-500" />
+                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{language === 'en' ? 'Link Verification Frequency' : '링크 검증 주기 설정'}</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <select 
+                        value={maintenanceSettings.linkVerifyFrequencyDays}
+                        onChange={(e) => setMaintenanceSettings(prev => ({ ...prev, linkVerifyFrequencyDays: parseInt(e.target.value) }))}
+                        className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 select-auto appearance-none"
+                      >
+                        <option value={1}>{language === 'en' ? 'Daily' : '매일 1회'}</option>
+                        <option value={3}>{language === 'en' ? 'Every 3 Days' : '3일마다'}</option>
+                        <option value={7}>{language === 'en' ? 'Weekly' : '매주 1회 (7일)'}</option>
+                        <option value={30}>{language === 'en' ? 'Monthly' : '매월 1회 (30일)'}</option>
+                        <option value={0}>{language === 'en' ? 'Disable Check' : '검증 사용 안함'}</option>
+                      </select>
+                      <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                        {language === 'en' ? (
+                          maintenanceSettings.linkVerifyFrequencyDays === 0 ? 'Reference document link check disabled' :
+                          maintenanceSettings.linkVerifyFrequencyDays === 1 ? 'Check for broken URLs Daily' :
+                          maintenanceSettings.linkVerifyFrequencyDays === 7 ? 'Check for broken URLs Weekly (7 days)' :
+                          maintenanceSettings.linkVerifyFrequencyDays === 30 ? 'Check for broken URLs Monthly (30 days)' :
+                          `Check for broken URLs Every ${maintenanceSettings.linkVerifyFrequencyDays} Days`
+                        ) : (
+                          maintenanceSettings.linkVerifyFrequencyDays === 0 ? '참고 문서 유효성 체크 기능 비활성화' :
+                          maintenanceSettings.linkVerifyFrequencyDays === 1 ? '매일 1회 참고 문서 유효성 체크' :
+                          maintenanceSettings.linkVerifyFrequencyDays === 7 ? '매주 1회 (7일) 참고 문서 유효성 체크' :
+                          maintenanceSettings.linkVerifyFrequencyDays === 30 ? '매월 1회 (30일) 참고 문서 유효성 체크' :
+                          `${maintenanceSettings.linkVerifyFrequencyDays}일마다 참고 문서 유효성 체크`
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+                <div className="mt-4 px-3.5 py-2.5 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/40 rounded-xl flex items-center justify-between gap-2 text-xs text-indigo-800 dark:text-indigo-200">
+                  <span>
+                    {language === 'en'
+                      ? 'Scheduled AI issue collection (cron, batch size, model & category) has been unified under "GitHub Auto-Collection Options" above to eliminate duplicate schedulers.'
+                      : '※ 중복 스케줄러 방지를 위해 정기 AI 자동 수집 주기·수량·모델 설정은 상단 "깃허브 자동수집 옵션 설정"으로 일원화되었습니다. 이 영역은 로그 정리와 깨진 링크 검증만 전담합니다.'}
+                  </span>
+                </div>
+
+                {maintenanceSettings.lastMaintenanceResult && (
+                  <div className="mt-4 p-3.5 bg-white/80 dark:bg-slate-800/60 border border-blue-100 dark:border-blue-900/40 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div className="flex items-start sm:items-center gap-2">
+                      {(maintenanceSettings.lastMaintenanceResult.brokenLinksCount ?? 0) > 0
+                        ? <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5 sm:mt-0" />
+                        : <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5 sm:mt-0" />}
+                      <div>
+                        <span className="font-bold text-slate-700 dark:text-slate-200 mr-2">
+                          {language === 'en' ? 'Last Execution Result' : '최근 유지보수 실행 리포트'}
+                        </span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">
+                          {maintenanceSettings.lastMaintenanceResult.triggeredBy || 'scheduler'}
+                        </span>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                          {maintenanceSettings.lastMaintenanceResult.cleanup} · {maintenanceSettings.lastMaintenanceResult.linkCheck}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono shrink-0">
+                      {maintenanceSettings.lastMaintenanceResult.timestamp
+                        ? new Date(maintenanceSettings.lastMaintenanceResult.timestamp).toLocaleString()
+                        : ''}
+                      {typeof maintenanceSettings.lastMaintenanceResult.durationMs === 'number'
+                        ? ` (${maintenanceSettings.lastMaintenanceResult.durationMs}ms)`
+                        : ''}
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-4 pt-4 border-t border-blue-100 dark:border-blue-900/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-1.5">
+                    <RefreshCw className={`w-3.5 h-3.5 text-blue-500 ${isRunningMaintenance ? 'animate-spin' : ''}`} />
+                    <span>
+                      {language === 'en' ? 'Next scheduled maintenance:' : '다음 자동 유지보수 예정:'} {' '}
+                      <span className="text-blue-600 dark:text-blue-400 font-bold">
+                        {maintenanceSettings.maintenanceEnabled === false
+                          ? (language === 'en' ? 'Paused by admin' : '관리자에 의해 중지됨')
+                          : maintenanceSchedulerStatus?.nextMaintenanceAt
+                            ? new Date(maintenanceSchedulerStatus.nextMaintenanceAt).toLocaleString()
+                            : (maintenanceSettings.lastMaintenanceAt
+                              ? new Date(new Date(maintenanceSettings.lastMaintenanceAt).getTime() + 24 * 60 * 60 * 1000).toLocaleString()
+                              : (language === 'en' ? 'At Midnight (KST)' : '매일 00:00 (KST)'))}
+                      </span>
+                    </span>
+                  </div>
+                  <span className="font-medium text-slate-500 dark:text-slate-400">
+                    {language === 'en' ? '* Saved to data/maintenance_config.json & system_config.json' : '* 저장 시 data/maintenance_config.json 및 system_config.json에 반영되며 서버 크론이 즉시 재구성됩니다.'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Broken Reference Link Detection & Official Microsoft URL Repair Workbench */}
+              <LinkRepairWorkbench
+                language={language}
+                getAuthHeaders={getAuthHeaders}
+                onLinksRepaired={() => { void fetchIssues(false, true); }}
+              />
+
+              {/* INTEGRATED SYSTEM LOG FILES AUDIT & MANAGEMENT CENTER */}
+              <div id="log-files-management-center" className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 mb-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-cyan-100 dark:bg-cyan-950/50 p-2.5 rounded-xl text-cyan-600 dark:text-cyan-400">
+                      <Archive className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                          {language === 'en' ? 'Integrated Log Files Management & Audit Center' : '통합 시스템 로그 파일 점검 및 관리 센터'}
+                        </h3>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
+                          6 COLLECTIONS
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500 max-w-2xl mt-0.5">
+                        {language === 'en'
+                          ? 'Audit file sizes, record counts, and timestamps across all 6 log types. Perform one-click ZIP exports and retention-based auto-pruning.'
+                          : '관리자, 검색, 피드백, 앱 에러, 백엔드 크론, 방문자 등 시스템 6개 분야별 로그 데이터 크기 및 최신 기록을 실시간 점검하고 일괄 ZIP 백업과 자동 정돈을 수행합니다.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <button
+                      onClick={fetchLogSummary}
+                      disabled={isFetchingLogSummary}
+                      className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      title="로그 파일 상태 실시간 새로고침"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${isFetchingLogSummary ? 'animate-spin text-cyan-600' : ''}`} />
+                      <span>{language === 'en' ? 'Refresh' : '상태 새로고침'}</span>
+                    </button>
+
+                    <button
+                      onClick={handleExportAllLogsZip}
+                      disabled={isExportingAllLogsZip}
+                      className="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                      title="6개 로그 파일 전체를 하나의 ZIP 패키지로 백업다운로드합니다"
+                    >
+                      {isExportingAllLogsZip ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                      <span>{language === 'en' ? 'Export All Logs ZIP' : '전체 로그 ZIP 일괄 백업'}</span>
+                    </button>
+
+                    <button
+                      onClick={handleCompress30dLogsAndPrune}
+                      disabled={isArchiving30dLogs}
+                      className="px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-600 hover:to-indigo-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                      title="30일 이상 경과된 오래된 로그만 삭제 전 브라우저 IndexedDB에 고압축 ZIP 바이너리로 은닉 보관합니다"
+                    >
+                      {isArchiving30dLogs ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                      <span>{language === 'en' ? 'Compress >30d Logs' : '30일 경과 로그 은닉 압축'}</span>
+                    </button>
+
+                    <button
+                      onClick={() => setShowHiddenArchiveModal(true)}
+                      className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer relative"
+                      title="브라우저 IndexedDB에 은닉 저장된 ZIP 압축 아카이브 보관함을 열어 다운로드 및 관리합니다"
+                    >
+                      <Archive className="w-3.5 h-3.5" />
+                      <span>{language === 'en' ? 'Hidden ZIP Vault' : '은닉 ZIP 보관함'}</span>
+                      {hiddenArchiveCount > 0 && (
+                        <span className="px-1.5 py-0.5 rounded-full text-[9px] bg-white text-indigo-700 font-extrabold ml-0.5">
+                          {hiddenArchiveCount}
+                        </span>
+                      )}
+                    </button>
+
+                    <button
+                      onClick={handleAutoPruneLogs}
+                      disabled={isAutoPruningLogs}
+                      className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                      title="유지보수 설정에 지정된 기간 경과 로그를 자동 파기 정돈합니다"
+                    >
+                      {isAutoPruningLogs ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+                      <span>{language === 'en' ? 'Auto-Prune Logs' : '보관 기간 경과 로그 자동 정돈'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Overall Summary Bar */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Log Collections' : '등록된 로그 유형'}</p>
+                    <p className="text-lg font-bold text-slate-800 dark:text-slate-100 mt-0.5">6개 <span className="text-xs font-normal text-slate-400">(전체 연동중)</span></p>
+                  </div>
+                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Total Log Records' : '총 누적 로그 수'}</p>
+                    <p className="text-lg font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">{logSummaryData?.totalCount ?? 0} <span className="text-xs font-normal text-slate-400">건</span></p>
+                  </div>
+                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Disk Storage Usage' : '로그 파일 디스크 용량'}</p>
+                    <p className="text-lg font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">{logSummaryData?.totalSizeFormatted ?? '0 KB'}</p>
+                  </div>
+                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Retention Policy' : '로그 보관 기간 방침'}</p>
+                    <p className="text-sm font-bold text-amber-600 dark:text-amber-400 mt-1">
+                      {maintenanceSettings.cleanupMonths === 0 ? '영구 보관 (정리 사용 안함)' : `${maintenanceSettings.cleanupMonths}개월 (${maintenanceSettings.cleanupMonths * 30}일) 후 자동 정돈`}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Grid of 6 Log Types Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {(logSummaryData?.summary || [
+                    { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', icon: 'Users', color: 'cyan', collectionName: 'logs_visitor', count: visitorLogs.length, sizeFormatted: 'Calculated' },
+                    { type: 'search', labelKo: '사용자 검색 로그', icon: 'Search', color: 'blue', collectionName: 'logs_search', count: searchLogs.length, sizeFormatted: 'Calculated' },
+                    { type: 'feedback', labelKo: '사용자 피드백 로그', icon: 'ThumbsUp', color: 'emerald', collectionName: 'logs_feedback', count: feedbackLogs.length, sizeFormatted: 'Calculated' },
+                    { type: 'admin', labelKo: '관리자 활동 로그', icon: 'ShieldCheck', color: 'purple', collectionName: 'logs_admin', count: adminLogs.length, sizeFormatted: 'Calculated' },
+                    { type: 'error', labelKo: '앱 시스템 에러 로그', icon: 'AlertTriangle', color: 'rose', collectionName: 'logs_error', count: appErrorLogs.length, sizeFormatted: 'Calculated' },
+                    { type: 'backend', labelKo: '백엔드 엔진 로그', icon: 'Database', color: 'indigo', collectionName: 'logs_backend', count: backendLogs.length, sizeFormatted: 'Calculated' }
+                  ]).map((item: any) => {
+                    const isVisitor = item.type === 'visitor';
+                    const isSearch = item.type === 'search';
+                    const isFeedback = item.type === 'feedback';
+                    const isAdminLog = item.type === 'admin';
+                    const isError = item.type === 'error';
+                    const isBackend = item.type === 'backend';
+
+                    const openModal = () => {
+                      if (isVisitor) fetchVisitorLogs();
+                      else if (isSearch) fetchSearchLogs(0, true);
+                      else if (isFeedback) fetchFeedbackLogs(0, true);
+                      else if (isAdminLog) fetchAdminLogs(0, true);
+                      else if (isError) fetchAppErrorLogs(0, true);
+                      else if (isBackend) fetchBackendLogs(true);
+                    };
+
+                    const clearLog = () => {
+                      if (isVisitor) clearVisitorLogs();
+                      else if (isSearch) clearSearchLogs();
+                      else if (isFeedback) clearFeedbackLogs();
+                      else if (isAdminLog) clearAdminLogs();
+                      else if (isError) clearAppErrorLogs();
+                      else if (isBackend) clearBackendLogs();
+                    };
+
+                    return (
+                      <div key={item.type} className="p-4 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between space-y-3">
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <div className="flex items-center gap-2">
+                              {isVisitor && <Users className="w-5 h-5 text-cyan-500" />}
+                              {isSearch && <Search className="w-5 h-5 text-blue-500" />}
+                              {isFeedback && <ThumbsUp className="w-5 h-5 text-emerald-500" />}
+                              {isAdminLog && <ShieldCheck className="w-5 h-5 text-purple-500" />}
+                              {isError && <AlertTriangle className="w-5 h-5 text-rose-500" />}
+                              {isBackend && <Database className="w-5 h-5 text-indigo-500" />}
+                              <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">{item.labelKo}</span>
+                              {isVisitor && visitorStats.activeNowCount > 0 && (
+                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                  {visitorStats.activeNowCount} {language === 'en' ? 'Online' : '접속'}
+                                </span>
+                              )}
+                            </div>
+                            <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono text-[10px] font-bold">
+                              {item.sizeFormatted || '0 KB'}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                            <div className="flex justify-between font-mono">
+                              <span>파일/컬렉션명:</span>
+                              <span className="font-bold text-slate-700 dark:text-slate-300">{item.collectionName || `logs_${item.type}`}</span>
+                            </div>
+                            <div className="flex justify-between font-mono">
+                              <span>기록 수:</span>
+                              <span className="font-bold text-cyan-600 dark:text-cyan-400">{item.count ?? 0}건</span>
+                            </div>
+                            {isVisitor && visitorStats.todayVisitors > 0 && (
+                              <div className="flex justify-between font-mono text-[11px]">
+                                <span>오늘 / 누적 방문:</span>
+                                <span className="font-bold text-slate-700 dark:text-slate-300">{visitorStats.todayVisitors} / {visitorStats.totalVisitors}명</span>
+                              </div>
+                            )}
+                            {item.latestLogAt && (
+                              <div className="text-[10px] text-slate-400 truncate pt-1">
+                                최근 기록: {new Date(item.latestLogAt).toLocaleString()}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
+                          <button
+                            onClick={openModal}
+                            className="flex-1 py-1.5 px-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>상세조회</span>
+                          </button>
+                          <button
+                            onClick={clearLog}
+                            className="py-1.5 px-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                            title="이 로그 파일 초기화"
+                          >
+                            <Trash2 className="w-3.5 h-3.5 text-rose-500" />
+                            <span>비우기</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
               </>
             )}
 
@@ -15823,7 +16541,7 @@ export default function App() {
                     <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                       <div className="text-[10px] text-slate-400 uppercase font-semibold">데이터 용량</div>
                       <div className="text-sm font-bold text-purple-300 tabular-nums">
-                        ~{((JSON.stringify(fullIssuesPool.length > 0 ? fullIssuesPool : (dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES)).length) / 1024).toFixed(1)} KB
+                        ~{issuesDatasetSizeKb} KB
                       </div>
                     </div>
                     <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
@@ -16830,7 +17548,7 @@ export default function App() {
                       className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {isRotatingModels ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
-                      <span>{language === 'en' ? 'Collect & Rotate Now' : '무키 수집·벤치마크 교체'}</span>
+                      <span>{language === 'en' ? 'Discover & Auto-Swap Keyless' : '신규 무키 탐색·자동교체'}</span>
                     </button>
                     <button
                       type="button"
@@ -16890,17 +17608,24 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          {language === 'en' ? 'Server Free & Keyless Pool' : '서버 무료 · 키리스 프로바이더'}
-                        </div>
-                        <div className="mt-1.5 font-mono text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-                          {configuredCount} / {Object.keys(resilienceStatus?.readiness || {}).length || 13} Ready
-                        </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums truncate">
-                          {`키리스 ${reg?.keylessFallbackEnabled !== false ? 'ON (Poll·OVH·Duck)' : 'OFF'} · 커스텀 ${(reg?.customKeylessEndpoints || []).filter((e) => e.enabled).length}종`}
-                        </div>
-                      </div>
+                      {(() => {
+                        const eps = reg?.customKeylessEndpoints || [];
+                        const autoActiveCount = eps.filter((e) => e.enabled && (e.origin === 'auto-catalog' || e.origin === 'auto-web-search')).length;
+                        const manualActiveCount = eps.filter((e) => e.enabled && (!e.origin || e.origin === 'manual')).length;
+                        return (
+                          <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                              {language === 'en' ? 'Server Free & Keyless Pool' : '서버 무료 · 키리스 프로바이더'}
+                            </div>
+                            <div className="mt-1.5 font-mono text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                              {configuredCount} / {Object.keys(resilienceStatus?.readiness || {}).length || 13} Ready
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums truncate">
+                              {`내장 ${reg?.keylessFallbackEnabled !== false ? 'ON' : 'OFF'} · 자동발굴 ${autoActiveCount}종 · 수동 ${manualActiveCount}종`}
+                            </div>
+                          </div>
+                        );
+                      })()}
 
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
                         <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -17021,7 +17746,7 @@ export default function App() {
 
                     <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-200 dark:divide-slate-800">
                       {(resilienceStatus?.registry.geminiModels || []).map((m, idx) => {
-                        const breaker = resilienceStatus?.registry.circuitBreakers?.[m.id];
+                        const breaker = resilienceStatus?.registry.circuitBreakers?.[m.id] || resilienceStatus?.registry.circuitBreakers?.[`gemini:${m.id}`];
                         return (
                           <div key={m.id} className="p-3.5 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="flex items-start gap-3 min-w-0">
@@ -17035,7 +17760,7 @@ export default function App() {
                                   </span>
                                   {breaker && (
                                     <span className="text-[11px] font-mono font-semibold text-amber-700 dark:text-amber-300">
-                                      [404 격리됨]
+                                      [HTTP {breaker.statusCode} 격리됨]
                                     </span>
                                   )}
                                 </div>
@@ -17099,7 +17824,7 @@ export default function App() {
                         <div className="flex items-center gap-2">
                           <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                           <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
-                            {language === 'en' ? 'Active 404 Circuit Breaker Quarantines' : '404 모델 종료 감지 서킷 브레이커 격리 현황'}
+                            {language === 'en' ? 'Active Circuit Breaker Quarantines' : '404 · 장애 모델 서킷 브레이커 격리 현황'}
                           </h4>
                         </div>
                         {resilienceStatus && Object.keys(resilienceStatus.registry.circuitBreakers || {}).length > 0 && (
@@ -17118,7 +17843,7 @@ export default function App() {
                       {!resilienceStatus || Object.keys(resilienceStatus.registry.circuitBreakers || {}).length === 0 ? (
                         <div className="text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-2 py-1">
                           <ShieldCheck className="w-4 h-4 shrink-0" />
-                          <span>현재 404/지원 중단으로 격리된 모델이 없습니다. 모든 활성 후보 모델이 정상 상태입니다.</span>
+                          <span>현재 404·장애로 격리된 모델이 없습니다. 모든 활성 후보 모델이 정상 상태입니다.</span>
                         </div>
                       ) : (
                         <div className="divide-y divide-slate-200 dark:divide-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900">
@@ -17161,6 +17886,7 @@ export default function App() {
                           {[
                             { id: 'all' as const, label: '전체' },
                             { id: 'keyless' as const, label: '무키(Keyless)' },
+                            { id: 'auto' as const, label: '자동발굴' },
                             { id: 'verified' as const, label: '검증 통과' },
                             { id: 'quarantined' as const, label: '격리됨' }
                           ].map((f) => (
@@ -17168,7 +17894,7 @@ export default function App() {
                               key={f.id}
                               type="button"
                               onClick={() => setBenchmarkFilter(f.id)}
-                              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer ${
+                              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
                                 benchmarkFilter === f.id
                                   ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
                                   : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -17180,11 +17906,35 @@ export default function App() {
                         </div>
                       </div>
 
+                      {resilienceStatus?.registry.keylessDiscoverySummary?.lastRunAt && (() => {
+                        const kds = resilienceStatus.registry.keylessDiscoverySummary!;
+                        return (
+                          <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                            <div>
+                              <span className="font-bold text-slate-800 dark:text-slate-100">자동발굴·보안검증</span>
+                              <span> · 카탈로그 후보 {kds.catalogCandidatesFound}</span>
+                              <span> · 웹검색 {kds.webSearchCandidatesFound}</span>
+                              <span className="text-emerald-600 dark:text-emerald-400 font-semibold"> · 자동활성 {kds.autoActivatedCount}</span>
+                              <span className="text-amber-600 dark:text-amber-400"> · 보안·품질 차단 {kds.securityRejectedCount}</span>
+                              <span> · 격리 {kds.quarantinedCount}</span>
+                            </div>
+                            <div className="text-slate-400 dark:text-slate-500">
+                              {formatKSTDateTime(kds.lastRunAt)}
+                            </div>
+                          </div>
+                        );
+                      })()}
+
                       {(() => {
                         const rawRecords = Object.values(resilienceStatus?.registry.modelBenchmarks || {}) as ResilienceBenchmarkRecord[];
+                        const customEps = (resilienceStatus?.registry.customKeylessEndpoints || []) as ResilienceCustomKeylessEndpoint[];
+                        const customEpById = new Map<string, ResilienceCustomKeylessEndpoint>(customEps.map((ep) => [ep.id, ep]));
                         const filteredRecords = rawRecords
                           .filter((r) => {
+                            const matchedEp = r.provider.startsWith('custom:') ? customEpById.get(r.provider.slice('custom:'.length)) : undefined;
+                            const isAuto = Boolean(matchedEp && (matchedEp.origin === 'auto-catalog' || matchedEp.origin === 'auto-web-search'));
                             if (benchmarkFilter === 'keyless') return r.isKeyless;
+                            if (benchmarkFilter === 'auto') return isAuto;
                             if (benchmarkFilter === 'verified') return r.status === 'verified';
                             if (benchmarkFilter === 'quarantined') return r.status === 'quarantined';
                             return true;
@@ -17195,7 +17945,7 @@ export default function App() {
                           return (
                             <div className="p-6 text-center space-y-2">
                               <p className="text-xs text-slate-500 dark:text-slate-400">
-                                아직 벤치마크 이력이 없거나 선택한 필터 조건과 일치하는 모델이 없습니다. 상단 <span className="font-semibold text-indigo-600 dark:text-indigo-400">[무키 수집·벤치마크 교체]</span> 버튼을 실행하세요.
+                                아직 벤치마크 이력이 없거나 선택한 필터 조건과 일치하는 모델이 없습니다. 상단 <span className="font-semibold text-indigo-600 dark:text-indigo-400">[신규 무키 탐색·자동교체]</span> 버튼을 실행하세요.
                               </p>
                             </div>
                           );
@@ -17219,12 +17969,21 @@ export default function App() {
                                 {filteredRecords.map((rec) => {
                                   const isPrimary = resilienceStatus?.registry.activePrimaryModel === rec.modelId && resilienceStatus?.registry.activePrimaryProvider === rec.provider;
                                   const isCustom = rec.provider.startsWith('custom:');
+                                  const matchedEp = isCustom ? customEpById.get(rec.provider.slice('custom:'.length)) : undefined;
+                                  const originLabel = matchedEp
+                                    ? (matchedEp.origin === 'auto-web-search'
+                                        ? '웹검색 자동발굴'
+                                        : matchedEp.origin === 'auto-catalog'
+                                          ? '카탈로그 자동발굴'
+                                          : '수동등록')
+                                    : null;
                                   return (
                                     <tr key={rec.key} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
                                       <td className="py-2.5 px-4 font-mono">
                                         <div className="font-semibold text-slate-900 dark:text-slate-100">
-                                          {rec.provider} · {rec.modelId}
+                                          {matchedEp ? `${matchedEp.name}` : rec.provider} · {rec.modelId}
                                           {isPrimary && <span className="ml-1.5 text-[10px] font-sans text-indigo-600 dark:text-indigo-400">· PRIMARY</span>}
+                                          {originLabel && <span className="ml-1.5 text-[10px] font-sans font-normal text-slate-500 dark:text-slate-400">· {originLabel}</span>}
                                         </div>
                                         {rec.lastError && (
                                           <div className="text-[10px] font-sans text-rose-600 dark:text-rose-400 truncate max-w-xs">
@@ -17258,7 +18017,7 @@ export default function App() {
                                         </span>
                                       </td>
                                       <td className="py-2.5 px-4 text-right whitespace-nowrap">
-                                        {!isCustom && !isPrimary && (
+                                        {!isPrimary && (
                                           <button
                                             type="button"
                                             disabled={Boolean(promotingModelKey) || IS_GITHUB_PAGES}
@@ -17372,7 +18131,8 @@ export default function App() {
                     {(() => {
                       const keylessEnabled = resilienceStatus.registry.keylessFallbackEnabled !== false;
                       const autoRotateOn = resilienceStatus.registry.autoRotateEnabled !== false;
-                      const keylessCount = resilienceStatus.registry.telemetry?.keylessRequests ?? ((resilienceStatus.registry.telemetry?.perProviderUsage?.pollinations || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.ovh || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.duckai || 0));
+                      const keylessCount = resilienceStatus.registry.telemetry?.keylessRequests ?? ((resilienceStatus.registry.telemetry?.perProviderUsage?.pollinations || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.ovh || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.duckai || 0) + (resilienceStatus.registry.telemetry?.perProviderUsage?.custom || 0));
+                      const customKeylessCalls = resilienceStatus.registry.telemetry?.perProviderUsage?.custom || 0;
                       return (
                         <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                           <div className="space-y-1 min-w-0">
@@ -17390,10 +18150,10 @@ export default function App() {
                               </span>
                             </div>
                             <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                              백엔드 스케줄러(매 6시간)와 GitHub Actions가 Pollinations · OVHcloud · Duck.ai 및 커스텀 엔드포인트를 자동 수집·벤치마크해 상위 모델을 승격하고 장애 모델을 격리합니다. 전송 전 API 키 문자열은 자동 마스킹됩니다.
+                              백엔드 스케줄러(매 6시간)와 GitHub Actions가 공개 무키 AI 디렉터리 및 웹 검색(Grounding)으로 신규 무료 게이트웨이를 탐색하고 보안(공인 HTTPS·비HTML)·한국어 JSON 검증을 통과한 모델만 통합 랭킹 풀에 자동 승격하며, 장애 모델은 즉시 격리합니다. 전송 전 API 키 문자열은 자동 마스킹됩니다.
                             </p>
                             <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-                              Endpoints: Pollinations + OVH Kepler + Duck.ai + Custom HTTPS · Keyless Calls: {keylessCount}
+                              Endpoints: Pollinations (text + gen) + OVH Kepler + LLM7 + Auto Web/Catalog + Custom HTTPS · Keyless Calls: {keylessCount} (Custom/Auto: {customKeylessCalls})
                             </div>
                           </div>
 
@@ -17431,16 +18191,24 @@ export default function App() {
                       );
                     })()}
 
-                    {/* Custom Public HTTPS Keyless OpenAI-Compatible Endpoints Manager */}
+                    {/* Auto-Discovered & Custom Public HTTPS Keyless OpenAI-Compatible Endpoints Manager */}
                     <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                           <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                            사용자 추가 공개 키리스 OpenAI 호환 엔드포인트 (공인 HTTPS 전용 · SSRF 차단)
+                            자동발굴·수동 공개 키리스 OpenAI 호환 게이트웨이 (공인 HTTPS · SSRF·HTML 차단)
                           </h4>
                           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            무키 OpenAI 호환 엔드포인트(<code className="font-mono">/v1/chat/completions</code>)를 추가하면 6시간 자동 탐색·벤치마크·교체 대상에 함께 포함됩니다.
+                            공개 카탈로그·웹 검색으로 자동 편입되었거나 운영자가 추가한 무키 엔드포인트(<code className="font-mono">/v1/chat/completions</code>)를 통합 점수 순으로 라우팅합니다.
                           </p>
+                        </div>
+                        <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
+                          {(() => {
+                            const eps = resilienceStatus.registry.customKeylessEndpoints || [];
+                            const autoN = eps.filter((e) => e.origin === 'auto-catalog' || e.origin === 'auto-web-search').length;
+                            const manualN = eps.length - autoN;
+                            return `자동발굴 ${autoN}종 · 수동 ${manualN}종`;
+                          })()}
                         </div>
                       </div>
 
@@ -17499,16 +18267,26 @@ export default function App() {
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                   <span className="font-bold text-slate-900 dark:text-slate-100">{ep.name}</span>
                                   <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">· {ep.defaultModel}</span>
+                                  <span className={`text-[11px] font-medium ${ep.origin === 'auto-web-search' ? 'text-indigo-600 dark:text-indigo-400' : ep.origin === 'auto-catalog' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
+                                    · {ep.origin === 'auto-web-search' ? '웹검색 자동발굴' : ep.origin === 'auto-catalog' ? '카탈로그 자동발굴' : '수동등록'}
+                                  </span>
                                   {typeof ep.lastScore === 'number' && (
                                     <span className="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 tabular-nums">
                                       · {ep.lastScore}/100 ({ep.lastLatencyMs || 0}ms)
+                                    </span>
+                                  )}
+                                  {Number(ep.consecutiveFailures || 0) > 0 && (
+                                    <span className="font-mono text-[11px] text-amber-600 dark:text-amber-400 tabular-nums">
+                                      · 연속실패 {ep.consecutiveFailures}회
                                     </span>
                                   )}
                                   {ep.lastError && (
                                     <span className="text-[11px] text-rose-600 dark:text-rose-400">· {ep.lastError}</span>
                                   )}
                                 </div>
-                                <div className="font-mono text-[11px] text-slate-400 dark:text-slate-500 truncate">{ep.baseUrl}</div>
+                                <div className="font-mono text-[11px] text-slate-400 dark:text-slate-500 truncate">
+                                  {ep.baseUrl}{ep.discoverySource ? ` · ${ep.discoverySource}` : ''}
+                                </div>
                               </div>
                               <div className="flex items-center gap-1.5 shrink-0">
                                 <button
@@ -18275,11 +19053,25 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="flex justify-end pt-2 border-t border-slate-200/50 dark:border-slate-700/50">
+                  <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-200/50 dark:border-slate-700/50">
                     <button
+                      type="button"
+                      onClick={handleTestAlert}
+                      disabled={isTestingAlert || isSavingSettings}
+                      className="px-4 py-2.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 disabled:opacity-50 text-slate-700 dark:text-slate-200 font-bold rounded-lg text-xs transition-colors flex items-center gap-2 cursor-pointer"
+                    >
+                      {isTestingAlert ? (
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin text-rose-500" />
+                      ) : (
+                        <Zap className="w-3.5 h-3.5 text-amber-500" />
+                      )}
+                      {language === 'en' ? 'Send Test Alert' : '경고 메일 테스트 발송'}
+                    </button>
+                    <button
+                      type="button"
                       onClick={handleSaveMaintenanceSettings}
                       disabled={isSavingSettings}
-                      className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 disabled:bg-slate-400 text-white font-bold rounded-lg shadow-lg shadow-rose-600/15 text-xs transition-colors flex items-center gap-2"
+                      className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 disabled:bg-slate-400 text-white font-bold rounded-lg shadow-lg shadow-rose-600/15 text-xs transition-colors flex items-center gap-2 cursor-pointer"
                     >
                       {isSavingSettings ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -18289,6 +19081,39 @@ export default function App() {
                       {language === 'en' ? 'Save Alarm Policies' : '장애 통지 설정 저장 및 활성화'}
                     </button>
                   </div>
+
+                  {testAlertResult && (
+                    <div
+                      className={`p-3 rounded-lg border text-xs flex items-start gap-2 ${
+                        testAlertResult.success
+                          ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
+                          : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
+                      }`}
+                    >
+                      {testAlertResult.success ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                      ) : (
+                        <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                      )}
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="font-bold">
+                          {testAlertResult.success
+                            ? (language === 'en' ? 'Test Alert Dispatched' : '테스트 경고 메일 발송 완료')
+                            : (language === 'en' ? 'Test Alert Failed' : '테스트 경고 메일 발송 실패')}
+                          {testAlertResult.recipient ? ` (${testAlertResult.recipient})` : ''}
+                        </div>
+                        <p className="text-[11px] opacity-90 break-words">
+                          {testAlertResult.info ||
+                            testAlertResult.error ||
+                            (testAlertResult.reason === 'disabled'
+                              ? (language === 'en'
+                                  ? 'Email alerts are currently disabled in alarm policies.'
+                                  : '현재 알림 연동 설정이 비활성화되어 있어 발송이 보류되었습니다.')
+                              : '')}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Module 2.5: Real SMTP Gateway Delivery Configuration Menu */}
@@ -18483,519 +19308,6 @@ export default function App() {
                       </button>
                     </div>
                   </div>
-                </div>
-              </div>
-              </>
-            )}
-
-            {adminConsoleView === 'monitoring' && (
-              <>
-              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/50 rounded-xl p-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-blue-100 dark:bg-blue-900/40 p-2 rounded-lg">
-                      <Wrench className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-semibold text-slate-900 dark:text-slate-100">
-                          {language === 'en' ? 'Server Maintenance & Scheduler Settings' : '서버 유지보수 설정 (자동 스케줄러)'}
-                        </h3>
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold tracking-tight ${
-                          (isRunningMaintenance || maintenanceSchedulerStatus?.isMaintenanceRunning)
-                            ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
-                            : maintenanceSettings.maintenanceEnabled === false
-                              ? 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                              : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                        }`}>
-                          {(isRunningMaintenance || maintenanceSchedulerStatus?.isMaintenanceRunning)
-                            ? (language === 'en' ? 'Running Now' : '작업 실행 중')
-                            : maintenanceSettings.maintenanceEnabled === false
-                              ? (language === 'en' ? 'Scheduler Paused' : '스케줄 일시중지')
-                              : (language === 'en' ? 'Auto-Schedule Active' : '자동 스케줄 활성')}
-                        </span>
-                      </div>
-                      {maintenanceSchedulerStatus?.scheduleDescription && (
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
-                          {maintenanceSchedulerStatus.scheduleDescription}
-                          {maintenanceSchedulerStatus.cronPattern ? ` · cron(${maintenanceSchedulerStatus.cronPattern})` : ''}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleRunMaintenanceNow}
-                      disabled={isRunningMaintenance || isSavingSettings}
-                      className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
-                    >
-                      {isRunningMaintenance ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
-                      {language === 'en' ? (isRunningMaintenance ? 'Running...' : 'Run Maintenance Now') : (isRunningMaintenance ? '실행 중...' : '유지보수 즉시 실행')}
-                    </button>
-                    <button 
-                      type="button"
-                      onClick={handleSaveMaintenanceSettings}
-                      disabled={isSavingSettings || isRunningMaintenance}
-                      className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-2 shadow-sm cursor-pointer"
-                    >
-                      {isSavingSettings ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
-                      {language === 'en' ? 'Save Settings' : '설정 저장'}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Automated Maintenance Scheduler Controls */}
-                <div className="bg-white/90 dark:bg-slate-800/70 p-4 rounded-xl border border-blue-200/80 dark:border-blue-900/40 mb-5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-100 dark:border-slate-700/60">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-indigo-500" />
-                      <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                        {language === 'en' ? 'Automated DB Cleanup & Link Check Schedule' : 'DB 정리 · 링크 검증 자동 스케줄 정책'}
-                      </span>
-                    </div>
-                    <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={maintenanceSettings.maintenanceEnabled !== false}
-                        onChange={(e) => setMaintenanceSettings(prev => ({ ...prev, maintenanceEnabled: e.target.checked }))}
-                        className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
-                      />
-                      <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                        {language === 'en' ? 'Enable Automated Scheduler' : '자동 유지보수 스케줄러 활성화'}
-                      </span>
-                    </label>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                        {language === 'en' ? 'Schedule Cadence' : '실행 주기 모드'}
-                      </label>
-                      <select
-                        value={maintenanceSettings.maintenanceScheduleMode || 'daily'}
-                        disabled={maintenanceSettings.maintenanceEnabled === false}
-                        onChange={(e) => setMaintenanceSettings(prev => ({
-                          ...prev,
-                          maintenanceScheduleMode: e.target.value as 'daily' | 'interval' | 'weekly'
-                        }))}
-                        className="w-full bg-slate-50 dark:bg-slate-900 disabled:opacity-50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-medium outline-none focus:ring-2 focus:ring-blue-500"
-                      >
-                        <option value="daily">{language === 'en' ? 'Daily (Once a day)' : '매일 1회 실행'}</option>
-                        <option value="interval">{language === 'en' ? 'Interval (Every N hours)' : '시간 간격 반복 (매 N시간)'}</option>
-                        <option value="weekly">{language === 'en' ? 'Weekly (Every Sunday)' : '매주 1회 실행 (일요일)'}</option>
-                      </select>
-                    </div>
-
-                    {maintenanceSettings.maintenanceScheduleMode === 'interval' ? (
-                      <div>
-                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                          {language === 'en' ? 'Repeat Every (Hours)' : '반복 간격 (시간 단위)'}
-                        </label>
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="number"
-                            min={1}
-                            max={168}
-                            disabled={maintenanceSettings.maintenanceEnabled === false}
-                            value={maintenanceSettings.maintenanceIntervalHours ?? 24}
-                            onChange={(e) => setMaintenanceSettings(prev => ({
-                              ...prev,
-                              maintenanceIntervalHours: Math.max(1, Math.min(168, parseInt(e.target.value, 10) || 24))
-                            }))}
-                            className="w-24 bg-slate-50 dark:bg-slate-900 disabled:opacity-50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500"
-                          />
-                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                            {language === 'en' ? 'hr(s) (1–168)' : '시간마다 (1~168)'}
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div>
-                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                          {language === 'en' ? 'Execution Hour (KST)' : '실행 시각 (한국시간 KST)'}
-                        </label>
-                        <select
-                          value={maintenanceSettings.maintenanceRunHour ?? 0}
-                          disabled={maintenanceSettings.maintenanceEnabled === false}
-                          onChange={(e) => setMaintenanceSettings(prev => ({
-                            ...prev,
-                            maintenanceRunHour: Math.max(0, Math.min(23, parseInt(e.target.value, 10) || 0))
-                          }))}
-                          className="w-full bg-slate-50 dark:bg-slate-900 disabled:opacity-50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                          {Array.from({ length: 24 }, (_, hr) => (
-                            <option key={hr} value={hr}>
-                              {`${String(hr).padStart(2, '0')}:00 KST`}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
-                        {language === 'en' ? 'Link Check Batch Size / Run' : '1회 순환 링크 검증 문서 상한'}
-                      </label>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="number"
-                          min={5}
-                          max={100}
-                          value={maintenanceSettings.linkVerifyBatchLimit ?? 30}
-                          onChange={(e) => setMaintenanceSettings(prev => ({
-                            ...prev,
-                            linkVerifyBatchLimit: Math.max(5, Math.min(100, parseInt(e.target.value, 10) || 30))
-                          }))}
-                          className="w-24 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {language === 'en' ? 'issues/run (5–100)' : '건/회 (오래된 순 순환)'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Cleanup Period */}
-                  <div className="bg-white dark:bg-slate-800/50 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Trash2 className="w-4 h-4 text-amber-500" />
-                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{language === 'en' ? 'Log Cleanup Period' : '로그 정리 기간 설정'}</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <select 
-                        value={maintenanceSettings.cleanupMonths}
-                        onChange={(e) => setMaintenanceSettings(prev => ({ ...prev, cleanupMonths: parseInt(e.target.value) }))}
-                        className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 select-auto appearance-none"
-                      >
-                        <option value={1}>{language === 'en' ? '1 Month' : '1개월 (30일)'}</option>
-                        <option value={3}>{language === 'en' ? '3 Months' : '3개월 (90일)'}</option>
-                        <option value={6}>{language === 'en' ? '6 Months' : '6개월 (180일)'}</option>
-                        <option value={12}>{language === 'en' ? '12 Months' : '12개월 (365일)'}</option>
-                        <option value={0}>{language === 'en' ? 'Disable Cleanup' : '정리 사용 안함'}</option>
-                      </select>
-                      <span className="text-xs font-medium text-amber-600 dark:text-amber-400">
-                        {language === 'en' ? (
-                          maintenanceSettings.cleanupMonths === 0 ? 'Log cleanup disabled (All logs kept)' :
-                          `Automatically discard logs older than ${maintenanceSettings.cleanupMonths} Month${maintenanceSettings.cleanupMonths > 1 ? 's' : ''}`
-                        ) : (
-                          maintenanceSettings.cleanupMonths === 0 ? '오래된 로그 자동 파기 중단 (모두 유지)' :
-                          `${maintenanceSettings.cleanupMonths}개월 (${maintenanceSettings.cleanupMonths * 30}일) 경과시 오래된 로그 자동 파기됨`
-                        )}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Link Verification Period */}
-                  <div className="bg-white dark:bg-slate-800/50 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
-                    <div className="flex items-center gap-2 mb-3">
-                      <ExternalLink className="w-4 h-4 text-blue-500" />
-                      <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{language === 'en' ? 'Link Verification Frequency' : '링크 검증 주기 설정'}</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <select 
-                        value={maintenanceSettings.linkVerifyFrequencyDays}
-                        onChange={(e) => setMaintenanceSettings(prev => ({ ...prev, linkVerifyFrequencyDays: parseInt(e.target.value) }))}
-                        className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 select-auto appearance-none"
-                      >
-                        <option value={1}>{language === 'en' ? 'Daily' : '매일 1회'}</option>
-                        <option value={3}>{language === 'en' ? 'Every 3 Days' : '3일마다'}</option>
-                        <option value={7}>{language === 'en' ? 'Weekly' : '매주 1회 (7일)'}</option>
-                        <option value={30}>{language === 'en' ? 'Monthly' : '매월 1회 (30일)'}</option>
-                        <option value={0}>{language === 'en' ? 'Disable Check' : '검증 사용 안함'}</option>
-                      </select>
-                      <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
-                        {language === 'en' ? (
-                          maintenanceSettings.linkVerifyFrequencyDays === 0 ? 'Reference document link check disabled' :
-                          maintenanceSettings.linkVerifyFrequencyDays === 1 ? 'Check for broken URLs Daily' :
-                          maintenanceSettings.linkVerifyFrequencyDays === 7 ? 'Check for broken URLs Weekly (7 days)' :
-                          maintenanceSettings.linkVerifyFrequencyDays === 30 ? 'Check for broken URLs Monthly (30 days)' :
-                          `Check for broken URLs Every ${maintenanceSettings.linkVerifyFrequencyDays} Days`
-                        ) : (
-                          maintenanceSettings.linkVerifyFrequencyDays === 0 ? '참고 문서 유효성 체크 기능 비활성화' :
-                          maintenanceSettings.linkVerifyFrequencyDays === 1 ? '매일 1회 참고 문서 유효성 체크' :
-                          maintenanceSettings.linkVerifyFrequencyDays === 7 ? '매주 1회 (7일) 참고 문서 유효성 체크' :
-                          maintenanceSettings.linkVerifyFrequencyDays === 30 ? '매월 1회 (30일) 참고 문서 유효성 체크' :
-                          `${maintenanceSettings.linkVerifyFrequencyDays}일마다 참고 문서 유효성 체크`
-                        )}
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-                <div className="mt-4 px-3.5 py-2.5 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/40 rounded-xl flex items-center justify-between gap-2 text-xs text-indigo-800 dark:text-indigo-200">
-                  <span>
-                    {language === 'en'
-                      ? 'Scheduled AI issue collection (cron, batch size, model & category) has been unified under "GitHub Auto-Collection Options" above to eliminate duplicate schedulers.'
-                      : '※ 중복 스케줄러 방지를 위해 정기 AI 자동 수집 주기·수량·모델 설정은 상단 "깃허브 자동수집 옵션 설정"으로 일원화되었습니다. 이 영역은 로그 정리와 깨진 링크 검증만 전담합니다.'}
-                  </span>
-                </div>
-
-                {maintenanceSettings.lastMaintenanceResult && (
-                  <div className="mt-4 p-3.5 bg-white/80 dark:bg-slate-800/60 border border-blue-100 dark:border-blue-900/40 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                    <div className="flex items-start sm:items-center gap-2">
-                      {(maintenanceSettings.lastMaintenanceResult.brokenLinksCount ?? 0) > 0
-                        ? <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5 sm:mt-0" />
-                        : <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5 sm:mt-0" />}
-                      <div>
-                        <span className="font-bold text-slate-700 dark:text-slate-200 mr-2">
-                          {language === 'en' ? 'Last Execution Result' : '최근 유지보수 실행 리포트'}
-                        </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">
-                          {maintenanceSettings.lastMaintenanceResult.triggeredBy || 'scheduler'}
-                        </span>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                          {maintenanceSettings.lastMaintenanceResult.cleanup} · {maintenanceSettings.lastMaintenanceResult.linkCheck}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono shrink-0">
-                      {maintenanceSettings.lastMaintenanceResult.timestamp
-                        ? new Date(maintenanceSettings.lastMaintenanceResult.timestamp).toLocaleString()
-                        : ''}
-                      {typeof maintenanceSettings.lastMaintenanceResult.durationMs === 'number'
-                        ? ` (${maintenanceSettings.lastMaintenanceResult.durationMs}ms)`
-                        : ''}
-                    </div>
-                  </div>
-                )}
-
-                <div className="mt-4 pt-4 border-t border-blue-100 dark:border-blue-900/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                  <div className="flex items-center gap-1.5">
-                    <RefreshCw className={`w-3.5 h-3.5 text-blue-500 ${isRunningMaintenance ? 'animate-spin' : ''}`} />
-                    <span>
-                      {language === 'en' ? 'Next scheduled maintenance:' : '다음 자동 유지보수 예정:'} {' '}
-                      <span className="text-blue-600 dark:text-blue-400 font-bold">
-                        {maintenanceSettings.maintenanceEnabled === false
-                          ? (language === 'en' ? 'Paused by admin' : '관리자에 의해 중지됨')
-                          : maintenanceSchedulerStatus?.nextMaintenanceAt
-                            ? new Date(maintenanceSchedulerStatus.nextMaintenanceAt).toLocaleString()
-                            : (maintenanceSettings.lastMaintenanceAt
-                              ? new Date(new Date(maintenanceSettings.lastMaintenanceAt).getTime() + 24 * 60 * 60 * 1000).toLocaleString()
-                              : (language === 'en' ? 'At Midnight (KST)' : '매일 00:00 (KST)'))}
-                      </span>
-                    </span>
-                  </div>
-                  <span className="font-medium text-slate-500 dark:text-slate-400">
-                    {language === 'en' ? '* Saved to data/maintenance_config.json & system_config.json' : '* 저장 시 data/maintenance_config.json 및 system_config.json에 반영되며 서버 크론이 즉시 재구성됩니다.'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Broken Reference Link Detection & Official Microsoft URL Repair Workbench */}
-              <LinkRepairWorkbench
-                language={language}
-                getAuthHeaders={getAuthHeaders}
-                onLinksRepaired={() => { void fetchIssues(false, true); }}
-              />
-
-              {/* INTEGRATED SYSTEM LOG FILES AUDIT & MANAGEMENT CENTER */}
-              <div id="log-files-management-center" className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 mb-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-cyan-100 dark:bg-cyan-950/50 p-2.5 rounded-xl text-cyan-600 dark:text-cyan-400">
-                      <Archive className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                          {language === 'en' ? 'Integrated Log Files Management & Audit Center' : '통합 시스템 로그 파일 점검 및 관리 센터'}
-                        </h3>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
-                          6 COLLECTIONS
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-500 max-w-2xl mt-0.5">
-                        {language === 'en'
-                          ? 'Audit file sizes, record counts, and timestamps across all 6 log types. Perform one-click ZIP exports and retention-based auto-pruning.'
-                          : '관리자, 검색, 피드백, 앱 에러, 백엔드 크론, 방문자 등 시스템 6개 분야별 로그 데이터 크기 및 최신 기록을 실시간 점검하고 일괄 ZIP 백업과 자동 정돈을 수행합니다.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                    <button
-                      onClick={fetchLogSummary}
-                      disabled={isFetchingLogSummary}
-                      className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                      title="로그 파일 상태 실시간 새로고침"
-                    >
-                      <RefreshCw className={`w-3.5 h-3.5 ${isFetchingLogSummary ? 'animate-spin text-cyan-600' : ''}`} />
-                      <span>{language === 'en' ? 'Refresh' : '상태 새로고침'}</span>
-                    </button>
-
-                    <button
-                      onClick={handleExportAllLogsZip}
-                      disabled={isExportingAllLogsZip}
-                      className="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
-                      title="6개 로그 파일 전체를 하나의 ZIP 패키지로 백업다운로드합니다"
-                    >
-                      {isExportingAllLogsZip ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-                      <span>{language === 'en' ? 'Export All Logs ZIP' : '전체 로그 ZIP 일괄 백업'}</span>
-                    </button>
-
-                    <button
-                      onClick={handleCompress30dLogsAndPrune}
-                      disabled={isArchiving30dLogs}
-                      className="px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-600 hover:to-indigo-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
-                      title="30일 이상 경과된 오래된 로그만 삭제 전 브라우저 IndexedDB에 고압축 ZIP 바이너리로 은닉 보관합니다"
-                    >
-                      {isArchiving30dLogs ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-                      <span>{language === 'en' ? 'Compress >30d Logs' : '30일 경과 로그 은닉 압축'}</span>
-                    </button>
-
-                    <button
-                      onClick={() => setShowHiddenArchiveModal(true)}
-                      className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer relative"
-                      title="브라우저 IndexedDB에 은닉 저장된 ZIP 압축 아카이브 보관함을 열어 다운로드 및 관리합니다"
-                    >
-                      <Archive className="w-3.5 h-3.5" />
-                      <span>{language === 'en' ? 'Hidden ZIP Vault' : '은닉 ZIP 보관함'}</span>
-                      {hiddenArchiveCount > 0 && (
-                        <span className="px-1.5 py-0.5 rounded-full text-[9px] bg-white text-indigo-700 font-extrabold ml-0.5">
-                          {hiddenArchiveCount}
-                        </span>
-                      )}
-                    </button>
-
-                    <button
-                      onClick={handleAutoPruneLogs}
-                      disabled={isAutoPruningLogs}
-                      className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
-                      title="유지보수 설정에 지정된 기간 경과 로그를 자동 파기 정돈합니다"
-                    >
-                      {isAutoPruningLogs ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-                      <span>{language === 'en' ? 'Auto-Prune Logs' : '보관 기간 경과 로그 자동 정돈'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Overall Summary Bar */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Log Collections' : '등록된 로그 유형'}</p>
-                    <p className="text-lg font-bold text-slate-800 dark:text-slate-100 mt-0.5">6개 <span className="text-xs font-normal text-slate-400">(전체 연동중)</span></p>
-                  </div>
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Total Log Records' : '총 누적 로그 수'}</p>
-                    <p className="text-lg font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">{logSummaryData?.totalCount ?? 0} <span className="text-xs font-normal text-slate-400">건</span></p>
-                  </div>
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Disk Storage Usage' : '로그 파일 디스크 용량'}</p>
-                    <p className="text-lg font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">{logSummaryData?.totalSizeFormatted ?? '0 KB'}</p>
-                  </div>
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Retention Policy' : '로그 보관 기간 방침'}</p>
-                    <p className="text-sm font-bold text-amber-600 dark:text-amber-400 mt-1">
-                      {maintenanceSettings.cleanupMonths === 0 ? '영구 보관 (정리 사용 안함)' : `${maintenanceSettings.cleanupMonths}개월 (${maintenanceSettings.cleanupMonths * 30}일) 후 자동 정돈`}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Grid of 6 Log Types Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {(logSummaryData?.summary || [
-                    { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', icon: 'Users', color: 'cyan', collectionName: 'logs_visitor', count: visitorLogs.length, sizeFormatted: 'Calculated' },
-                    { type: 'search', labelKo: '사용자 검색 로그', icon: 'Search', color: 'blue', collectionName: 'logs_search', count: searchLogs.length, sizeFormatted: 'Calculated' },
-                    { type: 'feedback', labelKo: '사용자 피드백 로그', icon: 'ThumbsUp', color: 'emerald', collectionName: 'logs_feedback', count: feedbackLogs.length, sizeFormatted: 'Calculated' },
-                    { type: 'admin', labelKo: '관리자 활동 로그', icon: 'ShieldCheck', color: 'purple', collectionName: 'logs_admin', count: adminLogs.length, sizeFormatted: 'Calculated' },
-                    { type: 'error', labelKo: '앱 시스템 에러 로그', icon: 'AlertTriangle', color: 'rose', collectionName: 'logs_error', count: appErrorLogs.length, sizeFormatted: 'Calculated' },
-                    { type: 'backend', labelKo: '백엔드 엔진 로그', icon: 'Database', color: 'indigo', collectionName: 'logs_backend', count: backendLogs.length, sizeFormatted: 'Calculated' }
-                  ]).map((item: any) => {
-                    const isVisitor = item.type === 'visitor';
-                    const isSearch = item.type === 'search';
-                    const isFeedback = item.type === 'feedback';
-                    const isAdminLog = item.type === 'admin';
-                    const isError = item.type === 'error';
-                    const isBackend = item.type === 'backend';
-
-                    const openModal = () => {
-                      if (isVisitor) fetchVisitorLogs();
-                      else if (isSearch) fetchSearchLogs(0, true);
-                      else if (isFeedback) fetchFeedbackLogs(0, true);
-                      else if (isAdminLog) fetchAdminLogs(0, true);
-                      else if (isError) fetchAppErrorLogs(0, true);
-                      else if (isBackend) fetchBackendLogs(true);
-                    };
-
-                    const clearLog = () => {
-                      if (isVisitor) clearVisitorLogs();
-                      else if (isSearch) clearSearchLogs();
-                      else if (isFeedback) clearFeedbackLogs();
-                      else if (isAdminLog) clearAdminLogs();
-                      else if (isError) clearAppErrorLogs();
-                      else if (isBackend) clearBackendLogs();
-                    };
-
-                    return (
-                      <div key={item.type} className="p-4 bg-slate-50/70 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between space-y-3">
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-2">
-                            <div className="flex items-center gap-2">
-                              {isVisitor && <Users className="w-5 h-5 text-cyan-500" />}
-                              {isSearch && <Search className="w-5 h-5 text-blue-500" />}
-                              {isFeedback && <ThumbsUp className="w-5 h-5 text-emerald-500" />}
-                              {isAdminLog && <ShieldCheck className="w-5 h-5 text-purple-500" />}
-                              {isError && <AlertTriangle className="w-5 h-5 text-rose-500" />}
-                              {isBackend && <Database className="w-5 h-5 text-indigo-500" />}
-                              <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">{item.labelKo}</span>
-                              {isVisitor && visitorStats.activeNowCount > 0 && (
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                  {visitorStats.activeNowCount} {language === 'en' ? 'Online' : '접속'}
-                                </span>
-                              )}
-                            </div>
-                            <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono text-[10px] font-bold">
-                              {item.sizeFormatted || '0 KB'}
-                            </span>
-                          </div>
-
-                          <div className="space-y-1 text-xs text-slate-500 dark:text-slate-400">
-                            <div className="flex justify-between font-mono">
-                              <span>파일/컬렉션명:</span>
-                              <span className="font-bold text-slate-700 dark:text-slate-300">{item.collectionName || `logs_${item.type}`}</span>
-                            </div>
-                            <div className="flex justify-between font-mono">
-                              <span>기록 수:</span>
-                              <span className="font-bold text-cyan-600 dark:text-cyan-400">{item.count ?? 0}건</span>
-                            </div>
-                            {isVisitor && visitorStats.todayVisitors > 0 && (
-                              <div className="flex justify-between font-mono text-[11px]">
-                                <span>오늘 / 누적 방문:</span>
-                                <span className="font-bold text-slate-700 dark:text-slate-300">{visitorStats.todayVisitors} / {visitorStats.totalVisitors}명</span>
-                              </div>
-                            )}
-                            {item.latestLogAt && (
-                              <div className="text-[10px] text-slate-400 truncate pt-1">
-                                최근 기록: {new Date(item.latestLogAt).toLocaleString()}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
-                          <button
-                            onClick={openModal}
-                            className="flex-1 py-1.5 px-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>상세조회</span>
-                          </button>
-                          <button
-                            onClick={clearLog}
-                            className="py-1.5 px-2 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                            title="이 로그 파일 초기화"
-                          >
-                            <Trash2 className="w-3.5 h-3.5 text-rose-500" />
-                            <span>비우기</span>
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
                 </div>
               </div>
               </>
@@ -19962,7 +20274,8 @@ export default function App() {
               </>
             )}
     </motion.div>
-  )}
+          )
+        )}
 
         {/* SYSTEM THREAT VERIFIER & ROADMAP TAB */}
         {activeTab === 'threat-verifier' && (
@@ -19972,7 +20285,7 @@ export default function App() {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6 animate-fade-in"
           >
-            <InteractiveRoadmap language={language} />
+            <InteractiveRoadmap language={language} initialScriptRequest={validatorScriptOverride} />
           </motion.div>
         )}
 
@@ -19984,7 +20297,7 @@ export default function App() {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6 animate-fade-in"
           >
-            <PowerShellSandbox language={language} initialScript={sandboxScriptOverride} />
+            <PowerShellSandbox language={language} initialScriptRequest={sandboxScriptOverride} />
           </motion.div>
         )}
 
@@ -20004,8 +20317,7 @@ export default function App() {
             onClose={() => setShowQuickScanModal(false)}
             language={language}
             onOpenSandboxWithScript={(script) => {
-              setSandboxScriptOverride(script);
-              setActiveTab('powershell-sandbox');
+              sendScriptToSandbox(script, true);
             }}
           />
         )}
@@ -20229,7 +20541,7 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Auth Modal */}
+        {/* Admin-Only Auth Modal */}
         <AnimatePresence>
           {showAuthModal && (
             <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/75 backdrop-blur-md">
@@ -20239,33 +20551,23 @@ export default function App() {
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[90dvh] overflow-y-auto pb-safe shadow-2xl border border-slate-200 dark:border-slate-800"
               >
-                {/* Modal Header & Tabs */}
+                {/* Modal Header & 2 Admin Tabs */}
                 <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
                     <button
                       onClick={() => { setAuthMode('login'); setAuthError(''); setAuthRequiresPasskey(false); setAdminPasskeyError(''); }}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         authMode === 'login'
-                          ? 'bg-blue-600 text-white shadow-xs'
+                          ? 'bg-slate-900 dark:bg-blue-600 text-white shadow-xs'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                       }`}
                     >
                       <LogIn className="w-3.5 h-3.5" />
-                      <span>{language === 'ko' ? '통합 로그인' : 'Unified Login'}</span>
-                    </button>
-                    <button
-                      onClick={() => { setAuthMode('signup'); setAuthError(''); setAuthRequiresPasskey(false); }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                        authMode === 'signup'
-                          ? 'bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-xs'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                      }`}
-                    >
-                      {language === 'ko' ? '회원가입' : 'Sign Up'}
+                      <span>{language === 'ko' ? '관리자 이메일 로그인' : 'Admin Email Login'}</span>
                     </button>
                     <button
                       onClick={() => { setAuthMode('admin'); setAuthError(''); setAuthRequiresPasskey(false); setAdminPasskeyError(''); }}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         authMode === 'admin'
                           ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs'
                           : 'text-amber-700 dark:text-amber-400 hover:text-amber-800'
@@ -20278,48 +20580,40 @@ export default function App() {
 
                   <button 
                     onClick={() => setShowAuthModal(false)} 
-                    className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                    aria-label={language === 'ko' ? '로그인 창 닫기' : 'Close login modal'}
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 <div className="p-6">
-                  {/* UNIFIED LOGIN TAB */}
+                  {/* ADMIN EMAIL LOGIN TAB */}
                   {authMode === 'login' && (
                     <div className="space-y-4">
-                      {/* Active Session Info if already logged in */}
-                      {(user || isAdmin) && (
-                        <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800/80 dark:to-indigo-950/30 border border-blue-200 dark:border-blue-900/40 text-center space-y-3">
+                      {/* Active Admin Session Info */}
+                      {isAdmin && (
+                        <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-800/80 dark:to-amber-950/30 border border-amber-200 dark:border-amber-900/40 text-center space-y-3">
                           <div className="flex items-center justify-center gap-2">
-                            {isAdmin ? (
-                              <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black tracking-wide flex items-center gap-1">
-                                <ShieldCheck className="w-3.5 h-3.5" />
-                                SUPER ADMINISTRATOR
-                              </span>
-                            ) : (
-                              <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center gap-1">
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                {language === 'ko' ? '일반 회원' : 'Standard Member'}
-                              </span>
-                            )}
+                            <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black tracking-wide flex items-center gap-1">
+                              <ShieldCheck className="w-3.5 h-3.5" />
+                              SUPER ADMINISTRATOR
+                            </span>
                           </div>
                           <p className="text-xs font-mono text-slate-700 dark:text-slate-300 font-bold">
-                            {user?.email || adminSessionEmail}
+                            {adminSessionEmail}
                           </p>
                           <div className="flex items-center justify-center gap-2 pt-1">
-                            {isAdmin && (
-                              <button
-                                onClick={() => { setActiveTab('admin'); setShowAuthModal(false); }}
-                                className="py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
-                              >
-                                <Wrench className="w-3.5 h-3.5" />
-                                <span>{language === 'ko' ? '관리자 콘솔' : 'Admin Console'}</span>
-                              </button>
-                            )}
+                            <button
+                              onClick={() => { setActiveTab('admin'); setShowAuthModal(false); }}
+                              className="py-2 px-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                            >
+                              <Wrench className="w-3.5 h-3.5" />
+                              <span>{language === 'ko' ? '관리자 콘솔' : 'Admin Console'}</span>
+                            </button>
                             <button
                               onClick={() => { handleLogout(); setShowAuthModal(false); }}
-                              className="py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5"
+                              className="py-2 px-3 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
                             >
                               <LogOut className="w-3.5 h-3.5 text-red-500" />
                               <span>{language === 'ko' ? '로그아웃' : 'Log Out'}</span>
@@ -20330,17 +20624,17 @@ export default function App() {
 
                       {/* Header guide banner */}
                       <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-start gap-3">
-                        <div className="p-2 bg-blue-600 text-white rounded-xl shadow-xs shrink-0 mt-0.5">
+                        <div className="p-2 bg-slate-900 dark:bg-blue-600 text-white rounded-xl shadow-xs shrink-0 mt-0.5">
                           <ShieldCheck className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
                           <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                            {language === 'ko' ? '계정 통합 로그인' : 'Unified Account Sign In'}
+                            {language === 'ko' ? '관리자 전용 로그인' : 'Administrator Sign In'}
                           </h4>
                           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
                             {language === 'ko' 
-                              ? '이메일 및 비밀번호로 로그인하거나, 관리자는 상단 "관리자 비상 인증" 탭의 마스터 패스키로 즉시 접속할 수 있습니다.' 
-                              : 'Sign in with your registered email and password, or switch to Admin Passkey for administrator access.'}
+                              ? '일반 기능은 회원가입이나 로그인 없이 바로 이용할 수 있습니다. 관리자 계정의 이메일·비밀번호 또는 상단 "관리자 비상 인증" 탭의 마스터 패스키로 로그인하세요.' 
+                              : 'All public tools work without registration or login. Sign in with an administrator email and password, or use the Admin Passkey tab.'}
                           </p>
                         </div>
                       </div>
@@ -20369,11 +20663,11 @@ export default function App() {
                         </div>
                       )}
 
-                      {/* Standard Email/Password Form */}
+                      {/* Admin Email/Password Form */}
                       <form onSubmit={handleEmailAuth} className="space-y-3">
                         <div>
                           <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
-                            {language === 'en' ? 'Email Address' : '이메일 주소'}
+                            {language === 'en' ? 'Admin Email Address' : '관리자 이메일 주소'}
                           </label>
                           <input 
                             type="email" 
@@ -20381,7 +20675,7 @@ export default function App() {
                             onChange={(e) => setAuthEmail(e.target.value)}
                             required
                             className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-blue-500 outline-none"
-                            placeholder="name@example.com"
+                            placeholder="admin@example.com"
                           />
                         </div>
                         <div>
@@ -20404,18 +20698,15 @@ export default function App() {
                           disabled={authLoading}
                           className="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 text-white dark:text-slate-900 rounded-xl text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
                         >
-                          {authLoading ? (language === 'en' ? 'Please wait...' : '로그인 처리 중...') : (language === 'en' ? 'Log In with Email' : '이메일로 로그인')}
+                          {authLoading ? (language === 'en' ? 'Signing in...' : '관리자 인증 중...') : (language === 'en' ? 'Sign In as Administrator' : '관리자 이메일로 로그인')}
                         </button>
                       </form>
 
-                      {/* Footer Switch Links */}
+                      {/* Footer Switch Link to Passkey */}
                       <div className="pt-2 flex items-center justify-between text-xs">
-                        <button 
-                          onClick={() => { setAuthMode('signup'); setAuthError(''); }}
-                          className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                        >
-                          {language === 'en' ? "New user? Create account" : '신규 사용자이신가요? 회원가입'}
-                        </button>
+                        <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                          {language === 'en' ? 'Admin access only · No public signup' : '관리자 전용 · 공개 회원가입 미사용'}
+                        </span>
                         <button 
                           onClick={() => { setAuthMode('admin'); setAuthError(''); setAdminPasskeyError(''); }}
                           className="text-amber-600 dark:text-amber-400 font-bold hover:underline flex items-center gap-1 cursor-pointer"
@@ -20440,7 +20731,7 @@ export default function App() {
                               {language === 'ko' ? '최고 관리자 인증 상태입니다' : 'Super Admin Active'}
                             </h4>
                             <p className="text-xs text-amber-700 dark:text-amber-300 mt-1 font-mono">
-                              {adminSessionEmail || user?.email || 'ahbiyoutwinfix@gmail.com'}
+                              {adminSessionEmail || 'ahbiyoutwinfix@gmail.com'}
                             </p>
                             <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-amber-200 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[11px] font-black tracking-wide">
                               SUPER ADMINISTRATOR (LEVEL 1)
@@ -20506,8 +20797,8 @@ export default function App() {
                               </h4>
                               <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
                                 {language === 'ko' 
-                                  ? '구글 팝업이 차단되거나 외부 네트워크 제약 환경에서도 마스터 패스키를 입력하면 즉시 최고 관리자 권한을 획득합니다.' 
-                                  : 'Bypass OAuth restrictions or popup blocking to activate super administrator permissions instantly.'}
+                                  ? '비밀번호를 아직 설정하지 않았거나 외부 네트워크 제약 환경에서도 마스터 패스키를 입력하면 즉시 최고 관리자 권한을 획득합니다.' 
+                                  : 'Activate super administrator permissions immediately with the server-configured master passkey.'}
                               </p>
                             </div>
                           </div>
@@ -20521,7 +20812,7 @@ export default function App() {
                             </div>
                           )}
 
-                          {/* Method 2: Master Passkey Auth */}
+                          {/* Master Passkey Auth */}
                           <form onSubmit={handlePasskeyLogin} className="space-y-3">
                             <div className="flex items-center justify-between">
                               <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
@@ -20573,70 +20864,12 @@ export default function App() {
                                 className="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1 cursor-pointer"
                               >
                                 <ChevronRight className="w-3.5 h-3.5 rotate-180" />
-                                <span>{language === 'ko' ? '통합 로그인 화면으로 돌아가기' : 'Back to Unified Login'}</span>
+                                <span>{language === 'ko' ? '관리자 이메일 로그인으로 돌아가기' : 'Back to Admin Email Login'}</span>
                               </button>
                             </div>
                           </form>
                         </>
                       )}
-                    </div>
-                  )}
-
-                  {/* SIGN UP TAB */}
-                  {authMode === 'signup' && (
-                    <div className="space-y-4">
-                      {authError && (
-                        <div className="p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-xl text-xs text-red-600 dark:text-red-400">
-                          {authError}
-                        </div>
-                      )}
-                      
-                      <form onSubmit={handleEmailAuth} className="space-y-4">
-                        <div>
-                          <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
-                            {language === 'en' ? 'Email Address' : '이메일 주소'}
-                          </label>
-                          <input 
-                            type="email" 
-                            value={authEmail}
-                            onChange={(e) => setAuthEmail(e.target.value)}
-                            required
-                            className="w-full px-3 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-blue-500 outline-none"
-                            placeholder="name@example.com"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
-                            {language === 'en' ? 'Password' : '비밀번호'}
-                          </label>
-                          <input 
-                            type="password" 
-                            value={authPassword}
-                            onChange={(e) => setAuthPassword(e.target.value)}
-                            required
-                            minLength={6}
-                            className="w-full px-3 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs focus:ring-2 focus:ring-blue-500 outline-none"
-                            placeholder="6자리 이상 비밀번호"
-                          />
-                        </div>
-                        
-                        <button 
-                          type="submit" 
-                          disabled={authLoading}
-                          className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors disabled:opacity-50"
-                        >
-                          {authLoading ? (language === 'en' ? 'Please wait...' : '잠시만 기다려주세요...') : (language === 'en' ? 'Create Account' : '회원가입')}
-                        </button>
-                      </form>
-                      
-                      <div className="pt-2 text-center">
-                        <button 
-                          onClick={() => { setAuthMode('login'); setAuthError(''); }}
-                          className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
-                        >
-                          {language === 'en' ? 'Already have an account? Log in' : '이미 계정이 있으신가요? 로그인'}
-                        </button>
-                      </div>
                     </div>
                   )}
                 </div>
@@ -21674,25 +21907,46 @@ export default function App() {
 
                         {[...backendLogs]
                           .sort((a, b) => new Date(a.timestamp || 0).getTime() - new Date(b.timestamp || 0).getTime())
-                          .map((log, idx) => (
-                            <div key={log.id ? `${log.id}-${idx}` : `backend-modal-log-${idx}`} className="p-3.5 bg-slate-950 dark:bg-black rounded-xl border border-slate-800 text-xs font-mono shadow-2xs">
-                              <div className="flex justify-between mb-1.5 text-slate-500 text-[11px]">
-                                <span className={`${
-                                  log.level === 'ERROR' ? 'text-rose-500 font-black' : 
-                                  log.level === 'WARN' ? 'text-amber-500 font-bold' : 'text-emerald-400 font-bold'
-                                }`}>[{log.level || 'INFO'}]</span>
-                                <span className="tabular-nums text-slate-400">
-                                  {log.timestamp ? new Date(log.timestamp).toLocaleString() : ''}
-                                </span>
+                          .map((log, idx) => {
+                            const rawSeverity = String(log.level || log.type || 'info').toUpperCase();
+                            const badgeLabel =
+                              rawSeverity === 'FAILURE' ? 'FAILURE' :
+                              rawSeverity === 'ERROR' ? 'ERROR' :
+                              rawSeverity === 'WARNING' || rawSeverity === 'WARN' ? 'WARN' :
+                              rawSeverity === 'START' ? 'START' :
+                              rawSeverity === 'SUCCESS' ? 'SUCCESS' : 'INFO';
+                            const badgeColorClass =
+                              rawSeverity === 'FAILURE' || rawSeverity === 'ERROR'
+                                ? 'text-rose-400 font-black'
+                                : rawSeverity === 'WARNING' || rawSeverity === 'WARN'
+                                ? 'text-amber-400 font-bold'
+                                : rawSeverity === 'START'
+                                ? 'text-sky-400 font-bold'
+                                : 'text-emerald-400 font-bold';
+                            return (
+                              <div key={log.id ? `${log.id}-${idx}` : `backend-modal-log-${idx}`} className="p-3.5 bg-slate-950 dark:bg-black rounded-xl border border-slate-800 text-xs font-mono shadow-2xs">
+                                <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-slate-500 text-[11px]">
+                                  <div className="flex items-center gap-2 min-w-0">
+                                    <span className={badgeColorClass}>[{badgeLabel}]</span>
+                                    {log.source && (
+                                      <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 text-[10px] truncate max-w-[200px]">
+                                        {log.source}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className="tabular-nums text-slate-400 shrink-0">
+                                    {log.timestamp ? new Date(log.timestamp).toLocaleString() : ''}
+                                  </span>
+                                </div>
+                                <p className="text-slate-100 leading-relaxed break-words">{log.message}</p>
+                                {log.details && (
+                                  <p className="mt-1.5 text-slate-400 italic opacity-80 text-[11px] bg-slate-900/60 p-2 rounded border border-slate-800/60 font-mono break-all">
+                                    Details: {typeof log.details === 'object' ? JSON.stringify(log.details) : log.details}
+                                  </p>
+                                )}
                               </div>
-                              <p className="text-slate-100 leading-relaxed break-words">{log.message}</p>
-                              {log.details && (
-                                <p className="mt-1.5 text-slate-400 italic opacity-80 text-[11px] bg-slate-900/60 p-2 rounded border border-slate-800/60 font-mono break-all">
-                                  Details: {typeof log.details === 'object' ? JSON.stringify(log.details) : log.details}
-                                </p>
-                              )}
-                            </div>
-                          ))}
+                            );
+                          })}
                         <div ref={logsBottomRef} />
                       </div>
                     )}
@@ -21847,15 +22101,13 @@ export default function App() {
                           </div>
                         )}
                           <p className="mt-2 text-[9px] text-amber-600 dark:text-amber-400 leading-tight">
-                             * GEMINI_API_KEY는 시스템 예약어입니다. [Secrets]에서 'AI Studio Free Tier' 설정을 유지하세요. 
-                             <br />
-                             * 직접 발급받은 키는 'CUSTOM_API_KEY' 필드에 입력하세요.
+                             * GEMINI_API_KEY 또는 CUSTOM_API_KEY 환경 변수에 개인 발급 키를 등록할 수 있습니다.
                              <br />
                              <span className="text-red-500 font-bold">
                                1. 구글 클라우드 콘솔(Google Cloud Console) 접속 후 프로젝트 선택<br/>
                                2. [API 및 서비스 &gt; 라이브러리]에서 'Gemini API' 검색 후 [사용(Enable)] 클릭<br/>
                                3. [API 및 서비스 &gt; 사용자 인증 정보] &gt; [+ 사용자 인증 정보 만들기] &gt; <b>'API 키'</b> 선택 (Oauth나 서비스 계정 아님)<br/>
-                               4. 생성된 키(AIza...)를 [Secrets]의 'CUSTOM_API_KEY'에 입력하세요.
+                               4. 생성된 키(AIza...)를 [Secrets]의 'GEMINI_API_KEY' (또는 'CUSTOM_API_KEY')에 입력하세요.
                              </span>
                           </p>
                       </div>

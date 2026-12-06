@@ -5,8 +5,8 @@ import {
   ALL_EXTERNAL_PROVIDER_IDS,
   KEYLESS_PROVIDER_IDS,
   buildExternalFallbackPrompt,
-  callCustomKeylessEndpoints,
   callExternalFreeProvider,
+  callUnifiedKeylessPool,
   classifyAiError,
   getHealthyGeminiCandidates,
   loadAiModelRegistry,
@@ -91,20 +91,25 @@ export async function fetchWithValidatedRedirects(
   extraHeaders: Record<string, string> = {}
 ): Promise<{ status: number; finalUrl: string; ok: boolean }> {
   let currentUrl = rawUrl;
-  for (let hop = 0; hop < 4; hop++) {
+  for (let hop = 0; hop < 6; hop++) {
     if (!isSafeExternalHttpUrl(currentUrl)) {
       throw new Error('Blocked unsafe redirect destination');
     }
     const resp = await fetch(currentUrl, {
       method,
       redirect: 'manual',
-      signal: (AbortSignal as any).timeout(5500),
+      signal: (AbortSignal as any).timeout(6500),
       headers: {
-        'User-Agent': 'WindowsFixWizard-LinkVerifier/1.1',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
         ...extraHeaders
       }
     });
     if (resp.status >= 300 && resp.status < 400) {
+      try {
+        await resp.body?.cancel();
+      } catch {}
       const location = resp.headers.get('location');
       if (!location) {
         return { status: resp.status, finalUrl: currentUrl, ok: false };
@@ -112,6 +117,9 @@ export async function fetchWithValidatedRedirects(
       currentUrl = new URL(location, currentUrl).href;
       continue;
     }
+    try {
+      await resp.body?.cancel();
+    } catch {}
     return { status: resp.status, finalUrl: currentUrl, ok: resp.ok || resp.status === 206 };
   }
   return { status: 310, finalUrl: currentUrl, ok: false };
@@ -128,9 +136,16 @@ export async function verifyUrlWithStatus(
     if (headResp.ok) {
       return { reachable: true, status: headResp.status, finalUrl: headResp.finalUrl };
     }
-    if (headResp.status === 405 || headResp.status === 403 || headResp.status === 400) {
-      const getResp = await fetchWithValidatedRedirects(rawUrl, 'GET', { Range: 'bytes=0-0' });
-      return { reachable: getResp.ok, status: getResp.status, finalUrl: getResp.finalUrl };
+    if (headResp.status === 405 || headResp.status === 403 || headResp.status === 400 || headResp.status === 406 || headResp.status === 429) {
+      const rangeResp = await fetchWithValidatedRedirects(rawUrl, 'GET', { Range: 'bytes=0-0' });
+      if (rangeResp.ok) {
+        return { reachable: true, status: rangeResp.status, finalUrl: rangeResp.finalUrl };
+      }
+      if (rangeResp.status === 400 || rangeResp.status === 403 || rangeResp.status === 405 || rangeResp.status === 406 || rangeResp.status === 416) {
+        const plainGetResp = await fetchWithValidatedRedirects(rawUrl, 'GET');
+        return { reachable: plainGetResp.ok, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
+      }
+      return { reachable: false, status: rangeResp.status, finalUrl: rangeResp.finalUrl };
     }
     return { reachable: false, status: headResp.status, finalUrl: headResp.finalUrl };
   } catch {
@@ -406,43 +421,22 @@ export async function discoverOfficialMicrosoftReplacement(params: {
     'deepinfra'
   ];
 
-  // Tier 1: Keyless / Zero-Signup AI Pool first (ranked by 6h benchmark registry)
+  // Tier 1: Unified Keyless / Zero-Signup AI Pool first (ranked across built-in + auto-discovered + manual endpoints)
   if (registry.keylessFallbackEnabled !== false) {
-    const keylessProviders = orderList.filter((p): p is Exclude<ProviderId, 'gemini'> =>
-      KEYLESS_PROVIDER_IDS.includes(p)
-    );
-    for (const kp of keylessProviders) {
-      try {
-        const res = await callExternalFreeProvider(kp, safeExternalPrompt, {
-          registry,
-          timeoutMs: 18000,
-          maxTokens: 900
-        });
-        if (res?.text) {
-          recordRegistryUsage(kp, res.modelUsed, false);
-          const candidates = extractCandidateUrlsFromAiResponse(res.text);
-          const verified = await verifyCandidateList(candidates, brokenUrl, kp, res.modelUsed, 'keyless');
-          if (verified) return verified;
-        }
-      } catch {
-        // advance to next keyless provider
-      }
-    }
-
     try {
-      const customRes = await callCustomKeylessEndpoints(safeExternalPrompt, {
+      const keylessRes = await callUnifiedKeylessPool(safeExternalPrompt, {
         registry,
         timeoutMs: 18000,
         maxTokens: 900
       });
-      if (customRes?.text) {
-        recordRegistryUsage(customRes.provider, customRes.modelUsed, false);
-        const candidates = extractCandidateUrlsFromAiResponse(customRes.text);
+      if (keylessRes?.text) {
+        recordRegistryUsage(keylessRes.provider, keylessRes.modelUsed, false);
+        const candidates = extractCandidateUrlsFromAiResponse(keylessRes.text);
         const verified = await verifyCandidateList(
           candidates,
           brokenUrl,
-          customRes.provider,
-          customRes.modelUsed,
+          keylessRes.provider,
+          keylessRes.modelUsed,
           'keyless'
         );
         if (verified) return verified;

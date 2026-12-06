@@ -1,4 +1,4 @@
-# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.120.1)
+# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.123.3)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[HTML 편집 모드 (`<>`)]** 에디터에 그대로 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있는 반응형 인라인 HTML 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -9,7 +9,7 @@
 
 ```html
 <!-- ========================================================================== -->
-<!-- 🛠️ Windows Fix Wizard v3.120.1 Official Google Blogger Template -->
+<!-- 🛠️ Windows Fix Wizard v3.123.3 Official Google Blogger Template -->
 <!-- 순서: 1.제목 - 2.본문 - 3.업데이트 - 4.앱 그림 - 5.다운로드 - 6.버전정보 - 7.시스템 요구 사항 - 8.제작자 및 공식 채널 안내 - 9.전체 업데이트 - 10.추천 태그 -->
 <!-- ========================================================================== -->
 
@@ -18,7 +18,7 @@
   <!-- [1. 제목 (Title Header Card)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.120.1
+      🚀 OFFICIAL SYSTEM RELEASE v3.123.3
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -67,15 +67,17 @@
   <!-- [3. 업데이트 (Latest Updates)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.120.1 주요 업데이트 사항
+      🚀 최신 v3.123.3 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
-        <li><b>🧠 13종 무료/무키 AI 6시간 벤치마크 순환 &amp; 실측 대시보드 (v3.120.1)</b>: Pollinations·OVHcloud·Duck.ai·Groq·Mistral·NVIDIA·Cohere·OpenRouter·Gemini 등 13종 프로바이더의 서킷 브레이커 통합, 워치독 GitOps Drift 차단 및 실측 텔레메트리를 적용했습니다.</li>
-        <li><b>🔄 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 3각 연동 &amp; Content Drift 감지</b>: 매 3시간(<code>17 */3 * * *</code>, 회당 3건) 수집·30분 보충 워치독, 동일 건수 ID 불일치 탐지, <code>deploy-pages.yml</code> 실시간 배포 로그 모니터를 지원합니다.</li>
-        <li><b>🔗 6시간 주기 무료 AI 우선 깨진 참고 링크 자가 치유</b>: 무키/무료 AI와 Search Grounding으로 공식 Microsoft URL(<code>learn.microsoft.com</code>, <code>support.microsoft.com</code>) HTTP 200 실검증 후 자동 반영·GitHub 푸시까지 완전자동화했습니다.</li>
+        <li><b>🔐 관리자 콘솔 전수 점검 · 인증 게이트 &amp; 경고 메일·로그 뷰어 복원 (v3.123.3)</b>: 미인증 콘솔 조기 마운트 차단, 공용 <code>adminAuth</code> 인증·다운로드 유틸 통일, <code>fetchLogSummary</code> 루프 제거, 테스트 경고 메일 발송 UI/API 복원 및 백엔드 로그 심각도 배지·정적 폴백을 보강했습니다.</li>
+        <li><b>🔍 자아성찰 심층 점검 &amp; 인증·모델 승격 정합화 (v3.123.2)</b>: 잔여 관리자 패널 패스키/세션 토큰 검증 통일, <code>DATA_DIR</code> 경로 일치, 수동 주력 승격(<code>promoteProvider</code>) 시 격리 플래그 자동 해제 및 코드·전 문서 동기화를 완료했습니다.</li>
+        <li><b>📊 일일 할당량 연속 보정 &amp; Gemini 멀티키 페일오버 (v3.123.1)</b>: <code>ensureDailyQuotaStatsUpToToday</code> 날짜 연속 병합, OVH 임베딩 모델 제외·공용 IP 429 일시 쿨다운·<code>custom</code> 통계 분리 및 6홉 링크 재검증(<code>GET</code> 폴백)을 구현했습니다.</li>
+        <li><b>🛡️ 회원가입 폐지 · 무로그인 즉시 이용 &amp; 관리자 5대 서브탭 (v3.121.0 ~ v3.123.0)</b>: 로그인 없는 익명 추천(<code>winfix_client_voter_id</code>)·로컬 <code>나의 실험실</code> 보관함 일원화와 관리자 전용 2탭 인증·5대 서브탭(<code>GitOps · 수집 제어</code>~<code>이슈 DB · 백업 · 관리자</code>) 개편을 완료했습니다.</li>
+        <li><b>🧠 AI 진단 정규화 &amp; 하이브리드 무가입·무키 AI 자동 발굴 (v3.122.0 ~ v3.122.1)</b>: 진단 응답 정규화·경쟁 상태 방지, <code>Pollinations Gen v1</code>·<code>LLM7</code>·공개 디렉터리·웹 검색 자동 발굴 무키 AI의 보안/한국어 JSON 검증 즉시 활성화 및 자동 격리를 적용했습니다.</li>
         <li><b>🎯 증상 선택형 4단계 진단 마법사 &amp; Pre-Flight AST+자동 롤백 래퍼</b>: 오류 코드 없이도 단계별 진단과 <code>Checkpoint-Computer</code>·<code>Restore_Registry.cmd</code> 자동 백업을 제공합니다.</li>
-        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 170+ 공인 DB</b>: 브라우저 샌드박스 실행 이력 30건 저장·재실행과 IndexedDB 오프라인 초고속 검색을 지원합니다.</li>
+        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 185+ 공인 DB</b>: 브라우저 샌드박스 실행 이력 30건 저장·재실행과 IndexedDB 오프라인 초고속 검색을 지원합니다.</li>
       </ul>
     </div>
   </div>
@@ -96,7 +98,7 @@
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.120.1)
+          https://windows-fix-wizard.ai.studio/ (v3.123.3)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -194,11 +196,11 @@
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.120.1</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.3</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 01일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 06일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -210,11 +212,11 @@
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">AI 진단 엔진</th>
-          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding) + 13종 무료/무키 AI 6시간 벤치마크 라우터</td>
+          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터</td>
         </tr>
         <tr>
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">데이터 및 보안 아키텍처</th>
-          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (170+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 백업 금고</td>
+          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (185+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고</td>
         </tr>
       </tbody>
     </table>
@@ -268,6 +270,16 @@
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.123.3 (2026-12-06)</b>: 관리자 콘솔 전수 점검 — 미인증 진입 401 API 폭주 차단 게이트, 전 컴포넌트 공용 <code>adminAuth</code> 세션·다운로드 유틸 통일, <code>fetchLogSummary</code> 루프 제거, 테스트 경고 메일 UI/API 복원 및 <code>monitoring</code> 뷰 통합·백엔드 로그 배지 교정</li>
+        <li><b>v3.123.2 (2026-12-05)</b>: 자아성찰 심층 점검 오류 수정 — 잔여 관리자 패널 패스키/세션 인증 헤더 검증 통일, <code>server.ts</code> <code>DATA_DIR</code> 일관화, 수동 주력 승격(<code>promoteProvider</code>) 시 격리 상태 초기화 및 전 문서 11종 <code>v3.123.2</code> 동기화</li>
+        <li><b>v3.123.1 (2026-12-05)</b>: <code>ensureDailyQuotaStatsUpToToday</code> 일일 할당량 연속 보정, <code>discoverLiveModels</code>·<code>key-status</code> Gemini 멀티키 페일오버, OVH 임베딩 모델 제외·공용 429 일시 쿨다운·<code>custom</code> 사용량 분리 및 링크 검증 6홉 리다이렉트/<code>GET</code> 폴백 적용</li>
+        <li><b>v3.123.0 (2026-12-05)</b>: 공개 회원가입(<code>403 SIGNUP_DISABLED</code>) 폐지 및 관리자 전용 2탭 인증 전환, 무로그인 익명 추천(<code>winfix_client_voter_id</code>)·로컬 <code>나의 실험실</code> 일원화 및 <code>이슈 DB · 백업 · 관리자</code> 서브탭·레거시 회원 정리 추가</li>
+        <li><b>v3.122.1 (2026-12-05)</b>: AI 오류 진단 정규화(<code>normalizeDiagnosticJsonResponse</code>)·경쟁 가드(<code>diagRequestSeqRef</code>)·<code>gemini-4-*</code> 파라미터 가드·표준 SFC/DISM 폴백·크로스 탭 <code>initialScriptRequest</code> 브리지 및 STT/PDF/라이트모드 개선</li>
+        <li><b>v3.122.0 (2026-12-03)</b>: 하이브리드 무가입·무키 AI 자동 발굴(<code>Pollinations Gen v1</code>, <code>LLM7</code>, 공개 디렉터리, 웹 검색) · 보안/한국어 JSON(<code>&gt;=55</code>) 자동 활성화 게이트 및 통합 순위 풀(<code>getRankedKeylessPool</code>)·자동 격리 구축</li>
+        <li><b>v3.121.0 (2026-12-03)</b>: 관리자 콘솔 5대 기능별 상단 서브탭(<code>GitOps · 수집 제어</code> 기본) 개편, 중복 Pages 모니터·레거시 AI 검증·미사용 AdSense 정리 및 통합 AI 키·DB·접이식 스테이징 큐 간소화</li>
+        <li><b>v3.120.4 (2026-12-03)</b>: 관리자 대시보드 GitHub PAT 검증 자동 저장·비공개 금고 콜드 스타트 복원, 웹 UI 내 <code>CRON_SECRET</code> 직접 입력·삭제 및 웹훅 감사 로그 발신 주체 표기/정리 기능 추가</li>
+        <li><b>v3.120.3 (2026-12-01)</b>: 자율 수집 Top-Up 패스 키리스 프로바이더 순환 교대·쿨다운 대기(<code>maxCooldownWaitMs</code>), 수집 전 완료형 벤치마크 분리 및 11개 전체 카테고리 확장</li>
+        <li><b>v3.120.2 (2026-12-01)</b>: 관리자 배포 대시보드 오류 배너·재시도 UI 복구(<code>DeploymentDashboardWidget</code>) 및 할당량 차트 실측/기준치 추정 배지 구분 표기(<code>DailyQuotaUsageChart</code>)</li>
         <li><b>v3.120.1 (2026-12-01)</b>: 워치독 GitOps Drift 차단(<code>runCollectorCadenceWatchdog</code>), 워크플로 조회 <code>?workflow=</code> 별칭·<code>ais-dev-*</code> 공개 도메인 매핑 교정 및 대시보드 합성 텔레메트리 제거·실측 영속화</li>
         <li><b>v3.120.0 (2026-11-30)</b>: 자아성찰 심층 감사 기반 13종 AI 서킷 브레이커 네임스페이스 통합(<code>isProviderModelCircuitOpen</code>), Duck.ai JS 챌린지 오탐 격리 방지, 이슈 변경 전 경로 <code>knownIssues.ts</code> 자동 시드 동기화 일원화 및 전체 문서 최신화</li>
         <li><b>v3.119.0 ~ v3.119.2 (2026-11-29 ~ 2026-11-30)</b>: 실서비스(<code>windows-fix-wizard.ai.studio</code>) ↔ GitHub 양방향 웹훅/3각 연동 점검, 동일 건수 Content Drift(ID 집합 불일치) 탐지 및 유휴 슬립 해제 자동 통합 보강</li>

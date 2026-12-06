@@ -116,6 +116,7 @@ function deriveExecutionTitle(code: string, runType: 'full' | 'prompt'): string 
 interface Props {
   language: 'ko' | 'en';
   initialScript?: string;
+  initialScriptRequest?: { script: string; nonce: number } | null;
 }
 
 interface VirtualService {
@@ -298,8 +299,11 @@ Write-Host "[+] Registry security policy applied: TLS 1.0 is now disabled." -For
   }
 ];
 
-export function PowerShellSandbox({ language, initialScript }: Props) {
+export function PowerShellSandbox({ language, initialScript, initialScriptRequest }: Props) {
   const [scriptText, setScriptText] = useState<string>(() => {
+    if (initialScriptRequest?.script && initialScriptRequest.script.trim()) {
+      return initialScriptRequest.script;
+    }
     return initialScript || SANDBOX_PRESETS[0].code;
   });
 
@@ -413,6 +417,21 @@ export function PowerShellSandbox({ language, initialScript }: Props) {
       setScriptText(initialScript);
     }
   }, [initialScript]);
+
+  useEffect(() => {
+    if (initialScriptRequest?.script && initialScriptRequest.script.trim()) {
+      setScriptText(initialScriptRequest.script);
+      setTerminalLines(prev => [
+        ...prev,
+        {
+          id: `line-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          text: `[Bridge] Loaded script into sandbox editor (${initialScriptRequest.script.length} chars)`,
+          type: 'info',
+          timestamp: new Date().toLocaleTimeString()
+        }
+      ]);
+    }
+  }, [initialScriptRequest?.nonce]);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const preRef = useRef<HTMLPreElement>(null);

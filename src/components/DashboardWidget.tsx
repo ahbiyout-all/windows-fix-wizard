@@ -142,6 +142,8 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
     else if (kName === 'API_KEY') friendlyName = language === 'en' ? 'Legacy Default' : '레거시 기본키';
     else if (kName === 'GITHUB_ACTIONS') friendlyName = language === 'en' ? 'GitHub Actions Sync' : 'GitHub Actions 동기화';
     else if (kName === 'KEYLESS_ROUTER') friendlyName = language === 'en' ? 'Keyless AI Router' : '무키 AI 라우터';
+    else if (kName === 'KEYLESS_NO_AUTH') friendlyName = language === 'en' ? 'Keyless Public AI' : '무키 공용 AI';
+    else if (kName === 'KEYLESS_CUSTOM') friendlyName = language === 'en' ? 'Discovered Keyless Gateway' : '자동발굴 무키 게이트웨이';
 
     return {
       name: friendlyName,

@@ -1,6 +1,54 @@
-# Patch Note - System Update (v3.121.0)
+# Patch Note - System Update (v3.123.3)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.121.0`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.3`.)
+
+---
+
+## [v3.123.3] - 2026-12-06 (KST)
+
+### 🔧 관리자 페이지 전수 점검 · 인증 게이트/재요청 루프/테스트 알림/로그 뷰어 수정 (`v3.123.3`)
+- **미인증 콘솔 게이트·인증 유틸 통일·재요청 루프 제거 (`src/utils/adminAuth.ts`, `src/App.tsx`, 6개 관리자 컴포넌트)**: `activeTab === 'admin'` 비인증 시 하위 컴포넌트 마운트와 401 API 폭주를 차단하는 인증 게이트를 적용하고, 공용 `getAdminAuthHeaders`/`clearStoredAdminSession`/`triggerBlobDownload`를 도입했으며 `logsFallbackRef`로 `fetchLogSummary` 연쇄 재요청 루프를 해소했습니다.
+- **경고 메일 테스트 발송 복원·백엔드 로그 모달·모니터링 탭 통합 (`server.ts`, `src/App.tsx`)**: `POST /api/engine/test-alert`의 수신처/SMTP 설정 무시 버그를 수정하고 센티넬 패널 테스트 발송 버튼·배너를 복원했으며, `monitoring` 분리 블록 통합·`backend_logs` 심각도 배지 및 정적 폴백·`issuesDatasetSizeKb` 메모이제이션을 적용했습니다.
+
+---
+
+## [v3.123.2] - 2026-12-05 (KST)
+
+### 🔧 자아성찰 심층 점검 오류 수정 · 인증/모델 승격 정합화 · 전체 문서(`v3.123.2`) 동기화
+- **인증 헤더·`DATA_DIR`·수동 모델 승격 격리 해제 수정 (`server.ts`, `AdminBackupPolicyModal.tsx`, `SystemEventLogPanel.tsx`, `PowerShellVerifierPanel.tsx`)**: 관리자 잔여 하위 컴포넌트의 `passkey:`/`winfix_admin_passkey_active` 토큰 검증 가드를 통일하고, `server.ts`의 `DATA_DIR` 환경변수 경로 정렬 및 `POST /api/ai/rotate-models` 수동 주력 승격(`promoteProvider`) 시 `modelBenchmarks`의 `quarantined`·`consecutiveFailures`까지 함께 복구하도록 수정했습니다.
+- **버전·환경변수·전 문서 11종 동기화 (`QuickSystemScanUtility.tsx`, `.env.example`, `/docs/*`)**: 잔여 `3.121.0` 스크립트/로그 표기 및 `DEEPINFRA_API_KEY` 누락을 보완하고 `/docs/*` 전 문서를 `v3.123.2` 최신 상태로 갱신했습니다.
+
+---
+
+## [v3.123.1] - 2026-12-05 (KST)
+
+### 🔧 일일 할당량 자동 보정 · 멀티키 탐색 페일오버 · 무키 AI 오격리/오분류/링크 검증 수정
+- **일일 할당량 연속 보정 & Gemini 멀티키 페일오버 (`server.ts`, `DailyQuotaUsageChart.tsx`)**: `ensureDailyQuotaStatsUpToToday`로 서버 기동/조회 시 누락 날짜를 오늘(KST)까지 연속 병합하고, `discoverLiveModels`·`key-status`가 유효 백업 Gemini 키를 순차 페일오버해 정상 키 상태가 가려지지 않도록 수정했습니다.
+- **무키 모델 429 공용 쿨다운 · 임베딩 제외 · Custom 메트릭 분리 · 6홉 링크 재검증 (`lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`)**: OVH 임베딩 모델(`bge-m3` 등)을 제외하고 공용 IP 429 제한 시 영구 격리 대신 `ovhCooldownUntil`/`pollinationsCooldownUntil`을 적용했으며, 자동발굴 엔드포인트 사용량을 `perProviderUsage.custom`으로 분리하고 링크 검증 엔진에 6홉 리다이렉트·일반 `GET` 폴백을 추가했습니다.
+
+---
+
+## [v3.123.0] - 2026-12-05 (KST)
+
+### 🛡️ 회원가입 폐지 · 관리자 전용 인증 전환 및 비로그인 즉시 이용 체계 확립
+- **공개 회원가입 차단 & 관리자 2탭 인증 (`server.ts`, `src/App.tsx`, `MemberManagementPanel.tsx`)**: `POST /api/auth/register`를 `403 SIGNUP_DISABLED`로 차단하고 `login`/`google-sync`/`admin/users`를 관리자 전용으로 제한했으며, 인증 모달을 `관리자 이메일 로그인`·`관리자 비상 인증` 2탭으로 단순화하고 레거시 일반 회원 일괄 정리(`DELETE /api/admin/users/legacy-members`)를 추가했습니다.
+- **익명 즉시 추천 & 로컬 보관함 일원화 (`src/App.tsx`)**: 일반 사용자는 로그인 없이 `winfix_client_voter_id` 기반 추천과 `LocalStorage`+`IndexedDB` 기반 `나의 실험실` 북마크/활동 기록을 즉시 이용할 수 있으며, 관리자 5번째 탭은 `이슈 DB · 백업 · 관리자`로 개편했습니다.
+
+---
+
+## [v3.122.1] - 2026-12-05 (KST)
+
+### 🔧 AI 오류 진단 파이프라인 정밀 점검 · 정규화 계층 및 크로스 탭 브리지 개선
+- **진단 정규화 · 경쟁 상태 방지 · Gemini 4 파라미터 가드 (`server.ts`, `src/App.tsx`)**: `normalizeDiagnosticJsonResponse`·`normalizeTroubleshootingResult`로 `sourceUrls`·`manualSteps`·출처 배지를 일관화하고, `diagRequestSeqRef` 요청 순번 가드·`gemini-4-*` 파라미터 정리·2단계 그라운딩 폴백·`http:`/`https:` URL 검증(`sanitizeHttpUrls`)을 적용했습니다.
+- **로컬 폴백 오매칭·크로스 탭 스크립트 브리지·STT 정리 수정 (`server.ts`, `src/App.tsx`, `InteractiveRoadmap.tsx`, `PowerShellSandbox.tsx`)**: 키워드 미일치(`highestScore < 5`) 시 표준 `sfc /scannow` + `DISM` 가이드를 반환하고, `initialScriptRequest` 브리지로 조건부 마운트 탭 스크립트 유실을 해결했으며 `recognition.abort()`·라이트모드 대비·PDF 일치성을 보강했습니다.
+
+---
+
+## [v3.122.0] - 2026-12-03
+
+### 🚀 하이브리드 무가입·무키 AI 모델 자동 발굴 · 통합 순위 풀 · 자동 격리 엔진 구축
+- **카탈로그 + 웹 검색 자동 발굴 & 보안/한국어 JSON 게이트 (`lib/ai-resilience-router.ts`)**: `Pollinations Gen v1`, `LLM7 Public API`, 공개 키리스 디렉터리 및 Gemini Search Grounding 웹 탐색으로 신규 무키 모델을 자동 발굴하고, 공인 HTTPS·리다이렉트·HTML 차단·한국어 JSON 점수(`>= 55`) 검증 통과 시 즉시 `custom:<id>`로 활성화합니다.
+- **통합 순위 풀(`getRankedKeylessPool`) & AI 허브 필터 (`src/App.tsx`)**: 내장/자동발굴/수동 무키 엔드포인트를 점수순으로 통합 순환하고 장애 모델을 자동 격리하며, 관리자 AI 허브에 `신규 무키 탐색·자동교체` 및 `자동발굴` 필터를 추가했습니다.
 
 ---
 

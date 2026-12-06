@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { detectSystemInfo, SystemInfoData } from './SystemInfoWidget';
 import { parseJsonResponse } from '../utils/safeFetch';
+import { getAdminAuthHeaders } from '../utils/adminAuth';
 
 export interface SystemEventLog {
   id: string;
@@ -365,13 +366,10 @@ export const SystemEventLogPanel: React.FC<SystemEventLogPanelProps> = ({
   const fetchEventLogs = async () => {
     setIsLoading(true);
     try {
-      const rawToken = typeof window !== 'undefined'
-        ? (localStorage.getItem('winfix_admin_token') || sessionStorage.getItem('winfix_admin_token'))
-        : null;
-      const adminToken = rawToken && rawToken !== 'local-admin-token' ? rawToken : null;
-      if (adminToken) {
+      const authHeaders = getAdminAuthHeaders();
+      if (authHeaders.Authorization) {
         const res = await fetch(`/api/admin/event-logs?limit=${limit}`, {
-          headers: { 'Authorization': `Bearer ${adminToken}` }
+          headers: authHeaders
         });
         if (res.ok) {
           const data = await parseJsonResponse<any>(res);

@@ -97,6 +97,8 @@ export interface ModelRotationHistoryEntry {
   score: number;
   latencyMs: number;
   reason: string;
+  discoveredActivated?: number;
+  quarantinedCount?: number;
 }
 
 export interface CustomKeylessEndpoint {
@@ -108,10 +110,26 @@ export interface CustomKeylessEndpoint {
   discoveredModels?: string[];
   enabled: boolean;
   addedAt: string;
+  origin?: 'manual' | 'auto-catalog' | 'auto-web-search';
+  discoverySource?: string;
+  consecutiveFailures?: number;
+  lastAutoPromotedAt?: string;
   lastVerifiedAt?: string;
   lastLatencyMs?: number;
   lastScore?: number;
   lastError?: string;
+}
+
+export interface KeylessDiscoverySummary {
+  lastRunAt: string | null;
+  catalogCandidatesFound: number;
+  webSearchCandidatesFound: number;
+  securityRejectedCount: number;
+  autoActivatedCount: number;
+  quarantinedCount: number;
+  topKeylessKey: string | null;
+  sourcesChecked: string[];
+  lastErrors?: string[];
 }
 
 export interface AiModelRegistry {
@@ -137,6 +155,7 @@ export interface AiModelRegistry {
   modelBenchmarks?: Record<string, ModelBenchmarkRecord>;
   rotationHistory?: ModelRotationHistoryEntry[];
   customKeylessEndpoints?: CustomKeylessEndpoint[];
+  keylessDiscoverySummary?: KeylessDiscoverySummary;
   circuitBreakers: Record<string, CircuitBreakerEntry>;
   telemetry: {
     totalRequests: number;
@@ -148,7 +167,7 @@ export interface AiModelRegistry {
     lastProviderUsed: string | null;
     lastModelUsed: string | null;
     lastUpdatedAt: string | null;
-    perProviderUsage: Record<ProviderId, number>;
+    perProviderUsage: Record<ProviderId, number> & { custom?: number };
   };
 }
 
@@ -170,7 +189,9 @@ export interface ProviderStrategyInfo {
   endpoint: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = process.env.DATA_DIR?.trim()
+  ? path.resolve(process.env.DATA_DIR.trim())
+  : path.join(process.cwd(), 'data');
 const REGISTRY_PATH = path.join(DATA_DIR, 'ai-model-registry.json');
 
 const PROHIBITED_GEMINI_PATTERNS = [
@@ -230,7 +251,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.121.0',
+  version: '3.123.3',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -335,6 +356,16 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
   modelBenchmarks: {},
   rotationHistory: [],
   customKeylessEndpoints: [],
+  keylessDiscoverySummary: {
+    lastRunAt: null,
+    catalogCandidatesFound: 0,
+    webSearchCandidatesFound: 0,
+    securityRejectedCount: 0,
+    autoActivatedCount: 0,
+    quarantinedCount: 0,
+    topKeylessKey: null,
+    sourcesChecked: []
+  },
   circuitBreakers: {},
   telemetry: {
     totalRequests: 0,
@@ -359,7 +390,8 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
       deepinfra: 0,
       ovh: 0,
       pollinations: 0,
-      duckai: 0
+      duckai: 0,
+      custom: 0
     }
   }
 };
@@ -798,22 +830,30 @@ export function loadAiModelRegistry(): AiModelRegistry {
         for (const pid of ALL_EXTERNAL_PROVIDER_IDS) {
           const list = parsed.providerModels[pid];
           if (Array.isArray(list) && list.length > 0) {
-            mergedProviderModels[pid] = list.filter((m: any): m is string => typeof m === 'string' && m.trim().length > 0);
+            mergedProviderModels[pid] = list.filter(
+              (m: any): m is string => typeof m === 'string' && m.trim().length > 0 && !isNonChatCatalogModel(m)
+            );
           }
         }
       }
 
       const safeCustomEndpoints: CustomKeylessEndpoint[] = Array.isArray(parsed?.customKeylessEndpoints)
-        ? parsed.customKeylessEndpoints.filter(
-            (ep: any): ep is CustomKeylessEndpoint =>
-              Boolean(ep && typeof ep === 'object' && typeof ep.id === 'string' && typeof ep.baseUrl === 'string' && isSafePublicHttpsUrl(ep.baseUrl))
-          )
+        ? parsed.customKeylessEndpoints
+            .filter(
+              (ep: any): ep is CustomKeylessEndpoint =>
+                Boolean(ep && typeof ep === 'object' && typeof ep.id === 'string' && typeof ep.baseUrl === 'string' && isSafePublicHttpsUrl(ep.baseUrl))
+            )
+            .map((ep: any) => ({
+              ...ep,
+              origin: ep.origin === 'auto-catalog' || ep.origin === 'auto-web-search' ? ep.origin : 'manual',
+              consecutiveFailures: Number(ep.consecutiveFailures || 0)
+            }))
         : [];
 
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.121.0',
+        version: '3.123.3',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -833,13 +873,13 @@ export function loadAiModelRegistry(): AiModelRegistry {
           : DEFAULT_GEMINI_MODELS,
         providerOrder: normalizedOrder,
         openrouterFreeModels: Array.isArray(parsed?.openrouterFreeModels) && parsed.openrouterFreeModels.length > 0
-          ? parsed.openrouterFreeModels.filter((id: any): id is string => typeof id === 'string' && id.trim().length > 0 && !id.includes('gemini-2.0'))
+          ? parsed.openrouterFreeModels.filter((id: any): id is string => typeof id === 'string' && id.trim().length > 0 && !id.includes('gemini-2.0') && !isNonChatCatalogModel(id))
           : DEFAULT_AI_MODEL_REGISTRY.openrouterFreeModels,
         pollinationsModels: Array.isArray(parsed?.pollinationsModels) && parsed.pollinationsModels.length > 0
           ? parsed.pollinationsModels.filter((m: any): m is string => typeof m === 'string' && m.trim().length > 0)
           : DEFAULT_AI_MODEL_REGISTRY.pollinationsModels,
         ovhModels: Array.isArray(parsed?.ovhModels) && parsed.ovhModels.length > 0
-          ? parsed.ovhModels.filter((m: any): m is string => typeof m === 'string' && m.trim().length > 0)
+          ? parsed.ovhModels.filter((m: any): m is string => typeof m === 'string' && m.trim().length > 0 && !isNonChatCatalogModel(m))
           : DEFAULT_AI_MODEL_REGISTRY.ovhModels,
         duckaiModels: Array.isArray(parsed?.duckaiModels) && parsed.duckaiModels.length > 0
           ? parsed.duckaiModels.filter((m: any): m is string => typeof m === 'string' && m.trim().length > 0)
@@ -851,6 +891,9 @@ export function loadAiModelRegistry(): AiModelRegistry {
         modelBenchmarks: parsed?.modelBenchmarks && typeof parsed.modelBenchmarks === 'object' ? parsed.modelBenchmarks : {},
         rotationHistory: Array.isArray(parsed?.rotationHistory) ? parsed.rotationHistory.slice(0, 25) : [],
         customKeylessEndpoints: safeCustomEndpoints,
+        keylessDiscoverySummary: parsed?.keylessDiscoverySummary && typeof parsed.keylessDiscoverySummary === 'object'
+          ? { ...DEFAULT_AI_MODEL_REGISTRY.keylessDiscoverySummary!, ...parsed.keylessDiscoverySummary }
+          : { ...DEFAULT_AI_MODEL_REGISTRY.keylessDiscoverySummary! },
         circuitBreakers: parsed?.circuitBreakers || {},
         telemetry: {
           ...DEFAULT_AI_MODEL_REGISTRY.telemetry,
@@ -905,6 +948,14 @@ function isNonChatCatalogModel(modelId: string): boolean {
   const lower = (modelId || '').toLowerCase();
   const banned = [
     'embed',
+    'bge-',
+    'e5-',
+    'gte-',
+    'minilm',
+    'nomic-',
+    'mxbai-',
+    'paraphrase-',
+    'snowflake-arctic-embed',
     'rerank',
     'reward',
     'parse',
@@ -1086,8 +1137,462 @@ function scoreDiscoveredGeminiModel(id: string): { priority: number; tier: Disco
   return { priority: 20, tier: 'other' };
 }
 
+export interface KeylessDiscoveryCandidate {
+  name: string;
+  baseUrl: string;
+  modelsUrl?: string;
+  defaultModel: string;
+  candidateModels?: string[];
+  origin: 'auto-catalog' | 'auto-web-search';
+  discoverySource: string;
+}
+
+const KEYED_OR_RETIRED_ENDPOINT_HOSTS = new Set<string>([
+  'api.openai.com',
+  'api.anthropic.com',
+  'api.groq.com',
+  'api.mistral.ai',
+  'integrate.api.nvidia.com',
+  'api.cohere.com',
+  'openrouter.ai',
+  'api.cloudflare.com',
+  'router.huggingface.co',
+  'api-inference.huggingface.co',
+  'api.cerebras.ai',
+  'api.deepinfra.com',
+  'models.github.ai',
+  'generativelanguage.googleapis.com',
+  'api.together.xyz',
+  'api.fireworks.ai',
+  'api.deepseek.com',
+  'api.perplexity.ai',
+  'api.x.ai'
+]);
+
+const MAX_AUTO_KEYLESS_ENDPOINTS = 12;
+
+function normalizeKeylessBaseUrl(rawUrl: string): string {
+  return String(rawUrl || '')
+    .trim()
+    .replace(/\/chat\/completions\/?$/i, '')
+    .replace(/\/+$/, '');
+}
+
+function isAllowedAutoKeylessCandidateUrl(rawUrl: unknown): boolean {
+  if (!isSafePublicHttpsUrl(rawUrl)) return false;
+  try {
+    const parsed = new URL(String(rawUrl).trim());
+    const host = parsed.hostname.toLowerCase();
+    if (KEYED_OR_RETIRED_ENDPOINT_HOSTS.has(host)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function extractFreeChatModelsFromOpenAiCatalog(
+  payload: any,
+  preferredKeywords: string[],
+  maxCount = 8,
+  onlyFreeSuffix = false
+): string[] {
+  const list: any[] = Array.isArray(payload?.data)
+    ? payload.data
+    : (Array.isArray(payload) ? payload : []);
+  const slugs = list
+    .map((item) => {
+      if (typeof item === 'string') return item.trim();
+      if (!item || typeof item !== 'object') return '';
+      if (item.paid_only === true || item.community === true || item.usage_based_only === true) return '';
+      if (String(item.tier || '').toLowerCase() === 'pro') return '';
+      const cat = String(item.category || item.model_type || item.type || 'chat').toLowerCase();
+      if (cat && !cat.includes('text') && !cat.includes('chat') && !cat.includes('completion')) return '';
+      const id = String(item.id || item.name || '').trim();
+      if (onlyFreeSuffix && id !== 'kilo-auto/free' && !id.endsWith(':free')) return '';
+      return id;
+    })
+    .filter((id) => Boolean(id) && id.length <= 100 && !isNonChatCatalogModel(id));
+
+  const unique = Array.from(new Set(slugs));
+  if (unique.length === 0) return [];
+  return rankModelsByPreferredKeywords(unique, preferredKeywords, maxCount);
+}
+
+const BUILTIN_KEYLESS_HOSTS = [
+  'text.pollinations.ai',
+  'oai.endpoints.kepler.ai.cloud.ovh.net',
+  'duckduckgo.com',
+  'duck.ai'
+];
+
+async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
+  candidates: KeylessDiscoveryCandidate[];
+  sourcesChecked: string[];
+  securityRejectedCount: number;
+  errors: string[];
+}> {
+  const candidates: KeylessDiscoveryCandidate[] = [];
+  const sourcesChecked: string[] = [];
+  const errors: string[] = [];
+  let securityRejectedCount = 0;
+
+  // 1) Multi-gateway known keyless OpenAI-compatible feeds (GET catalog only)
+  const seedSpecs: Array<{
+    name: string;
+    baseUrl: string;
+    modelsUrl: string;
+    defaultModel: string;
+    source: string;
+    preferred: string[];
+    onlyFreeSuffix?: boolean;
+  }> = [
+    {
+      name: 'Kilo Free Gateway',
+      baseUrl: 'https://api.kilo.ai/api/gateway',
+      modelsUrl: 'https://api.kilo.ai/api/gateway/models',
+      defaultModel: 'kilo-auto/free',
+      source: 'catalog:kilo-gateway',
+      preferred: ['kilo-auto/free', 'baidu/ernie-5.5-flash-preview:free', 'nvidia/nemotron-3.5-lightning:free', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'free'],
+      onlyFreeSuffix: true
+    },
+    {
+      name: 'LLM7 Public API',
+      baseUrl: 'https://api.llm7.io/v1',
+      modelsUrl: 'https://api.llm7.io/v1/models',
+      defaultModel: 'mistral-Nemo-Instruct-2407',
+      source: 'catalog:llm7-public',
+      preferred: ['mistral-nemo', 'codestral-latest', 'gpt-oss:20b', 'qwen', 'llama', 'gemma', 'deepseek']
+    }
+  ];
+
+  await Promise.all([
+    ...seedSpecs.map(async (spec) => {
+      sourcesChecked.push(spec.source);
+      try {
+        const resp = await fetch(spec.modelsUrl, {
+          signal: AbortSignal.timeout(7000),
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
+        });
+        if (resp.url && !isSafePublicHttpsUrl(resp.url)) {
+          securityRejectedCount++;
+          return;
+        }
+        if (resp.ok) {
+          const json: any = await resp.json().catch(() => null);
+          const ranked = extractFreeChatModelsFromOpenAiCatalog(json, spec.preferred, 6, Boolean(spec.onlyFreeSuffix));
+          candidates.push({
+            name: spec.name,
+            baseUrl: spec.baseUrl,
+            modelsUrl: spec.modelsUrl,
+            defaultModel: ranked[0] || spec.defaultModel,
+            candidateModels: ranked.length > 0 ? ranked : [spec.defaultModel],
+            origin: 'auto-catalog',
+            discoverySource: spec.source
+          });
+        }
+      } catch (err: any) {
+        errors.push(`${spec.source}: ${err?.message || err}`);
+      }
+    }),
+    // 2) Open-source community keyless/free-LLM JSON directories
+    (async () => {
+      const feedUrls = [
+        { id: 'dir:mnfst-awesome-free-llm', url: 'https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/data.json' },
+        { id: 'dir:clawlabs-free-ai-models', url: 'https://raw.githubusercontent.com/ClawLabsAI/free-ai-models/main/data/models.json' }
+      ];
+      for (const feed of feedUrls) {
+        sourcesChecked.push(feed.id);
+        try {
+          const resp = await fetch(feed.url, {
+            signal: AbortSignal.timeout(7000),
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
+          });
+          if (!resp.ok) continue;
+          const json: any = await resp.json().catch(() => null);
+          const entries: any[] = Array.isArray(json)
+            ? json
+            : (Array.isArray(json?.providers) ? json.providers : (Array.isArray(json?.apis) ? json.apis : []));
+          for (const entry of entries.slice(0, 40)) {
+            if (!entry || typeof entry !== 'object') continue;
+            const rawUrl = String(entry.baseUrl || entry.base_url || entry.endpoint || entry.api_url || entry.url || '').trim();
+            const descText = String(entry.description || '').toLowerCase();
+            const authFlag = String(entry.auth || entry.authType || entry.signup || '').toLowerCase();
+            const requiresVerificationOrKey =
+              entry.requires_api_key === true ||
+              entry.apiKeyRequired === true ||
+              authFlag.includes('key') ||
+              authFlag.includes('signup') ||
+              /payment card|phone verification|identity verification|registered users/i.test(descText);
+            const explicitlyKeyless =
+              entry.requires_api_key === false ||
+              entry.apiKeyRequired === false ||
+              authFlag === 'none' ||
+              authFlag === 'keyless' ||
+              authFlag === 'anonymous' ||
+              /no api key required|no key and no account|free anonymous tier|no signup/i.test(descText);
+            if (!rawUrl || requiresVerificationOrKey || !explicitlyKeyless) continue;
+            const normUrl = normalizeKeylessBaseUrl(rawUrl);
+            try {
+              const host = new URL(normUrl).hostname.toLowerCase();
+              if (BUILTIN_KEYLESS_HOSTS.some((bh) => host === bh || host.endsWith(`.${bh}`))) continue;
+            } catch {
+              continue;
+            }
+            if (!isAllowedAutoKeylessCandidateUrl(normUrl)) {
+              if (/^https?:\/\//i.test(rawUrl)) securityRejectedCount++;
+              continue;
+            }
+            const rawModelList: string[] = Array.isArray(entry.models)
+              ? entry.models
+                  .map((m: any) => (typeof m === 'string' ? m.trim() : String(m?.id || m?.name || '').trim()))
+                  .filter((m: string) => Boolean(m) && !m.startsWith('+') && !isNonChatCatalogModel(m))
+              : [];
+            const defaultModel = String(entry.defaultModel || entry.model || rawModelList[0] || '').trim();
+            if (!defaultModel || isNonChatCatalogModel(defaultModel)) continue;
+            candidates.push({
+              name: String(entry.name || new URL(normUrl).hostname).slice(0, 60),
+              baseUrl: normUrl,
+              modelsUrl: entry.modelsUrl && isSafePublicHttpsUrl(entry.modelsUrl) ? String(entry.modelsUrl) : undefined,
+              defaultModel,
+              candidateModels: rawModelList.length > 0 ? rawModelList.slice(0, 5) : [defaultModel],
+              origin: 'auto-catalog',
+              discoverySource: feed.id
+            });
+          }
+        } catch (err: any) {
+          errors.push(`${feed.id}: ${err?.message || err}`);
+        }
+      }
+    })()
+  ]);
+
+  return { candidates, sourcesChecked, securityRejectedCount, errors };
+}
+
+async function discoverKeylessCandidatesViaWebSearch(
+  geminiKey: string,
+  registry: AiModelRegistry
+): Promise<{
+  candidates: KeylessDiscoveryCandidate[];
+  securityRejectedCount: number;
+  error?: string;
+}> {
+  if (!geminiKey || !geminiKey.startsWith('AIza')) {
+    return { candidates: [], securityRejectedCount: 0 };
+  }
+  let securityRejectedCount = 0;
+  try {
+    const ai = new GoogleGenAI({
+      apiKey: geminiKey,
+      httpOptions: { timeout: 15000, headers: { 'User-Agent': 'aistudio-build' } }
+    });
+    const groundingModel =
+      registry.geminiModels.find((m) => m.enabled && m.supportsGrounding && !isCircuitOpen(registry, m.id))?.id ||
+      'gemini-4-hydrogen';
+
+    const prompt = `Search the live web for currently active, public, completely FREE OpenAI-compatible text/chat LLM API endpoints in 2025-2026 that require NO signup and NO API key (anonymous access) at /v1/chat/completions.
+Exclude endpoints requiring API keys or signup (exclude openai.com, anthropic.com, groq.com, mistral.ai, openrouter.ai, deepinfra.com, models.github.ai, nvidia.com, cloudflare.com, huggingface.co, cerebras.ai).
+Return ONLY a raw JSON array of up to 5 verified public candidates using this exact schema:
+[
+  {
+    "name": "Short Provider Name",
+    "baseUrl": "https://example.com/v1",
+    "modelsUrl": "https://example.com/v1/models",
+    "defaultModel": "valid-chat-model-id"
+  }
+]
+If none can be reliably verified, return [].`;
+
+    const response = await ai.models.generateContent({
+      model: groundingModel,
+      contents: prompt,
+      config: { tools: [{ googleSearch: {} }] }
+    });
+    const raw = stripMarkdownJsonFences(response?.text || '[]');
+    const startIdx = raw.indexOf('[');
+    const endIdx = raw.lastIndexOf(']');
+    if (startIdx === -1 || endIdx <= startIdx) {
+      return { candidates: [], securityRejectedCount: 0 };
+    }
+    const parsed = JSON.parse(raw.slice(startIdx, endIdx + 1));
+    if (!Array.isArray(parsed)) return { candidates: [], securityRejectedCount: 0 };
+
+    const candidates: KeylessDiscoveryCandidate[] = [];
+    for (const item of parsed.slice(0, 6)) {
+      if (!item || typeof item !== 'object') continue;
+      const baseUrl = normalizeKeylessBaseUrl(String(item.baseUrl || ''));
+      const modelsUrl = typeof item.modelsUrl === 'string' ? item.modelsUrl.trim() : undefined;
+      const defaultModel = String(item.defaultModel || '').trim().slice(0, 120);
+      const name = String(item.name || '').trim().slice(0, 60);
+      if (!name || !defaultModel || isNonChatCatalogModel(defaultModel)) continue;
+      if (!isAllowedAutoKeylessCandidateUrl(baseUrl)) {
+        securityRejectedCount++;
+        continue;
+      }
+      if (modelsUrl && !isAllowedAutoKeylessCandidateUrl(modelsUrl)) {
+        securityRejectedCount++;
+        continue;
+      }
+      candidates.push({
+        name,
+        baseUrl,
+        modelsUrl,
+        defaultModel,
+        candidateModels: [defaultModel],
+        origin: 'auto-web-search',
+        discoverySource: `web-search:${groundingModel}`
+      });
+    }
+    return { candidates, securityRejectedCount };
+  } catch (err: any) {
+    return { candidates: [], securityRejectedCount, error: `Web search keyless discovery: ${err?.message || err}` };
+  }
+}
+
+async function verifyAndAutoActivateKeylessCandidates(
+  registry: AiModelRegistry,
+  candidates: KeylessDiscoveryCandidate[]
+): Promise<{
+  autoActivatedCount: number;
+  probedCount: number;
+  rejectedCount: number;
+}> {
+  if (!Array.isArray(registry.customKeylessEndpoints)) {
+    registry.customKeylessEndpoints = [];
+  }
+  const nowIso = new Date().toISOString();
+  let autoActivatedCount = 0;
+  let probedCount = 0;
+  let rejectedCount = 0;
+
+  // Deduplicate candidates by normalized baseUrl
+  const uniqueMap = new Map<string, KeylessDiscoveryCandidate>();
+  for (const cand of candidates) {
+    const norm = normalizeKeylessBaseUrl(cand.baseUrl);
+    if (!norm || !isAllowedAutoKeylessCandidateUrl(norm)) {
+      rejectedCount++;
+      continue;
+    }
+    if (!uniqueMap.has(norm)) {
+      uniqueMap.set(norm, { ...cand, baseUrl: norm });
+    }
+  }
+
+  for (const cand of Array.from(uniqueMap.values()).slice(0, 8)) {
+    const existing = registry.customKeylessEndpoints.find(
+      (ep) => normalizeKeylessBaseUrl(ep.baseUrl) === cand.baseUrl
+    );
+    // Respect manual opt-out or already freshly verified (< 3h ago) active entries
+    if (existing && existing.origin === 'manual') {
+      if (cand.candidateModels && cand.candidateModels.length > 0) {
+        existing.discoveredModels = Array.from(new Set([...(existing.discoveredModels || []), ...cand.candidateModels])).slice(0, 10);
+      }
+      continue;
+    }
+    if (existing && existing.enabled && existing.lastVerifiedAt) {
+      const ageMs = Date.now() - new Date(existing.lastVerifiedAt).getTime();
+      if (Number.isFinite(ageMs) && ageMs < 3 * 3600 * 1000 && (existing.lastScore || 0) >= 55) {
+        if (cand.candidateModels && cand.candidateModels.length > 0) {
+          existing.discoveredModels = Array.from(new Set([...(existing.discoveredModels || []), ...cand.candidateModels])).slice(0, 10);
+        }
+        continue;
+      }
+    }
+
+    // Try up to 2 model candidates from this endpoint with security + Korean JSON check
+    const modelsToTry = Array.from(
+      new Set([...(cand.candidateModels || []), cand.defaultModel].filter((m) => m && !isNonChatCatalogModel(m)))
+    ).slice(0, 2);
+
+    let activatedThisEndpoint = false;
+    for (const candidateModel of modelsToTry) {
+      probedCount++;
+      const tempEp: CustomKeylessEndpoint = {
+        id: existing?.id || `ckep-auto-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        name: cand.name,
+        baseUrl: cand.baseUrl,
+        modelsUrl: cand.modelsUrl,
+        defaultModel: candidateModel,
+        discoveredModels: modelsToTry,
+        enabled: true,
+        addedAt: existing?.addedAt || nowIso,
+        origin: cand.origin,
+        discoverySource: cand.discoverySource
+      };
+
+      const probe = await probeCustomKeylessEndpoint(tempEp, KOREAN_JSON_BENCHMARK_PROMPT, 1200);
+      if (probe.isValid && probe.text) {
+        const evalRes = scoreKoreanJsonBenchmark(probe.text, probe.latencyMs);
+        if (evalRes.jsonValid && evalRes.score >= 55) {
+          const finalEp: CustomKeylessEndpoint = {
+            ...tempEp,
+            defaultModel: candidateModel,
+            discoveredModels: Array.from(new Set([candidateModel, ...(cand.candidateModels || [])])).slice(0, 10),
+            enabled: true,
+            consecutiveFailures: 0,
+            lastVerifiedAt: nowIso,
+            lastLatencyMs: probe.latencyMs,
+            lastScore: evalRes.score,
+            lastAutoPromotedAt: nowIso,
+            lastError: undefined
+          };
+          if (existing) {
+            Object.assign(existing, finalEp);
+          } else {
+            registry.customKeylessEndpoints.push(finalEp);
+          }
+          for (const cbKey of Object.keys(registry.circuitBreakers || {})) {
+            if (cbKey.startsWith(`custom:${finalEp.id}:`)) {
+              delete registry.circuitBreakers[cbKey];
+            }
+          }
+          updateBenchmarkRecord(registry, {
+            key: `custom:${finalEp.id}:${candidateModel}`,
+            provider: `custom:${finalEp.id}`,
+            modelId: candidateModel,
+            isKeyless: true,
+            success: true,
+            rawText: probe.text,
+            latencyMs: probe.latencyMs
+          });
+          autoActivatedCount++;
+          activatedThisEndpoint = true;
+          break;
+        }
+      }
+    }
+
+    if (!activatedThisEndpoint) {
+      rejectedCount++;
+      if (existing) {
+        existing.consecutiveFailures = (existing.consecutiveFailures || 0) + 1;
+        existing.lastError = '자동 검증(보안·한국어 JSON) 미통과';
+        if (existing.consecutiveFailures >= 3) {
+          existing.enabled = false;
+        }
+      }
+    }
+  }
+
+  // Enforce cap on auto-discovered endpoints while always preserving manual entries
+  const manualEps = registry.customKeylessEndpoints.filter((ep) => !ep.origin || ep.origin === 'manual');
+  const autoEps = registry.customKeylessEndpoints
+    .filter((ep) => ep.origin === 'auto-catalog' || ep.origin === 'auto-web-search')
+    .filter((ep) => !((ep.consecutiveFailures || 0) >= 4 && !ep.enabled))
+    .sort((a, b) => {
+      if (a.enabled !== b.enabled) return a.enabled ? -1 : 1;
+      return (b.lastScore || 0) - (a.lastScore || 0);
+    })
+    .slice(0, MAX_AUTO_KEYLESS_ENDPOINTS);
+
+  registry.customKeylessEndpoints = [...manualEps, ...autoEps];
+  return { autoActivatedCount, probedCount, rejectedCount };
+}
+
 export async function discoverLiveModels(options?: {
   geminiApiKey?: string;
+  geminiApiKeys?: string[];
+  verifyNewKeylessCandidates?: boolean;
 }): Promise<{
   registry: AiModelRegistry;
   geminiDiscoveredCount: number;
@@ -1100,11 +1605,17 @@ export async function discoverLiveModels(options?: {
   cohereDiscoveredCount: number;
   deepinfraDiscoveredCount: number;
   customKeylessCount: number;
+  catalogCandidatesFound: number;
+  webSearchCandidatesFound: number;
+  autoActivatedCount: number;
+  securityRejectedCount: number;
+  invalidGeminiKeys: string[];
   errors: string[];
 }> {
   const registry = loadAiModelRegistry();
   pruneExpiredCircuitBreakers(registry);
   const errors: string[] = [];
+  const invalidGeminiKeySet = new Set<string>();
   let geminiDiscoveredCount = 0;
   let openrouterDiscoveredCount = 0;
   let pollinationsDiscoveredCount = 0;
@@ -1117,66 +1628,115 @@ export async function discoverLiveModels(options?: {
   let customKeylessCount = 0;
   const nowIso = new Date().toISOString();
 
-  // 1. Discover Gemini models via @google/genai ai.models.list()
-  const geminiKey = (options?.geminiApiKey || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
-  if (geminiKey && geminiKey.startsWith('AIza')) {
-    try {
-      const ai = new GoogleGenAI({
-        apiKey: geminiKey,
-        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
-      });
-      const pager = await ai.models.list({ config: { pageSize: 100 } });
-      const discoveredMap = new Map<string, DiscoveredGeminiModel>();
+  // 1. Discover Gemini models via @google/genai ai.models.list() with automatic multi-key failover
+  const candidateGeminiKeys = Array.from(
+    new Set(
+      [
+        ...(Array.isArray(options?.geminiApiKeys) ? options!.geminiApiKeys : []),
+        options?.geminiApiKey,
+        process.env.GEMINI_API_KEY,
+        process.env.GOOGLE_API_KEY
+      ]
+        .map((k) => String(k || '').trim())
+        .filter((k) => k.startsWith('AIza') && k.length >= 30)
+    )
+  );
 
-      for (const existing of registry.geminiModels) {
-        if (!isProhibitedGeminiModel(existing.id)) {
-          discoveredMap.set(existing.id, existing);
+  let workingGeminiKey = '';
+  if (candidateGeminiKeys.length > 0) {
+    let lastGeminiCatalogErr: any = null;
+    for (const candidateKey of candidateGeminiKeys) {
+      try {
+        const ai = new GoogleGenAI({
+          apiKey: candidateKey,
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+        });
+        const pager = await ai.models.list({ config: { pageSize: 100 } });
+        const discoveredMap = new Map<string, DiscoveredGeminiModel>();
+
+        for (const existing of registry.geminiModels) {
+          if (!isProhibitedGeminiModel(existing.id)) {
+            discoveredMap.set(existing.id, existing);
+          }
+        }
+
+        for await (const model of pager) {
+          const rawName = (model.name || '').replace(/^models\//, '').trim();
+          if (!rawName || isProhibitedGeminiModel(rawName)) continue;
+          const methods: string[] = Array.isArray((model as any).supportedActions)
+            ? (model as any).supportedActions
+            : (Array.isArray((model as any).supportedGenerationMethods) ? (model as any).supportedGenerationMethods : ['generateContent']);
+          if (!methods.some((m) => String(m).toLowerCase().includes('generatecontent'))) continue;
+          if (!rawName.toLowerCase().includes('gemini')) continue;
+
+          geminiDiscoveredCount++;
+          const { priority, tier } = scoreDiscoveredGeminiModel(rawName);
+          const existing = discoveredMap.get(rawName);
+          discoveredMap.set(rawName, {
+            id: rawName,
+            displayName: model.displayName || existing?.displayName || rawName,
+            tier,
+            supportsGrounding: !rawName.toLowerCase().includes('gemma'),
+            enabled: existing ? existing.enabled : priority <= 12,
+            priority: existing?.source === 'default' && existing.priority <= 10 ? existing.priority : priority,
+            source: existing?.source === 'default' ? 'default' : 'auto-discovered',
+            lastVerifiedAt: nowIso
+          });
+        }
+
+        registry.geminiModels = Array.from(discoveredMap.values())
+          .sort((a, b) => a.priority - b.priority)
+          .slice(0, 18);
+        workingGeminiKey = candidateKey;
+        break;
+      } catch (err: any) {
+        lastGeminiCatalogErr = err;
+        const classified = classifyAiError(err);
+        if (classified.type === 'INVALID_KEY') {
+          invalidGeminiKeySet.add(candidateKey);
         }
       }
-
-      for await (const model of pager) {
-        const rawName = (model.name || '').replace(/^models\//, '').trim();
-        if (!rawName || isProhibitedGeminiModel(rawName)) continue;
-        const methods: string[] = Array.isArray((model as any).supportedActions)
-          ? (model as any).supportedActions
-          : (Array.isArray((model as any).supportedGenerationMethods) ? (model as any).supportedGenerationMethods : ['generateContent']);
-        if (!methods.some((m) => String(m).toLowerCase().includes('generatecontent'))) continue;
-        if (!rawName.toLowerCase().includes('gemini')) continue;
-
-        geminiDiscoveredCount++;
-        const { priority, tier } = scoreDiscoveredGeminiModel(rawName);
-        const existing = discoveredMap.get(rawName);
-        discoveredMap.set(rawName, {
-          id: rawName,
-          displayName: model.displayName || existing?.displayName || rawName,
-          tier,
-          supportsGrounding: !rawName.toLowerCase().includes('gemma'),
-          enabled: existing ? existing.enabled : priority <= 12,
-          priority: existing?.source === 'default' && existing.priority <= 10 ? existing.priority : priority,
-          source: existing?.source === 'default' ? 'default' : 'auto-discovered',
-          lastVerifiedAt: nowIso
-        });
-      }
-
-      registry.geminiModels = Array.from(discoveredMap.values())
-        .sort((a, b) => a.priority - b.priority)
-        .slice(0, 18);
-    } catch (err: any) {
-      errors.push(`Gemini catalog discovery: ${err?.message || err}`);
+    }
+    if (!workingGeminiKey && lastGeminiCatalogErr) {
+      errors.push(`Gemini catalog discovery: ${lastGeminiCatalogErr?.message || lastGeminiCatalogErr}`);
     }
   } else {
     errors.push('Gemini discovery skipped (no valid server AIza key configured).');
   }
 
   const cohereCred = resolveProviderCredentials('cohere').key;
+  const webSearchGeminiKeys = workingGeminiKey
+    ? [workingGeminiKey]
+    : candidateGeminiKeys.filter((k) => !invalidGeminiKeySet.has(k));
 
-  // 2. Discover free & keyless catalogs in parallel
-  await Promise.all([
+  // 2. Discover free & keyless catalogs in parallel (including expanded public directories + web search grounding)
+  const [dirDiscovery, webDiscovery] = await Promise.all([
+    discoverKeylessCandidatesFromPublicDirectories(),
+    (async () => {
+      if (webSearchGeminiKeys.length === 0) {
+        return { candidates: [] as KeylessDiscoveryCandidate[], securityRejectedCount: 0 };
+      }
+      let lastRes: { candidates: KeylessDiscoveryCandidate[]; securityRejectedCount: number; error?: string } = {
+        candidates: [],
+        securityRejectedCount: 0
+      };
+      for (const searchKey of webSearchGeminiKeys) {
+        const res = await discoverKeylessCandidatesViaWebSearch(searchKey, registry);
+        lastRes = res;
+        if (!res.error) return res;
+        if (classifyAiError(res.error).type === 'INVALID_KEY') {
+          invalidGeminiKeySet.add(searchKey);
+          continue;
+        }
+        break;
+      }
+      return lastRes;
+    })(),
     (async () => {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -1200,7 +1760,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -1231,7 +1791,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -1241,8 +1801,8 @@ export async function discoverLiveModels(options?: {
             .filter((id) => Boolean(id) && !isNonChatCatalogModel(id));
           const uniqueSlugs = Array.from(new Set(chatSlugs));
           if (uniqueSlugs.length > 0) {
-            const preferred = ['meta-llama-3_3-70b', 'mistral-small-3.2', 'gemma-4', 'llama-3.1', 'deepseek-v4', 'qwen3'];
-            const ranked = rankModelsByPreferredKeywords(uniqueSlugs, preferred, 10);
+            const preferred = ['gemma-4', 'qwen3', 'mistral-small-3.2', 'deepseek-v4', 'meta-llama-3_3-70b', 'llama-3.1'];
+            const ranked = rankModelsByPreferredKeywords(uniqueSlugs, preferred, 12);
             registry.ovhModels = ranked;
             registry.providerModels.ovh = ranked;
             ovhDiscoveredCount = uniqueSlugs.length;
@@ -1291,7 +1851,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -1315,7 +1875,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -1339,7 +1899,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -1367,7 +1927,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3'
           }
         });
         if (cohereResp.ok) {
@@ -1387,27 +1947,51 @@ export async function discoverLiveModels(options?: {
     })()
   ]);
 
-  // 3. Discover models from enabled custom public HTTPS keyless OpenAI-compatible endpoints
+  if (dirDiscovery.errors.length > 0) errors.push(...dirDiscovery.errors);
+  if ((webDiscovery as any).error) errors.push((webDiscovery as any).error);
+
+  const combinedCandidates: KeylessDiscoveryCandidate[] = [
+    ...dirDiscovery.candidates,
+    ...webDiscovery.candidates
+  ];
+
+  // 3. Verify & auto-activate newly discovered keyless candidates when allowed (default true)
+  let autoActivatedCount = 0;
+  let verifyRejectedCount = 0;
+  if (options?.verifyNewKeylessCandidates !== false && combinedCandidates.length > 0 && registry.keylessFallbackEnabled !== false) {
+    const verifyRes = await verifyAndAutoActivateKeylessCandidates(registry, combinedCandidates);
+    autoActivatedCount = verifyRes.autoActivatedCount;
+    verifyRejectedCount = verifyRes.rejectedCount;
+  }
+
+  // 4. Refresh models lists from enabled custom/auto-discovered public HTTPS keyless OpenAI-compatible endpoints
   const validCustom = (registry.customKeylessEndpoints || []).filter((ep) => isSafePublicHttpsUrl(ep.baseUrl));
-  for (const ep of validCustom.slice(0, 5)) {
+  for (const ep of validCustom.slice(0, 8)) {
     if (!ep.enabled) continue;
     const candidateModelsUrl = ep.modelsUrl && isSafePublicHttpsUrl(ep.modelsUrl)
       ? ep.modelsUrl
-      : `${ep.baseUrl.replace(/\/chat\/completions\/?$/i, '').replace(/\/+$/, '')}/models`;
+      : `${normalizeKeylessBaseUrl(ep.baseUrl)}/models`;
     if (!isSafePublicHttpsUrl(candidateModelsUrl)) continue;
     try {
       const mResp = await fetch(candidateModelsUrl, {
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.121.0' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.3' }
       });
+      if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
       if (mResp.ok) {
         const json: any = await mResp.json().catch(() => null);
-        const list: any[] = Array.isArray(json?.data) ? json.data : (Array.isArray(json) ? json : []);
-        const slugs = list
-          .map((item) => (typeof item === 'string' ? item.trim() : String(item?.id || item?.name || '').trim()))
-          .filter((id) => Boolean(id) && !isNonChatCatalogModel(id));
+        const onlyFreeSuffix = normalizeKeylessBaseUrl(ep.baseUrl).includes('api.kilo.ai');
+        const slugs = extractFreeChatModelsFromOpenAiCatalog(
+          json,
+          ['kilo-auto/free', 'mistral-nemo', 'codestral-latest', 'gpt-oss', 'ernie', 'nemotron', 'qwen', 'gemma', 'llama', 'deepseek'],
+          8,
+          onlyFreeSuffix
+        );
         if (slugs.length > 0) {
-          ep.discoveredModels = Array.from(new Set(slugs)).slice(0, 10);
+          ep.discoveredModels = slugs;
+          if (!slugs.includes(ep.defaultModel)) {
+            ep.defaultModel = slugs[0];
+          }
           ep.lastError = undefined;
           customKeylessCount += ep.discoveredModels.length;
         }
@@ -1417,6 +2001,20 @@ export async function discoverLiveModels(options?: {
     }
   }
   registry.customKeylessEndpoints = validCustom;
+
+  const securityRejectedCount = dirDiscovery.securityRejectedCount + webDiscovery.securityRejectedCount + verifyRejectedCount;
+  const quarantinedCount = Object.keys(registry.circuitBreakers || {}).length;
+  registry.keylessDiscoverySummary = {
+    lastRunAt: nowIso,
+    catalogCandidatesFound: dirDiscovery.candidates.length,
+    webSearchCandidatesFound: webDiscovery.candidates.length,
+    securityRejectedCount,
+    autoActivatedCount,
+    quarantinedCount,
+    topKeylessKey: registry.keylessDiscoverySummary?.topKeylessKey || null,
+    sourcesChecked: Array.from(new Set([...dirDiscovery.sourcesChecked, ...(webSearchGeminiKeys.length > 0 ? ['web-search:google-grounding'] : [])])),
+    lastErrors: errors.slice(0, 6)
+  };
 
   registry.lastDiscoveryAt = nowIso;
   saveAiModelRegistry(registry);
@@ -1433,6 +2031,11 @@ export async function discoverLiveModels(options?: {
     cohereDiscoveredCount,
     deepinfraDiscoveredCount,
     customKeylessCount,
+    catalogCandidatesFound: dirDiscovery.candidates.length,
+    webSearchCandidatesFound: webDiscovery.candidates.length,
+    autoActivatedCount,
+    securityRejectedCount,
+    invalidGeminiKeys: Array.from(invalidGeminiKeySet),
     errors
   };
 }
@@ -1553,15 +2156,33 @@ function extractCohereV2Text(data: any): string {
 }
 
 function parseNonHtmlCompletionBody(rawBody: string, contentType: string): string {
+  const looksLikeHtmlOrChallenge = (txt: string) =>
+    contentType.includes('text/html') ||
+    /^\s*(?:<!doctype|<html|<head|<body)/i.test(txt) ||
+    /cf-browser-verification|just a moment\.\.\.|enable javascript and cookies/i.test(txt);
+
+  if (looksLikeHtmlOrChallenge(rawBody)) {
+    return '';
+  }
+
   try {
     const parsed: any = JSON.parse(rawBody);
-    return String(parsed?.choices?.[0]?.message?.content || parsed?.text || '');
-  } catch {
-    const looksLikeHtml = contentType.includes('text/html') || /^\s*(?:<!doctype|<html|<head|<body)\b/i.test(rawBody);
-    if (!looksLikeHtml) {
-      return rawBody || '';
+    const msg = parsed?.choices?.[0]?.message;
+    const primary = typeof msg?.content === 'string' && msg.content.trim()
+      ? msg.content
+      : (typeof parsed?.text === 'string' && parsed.text.trim() ? parsed.text : '');
+    if (primary.trim()) {
+      return looksLikeHtmlOrChallenge(primary) ? '' : primary;
+    }
+    const reasoningFallback = typeof msg?.reasoning_content === 'string'
+      ? msg.reasoning_content
+      : (typeof msg?.reasoning === 'string' ? msg.reasoning : '');
+    if (reasoningFallback.trim() && (reasoningFallback.includes('{') || reasoningFallback.includes('['))) {
+      return looksLikeHtmlOrChallenge(reasoningFallback) ? '' : reasoningFallback;
     }
     return '';
+  } catch {
+    return rawBody || '';
   }
 }
 
@@ -2007,7 +2628,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.121.0'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.3'
             },
             body: JSON.stringify({
               model,
@@ -2082,7 +2703,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.121.0'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.3'
             },
             body: JSON.stringify({
               model,
@@ -2183,6 +2804,203 @@ function buildCustomCompletionUrl(baseUrl: string): string {
   return `${clean}/chat/completions`;
 }
 
+export interface RankedKeylessCandidate {
+  kind: 'builtin' | 'custom';
+  sourceKey: string;
+  provider: ProviderId | 'custom';
+  endpointId?: string;
+  endpointName?: string;
+  modelId: string;
+  benchmarkKey: string;
+  statusWeight: number;
+  score: number;
+  latencyMs: number;
+  origin: 'builtin' | 'manual' | 'auto-catalog' | 'auto-web-search';
+}
+
+export function getRankedKeylessPool(
+  registry: AiModelRegistry,
+  options?: {
+    preferAlternateAfter?: string | null;
+    includeCooldownProviders?: boolean;
+  }
+): RankedKeylessCandidate[] {
+  if (registry.keylessFallbackEnabled === false) return [];
+  const pool: RankedKeylessCandidate[] = [];
+  const statusWeightOf = (st?: string) => (st === 'verified' ? 3 : st === 'warning' ? 1 : st === 'quarantined' ? 0 : 2);
+  const benchmarks = registry.modelBenchmarks || {};
+
+  // 1) Built-in keyless providers
+  for (const pid of KEYLESS_PROVIDER_IDS) {
+    if (!options?.includeCooldownProviders) {
+      if (pid === 'pollinations' && Date.now() < pollinationsCooldownUntil) continue;
+      if (pid === 'ovh' && Date.now() < ovhCooldownUntil) continue;
+      if (pid === 'duckai' && Date.now() < duckaiCooldownUntil) continue;
+    } else if (pid === 'duckai' && Date.now() < duckaiCooldownUntil) {
+      continue;
+    }
+
+    const models = pid === 'pollinations'
+      ? (registry.pollinationsModels?.length ? registry.pollinationsModels : registry.providerModels.pollinations)
+      : pid === 'ovh'
+        ? (registry.ovhModels?.length ? registry.ovhModels : registry.providerModels.ovh)
+        : (registry.duckaiModels?.length ? registry.duckaiModels : registry.providerModels.duckai);
+
+    for (const model of (models || []).slice(0, 4)) {
+      const bKey = `${pid}:${model}`;
+      if (isCircuitOpen(registry, bKey)) continue;
+      const rec = benchmarks[bKey];
+      if (rec?.status === 'quarantined') continue;
+      pool.push({
+        kind: 'builtin',
+        sourceKey: pid,
+        provider: pid,
+        modelId: model,
+        benchmarkKey: bKey,
+        statusWeight: statusWeightOf(rec?.status),
+        score: rec ? rec.koreanJsonScore : 65,
+        latencyMs: rec?.latencyMs ?? 3500,
+        origin: 'builtin'
+      });
+    }
+  }
+
+  // 2) Verified auto-discovered & manual public HTTPS keyless endpoints
+  for (const ep of registry.customKeylessEndpoints || []) {
+    if (!ep.enabled || !isSafePublicHttpsUrl(ep.baseUrl)) continue;
+    if ((ep.consecutiveFailures || 0) >= 3) continue;
+    const candidateModels = Array.from(
+      new Set([ep.defaultModel, ...(ep.discoveredModels || [])].filter(Boolean))
+    ).slice(0, 2);
+
+    for (const model of candidateModels) {
+      const bKey = `custom:${ep.id}:${model}`;
+      if (isCircuitOpen(registry, bKey)) continue;
+      const rec = benchmarks[bKey];
+      if (rec?.status === 'quarantined') continue;
+      pool.push({
+        kind: 'custom',
+        sourceKey: `custom:${ep.id}`,
+        provider: 'custom',
+        endpointId: ep.id,
+        endpointName: ep.name,
+        modelId: model,
+        benchmarkKey: bKey,
+        statusWeight: rec ? statusWeightOf(rec.status) : (typeof ep.lastScore === 'number' && ep.lastScore >= 55 ? 3 : 2),
+        score: rec?.koreanJsonScore ?? ep.lastScore ?? 65,
+        latencyMs: rec?.latencyMs ?? ep.lastLatencyMs ?? 3500,
+        origin: ep.origin || 'manual'
+      });
+    }
+  }
+
+  pool.sort((a, b) => {
+    if (a.statusWeight !== b.statusWeight) return b.statusWeight - a.statusWeight;
+    if (a.score !== b.score) return b.score - a.score;
+    return a.latencyMs - b.latencyMs;
+  });
+
+  if (options?.preferAlternateAfter && pool.length > 1) {
+    const prevKey = options.preferAlternateAfter;
+    const others = pool.filter((item) => item.sourceKey !== prevKey && item.provider !== prevKey);
+    const same = pool.filter((item) => item.sourceKey === prevKey || item.provider === prevKey);
+    if (others.length > 0) {
+      return [...others, ...same];
+    }
+  }
+
+  return pool;
+}
+
+async function callSingleCustomKeylessEndpoint(
+  ep: CustomKeylessEndpoint,
+  model: string,
+  sanitizedPrompt: string,
+  registry: AiModelRegistry,
+  options?: { maxTokens?: number; timeoutMs?: number }
+): Promise<{
+  text: string;
+  modelUsed: string;
+  keyUsed: string;
+  provider: 'custom';
+  endpointId: string;
+  sourceKey: string;
+} | null> {
+  const completionUrl = buildCustomCompletionUrl(ep.baseUrl);
+  if (!isSafePublicHttpsUrl(completionUrl)) return null;
+  const bKey = `custom:${ep.id}:${model}`;
+  if (isCircuitOpen(registry, bKey)) return null;
+  const timeoutMs = Math.min(Math.max(Number(options?.timeoutMs) || 24000, 6000), 40000);
+
+  try {
+    const started = Date.now();
+    const resp = await fetch(completionUrl, {
+      method: 'POST',
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.3'
+      },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'user', content: sanitizedPrompt }],
+        temperature: 0.3,
+        ...(options?.maxTokens ? { max_tokens: options.maxTokens } : {})
+      })
+    });
+    if (resp.url && !isSafePublicHttpsUrl(resp.url)) {
+      ep.consecutiveFailures = (ep.consecutiveFailures || 0) + 1;
+      ep.lastError = '비안전 리다이렉트 URL 차단됨';
+      tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, 403, ep.lastError, 24);
+      return null;
+    }
+    if (resp.ok) {
+      const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+      const rawBody = await resp.text();
+      const text = parseNonHtmlCompletionBody(rawBody, contentType);
+      if (text.trim()) {
+        ep.consecutiveFailures = 0;
+        ep.lastError = undefined;
+        ep.lastLatencyMs = Date.now() - started;
+        return {
+          text,
+          modelUsed: `${ep.name} (${model}) [Keyless]`,
+          keyUsed: 'KEYLESS_CUSTOM',
+          provider: 'custom',
+          endpointId: ep.id,
+          sourceKey: `custom:${ep.id}`
+        };
+      }
+      ep.consecutiveFailures = (ep.consecutiveFailures || 0) + 1;
+      ep.lastError = 'HTML/빈 응답 반환으로 격리';
+      if (ep.consecutiveFailures >= 2) {
+        tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, 502, ep.lastError, 6);
+      }
+      saveAiModelRegistry(registry);
+      return null;
+    }
+
+    ep.consecutiveFailures = (ep.consecutiveFailures || 0) + 1;
+    ep.lastError = `HTTP ${resp.status}`;
+    if (resp.status === 404 || resp.status === 401 || resp.status === 403) {
+      tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, resp.status, `${ep.name} HTTP ${resp.status}`, 6);
+    } else if (ep.consecutiveFailures >= 3) {
+      tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, resp.status || 429, `${ep.name} 연속 ${ep.consecutiveFailures}회 실패`, 6);
+    } else {
+      saveAiModelRegistry(registry);
+    }
+  } catch (err: any) {
+    ep.consecutiveFailures = (ep.consecutiveFailures || 0) + 1;
+    ep.lastError = String(err?.message || '연결 오류').slice(0, 140);
+    if (ep.consecutiveFailures >= 3) {
+      tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, 504, `${ep.name} 타임아웃 격리`, 6);
+    } else {
+      saveAiModelRegistry(registry);
+    }
+  }
+  return null;
+}
+
 export async function callCustomKeylessEndpoints(
   promptText: string,
   options?: {
@@ -2190,57 +3008,108 @@ export async function callCustomKeylessEndpoints(
     timeoutMs?: number;
     registry?: AiModelRegistry;
   }
-): Promise<{ text: string; modelUsed: string; keyUsed: string; provider: ProviderId; endpointId: string } | null> {
+): Promise<{ text: string; modelUsed: string; keyUsed: string; provider: 'custom'; endpointId: string } | null> {
   const registry = options?.registry || loadAiModelRegistry();
   if (registry.keylessFallbackEnabled === false) return null;
   const endpoints = (registry.customKeylessEndpoints || [])
-    .filter((ep) => ep.enabled && isSafePublicHttpsUrl(ep.baseUrl))
+    .filter((ep) => ep.enabled && isSafePublicHttpsUrl(ep.baseUrl) && (ep.consecutiveFailures || 0) < 3)
     .sort((a, b) => (b.lastScore || 0) - (a.lastScore || 0));
 
   if (endpoints.length === 0) return null;
   const sanitizedPrompt = sanitizePromptForKeylessEndpoint(promptText);
-  const timeoutMs = Math.min(Math.max(Number(options?.timeoutMs) || 22000, 6000), 40000);
 
   for (const ep of endpoints) {
-    const completionUrl = buildCustomCompletionUrl(ep.baseUrl);
-    if (!isSafePublicHttpsUrl(completionUrl)) continue;
     const candidateModels = Array.from(
-      new Set([...(ep.discoveredModels || []), ep.defaultModel].filter(Boolean))
+      new Set([ep.defaultModel, ...(ep.discoveredModels || [])].filter(Boolean))
     );
     for (const model of candidateModels.slice(0, 2)) {
-      if (isCircuitOpen(registry, `custom:${ep.id}:${model}`)) continue;
-      try {
-        const resp = await fetch(completionUrl, {
-          method: 'POST',
-          signal: AbortSignal.timeout(timeoutMs),
-          headers: {
-            'Content-Type': 'application/json',
-            'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.121.0'
-          },
-          body: JSON.stringify({
-            model,
-            messages: [{ role: 'user', content: sanitizedPrompt }],
-            temperature: 0.3,
-            ...(options?.maxTokens ? { max_tokens: options.maxTokens } : {})
-          })
-        });
-        if (resp.ok) {
-          const contentType = (resp.headers.get('content-type') || '').toLowerCase();
-          const rawBody = await resp.text();
-          const text = parseNonHtmlCompletionBody(rawBody, contentType);
-          if (text.trim()) {
-            return {
-              text,
-              modelUsed: `${ep.name} (${model}) [Custom Keyless]`,
-              keyUsed: 'KEYLESS_CUSTOM',
-              provider: 'pollinations',
-              endpointId: ep.id
-            };
-          }
-        } else if (resp.status === 404) {
-          tripCircuitBreaker(registry, `custom:${ep.id}:${model}`, 'pollinations', 404, `${ep.name} HTTP 404`, 6);
-        }
-      } catch (_) {}
+      const res = await callSingleCustomKeylessEndpoint(ep, model, sanitizedPrompt, registry, options);
+      if (res) return res;
+    }
+  }
+
+  return null;
+}
+
+export async function callUnifiedKeylessPool(
+  promptText: string,
+  options?: {
+    maxTokens?: number;
+    timeoutMs?: number;
+    maxCooldownWaitMs?: number;
+    preferAlternateAfter?: string | null;
+    registry?: AiModelRegistry;
+    bypassEnabledCheck?: boolean;
+  }
+): Promise<{
+  text: string;
+  modelUsed: string;
+  keyUsed: string;
+  provider: ProviderId | 'custom';
+  sourceKey: string;
+  endpointId?: string;
+} | null> {
+  const registry = options?.registry || loadAiModelRegistry();
+  if (!options?.bypassEnabledCheck && registry.keylessFallbackEnabled === false) return null;
+
+  const sanitizedPrompt = sanitizePromptForKeylessEndpoint(promptText);
+  const timeoutMs = Math.min(Math.max(Number(options?.timeoutMs) || 30000, 8000), 45000);
+  const triedBuiltins = new Set<string>();
+
+  // Pass 1: Fast scan across ALL non-cooldown ranked keyless candidates (built-in + auto-discovered + manual)
+  const fastCandidates = getRankedKeylessPool(registry, {
+    preferAlternateAfter: options?.preferAlternateAfter,
+    includeCooldownProviders: false
+  });
+
+  for (const cand of fastCandidates) {
+    if (cand.kind === 'builtin') {
+      if (triedBuiltins.has(cand.benchmarkKey)) continue;
+      triedBuiltins.add(cand.benchmarkKey);
+      const res = await callExternalFreeProvider(cand.provider as Exclude<ProviderId, 'gemini'>, sanitizedPrompt, {
+        registry,
+        preferredModel: cand.modelId,
+        maxTokens: options?.maxTokens,
+        timeoutMs,
+        maxCooldownWaitMs: 0,
+        bypassEnabledCheck: options?.bypassEnabledCheck
+      });
+      if (res && res.text) {
+        return { ...res, sourceKey: cand.sourceKey };
+      }
+    } else if (cand.endpointId) {
+      const ep = (registry.customKeylessEndpoints || []).find((e) => e.id === cand.endpointId);
+      if (!ep || !ep.enabled) continue;
+      const res = await callSingleCustomKeylessEndpoint(ep, cand.modelId, sanitizedPrompt, registry, {
+        maxTokens: options?.maxTokens,
+        timeoutMs
+      });
+      if (res && res.text) {
+        return res;
+      }
+    }
+  }
+
+  // Pass 2: If batch collection allows waiting out short provider cooldowns, retry cooldown-active built-ins
+  const maxCooldownWaitMs = Math.max(0, Number(options?.maxCooldownWaitMs ?? 0));
+  if (maxCooldownWaitMs > 0) {
+    const cooldownCandidates = getRankedKeylessPool(registry, {
+      preferAlternateAfter: options?.preferAlternateAfter,
+      includeCooldownProviders: true
+    }).filter((c) => c.kind === 'builtin' && !triedBuiltins.has(c.benchmarkKey));
+
+    for (const cand of cooldownCandidates.slice(0, 3)) {
+      const res = await callExternalFreeProvider(cand.provider as Exclude<ProviderId, 'gemini'>, sanitizedPrompt, {
+        registry,
+        preferredModel: cand.modelId,
+        maxTokens: options?.maxTokens,
+        timeoutMs,
+        maxCooldownWaitMs,
+        bypassEnabledCheck: options?.bypassEnabledCheck
+      });
+      if (res && res.text) {
+        return { ...res, sourceKey: cand.sourceKey };
+      }
     }
   }
 
@@ -2250,7 +3119,7 @@ export async function callCustomKeylessEndpoints(
 export async function probeCustomKeylessEndpoint(
   endpoint: CustomKeylessEndpoint,
   promptText: string,
-  maxTokens = 300
+  maxTokens = 1200
 ): Promise<{
   isValid: boolean;
   endpointId: string;
@@ -2271,7 +3140,7 @@ export async function probeCustomKeylessEndpoint(
       reason: '안전하지 않은 URL (공인 HTTPS 엔드포인트만 허용됨)'
     };
   }
-  const model = endpoint.discoveredModels?.[0] || endpoint.defaultModel;
+  const model = endpoint.defaultModel || endpoint.discoveredModels?.[0] || '';
   const sanitizedPrompt = sanitizePromptForKeylessEndpoint(promptText);
   try {
     const resp = await fetch(completionUrl, {
@@ -2279,7 +3148,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.121.0'
+        'User-Agent': 'WindowsFixWizard-Probe/3.123.3'
       },
       body: JSON.stringify({
         model,
@@ -2288,6 +3157,16 @@ export async function probeCustomKeylessEndpoint(
         max_tokens: maxTokens
       })
     });
+    if (resp.url && !isSafePublicHttpsUrl(resp.url)) {
+      return {
+        isValid: false,
+        endpointId: endpoint.id,
+        modelUsed: model,
+        latencyMs: Date.now() - started,
+        httpStatus: resp.status,
+        reason: '안전하지 않은 리다이렉트 대상 차단됨'
+      };
+    }
     const latencyMs = Date.now() - started;
     const rawBody = await resp.text().catch(() => '');
     if (resp.ok) {
@@ -2295,7 +3174,7 @@ export async function probeCustomKeylessEndpoint(
       if (text.trim()) {
         return { isValid: true, endpointId: endpoint.id, modelUsed: model, text, latencyMs, httpStatus: resp.status };
       }
-      return { isValid: false, endpointId: endpoint.id, modelUsed: model, latencyMs, httpStatus: resp.status, reason: '빈 응답 반환' };
+      return { isValid: false, endpointId: endpoint.id, modelUsed: model, latencyMs, httpStatus: resp.status, reason: 'HTML/챌린지 또는 빈 응답 반환' };
     }
     return {
       isValid: false,
@@ -2465,11 +3344,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.121.0' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.3' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.121.0' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.3' },
           extraBody: { private: true }
         }
       };
@@ -2549,14 +3428,37 @@ export async function probeExternalProvider(params: {
       };
     }
     if (resp.status === 429) {
-      const retryAfter = resp.headers.get('retry-after');
+      const retryAfterRaw = resp.headers.get('retry-after');
+      let retrySec = parseInt(retryAfterRaw || '', 10);
+      if (!Number.isFinite(retrySec) && retryAfterRaw) {
+        const parsedMs = Date.parse(retryAfterRaw);
+        if (Number.isFinite(parsedMs)) {
+          retrySec = Math.max(1, Math.round((parsedMs - Date.now()) / 1000));
+        }
+      }
+      const humanWait = (() => {
+        if (!Number.isFinite(retrySec) || retrySec <= 0) return '';
+        if (retrySec >= 86400) return `약 ${Math.round(retrySec / 86400)}일 후 재시도`;
+        if (retrySec >= 3600) return `약 ${Math.round(retrySec / 3600)}시간 후 재시도`;
+        if (retrySec >= 60) return `약 ${Math.round(retrySec / 60)}분 후 재시도`;
+        return `${retrySec}초 후 재시도`;
+      })();
+      if (isKeyless && provider === 'ovh') {
+        const cooldownMs = Math.min(Math.max((Number.isFinite(retrySec) && retrySec > 0 ? retrySec : 120) * 1000, 60 * 1000), 6 * 3600 * 1000);
+        ovhCooldownUntil = Date.now() + cooldownMs;
+        ovhCooldownMessage = `OVHcloud 익명 IP 한도 초과 (${humanWait || '일시 대기'})`;
+      } else if (isKeyless && provider === 'pollinations') {
+        const cooldownMs = Math.min(Math.max((Number.isFinite(retrySec) && retrySec > 0 ? retrySec : 60) * 1000, 30 * 1000), 3600 * 1000);
+        pollinationsCooldownUntil = Date.now() + cooldownMs;
+        pollinationsCooldownMessage = `Pollinations 공용 IP 한도 초과 (${humanWait || '일시 대기'})`;
+      }
       return {
         isValid: false,
         provider,
         modelUsed: `${provider} (${primaryModel})`,
         latencyMs,
         httpStatus: 429,
-        reason: `호출 속도 제한 (HTTP 429${retryAfter ? ` · ${retryAfter}s 후 재시도` : ''}): 잠시 후 다시 시도하세요.`
+        reason: `호출 속도 제한 (HTTP 429${humanWait ? ` · ${humanWait}` : ''}): 공용 익명 한도 도달로 타 모델로 우회합니다.`
       };
     }
 
@@ -2691,12 +3593,18 @@ function updateBenchmarkRecord(
     success: boolean;
     rawText?: string;
     latencyMs: number;
+    httpStatus?: number;
     errorReason?: string;
   }
 ): ModelBenchmarkRecord {
   if (!registry.modelBenchmarks) registry.modelBenchmarks = {};
   const existing = registry.modelBenchmarks[params.key];
   const nowIso = new Date().toISOString();
+
+  const isRateLimit429 = !params.success && (
+    params.httpStatus === 429 ||
+    String(params.errorReason || '').includes('HTTP 429')
+  );
 
   const attempts = (existing?.attempts || 0) + 1;
   let successes = existing?.successes || 0;
@@ -2714,6 +3622,12 @@ function updateBenchmarkRecord(
     } else {
       consecutiveFailures += 1;
     }
+  } else if (isRateLimit429) {
+    // Shared anonymous IP 429 rate-limit is transient; cap failure escalation so valid models are not permanently quarantined
+    consecutiveFailures = Math.min((existing?.consecutiveFailures || 0) + 1, 2);
+    newScore = existing && existing.koreanJsonScore > 0
+      ? Math.max(20, Math.round(existing.koreanJsonScore * 0.85))
+      : 20;
   } else {
     consecutiveFailures += 1;
     newScore = Math.max(0, Math.round((existing?.koreanJsonScore || 25) * 0.5));
@@ -2721,7 +3635,7 @@ function updateBenchmarkRecord(
 
   const jsonPassRate = Math.round((successes / Math.max(1, attempts)) * 100);
   const status: ModelBenchmarkRecord['status'] =
-    consecutiveFailures >= 3
+    !isRateLimit429 && consecutiveFailures >= 3
       ? 'quarantined'
       : (newScore >= 60 && consecutiveFailures === 0 ? 'verified' : 'warning');
 
@@ -2743,7 +3657,7 @@ function updateBenchmarkRecord(
   registry.modelBenchmarks[params.key] = record;
 
   if (status === 'quarantined') {
-    tripCircuitBreaker(registry, params.key, (params.provider as ProviderId) || 'pollinations', 429, `Auto-quarantined after ${consecutiveFailures} consecutive failures`, 6);
+    tripCircuitBreaker(registry, params.key, (params.provider as ProviderId) || 'pollinations', params.httpStatus || 503, `Auto-quarantined after ${consecutiveFailures} consecutive failures`, 6);
   }
 
   return record;
@@ -2774,54 +3688,64 @@ export async function benchmarkAndRotateModels(options?: {
 
   const probeJobs: Array<() => Promise<void>> = [];
 
-  // 1. Keyless providers (Pollinations top 2, OVH top 2, Duck.ai top 1)
+  // 1. Keyless providers (Pollinations top 3, OVH sequential up to 3 stopping on 429, Duck.ai top 1)
   if (registry.keylessFallbackEnabled !== false) {
-    const pollModels = (registry.pollinationsModels?.length ? registry.pollinationsModels : registry.providerModels.pollinations)
-      .filter((m) => !isCircuitOpen(registry, `pollinations:${m}`))
-      .slice(0, 2);
-    for (const model of pollModels) {
-      probeJobs.push(async () => {
-        const res = await probeExternalProvider({
-          provider: 'pollinations',
-          modelOverride: model,
-          promptText: KOREAN_JSON_BENCHMARK_PROMPT,
-          maxTokens: 320
+    if (Date.now() >= pollinationsCooldownUntil) {
+      const pollModels = (registry.pollinationsModels?.length ? registry.pollinationsModels : registry.providerModels.pollinations)
+        .filter((m) => !isCircuitOpen(registry, `pollinations:${m}`))
+        .slice(0, 3);
+      for (const model of pollModels) {
+        probeJobs.push(async () => {
+          const res = await probeExternalProvider({
+            provider: 'pollinations',
+            modelOverride: model,
+            promptText: KOREAN_JSON_BENCHMARK_PROMPT,
+            maxTokens: 1200
+          });
+          results.push(updateBenchmarkRecord(registry, {
+            key: `pollinations:${model}`,
+            provider: 'pollinations',
+            modelId: model,
+            isKeyless: true,
+            success: res.isValid,
+            rawText: res.text,
+            latencyMs: res.latencyMs,
+            httpStatus: res.httpStatus,
+            errorReason: res.reason
+          }));
         });
-        results.push(updateBenchmarkRecord(registry, {
-          key: `pollinations:${model}`,
-          provider: 'pollinations',
-          modelId: model,
-          isKeyless: true,
-          success: res.isValid,
-          rawText: res.text,
-          latencyMs: res.latencyMs,
-          errorReason: res.reason
-        }));
-      });
+      }
     }
 
-    const ovhModels = (registry.ovhModels?.length ? registry.ovhModels : registry.providerModels.ovh)
-      .filter((m) => !isCircuitOpen(registry, `ovh:${m}`))
-      .slice(0, 2);
-    for (const model of ovhModels) {
-      probeJobs.push(async () => {
-        const res = await probeExternalProvider({
-          provider: 'ovh',
-          modelOverride: model,
-          promptText: KOREAN_JSON_BENCHMARK_PROMPT,
-          maxTokens: 320
+    if (Date.now() >= ovhCooldownUntil) {
+      const ovhModels = (registry.ovhModels?.length ? registry.ovhModels : registry.providerModels.ovh)
+        .filter((m) => !isNonChatCatalogModel(m) && !isCircuitOpen(registry, `ovh:${m}`))
+        .slice(0, 3);
+      if (ovhModels.length > 0) {
+        probeJobs.push(async () => {
+          for (const model of ovhModels) {
+            if (Date.now() < ovhCooldownUntil) break;
+            const res = await probeExternalProvider({
+              provider: 'ovh',
+              modelOverride: model,
+              promptText: KOREAN_JSON_BENCHMARK_PROMPT,
+              maxTokens: 1200
+            });
+            results.push(updateBenchmarkRecord(registry, {
+              key: `ovh:${model}`,
+              provider: 'ovh',
+              modelId: model,
+              isKeyless: true,
+              success: res.isValid,
+              rawText: res.text,
+              latencyMs: res.latencyMs,
+              httpStatus: res.httpStatus,
+              errorReason: res.reason
+            }));
+            if (res.httpStatus === 429) break;
+          }
         });
-        results.push(updateBenchmarkRecord(registry, {
-          key: `ovh:${model}`,
-          provider: 'ovh',
-          modelId: model,
-          isKeyless: true,
-          success: res.isValid,
-          rawText: res.text,
-          latencyMs: res.latencyMs,
-          errorReason: res.reason
-        }));
-      });
+      }
     }
 
     if (Date.now() >= duckaiCooldownUntil) {
@@ -2832,7 +3756,7 @@ export async function benchmarkAndRotateModels(options?: {
             provider: 'duckai',
             modelOverride: duckModel,
             promptText: KOREAN_JSON_BENCHMARK_PROMPT,
-            maxTokens: 320
+            maxTokens: 1200
           });
           if (!res.isValid && res.reason?.includes('x-vqd-hash-1')) {
             return;
@@ -2851,13 +3775,13 @@ export async function benchmarkAndRotateModels(options?: {
       }
     }
 
-    // Enabled custom keyless HTTPS endpoints (up to 3)
+    // Enabled custom & auto-discovered keyless HTTPS endpoints (up to 6)
     const customEps = (registry.customKeylessEndpoints || [])
-      .filter((ep) => ep.enabled && isSafePublicHttpsUrl(ep.baseUrl))
-      .slice(0, 3);
+      .filter((ep) => ep.enabled && isSafePublicHttpsUrl(ep.baseUrl) && !isCircuitOpen(registry, `custom:${ep.id}:${ep.defaultModel}`))
+      .slice(0, 6);
     for (const ep of customEps) {
       probeJobs.push(async () => {
-        const res = await probeCustomKeylessEndpoint(ep, KOREAN_JSON_BENCHMARK_PROMPT, 320);
+        const res = await probeCustomKeylessEndpoint(ep, KOREAN_JSON_BENCHMARK_PROMPT, 1200);
         const rec = updateBenchmarkRecord(registry, {
           key: `custom:${ep.id}:${res.modelUsed}`,
           provider: `custom:${ep.id}`,
@@ -2872,6 +3796,10 @@ export async function benchmarkAndRotateModels(options?: {
         ep.lastLatencyMs = rec.latencyMs;
         ep.lastScore = rec.koreanJsonScore;
         ep.lastError = rec.lastError;
+        ep.consecutiveFailures = rec.consecutiveFailures;
+        if (rec.status === 'quarantined' && (ep.origin === 'auto-catalog' || ep.origin === 'auto-web-search')) {
+          ep.enabled = false;
+        }
         results.push(rec);
       });
     }
@@ -2893,7 +3821,7 @@ export async function benchmarkAndRotateModels(options?: {
         provider: pid,
         modelOverride: candidateModel,
         promptText: KOREAN_JSON_BENCHMARK_PROMPT,
-        maxTokens: 320
+        maxTokens: 1200
       });
       results.push(updateBenchmarkRecord(registry, {
         key: `${pid}:${candidateModel}`,
@@ -2943,7 +3871,18 @@ export async function benchmarkAndRotateModels(options?: {
     registry.providerModels.duckai = [...registry.duckaiModels];
   }
 
-  // Rank keyless providers by best top model score
+  // Sort custom & auto-discovered keyless endpoints by score desc / latency asc
+  if (Array.isArray(registry.customKeylessEndpoints) && registry.customKeylessEndpoints.length > 1) {
+    registry.customKeylessEndpoints.sort((a, b) => {
+      if (a.enabled !== b.enabled) return a.enabled ? -1 : 1;
+      const sa = a.lastScore ?? -1;
+      const sb = b.lastScore ?? -1;
+      if (sa !== sb) return sb - sa;
+      return (a.lastLatencyMs ?? 99999) - (b.lastLatencyMs ?? 99999);
+    });
+  }
+
+  // Rank built-in keyless providers by best top model score
   const getBestScoreForProvider = (pid: ProviderId): { score: number; latencyMs: number; model: string } => {
     const models = pid === 'pollinations'
       ? (registry.pollinationsModels || registry.providerModels.pollinations)
@@ -2976,14 +3915,22 @@ export async function benchmarkAndRotateModels(options?: {
     registry.routingPolicy
   );
 
-  const topKeylessProvider = sortedKeyless[0] || 'pollinations';
-  const topKeylessInfo = getBestScoreForProvider(topKeylessProvider as ProviderId);
-  const topKeylessModel = topKeylessInfo.model || null;
+  // Unified keyless winner across BOTH built-in keyless providers and auto-discovered/custom keyless endpoints
+  const unifiedPool = getRankedKeylessPool(registry, { includeCooldownProviders: true });
+  const topUnified = unifiedPool[0] || null;
+  const topKeylessProvider = topUnified
+    ? (topUnified.kind === 'custom' ? `custom:${topUnified.endpointId}` : topUnified.provider)
+    : (sortedKeyless[0] || 'pollinations');
+  const topKeylessModel = topUnified?.modelId || getBestScoreForProvider((sortedKeyless[0] || 'pollinations') as ProviderId).model || null;
+  const topUnifiedScore = topUnified?.score ?? getBestScoreForProvider((sortedKeyless[0] || 'pollinations') as ProviderId).score;
+  const topUnifiedLatency = topUnified?.latencyMs ?? getBestScoreForProvider((sortedKeyless[0] || 'pollinations') as ProviderId).latencyMs;
 
-  let nextPrimaryProvider: string = registry.providerOrder[0] || 'gemini';
+  let nextPrimaryProvider: string = registry.routingPolicy === 'keyless-auto' ? topKeylessProvider : (registry.providerOrder[0] || 'gemini');
   let nextPrimaryModel: string | null = null;
   if (nextPrimaryProvider === 'gemini') {
     nextPrimaryModel = getHealthyGeminiCandidates('auto', registry)[0] || 'gemini-4-hydrogen';
+  } else if (nextPrimaryProvider.startsWith('custom:')) {
+    nextPrimaryModel = topKeylessModel;
   } else {
     nextPrimaryModel = getBestScoreForProvider(nextPrimaryProvider as ProviderId).model || null;
   }
@@ -2994,6 +3941,12 @@ export async function benchmarkAndRotateModels(options?: {
   registry.nextRotationAt = new Date(now + intervalHours * 3600 * 1000).toISOString();
   registry.activePrimaryProvider = nextPrimaryProvider;
   registry.activePrimaryModel = nextPrimaryModel;
+
+  const quarantinedCount = Object.keys(registry.circuitBreakers || {}).length;
+  if (registry.keylessDiscoverySummary) {
+    registry.keylessDiscoverySummary.topKeylessKey = topUnified?.benchmarkKey || `${topKeylessProvider}:${topKeylessModel || 'auto'}`;
+    registry.keylessDiscoverySummary.quarantinedCount = quarantinedCount;
+  }
 
   const rotated = prevPrimaryProvider !== nextPrimaryProvider || prevPrimaryModel !== nextPrimaryModel;
   const trigger = options?.trigger || 'manual';
@@ -3008,8 +3961,10 @@ export async function benchmarkAndRotateModels(options?: {
     provider: winningTargetProvider,
     fromModel: prevPrimaryModel,
     toModel: winningTargetModel || 'auto',
-    score: winningRecord?.koreanJsonScore ?? (topKeylessInfo.score >= 0 ? topKeylessInfo.score : 0),
-    latencyMs: winningRecord?.latencyMs ?? (topKeylessInfo.latencyMs < 99999 ? topKeylessInfo.latencyMs : 0),
+    score: winningRecord?.koreanJsonScore ?? (topUnifiedScore >= 0 ? topUnifiedScore : 0),
+    latencyMs: winningRecord?.latencyMs ?? (topUnifiedLatency < 99999 ? topUnifiedLatency : 0),
+    discoveredActivated: registry.keylessDiscoverySummary?.autoActivatedCount || 0,
+    quarantinedCount,
     reason: rotated
       ? `Benchmark rotation (${trigger}): ${prevPrimaryModel || 'init'} -> ${winningTargetModel}`
       : `6h benchmark verification completed (${results.length} probed, top keyless: ${topKeylessProvider}:${topKeylessModel || 'n/a'})`
@@ -3032,6 +3987,7 @@ export async function benchmarkAndRotateModels(options?: {
 
 export async function discoverAndRotateModels(options?: {
   geminiApiKey?: string;
+  geminiApiKeys?: string[];
   trigger?: ModelRotationHistoryEntry['trigger'];
   rotate?: boolean;
   forceIfStaleHours?: number;
@@ -3040,7 +3996,11 @@ export async function discoverAndRotateModels(options?: {
   rotation: Awaited<ReturnType<typeof benchmarkAndRotateModels>> | null;
   skippedRotationReason?: string;
 }> {
-  const discovery = await discoverLiveModels({ geminiApiKey: options?.geminiApiKey });
+  const discovery = await discoverLiveModels({
+    geminiApiKey: options?.geminiApiKey,
+    geminiApiKeys: options?.geminiApiKeys,
+    verifyNewKeylessCandidates: true
+  });
   const registry = discovery.registry;
 
   if (options?.rotate === false || registry.autoRotateEnabled === false) {
@@ -3070,22 +4030,24 @@ export async function discoverAndRotateModels(options?: {
   return { discovery, rotation };
 }
 
-export function recordRegistryUsage(provider: ProviderId, modelUsed: string, wasFailover = false): void {
+export function recordRegistryUsage(provider: ProviderId | 'custom' | string, modelUsed: string, wasFailover = false): void {
   try {
     const registry = loadAiModelRegistry();
     registry.telemetry.totalRequests = (registry.telemetry.totalRequests || 0) + 1;
-    if (provider === 'gemini') {
+    const normalizedProvider = provider.startsWith('custom:') ? 'custom' : provider;
+    if (normalizedProvider === 'gemini') {
       registry.telemetry.geminiRequests = (registry.telemetry.geminiRequests || 0) + 1;
     } else {
       registry.telemetry.freeProviderRequests = (registry.telemetry.freeProviderRequests || 0) + 1;
-      if (KEYLESS_PROVIDER_IDS.includes(provider)) {
+      if (normalizedProvider === 'custom' || KEYLESS_PROVIDER_IDS.includes(normalizedProvider as ProviderId)) {
         registry.telemetry.keylessRequests = (registry.telemetry.keylessRequests || 0) + 1;
       }
     }
     if (wasFailover) {
       registry.telemetry.failoverSaves = (registry.telemetry.failoverSaves || 0) + 1;
     }
-    registry.telemetry.perProviderUsage[provider] = (registry.telemetry.perProviderUsage[provider] || 0) + 1;
+    const perUsage = registry.telemetry.perProviderUsage as Record<string, number>;
+    perUsage[normalizedProvider] = (perUsage[normalizedProvider] || 0) + 1;
     registry.telemetry.lastProviderUsed = provider;
     registry.telemetry.lastModelUsed = modelUsed;
     registry.telemetry.lastUpdatedAt = new Date().toISOString();

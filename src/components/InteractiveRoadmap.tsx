@@ -20,6 +20,7 @@ import {
 
 interface Props {
   language: 'ko' | 'en';
+  initialScriptRequest?: { script: string; nonce: number } | null;
 }
 
 // Preset powershell commands for the user to try out in the validator
@@ -104,13 +105,15 @@ const JARGON_DICTIONARY = [
   }
 ];
 
-export function InteractiveRoadmap({ language }: Props) {
+export function InteractiveRoadmap({ language, initialScriptRequest }: Props) {
   const [isBeginnerMode, setIsBeginnerMode] = useState<boolean>(true);
 
   // Interactive Validator States
   const [targetOS, setTargetOS] = useState<string>('win11_23h2');
   const [isAdminElevated, setIsAdminElevated] = useState<boolean>(true);
-  const [activeScript, setActiveScript] = useState<string>(SCRIPTS_PRESETS[0].code);
+  const [activeScript, setActiveScript] = useState<string>(() =>
+    initialScriptRequest?.script?.trim() ? initialScriptRequest.script : SCRIPTS_PRESETS[0].code
+  );
   const [isValidating, setIsValidating] = useState<boolean>(false);
   
   // Real analysis reports
@@ -357,6 +360,21 @@ export function InteractiveRoadmap({ language }: Props) {
   };
 
   runDiagnosticsRef.current = runLiveDeepDiagnostics;
+
+  useEffect(() => {
+    if (initialScriptRequest && typeof initialScriptRequest.script === 'string' && initialScriptRequest.script.trim()) {
+      const receivedScript = initialScriptRequest.script;
+      setActiveScript(receivedScript);
+      runDiagnosticsRef.current(receivedScript);
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+      scrollTimeoutRef.current = setTimeout(() => {
+        const targetElement = document.getElementById('interactive-roadmap-dashboard');
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 150);
+    }
+  }, [initialScriptRequest?.nonce]);
 
   useEffect(() => {
     const handleRemoteScriptReceived = (e: Event) => {

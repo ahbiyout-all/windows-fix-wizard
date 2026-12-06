@@ -32,6 +32,7 @@ import {
   Zap
 } from 'lucide-react';
 import { parseJsonResponse } from '../utils/safeFetch';
+import { getAdminAuthHeaders } from '../utils/adminAuth';
 
 export interface DailyQuotaRecord {
   date: string;
@@ -126,16 +127,27 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
 
   const fetchDailyUsage = useCallback(async (forceRefresh = false) => {
     setIsLoading(true);
-    // Instant Cache Hydration: Check sessionStorage for 0ms tab transitions unless force-refreshed
+    // Instant Cache Hydration: Only hydrate when cached mode is 'live' and already includes today's KST date
     const cacheKey = `winfix_daily_quota_${timeRange}`;
     if (!forceRefresh) {
       try {
         const cached = sessionStorage.getItem(cacheKey);
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (parsed && Array.isArray(parsed.records) && (Date.now() - parsed.timestamp < 10 * 60 * 1000)) {
+          const todayKst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+          const lastRecDate = Array.isArray(parsed?.records) && parsed.records.length > 0
+            ? String(parsed.records[parsed.records.length - 1]?.date || '')
+            : '';
+          if (
+            parsed &&
+            parsed.sourceMode === 'live' &&
+            Array.isArray(parsed.records) &&
+            parsed.records.length > 0 &&
+            lastRecDate === todayKst &&
+            (Date.now() - parsed.timestamp < 10 * 60 * 1000)
+          ) {
             setRecords(parsed.records);
-            setDataSourceMode(parsed.sourceMode === 'baseline' ? 'baseline' : 'live');
+            setDataSourceMode('live');
             setLastRefreshed(parsed.lastRefreshed || new Date().toLocaleTimeString());
             setIsLoading(false);
             return;
@@ -145,11 +157,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
     }
 
     try {
-      const rawToken = typeof window !== 'undefined'
-        ? (localStorage.getItem('winfix_admin_token') || sessionStorage.getItem('winfix_admin_token'))
-        : null;
-      const adminToken = rawToken && rawToken !== 'local-admin-token' ? rawToken : null;
-      const headers: Record<string, string> = adminToken ? { 'Authorization': `Bearer ${adminToken}` } : {};
+      const headers = getAdminAuthHeaders();
       const res = await fetch(`/api/admin/daily-quota-stats?days=${timeRange}`, { headers });
       if (res.ok) {
         const data = await parseJsonResponse<any>(res);

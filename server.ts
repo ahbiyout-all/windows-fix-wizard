@@ -24,7 +24,8 @@ import {
   benchmarkAndRotateModels,
   scoreKoreanJsonBenchmark,
   callExternalFreeProvider,
-  callCustomKeylessEndpoints,
+  callUnifiedKeylessPool,
+  getRankedKeylessPool,
   probeExternalProvider,
   probeCustomKeylessEndpoint,
   isSafePublicHttpsUrl,
@@ -148,7 +149,9 @@ const db: any = {
 // Database seeding removed to save quota.
 
 // Local File-Based Database Configuration
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = process.env.DATA_DIR?.trim()
+  ? path.resolve(process.env.DATA_DIR.trim())
+  : path.join(process.cwd(), 'data');
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
@@ -250,7 +253,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.121.0';
+  return '3.123.3';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -861,6 +864,85 @@ function generateInitialQuotaRecords(days: number = 30): any[] {
   return list;
 }
 
+function ensureDailyQuotaStatsUpToToday(expectedDailySyncsOverride?: number): any[] {
+  const expectedDailySyncs = typeof expectedDailySyncsOverride === 'number'
+    ? expectedDailySyncsOverride
+    : getConfiguredDailyGitopsSyncs();
+  const todayKey = getKSTISOString().split('T')[0];
+
+  let list = readLocalCollection('quota_usage_stats');
+  let modified = false;
+  if (!Array.isArray(list) || list.length === 0) {
+    list = generateInitialQuotaRecords(30);
+    modified = true;
+  }
+
+  // Deduplicate by date and sort chronologically
+  const byDate = new Map<string, any>();
+  for (const item of list) {
+    if (item && typeof item.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
+      byDate.set(item.date, item);
+    }
+  }
+  let normalized = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  if (normalized.length === 0) {
+    normalized = generateInitialQuotaRecords(30);
+    modified = true;
+  }
+
+  // Backfill any missing dates between last recorded date and today (KST)
+  const lastDateStr = normalized[normalized.length - 1].date;
+  if (lastDateStr < todayKey) {
+    const startMs = Date.parse(`${lastDateStr}T00:00:00Z`);
+    const endMs = Date.parse(`${todayKey}T00:00:00Z`);
+    if (Number.isFinite(startMs) && Number.isFinite(endMs) && endMs > startMs) {
+      const gapDays = Math.min(60, Math.round((endMs - startMs) / 86400000));
+      const baseCursorMs = endMs - gapDays * 86400000;
+      for (let d = 1; d <= gapDays; d++) {
+        const dt = new Date(baseCursorMs + d * 86400000);
+        const dateStr = dt.toISOString().slice(0, 10);
+        if (!byDate.has(dateStr)) {
+          const [, mm, dd] = dateStr.split('-');
+          normalized.push({
+            date: dateStr,
+            dayLabel: `${mm}/${dd}`,
+            jamstackReads: 19420,
+            indexedDbQueries: 48500,
+            gitopsSyncs: expectedDailySyncs,
+            serverDbReads: 19420,
+            serverDbWrites: 48500,
+            geminiRequests: 0,
+            geminiTokens: 0,
+            geminiRequestsQuota: 1500,
+            readQuotaPercent: 0,
+            writeQuotaPercent: 0,
+            geminiQuotaPercent: 0,
+            status: 'safe'
+          });
+          modified = true;
+        }
+      }
+      normalized.sort((a, b) => a.date.localeCompare(b.date));
+    }
+  }
+
+  const todayEntry = normalized.find((item: any) => item.date === todayKey);
+  if (todayEntry && todayEntry.gitopsSyncs !== expectedDailySyncs) {
+    todayEntry.gitopsSyncs = expectedDailySyncs;
+    modified = true;
+  }
+
+  if (normalized.length > 60) {
+    normalized = normalized.slice(-60);
+    modified = true;
+  }
+
+  if (modified) {
+    writeLocalCollection('quota_usage_stats', normalized);
+  }
+  return normalized;
+}
+
 function recordDailyQuotaMetric(metrics: {
   jamstackReads?: number;
   indexedDbQueries?: number;
@@ -873,10 +955,7 @@ function recordDailyQuotaMetric(metrics: {
   try {
     const today = getKSTISOString().split('T')[0];
     const dayLabel = `${today.split('-')[1]}/${today.split('-')[2]}`;
-    let list = readLocalCollection('quota_usage_stats');
-    if (!list || list.length === 0) {
-      list = generateInitialQuotaRecords(30);
-    }
+    let list = ensureDailyQuotaStatsUpToToday();
     let todayItem = list.find((item: any) => item.date === today);
     if (!todayItem) {
       todayItem = {
@@ -1313,9 +1392,9 @@ function getAllAvailableKeys(extraKey?: string) {
     }
   }
 
-  // Also read stored keys from data/api_keys_config.json if present
+  // Also read stored keys from DATA_DIR/api_keys_config.json if present
   try {
-    const localPath = path.join(process.cwd(), 'data', 'api_keys_config.json');
+    const localPath = path.join(DATA_DIR, 'api_keys_config.json');
     if (fs.existsSync(localPath)) {
       const raw = fs.readFileSync(localPath, 'utf8');
       const parsed = JSON.parse(raw);
@@ -1374,6 +1453,16 @@ function getApiKeyInfo() {
   return { apiKey: "", keySource: "NONE", isPlaceholder: true, placeholderReason: "Empty", maskedKey: "NONE" };
 }
 
+function markInvalidGeminiKeysFromDiscovery(invalidKeys?: string[]) {
+  if (!Array.isArray(invalidKeys) || invalidKeys.length === 0) return;
+  const until = Date.now() + 30 * 60 * 1000;
+  for (const keyVal of invalidKeys) {
+    if (typeof keyVal === 'string' && keyVal.trim()) {
+      keyInvalidUntil.set(keyVal.trim(), until);
+    }
+  }
+}
+
 function getCleanErrorMessage(err: any): string {
   let rawMsg = "";
   if (err && typeof err === 'object') {
@@ -1429,36 +1518,21 @@ async function executeServerGeminiCall(
   const externalPromptString = buildExternalFallbackPrompt(promptString, options.config);
 
   // Keyless Auto-Rotation Primary Mode ('keyless-auto'):
-  // Prioritizes benchmark-ranked keyless models (Pollinations / OVHcloud / Duck.ai / Custom Keyless) before falling back to Gemini/keyed tiers.
+  // Prioritizes benchmark-ranked unified keyless pool (built-in + auto-discovered + manual HTTPS gateways) before falling back to Gemini/keyed tiers.
   if (
     registry.routingPolicy === 'keyless-auto' &&
     registry.keylessFallbackEnabled !== false &&
     !options.stream
   ) {
-    const keylessPrimaryOrder = (registry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
-      (p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p)
-    );
-    for (const kp of keylessPrimaryOrder) {
-      const kRes = await callExternalFreeProvider(kp, externalPromptString, {
-        registry,
-        timeoutMs: wantsJsonOutput ? 30000 : 22000,
-        maxTokens: desiredMaxTokens
-      });
-      if (kRes && kRes.text) {
-        recordRegistryUsage(kp, kRes.modelUsed, false);
-        const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(kRes.text) : kRes.text;
-        return { text: normalizedText, modelUsed: `${kRes.modelUsed} [Keyless-Auto]`, keyUsed: kRes.keyUsed };
-      }
-    }
-    const customPrimaryRes = await callCustomKeylessEndpoints(externalPromptString, {
+    const unifiedPrimaryRes = await callUnifiedKeylessPool(externalPromptString, {
       registry,
       timeoutMs: wantsJsonOutput ? 30000 : 22000,
       maxTokens: desiredMaxTokens
     });
-    if (customPrimaryRes && customPrimaryRes.text) {
-      recordRegistryUsage(customPrimaryRes.provider, customPrimaryRes.modelUsed, false);
-      const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(customPrimaryRes.text) : customPrimaryRes.text;
-      return { text: normalizedText, modelUsed: `${customPrimaryRes.modelUsed} [Keyless-Auto]`, keyUsed: customPrimaryRes.keyUsed };
+    if (unifiedPrimaryRes && unifiedPrimaryRes.text) {
+      recordRegistryUsage(unifiedPrimaryRes.provider, unifiedPrimaryRes.modelUsed, false);
+      const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(unifiedPrimaryRes.text) : unifiedPrimaryRes.text;
+      return { text: normalizedText, modelUsed: `${unifiedPrimaryRes.modelUsed} [Keyless-Auto]`, keyUsed: unifiedPrimaryRes.keyUsed };
     }
   }
 
@@ -1524,7 +1598,23 @@ async function executeServerGeminiCall(
       for (const modelName of modelsToUse) {
         if (Date.now() > geminiBudgetDeadline) break;
         try {
-          const configToUse = { ...options.config };
+          const configToUse: Record<string, any> = { ...(options.config || {}) };
+          // Gemini 4 parameter guard: do not send sampling or legacy thinkingBudget overrides to gemini-4-* models
+          if (/^gemini-4/i.test(modelName)) {
+            delete configToUse.temperature;
+            delete configToUse.topP;
+            delete configToUse.topK;
+            delete configToUse.candidateCount;
+            if (configToUse.thinkingConfig && typeof configToUse.thinkingConfig === 'object') {
+              const { thinkingBudget: _dropped, ...restThinking } = configToUse.thinkingConfig;
+              if (Object.keys(restThinking).length > 0) {
+                configToUse.thinkingConfig = restThinking;
+              } else {
+                delete configToUse.thinkingConfig;
+              }
+            }
+          }
+
           if (options.enableSearch && !configToUse.tools) {
             const isSearchThrottled = (searchGroundingThrottledKeys.get(k.name) || 0) > Date.now();
             if (!isSearchThrottled) {
@@ -1548,7 +1638,7 @@ async function executeServerGeminiCall(
             }
             recordDailyQuotaMetric({ geminiRequests: 1, geminiTokens: Math.max(150, Math.round((fullText.length || 500) * 0.4)) });
             recordRegistryUsage('gemini', modelName, false);
-            return { text: fullText, modelUsed: modelName, keyUsed: k.name };
+            return { text: fullText, modelUsed: modelName, keyUsed: k.name, groundingUrls: [] as string[] };
           } else {
             let response: any = null;
             try {
@@ -1577,25 +1667,70 @@ async function executeServerGeminiCall(
                 throw firstTryErr;
               }
               if (configToUse.tools && Date.now() < geminiBudgetDeadline) {
-                const fallbackConfig = { ...configToUse };
-                delete fallbackConfig.tools;
-                response = await withTimeout(
-                  ai.models.generateContent({
-                    model: modelName,
-                    contents,
-                    config: fallbackConfig
-                  }),
-                  10000,
-                  `Gemini(${modelName})`
-                );
+                // If Google Search grounding + responseMimeType: 'application/json' caused a conflict,
+                // first preserve Google Search grounding without responseMimeType; only drop tools if that fails.
+                if (configToUse.responseMimeType === 'application/json') {
+                  const groundedPlainConfig = { ...configToUse };
+                  delete groundedPlainConfig.responseMimeType;
+                  try {
+                    response = await withTimeout(
+                      ai.models.generateContent({
+                        model: modelName,
+                        contents,
+                        config: groundedPlainConfig
+                      }),
+                      10000,
+                      `Gemini(${modelName})`
+                    );
+                  } catch (_groundedErr) {
+                    if (Date.now() >= geminiBudgetDeadline) throw _groundedErr;
+                    const noToolsConfig = { ...configToUse };
+                    delete noToolsConfig.tools;
+                    response = await withTimeout(
+                      ai.models.generateContent({
+                        model: modelName,
+                        contents,
+                        config: noToolsConfig
+                      }),
+                      10000,
+                      `Gemini(${modelName})`
+                    );
+                  }
+                } else {
+                  const fallbackConfig = { ...configToUse };
+                  delete fallbackConfig.tools;
+                  response = await withTimeout(
+                    ai.models.generateContent({
+                      model: modelName,
+                      contents,
+                      config: fallbackConfig
+                    }),
+                    10000,
+                    `Gemini(${modelName})`
+                  );
+                }
               } else {
                 throw firstTryErr;
               }
             }
-            const text = response?.text || "";
+            const rawText = response?.text || "";
+            const text = wantsJsonOutput ? stripMarkdownJsonFences(rawText) : rawText;
+            const groundingUrls: string[] = [];
+            const seenGrounding = new Set<string>();
+            const chunks = response?.candidates?.[0]?.groundingMetadata?.groundingChunks;
+            if (Array.isArray(chunks)) {
+              for (const ch of chunks) {
+                const uri = ch?.web?.uri;
+                if (typeof uri === 'string' && /^https?:\/\//i.test(uri.trim()) && !seenGrounding.has(uri.trim())) {
+                  seenGrounding.add(uri.trim());
+                  groundingUrls.push(uri.trim());
+                  if (groundingUrls.length >= 10) break;
+                }
+              }
+            }
             recordDailyQuotaMetric({ geminiRequests: 1, geminiTokens: Math.max(150, Math.round((text.length || 500) * 0.4)) });
             recordRegistryUsage('gemini', modelName, false);
-            return { text, modelUsed: modelName, keyUsed: k.name };
+            return { text, modelUsed: modelName, keyUsed: k.name, groundingUrls };
           }
         } catch (err: any) {
           lastError = err;
@@ -1633,7 +1768,8 @@ async function executeServerGeminiCall(
     if (encountered404 && !options.stream && Date.now() < geminiBudgetDeadline) {
       try {
         console.log('[AI Resilience] 404 detected — running live Gemini catalog auto-discovery...');
-        const discovery = await discoverLiveModels({ geminiApiKey: validKeys[0].value });
+        const discovery = await discoverLiveModels({ geminiApiKeys: validKeys.map((k) => k.value) });
+        markInvalidGeminiKeysFromDiscovery(discovery.invalidGeminiKeys);
         registry = discovery.registry;
         const fresh = getHealthyGeminiCandidates(options.model, registry).filter((m) => !candidateModels.includes(m));
         if (fresh.length > 0 && Date.now() < geminiBudgetDeadline) {
@@ -1663,40 +1799,21 @@ async function executeServerGeminiCall(
     return { text: normalizedText, modelUsed: secondaryRes.modelUsed, keyUsed: secondaryRes.keyUsed };
   }
 
-  // Last-resort keyless serverless AI fallback (OVHcloud / Pollinations / Duck.ai / Custom HTTPS Keyless — only when ALL keyed providers are unset or exhausted)
+  // Last-resort keyless serverless AI fallback (Unified Ranked Keyless Pool: built-in + auto-discovered + manual HTTPS gateways)
   const latestRegistry = loadAiModelRegistry();
   if (latestRegistry.keylessFallbackEnabled !== false) {
-    const keylessOrder = (latestRegistry.providerOrder || KEYLESS_PROVIDER_IDS).filter(
-      (p): p is Exclude<ProviderId, 'gemini'> => KEYLESS_PROVIDER_IDS.includes(p)
-    );
-    for (const keylessProvider of keylessOrder) {
-      const keylessRes = await callExternalFreeProvider(keylessProvider, externalPromptString, {
-        registry: latestRegistry,
-        timeoutMs: wantsJsonOutput ? 32000 : 24000,
-        maxTokens: desiredMaxTokens
-      });
-      if (keylessRes && keylessRes.text) {
-        const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(keylessRes.text) : keylessRes.text;
-        if (options.stream && options.onChunk) {
-          options.onChunk(normalizedText);
-        }
-        recordRegistryUsage(keylessProvider, keylessRes.modelUsed, true);
-        return { text: normalizedText, modelUsed: keylessRes.modelUsed, keyUsed: keylessRes.keyUsed };
-      }
-    }
-
-    const customFallbackRes = await callCustomKeylessEndpoints(externalPromptString, {
+    const unifiedFallbackRes = await callUnifiedKeylessPool(externalPromptString, {
       registry: latestRegistry,
       timeoutMs: wantsJsonOutput ? 32000 : 24000,
       maxTokens: desiredMaxTokens
     });
-    if (customFallbackRes && customFallbackRes.text) {
-      const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(customFallbackRes.text) : customFallbackRes.text;
+    if (unifiedFallbackRes && unifiedFallbackRes.text) {
+      const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(unifiedFallbackRes.text) : unifiedFallbackRes.text;
       if (options.stream && options.onChunk) {
         options.onChunk(normalizedText);
       }
-      recordRegistryUsage(customFallbackRes.provider, customFallbackRes.modelUsed, true);
-      return { text: normalizedText, modelUsed: customFallbackRes.modelUsed, keyUsed: customFallbackRes.keyUsed };
+      recordRegistryUsage(unifiedFallbackRes.provider, unifiedFallbackRes.modelUsed, true);
+      return { text: normalizedText, modelUsed: unifiedFallbackRes.modelUsed, keyUsed: unifiedFallbackRes.keyUsed };
     }
   }
 
@@ -1731,7 +1848,7 @@ async function callSecondaryFreeAiApi(
     huggingfaceKey?: string;
     maxTokens?: number;
   }
-) {
+): Promise<{ text: string; modelUsed: string; keyUsed: string; provider: ProviderId | 'custom' } | null> {
   try {
     const registry = loadAiModelRegistry();
     const config = readSystemConfigObject();
@@ -1770,14 +1887,16 @@ async function callSecondaryFreeAiApi(
 }
 
 
-async function sendEmailAlert(subject: string, htmlContent: string) {
+async function sendEmailAlert(subject: string, htmlContent: string, recipientOverride?: string) {
   const settings = await getMaintenanceSettings();
   const enable = settings.enableAlerts !== false; // default true
-  const recipient = settings.alertEmail || process.env.ALERT_EMAIL || "admin@cisnet.co.kr";
+  const recipient = (typeof recipientOverride === 'string' && recipientOverride.trim())
+    ? recipientOverride.trim()
+    : (settings.alertEmail || process.env.ALERT_EMAIL || "admin@cisnet.co.kr");
   
   if (!enable) {
     console.log(`[ALERT] Alerts are disabled in config. Preserving email: "${subject}"`);
-    return { success: false, reason: "disabled" };
+    return { success: false, reason: "disabled", recipient };
   }
 
   const smtpHost = settings.smtpHost || process.env.EMAIL_SMTP_HOST || "";
@@ -1839,7 +1958,7 @@ async function sendEmailAlert(subject: string, htmlContent: string) {
     message: `[이메일 알림 경고 발송] 수신처: ${recipient}, 결과: ${alertLog.success ? '성공' : '실패'} (${alertLog.info.substring(0, 100)})`
   });
 
-  return { success: alertLog.success, info: alertLog.info };
+  return { success: alertLog.success, info: alertLog.info, recipient };
 }
 
 async function runAiSync(options?: { targetCount?: number; trigger?: string }) {
@@ -2090,7 +2209,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   let lastModelUsed = '';
   let lastCategoryUsed = primaryCategory;
   let lastFailureReason = '';
-  let lastWinningKeylessProvider: ProviderId | null = null;
+  let lastWinningKeylessSourceKey: string | null = null;
 
   const syncRegistry = loadAiModelRegistry();
   const modelsToTry = getHealthyGeminiCandidates(collectorOpts.modelPreference, syncRegistry);
@@ -2158,45 +2277,24 @@ IMPORTANT JSON FORMATTING RULES:
 
     let rawText = '';
     let modelUsed = '';
-    let providerUsed: ProviderId | null = null;
+    let providerUsed: ProviderId | 'custom' | null = null;
     const latestRegistry = loadAiModelRegistry();
 
-    const getRotatedKeylessSyncList = (orderSource: ProviderId[] | undefined) => {
-      const base = (orderSource || KEYLESS_PROVIDER_IDS).filter(
-        (p): p is Exclude<ProviderId, 'gemini'> => p !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(p)
-      );
-      if (lastWinningKeylessProvider && lastWinningKeylessProvider !== 'gemini' && KEYLESS_PROVIDER_IDS.includes(lastWinningKeylessProvider) && base.includes(lastWinningKeylessProvider)) {
-        return [...base.filter((p) => p !== lastWinningKeylessProvider), lastWinningKeylessProvider];
-      }
-      return base;
-    };
-
-    // 1. Keyless-Auto primary if selected
+    // 1. Keyless-Auto primary if selected (Unified Ranked Keyless Pool)
     if (latestRegistry.routingPolicy === 'keyless-auto' && latestRegistry.keylessFallbackEnabled !== false) {
-      const keylessList = getRotatedKeylessSyncList(latestRegistry.providerOrder);
-      for (const keylessPid of keylessList) {
-        const kr = await callExternalFreeProvider(keylessPid, externalSyncPrompt, {
-          registry: latestRegistry,
-          maxTokens: 4096,
-          timeoutMs: 36000,
-          maxCooldownWaitMs: 35000
-        });
-        if (kr?.text) {
-          rawText = kr.text;
-          modelUsed = kr.modelUsed;
-          providerUsed = keylessPid;
-          lastWinningKeylessProvider = keylessPid;
-          recordRegistryUsage(kr.provider, kr.modelUsed, false);
-          break;
-        }
-      }
-      if (!rawText) {
-        const cr = await callCustomKeylessEndpoints(externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 30000 });
-        if (cr?.text) {
-          rawText = cr.text;
-          modelUsed = cr.modelUsed;
-          providerUsed = cr.provider;
-        }
+      const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
+        registry: latestRegistry,
+        maxTokens: 4096,
+        timeoutMs: 36000,
+        maxCooldownWaitMs: 35000,
+        preferAlternateAfter: lastWinningKeylessSourceKey
+      });
+      if (unifiedRes?.text) {
+        rawText = unifiedRes.text;
+        modelUsed = unifiedRes.modelUsed;
+        providerUsed = unifiedRes.provider;
+        lastWinningKeylessSourceKey = unifiedRes.sourceKey;
+        recordRegistryUsage(unifiedRes.provider, unifiedRes.modelUsed, false);
       }
     }
 
@@ -2275,29 +2373,21 @@ IMPORTANT JSON FORMATTING RULES:
     if (!rawText) {
       let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 4096 });
       if (!secResult && latestRegistry.keylessFallbackEnabled !== false) {
-        const keylessList = getRotatedKeylessSyncList(latestRegistry.providerOrder);
-        for (const keylessPid of keylessList) {
-          secResult = await callExternalFreeProvider(keylessPid, externalSyncPrompt, {
-            registry: latestRegistry,
-            maxTokens: 4096,
-            timeoutMs: 36000,
-            maxCooldownWaitMs: 35000
-          });
-          if (secResult) {
-            lastWinningKeylessProvider = keylessPid;
-            break;
-          }
-        }
-        if (!secResult) {
-          const customRes = await callCustomKeylessEndpoints(externalSyncPrompt, { registry: latestRegistry, maxTokens: 4096, timeoutMs: 30000 });
-          if (customRes) {
-            secResult = {
-              text: customRes.text,
-              modelUsed: customRes.modelUsed,
-              keyUsed: 'CUSTOM_KEYLESS',
-              provider: customRes.provider
-            };
-          }
+        const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
+          registry: latestRegistry,
+          maxTokens: 4096,
+          timeoutMs: 36000,
+          maxCooldownWaitMs: 35000,
+          preferAlternateAfter: lastWinningKeylessSourceKey
+        });
+        if (unifiedRes) {
+          lastWinningKeylessSourceKey = unifiedRes.sourceKey;
+          secResult = {
+            text: unifiedRes.text,
+            modelUsed: unifiedRes.modelUsed,
+            keyUsed: unifiedRes.keyUsed,
+            provider: unifiedRes.provider
+          };
         }
       }
       if (secResult?.text) {
@@ -3142,18 +3232,20 @@ function initializeBackgroundSchedulers() {
 // Non-blocking periodic Live AI Model Discovery & 6-Hour Benchmark Auto-Rotation
 const runScheduledModelDiscovery = async (forceRotate = false) => {
   try {
-    const keyInfo = getApiKeyInfo();
+    const validGeminiKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder).map((k) => k.value);
     const res = await discoverAndRotateModels({
-      geminiApiKey: !keyInfo.isPlaceholder && keyInfo.apiKey ? keyInfo.apiKey : undefined,
+      geminiApiKeys: validGeminiKeys,
       trigger: 'schedule-6h',
       rotate: true,
       forceIfStaleHours: forceRotate ? undefined : 5.5
     });
+    markInvalidGeminiKeysFromDiscovery(res?.discovery?.invalidGeminiKeys);
     if (res?.rotation) {
+      const discSummary = res.discovery;
       await logSyncEvent({
         type: 'info',
         source: 'ai-auto-rotation-6h',
-        message: `6시간 주기 무키 AI 모델 자동 수집·교체 완료 (${res.rotation.benchmarkedCount}개 벤치마크 · Top 키리스: ${res.rotation.topKeylessProvider}:${res.rotation.topKeylessModel || 'auto'})`
+        message: `6시간 주기 무키 AI 모델 자동 발굴·교체 완료 (카탈로그 ${discSummary.catalogCandidatesFound} · 웹검색 ${discSummary.webSearchCandidatesFound} · 신규활성 ${discSummary.autoActivatedCount} · 보안차단 ${discSummary.securityRejectedCount} · ${res.rotation.benchmarkedCount}개 벤치마크 · Top 키리스: ${res.rotation.topKeylessProvider}:${res.rotation.topKeylessModel || 'auto'})`
       });
     }
   } catch (_) {}
@@ -3943,10 +4035,125 @@ async function startServer() {
     }
   });
 
-  function findLocalDiagnosis(query: string, version: string = "Windows 11") {
+  function extractDiagnosticErrorCode(text: string): string | undefined {
+    if (!text) return undefined;
+    const hexMatch = text.match(/\b0x[0-9a-f]{4,8}\b/i);
+    if (hexMatch) return hexMatch[0];
+    const bsodMatch = text.match(/\b[A-Z][A-Z0-9]*_[A-Z0-9_]{3,}\b/);
+    if (bsodMatch && !/^(WINDOWS_VERSION|ERROR_SYMPTOM|CRITICAL_SAFETY)$/i.test(bsodMatch[0])) {
+      return bsodMatch[0];
+    }
+    return undefined;
+  }
+
+  function sanitizeHttpUrls(rawList: unknown[]): string[] {
+    const out: string[] = [];
+    const seen = new Set<string>();
+    for (const item of rawList) {
+      const candidate = typeof item === 'string' ? item : (item && typeof item === 'object' ? (item as any).url || (item as any).uri : '');
+      if (typeof candidate !== 'string') continue;
+      const trimmed = candidate.trim();
+      if (!trimmed) continue;
+      try {
+        const u = new URL(trimmed);
+        if ((u.protocol === 'https:' || u.protocol === 'http:') && !seen.has(u.href)) {
+          seen.add(u.href);
+          out.push(u.href);
+          if (out.length >= 12) break;
+        }
+      } catch (_) {}
+    }
+    return out;
+  }
+
+  function normalizeDiagnosticJsonResponse(
+    rawText: string,
+    queryText: string,
+    language: 'ko' | 'en',
+    extraGroundingUrls: string[] = []
+  ) {
+    const cleaned = stripMarkdownJsonFences(rawText || '').trim();
+    let parsed: any = null;
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch (_) {
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        try {
+          parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        } catch (_2) {}
+      }
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return null;
+    }
+
+    const isEn = language === 'en';
+    const rawDiagnosis = typeof parsed.diagnosis === 'string' ? parsed.diagnosis.trim() : '';
+    if (!rawDiagnosis) return null;
+
+    const rawScript = typeof parsed.script === 'string'
+      ? parsed.script.replace(/^```(?:powershell|ps1)?\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim()
+      : '';
+    const isScriptApplicable = Boolean(parsed.isScriptApplicable && rawScript.length > 0);
+    const title = typeof parsed.title === 'string' && parsed.title.trim() ? parsed.title.trim() : undefined;
+    const code = (typeof parsed.code === 'string' && parsed.code.trim())
+      ? parsed.code.trim()
+      : extractDiagnosticErrorCode(`${title || ''} ${queryText || ''}`);
+
+    const rawSteps = Array.isArray(parsed.manualSteps)
+      ? parsed.manualSteps.map((s: any) => String(s || '').trim()).filter(Boolean)
+      : (typeof parsed.manualSteps === 'string'
+          ? parsed.manualSteps.split(/\n+/).map((s: string) => s.trim()).filter(Boolean)
+          : []);
+
+    const manualSteps = rawSteps.length > 0
+      ? rawSteps
+      : [
+          isEn
+            ? '1. Open Settings > System > Troubleshoot and run the relevant Windows troubleshooter.'
+            : '1. Windows 설정 > 시스템 > 문제 해결에서 관련 Windows 문제 해결사를 실행합니다.',
+          isEn
+            ? '2. Open Terminal (Admin) and run sfc /scannow followed by DISM /Online /Cleanup-Image /RestoreHealth.'
+            : '2. 관리자 권한 터미널에서 sfc /scannow 및 DISM /Online /Cleanup-Image /RestoreHealth 명령을 실행합니다.',
+          isEn
+            ? '3. Restart your PC and confirm whether the symptom persists.'
+            : '3. PC를 재부팅한 후 문제가 해결되었는지 확인합니다.'
+        ];
+
+    const mergedUrls = sanitizeHttpUrls([
+      ...(Array.isArray(parsed.sourceUrls) ? parsed.sourceUrls : []),
+      ...(Array.isArray(parsed.sources) ? parsed.sources : []),
+      ...extraGroundingUrls
+    ]);
+
+    return {
+      ...(code ? { code } : {}),
+      ...(title ? { title } : {}),
+      diagnosis: rawDiagnosis,
+      isScriptApplicable,
+      script: isScriptApplicable ? rawScript : '',
+      scriptSafetyWarning: typeof parsed.scriptSafetyWarning === 'string' && parsed.scriptSafetyWarning.trim()
+        ? parsed.scriptSafetyWarning.trim()
+        : (isScriptApplicable
+            ? (isEn
+                ? 'Review the script carefully and execute in Administrator PowerShell after creating a restore point.'
+                : '실행 전 시스템 복원 지점을 생성하고 관리자 권한 PowerShell에서 스크립트 내용을 확인한 뒤 실행하세요.')
+            : (isEn
+                ? 'Manual verification is recommended before applying automated system changes.'
+                : '이 증상은 자동 스크립트 적용 대신 수동 점검 및 확인이 권장됩니다.')),
+      manualSteps,
+      sourceUrls: mergedUrls.length > 0 ? mergedUrls : ['https://support.microsoft.com/windows']
+    };
+  }
+
+  function findLocalDiagnosis(query: string, version: string = "Windows 11", language: 'ko' | 'en' = 'ko') {
+    const isEn = language === 'en';
     const list = readLocalCollection('issues');
     const qLower = (query || '').toLowerCase().trim();
     const tokens = qLower.split(/[\s,;:?!\n\r]+/).filter(t => t.length >= 2);
+    const verFamily = /windows 10/i.test(version) ? 'windows 10' : 'windows 11';
 
     let bestMatch: any = null;
     let highestScore = 0;
@@ -3957,15 +4164,35 @@ async function startServer() {
       const title = (issue.title || '').toLowerCase();
       const titleEn = (issue.title_en || '').toLowerCase();
       const symptoms = (issue.symptoms || '').toLowerCase();
+      const symptomsEn = (issue.symptoms_en || '').toLowerCase();
+      const category = (issue.category || '').toLowerCase();
+      const keywords = Array.isArray(issue.searchKeywords)
+        ? issue.searchKeywords.map((k: any) => String(k || '').toLowerCase())
+        : [];
+      const winVersions = Array.isArray(issue.windowsVersions)
+        ? issue.windowsVersions.map((v: any) => String(v || '').toLowerCase())
+        : [];
 
-      if (code && qLower.includes(code)) score += 60;
-      if (title && qLower.includes(title)) score += 40;
-      if (titleEn && qLower.includes(titleEn)) score += 30;
+      if (code && code.length >= 3 && qLower.includes(code)) score += 60;
+      if (title && title.length >= 4 && qLower.includes(title)) score += 40;
+      if (titleEn && titleEn.length >= 4 && qLower.includes(titleEn)) score += 35;
+
+      for (const kw of keywords) {
+        if (kw && kw.length >= 2 && qLower.includes(kw)) score += 18;
+      }
 
       for (const t of tokens) {
-        if (code.includes(t)) score += 15;
+        if (code && code.includes(t)) score += 15;
         if (title.includes(t)) score += 10;
+        if (titleEn.includes(t)) score += 9;
+        if (keywords.some((kw: string) => kw.includes(t))) score += 8;
         if (symptoms.includes(t)) score += 5;
+        if (symptomsEn.includes(t)) score += 5;
+        if (category.includes(t)) score += 4;
+      }
+
+      if (score > 0 && winVersions.some((v: string) => v.includes(verFamily))) {
+        score += 5;
       }
 
       if (score > highestScore) {
@@ -3974,38 +4201,60 @@ async function startServer() {
       }
     }
 
-    if (!bestMatch && list.length > 0) {
-      bestMatch = list[0];
-    }
-
-    if (bestMatch) {
+    // Require minimum semantic relevance threshold instead of blindly matching list[0]
+    if (bestMatch && highestScore >= 5) {
+      const displayTitle = isEn ? (bestMatch.title_en || bestMatch.title) : bestMatch.title;
+      const displaySymptoms = isEn ? (bestMatch.symptoms_en || bestMatch.symptoms || displayTitle) : (bestMatch.symptoms || bestMatch.title);
+      const steps = isEn && Array.isArray(bestMatch.manualSteps_en) && bestMatch.manualSteps_en.length > 0
+        ? bestMatch.manualSteps_en
+        : (Array.isArray(bestMatch.manualSteps) && bestMatch.manualSteps.length > 0
+            ? bestMatch.manualSteps
+            : [
+                isEn ? "1. Open Windows Settings > System > Troubleshoot." : "1. Windows 설정 > 시스템 > 문제 해결을 실행합니다.",
+                isEn ? "2. Run System File Checker in Admin Terminal: sfc /scannow" : "2. 시스템 파일 검사기(SFC)를 실행합니다: sfc /scannow",
+                isEn ? "3. Reboot the system and verify the symptom." : "3. 시스템을 재부팅한 후 증상을 확인합니다."
+              ]);
+      const safeUrls = sanitizeHttpUrls(Array.isArray(bestMatch.sourceUrls) ? bestMatch.sourceUrls : []);
       return {
-        diagnosis: `[Windows 내장 문제해결 가이드: ${bestMatch.title}]\n${bestMatch.symptoms || bestMatch.title}`,
-        isScriptApplicable: !!bestMatch.script,
-        script: bestMatch.script || "",
-        scriptSafetyWarning: bestMatch.script ? "관리자 권한 PowerShell에서 주의 깊게 실행하십시오." : "스크립트가 제공되지 않는 항목입니다.",
-        manualSteps: Array.isArray(bestMatch.manualSteps) && bestMatch.manualSteps.length > 0 ? bestMatch.manualSteps : [
-          "1. Windows 설정 > 시스템 > 문제 해결을 실행합니다.",
-          "2. 시스템 파일 검사기(SFC)를 실행합니다: sfc /scannow",
-          "3. 시스템을 재부팅한 후 증상을 확인합니다."
-        ],
-        sourceUrls: Array.isArray(bestMatch.sourceUrls) && bestMatch.sourceUrls.length > 0 ? bestMatch.sourceUrls : [
-          "https://support.microsoft.com/windows"
-        ]
+        code: bestMatch.code || extractDiagnosticErrorCode(query),
+        title: displayTitle,
+        diagnosis: `[${isEn ? 'Windows Built-in Troubleshooting Guide' : 'Windows 내장 문제해결 가이드'}: ${displayTitle}]\n${displaySymptoms}`,
+        isScriptApplicable: Boolean(bestMatch.script && String(bestMatch.script).trim().length > 0),
+        script: bestMatch.script ? String(bestMatch.script).trim() : "",
+        scriptSafetyWarning: bestMatch.script
+          ? (isEn ? "Review commands carefully and run in Administrator PowerShell after creating a restore point." : "시스템 복원 지점을 생성한 뒤 관리자 권한 PowerShell에서 주의 깊게 실행하십시오.")
+          : (isEn ? "No automated script required for this guide." : "스크립트가 제공되지 않는 수동 점검 항목입니다."),
+        manualSteps: steps,
+        sourceUrls: safeUrls.length > 0 ? safeUrls : ["https://support.microsoft.com/windows"],
+        brokenLinks: Array.isArray(bestMatch.brokenLinks) ? bestMatch.brokenLinks : undefined
       };
     }
 
+    const snippet = (query || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     return {
-      diagnosis: `[Windows 표준 점검 가이드]\n입력하신 증상(${query.substring(0, 50)})에 대한 표준 시스템 검사 및 복구 절차입니다.`,
+      code: extractDiagnosticErrorCode(query),
+      title: isEn ? 'Standard Windows System Integrity Check' : 'Windows 표준 시스템 무결성 점검 가이드',
+      diagnosis: isEn
+        ? `[Standard Windows Diagnostic Guide]\nNo exact pre-stored error code matched "${snippet || version}". Perform standard system file integrity (SFC) and Windows component store (DISM) diagnostics first.`
+        : `[Windows 표준 점검 가이드]\n입력하신 증상(${snippet || version})과 정확히 일치하는 내장 코드가 없어 표준 시스템 파일(SFC) 및 구성 요소 저장소(DISM) 복구 절차를 안내합니다.`,
       isScriptApplicable: true,
       script: "sfc /scannow\r\nDISM /Online /Cleanup-Image /RestoreHealth",
-      scriptSafetyWarning: "관리자 권한 PowerShell 또는 명령 프롬프트에서 순차적으로 실행하십시오.",
-      manualSteps: [
-        "1. 시작 버튼을 마우스 우클릭하고 '터미널(관리자)' 또는 'PowerShell(관리자)'을 실행합니다.",
-        "2. 시스템 손상 복구 명령(sfc /scannow)을 입력하고 완료될 때까지 기다립니다.",
-        "3. DISM /Online /Cleanup-Image /RestoreHealth 명령을 실행하여 Windows 구성 요소를 복구합니다.",
-        "4. PC를 재부팅하여 문제가 해결되었는지 확인합니다."
-      ],
+      scriptSafetyWarning: isEn
+        ? "Execute sequentially in an elevated Terminal (Admin) or PowerShell (Admin) session."
+        : "관리자 권한 PowerShell 또는 터미널에서 순차적으로 실행하십시오.",
+      manualSteps: isEn
+        ? [
+            "1. Right-click the Start button and launch Terminal (Admin) or PowerShell (Admin).",
+            "2. Run sfc /scannow and wait for integrity verification to finish.",
+            "3. Run DISM /Online /Cleanup-Image /RestoreHealth to repair damaged Windows servicing files.",
+            "4. Restart your PC and check if the issue persists."
+          ]
+        : [
+            "1. 시작 버튼을 마우스 우클릭하고 '터미널(관리자)' 또는 'PowerShell(관리자)'을 실행합니다.",
+            "2. 시스템 손상 복구 명령(sfc /scannow)을 입력하고 완료될 때까지 기다립니다.",
+            "3. DISM /Online /Cleanup-Image /RestoreHealth 명령을 실행하여 Windows 구성 요소를 복구합니다.",
+            "4. PC를 재부팅하여 문제가 해결되었는지 확인합니다."
+          ],
       sourceUrls: ["https://support.microsoft.com/windows"]
     };
   }
@@ -4189,35 +4438,81 @@ async function startServer() {
   });
 
   app.post("/api/ai/diagnose", rateLimitPublicAi, async (req, res) => {
-    const { prompt, model, query, version } = req.body || {};
-    const targetPrompt = prompt || query || "";
-    if (typeof targetPrompt === 'string' && targetPrompt.length > 32000) {
-      return res.status(400).json({ success: false, error: "Diagnostic prompt exceeds 32,000 character limit" });
+    const { prompt, model, query, version, language, customApiKey } = req.body || {};
+    const rawHeaderKey = req.headers['x-gemini-api-key'];
+    const clientKey = typeof customApiKey === 'string' && customApiKey.trim().length > 0 && customApiKey.trim().length <= 256
+      ? customApiKey.trim()
+      : (typeof rawHeaderKey === 'string' && rawHeaderKey.trim().length > 0 && rawHeaderKey.trim().length <= 256 ? rawHeaderKey.trim() : undefined);
+
+    const safeVersion = typeof version === 'string' && version.trim() ? version.trim().slice(0, 80) : 'Windows 11';
+    const rawQuery = typeof query === 'string' ? query.trim() : '';
+    const rawPrompt = typeof prompt === 'string' ? prompt.trim() : '';
+    const targetPrompt = rawPrompt || rawQuery;
+
+    if (!targetPrompt) {
+      return res.status(400).json({ success: false, error: "Diagnostic query or prompt is required" });
     }
+    if (targetPrompt.length > 32000 || rawQuery.length > 4000) {
+      return res.status(400).json({ success: false, error: "Diagnostic prompt exceeds safety length limit" });
+    }
+
+    const effectiveLang: 'ko' | 'en' =
+      language === 'en' || (language !== 'ko' && /Respond in English/i.test(targetPrompt)) ? 'en' : 'ko';
+
     try {
-      if (targetPrompt) {
-        const result = await executeServerGeminiCall(targetPrompt, {
-          model: typeof model === 'string' ? model : undefined,
-          enableSearch: true,
-          workloadType: 'heavy-grounded',
-          config: {
-            responseMimeType: 'application/json',
-            systemInstruction:
-              'You are a Windows 10/11 troubleshooting diagnostic assistant. Return a strictly valid JSON object with keys: ' +
-              '"title" (string), "diagnosis" (string), "isScriptApplicable" (boolean), "script" (string PowerShell or empty string), ' +
-              '"scriptSafetyWarning" (string), "manualSteps" (string[]), and "sources" (array of { "title": string, "url": string }).'
-          }
-        });
-        if (result && result.text) {
-          return res.json({ success: true, text: result.text, modelUsed: result.modelUsed });
+      const result = await executeServerGeminiCall(targetPrompt, {
+        model: typeof model === 'string' ? model : undefined,
+        enableSearch: true,
+        workloadType: 'heavy-grounded',
+        customApiKey: clientKey,
+        config: {
+          responseMimeType: 'application/json',
+          maxOutputTokens: 4096,
+          systemInstruction:
+            `You are a Windows 10/11 troubleshooting diagnostic assistant. Respond in ${effectiveLang === 'en' ? 'English' : 'Korean'}. ` +
+            'Return ONLY a strictly valid JSON object with keys: ' +
+            '"title" (string), "diagnosis" (string), "isScriptApplicable" (boolean), "script" (string PowerShell or empty string), ' +
+            '"scriptSafetyWarning" (string), "manualSteps" (string[]), and "sources" (array of { "title": string, "url": string }).'
         }
+      });
+
+      const groundingUrls = Array.isArray((result as any)?.groundingUrls) ? (result as any).groundingUrls : [];
+      const normalized = result?.text
+        ? normalizeDiagnosticJsonResponse(result.text, rawQuery || targetPrompt, effectiveLang, groundingUrls)
+        : null;
+
+      if (normalized) {
+        return res.json({
+          success: true,
+          text: JSON.stringify(normalized),
+          result: normalized,
+          modelUsed: result.modelUsed,
+          groundingUrls,
+          isLocalFallback: false
+        });
       }
-      const fallback = findLocalDiagnosis(query || targetPrompt, version || "Windows 11");
-      res.json({ success: true, text: JSON.stringify(fallback), isLocalFallback: true });
+
+      const fallback = findLocalDiagnosis(rawQuery || targetPrompt, safeVersion, effectiveLang);
+      return res.json({
+        success: true,
+        text: JSON.stringify(fallback),
+        result: fallback,
+        modelUsed: result?.modelUsed ? `${result.modelUsed} (Schema-Fallback)` : 'local-kb-fallback',
+        isLocalFallback: true,
+        notice: 'AI returned non-structured output; served local diagnostic guide.'
+      });
     } catch (err: any) {
-      console.info("[API AI Diagnose Standby - Local Fallback]:", getCleanErrorMessage(err));
-      const fallback = findLocalDiagnosis(query || targetPrompt || "Windows", version || "Windows 11");
-      res.json({ success: true, text: JSON.stringify(fallback), isLocalFallback: true });
+      const cleanMsg = getCleanErrorMessage(err);
+      console.info("[API AI Diagnose Standby - Local Fallback]:", cleanMsg);
+      const fallback = findLocalDiagnosis(rawQuery || targetPrompt || "Windows", safeVersion, effectiveLang);
+      res.json({
+        success: true,
+        text: JSON.stringify(fallback),
+        result: fallback,
+        modelUsed: 'local-kb-fallback',
+        isLocalFallback: true,
+        notice: cleanMsg
+      });
     }
   });
 
@@ -4303,6 +4598,7 @@ async function startServer() {
   app.get("/api/ai/key-status", (req, res) => {
     const { keySource, isPlaceholder, placeholderReason, maskedKey } = getApiKeyInfo();
     const allKeys = getAllAvailableKeys();
+    const validKeys = allKeys.filter((k) => !k.isPlaceholder);
     const now = Date.now();
     
     let isThrottled = false;
@@ -4323,22 +4619,34 @@ async function startServer() {
       }
     }
 
+    const hasHealthyActiveBackup = !isPlaceholder && validKeys.length > 0 && ((keyThrottledUntil.get(keySource) || 0) <= now);
+
     let status: 'active' | 'throttled' | 'invalid' = 'active';
     let message = "Gemini API 정상 작동 중";
     let messageEn = "Gemini API Active and Ready";
 
-    if (isPlaceholder || allKeys.length === 0 || !maskedKey || maskedKey === 'NONE') {
-      status = 'invalid';
-      message = placeholderReason || "API 키가 미설정되었거나 유효하지 않습니다.";
-      messageEn = placeholderReason || "API key not set or invalid format.";
-    } else if (isThrottled) {
+    if (isPlaceholder || allKeys.length === 0 || !maskedKey || maskedKey === 'NONE' || validKeys.length === 0) {
+      if (isThrottled) {
+        status = 'throttled';
+        message = `Google 할당량 초과로 쿨다운 대기 중 (${remainingThrottleSeconds}초 남음)`;
+        messageEn = `Rate limit throttled. Cooling down (${remainingThrottleSeconds}s remaining)`;
+      } else if (isCooldown) {
+        status = 'invalid';
+        message = `API 키 오류로 인한 재시도 쿨다운 중 (${remainingCooldownSeconds}초 남음)`;
+        messageEn = `API key in retry cooldown (${remainingCooldownSeconds}s remaining)`;
+      } else {
+        status = 'invalid';
+        message = placeholderReason || "API 키가 미설정되었거나 유효하지 않습니다.";
+        messageEn = placeholderReason || "API key not set or invalid format.";
+      }
+    } else if (!hasHealthyActiveBackup && isThrottled) {
       status = 'throttled';
       message = `Google 할당량 초과로 쿨다운 대기 중 (${remainingThrottleSeconds}초 남음)`;
       messageEn = `Rate limit throttled. Cooling down (${remainingThrottleSeconds}s remaining)`;
-    } else if (isCooldown) {
-      status = 'invalid';
-      message = `API 키 오류로 인한 재시도 쿨다운 중 (${remainingCooldownSeconds}초 남음)`;
-      messageEn = `API key in retry cooldown (${remainingCooldownSeconds}s remaining)`;
+    } else if (isCooldown || isThrottled) {
+      status = 'active';
+      message = `백업 Gemini API 키(${keySource})로 정상 작동 중 (일부 키 쿨다운 제외)`;
+      messageEn = `Gemini API Active via backup key (${keySource})`;
     }
 
     res.json({
@@ -4349,11 +4657,12 @@ async function startServer() {
       keySource,
       maskedKey,
       isPlaceholder,
-      isThrottled,
-      isCooldown,
-      throttleRemainingSeconds: remainingThrottleSeconds,
-      remainingCooldownSeconds,
-      totalKeysConfigured: allKeys.length
+      isThrottled: hasHealthyActiveBackup ? false : isThrottled,
+      isCooldown: hasHealthyActiveBackup ? false : isCooldown,
+      throttleRemainingSeconds: hasHealthyActiveBackup ? 0 : remainingThrottleSeconds,
+      remainingCooldownSeconds: hasHealthyActiveBackup ? 0 : remainingCooldownSeconds,
+      totalKeysConfigured: allKeys.length,
+      activeValidKeysCount: validKeys.length
     });
   });
 
@@ -4487,10 +4796,12 @@ async function startServer() {
         saveAiModelRegistry(registry);
       }
       const readiness = getProviderServerReadiness(registry);
+      const rankedKeylessPool = getRankedKeylessPool(registry, { includeCooldownProviders: true });
       res.json({
         success: true,
         registry,
         readiness,
+        rankedKeylessPool,
         strategyCatalog: PROVIDER_STRATEGY_CATALOG
       });
     } catch (err: any) {
@@ -4504,15 +4815,16 @@ async function startServer() {
       const shouldRotate = req.body?.rotate === true;
       if (shouldRotate) {
         const result = await discoverAndRotateModels({
-          geminiApiKey: validKeys[0]?.value,
+          geminiApiKeys: validKeys.map((k) => k.value),
           trigger: 'manual',
           rotate: true
         });
         const d = result.discovery;
+        markInvalidGeminiKeysFromDiscovery(d.invalidGeminiKeys);
         await logSyncEvent({
           type: 'info',
           source: 'ai-model-discovery',
-          message: `무키 AI 모델 실시간 수집 + 벤치마크 교체 완료 (Pollinations ${d.pollinationsDiscoveredCount} · OVH ${d.ovhDiscoveredCount} · Duck.ai ${d.duckaiDiscoveredCount} · DeepInfra ${d.deepinfraDiscoveredCount} · OpenRouter :free ${d.openrouterDiscoveredCount} · Top 키리스: ${result.rotation?.topKeylessProvider}:${result.rotation?.topKeylessModel || 'auto'})`
+          message: `신규 무키 AI 모델 탐색·벤치마크 자동교체 완료 (카탈로그 ${d.catalogCandidatesFound} · 웹검색 ${d.webSearchCandidatesFound} · 자동활성 ${d.autoActivatedCount} · 보안차단 ${d.securityRejectedCount} · Top 키리스: ${result.rotation?.topKeylessProvider}:${result.rotation?.topKeylessModel || 'auto'})`
         });
         return res.json({
           success: true,
@@ -4523,12 +4835,13 @@ async function startServer() {
       }
 
       const discovery = await discoverLiveModels({
-        geminiApiKey: validKeys[0]?.value
+        geminiApiKeys: validKeys.map((k) => k.value)
       });
+      markInvalidGeminiKeysFromDiscovery(discovery.invalidGeminiKeys);
       await logSyncEvent({
         type: 'info',
         source: 'ai-model-discovery',
-        message: `AI 카탈로그 실시간 탐색 완료 (Gemini ${discovery.geminiDiscoveredCount} · OpenRouter :free ${discovery.openrouterDiscoveredCount} · NVIDIA ${discovery.nvidiaDiscoveredCount} · HF ${discovery.huggingfaceDiscoveredCount} · DeepInfra ${discovery.deepinfraDiscoveredCount} · OVH ${discovery.ovhDiscoveredCount} · Pollinations ${discovery.pollinationsDiscoveredCount} · Duck.ai ${discovery.duckaiDiscoveredCount})`
+        message: `AI 카탈로그·신규 무키 실시간 탐색 완료 (카탈로그 후보 ${discovery.catalogCandidatesFound} · 웹검색 ${discovery.webSearchCandidatesFound} · 신규활성 ${discovery.autoActivatedCount} · 보안차단 ${discovery.securityRejectedCount} · Gemini ${discovery.geminiDiscoveredCount} · OpenRouter :free ${discovery.openrouterDiscoveredCount} · OVH ${discovery.ovhDiscoveredCount} · Pollinations ${discovery.pollinationsDiscoveredCount})`
       });
       res.json({
         success: true,
@@ -4554,7 +4867,41 @@ async function startServer() {
           return [mid, ...list.filter((m) => m !== mid)];
         };
 
-        if (pid === 'pollinations') {
+        if (pid.startsWith('custom:')) {
+          const epId = pid.slice('custom:'.length);
+          const customEp = (registry.customKeylessEndpoints || []).find((ep) => ep.id === epId);
+          if (!customEp) {
+            return res.status(404).json({ success: false, error: `커스텀/자동발굴 키리스 엔드포인트('${epId}')를 찾을 수 없습니다.` });
+          }
+          customEp.enabled = true;
+          customEp.consecutiveFailures = 0;
+          customEp.lastError = undefined;
+          customEp.defaultModel = mid;
+          customEp.discoveredModels = moveModelFirst(customEp.discoveredModels);
+          customEp.lastScore = Math.max(customEp.lastScore || 85, 92);
+          customEp.lastAutoPromotedAt = new Date().toISOString();
+          if (registry.customKeylessEndpoints && registry.customKeylessEndpoints.length > 1) {
+            registry.customKeylessEndpoints = [
+              customEp,
+              ...registry.customKeylessEndpoints.filter((ep) => ep.id !== epId)
+            ];
+          }
+          for (const cbKey of Object.keys(registry.circuitBreakers || {})) {
+            if (cbKey.startsWith(`custom:${epId}:`)) {
+              delete registry.circuitBreakers[cbKey];
+            }
+          }
+          for (const bmKey of Object.keys(registry.modelBenchmarks || {})) {
+            if (bmKey.startsWith(`custom:${epId}:`)) {
+              registry.modelBenchmarks[bmKey].consecutiveFailures = 0;
+              if (registry.modelBenchmarks[bmKey].status === 'quarantined') {
+                registry.modelBenchmarks[bmKey].status = 'verified';
+              }
+            }
+          }
+          registry.routingPolicy = 'keyless-auto';
+          registry.providerOrder = normalizeProviderOrder(registry.providerOrder, 'keyless-auto');
+        } else if (pid === 'pollinations') {
           registry.pollinationsModels = moveModelFirst(registry.pollinationsModels);
           registry.providerModels.pollinations = [...registry.pollinationsModels];
         } else if (pid === 'ovh') {
@@ -4574,10 +4921,25 @@ async function startServer() {
           registry.providerModels[k] = moveModelFirst(registry.providerModels[k]);
         }
 
-        if (KEYLESS_PROVIDER_IDS.includes(pid as ProviderId)) {
+        if (!pid.startsWith('custom:')) {
+          const directKey = `${pid}:${mid}`;
+          for (const k of [directKey, mid, `hf:${mid}`]) {
+            if (registry.circuitBreakers?.[k]) {
+              delete registry.circuitBreakers[k];
+            }
+            if (registry.modelBenchmarks?.[k]) {
+              registry.modelBenchmarks[k].consecutiveFailures = 0;
+              if (registry.modelBenchmarks[k].status === 'quarantined') {
+                registry.modelBenchmarks[k].status = 'warning';
+              }
+            }
+          }
+        }
+
+        if (!pid.startsWith('custom:') && KEYLESS_PROVIDER_IDS.includes(pid as ProviderId)) {
           registry.routingPolicy = 'keyless-auto';
           registry.providerOrder = normalizeProviderOrder([pid as ProviderId, ...registry.providerOrder], 'keyless-auto');
-        } else if (ALL_EXTERNAL_PROVIDER_IDS.includes(pid as Exclude<ProviderId, 'gemini'>)) {
+        } else if (!pid.startsWith('custom:') && ALL_EXTERNAL_PROVIDER_IDS.includes(pid as Exclude<ProviderId, 'gemini'>)) {
           registry.providerOrder = normalizeProviderOrder([pid as ProviderId, ...registry.providerOrder], registry.routingPolicy);
         }
 
@@ -4614,10 +4976,11 @@ async function startServer() {
       const runDiscovery = req.body?.discover !== false;
       if (runDiscovery) {
         const result = await discoverAndRotateModels({
-          geminiApiKey: validKeys[0]?.value,
+          geminiApiKeys: validKeys.map((k) => k.value),
           trigger: 'manual',
           rotate: true
         });
+        markInvalidGeminiKeysFromDiscovery(result.discovery.invalidGeminiKeys);
         await logSyncEvent({
           type: 'info',
           source: 'ai-auto-rotation',
@@ -4716,7 +5079,7 @@ async function startServer() {
         const target = registry.customKeylessEndpoints.find((ep) => ep.id === id);
         if (!target) return res.status(404).json({ success: false, error: "엔드포인트를 찾을 수 없습니다." });
         const probePrompt = 'Windows 11 오류 코드 0x80070002에 대한 복구 정보를 JSON 객체 1개({"category":"업데이트","code":"0x80070002","title":"한국어 제목","symptoms":"증상 요약","script":"sfc /scannow"})로 출력하세요.';
-        const probe = await probeCustomKeylessEndpoint(target, probePrompt, 320);
+        const probe = await probeCustomKeylessEndpoint(target, probePrompt, 1200);
         const evalScore = probe.isValid && probe.text ? scoreKoreanJsonBenchmark(probe.text, probe.latencyMs) : null;
         target.lastVerifiedAt = new Date().toISOString();
         target.lastLatencyMs = probe.latencyMs;
@@ -4823,6 +5186,15 @@ async function startServer() {
             registry.modelBenchmarks[k].status = 'warning';
           }
         }
+        if (modelId.startsWith('custom:')) {
+          const epId = modelId.split(':')[1];
+          const matchedEp = (registry.customKeylessEndpoints || []).find((ep) => ep.id === epId);
+          if (matchedEp) {
+            matchedEp.enabled = true;
+            matchedEp.consecutiveFailures = 0;
+            matchedEp.lastError = undefined;
+          }
+        }
       } else {
         registry.circuitBreakers = {};
         if (registry.modelBenchmarks) {
@@ -4832,6 +5204,11 @@ async function startServer() {
               rec.status = 'warning';
             }
           }
+        }
+        for (const ep of registry.customKeylessEndpoints || []) {
+          ep.enabled = true;
+          ep.consecutiveFailures = 0;
+          ep.lastError = undefined;
         }
       }
       saveAiModelRegistry(registry);
@@ -5328,11 +5705,7 @@ async function startServer() {
       const days = Math.min(Math.max(parseInt(req.query.days as string, 10) || 14, 1), 60);
       const collectorOpts = loadCollectorOptions();
       const expectedDailySyncs = getConfiguredDailyGitopsSyncs();
-      let list = readLocalCollection('quota_usage_stats');
-      if (!list || list.length === 0) {
-        list = generateInitialQuotaRecords(30);
-        writeLocalCollection('quota_usage_stats', list);
-      }
+      const list = ensureDailyQuotaStatsUpToToday(expectedDailySyncs);
       const todayKey = getKSTISOString().split('T')[0];
       const records = list.slice(-days).map((rec: any) => (
         rec && rec.date === todayKey
@@ -5420,122 +5793,79 @@ async function startServer() {
     'ahbiyoutwinfix@gmail.com'
   ].map(e => e.toLowerCase().trim());
 
-  // POST /api/auth/register - Register new user account with hashed password
-  app.post("/api/auth/register", rateLimitAuth, (req, res) => {
-    try {
-      const { email, password, displayName } = req.body || {};
-      const cleanEmail = typeof email === 'string' ? email.toLowerCase().trim() : '';
-      if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanEmail.length > 254) {
-        return res.status(400).json({ success: false, error: "유효한 이메일 주소를 입력해주세요." });
-      }
-      if (!password || typeof password !== 'string' || password.length < 6 || password.length > 128) {
-        return res.status(400).json({ success: false, error: "비밀번호는 6자리 이상 128자리 이하로 입력해주세요." });
-      }
-
-      if (getAdminEmailList().includes(cleanEmail)) {
-        return res.status(403).json({ success: false, error: "시스템 관리자 계정은 일반 회원가입으로 등록할 수 없습니다. 관리자 로그인을 이용해주세요." });
-      }
-
-      const users = readLocalCollection('users');
-
-      const existing = users.find((u: any) => u.email?.toLowerCase().trim() === cleanEmail);
-      if (existing) {
-        return res.status(409).json({ success: false, error: "이미 등록된 이메일 계정입니다." });
-      }
-
-      const { salt, hash } = hashPasswordWithSalt(password);
-      const now = getKSTISOString();
-      const userId = `usr-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
-      const safeDisplayName = typeof displayName === 'string' && displayName.trim()
-        ? displayName.trim().slice(0, 80)
-        : cleanEmail.split('@')[0];
-
-      const newUser = {
-        id: userId,
-        email: cleanEmail,
-        displayName: safeDisplayName,
-        role: 'member',
-        authProvider: 'email',
-        salt,
-        passwordHash: hash,
-        status: 'active',
-        createdAt: now,
-        lastLoginAt: now
-      };
-
-      users.unshift(newUser);
-      writeLocalCollection('users', users);
-      void schedulePrivateAdminBackupSync(`user-register:${cleanEmail}`);
-
-      const token = `usr_token_${userId}_${crypto.randomBytes(8).toString('hex')}`;
-
-      addLocalLog('logs_admin', {
-        category: 'AUTH',
-        action: 'USER_REGISTER',
-        details: `신규 회원 가입: ${cleanEmail} (역할: ${newUser.role})`,
-        operator: cleanEmail
-      });
-
-      res.status(201).json({
-        success: true,
-        user: {
-          id: newUser.id,
-          email: newUser.email,
-          displayName: newUser.displayName,
-          role: newUser.role,
-          createdAt: newUser.createdAt
-        },
-        token
-      });
-    } catch (e: any) {
-      res.status(500).json({ success: false, error: e.message || "회원가입 처리 중 오류가 발생했습니다." });
-    }
+  // POST /api/auth/register - Disabled (Admin-only authentication mode)
+  app.post("/api/auth/register", rateLimitAuth, (_req, res) => {
+    return res.status(403).json({
+      success: false,
+      code: 'SIGNUP_DISABLED',
+      error: "공개 회원가입 기능이 종료되었습니다. 일반 기능은 로그인 없이 바로 이용 가능하며, 관리자만 전용 로그인을 사용할 수 있습니다."
+    });
   });
 
-  // POST /api/auth/login - Email/Password login
+  // POST /api/auth/login - Administrator-only Email/Password login
   app.post("/api/auth/login", rateLimitAuth, (req, res) => {
     try {
       const { email, password } = req.body || {};
       if (!email || typeof email !== 'string' || !password || typeof password !== 'string' || password.length > 128) {
-        return res.status(400).json({ success: false, error: "유효한 이메일과 비밀번호를 입력해주세요." });
+        return res.status(400).json({ success: false, error: "유효한 관리자 이메일과 비밀번호를 입력해주세요." });
       }
 
       const cleanEmail = (email || '').toLowerCase().trim();
       const users = readLocalCollection('users');
       const user = users.find((u: any) => u.email?.toLowerCase().trim() === cleanEmail);
+      const isAllowlistedAdmin = getAdminEmailList().includes(cleanEmail);
 
       if (!user) {
-        return res.status(401).json({ success: false, error: "등록되지 않은 이메일이거나 비밀번호가 일치하지 않습니다." });
+        if (isAllowlistedAdmin) {
+          return res.status(400).json({
+            success: false,
+            requiresPasskey: true,
+            error: "해당 관리자 계정은 이메일 비밀번호가 설정되어 있지 않습니다. '관리자 비상 인증' 탭의 마스터 패스키로 로그인한 뒤 비밀번호를 설정해주세요."
+          });
+        }
+        return res.status(403).json({
+          success: false,
+          error: "관리자 전용 로그인만 허용됩니다. 일반 사용자 기능은 로그인 없이 바로 이용하실 수 있습니다."
+        });
+      }
+
+      if (user.role !== 'admin') {
+        return res.status(403).json({
+          success: false,
+          error: "관리자 전용 로그인만 허용됩니다. 일반 회원 로그인은 종료되었으며, 모든 공개 기능은 로그인 없이 이용 가능합니다."
+        });
       }
 
       if (user.status === 'blocked') {
-        return res.status(403).json({ success: false, error: "이용이 제한된 계정입니다. 관리자에게 문의하세요." });
+        return res.status(403).json({ success: false, error: "이용이 제한된 관리자 계정입니다. 최고 관리자에게 문의하세요." });
       }
 
       if (!user.passwordHash || !user.salt) {
-        const isAdminAcct = user.role === 'admin' || getAdminEmailList().includes(cleanEmail);
         return res.status(400).json({
           success: false,
-          requiresPasskey: isAdminAcct,
-          authProvider: user.authProvider || 'google',
-          error: isAdminAcct
-            ? "해당 관리자 계정은 이메일 비밀번호가 설정되어 있지 않습니다. '관리자 비상 인증' 탭의 마스터 패스키로 로그인하거나, 인증 후 관리자 계정의 비밀번호를 설정해주세요."
-            : "해당 계정은 비밀번호가 설정되어 있지 않습니다. 신규 이메일 계정으로 가입하거나 관리자에게 문의해주세요."
+          requiresPasskey: true,
+          authProvider: user.authProvider || 'email',
+          error: "해당 관리자 계정은 이메일 비밀번호가 설정되어 있지 않습니다. '관리자 비상 인증' 탭의 마스터 패스키로 로그인하거나, 인증 후 관리자 계정의 비밀번호를 설정해주세요."
         });
       }
 
       const isValid = verifyPasswordWithSalt(password, user.salt || '', user.passwordHash || '');
       if (!isValid) {
-        return res.status(401).json({ success: false, error: "이메일 또는 비밀번호가 일치하지 않습니다." });
+        return res.status(401).json({ success: false, error: "관리자 이메일 또는 비밀번호가 일치하지 않습니다." });
       }
 
       const now = getKSTISOString();
       user.lastLoginAt = now;
       writeLocalCollection('users', users);
 
-      const token = user.role === 'admin'
-        ? issueAdminSessionToken(user.email)
-        : `usr_token_${user.id}_${crypto.randomBytes(8).toString('hex')}`;
+      const token = issueAdminSessionToken(user.email);
+
+      addLocalLog('logs_admin', {
+        category: 'AUTH',
+        action: 'ADMIN_EMAIL_LOGIN',
+        details: `관리자 이메일 로그인 성공: ${user.email}`,
+        operator: user.email
+      });
 
       res.json({
         success: true,
@@ -5543,13 +5873,13 @@ async function startServer() {
           id: user.id,
           email: user.email,
           displayName: user.displayName,
-          role: user.role,
+          role: 'admin',
           lastLoginAt: user.lastLoginAt
         },
         token
       });
     } catch (e: any) {
-      res.status(500).json({ success: false, error: e.message || "로그인 처리 중 오류가 발생했습니다." });
+      res.status(500).json({ success: false, error: e.message || "관리자 로그인 처리 중 오류가 발생했습니다." });
     }
   });
 
@@ -5609,7 +5939,7 @@ async function startServer() {
     }
   });
 
-  // POST /api/auth/google-sync - Admin-only sync endpoint (prevents anonymous user DB flooding in standalone mode)
+  // POST /api/auth/google-sync - Admin-only sync endpoint (only allowlisted admins can be created/synced)
   app.post("/api/auth/google-sync", requireAdmin, (req, res) => {
     try {
       const { email, displayName } = req.body || {};
@@ -5628,15 +5958,22 @@ async function startServer() {
       const users = readLocalCollection('users');
       let user = users.find((u: any) => u.email?.toLowerCase().trim() === cleanEmail);
       const isVerifiedAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
+      const isAllowlistedAdmin = getAdminEmailList().includes(cleanEmail);
       const now = getKSTISOString();
 
       if (!user) {
-        const userId = `usr-g-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+        if (!isAllowlistedAdmin) {
+          return res.status(403).json({
+            success: false,
+            error: "일반 회원 신규 생성이 비활성화되었습니다. 허용된 관리자 계정만 동기화할 수 있습니다."
+          });
+        }
+        const userId = `usr-admin-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
         user = {
           id: userId,
           email: cleanEmail,
           displayName: safeDisplayName,
-          role: 'member',
+          role: 'admin',
           authProvider: 'google',
           status: 'active',
           createdAt: now,
@@ -5644,23 +5981,29 @@ async function startServer() {
         };
         users.unshift(user);
         writeLocalCollection('users', users);
-        void schedulePrivateAdminBackupSync(`google-register:${cleanEmail}`);
+        void schedulePrivateAdminBackupSync(`admin-sync-register:${cleanEmail}`);
 
         addLocalLog('logs_admin', {
           category: 'AUTH',
-          action: 'GOOGLE_REGISTER',
-          details: `Google 신규 회원 동기화 등록: ${cleanEmail} (역할: ${user.role})`,
+          action: 'ADMIN_SYNC_REGISTER',
+          details: `허용 관리자 계정 동기화 등록: ${cleanEmail} (역할: admin)`,
           operator: cleanEmail
         });
       } else {
+        if (user.role !== 'admin' && !isAllowlistedAdmin) {
+          return res.status(403).json({
+            success: false,
+            error: "관리자 전용 모드에서는 일반 회원 계정 동기화를 지원하지 않습니다."
+          });
+        }
         if (user.status === 'blocked') {
           return res.status(403).json({ success: false, error: "이용이 제한된 계정입니다. 관리자에게 문의하세요." });
         }
         const hadChanges =
-          (isVerifiedAdminCaller && getAdminEmailList().includes(cleanEmail) && user.role !== 'admin') ||
+          (isVerifiedAdminCaller && isAllowlistedAdmin && user.role !== 'admin') ||
           Boolean(safeDisplayName && (!user.displayName || user.displayName === cleanEmail.split('@')[0]) && user.displayName !== safeDisplayName);
         user.lastLoginAt = now;
-        if (isVerifiedAdminCaller && getAdminEmailList().includes(cleanEmail)) {
+        if (isVerifiedAdminCaller && isAllowlistedAdmin) {
           user.role = 'admin';
         }
         if (safeDisplayName && (!user.displayName || user.displayName === cleanEmail.split('@')[0])) {
@@ -5668,7 +6011,7 @@ async function startServer() {
         }
         writeLocalCollection('users', users);
         if (hadChanges) {
-          void schedulePrivateAdminBackupSync(`google-sync-update:${cleanEmail}`);
+          void schedulePrivateAdminBackupSync(`admin-sync-update:${cleanEmail}`);
         }
       }
 
@@ -5688,7 +6031,7 @@ async function startServer() {
     }
   });
 
-  // GET /api/admin/users - Admin: List all registered members
+  // GET /api/admin/users - Admin: List stored admin and legacy member records
   app.get("/api/admin/users", requireAdmin, (req, res) => {
     try {
       const users = readLocalCollection('users');
@@ -5723,17 +6066,24 @@ async function startServer() {
     }
   });
 
-  // POST /api/admin/users - Admin: Register new member or admin account directly into data/users.json
+  // POST /api/admin/users - Admin: Register new administrator account directly into data/users.json
   app.post("/api/admin/users", requireAdmin, (req, res) => {
     try {
       if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
-        return res.status(400).json({ success: false, error: "유효하지 않은 회원 등록 요청 형식입니다." });
+        return res.status(400).json({ success: false, error: "유효하지 않은 관리자 등록 요청 형식입니다." });
       }
 
       const { email, password, displayName, role, status } = req.body;
       const cleanEmail = typeof email === 'string' ? email.toLowerCase().trim() : '';
       if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanEmail.length > 254) {
         return res.status(400).json({ success: false, error: "유효한 이메일 주소를 입력해주세요." });
+      }
+
+      if (role === 'member') {
+        return res.status(400).json({
+          success: false,
+          error: "일반 회원 가입 기능이 종료되어 관리자(admin) 계정만 등록할 수 있습니다."
+        });
       }
 
       const users = readLocalCollection('users');
@@ -5756,16 +6106,15 @@ async function startServer() {
         return res.status(400).json({ success: false, error: "초기 로그인 비밀번호(6자 이상)를 입력해주세요." });
       }
 
-      const assignedRole: 'admin' | 'member' =
-        getAdminEmailList().includes(cleanEmail) || role === 'admin' ? 'admin' : 'member';
-      const assignedStatus: 'active' | 'blocked' =
-        assignedRole === 'admin' ? 'active' : (status === 'blocked' ? 'blocked' : 'active');
+      const isRootAdmin = getAdminEmailList().includes(cleanEmail);
+      const assignedRole = 'admin' as const;
+      const assignedStatus: 'active' | 'blocked' = isRootAdmin ? 'active' : (status === 'blocked' ? 'blocked' : 'active');
       const safeDisplayName = typeof displayName === 'string' && displayName.trim()
         ? displayName.trim().slice(0, 80)
         : cleanEmail.split('@')[0];
 
       const now = getKSTISOString();
-      const userId = `usr-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+      const userId = `usr-admin-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
       const newUser = {
         id: userId,
         email: cleanEmail,
@@ -5781,12 +6130,12 @@ async function startServer() {
 
       users.unshift(newUser);
       writeLocalCollection('users', users);
-      void schedulePrivateAdminBackupSync(`admin-create-user:${cleanEmail}`);
+      void schedulePrivateAdminBackupSync(`admin-create-admin:${cleanEmail}`);
 
       addLocalLog('logs_admin', {
         category: 'AUTH',
-        action: 'ADMIN_CREATE_USER',
-        details: `관리자 직접 회원 등록: ${cleanEmail} (역할: ${assignedRole}, 상태: ${assignedStatus})`,
+        action: 'ADMIN_CREATE_ACCOUNT',
+        details: `관리자 계정 직접 등록: ${cleanEmail} (역할: ${assignedRole}, 상태: ${assignedStatus})`,
         operator: cleanEmail
       });
 
@@ -5805,23 +6154,23 @@ async function startServer() {
         }
       });
     } catch (e: any) {
-      res.status(500).json({ success: false, error: e.message || "회원 등록 중 오류가 발생했습니다." });
+      res.status(500).json({ success: false, error: e.message || "관리자 계정 등록 중 오류가 발생했습니다." });
     }
   });
 
-  // PATCH /api/admin/users/:id - Admin: Update member profile, role, status, or password
+  // PATCH /api/admin/users/:id - Admin: Update admin profile/status/password or promote legacy member
   app.patch("/api/admin/users/:id", requireAdmin, (req, res) => {
     try {
       const userId = req.params.id;
       if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
-        return res.status(400).json({ success: false, error: "유효하지 않은 사용자 수정 요청 형식입니다." });
+        return res.status(400).json({ success: false, error: "유효하지 않은 계정 수정 요청 형식입니다." });
       }
       const { email, role, status, displayName, newPassword } = req.body;
       const users = readLocalCollection('users');
       const userIndex = users.findIndex((u: any) => u.id === userId);
 
       if (userIndex === -1) {
-        return res.status(404).json({ success: false, error: "해당 사용자를 찾을 수 없습니다." });
+        return res.status(404).json({ success: false, error: "해당 계정을 찾을 수 없습니다." });
       }
 
       const target = users[userIndex];
@@ -5839,15 +6188,15 @@ async function startServer() {
           }
           const dup = users.some((u: any, idx: number) => idx !== userIndex && u.email?.toLowerCase().trim() === nextEmail);
           if (dup) {
-            return res.status(409).json({ success: false, error: "이미 다른 회원이 사용 중인 이메일 주소입니다." });
+            return res.status(409).json({ success: false, error: "이미 다른 계정이 사용 중인 이메일 주소입니다." });
           }
           target.email = nextEmail;
         }
       }
 
       if (role && (role === 'admin' || role === 'member')) {
-        if (isProtectedRootAdmin && role !== 'admin') {
-          return res.status(403).json({ success: false, error: "시스템 기본 관리자 계정의 권한은 일반 회원으로 낮출 수 없습니다." });
+        if (role === 'member' && target.role === 'admin') {
+          return res.status(403).json({ success: false, error: "관리자 전용 모드에서는 관리자 권한을 일반 회원으로 낮출 수 없습니다." });
         }
         target.role = role;
       }
@@ -5885,7 +6234,7 @@ async function startServer() {
       addLocalLog('logs_admin', {
         category: 'AUTH',
         action: 'ADMIN_UPDATE_USER',
-        details: `회원 정보 수정: ${target.email} (역할: ${target.role}, 상태: ${target.status})`,
+        details: `계정 정보 수정: ${target.email} (역할: ${target.role}, 상태: ${target.status})`,
         operator: target.email
       });
 
@@ -5908,7 +6257,36 @@ async function startServer() {
     }
   });
 
-  // DELETE /api/admin/users/:id - Admin: Delete member account
+  // DELETE /api/admin/users/legacy-members - Admin: Purge all legacy non-admin member records
+  app.delete("/api/admin/users/legacy-members", requireAdmin, (_req, res) => {
+    try {
+      const users = readLocalCollection('users');
+      const adminEmails = getAdminEmailList();
+      const retained = users.filter((u: any) => {
+        const email = String(u?.email || '').toLowerCase().trim();
+        return u?.role === 'admin' || (email && adminEmails.includes(email));
+      });
+      const removedCount = users.length - retained.length;
+      if (removedCount > 0) {
+        writeLocalCollection('users', retained);
+        void schedulePrivateAdminBackupSync(`admin-purge-legacy-members:${removedCount}`);
+        addLocalLog('logs_admin', {
+          category: 'AUTH',
+          action: 'LEGACY_MEMBERS_PURGE',
+          details: `레거시 일반 회원 계정 ${removedCount}건 일괄 정리 완료 (관리자 ${retained.length}명 유지)`
+        });
+      }
+      res.json({
+        success: true,
+        removedCount,
+        remainingCount: retained.length
+      });
+    } catch (e: any) {
+      res.status(500).json({ success: false, error: e.message || "레거시 일반 회원 정리 중 오류가 발생했습니다." });
+    }
+  });
+
+  // DELETE /api/admin/users/:id - Admin: Delete account (protects root admins)
   app.delete("/api/admin/users/:id", requireAdmin, (req, res) => {
     try {
       const userId = req.params.id;
@@ -9227,8 +9605,13 @@ jobs:
 
   app.post("/api/engine/test-alert", requireAdmin, async (req, res) => {
     try {
+      const settings = await getMaintenanceSettings();
       const { recipient } = req.body || {};
-      const targetRecipient = recipient || process.env.ALERT_EMAIL || "admin@cisnet.co.kr";
+      const rawRecipient = typeof recipient === 'string' ? recipient.trim() : '';
+      const targetRecipient = rawRecipient || settings.alertEmail || process.env.ALERT_EMAIL || "admin@cisnet.co.kr";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetRecipient)) {
+        return res.status(400).json({ success: false, error: "올바른 수신 이메일 주소를 입력해주세요." });
+      }
       const subject = `[TEST] WinFix AI Sentinel Engine Health Test Alert`;
       const htmlContent = `
         <div style="font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; padding: 24px; background: #f8fafc; color: #1e293b; max-width: 600px; margin: 0 auto; border-radius: 12px; border: 1px solid #e2e8f0; border-top: 4px solid #3b82f6;">
@@ -9246,7 +9629,7 @@ jobs:
             </tr>
             <tr>
               <th style="padding: 10px; text-align: left; font-weight: bold; border-top: 1px solid #f1f5f9;">SMTP 호스트 정보</th>
-              <td style="padding: 10px; border-top: 1px solid #f1f5f9; font-family: monospace; color: #475569;">${escapeHtml(process.env.EMAIL_SMTP_HOST || 'local-developer-sandbox (Simulation Mode)')}</td>
+              <td style="padding: 10px; border-top: 1px solid #f1f5f9; font-family: monospace; color: #475569;">${escapeHtml(settings.smtpHost || process.env.EMAIL_SMTP_HOST || 'local-developer-sandbox (Simulation Mode)')}</td>
             </tr>
           </table>
 
@@ -9257,8 +9640,8 @@ jobs:
         </div>
       `;
 
-      const result = await sendEmailAlert(subject, htmlContent);
-      res.json({ success: true, ...result });
+      const result = await sendEmailAlert(subject, htmlContent, targetRecipient);
+      res.json({ success: Boolean(result.success), ...result, recipient: targetRecipient });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
     }
@@ -12802,6 +13185,7 @@ jobs:
     console.log(`Server running on http://localhost:${PORT}`);
     setImmediate(() => {
       void ensureIssuesSeeded();
+      try { ensureDailyQuotaStatsUpToToday(); } catch (_) {}
       void rehydrateSystemFromPrivateVaultIfNeeded();
       initializeBackgroundSchedulers();
       if (process.env.NODE_ENV !== "production") {

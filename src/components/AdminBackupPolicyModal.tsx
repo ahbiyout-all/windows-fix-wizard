@@ -18,6 +18,7 @@ import {
   Save,
   HardDrive
 } from 'lucide-react';
+import { getAdminAuthHeaders, triggerBlobDownload } from '../utils/adminAuth';
 
 export interface BackupPolicyState {
   dailySnapshotEnabled: boolean;
@@ -109,16 +110,7 @@ export const AdminBackupPolicyModal: React.FC<AdminBackupPolicyModalProps> = ({
     bundle: LocalRecoveryBundle;
   } | null>(null);
 
-  const getAuthHeader = (): Record<string, string> => {
-    try {
-      const rawToken = localStorage.getItem('winfix_admin_token') || sessionStorage.getItem('winfix_admin_token');
-      const token = rawToken && rawToken !== 'local-admin-token' ? rawToken.trim() : '';
-      if (token) {
-        return { Authorization: `Bearer ${token}` };
-      }
-    } catch (_) {}
-    return {};
-  };
+  const getAuthHeader = (): Record<string, string> => getAdminAuthHeaders();
 
   const notifySync = () => {
     if (typeof window !== 'undefined') {
@@ -332,12 +324,7 @@ export const AdminBackupPolicyModal: React.FC<AdminBackupPolicyModalProps> = ({
 
   const downloadEncryptedVaultFile = (filename: string, vaultData: Record<string, any>) => {
     const blob = new Blob([JSON.stringify(vaultData, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    triggerBlobDownload(blob, filename);
   };
 
   const handleDownloadAllBundle = () => {

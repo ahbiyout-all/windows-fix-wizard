@@ -1,6 +1,6 @@
-# Windows Fix Wizard - System Architecture Overview (v3.120.1)
+# Windows Fix Wizard - System Architecture Overview (v3.123.3)
 
-This document describes the architecture, Zero Cloud DB persistence, 3-way GitOps synchronization (`https://windows-fix-wizard.ai.studio` ↔ GitHub Repository ↔ GitHub Pages), 13-provider AI resilience routing, Pre-Flight PowerShell safety/rollback compilation, 6-hour autonomous Microsoft link repair, and security hardening implemented in Windows Fix Wizard.
+This document describes the architecture, Zero Cloud DB persistence, admin-only authentication boundaries with zero-login public diagnostics, 3-way GitOps synchronization (`https://windows-fix-wizard.ai.studio` ↔ GitHub Repository ↔ GitHub Pages), 13-provider + hybrid keyless auto-discovery AI resilience routing, Pre-Flight PowerShell safety/rollback compilation, 6-hour autonomous Microsoft link repair, and security hardening implemented in Windows Fix Wizard.
 
 ---
 
@@ -29,13 +29,15 @@ The application runs as a full-stack Node.js + React 19 application built on Vit
 
 ### Frontend (Client-Side)
 - **Framework**: React 19 with TypeScript and Vite.
+- **Zero-Login Public Workspace & 2-Tab Admin Auth**: Public visitors immediately access the 4-step `SymptomDiagnosticWizard`, AI Diagnosis (`diagRequestSeqRef` race-guard + `normalizeTroubleshootingResult`), `PowerShellSandbox`, `PowerShellVerifierPanel`, anonymous `winfix_client_voter_id` voting, and `LocalStorage` + `IndexedDB`-backed `나의 실험실` without signing up. Authentication is strictly scoped to administrators (`관리자 이메일 로그인` / `관리자 비상 인증`).
 - **PWA Offline / Cache Control**: `vite-plugin-pwa` with `cleanupOutdatedCaches: true` and `NetworkOnly` rules for `/data/*.json` and `/api/*` so newly deployed datasets are immediately visible.
-- **Interactive Modules**: 4-step `SymptomDiagnosticWizard`, `PowerShellSandbox` with `localStorage`-persisted Execution History sidebar, `TriangleSyncMonitor`, `PagesDeploymentLogMonitor`, `LinkRepairWorkbench`, `FreeAiExplorerAndKeyPanel`, and `PrivateRepoOpsHub`.
+- **Interactive Modules**: 5-tab Admin Console (`GitOps · 수집 제어`, `Pages 배포 로그`, `AI 라우터 · 키 관리`, `모니터링 · 복구`, `이슈 DB · 백업 · 관리자`), `PowerShellSandbox` with `localStorage`-persisted Execution History sidebar & `initialScriptRequest` cross-tab bridge, `TriangleSyncMonitor`, `PagesDeploymentLogMonitor`, `LinkRepairWorkbench`, `FreeAiExplorerAndKeyPanel`, `DailyQuotaUsageChart`, and `PrivateRepoOpsHub`.
 - **Styling & UI**: Tailwind CSS v4, Motion (`motion/react`), `lucide-react`, Recharts.
 
 ### Backend (Server-Side)
-- **Engine**: Express with TypeScript running on port `3000` (Vite middleware in dev, CJS `esbuild` bundle in production).
-- **Zero Cloud DB Storage**: Atomic temp-file write + rename (`writeJsonFileAtomic`) across `data/issues.json`, `data/users.json`, `data/github-feed.json`, `data/github-collector-options.json`, `data/ai-model-registry.json`, `data/link_repair_proposals.json`, and structured log collections. Every `writeLocalCollection('issues', ...)` mutation automatically synchronizes `src/data/knownIssues.ts` (`syncKnownIssuesTsIfEnabled`) when `autoIntegrateSeed !== false`.
+- **Engine**: Express with TypeScript running on port `3000` (Vite middleware in dev, CJS `esbuild` bundle in production), honoring `process.env.DATA_DIR` consistently across `server.ts` and `lib/ai-resilience-router.ts`.
+- **Zero Cloud DB Storage**: Atomic temp-file write + rename (`writeJsonFileAtomic`) across `data/issues.json` (`185+` issues), `data/users.json` (admin accounts & legacy cleanup), `data/github-feed.json`, `data/github-collector-options.json`, `data/ai-model-registry.json`, `data/quota_usage_stats.json` (auto-backfilled up to current KST date via `ensureDailyQuotaStatsUpToToday`), `data/link_repair_proposals.json`, and structured log collections. Every `writeLocalCollection('issues', ...)` mutation automatically synchronizes `src/data/knownIssues.ts` (`syncKnownIssuesTsIfEnabled`) when `autoIntegrateSeed !== false`.
+- **Normalized AI Diagnostic Engine (`POST /api/ai/diagnose`)**: Applies `normalizeDiagnosticJsonResponse`, Gemini 4 parameter guards, 2-stage search-grounding fallback, and keyword-scored local fallback (`findLocalDiagnosis` returning standard `sfc /scannow` + `DISM` guidance when no keyword matches).
 
 ---
 
@@ -58,7 +60,7 @@ The application runs as a full-stack Node.js + React 19 application built on Vit
 
 ## 3. Encrypted Private Repo Vault (`windows-fix-wizard-admin`) & Disaster Recovery
 - **Separated Encrypted Vaults (AES-256-GCM + `scrypt` key derivation)**:
-  - Members Vault (`winfix-admin-vault.enc.json`), System/API-Keys Vault (`winfix-system-vault.enc.json`), Security/Blocklist Vault (`winfix-security-vault.enc.json`), Daily Bundled Snapshots (`backups/daily/YYYY-MM-DD/vault-bundle.enc.json`), and Monthly Audit Archives.
+  - Admin Accounts Vault (`winfix-admin-vault.enc.json`), System/API-Keys Vault (`winfix-system-vault.enc.json`), Security/Blocklist Vault (`winfix-security-vault.enc.json`), Daily Bundled Snapshots (`backups/daily/YYYY-MM-DD/vault-bundle.enc.json`), and Monthly Audit Archives.
 - **Admin Backup Policy Modal (`AdminBackupPolicyModal.tsx`)**: Configure snapshot retention days (1–90), LKG local restore points (1–50), audit retention months, and perform emergency manual AES-256-GCM key rotation (`keyGeneration` bump + local recovery bundle).
 - **Public Repo Guard & Healthcheck**: Upload/push operations strictly reject public targets; private healthcheck workflow (`winfix-private-healthcheck.yml`) defaults to `https://windows-fix-wizard.ai.studio/api/health`.
 - **Full System Recovery ZIP**: Admin-authenticated `.zip` export (`jszip`) with automatic secret masking.
@@ -70,16 +72,17 @@ The application runs as a full-stack Node.js + React 19 application built on Vit
 
 ---
 
-## 5. Security Hardening, Pre-Flight Safety & Rate Limiting
-- **HTTP Response Headers & URL Sanitization**: `X-Powered-By` disabled; `X-Content-Type-Options: nosniff`, `X-XSS-Protection: 1; mode=block`, and `Referrer-Policy: strict-origin-when-cross-origin` enforced. Outbound server link checks validate every redirect hop (`fetchWithValidatedRedirects`) against private/loopback/IPv6 ranges and enforce official Microsoft domain allowlists (`learn.microsoft.com`, `support.microsoft.com`, etc.). Custom keyless HTTPS endpoints enforce `isSafePublicHttpsUrl` and prompt secret scrubbing (`sanitizePromptForKeylessEndpoint`).
+## 5. Security Hardening, Admin-Only Auth & Rate Limiting
+- **Admin-Only Authentication Boundaries**: `POST /api/auth/register` is permanently disabled (`403 SIGNUP_DISABLED`); `POST /api/auth/login`, `POST /api/auth/google-sync`, and `GET/POST/PUT/DELETE /api/admin/users` enforce strict administrator-only access, supported by `DELETE /api/admin/users/legacy-members` cleanup and unified client `winfix_admin_passkey_active` / `passkey:` header validation across all admin panels.
+- **HTTP Response Headers & URL Sanitization**: `X-Powered-By` disabled; `X-Content-Type-Options: nosniff`, `X-XSS-Protection: 1; mode=block`, and `Referrer-Policy: strict-origin-when-cross-origin` enforced. Outbound server link checks validate up to 6 redirect hops (`fetchWithValidatedRedirects` with GET fallback) against private/loopback/IPv6 ranges and enforce official Microsoft domain allowlists (`learn.microsoft.com`, `support.microsoft.com`, etc.). Custom/auto-discovered keyless HTTPS endpoints enforce `isSafePublicHttpsUrl` and prompt secret scrubbing (`sanitizePromptForKeylessEndpoint`).
 - **Pre-Flight AST + Lint & Auto-Rollback Wrapper (`src/utils/psRollback.ts`, `POST /api/scripts/preflight`)**: Evaluates scripts through `psVerifier` and `psLinter` before copy/sandbox execution, prepends non-fatal `Checkpoint-Computer` Restore Point creation, and exports detected registry keys to `Restore_Registry.cmd`.
 - **HMAC-SHA256 Webhook Verification**: Validates raw request body bytes (`req.rawBody`) with `crypto.timingSafeEqual` on `x-winfix-signature-256` and `x-cron-secret`.
-- **Rate Limiting & Admin Controls**: In-memory IP rate limiting on `/api/admin/smtp/verify`, `/api/visitor/log`, `/api/scripts/preflight`, and `/api/github/auto-integrate`. `requireAdmin` validates signed admin session tokens (`admin_sessions.json`) while keeping secrets server-side.
+- **Rate Limiting & Admin Controls**: In-memory IP rate limiting on `/api/admin/smtp/verify`, `/api/visitor/log`, `/api/scripts/preflight`, and `/api/github/auto-integrate`. `requireAdmin` validates signed admin session tokens (`admin_sessions.json`) and constant-time `ADMIN_PASSKEY` while keeping secrets server-side.
 
 ---
 
-## 6. 13-Provider AI Resilience Router & 6h Autonomous Link Repair
-- **6-Hour Model Discovery & Korean JSON Benchmark Rotation (`15 */6 * * *`)**: Discovers live models across 13 providers (Pollinations, OVHcloud, Duck.ai, OpenRouter `:free`, NVIDIA NIM, Hugging Face, DeepInfra, Groq, Mistral, Cohere, Cloudflare, Cerebras, Gemini + Custom HTTPS Keyless endpoints), scores Korean Windows JSON schema fidelity (`scoreKoreanJsonBenchmark`), quarantines consistently failing models, respects JS-challenge cooldowns (`x-vqd-hash-1`), and enforces unified namespace-aware circuit breakers (`isProviderModelCircuitOpen` + `/api/ai/circuit-breaker/reset`).
-- **6-Hour Free-AI-First Link Auto-Repair (`30 */6 * * *`)**: Scans `data/issues.json` (`lib/link-repair-engine.ts`), queries keyless/free-tier AI first (with Gemini Search Grounding fallback), validates HTTP 200 on official Microsoft domains, self-heals recovered links, updates `src/data/knownIssues.ts`, and commits changes back to GitHub automatically.
+## 6. 13-Provider + Hybrid Keyless AI Resilience Router & 6h Autonomous Link Repair
+- **6-Hour Hybrid Keyless Auto-Discovery & Korean JSON Benchmark Rotation (`15 */6 * * *`)**: Discovers live models across 13 providers (Pollinations Legacy & Gen v1, OVHcloud, Duck.ai, OpenRouter `:free`, NVIDIA NIM, Hugging Face, DeepInfra, Groq, Mistral, Cohere, Cloudflare, Cerebras, Gemini with multi-key backup failover + `LLM7` / public keyless directories + Gemini Search Grounding web discovery + Custom HTTPS endpoints), excludes non-chat embedding models (`isNonChatCatalogModel`), scores Korean Windows JSON fidelity (`scoreKoreanJsonBenchmark`, auto-activating verified endpoints `>= 55`), separates `perProviderUsage.custom` telemetry, applies shared HTTP 429 cooldowns (`ovhCooldownUntil` / `pollinationsCooldownUntil`) and Duck.ai JS-challenge cooldowns (`x-vqd-hash-1`) without false permanent quarantine, and clears both circuit breakers and `quarantined` benchmark flags when manually promoted (`POST /api/ai/rotate-models`).
+- **6-Hour Free-AI-First Link Auto-Repair (`30 */6 * * *`)**: Scans `data/issues.json` (`lib/link-repair-engine.ts`), queries the unified ranked keyless pool first (with Gemini Search Grounding fallback), validates HTTP 200 on official Microsoft domains (with 6-hop redirect validation and GET fallback), self-heals recovered links, updates `src/data/knownIssues.ts`, and commits changes back to GitHub automatically.
 
 

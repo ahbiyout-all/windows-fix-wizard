@@ -21,6 +21,7 @@ import {
   Archive,
   Github
 } from 'lucide-react';
+import { getAdminAuthHeaders, triggerBlobDownload } from '../utils/adminAuth';
 
 interface PrivateRepoOpsHubProps {
   language: 'ko' | 'en';
@@ -151,16 +152,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
   const [workflowUrlLink, setWorkflowUrlLink] = useState<string | null>(null);
   const [copiedYaml, setCopiedYaml] = useState(false);
 
-  const getAuthHeader = (): Record<string, string> => {
-    try {
-      const rawToken = localStorage.getItem('winfix_admin_token') || sessionStorage.getItem('winfix_admin_token');
-      const token = rawToken && rawToken !== 'local-admin-token' ? rawToken.trim() : '';
-      if (token) {
-        return { Authorization: `Bearer ${token}` };
-      }
-    } catch (_) {}
-    return {};
-  };
+  const getAuthHeader = (): Record<string, string> => getAdminAuthHeaders();
 
   const notifyVaultUpdated = () => {
     if (typeof window !== 'undefined') {
@@ -368,12 +360,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
         return;
       }
       const blob = new Blob([JSON.stringify(data.vault, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `winfix-system-vault-${new Date().toISOString().slice(0, 10)}.enc.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      triggerBlobDownload(blob, `winfix-system-vault-${new Date().toISOString().slice(0, 10)}.enc.json`);
       setStatusBanner({
         text: isEn ? 'Encrypted system vault downloaded (.enc.json).' : '전체 시스템 · AI 키 암호화 파일(.enc.json)을 다운로드했습니다.',
         type: 'success'
@@ -690,12 +677,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
   const handleDownloadYaml = () => {
     if (!workflowYaml) return;
     const blob = new Blob([workflowYaml], { type: 'text/yaml' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'winfix-private-healthcheck.yml';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    triggerBlobDownload(blob, 'winfix-private-healthcheck.yml');
   };
 
   const handleCopyYaml = async () => {

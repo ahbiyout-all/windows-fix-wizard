@@ -43,6 +43,7 @@ export interface FirestoreErrorInfo {
  */
 export interface TroubleshootingResult {
   code?: string;
+  title?: string;
   diagnosis: string;
   isScriptApplicable: boolean;
   script: string;
@@ -50,6 +51,10 @@ export interface TroubleshootingResult {
   manualSteps: string[];
   sourceUrls: string[];
   brokenLinks?: string[];
+  modelUsed?: string;
+  isLocalFallback?: boolean;
+  fallbackReason?: string;
+  sourceLabel?: string;
 }
 
 /**

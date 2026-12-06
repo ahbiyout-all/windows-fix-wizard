@@ -234,11 +234,11 @@ GitHub Actions가 문제 없이 자동 커밋하고 AI API를 호출하려면 **
 
 자율 수집 엔진인 `scripts/github-collector.ts`는 안정적인 수집을 위해 다층 방어 기법을 적용하고 있습니다.
 
-### 1) 다중 모델 자동 폴백 (13종 AI 프로바이더 & 6시간 벤치마크 순환)
-`lib/ai-resilience-router.ts` 기반 통합 서킷 브레이커(`isProviderModelCircuitOpen`)와 6시간 주기 한국어 JSON 벤치마크(`15 */6 * * *`)가 동작하며, Gemini 모델 쿼터 소진·키 부재 시 13종 외부 프로바이더 및 Custom HTTPS 키리스 엔드포인트로 자동 전환됩니다:
-1. `gemini-4-hydrogen` / `gemini-3.8-flash` / `gemini-3.1-flash-lite` (Search Grounding · 멀티키 회전)
+### 1) 다중 모델 자동 폴백 (13종 AI 프로바이더 + 하이브리드 무키 자동 발굴·6시간 벤치마크 순환)
+`lib/ai-resilience-router.ts` 기반 통합 서킷 브레이커(`isProviderModelCircuitOpen`)와 6시간 주기 한국어 JSON 벤치마크(`15 */6 * * *`)가 동작하며, Gemini 멀티키 페일오버·쿼터 소진·키 부재 시 13종 외부 프로바이더 및 하이브리드 자동 발굴 무키 엔드포인트로 자동 전환됩니다:
+1. `gemini-4-hydrogen` / `gemini-3.8-flash` / `gemini-3.1-flash-lite` (Search Grounding · 멀티키 순차 페일오버)
 2. 키 기반 무료 티어 9종 (`Groq`, `Mistral`, `NVIDIA NIM`, `Cohere`, `OpenRouter :free`, `Cloudflare`, `Hugging Face`, `Cerebras`, `DeepInfra`)
-3. 무가입 키리스 풀 (`Pollinations`, `OVHcloud`, `Duck.ai` · Custom HTTPS) — `GEMINI_API_KEY` 미설정 시에도 서버 백엔드/러너 자동 수집 가능 (`maxTokens: 4096`, 부족분 보충 루프 최대 5패스)
+3. 하이브리드 무가입 키리스 통합 풀 (`Pollinations Legacy & Gen v1`, `OVHcloud`, `Duck.ai`, `LLM7` · 공개 디렉터리 및 웹 검색 자동 발굴 `custom:*` HTTPS 엔드포인트) — `GEMINI_API_KEY` 미설정 시에도 서버 백엔드/러너 자동 수집 가능 (`maxTokens: 4096`, 부족분 보충 루프 최대 5패스, 공용 429 쿨다운 및 임베딩 모델 자동 제외)
 
 ### 2) 실시간 웹 그라운딩 (Google Search Grounding)
 `tools: [{ googleSearch: {} }]` 옵션을 활성화하여, 단순 사전 학습된 지식이 아니라 **Microsoft 공식 지원 문서(support.microsoft.com), Windows 11 24H2/23H2 최신 릴리즈 노트, TechNet 포럼**의 실시간 오류 해결책을 검색하고 반영합니다.
@@ -288,11 +288,11 @@ INPUT_TOPIC="네트워크" BATCH_SIZE=2 npm run collect:github
 
 ---
 
-## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.121.0 최신)
+## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.123.3 최신)
 
-Windows Fix Wizard 웹 애플리케이션의 **관리자 대시보드 (Admin Dashboard)** > **`GitOps · 수집 제어`** 탭(`GitHub Actions & GitOps 자율 데이터 수집 센터`)에서 모든 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
+Windows Fix Wizard 웹 애플리케이션의 **관리자 콘솔 (Admin Console)**은 `GitOps · 수집 제어` · `Pages 배포 로그` · `AI 라우터 · 키 관리` · `모니터링 · 복구` · `이슈 DB · 백업 · 관리자` 5대 상단 서브탭으로 구성되며(관리자 전용 2탭 인증 보호), **`GitOps · 수집 제어`** 탭(`GitHub Actions & GitOps 자율 데이터 수집 센터`)에서 모든 수집·동기화 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
 
-### 1) 듀얼 인증 모드 · PAT 권한 검증('Test Connection' 자동 저장) · `CRON_SECRET` 웹 설정
+### 1) 듀얼 인증 모드 · PAT 권한 검증('Test Connection' 자동 저장) · `CRON_SECRET` 웹 설정 · 일일 할당량 자동 보정
 - **PAT 권한 검증 (`POST /api/github/test-connection`)**: 저장된 서버 PAT 또는 입력 토큰의 사용자명, `repo`/`workflow` 스코프, 대상 저장소 쓰기 접근 여부를 즉시 진단하며, 새로 입력한 유효 PAT는 검증 성공 시 서버 설정과 비공개 금고에 자동 저장됩니다.
 - **웹훅 비밀 키 (`CRON_SECRET`) 관리자 UI 입력**: 서버 환경변수(`CRON_SECRET` / `GITHUB_WEBHOOK_SECRET`) 외에 관리자 **GitHub 설정** 카드에서도 웹훅 서명 검증용 `CRON_SECRET`을 직접 저장·삭제할 수 있습니다(서버 저장소에 안전 보관, GET 마스킹).
 - **서버 PAT 프록시 & SSH Private Key**: 서버 모드(`https://windows-fix-wizard.ai.studio` / AI Studio 프리뷰)에서는 서버 `GITHUB_TOKEN`/`GITHUB_PAT` 또는 저장된 서버 PAT를 브라우저에 평문 노출하지 않고 프록시(`/api/github/workflow-status`, `workflow-runs`, `workflow-run-jobs`, `workflow-job-logs`)로 안전 조회하며 GitHub API Rate Limit(403/429) 시에도 디스크 캐시(`stale: true`)로 화면을 유지합니다.

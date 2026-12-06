@@ -475,11 +475,17 @@ export const SymptomDiagnosticWizard: React.FC<SymptomDiagnosticWizardProps> = (
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                {isEn ? 'Optional Error Code or Extra Context' : '화면에 보인 오류 코드나 추가 설명 (선택)'}
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  {isEn ? 'Optional Error Code or Extra Context' : '화면에 보인 오류 코드나 추가 설명 (선택)'}
+                </label>
+                <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                  {extraNote.length}/1200
+                </span>
+              </div>
               <textarea
                 rows={4}
+                maxLength={1200}
                 value={extraNote}
                 onChange={(e) => setExtraNote(e.target.value)}
                 placeholder={
@@ -700,6 +706,14 @@ export const SymptomDiagnosticWizard: React.FC<SymptomDiagnosticWizardProps> = (
                               </span>
                             </>
                           ) : null}
+                          {!hasAdminRights && issue.script && issue.script.trim() && (
+                            <>
+                              <span>·</span>
+                              <span className="text-amber-600 dark:text-amber-400">
+                                {isEn ? 'Requires Admin Elevation' : '실행 시 관리자 권한 필요'}
+                              </span>
+                            </>
+                          )}
                         </div>
                       </div>
 

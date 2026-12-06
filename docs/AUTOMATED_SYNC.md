@@ -1,6 +1,6 @@
-# Automated AI & GitOps Sync Documentation (v3.120.1)
+# Automated AI & GitOps Sync Documentation (v3.123.3)
 
-This document explains how automated data collection, HMAC-signed webhooks, Content Drift triangle telemetry, 6-hour AI model rotation / link repair schedules, and 3-way synchronization (**Live Service `https://windows-fix-wizard.ai.studio` ↔ GitHub Repository ↔ GitHub Pages**) work in Windows Fix Wizard.
+This document explains how automated data collection, HMAC-signed webhooks, Content Drift triangle telemetry, 6-hour AI model discovery/rotation and Microsoft link repair schedules, daily quota backfill (`ensureDailyQuotaStatsUpToToday`), and 3-way synchronization (**Live Service `https://windows-fix-wizard.ai.studio` ↔ GitHub Repository ↔ GitHub Pages**) work in Windows Fix Wizard.
 
 ## 1. Overview
 Windows Fix Wizard operates on a **Zero Cloud DB** architecture (`data/*.json` atomic local persistence + `src/data/knownIssues.ts` auto-synced bundle seed + GitHub GitOps + GitHub Pages PWA). Because Cloud Run preview instances scale down when idle or run behind developer auth gates, the system combines HMAC-SHA256 signed push/heartbeat webhooks defaulting to `https://windows-fix-wizard.ai.studio`, live 3-way ID-set drift probes, wake-up catch-up synchronization, and CDN-bypassed GitHub API polling.
@@ -41,9 +41,10 @@ Windows Fix Wizard operates on a **Zero Cloud DB** architecture (`data/*.json` a
   - Runs every 3 hours at `:17` (**`17 */3 * * *` UTC**, 8 runs/day, avoiding `:00` shared runner congestion) with `batchSize: 3` targeting **`Windows 11, Windows 10`**.
   - Runs `npx tsx scripts/github-collector.ts` with multi-pass deficit collection (up to 5 passes until `batchSize` is met), updating `data/issues.json`, `data/github-feed.json`, `data/ai-model-registry.json`, and `src/data/knownIssues.ts`.
   - Backend includes a 30-minute cadence watchdog (`10,40 * * * *`, `runCollectorCadenceWatchdog`) that checks the current 3-hour window and automatically tops up any shortfall (`3 - collectedInWindow`), pushing to GitHub when `GITHUB_TOKEN` is configured.
-- **6-Hour AI Model Rotation (`15 */6 * * *`) & Autonomous Link Repair (`30 */6 * * *`)**:
-  - Every 6 hours, `benchmarkAndRotateModels` probes 13 AI providers on a Korean Windows JSON benchmark, updating `data/ai-model-registry.json` (`keyless-auto` / `quota-split` / `gemini-first`).
-  - Every 6 hours, `runServerLinkAutoRepair` scans broken URLs, repairs them via free AI tiers first (with Gemini Search Grounding fallback) against verified HTTP 200 Microsoft docs, updates `src/data/knownIssues.ts`, and commits to GitHub.
+- **6-Hour Hybrid Keyless Auto-Discovery, AI Model Rotation (`15 */6 * * *`) & Autonomous Link Repair (`30 */6 * * *`)**:
+  - Every 6 hours (plus on-demand `신규 무키 탐색·자동교체`), `discoverAndRotateModels` scans `Pollinations Gen v1`, `LLM7 Public API`, public keyless directories, and Gemini Search Grounding web candidates alongside 13 providers (with multi-key Gemini backup failover, OVH embedding filtering, shared 429 cooldowns, `perProviderUsage.custom` tracking, and manual `promoteProvider` quarantine reset), auto-activating endpoints that pass HTTPS/redirect/non-HTML safety and Korean Windows JSON checks (`score >= 55`) in `data/ai-model-registry.json`.
+  - Every 6 hours, `runServerLinkAutoRepair` scans broken URLs, repairs them via the unified ranked keyless pool first (with Gemini Search Grounding fallback) against verified HTTP 200 Microsoft docs (6-hop redirect validation + GET fallback), updates `src/data/knownIssues.ts`, and commits to GitHub.
+- **Daily Quota & Sync Stat Continuity (`ensureDailyQuotaStatsUpToToday`)**: Automatically backfills missing KST dates in `data/quota_usage_stats.json` on server startup and stats requests so admin Recharts telemetry remains continuous up to today.
 - **Pages Deploy Workflow (`.github/workflows/deploy-pages.yml`)**:
   - Single-triggered on `push` to `main` or `workflow_dispatch`. Builds Vite + Workbox PWA (`NetworkOnly` for `/data/*.json` & `/api/*`), copies 4 dataset JSONs into `dist/data/`, and sends an HMAC-signed `pages-deploy` callback to `https://windows-fix-wizard.ai.studio`.
 
@@ -53,7 +54,7 @@ Windows Fix Wizard operates on a **Zero Cloud DB** architecture (`data/*.json` a
 - **Workflow Proxies & Telemetry Cache (`server.ts`)**: `GET /api/github/workflow-status`, `workflow-runs`, `workflow-run-jobs`, and `workflow-job-logs` persist last good runs in `data/github_workflow_telemetry_cache.json` (`stale: true` badge on GitHub 403/429 rate limits).
 
 ## 6. Automated `curl` E2E Pipeline Verification (`[1/9]`–`[9/9]`)
-Run `scripts/verify-sync-pipeline.sh` to audit health, version parity (`v3.120.0`), feed integrity, webhook guards, admin auth guards, PAT workflow telemetry, auto-integrate non-destructiveness, pre-flight script rollback compilation, and optional remote/PWA build probes:
+Run `scripts/verify-sync-pipeline.sh` to audit health, version parity (`v3.123.3`), feed integrity, webhook guards, admin auth guards (including disabled `register` and unified passkey checks), PAT workflow telemetry, auto-integrate non-destructiveness, pre-flight script rollback compilation, and optional remote/PWA build probes:
 - **Local API Suite**: `npm run verify:sync`
 - **Full Check (Remote Pages + Live URL + Lint + PWA Build)**:
   `bash scripts/verify-sync-pipeline.sh --check-remote --shared-url https://windows-fix-wizard.ai.studio --with-build`

@@ -1,6 +1,167 @@
-# Patch Note - System Update (v3.121.0)
+# Patch Note - System Update (v3.123.3)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.3] - 2026-12-06 (KST)
+
+### 🚀 Major New Features & Integrations
+- **관리자 경고 메일 테스트 발송 UI·API 완전 복원 (`src/App.tsx`, `server.ts`)**:
+  - AI 엔진 센티넬 패널(`#ai-engine-sentinel-panel`)에 **경고 메일 테스트 발송** 버튼과 실시간 발송 결과 배너(`testAlertResult`)를 배치해, 설정된 수신처(`alertEmail`)로 즉시 테스트 발송을 검증할 수 있습니다.
+  - `POST /api/engine/test-alert` 및 `sendEmailAlert`가 요청 본문 `recipient`와 저장된 `settings.alertEmail`·`settings.smtpHost`를 무시하던 버그를 수정하고 이메일 형식 검증을 추가했습니다.
+- **백엔드 엔진 로그 정적 호스트 폴백 & 상세 모달 가독성 강화 (`src/App.tsx`)**:
+  - 정적 호스팅/오프라인 환경에서도 `./data/logs_backend.json` 폴백 로드를 지원하며, 로그가 0건인 정상 응답에서도 상세 로그 모달(`backend_logs`)이 열리도록 개선했습니다.
+  - 상세 로그 모달에서 `log.level || log.type`을 함께 매핑해 `FAILURE`/`ERROR`/`WARN`/`START`/`SUCCESS` 심각도 배지와 `log.source` 배지를 정확히 표시합니다.
+
+### 🛡️ Security Hardening & Authentication
+- **미인증 관리자 콘솔(`activeTab === 'admin'`) 조기 마운트 및 401 연쇄 요청 차단 (`src/App.tsx`)**:
+  - `?tab=admin` 직접 진입 또는 비인증 상태에서 관리자 5개 서브탭과 하위 컴포넌트(`PagesDeploymentLogMonitor`, `DailyQuotaUsageChart`, `TriangleSyncMonitor`, `LinkRepairWorkbench`, `PrivateRepoOpsHub`, `MemberManagementPanel`)가 마운트되며 401 API 폭주를 일으키던 문제를 차단하고, 미인증 시 전용 관리자 로그인 게이트 화면을 렌더링하도록 강화했습니다.
+- **전 컴포넌트 공용 관리자 인증·다운로드 유틸리티 일원화 (`src/utils/adminAuth.ts`)**:
+  - `App.tsx`와 6개 관리자 컴포넌트(`DailyQuotaUsageChart`, `MemberManagementPanel`, `PrivateRepoOpsHub`, `AdminBackupPolicyModal`, `PowerShellVerifierPanel`, `SystemEventLogPanel`)의 중복 토큰 파싱 로직을 `getAdminAuthHeaders`/`clearStoredAdminSession`으로 통합하고 `adm_sess_*` 및 `passkey:*` 세션을 모두 일관되게 검증하며, `401/403` 응답 시 만료된 세션을 즉시 정리합니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **`fetchLogSummary` 연쇄 재요청(Cascading Re-Fetch) 루프 해소 (`src/App.tsx`)**:
+  - `fetchLogSummary`가 6종 로그 상태 배열을 의존성으로 가져 관리자 탭 진입 및 3초 백엔드 로그 폴링 시마다 `fetchLogSummary()`와 `fetchResilienceStatus()`가 연쇄 재호출되던 버그를 `logsFallbackRef`와 분리된 `useEffect`로 해소했습니다.
+- **분리된 `monitoring` 서브탭 JSX 통합 및 파일 다운로드 DOM 부착 보강 (`src/App.tsx`, `MemberManagementPanel.tsx`, `PrivateRepoOpsHub.tsx`, `AdminBackupPolicyModal.tsx`)**:
+  - 두 동강으로 분리되어 있던 `adminConsoleView === 'monitoring'` 렌더링 블록을 단일 블록으로 합쳤으며, Blob 파일 다운로드 시 `triggerBlobDownload`로 `document.body`에 안전하게 부착 후 해제하도록 수정했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **이슈 DB 용량 계산 메모이제이션 및 API 키 안내 문구 정합화 (`src/App.tsx`)**:
+  - `gitops` 탭에서 매 렌더마다 실행되던 전체 `issues` `JSON.stringify` 연산을 `issuesDatasetSizeKb` `useMemo`로 최적화하고, `GEMINI_API_KEY`/`CUSTOM_API_KEY` 안내 문구 및 코드·문서 전반을 `v3.123.3`으로 동기화했습니다.
+
+---
+
+## [v3.123.2] - 2026-12-05 (KST)
+
+### 🚀 Major New Features & Integrations
+- **전 문서(11종 `/docs/*.md`) · 코드베이스 `v3.123.2` 완전 동기화 (`docs/*`, `README.md`, `.env.example`)**:
+  - `PATCH_NOTE.md`, `PATCHNOTES.md`, `SYSTEM_OVERVIEW.md`, `SECURITY_AND_SMTP_GUIDE.md`, `GITHUB_README.md`, `GITHUB_ACTIONS_GUIDE.md`, `AUTOMATED_SYNC.md` 및 블로거 4종 가이드 문서를 `v3.123.2` 최신 아키텍처(관리자 전용 인증 전환, 하이브리드 무키 AI 자동 발굴·쿨다운, AI 진단 정규화, 일일 할당량 자동 보정, `185+` 공인 DB 규모)에 맞추어 일괄 최신화했습니다.
+  - `.env.example`에 누락되어 있던 `DEEPINFRA_API_KEY=` 환경변수 항목을 추가해 서버 AI 프로바이더 설정 문서를 코드와 일치시켰습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **관리자 콘솔 전 컴포넌트 패스키/세션 인증 헤더 검증 통일 (`src/components/AdminBackupPolicyModal.tsx`, `src/components/SystemEventLogPanel.tsx`, `src/components/PowerShellVerifierPanel.tsx`)**:
+  - 잔여 관리자 하위 컴포넌트의 `getAuthHeader()`가 `winfix_admin_passkey_active === 'true'` 또는 `passkey:` 접두사 검증 없이 토큰을 전달하던 불일치를 제거해 `App.tsx`, `MemberManagementPanel.tsx`, `DailyQuotaUsageChart.tsx`, `PrivateRepoOpsHub.tsx`와 동일한 인증 토큰 정규화·클린업 가드를 적용했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **수동 AI 모델 주력 승격(`promoteProvider`) 시 격리 플래그 미해제 버그 수정 (`server.ts`)**:
+  - `POST /api/ai/rotate-models`의 수동 승격 경로가 `circuitBreakers`만 삭제하고 `modelBenchmarks[...].status === 'quarantined'` 및 `consecutiveFailures`를 초기화하지 않아 승격 직후에도 `getRankedKeylessPool`이 해당 모델을 계속 건너뛰던 문제를 해결했습니다(`custom:*` 및 내장/외부 프로바이더의 `quarantined` 상태를 `'verified'`/`'warning'`으로 복구 및 실패 카운터 초기화).
+- **백엔드 데이터 디렉터리(`DATA_DIR`) 경로 일관화 (`server.ts`)**:
+  - `server.ts`의 `DATA_DIR` 상수가 `process.env.DATA_DIR?.trim()`을 우선 참조하도록 수정하여 `lib/ai-resilience-router.ts`와 영속 데이터 저장 경로를 완전히 일치시켰습니다.
+- **잔여 버전 표기 불일치 교정 (`src/components/QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `package.json`, `data/ai-model-registry.json`)**:
+  - `QuickSystemScanUtility.tsx`에 남아 있던 구버전 `3.121.0` 스크립트 헤더·엔진 로그와 `server.ts` 폴백 버전, `lib/ai-resilience-router.ts` User-Agent 버전을 모두 `3.123.2`로 정렬했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **시스템 버전 동기화 (`v3.123.2`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `data/ai-model-registry.json`, `README.md`, `/docs/*` 전 문서를 `v3.123.2` 기준으로 동기화했습니다.
+
+---
+
+## [v3.123.1] - 2026-12-05 (KST)
+
+### 🚀 Major New Features & Integrations
+- **일일 할당량·GitOps 지표 자동 연속 보정 (`server.ts`, `src/components/DailyQuotaUsageChart.tsx`)**:
+  - `data/quota_usage_stats.json`이 2026-11-19 이후 정체되어 있던 원인을 해결하여, `ensureDailyQuotaStatsUpToToday`가 서버 기동 및 API 조회 시 누락된 날짜를 오늘(KST)까지 연속 보정·병합하고 GitOps 동기화 및 AI 호출 통계를 즉시 반영합니다.
+  - 일일 할당량 차트의 10분 세션 캐시가 오프라인 `baseline` 데이터나 과거 날짜 캐시를 유지하던 문제를 수정해 `live` 응답이 오늘 날짜를 포함할 때만 캐시 하이드레이션하도록 개선했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **관리자 하위 패널 인증 헤더 정합성 및 키 상태·탐색 페일오버 보강 (`server.ts`, `src/components/MemberManagementPanel.tsx`, `src/components/PrivateRepoOpsHub.tsx`, `src/components/DailyQuotaUsageChart.tsx`)**:
+  - `MemberManagementPanel`, `PrivateRepoOpsHub`, `DailyQuotaUsageChart`의 `Authorization` 헤더 구성을 `App.tsx`와 동일한 `winfix_admin_passkey_active` / `passkey:` 토큰 규격으로 통일해 레거시/플레이스홀더 토큰 전송으로 인한 401 혼선을 방지했습니다.
+  - `discoverLiveModels`, `discoverAndRotateModels`, `GET /api/ai/key-status`가 유효한 백업 Gemini 키를 순차 페일오버로 탐색·사용하고 무효 키(`API_KEY_INVALID`)가 정상 백업 키의 상태 표시를 `invalid`로 가리지 않도록 수정했습니다.
+  - `getAllAvailableKeys` 및 `ai-resilience-router.ts`가 `process.env.DATA_DIR` 경로를 일관되게 참조하도록 정렬했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **무키(Keyless) 모델 오격리·임베딩 오분류·메트릭 왜곡·링크 검증 오탐 수정 (`lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`)**:
+  - OVHcloud 채팅 카탈로그에 섞여 있던 임베딩 전용 모델(`bge-m3`, `bge-multilingual-gemma2`)을 `isNonChatCatalogModel` 및 레지스트리에서 제거했습니다.
+  - 공용 IP 기반 `HTTP 429` 일시 제한이 `ovh:gemma-4-26b-a4b` 등의 영구 격리(`quarantined`)와 비직관적인 초 단위 대기 문자열(`2475110s`)로 이어지던 문제를 수정해 순차 프로브 중단·공용 쿨다운(`ovhCooldownUntil` / `pollinationsCooldownUntil`)·사람 친화적 대기 시간 표기를 적용했습니다.
+  - 자동발굴·커스텀 무키 엔드포인트(예: Kilo Code) 호출이 `perProviderUsage.pollinations`에 합산되던 오류를 분리해 `perProviderUsage.custom` 및 `custom:<id>` 서킷 브레이커로 정확히 귀속시켰습니다.
+  - 링크 검증·복구 엔진(`verifyUrlWithStatus`, `fetchWithValidatedRedirects`)의 리다이렉트 허용 홉을 6회로 늘리고 `HEAD`/`Range` 차단 서버에 대해 일반 `GET` 폴백 재검증을 추가해 정상 문서 URL 오탐을 줄였습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **관리자 AI 허브·대시보드 라벨·나의 실험실 안내 문구 정합화 (`src/App.tsx`, `src/components/DashboardWidget.tsx`)**:
+  - `DashboardWidget`에 `KEYLESS_NO_AUTH`(`무키 공용 AI`), `KEYLESS_CUSTOM`(`자동발굴 무키 게이트웨이`) 라벨을 추가하고, AI 허브의 서킷 브레이커 배지(`HTTP ${statusCode} 격리됨`)·헤더·Custom Keyless 호출 카운트 표기를 실제 상태와 일치시켰습니다.
+  - `나의 실험실` 우측 하단 카드와 관리자 계정 관리 패널의 잔여 회원/계정 동기화 문구를 현재의 로컬 보관함 및 관리자 전용 구조에 맞게 정리했습니다.
+- **시스템 버전 동기화 (`v3.123.1`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `data/ai-model-registry.json`, `README.md`, `docs/PATCH_NOTE.md`를 `v3.123.1` 기준으로 동기화했습니다.
+
+---
+
+## [v3.123.0] - 2026-12-05 (KST)
+
+### 🚀 Major New Features & Integrations
+- **관리자 전용 인증 전환 및 공개 회원가입 제거 (`server.ts`, `src/App.tsx`, `src/components/MemberManagementPanel.tsx`)**:
+  - 일반 사용자 회원가입·로그인·계정 동기화 흐름을 제거하고, 일반 방문자는 별도 계정 생성이나 로그인 없이 가이드북·AI 오류 진단·PS 샌드박스·스크립트 검증기·나의 실험실을 즉시 이용할 수 있는 개방형 도구 + 관리자 전용 운영 콘솔 구조로 통합했습니다.
+  - 관리자 콘솔 `이슈 DB · 백업 · 관리자` 하위 탭의 계정 관리 패널을 **관리자 계정 및 레거시 데이터 관리** 중심으로 개편하고, 기존에 남아 있던 레거시 일반 회원 데이터를 안전하게 일괄 정리할 수 있는 `DELETE /api/admin/users/legacy-members` 엔드포인트 및 확인 UI를 추가했습니다(비공개 저장소 AES-256-GCM 암호화 백업·복원 기능은 그대로 유지).
+
+### 🛡️ Security Hardening & Authentication
+- **회원가입 차단 및 관리자 전용 인증 경계 강화 (`server.ts`)**:
+  - `POST /api/auth/register` 공개 회원가입 경로를 `403 SIGNUP_DISABLED` 응답으로 전면 차단해 무분별한 회원 DB 적재 및 공격 표면을 제거했습니다.
+  - `POST /api/auth/login`이 관리자 역할(`role === 'admin'`)이 아니거나 차단된 계정에 대해 세션 토큰을 발급하지 않고 `403`으로 거부하도록 강화했으며, `POST /api/auth/google-sync` 및 `POST /api/admin/users`에서 일반 회원(`member`) 신규 생성이 불가능하도록 제한하고 관리자 권한 강등을 차단했습니다.
+  - 클라이언트 부팅 시 잔여 일반 사용자 세션(`winfix_user_session`)을 자동 정리하고, 일반 로그인 후 빈 Firestore 스텁을 호출해 로컬 북마크/활동 내역이 누락되던 경로를 제거했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **비로그인 즉시 추천·북마크·활동 기록 정합성 수정 (`src/App.tsx`)**:
+  - 가이드북 추천/비추천(`handleVote`)이 로그인을 강제하며 빈 Firestore 스텁을 호출하던 문제를 브라우저별 익명 투표 ID(`winfix_client_voter_id`) 기반 즉시 반영으로 개선했습니다.
+  - `나의 실험실` 북마크·최근 활동 내역 저장/삭제/가져오기 경로를 브라우저 로컬 저장소(`LocalStorage` + `IndexedDB`) 단일 흐름으로 일원화해 세션 상태에 따른 데이터 불일치를 제거했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **헤더·모바일 드로어·인증 모달 2탭 단순화 (`src/App.tsx`)**:
+  - 상단 헤더와 모바일 슬라이드 메뉴의 진입 버튼을 **`관리자 로그인`**으로 명확화하고, 인증 모달에서 `회원가입` 탭·폼 및 전환 링크를 제거해 **`관리자 이메일 로그인`**과 **`관리자 비상 인증`** 2탭으로 간소화했습니다.
+  - `나의 실험실`의 오해를 부르던 `Guest` 배지 및 `"로그인하면 모든 기기에서 동기화"` 배너를 정확한 브라우저 로컬 보관함 및 JSON 내보내기/불러오기 안내로 교체했습니다.
+- **시스템 버전 동기화 (`v3.123.0`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `data/ai-model-registry.json`, `README.md`, `docs/PATCH_NOTE.md`를 `v3.123.0` 기준으로 동기화했습니다.
+
+---
+
+## [v3.122.1] - 2026-12-05 (KST)
+
+### 🚀 Major New Features & Integrations
+- **AI 오류 진단(`AI Diagnostic`) 파이프라인 정밀 점검 및 정규화 고도화 (`server.ts`, `src/App.tsx`, `src/types.ts`)**:
+  - 백엔드 `POST /api/ai/diagnose` 응답에 서버 정규화 계층(`normalizeDiagnosticJsonResponse`)을 도입하여, AI 응답의 `sources: [{ title, url }]`와 Gemini Search Grounding `groundingChunks` URL을 `sourceUrls`로 손실 없이 통합하고 `manualSteps` 배열·`isScriptApplicable`·`title`·`code`·모델 출처(`modelUsed`, `isLocalFallback`)를 일관되게 반환합니다.
+  - 클라이언트 `executeDiagnosis`에도 동일 정규화 계층(`normalizeTroubleshootingResult`) 및 요청 순번 가드(`diagRequestSeqRef`)를 적용해 연속 재검색·탭 전환 시 이전 요청이 최신 결과를 덮어쓰는 경쟁 상태(Race Condition)를 방지했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **진단 입출력 검증·URL 필터링·Gemini 4 파라미터 가드 (`server.ts`, `src/components/SymptomDiagnosticWizard.tsx`)**:
+  - `executeServerGeminiCall`에 `gemini-4-*` 모델 호출 시 `temperature`/`topP`/`topK`/`candidateCount` 및 레거시 `thinkingBudget` 제거 가드를 추가하고, `tools: [{ googleSearch: {} }]` + JSON 출력 충돌 시 검색 그라운딩을 보존하는 2단계 폴백을 적용했습니다.
+  - AI/그라운딩 참고 URL 수집 및 PDF 리포트 출력 시 `http:`/`https:` 스킴 엄격 검증(`sanitizeHttpUrls`)을 적용하고, 4단계 증상 마법사 추가 설명란에 `maxLength={1200}` 입력 상한 및 비관리자 권한 안내를 보강했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **로컬 폴백 오매칭 및 영문 모드 누락 수정 (`server.ts`, `src/App.tsx`)**:
+  - `findLocalDiagnosis` 및 `findLocalTroubleshootingGuide`가 일치 키워드가 전혀 없을 때(`highestScore < 5`) `data/issues.json` 첫 번째 항목을 무작정 반환하던 버그를 수정하여, 미일치 시 표준 `sfc /scannow` + `DISM` 점검 가이드를 한국어/영어 환경에 맞춰 제공하도록 개선했습니다.
+  - AI 모델이 `manualSteps` 필드를 누락할 경우 UI 렌더링에서 발생하던 잠재적 런타임 크래시를 원천 차단하고, `IS_GITHUB_PAGES` 정적 환경에서 존재하지 않는 `/api/ai/diagnose` 호출로 인한 불필요한 에러를 제거했습니다.
+- **크로스 탭 스크립트 브리지(`안심 검사소`·`샌드박스 실행`) 전달 누락 수정 (`src/App.tsx`, `src/components/InteractiveRoadmap.tsx`, `src/components/PowerShellSandbox.tsx`)**:
+  - `threat-verifier` 및 `powershell-sandbox` 탭이 조건부 마운트되기 전에 `CustomEvent`를 발생시켜 전달 스크립트가 유실되던 문제를 `initialScriptRequest`(`{ script, nonce }`) 상태 브리지와 전역 이벤트 리스너로 해결했습니다.
+- **음성 받아쓰기(STT) 언마운트 정리 및 마이크 권한 오류 안내 (`src/App.tsx`)**:
+  - 컴포넌트 종료 시 `recognition.abort()` 정리를 추가하고, `not-allowed`/`audio-capture` 등 마이크 오류 발생 시 사용자에게 명확한 원인을 안내합니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **진단 결과 카드 가독성·라이트모드 대비·PDF 리포트 일치성 개선 (`src/App.tsx`)**:
+  - 진단 본문에 `whitespace-pre-line`을 적용하고 출처 배지(`Live AI · 모델명` / `폴백 가이드` + 사유 안내) 및 `title`/`code` 표시를 추가했습니다.
+  - 시스템 복원 지점 권장 배너의 다크 전용 스타일(`bg-indigo-950/40`)로 인한 라이트 모드 시인성 저하를 수정하고, PDF 리포트가 현재 선택된 자동 롤백 컴파일 스크립트 및 출처 배지를 그대로 출력하도록 일치시켰으며, FAQ #3의 구형 탭 표기(`[AI Sentinel 진단]`)를 `[AI 오류 진단]`으로 통일했습니다.
+- **시스템 버전 동기화 (`v3.122.1`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `data/ai-model-registry.json`, `README.md`, `docs/PATCH_NOTE.md`를 `v3.122.1` 기준으로 동기화했습니다.
+
+---
+
+## [v3.122.0] - 2026-12-03
+
+### 🚀 Major New Features & Integrations
+- **하이브리드 무가입·무키 AI 모델 자동 발굴 파이프라인 구축 (`lib/ai-resilience-router.ts`)**:
+  - 기존 3종(Pollinations Legacy · OVHcloud · Duck.ai)에 더해 **`Pollinations Gen v1`**, **`LLM7 Public API`** 게이트웨이 및 공개 무키 LLM 디렉터리(`awesome-free-llm-apis`, `free-ai-models`) 실시간 스캔(`discoverKeylessCandidatesFromPublicDirectories`)을 추가해 API 키가 0개여도 신규 무키 모델을 자동 발굴합니다.
+  - 서버에 `GEMINI_API_KEY`가 구성된 경우 Gemini Search Grounding(`discoverKeylessCandidatesViaWebSearch`)을 병행해 최신 무가입·무키 OpenAI 호환 엔드포인트를 웹에서 추가 탐색합니다.
+- **통합 점수 순위 무키 풀 & 자동 격리·자동 승격 엔진 (`callUnifiedKeylessPool`, `getRankedKeylessPool`)**:
+  - 내장 무키 프로바이더와 자동 발굴·수동 엔드포인트를 단일 점수 순위 풀(`statusWeight -> koreanJsonScore -> latencyMs`)로 통합해, 정상 검증된 고득점 신규 모델이 장애·쿨다운 모델을 즉시 추월·대체하며 연속 실패·HTML/챌린지 응답 시 자동 격리됩니다.
+  - `server.ts`, `lib/link-repair-engine.ts`, `scripts/github-collector.ts` 전반의 키리스 호출을 통합 풀로 일원화하고, GitHub Actions 수집기에서는 모든 활성 모델 소진 시 런타임 긴급 신규 탐색·검증 재시도를 수행합니다.
+
+### 🛡️ Security Hardening & Authentication
+- **신규 무키 엔드포인트 보안·한국어 JSON 자동 활성화 게이트 (`verifyAndAutoActivateKeylessCandidates`)**:
+  - 공인 HTTPS 검증(`isSafePublicHttpsUrl`), 키 전용 상용 도메인 차단(`KEYED_OR_RETIRED_ENDPOINT_HOSTS`), 응답 리다이렉트 목적지 재검증, Cloudflare/HTML 챌린지 차단(`parseNonHtmlCompletionBody`), 프롬프트 비밀키 마스킹을 통과한 뒤 한국어 Windows JSON 벤치마크(`jsonValid && score >= 55`)를 만족해야 즉시 자동 활성화됩니다.
+  - 자동 발굴 엔드포인트 상한(`MAX_AUTO_KEYLESS_ENDPOINTS = 12`) 및 반복 실패 항목 자동 정리, `custom:<id>` 주력 승격(`/api/ai/rotate-models`)과 서킷 브레이커 해제(`/api/ai/circuit-breaker/reset`) 연동을 지원합니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **추론(Reasoning) 모델 빈 응답 방지 및 `probeCustomKeylessEndpoint` 모델 선택 수정 (`lib/ai-resilience-router.ts`)**:
+  - 벤치마크 `maxTokens`를 `600`으로 상향하고 `reasoning_content`/`reasoning` 내 JSON 폴백 추출을 보강해 `gpt-oss:20b`·`gemma-4-26b-a4b` 등 추론 모델 검증 정확도를 개선했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **관리자 AI 허브 신규 무키 탐색·자동교체 컨트롤 및 감사 요약 (`src/App.tsx`)**:
+  - **AI 라우터 · 키 관리** 허브의 실행 버튼을 **`신규 무키 탐색·자동교체`**로 고도화하고, 스코어보드에 **`자동발굴`** 필터·보안검증 요약 스트립·출처(`카탈로그 자동발굴`/`웹검색 자동발굴`/`수동등록`) 표시 및 커스텀/자동발굴 모델 **`주력 승격`** 지원을 추가했습니다.
+- **시스템 버전 동기화 (`v3.122.0`)**: `package.json`, `src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `data/ai-model-registry.json`, `README.md`, `docs/PATCH_NOTE.md`를 `v3.122.0` 기준으로 동기화했습니다.
 
 ---
 
