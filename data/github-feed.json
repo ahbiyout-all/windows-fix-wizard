@@ -10,6 +10,12 @@
       "code": "0x80070006",
       "title": "Microsoft Defender 오프라인 검사 실패: 잘못된 핸들 오류 0x80070006",
       "category": "보안/백신"
+    },
+    {
+      "id": "gh-0x00000124--whea-uncorrectable-error--mvhwcok6",
+      "code": "0x00000124 (WHEA_UNCORRECTABLE_ERROR)",
+      "title": "WHEA_UNCORRECTABLE_ERROR 블루스크린 오류 (0x00000124) 발생 및 해결 방법",
+      "category": "시스템/블루스크린"
     }
   ]
 }
