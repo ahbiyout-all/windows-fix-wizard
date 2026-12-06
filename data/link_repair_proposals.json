@@ -1,6 +1,6 @@
 [
   {
-    "id": "lrp-1796494055851-id71",
+    "id": "lrp-1796516141679-bymf",
     "issueId": "kb-store-0x80073d05",
     "issueCode": "0x80073D05",
     "issueTitle": "Windows 앱 패키지 배포 데이터 삭제 실패 (0x80073D05)",
@@ -18,11 +18,11 @@
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
     "githubSynced": false,
-    "checkedAt": "2026-12-06T03:06:12.452+09:00",
-    "resolvedAt": "2026-12-06T03:06:12.452+09:00"
+    "checkedAt": "2026-12-06T09:13:16.979+09:00",
+    "resolvedAt": "2026-12-06T09:13:16.979+09:00"
   },
   {
-    "id": "lrp-1796494058451-lub8",
+    "id": "lrp-1796516145579-gtgq",
     "issueId": "kb-activation-0xc004f074",
     "issueCode": "0xC004F074",
     "issueTitle": "KMS 정품 인증 서버에 연결할 수 없음 (0xC004F074)",
@@ -40,11 +40,11 @@
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
     "githubSynced": false,
-    "checkedAt": "2026-12-06T03:06:12.452+09:00",
-    "resolvedAt": "2026-12-06T03:06:12.452+09:00"
+    "checkedAt": "2026-12-06T09:13:16.979+09:00",
+    "resolvedAt": "2026-12-06T09:13:16.979+09:00"
   },
   {
-    "id": "lrp-1796494061351-825e",
+    "id": "lrp-1796516149679-xkii",
     "issueId": "kb-hardware-code43",
     "issueCode": "Code 43",
     "issueTitle": "문제가 보고되었기 때문에 이 장치를 중지했습니다 (코드 43)",
@@ -62,8 +62,8 @@
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
     "githubSynced": false,
-    "checkedAt": "2026-12-06T03:06:12.452+09:00",
-    "resolvedAt": "2026-12-06T03:06:12.452+09:00"
+    "checkedAt": "2026-12-06T09:13:16.979+09:00",
+    "resolvedAt": "2026-12-06T09:13:16.979+09:00"
   },
   {
     "id": "lrp-1796265111700-6cet",
