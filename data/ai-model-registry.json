@@ -1,13 +1,13 @@
 {
   "version": "3.121.0",
-  "updatedAt": "2026-12-05T18:05:13.007Z",
-  "lastDiscoveryAt": "2026-12-05T18:04:29.852Z",
+  "updatedAt": "2026-12-06T00:12:16.238Z",
+  "lastDiscoveryAt": "2026-12-06T00:10:24.467Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
   "autoRotateEnabled": true,
   "rotationIntervalHours": 6,
-  "lastRotationAt": "2026-12-05T18:05:13.007Z",
-  "nextRotationAt": "2026-12-06T00:05:13.007Z",
+  "lastRotationAt": "2026-12-06T00:12:16.238Z",
+  "nextRotationAt": "2026-12-06T06:12:16.238Z",
   "activePrimaryProvider": "gemini",
   "activePrimaryModel": "gemini-4-hydrogen",
   "providerOrder": [
@@ -197,11 +197,11 @@
     "gemma-4-26b-a4b",
     "DeepSeek-V4.1-Flash-1017",
     "Qwen3.8-27B",
-    "Qwen3.6-27B",
     "qwen3.6-35b-a3b",
     "Qwen3.5-397B-A17B",
     "Qwen3.5-9B",
-    "bge-m3",
+    "Qwen3.6-27B",
+    "Olala-v1.0-mini-7A1B",
     "Meta-Llama-3_3-70B-Instruct"
   ],
   "duckaiModels": [
@@ -213,15 +213,15 @@
   ],
   "deepinfraModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "deepseek-ai/DeepSeek-V4.1-Flash",
-    "deepseek-ai/DeepSeek-V3.1",
-    "deepseek-ai/DeepSeek-R1-0528",
-    "deepseek-ai/DeepSeek-V3",
-    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-    "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "deepseek-ai/DeepSeek-V4-Flash",
     "deepseek-ai/DeepSeek-V3.2",
-    "deepseek-ai/DeepSeek-V4-Flash-0731",
-    "deepseek-ai/DeepSeek-V4-Pro"
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "deepseek-ai/DeepSeek-V3",
+    "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+    "deepseek-ai/DeepSeek-R1-0528",
+    "deepseek-ai/DeepSeek-V3.1",
+    "deepseek-ai/DeepSeek-V4-Flash-0731"
   ],
   "providerModels": {
     "groq": [
@@ -277,7 +277,7 @@
       "deepseek-ai/DeepSeek-V4.1-Flash",
       "deepseek-ai/DeepSeek-V4-Flash",
       "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "deepseek-ai/DeepSeek-V3"
+      "deepseek-ai/DeepSeek-V3.2"
     ],
     "cerebras": [
       "gpt-oss-120b",
@@ -285,26 +285,26 @@
     ],
     "deepinfra": [
       "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "deepseek-ai/DeepSeek-V4.1-Flash",
-      "deepseek-ai/DeepSeek-V3.1",
-      "deepseek-ai/DeepSeek-R1-0528",
-      "deepseek-ai/DeepSeek-V3",
-      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-      "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "deepseek-ai/DeepSeek-V4-Flash",
       "deepseek-ai/DeepSeek-V3.2",
-      "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "deepseek-ai/DeepSeek-V4-Pro"
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "deepseek-ai/DeepSeek-V3",
+      "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+      "deepseek-ai/DeepSeek-R1-0528",
+      "deepseek-ai/DeepSeek-V3.1",
+      "deepseek-ai/DeepSeek-V4-Flash-0731"
     ],
     "ovh": [
       "Mistral-Small-3.2-24B-Instruct-2506",
       "gemma-4-26b-a4b",
       "DeepSeek-V4.1-Flash-1017",
       "Qwen3.8-27B",
-      "Qwen3.6-27B",
       "qwen3.6-35b-a3b",
       "Qwen3.5-397B-A17B",
       "Qwen3.5-9B",
-      "bge-m3",
+      "Qwen3.6-27B",
+      "Olala-v1.0-mini-7A1B",
       "Meta-Llama-3_3-70B-Instruct"
     ],
     "pollinations": [
@@ -325,13 +325,13 @@
       "modelId": "openai-fast",
       "isKeyless": true,
       "koreanJsonScore": 100,
-      "latencyMs": 650,
+      "latencyMs": 244,
       "jsonPassRate": 100,
-      "attempts": 11,
-      "successes": 11,
+      "attempts": 12,
+      "successes": 12,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-12-05T18:05:06.354Z"
+      "lastBenchmarkedAt": "2026-12-06T00:12:14.600Z"
     },
     "ovh:Meta-Llama-3_3-70B-Instruct": {
       "key": "ovh:Meta-Llama-3_3-70B-Instruct",
@@ -339,28 +339,28 @@
       "modelId": "Meta-Llama-3_3-70B-Instruct",
       "isKeyless": true,
       "koreanJsonScore": 1,
-      "latencyMs": 447,
-      "jsonPassRate": 27,
-      "attempts": 11,
+      "latencyMs": 734,
+      "jsonPassRate": 25,
+      "attempts": 12,
       "successes": 3,
-      "consecutiveFailures": 7,
+      "consecutiveFailures": 8,
       "status": "quarantined",
-      "lastBenchmarkedAt": "2026-12-05T18:05:06.151Z",
-      "lastError": "호출 속도 제한 (HTTP 429 · 2267694s 후 재시도): 잠시 후 다시 시도하세요."
+      "lastBenchmarkedAt": "2026-12-06T00:12:15.091Z",
+      "lastError": "호출 속도 제한 (HTTP 429 · 2245665s 후 재시도): 잠시 후 다시 시도하세요."
     },
     "ovh:Mistral-Small-3.2-24B-Instruct-2506": {
       "key": "ovh:Mistral-Small-3.2-24B-Instruct-2506",
       "provider": "ovh",
       "modelId": "Mistral-Small-3.2-24B-Instruct-2506",
       "isKeyless": true,
-      "koreanJsonScore": 76,
-      "latencyMs": 7303,
-      "jsonPassRate": 73,
-      "attempts": 11,
-      "successes": 8,
+      "koreanJsonScore": 90,
+      "latencyMs": 1880,
+      "jsonPassRate": 75,
+      "attempts": 12,
+      "successes": 9,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-12-05T18:05:13.007Z"
+      "lastBenchmarkedAt": "2026-12-06T00:12:16.237Z"
     },
     "duckai:gpt-4o-mini": {
       "key": "duckai:gpt-4o-mini",
@@ -379,6 +379,17 @@
     }
   },
   "rotationHistory": [
+    {
+      "id": "rot-mxb37c32",
+      "rotatedAt": "2026-12-06T00:12:16.238Z",
+      "trigger": "github-actions",
+      "provider": "gemini",
+      "fromModel": "gemini-4-hydrogen",
+      "toModel": "gemini-4-hydrogen",
+      "score": 100,
+      "latencyMs": 244,
+      "reason": "6h benchmark verification completed (3 probed, top keyless: pollinations:openai-fast)"
+    },
     {
       "id": "rot-mxaq3aun",
       "rotatedAt": "2026-12-05T18:05:13.007Z",
@@ -507,9 +518,9 @@
       "modelId": "ovh:Meta-Llama-3_3-70B-Instruct",
       "provider": "ovh",
       "statusCode": 429,
-      "reason": "Auto-quarantined after 7 consecutive failures",
-      "trippedAt": "2026-12-05T18:05:06.151Z",
-      "expiresAt": "2026-12-06T00:05:06.151Z",
+      "reason": "Auto-quarantined after 8 consecutive failures",
+      "trippedAt": "2026-12-06T00:12:15.091Z",
+      "expiresAt": "2026-12-06T06:12:15.091Z",
       "failureCount": 1
     }
   },
@@ -519,7 +530,7 @@
     "freeProviderRequests": 16,
     "keylessRequests": 16,
     "failoverSaves": 16,
-    "circuitTrips404": 33,
+    "circuitTrips404": 34,
     "lastProviderUsed": "pollinations",
     "lastModelUsed": "Pollinations (openai-fast) [Keyless]",
     "lastUpdatedAt": "2026-11-27T21:03:52.583Z",

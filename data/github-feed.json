@@ -1,15 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-05T18:04:30.861Z",
+  "lastCollectedAt": "2026-12-06T00:10:25.747Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 187,
+  "targetCategory": "파일 시스템/저장소",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 184,
   "newIssues": [
     {
-      "id": "gh-0x8889000a-mxaq2p03-1",
-      "code": "0x8889000A",
-      "title": "Windows 10/11 오디오 재생 중 WASAPI 버퍼 언더런 오류(0x8889000A) 진단",
+      "id": "gh-0x8007007e-mxb358k5-1",
+      "code": "0x8007007E",
+      "title": "Windows 10/11 Bluetooth 헤드셋 오디오 연결 실패: Bluetooth 지원 서비스 오류 0x8007007E",
       "category": "오디오/사운드"
+    },
+    {
+      "id": "gh-0x80070055-mxb35nh4-2",
+      "code": "0x80070055",
+      "title": "Windows 10/11에서 파일 시스템 오류로 인한 성능 저하",
+      "category": "성능/프리징"
+    },
+    {
+      "id": "gh-0x80042306-mxb3775e-3",
+      "code": "0x80042306",
+      "title": "Windows 10/11 시스템 보호에서 VSS 오류 0x80042306: 볼륨 섀도 복사본 공급자 충돌 진단",
+      "category": "파일 시스템/저장소"
     }
   ]
 }
