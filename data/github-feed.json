@@ -1,27 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-06T07:41:03.202Z",
-  "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 190,
+  "lastCollectedAt": "2026-12-06T17:56:33.331Z",
+  "modelUsed": "Kilo Code (kilo-auto/free) [Keyless]",
+  "targetCategory": "정품인증",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 191,
   "newIssues": [
     {
-      "id": "gh-0x8007001f-0x20006-mxbj8pj5-1",
-      "code": "0x8007001F-0x20006",
-      "title": "Windows 10/11 기능 업데이트 중 SAFE_OS 단계 오디오 드라이버 호환성 오류 (0x8007001F-0x20006)",
-      "category": "오디오/사운드"
-    },
-    {
-      "id": "gh-0x80070017-mxbjaogl-2",
-      "code": "0x80070017",
-      "title": "Windows 10/11에서 파일 복사·설치 중 CRC 데이터 오류(0x80070017) 진단",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
-      "code": "0x887A0006 (DXGI_ERROR_DEVICE_HUNG)",
-      "title": "Windows 10/11 그래픽 앱에서 DXGI_ERROR_DEVICE_HUNG (0x887A0006) 발생: GPU 작업 중단 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x80070006-mxc5bp14-1",
+      "code": "0x80070006",
+      "title": "Microsoft Defender 오프라인 검사 실패: 잘못된 핸들 오류 0x80070006",
+      "category": "보안/백신"
     }
   ]
 }

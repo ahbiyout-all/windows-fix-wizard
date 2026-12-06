@@ -171,7 +171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -215,7 +215,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -557,7 +557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -890,7 +890,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -957,8 +957,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "5. Update BIOS/UEFI Firmware: Download and install the latest BIOS/UEFI firmware from your motherboard manufacturer's website. This can improve hardware compatibility and stability."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
-      "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -982,15 +981,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-21T09:15:26.934Z",
-    "updatedAt": "2026-10-21T09:15:26.934Z",
+    "updatedAt": "2026-12-07T03:00:30.920+09:00",
     "verifiedAt": "2026-10-21T09:15:26.934Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x124--whea-uncorrectable-error",
-      "https://www.easeus.com/data-recovery/fix-blue-screen-code-124.html"
-    ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1042,7 +1038,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/windows-10-and-windows-11-update-error-0x800f0922-troubleshooting-4b62d2e1-4c63-47a3-8be2-32b50937a44f",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1094,10 +1090,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x133-dpc-watchdog-violation",
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1152,7 +1147,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1202,10 +1197,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi",
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1260,7 +1254,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1358,7 +1352,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1407,10 +1401,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424",
-      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+      "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1462,7 +1455,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1514,7 +1507,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1566,7 +1559,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1618,7 +1611,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1670,7 +1663,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1719,10 +1712,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting"
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1772,10 +1764,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1826,10 +1817,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36",
-      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1878,10 +1868,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://www.microsoft.com/en-us/wdsi/definitions",
       "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1933,10 +1922,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944",
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3231msgdesc"
+      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -2040,7 +2028,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2093,7 +2081,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2145,7 +2133,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2194,10 +2182,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2249,7 +2236,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
     ],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2297,7 +2284,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T04:12:26.498Z",
     "updatedAt": "2026-10-28T04:12:26.498Z",
     "verifiedAt": "2026-10-28T04:12:26.498Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-521a123e-ed10-759c-7607-160bf2e6d97e",
+      "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/troubleshoot-packaged-apps"
+    ],
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2343,7 +2336,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T12:12:06.389Z",
     "updatedAt": "2026-10-28T12:12:06.389Z",
     "verifiedAt": "2026-10-28T12:12:06.389Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f",
+      "https://learn.microsoft.com/en-us/windows/deployment/troubleshoot/windows-activation-error-codes"
+    ],
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2389,7 +2388,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T12:12:06.389Z",
     "updatedAt": "2026-10-28T12:12:06.389Z",
     "verifiedAt": "2026-10-28T12:12:06.389Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-kms-activation-code-0xc004f074",
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f"
+    ],
+    "lastLinkCheckAt": "2026-12-07T03:00:30.920+09:00"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -8758,6 +8763,53 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T07:41:03.202Z",
     "updatedAt": "2026-12-06T07:41:03.202Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80070006-mxc5bp14-1",
+    "category": "보안/백신",
+    "code": "0x80070006",
+    "title": "Microsoft Defender 오프라인 검사 실패: 잘못된 핸들 오류 0x80070006",
+    "title_en": "Microsoft Defender Offline Scan Fails with Invalid Handle Error 0x80070006",
+    "symptoms": "오프라인 검사를 시작할 때 잘못된 핸들 오류가 표시되거나 재부팅 후 검사 환경으로 진입하지 못할 수 있습니다. 예약된 검사 작업이나 Windows 복구 환경(WinRE) 구성 문제와 연관될 수 있습니다. 스크립트는 상태만 진단하며 설정을 변경하지 않습니다.",
+    "symptoms_en": "Starting an offline scan may produce an invalid-handle error or fail to enter the scan environment after reboot. The issue can be associated with the scheduled scan task or Windows Recovery Environment (WinRE) configuration. The script only diagnoses status and makes no changes.",
+    "script": "$ErrorActionPreference = 'Continue'; Write-Output '--- Defender Offline scan task ---'; Get-ScheduledTask -TaskPath '\\Microsoft\\Windows\\Windows Defender\\' -TaskName 'Windows Defender Cache Maintenance','Windows Defender Cleanup','Windows Defender Scheduled Scan','Windows Defender Verification' | Select-Object TaskName,State; Write-Output '--- WinRE status ---'; reagentc /info; Write-Output '--- Defender status ---'; Get-MpComputerStatus | Select-Object AMServiceEnabled,AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated",
+    "manualSteps": [
+      "Windows 보안 > 바이러스 및 위협 방지 > 보호 업데이트에서 보안 인텔리전스를 업데이트합니다.",
+      "관리자 권한 터미널에서 reagentc /info를 실행해 Windows RE 상태가 Enabled인지 확인합니다. 비활성화 상태라면 조직 정책이나 복구 구성을 확인한 뒤 진행합니다.",
+      "Windows 보안 > 바이러스 및 위협 방지 > 검사 옵션에서 Microsoft Defender 오프라인 검사를 다시 실행하고 재부팅 후 결과를 확인합니다.",
+      "계속 실패하면 Windows 업데이트를 적용하고, 타사 백신이 설치되어 있다면 해당 제품의 오프라인 검사 충돌 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Windows Security, open Virus & threat protection > Protection updates and update security intelligence.",
+      "Run reagentc /info in an elevated terminal and check that Windows RE is enabled. If it is disabled, review organizational policy or recovery configuration before proceeding.",
+      "In Windows Security, open Virus & threat protection > Scan options, run Microsoft Defender Offline scan again, and check the result after reboot.",
+      "If it still fails, install Windows updates and check whether a third-party antivirus product conflicts with the offline scan."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline",
+      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/reagentc-command-line-options"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Defender 오프라인 검사 0x80070006",
+      "Windows RE 오프라인 검사 실패",
+      "Microsoft Defender Offline scan invalid handle",
+      "reagentc Defender scan troubleshooting",
+      "Windows 11 오프라인 바이러스 검사",
+      "Windows 10 Defender 오프라인 검사 오류"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-06T17:56:33.331Z",
+    "updatedAt": "2026-12-06T17:56:33.331Z",
+    "verifiedAt": "2026-12-06T17:56:33.331Z",
     "verificationStatus": "verified"
   }
 ];
