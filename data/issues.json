@@ -8328,5 +8328,109 @@
     "source": "AI Auto-Search",
     "id": "ai-cron-1796289318828-1",
     "createdAt": "2026-12-03T18:08:29.381+09:00"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x800705AA (ERROR_NO_SYSTEM_RESOURCES)",
+    "title": "Windows 10/11 메모리 압축 비활성화로 인한 메모리 부족과 시스템 멈춤",
+    "title_en": "Windows 10/11 low memory and system freezes after memory compression is disabled",
+    "symptoms": "메모리 사용량이 높아지면 앱 전환이 느려지거나 응답 없음이 발생하고, 시스템 로그에 0x800705AA가 기록될 수 있습니다. 메모리 압축은 기본적으로 활성화되어 있으며, 이를 끄면 메모리 압박 상황에서 성능이 나빠질 수 있습니다. 이 코드는 메모리 압박의 가능한 원인 중 하나이지, 단독으로 원인을 확정하지는 않습니다.",
+    "symptoms_en": "Under high memory use, app switching may slow or apps may stop responding; 0x800705AA may appear in system logs. Memory compression is enabled by default, and disabling it can worsen performance under memory pressure. This code is one possible indicator, not proof of the cause.",
+    "script": "$ErrorActionPreference = 'Stop'\ntry {\n  $state = Get-MMAgent\n  if (-not $state.MemoryCompression) {\n    Enable-MMAgent -MemoryCompression\n    Write-Output 'Memory compression was enabled. Restart Windows to apply the change.'\n  } else {\n    Write-Output 'Memory compression is already enabled; no change was made.'\n  }\n} catch {\n  Write-Error \"Could not query or enable memory compression. Run PowerShell as administrator. Details: $($_.Exception.Message)\"\n}",
+    "manualSteps": [
+      "관리자 권한으로 PowerShell을 열고 `Get-MMAgent`를 실행해 MemoryCompression 상태를 확인합니다.",
+      "MemoryCompression이 False라면 `Enable-MMAgent -MemoryCompression`을 실행합니다.",
+      "Windows를 다시 시작한 뒤 작업 관리자에서 메모리 사용량과 응답성을 확인합니다.",
+      "문제가 계속되면 작업 관리자에서 메모리를 많이 사용하는 앱을 확인하고 불필요한 앱을 종료합니다."
+    ],
+    "manualSteps_en": [
+      "Open PowerShell as administrator and run `Get-MMAgent` to check MemoryCompression.",
+      "If MemoryCompression is False, run `Enable-MMAgent -MemoryCompression`.",
+      "Restart Windows, then check memory use and responsiveness in Task Manager.",
+      "If the issue persists, identify memory-heavy apps in Task Manager and close those you do not need."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/powershell/module/mmagent/get-mmagent",
+      "https://learn.microsoft.com/en-us/powershell/module/mmagent/enable-mmagent"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-06T17:29:46.166+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796545786173-0"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x800700A1 (ERROR_BAD_PATHNAME)",
+    "title": "Windows 검색 색인 경로 오류(0x800700A1)로 검색과 파일 탐색이 멈추거나 느려짐",
+    "title_en": "Windows Search indexing path error (0x800700A1) causing slow or stalled search and file browsing",
+    "symptoms": "검색 결과 로딩이 오래 걸리거나 Windows Search가 색인 위치를 처리하지 못할 수 있습니다. 0x800700A1은 경로가 유효하지 않음을 뜻하지만, 검색 지연의 원인은 색인 손상이나 잘못된 색인 위치일 수도 있습니다. 아래 스크립트는 색인 데이터베이스를 삭제하지 않고 Windows Search 서비스만 다시 시작합니다.",
+    "symptoms_en": "Search results may take a long time to load, or Windows Search may fail to process an indexed location. 0x800700A1 means the path is invalid, though slow search can also result from a damaged index or an invalid indexed location. The script below only restarts Windows Search and does not delete the index database.",
+    "script": "$ErrorActionPreference = 'Stop'\ntry {\n  $svc = Get-Service -Name WSearch\n  if ($svc.Status -eq 'Running') {\n    Restart-Service -Name WSearch -Force\n  } else {\n    Start-Service -Name WSearch\n  }\n  Write-Output 'Windows Search service was restarted or started.'\n} catch {\n  Write-Error \"Could not restart Windows Search. Run PowerShell as administrator and check the service state. Details: $($_.Exception.Message)\"\n}",
+    "manualSteps": [
+      "설정에서 개인정보 및 보안 > Windows 검색을 열고 색인 위치와 제외 폴더에 존재하지 않는 경로가 있는지 확인합니다.",
+      "관리자 권한 PowerShell에서 `Restart-Service WSearch -Force`를 실행합니다.",
+      "설정 > 개인정보 및 보안 > Windows 검색 > 고급 인덱싱 옵션에서 고급을 선택한 뒤 문제 해결의 다시 빌드를 선택합니다. 재색인 중에는 검색이 느릴 수 있습니다.",
+      "재색인 후 검색을 시험하고, 문제가 계속되면 Windows Search 문제 해결사를 실행합니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > Privacy & security > Searching Windows and check for missing paths in indexed locations or excluded folders.",
+      "In an elevated PowerShell window, run `Restart-Service WSearch -Force`.",
+      "Go to Settings > Privacy & security > Searching Windows > Advanced indexing options; select Advanced, then Rebuild under Troubleshooting. Search may be slower while indexing completes.",
+      "Test search after indexing and run the Windows Search troubleshooter if the issue continues."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/fix-problems-in-windows-search-9426eef8-3e53-4d68-8e0b-8a3d4a1b3e17",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-06T17:29:46.166+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796545786173-1"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x000000CA (PDC_WATCHDOG_TIMEOUT)",
+    "title": "Windows 10/11에서 PDC_WATCHDOG_TIMEOUT(0x000000CA) 블루스크린: 드라이버 응답 시간 초과",
+    "title_en": "PDC_WATCHDOG_TIMEOUT (0x000000CA) Blue Screen in Windows 10/11: Driver Response Timeout",
+    "symptoms": "PC가 갑자기 재부팅되며 PDC_WATCHDOG_TIMEOUT 또는 0x000000CA가 표시된 블루스크린이 나타납니다. 대기 상태 진입·복귀 중 발생하거나 특정 장치 드라이버를 업데이트한 뒤 반복될 수 있습니다.",
+    "symptoms_en": "The PC unexpectedly restarts with a blue screen showing PDC_WATCHDOG_TIMEOUT or 0x000000CA. It may occur while entering or resuming from a low-power state, or recur after a device-driver update.",
+    "script": "$ErrorActionPreference = 'Continue'\n# Read-only diagnostics: collect recent bug-check events and installed driver details.\n$since = (Get-Date).AddDays(-7)\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 1001; StartTime = $since } -ErrorAction SilentlyContinue |\n  Where-Object { $_.Message -match '0x000000ca|PDC_WATCHDOG_TIMEOUT' } |\n  Select-Object TimeCreated, Id, ProviderName, Message |\n  Format-List\nGet-CimInstance Win32_PnPSignedDriver |\n  Sort-Object DriverDate -Descending |\n  Select-Object -First 20 DeviceName, DriverProviderName, DriverVersion, DriverDate, InfName |\n  Format-Table -AutoSize",
+    "manualSteps": [
+      "Windows 업데이트를 연 뒤 업데이트 기록에서 블루스크린이 시작된 시점과 드라이버 업데이트가 겹치는지 확인합니다.",
+      "장치 관리자를 열고 최근 변경된 장치를 찾아 속성 > 드라이버에서 드라이버 롤백을 사용할 수 있으면 선택합니다.",
+      "롤백할 수 없다면 PC 또는 장치 제조업체의 공식 지원 페이지에서 해당 Windows 버전에 맞는 드라이버를 설치합니다. 출처가 불분명한 드라이버 사이트는 사용하지 않습니다.",
+      "문제가 절전 상태 전환과 관련된 경우, 연결한 주변 장치를 분리하고 한 번에 하나씩 다시 연결해 재현 여부를 확인합니다.",
+      "문제가 계속되면 블루스크린 덤프와 시스템 이벤트 로그를 보관하고 PC 제조업체 지원에 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Open Windows Update and check Update history to see whether a driver update coincided with the start of the blue screens.",
+      "In Device Manager, locate recently changed devices and select Properties > Driver > Roll Back Driver if that option is available.",
+      "If rollback is unavailable, install the driver for your Windows version from the PC or device manufacturer's official support page. Avoid unofficial driver-download sites.",
+      "If the issue is associated with power-state transitions, disconnect peripherals and reconnect them one at a time to check whether the issue returns.",
+      "If the problem continues, retain the crash dump and System event log and contact the PC manufacturer's support."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xca--pdc-watchdog-timeout",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-06T17:30:59.829+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796545859835-0"
   }
 ]
