@@ -1,27 +1,22 @@
 {
-  "lastCollectedAt": "2026-12-07T00:18:57.140Z",
+  "lastCollectedAt": "2026-12-07T08:43:23.526Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "정품인증",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 194,
+  "targetCategory": "하드웨어/드라이버",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 196,
   "newIssues": [
     {
-      "id": "gh-driver-power-state-failure--0x0000009f--mxcixzgj-1",
-      "code": "DRIVER_POWER_STATE_FAILURE (0x0000009F)",
-      "title": "Windows 10/11 절전·종료 중 DRIVER_POWER_STATE_FAILURE(0x9F): 드라이버 전원 상태 전환 지연",
+      "id": "ai-cron-1796632920407-0",
+      "code": "0x800F020B",
+      "title": "Windows 10/11 드라이버 업데이트 오류 0x800F020B: 장치 인스턴스가 없어 업데이트를 적용할 수 없음",
       "category": "하드웨어/드라이버"
     },
     {
-      "id": "gh-0x8889000f-mxcj1xje-2",
-      "code": "0x8889000F",
-      "title": "Windows 10/11 오디오 스트림 형식 지원 오류(0x8889000F): 앱의 샘플링 속도·채널 설정 진단",
-      "category": "오디오/사운드"
-    },
-    {
-      "id": "gh-0xc004f034-mxcj3rxj-3",
-      "code": "0xC004F034",
-      "title": "Windows 10/11 정품 인증 오류 0xC004F034: 라이선스 파일 또는 에디션 불일치 진단",
-      "category": "정품인증"
+      "id": "ai-cron-1796632920409-1",
+      "code": "0x800F0246",
+      "title": "Windows 10/11 드라이버 설치 오류 0x800F0246: 드라이버 패키지에 필요한 파일이 없음",
+      "category": "하드웨어/드라이버"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }
