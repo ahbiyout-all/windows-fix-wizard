@@ -1,16 +1,22 @@
 {
-  "lastCollectedAt": "2026-12-07T09:10:12.868Z",
+  "lastCollectedAt": "2026-12-07T09:45:59.181Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "성능/프리징",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 197,
+  "targetCategory": "파일 시스템/저장소",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 201,
   "newIssues": [
     {
-      "id": "ai-cron-1796634612847-0",
-      "code": "0x800700AA (ERROR_BUSY)",
-      "title": "Windows 10/11에서 SysMain 서비스 오류 0x800700AA로 발생하는 간헐적 멈춤",
-      "category": "성능/프리징"
+      "id": "ai-cron-1796636427582-0",
+      "code": "0xC1900101",
+      "title": "드라이버 호환성 문제로 Windows 업그레이드가 되돌아가는 경우(0xC1900101)",
+      "category": "하드웨어/드라이버"
+    },
+    {
+      "id": "ai-cron-1796636539582-0",
+      "code": "0x800700A0",
+      "title": "Windows에서 디스크 공간 부족 오류 0x800700A0 진단 및 공간 확보",
+      "category": "파일 시스템/저장소"
     }
   ],
-  "source": "watchdog-topup"
+  "source": "watchdog-catchup"
 }
