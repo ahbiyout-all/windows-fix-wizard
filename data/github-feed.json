@@ -22,6 +22,12 @@
       "code": "0x8889000D",
       "title": "Windows 10/11 WASAPI 배타 모드 허용 안 됨 오류 (0x8889000D)",
       "category": "오디오/사운드"
+    },
+    {
+      "id": "gh-0x800704ec-mvng1fes",
+      "code": "0x800704ec",
+      "title": "Windows Defender 그룹 정책 차단 오류 (0x800704ec)",
+      "category": "보안/백신"
     }
   ]
 }
