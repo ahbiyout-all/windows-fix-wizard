@@ -1,5 +1,27 @@
 [
   {
+    "id": "lrp-1796650982252-qp4w",
+    "issueId": "gh-0x800704ec-mvng1fes",
+    "issueCode": "0x800704ec",
+    "issueTitle": "Windows Defender 그룹 정책 차단 오류 (0x800704ec)",
+    "originalUrl": "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows",
+    "proposedTitle": "Microsoft Defender Antivirus in Windows",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Windows에서 Microsoft Defender 바이러스 백신의 작동 방식과 다른 보안 제품이 설치된 경우의 동작을 설명하는 공식 개요입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "pollinations",
+    "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "github-actions",
+    "githubSynced": true,
+    "checkedAt": "2026-12-07T22:42:49.149+09:00",
+    "resolvedAt": "2026-12-07T22:42:49.149+09:00"
+  },
+  {
     "id": "lrp-1796632976183-f9qp",
     "issueId": "kb-performance-disk100",
     "issueCode": "DISK_USAGE_100",
