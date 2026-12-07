@@ -1,16 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-07T08:44:24.884Z",
+  "lastCollectedAt": "2026-12-07T09:10:12.868Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "하드웨어/드라이버",
+  "targetCategory": "성능/프리징",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 196,
+  "totalIssuesCount": 197,
   "newIssues": [
     {
-      "id": "ai-cron-1796632940984-0",
-      "code": "0xC1900101",
-      "title": "드라이버 호환성 문제로 Windows 업그레이드가 되돌아가는 경우(0xC1900101)",
-      "category": "하드웨어/드라이버"
+      "id": "ai-cron-1796634612847-0",
+      "code": "0x800700AA (ERROR_BUSY)",
+      "title": "Windows 10/11에서 SysMain 서비스 오류 0x800700AA로 발생하는 간헐적 멈춤",
+      "category": "성능/프리징"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }

@@ -171,7 +171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -215,7 +215,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -557,7 +557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -889,7 +889,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00",
-    "updatedAt": "2026-12-07T17:40:47.382+09:00"
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -980,7 +981,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-21T09:15:26.934Z",
-    "updatedAt": "2026-12-07T17:40:47.382+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-21T09:15:26.934Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
@@ -1028,7 +1029,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-21T09:16:26.485Z",
-    "updatedAt": "2026-12-07T17:37:24.984+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-21T09:16:26.485Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
@@ -1079,7 +1080,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-24T12:23:30.959Z",
-    "updatedAt": "2026-12-07T17:37:24.984+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-24T12:23:30.959Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
@@ -1131,7 +1132,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-24T12:23:30.959Z",
-    "updatedAt": "2026-12-07T17:37:24.984+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-24T12:23:30.959Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
@@ -1180,7 +1181,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-24T18:19:20.512Z",
-    "updatedAt": "2026-12-07T17:37:24.984+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-24T18:19:20.512Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
@@ -1232,7 +1233,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-24T18:19:20.512Z",
-    "updatedAt": "2026-12-07T17:37:55.681+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-24T18:19:20.512Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
@@ -1330,7 +1331,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-25T00:21:15.895Z",
-    "updatedAt": "2026-12-07T17:37:24.984+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-25T00:21:15.895Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
@@ -1379,7 +1380,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-25T06:25:25.060Z",
-    "updatedAt": "2026-12-07T17:37:24.984+09:00",
+    "updatedAt": "2026-12-07T17:51:00.690+09:00",
     "verifiedAt": "2026-10-25T06:25:25.060Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
@@ -1436,7 +1437,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1488,7 +1489,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1540,7 +1541,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1592,7 +1593,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1644,7 +1645,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1693,9 +1694,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1748,7 +1750,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98",
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1799,9 +1801,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
+      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36",
+      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1850,9 +1853,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://www.microsoft.com/en-us/wdsi/definitions",
       "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1904,9 +1908,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
+      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944",
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3231msgdesc"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -2010,7 +2015,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2063,7 +2068,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2115,7 +2120,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2164,9 +2169,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2218,7 +2224,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
     ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2266,13 +2272,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T04:12:26.498Z",
     "updatedAt": "2026-10-28T04:12:26.498Z",
     "verifiedAt": "2026-10-28T04:12:26.498Z",
-    "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-521a123e-ed10-759c-7607-160bf2e6d97e",
-      "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/troubleshoot-packaged-apps"
-    ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2318,13 +2318,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T12:12:06.389Z",
     "updatedAt": "2026-10-28T12:12:06.389Z",
     "verifiedAt": "2026-10-28T12:12:06.389Z",
-    "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f",
-      "https://learn.microsoft.com/en-us/windows/deployment/troubleshoot/windows-activation-error-codes"
-    ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2370,13 +2364,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-28T12:12:06.389Z",
     "updatedAt": "2026-10-28T12:12:06.389Z",
     "verifiedAt": "2026-10-28T12:12:06.389Z",
-    "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-kms-activation-code-0xc004f074",
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f"
-    ],
-    "lastLinkCheckAt": "2026-12-07T17:40:47.382+09:00"
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -8998,5 +8986,39 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-07T17:42:00.396+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1796632920409-1"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x800700AA (ERROR_BUSY)",
+    "title": "Windows 10/11에서 SysMain 서비스 오류 0x800700AA로 발생하는 간헐적 멈춤",
+    "title_en": "Intermittent Windows 10/11 freezes associated with SysMain service error 0x800700AA",
+    "symptoms": "이벤트 로그에 SysMain 관련 0x800700AA(ERROR_BUSY)가 반복 기록되고, 앱 실행이나 파일 탐색 중 일시적인 멈춤 또는 응답 지연이 나타날 수 있습니다. 이 코드는 리소스가 사용 중임을 뜻하며, 단독으로 원인을 확정하지는 않습니다.",
+    "symptoms_en": "Repeated SysMain-related 0x800700AA (ERROR_BUSY) entries may coincide with brief freezes or slow responses when launching apps or browsing files. The code means a resource is busy and does not, by itself, establish the cause.",
+    "script": "$ErrorActionPreference = 'Continue'\n$svc = Get-Service -Name SysMain -ErrorAction SilentlyContinue\nif ($svc) {\n  Write-Host \"SysMain status: $($svc.Status); startup type: $((Get-CimInstance Win32_Service -Filter \\\"Name='SysMain'\\\").StartMode)\"\n  Write-Host 'Recent SysMain events:'\n  Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Service Control Manager'; StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'SysMain|Superfetch|0x800700AA' } | Select-Object -First 10 TimeCreated, Id, LevelDisplayName, Message | Format-List\n  if ($svc.Status -eq 'Running') {\n    try { Restart-Service -Name SysMain -ErrorAction Stop; Write-Host 'SysMain restarted.' }\n    catch { Write-Warning \"Could not restart SysMain: $($_.Exception.Message)\" }\n  } else { Write-Host 'SysMain is not running; no service configuration was changed.' }\n} else { Write-Host 'SysMain service is not present on this system.' }\nWrite-Host 'No startup settings or files were changed.'",
+    "manualSteps": [
+      "메모장 대신 PowerShell을 열고 `Get-Service SysMain`으로 서비스 상태를 확인합니다.",
+      "시작 메뉴에서 이벤트 뷰어를 열어 Windows 로그 > 시스템에서 오류가 발생한 시각의 Service Control Manager 항목을 확인합니다.",
+      "관리자 PowerShell에서 `Restart-Service SysMain`을 실행해 실행 중인 서비스만 다시 시작합니다. 서비스가 실행 중이 아니라면 이 단계를 건너뜁니다.",
+      "작업 관리자에서 디스크 사용량과 응답 지연이 개선되는지 확인합니다. 문제가 반복되면 이벤트 로그의 관련 항목을 기록해 지원을 요청합니다."
+    ],
+    "manualSteps_en": [
+      "Open PowerShell and check the service with `Get-Service SysMain`.",
+      "Open Event Viewer and inspect the System log for Service Control Manager entries around the time of the error.",
+      "In an elevated PowerShell window, run `Restart-Service SysMain` to restart the service if it is running; skip this step if it is stopped.",
+      "Check Task Manager for changes in disk activity and responsiveness. If the issue returns, record the related event log entries for further diagnosis."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+      "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/restart-service"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-07T18:10:12.839+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796634612847-0"
   }
 ];
