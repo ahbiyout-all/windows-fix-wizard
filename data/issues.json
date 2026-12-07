@@ -169,7 +169,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -213,7 +213,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -555,7 +555,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -888,7 +888,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef4b-f4e2-4d71-83d5-e24a23b7b8a0"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -1086,7 +1086,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-5c62b721-1207-4c4d-b613-044f5010e614"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1140,7 +1140,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/s480132/troubleshoot-blue-screen-errors"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1190,10 +1190,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi",
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302624d-2230-9f7a-7ead-7d81323f9d08"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1248,7 +1247,7 @@
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f",
       "https://learn.microsoft.com/en-us/windows/troubleshoot/windows-server/system-management-components/service-startup-permissions"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1346,7 +1345,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-a65c2763-718f-7b70-e448-f3d2f2d96924"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1395,10 +1394,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424",
-      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+      "https://support.microsoft.com/en-us/topic/troubleshoot-windows-defender-service-errors-0x80070424"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1450,7 +1448,7 @@
       "https://learn.microsoft.com/en-us/defender-endpoint/prevent-updates-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1502,7 +1500,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1554,7 +1552,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1606,7 +1604,7 @@
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1658,7 +1656,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1707,10 +1705,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting"
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1760,10 +1757,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1814,10 +1810,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36",
-      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1866,10 +1861,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://www.microsoft.com/en-us/wdsi/definitions",
       "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1921,10 +1915,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944",
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3231msgdesc"
+      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -2028,7 +2021,7 @@
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2081,7 +2074,7 @@
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2133,7 +2126,7 @@
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2182,10 +2175,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2237,7 +2229,7 @@
       "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2291,7 +2283,7 @@
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-521a123e-ed10-759c-7607-160bf2e6d97e",
       "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/troubleshoot-packaged-apps"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2343,7 +2335,7 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f",
       "https://learn.microsoft.com/en-us/windows/deployment/troubleshoot/windows-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2395,7 +2387,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-kms-activation-code-0xc004f074",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -2446,7 +2438,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-connectivity-errors"
     ],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x800704b3-mvso9nsn",
@@ -2492,7 +2484,12 @@
     "createdAt": "2026-10-28T22:14:36.982Z",
     "updatedAt": "2026-10-28T22:14:36.982Z",
     "verifiedAt": "2026-10-28T22:14:36.982Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16f51043-d48c-c8e5-3d84-c89b25123d4e"
+    ],
+    "lastLinkCheckAt": "2026-12-07T09:25:10.184+09:00"
   },
   {
     "id": "gh-0x80070643-mvt1tu6r",
@@ -8816,6 +8813,143 @@
     "createdAt": "2026-12-06T17:56:33.331Z",
     "updatedAt": "2026-12-06T17:56:33.331Z",
     "verifiedAt": "2026-12-06T17:56:33.331Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-driver-power-state-failure--0x0000009f--mxcixzgj-1",
+    "category": "하드웨어/드라이버",
+    "code": "DRIVER_POWER_STATE_FAILURE (0x0000009F)",
+    "title": "Windows 10/11 절전·종료 중 DRIVER_POWER_STATE_FAILURE(0x9F): 드라이버 전원 상태 전환 지연",
+    "title_en": "DRIVER_POWER_STATE_FAILURE (0x9F) During Sleep or Shutdown: Driver Power-State Transition Delay",
+    "symptoms": "절전 모드 진입·복귀, 종료 또는 재시작 중 0x0000009F 블루스크린이 발생합니다. 장치 드라이버가 전원 상태 변경 요청에 제때 응답하지 못하거나 전원 전환 과정에서 장치가 멈추는 경우 나타날 수 있습니다. 최근 설치한 USB·네트워크·저장 장치 드라이버나 연결된 주변 장치가 원인인지 확인하세요.",
+    "symptoms_en": "A 0x0000009F bug check occurs during sleep, resume, shutdown, or restart. It can happen when a device driver does not complete a power-state request in time or a device stalls during a power transition. Check recently installed USB, network, or storage drivers and attached peripherals.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Recent system bug-check events:'\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=1001; StartTime=(Get-Date).AddDays(-14)} -MaxEvents 10 | Select-Object TimeCreated, ProviderName, Message | Format-List\nWrite-Host 'Devices with reported PnP problems:'\nGet-PnpDevice -PresentOnly | Where-Object { $_.Status -ne 'OK' } | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize\nWrite-Host 'Power requests currently preventing sleep:'\npowercfg /requests",
+    "manualSteps": [
+      "블루스크린이 반복되면 주변 USB 장치와 도킹 스테이션을 분리한 뒤 절전·종료를 다시 시험합니다.",
+      "장치 관리자를 열어 최근 변경한 네트워크·USB·저장 장치 드라이버를 확인하고, 해당 장치의 드라이버를 업데이트하거나 문제가 시작된 직후라면 이전 버전으로 롤백합니다.",
+      "PC 제조업체의 지원 페이지에서 해당 모델용 칩셋 및 전원 관리 드라이버를 설치합니다. 타사 드라이버 업데이트 프로그램은 사용하지 않습니다.",
+      "관리자 권한 터미널에서 powercfg /requests를 실행해 절전을 막는 요청을 확인하고, 결과와 블루스크린 덤프를 함께 기록해 문제가 지속되면 제조업체 지원에 전달합니다."
+    ],
+    "manualSteps_en": [
+      "If the crash repeats, disconnect USB peripherals and docking stations, then test sleep and shutdown again.",
+      "In Device Manager, check recently changed network, USB, and storage drivers. Update the affected driver, or roll it back if the issue began immediately after an update.",
+      "Install chipset and power-management drivers for the exact PC model from its manufacturer's support page; avoid third-party driver-updater utilities.",
+      "Run powercfg /requests in an elevated terminal to inspect sleep blockers. If the crash persists, save the results and the crash dump for the PC manufacturer's support team."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/power-management"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x0000009F 드라이버 전원 상태 실패",
+      "절전 모드 블루스크린 드라이버",
+      "DRIVER_POWER_STATE_FAILURE sleep",
+      "Windows power transition driver timeout",
+      "powercfg requests 절전 진단"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-07T00:18:57.140Z",
+    "updatedAt": "2026-12-07T00:18:57.140Z",
+    "verifiedAt": "2026-12-07T00:18:57.140Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8889000f-mxcj1xje-2",
+    "category": "오디오/사운드",
+    "code": "0x8889000F",
+    "title": "Windows 10/11 오디오 스트림 형식 지원 오류(0x8889000F): 앱의 샘플링 속도·채널 설정 진단",
+    "title_en": "Windows 10/11 Audio Stream Format Not Supported (0x8889000F): Diagnose App Sample Rate and Channel Settings",
+    "symptoms": "일부 WASAPI 기반 앱에서 특정 오디오 형식으로 재생을 시작할 때 0x8889000F가 발생하거나 소리가 나지 않을 수 있습니다. 앱이 요청한 샘플링 속도, 비트 깊이 또는 채널 구성을 오디오 엔드포인트가 지원하지 않으면 스트림 초기화가 실패할 수 있습니다. 장치와 드라이버가 실제로 지원하는 형식은 모델마다 다릅니다.",
+    "symptoms_en": "Some WASAPI-based apps may report 0x8889000F or produce no sound when starting playback in a particular audio format. Stream initialization can fail when the requested sample rate, bit depth, or channel configuration is unsupported by the audio endpoint. Supported formats vary by device and driver.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Audio endpoints and current PnP status:'\nGet-PnpDevice -Class AudioEndpoint -ErrorAction SilentlyContinue | Format-Table Status, FriendlyName, InstanceId -AutoSize\nWrite-Output 'Available playback devices:'\nGet-CimInstance Win32_SoundDevice -ErrorAction SilentlyContinue | Select-Object Name, Status, PNPDeviceID | Format-List\nWrite-Output 'Open the classic Sound control panel to inspect supported formats; this script makes no changes.'\nStart-Process control.exe -ArgumentList 'mmsys.cpl'",
+    "manualSteps": [
+      "작업 표시줄의 스피커 아이콘에서 문제가 발생한 출력 장치를 확인하고, 앱이 다른 출력 장치를 선택하지 않았는지 점검합니다.",
+      "Win+R을 누르고 mmsys.cpl을 실행한 뒤 재생 탭에서 장치를 선택하고 속성을 엽니다.",
+      "고급 탭의 기본 형식에서 다른 장치 지원 형식을 선택해 적용하고, 앱을 완전히 종료한 후 다시 실행합니다. 장치가 제공하지 않는 형식을 임의로 설정하지 않습니다.",
+      "앱 자체에 오디오 장치·샘플링 속도 설정이 있으면 Windows 기본 형식과 일치시키고, 문제가 계속되면 PC 제조업체의 오디오 드라이버 업데이트를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check which output device is selected from the taskbar speaker menu, and verify that the app is not using a different output.",
+      "Press Win+R, run mmsys.cpl, select the playback device, and open its properties.",
+      "On the Advanced tab, try another format offered by the device, apply it, and fully restart the app. Do not force a format the device does not support.",
+      "If the app has its own device or sample-rate setting, match it to the Windows default format. If the issue persists, check for an audio driver update from the PC manufacturer."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/audclnt-constexpr"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x8889000F 오디오 형식",
+      "WASAPI 형식 지원 오류",
+      "오디오 기본 형식 샘플링 속도",
+      "0x8889000F audio format",
+      "WASAPI unsupported format"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-07T00:18:57.140Z",
+    "updatedAt": "2026-12-07T00:18:57.140Z",
+    "verifiedAt": "2026-12-07T00:18:57.140Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc004f034-mxcj3rxj-3",
+    "category": "정품인증",
+    "code": "0xC004F034",
+    "title": "Windows 10/11 정품 인증 오류 0xC004F034: 라이선스 파일 또는 에디션 불일치 진단",
+    "title_en": "Windows 10/11 Activation Error 0xC004F034: Diagnose a Missing License File or Edition Mismatch",
+    "symptoms": "설정의 정품 인증 페이지에 0xC004F034가 표시되고 Windows가 활성화되지 않을 수 있습니다. 이 오류는 시스템이 정품 인증에 필요한 라이선스를 찾지 못할 때 발생할 수 있으며, 설치된 Windows 에디션과 보유한 디지털 라이선스 또는 제품 키가 일치하는지 확인해야 합니다.",
+    "symptoms_en": "Settings may show error 0xC004F034 and Windows may remain unactivated. The error can occur when Windows cannot find a license needed for activation; check that the installed Windows edition matches the digital license or product key.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Installed Windows edition:'\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Select-Object ProductName, EditionID, DisplayVersion\nWrite-Output 'Activation status and partial product key:'\n& cscript.exe //Nologo \"$env:windir\\System32\\slmgr.vbs\" /dlv\nWrite-Output 'Run the built-in activation troubleshooter from Settings > System > Activation (Windows 11) or Settings > Update & Security > Activation (Windows 10).'",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증(Windows 11) 또는 설정 > 업데이트 및 보안 > 정품 인증(Windows 10)에서 오류 코드와 정품 인증 상태를 확인합니다.",
+      "같은 화면에서 문제 해결을 선택하고 안내를 따릅니다. 문제 해결 옵션이 보이지 않으면 관리자 계정으로 로그인했는지 확인합니다.",
+      "설치된 에디션(Home 또는 Pro)이 구매한 라이선스나 디지털 라이선스에 해당하는 에디션과 일치하는지 확인합니다.",
+      "온라인 상태에서 다시 정품 인증을 시도합니다. 유효한 라이선스와 에디션이 일치하는데도 실패하면 Microsoft 지원에 문의하고 오류 코드와 구매 증빙을 준비합니다."
+    ],
+    "manualSteps_en": [
+      "Check the activation status and error code in Settings > System > Activation (Windows 11) or Settings > Update & Security > Activation (Windows 10).",
+      "Select Troubleshoot on that page and follow the prompts. If the option is unavailable, make sure you are signed in with an administrator account.",
+      "Verify that the installed edition (Home or Pro) matches the edition covered by your purchase or digital license.",
+      "Retry activation while online. If a valid license and matching edition still fail to activate, contact Microsoft Support with the error code and proof of purchase."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/activate-windows-c39005d4-95ee-b91e-b399-2820fda32227",
+      "https://learn.microsoft.com/en-us/windows-server/get-started/activation-slmgr-vbs-options"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC004F034 정품 인증 오류",
+      "Windows 라이선스 파일 확인",
+      "Windows 에디션 라이선스 불일치",
+      "0xC004F034 Windows activation error",
+      "Windows activation troubleshooter"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-07T00:18:57.140Z",
+    "updatedAt": "2026-12-07T00:18:57.140Z",
+    "verifiedAt": "2026-12-07T00:18:57.140Z",
     "verificationStatus": "verified"
   }
 ]

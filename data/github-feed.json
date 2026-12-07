@@ -1,21 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-06T17:56:33.331Z",
-  "modelUsed": "Kilo Code (kilo-auto/free) [Keyless]",
+  "lastCollectedAt": "2026-12-07T00:18:57.140Z",
+  "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "정품인증",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 191,
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 194,
   "newIssues": [
     {
-      "id": "gh-0x80070006-mxc5bp14-1",
-      "code": "0x80070006",
-      "title": "Microsoft Defender 오프라인 검사 실패: 잘못된 핸들 오류 0x80070006",
-      "category": "보안/백신"
+      "id": "gh-driver-power-state-failure--0x0000009f--mxcixzgj-1",
+      "code": "DRIVER_POWER_STATE_FAILURE (0x0000009F)",
+      "title": "Windows 10/11 절전·종료 중 DRIVER_POWER_STATE_FAILURE(0x9F): 드라이버 전원 상태 전환 지연",
+      "category": "하드웨어/드라이버"
     },
     {
-      "id": "gh-0x00000124--whea-uncorrectable-error--mvhwcok6",
-      "code": "0x00000124 (WHEA_UNCORRECTABLE_ERROR)",
-      "title": "WHEA_UNCORRECTABLE_ERROR 블루스크린 오류 (0x00000124) 발생 및 해결 방법",
-      "category": "시스템/블루스크린"
+      "id": "gh-0x8889000f-mxcj1xje-2",
+      "code": "0x8889000F",
+      "title": "Windows 10/11 오디오 스트림 형식 지원 오류(0x8889000F): 앱의 샘플링 속도·채널 설정 진단",
+      "category": "오디오/사운드"
+    },
+    {
+      "id": "gh-0xc004f034-mxcj3rxj-3",
+      "code": "0xC004F034",
+      "title": "Windows 10/11 정품 인증 오류 0xC004F034: 라이선스 파일 또는 에디션 불일치 진단",
+      "category": "정품인증"
     }
   ]
 }
