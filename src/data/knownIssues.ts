@@ -9088,5 +9088,73 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-06T17:56:33.331Z",
     "verifiedAt": "2026-12-06T17:56:33.331Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x800F020B",
+    "title": "Windows 10/11 드라이버 업데이트 오류 0x800F020B: 장치 인스턴스가 없어 업데이트를 적용할 수 없음",
+    "title_en": "Windows 10/11 driver update error 0x800F020B: The device instance is missing",
+    "symptoms": "Windows Update에서 드라이버 업데이트가 실패하고 0x800F020B가 표시될 수 있습니다. 업데이트 대상 하드웨어가 연결되지 않았거나 장치 인스턴스를 찾을 수 없는 경우 발생할 수 있습니다.",
+    "symptoms_en": "A driver update may fail in Windows Update with error 0x800F020B. This can occur when the target hardware is disconnected or its device instance cannot be found.",
+    "script": "$ErrorActionPreference = 'Stop'\nWrite-Output 'Installed devices with problems:'\nGet-PnpDevice -PresentOnly:$false | Where-Object { $_.Status -eq 'Error' } | Select-Object Class, FriendlyName, InstanceId, Status\nWrite-Output 'Pending Windows Update driver-related events (last 7 days):'\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; StartTime = (Get-Date).AddDays(-7) } -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'DeviceSetupManager|WindowsUpdateClient' -and $_.Message -match 'driver|device|0x800F020B' } | Select-Object -First 20 TimeCreated, ProviderName, Id, Message",
+    "manualSteps": [
+      "장치 관리자에서 해당 장치를 확인하고, 업데이트 대상인 USB 장치나 주변기기가 실제로 연결되어 있는지 확인합니다.",
+      "장치가 연결되어 있으면 다른 USB 포트에 직접 연결하고 PC를 다시 시작합니다.",
+      "설정 > Windows 업데이트 > 업데이트 기록에서 실패한 드라이버 업데이트를 확인한 뒤 업데이트를 다시 시도합니다.",
+      "계속 실패하면 장치 제조업체의 공식 지원 페이지에서 해당 Windows 버전용 드라이버를 확인하고, 알 수 없는 드라이버 패키지를 강제로 설치하지 마세요."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, identify the device and confirm that the USB device or peripheral targeted by the update is connected.",
+      "If connected, plug it directly into a different USB port and restart the PC.",
+      "Review the failed driver update under Settings > Windows Update > Update history, then try the update again.",
+      "If it still fails, check the device manufacturer's official support page for a driver for your Windows version; do not force-install an unknown driver package."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-07T17:42:00.396+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796632920407-0"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x800F0246",
+    "title": "Windows 10/11 드라이버 설치 오류 0x800F0246: 드라이버 패키지에 필요한 파일이 없음",
+    "title_en": "Windows 10/11 driver installation error 0x800F0246: A required driver package file is missing",
+    "symptoms": "Windows에서 드라이버 패키지를 설치하거나 업데이트할 때 0x800F0246이 발생할 수 있습니다. 손상되었거나 불완전한 패키지, 또는 장치에 맞지 않는 드라이버가 원인일 수 있습니다.",
+    "symptoms_en": "Error 0x800F0246 may appear when Windows installs or updates a driver package. A damaged or incomplete package, or a driver that does not match the device, may be responsible.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Checking and repairing Windows component files (no driver packages are removed):'\nDISM.exe /Online /Cleanup-Image /RestoreHealth\nsfc.exe /scannow\nWrite-Output 'Devices currently reporting an error:'\nGet-PnpDevice -PresentOnly | Where-Object { $_.Status -eq 'Error' } | Select-Object Class, FriendlyName, InstanceId, Status",
+    "manualSteps": [
+      "Windows 업데이트를 일시 중지하고 PC를 다시 시작한 뒤 업데이트를 다시 확인합니다.",
+      "장치 관리자에서 문제가 있는 장치의 이름과 하드웨어 ID를 확인해 정확한 모델을 식별합니다.",
+      "PC 또는 장치 제조업체의 공식 사이트에서 해당 모델과 Windows 버전에 맞는 드라이버를 내려받아 설치합니다.",
+      "계속 실패하면 관리자 권한 터미널에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행한 다음 sfc /scannow를 실행하고 다시 시도합니다."
+    ],
+    "manualSteps_en": [
+      "Pause Windows Update, restart the PC, and check for updates again.",
+      "In Device Manager, note the affected device name and hardware IDs to identify the exact model.",
+      "Download and install the driver for that model and Windows version from the PC or device manufacturer's official website.",
+      "If the failure persists, run DISM /Online /Cleanup-Image /RestoreHealth followed by sfc /scannow in an elevated terminal, then retry."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-07T17:42:00.396+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796632920409-1"
   }
 ];
