@@ -1,20 +1,14 @@
 {
-  "lastCollectedAt": "2026-12-07T08:43:23.526Z",
+  "lastCollectedAt": "2026-12-07T08:44:24.884Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "하드웨어/드라이버",
-  "newlyAddedCount": 2,
+  "newlyAddedCount": 1,
   "totalIssuesCount": 196,
   "newIssues": [
     {
-      "id": "ai-cron-1796632920407-0",
-      "code": "0x800F020B",
-      "title": "Windows 10/11 드라이버 업데이트 오류 0x800F020B: 장치 인스턴스가 없어 업데이트를 적용할 수 없음",
-      "category": "하드웨어/드라이버"
-    },
-    {
-      "id": "ai-cron-1796632920409-1",
-      "code": "0x800F0246",
-      "title": "Windows 10/11 드라이버 설치 오류 0x800F0246: 드라이버 패키지에 필요한 파일이 없음",
+      "id": "ai-cron-1796632940984-0",
+      "code": "0xC1900101",
+      "title": "드라이버 호환성 문제로 Windows 업그레이드가 되돌아가는 경우(0xC1900101)",
       "category": "하드웨어/드라이버"
     }
   ],
