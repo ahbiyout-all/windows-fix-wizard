@@ -171,7 +171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/windows-%EC%A0%95%ED%92%88-%EC%9D%B8%EC%A6%9D-%EC%98%A4%EB%A5%98%EC%97%90-%EB%8C%80%ED%95%9C-%EB%8F%84%EC%9B%80%EB%A7%90-090ec25c-a1cf-4077-b4b3-ea68ee5694d7"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "seed-store-failed",
@@ -215,7 +215,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/account-billing/microsoft-store-%EC%97%90%EC%84%9C-%EC%95%B1%EC%9D%84-%EC%B0%BE%EA%B1%B0%EB%82%98-%EC%84%A4%EC%B9%90%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%BD%EC%9A%B0-ca530de4-cd19-f728-dae7-7368fb8b17b8"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "seed-defender-failed",
@@ -557,7 +557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e0ce-4ff0-bc37-9f445e342880"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -888,8 +888,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T18:37:31.381+09:00",
-    "updatedAt": "2026-12-07T18:37:31.381+09:00"
+    "lastLinkCheckAt": "2026-12-07T22:44:59.162+09:00",
+    "updatedAt": "2026-12-07T22:44:59.162+09:00"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -980,12 +980,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-21T09:15:26.934Z",
-    "updatedAt": "2026-12-07T18:37:31.381+09:00",
+    "updatedAt": "2026-12-07T22:44:59.162+09:00",
     "verifiedAt": "2026-10-21T09:15:26.934Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T18:37:31.381+09:00"
+    "lastLinkCheckAt": "2026-12-07T22:44:59.162+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -1239,7 +1239,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/error-1079-when-you-try-to-start-the-windows-audio-service-e5c9b744-8e3d-4c3e-83bb-132b4931a29f"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1428,14 +1428,14 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-25T06:25:25.060Z",
-    "updatedAt": "2026-12-07T22:42:49.149+09:00",
+    "updatedAt": "2026-12-07T22:43:13.867+09:00",
     "verifiedAt": "2026-10-25T06:25:25.060Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-179892c2-1531-1502-0e90-342b30d32a39"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1487,7 +1487,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-file-transfer-rate",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1539,7 +1539,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16650b31-5db8-01d8-ba4a-00d9485d4359"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1591,7 +1591,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/reactivating-windows-after-a-hardware-change-2c0e962a-444c-141a-9d0d-c69476dd3d45",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09fd5b5e-444e-4a73-8d6a-79cd6d64d45b"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1643,7 +1643,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
       "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1694,7 +1694,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1746,7 +1746,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1799,7 +1799,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1850,7 +1850,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1904,7 +1904,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -2008,7 +2008,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2061,7 +2061,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2113,7 +2113,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2164,7 +2164,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2216,7 +2216,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2270,7 +2270,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-521a123e-ed10-759c-7607-160bf2e6d97e",
       "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/troubleshoot-packaged-apps"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2322,7 +2322,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f",
       "https://learn.microsoft.com/en-us/windows/deployment/troubleshoot/windows-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2374,7 +2374,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-kms-activation-code-0xc004f074",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -2425,7 +2425,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-connectivity-errors"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x800704b3-mvso9nsn",
@@ -2476,7 +2476,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16f51043-d48c-c8e5-3d84-c89b25123d4e"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80070643-mvt1tu6r",
@@ -2530,7 +2530,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-7930f92d-1002-45e0-a7d0-1a1eb757303f",
       "https://learn.microsoft.com/en-us/defender-xdr/troubleshoot-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x8050800c-mvt1tu6s",
@@ -2584,7 +2584,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-display-threat-protection-status",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-12661011-6d3e-402f-a0b7-15697d090382"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80070643-mvtijrx4",
@@ -2633,7 +2633,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-3486a2f6-3487-4309-8b83-a417681308a3"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x80073cf3-mvtijrx4",
@@ -2683,7 +2683,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/microsoft-defender-antivirus-on-windows"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
@@ -2736,7 +2736,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-0899578a-ab76-d6ed-8009-2f06a737b301"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-video-scheduler-internal-error--0x00000119--mvu47y43",
@@ -2788,7 +2788,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-0899578a-ab76-d6ed-8009-2f06a737b301"
     ],
-    "lastLinkCheckAt": "2026-12-07T22:42:49.149+09:00"
+    "lastLinkCheckAt": "2026-12-08T13:33:23.005+09:00"
   },
   {
     "id": "gh-0x800706ba-mvuh9k8w",
@@ -8789,6 +8789,150 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified"
   },
   {
+    "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
+    "category": "하드웨어/드라이버",
+    "code": "0x00000116 (VIDEO_TDR_FAILURE)",
+    "title": "Windows 10/11에서 VIDEO_TDR_FAILURE(0x116) 블루스크린: 그래픽 드라이버 시간 초과 복구 실패",
+    "title_en": "VIDEO_TDR_FAILURE (0x116) Blue Screen in Windows 10/11: Graphics Driver Timeout Recovery Failure",
+    "symptoms": "게임이나 GPU를 사용하는 앱 실행 중 화면이 멈추거나 검게 변한 뒤 VIDEO_TDR_FAILURE 블루스크린이 나타날 수 있습니다. Windows의 그래픽 시간 초과 감지 및 복구(TDR)가 GPU 또는 디스플레이 드라이버를 정해진 시간 안에 복구하지 못할 때 발생하며, 드라이버 손상·호환성 문제, 과열 또는 불안정한 GPU 설정이 원인일 수 있습니다.",
+    "symptoms_en": "A game or GPU-intensive app may freeze or show a black screen before Windows displays a VIDEO_TDR_FAILURE blue screen. It occurs when Timeout Detection and Recovery (TDR) cannot recover the GPU or display driver in time; driver corruption or incompatibility, overheating, and unstable GPU settings are possible causes.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output '=== Display adapters ==='\nGet-PnpDevice -Class Display -PresentOnly | Format-List Status, FriendlyName, InstanceId\nWrite-Output '=== Recent display-driver events ==='\nGet-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Display'; StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Select-Object -First 20 TimeCreated, Id, LevelDisplayName, Message | Format-List\nWrite-Output '=== DirectX diagnostic report ==='\n$report = Join-Path $env:TEMP 'dxdiag-report.txt'\nStart-Process -FilePath \"$env:WINDIR\\System32\\dxdiag.exe\" -ArgumentList \"/t `\"$report`\"\" -Wait\nif (Test-Path $report) { Write-Output \"Diagnostic report: $report\" }",
+    "manualSteps": [
+      "문제가 시작되기 직전에 그래픽 드라이버를 업데이트했다면 장치 관리자에서 디스플레이 어댑터 속성의 드라이버 탭을 열어 이전 드라이버로 롤백합니다.",
+      "PC 또는 GPU 제조업체의 공식 지원 페이지에서 해당 모델과 Windows 버전에 맞는 안정된 그래픽 드라이버를 설치합니다.",
+      "GPU 오버클럭·언더볼트 설정을 기본값으로 되돌리고, 팬과 통풍구를 확인해 과열 여부를 점검합니다.",
+      "Windows 업데이트를 적용한 뒤 재부팅하고, GPU 사용량이 큰 앱에서 블루스크린이 재발하는지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "If the issue began after a graphics-driver update, open the display adapter's Properties in Device Manager and use the Driver tab to roll back the driver.",
+      "Install a stable graphics driver for the exact device model and Windows version from the PC or GPU manufacturer's official support page.",
+      "Restore GPU overclock or undervolt settings to their defaults and check fans and vents for overheating.",
+      "Install Windows updates, restart, and check whether the blue screen recurs in a GPU-intensive app."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "VIDEO_TDR_FAILURE 0x116 블루스크린",
+      "그래픽 드라이버 시간 초과 복구 실패",
+      "VIDEO_TDR_FAILURE Windows 11",
+      "VIDEO_TDR_FAILURE Windows 10",
+      "TDR graphics driver timeout"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-07T13:37:52.251Z",
+    "updatedAt": "2026-12-07T13:37:52.251Z",
+    "verifiedAt": "2026-12-07T13:37:52.251Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8889000b-mxdblk58-2",
+    "category": "오디오/사운드",
+    "code": "0x8889000B",
+    "title": "Windows 10/11 WASAPI 오디오 버퍼 작업 대기 오류 (0x8889000B)",
+    "title_en": "Windows 10/11 WASAPI Audio Buffer Operation Pending Error (0x8889000B)",
+    "symptoms": "오디오 재생 또는 녹음 앱이 멈추거나 소리가 끊기며, WASAPI 클라이언트가 이전 버퍼 작업이 완료되기 전에 추가 버퍼 작업을 요청해 0x8889000B가 발생할 수 있습니다. 배타 모드 스트림, 오디오 엔드포인트 변경, 드라이버 지연 또는 앱의 버퍼 처리 순서 문제와 연관될 수 있습니다.",
+    "symptoms_en": "Audio playback or recording apps may hang or stutter, and a WASAPI client may request another buffer operation before the previous one completes, resulting in 0x8889000B. This can be associated with exclusive-mode streams, audio endpoint changes, driver latency, or incorrect buffer-operation ordering in the app.",
+    "script": "Restart-Service -Name Audiosrv, AudioEndpointBuilder -Force; Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name,Status,StartType; Get-PnpDevice -Class MEDIA | Select-Object FriendlyName,Status,InstanceId | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 기본 출력/입력 장치가 올바르게 선택되었는지 확인합니다.",
+      "문제가 발생한 오디오 앱을 완전히 종료한 뒤 다시 실행하고, 가능하면 공유 모드로 재생을 시도합니다.",
+      "장치 관리자에서 오디오 장치를 제거하지 않고 '드라이버 업데이트' 또는 '장치 사용 안 함/사용'을 통해 드라이버 상태를 점검합니다.",
+      "Windows 업데이트와 오디오 드라이버 업데이트를 적용한 뒤 시스템을 재시작합니다.",
+      "문제가 지속되면 오디오 엔드포인트 서비스 상태와 장치 인스턴스를 PowerShell 진단 결과와 비교해 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, verify that the correct output and input devices are selected.",
+      "Fully close and reopen the affected audio app, and try playback in shared mode if possible.",
+      "In Device Manager, check the audio device driver status using driver update or disable/enable without removing the device.",
+      "Apply Windows and audio driver updates, then restart the system.",
+      "If the issue persists, compare the PowerShell diagnostic results with the audio endpoint service status and device instances."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/windows/win32/coreaudio/audclnt-e-buffer-operation-pending",
+      "https://support.microsoft.com/windows/fix-sound-problems-in-windows-787ca01f-4f3b-4b8d-9d3e-"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x8889000B",
+      "WASAPI 버퍼 작업 대기",
+      "Windows 11 오디오 끊김",
+      "AUDCLNT_E_BUFFER_OPERATION_PENDING",
+      "Windows 10 sound stutter",
+      "audio endpoint buffer"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-07T13:37:52.251Z",
+    "updatedAt": "2026-12-07T13:37:52.251Z",
+    "verifiedAt": "2026-12-07T13:37:52.251Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8889000d-mxdblk59-3",
+    "category": "오디오/사운드",
+    "code": "0x8889000D",
+    "title": "Windows 10/11 WASAPI 배타 모드 허용 안 됨 오류 (0x8889000D)",
+    "title_en": "Windows 10/11 WASAPI Exclusive Mode Not Allowed Error (0x8889000D)",
+    "symptoms": "오디오 앱이 배타 모드로 스트림을 열려고 할 때 시스템 또는 다른 앱이 해당 엔드포인트의 배타 모드 사용을 허용하지 않아 0x8889000D가 발생할 수 있습니다. 시스템 사운드, 통신 앱, 다른 미디어 플레이어가 장치를 점유 중이거나 배타 모드 설정이 비활성화된 경우에 나타날 수 있습니다.",
+    "symptoms_en": "An audio app may receive 0x8889000D when it tries to open a stream in exclusive mode and the system or another app does not allow exclusive-mode access to that endpoint. This can occur when system sounds, communication apps, or another media player are using the device, or when exclusive-mode access is disabled.",
+    "script": "Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name,Status,StartType; Get-PnpDevice -Class MEDIA -Status OK | Select-Object FriendlyName,InstanceId; Write-Host 'Restarting Windows Audio services...'; Restart-Service -Name Audiosrv, AudioEndpointBuilder -Force",
+    "manualSteps": [
+      "설정 > 시스템 > 소리 > 고급에서 '애플리케이션이 이 장치를 배타적으로 제어하도록 허용' 옵션을 확인합니다.",
+      "다른 오디오 앱, 브라우저 탭, 통신 앱을 종료한 뒤 배타 모드 앱을 다시 실행합니다.",
+      "소리 제어판에서 기본 장치를 다시 선택하고, 테스트 재생으로 장치가 정상 동작하는지 확인합니다.",
+      "오디오 드라이버를 최신 버전으로 업데이트하고 시스템을 재시작합니다.",
+      "문제가 계속되면 공유 모드로 전환해 앱이 정상 재생되는지 확인하고, 배타 모드 충돌 원인을 분리합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound > Advanced, check the option that allows applications to take exclusive control of the device.",
+      "Close other audio apps, browser tabs, and communication apps, then reopen the exclusive-mode app.",
+      "In the Sound control panel, reselect the default device and test playback to confirm normal operation.",
+      "Update the audio driver to the latest version and restart the system.",
+      "If the issue continues, switch to shared mode to confirm normal playback and isolate the exclusive-mode conflict."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/windows/win32/coreaudio/audclnt-e-exclusive-mode-not-allowed",
+      "https://support.microsoft.com/windows/fix-sound-problems-in-windows-787ca01f-4f3b-4b8d-9d3e-"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x8889000D",
+      "WASAPI 배타 모드",
+      "exclusive mode not allowed",
+      "Windows 11 오디오 앱 오류",
+      "AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED",
+      "Windows 10 sound exclusive"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-07T13:37:52.251Z",
+    "updatedAt": "2026-12-07T13:37:52.251Z",
+    "verifiedAt": "2026-12-07T13:37:52.251Z",
+    "verificationStatus": "verified"
+  },
+  {
     "category": "파일 시스템/저장소",
     "code": "0x800700A0",
     "title": "Windows에서 디스크 공간 부족 오류 0x800700A0 진단 및 공간 확보",
@@ -9214,29 +9358,28 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796634612847-0"
   },
   {
-    "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
-    "category": "하드웨어/드라이버",
-    "code": "0x00000116 (VIDEO_TDR_FAILURE)",
-    "title": "Windows 10/11에서 VIDEO_TDR_FAILURE(0x116) 블루스크린: 그래픽 드라이버 시간 초과 복구 실패",
-    "title_en": "VIDEO_TDR_FAILURE (0x116) Blue Screen in Windows 10/11: Graphics Driver Timeout Recovery Failure",
-    "symptoms": "게임이나 GPU를 사용하는 앱 실행 중 화면이 멈추거나 검게 변한 뒤 VIDEO_TDR_FAILURE 블루스크린이 나타날 수 있습니다. Windows의 그래픽 시간 초과 감지 및 복구(TDR)가 GPU 또는 디스플레이 드라이버를 정해진 시간 안에 복구하지 못할 때 발생하며, 드라이버 손상·호환성 문제, 과열 또는 불안정한 GPU 설정이 원인일 수 있습니다.",
-    "symptoms_en": "A game or GPU-intensive app may freeze or show a black screen before Windows displays a VIDEO_TDR_FAILURE blue screen. It occurs when Timeout Detection and Recovery (TDR) cannot recover the GPU or display driver in time; driver corruption or incompatibility, overheating, and unstable GPU settings are possible causes.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output '=== Display adapters ==='\nGet-PnpDevice -Class Display -PresentOnly | Format-List Status, FriendlyName, InstanceId\nWrite-Output '=== Recent display-driver events ==='\nGet-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Display'; StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Select-Object -First 20 TimeCreated, Id, LevelDisplayName, Message | Format-List\nWrite-Output '=== DirectX diagnostic report ==='\n$report = Join-Path $env:TEMP 'dxdiag-report.txt'\nStart-Process -FilePath \"$env:WINDIR\\System32\\dxdiag.exe\" -ArgumentList \"/t `\"$report`\"\" -Wait\nif (Test-Path $report) { Write-Output \"Diagnostic report: $report\" }",
+    "id": "gh-0x80070020-mxe76gtm-1",
+    "category": "파일 시스템/저장소",
+    "code": "0x80070020",
+    "title": "Windows 10/11에서 파일을 사용할 수 없음: 다른 프로세스가 파일을 잠근 오류 0x80070020",
+    "title_en": "Windows 10/11 File In Use: Another Process Locked the File (0x80070020)",
+    "symptoms": "파일을 복사하거나 이동하거나 이름을 바꿀 때 작업이 실패하고 0x80070020이 표시될 수 있습니다. 다른 프로그램이나 백그라운드 서비스가 해당 파일을 열어 독점적으로 사용 중이면 발생할 수 있습니다. 이 코드는 공유 위반을 나타내며, 그 자체만으로 디스크 손상을 뜻하지는 않습니다.",
+    "symptoms_en": "Copying, moving, or renaming a file may fail with 0x80070020 when another application or background service has the file open with an incompatible sharing lock. The code indicates a sharing violation and does not by itself establish that the disk is damaged.",
+    "script": "$ErrorActionPreference = 'Continue'\n$path = Read-Host 'Enter the full path of the affected file'\nif (-not (Test-Path -LiteralPath $path -PathType Leaf)) { Write-Error 'File not found; check the path.'; return }\ntry { $stream = [System.IO.File]::Open($path, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::None); $stream.Dispose(); 'No conflicting open handle was detected at the time of this test.' } catch [System.IO.IOException] { Write-Output ('File access test failed: ' + $_.Exception.Message); Write-Output 'Close applications using the file and retry. This diagnostic does not terminate processes or modify the file.' }",
     "manualSteps": [
-      "문제가 시작되기 직전에 그래픽 드라이버를 업데이트했다면 장치 관리자에서 디스플레이 어댑터 속성의 드라이버 탭을 열어 이전 드라이버로 롤백합니다.",
-      "PC 또는 GPU 제조업체의 공식 지원 페이지에서 해당 모델과 Windows 버전에 맞는 안정된 그래픽 드라이버를 설치합니다.",
-      "GPU 오버클럭·언더볼트 설정을 기본값으로 되돌리고, 팬과 통풍구를 확인해 과열 여부를 점검합니다.",
-      "Windows 업데이트를 적용한 뒤 재부팅하고, GPU 사용량이 큰 앱에서 블루스크린이 재발하는지 확인합니다."
+      "오류가 발생한 전체 파일 경로를 확인하고, 해당 파일을 사용하는 편집기·동기화 앱·백업 프로그램에서 작업을 저장한 뒤 파일을 닫습니다.",
+      "작업 관리자에서 파일을 사용할 만한 앱이 계속 실행 중인지 확인하고, 저장되지 않은 작업이 없는 경우에만 해당 앱을 정상적으로 종료합니다.",
+      "OneDrive 등 동기화 또는 백업 작업이 진행 중이면 완료될 때까지 기다린 다음 복사나 이름 변경을 다시 시도합니다.",
+      "계속 실패하면 Windows를 재시작한 뒤 다른 프로그램을 열기 전에 작업을 재시도합니다."
     ],
     "manualSteps_en": [
-      "If the issue began after a graphics-driver update, open the display adapter's Properties in Device Manager and use the Driver tab to roll back the driver.",
-      "Install a stable graphics driver for the exact device model and Windows version from the PC or GPU manufacturer's official support page.",
-      "Restore GPU overclock or undervolt settings to their defaults and check fans and vents for overheating.",
-      "Install Windows updates, restart, and check whether the blue screen recurs in a GPU-intensive app."
+      "Check the affected file's full path and close it in editors, sync clients, or backup applications after saving your work.",
+      "Use Task Manager to check for applications that may be using the file; close them normally only after confirming there is no unsaved work.",
+      "If a sync or backup operation is running, let it finish and then retry the copy or rename.",
+      "If the problem persists, restart Windows and retry before opening other applications."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure",
-      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9244,47 +9387,45 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Windows 10"
     ],
     "searchKeywords": [
-      "VIDEO_TDR_FAILURE 0x116 블루스크린",
-      "그래픽 드라이버 시간 초과 복구 실패",
-      "VIDEO_TDR_FAILURE Windows 11",
-      "VIDEO_TDR_FAILURE Windows 10",
-      "TDR graphics driver timeout"
+      "0x80070020 공유 위반",
+      "파일 다른 프로세스 사용 중",
+      "Windows file sharing violation",
+      "file locked copy error",
+      "Windows 파일 잠금 진단"
     ],
     "upvoteCount": 0,
     "upvotedBy": [],
     "downvotedBy": [],
     "isLatest": true,
-    "createdAt": "2026-12-07T13:37:52.251Z",
-    "updatedAt": "2026-12-07T13:37:52.251Z",
-    "verifiedAt": "2026-12-07T13:37:52.251Z",
+    "createdAt": "2026-12-08T04:26:40.108Z",
+    "updatedAt": "2026-12-08T04:26:40.108Z",
+    "verifiedAt": "2026-12-08T04:26:40.108Z",
     "verificationStatus": "verified"
   },
   {
-    "id": "gh-0x8889000b-mxdblk58-2",
-    "category": "오디오/사운드",
-    "code": "0x8889000B",
-    "title": "Windows 10/11 WASAPI 오디오 버퍼 작업 대기 오류 (0x8889000B)",
-    "title_en": "Windows 10/11 WASAPI Audio Buffer Operation Pending Error (0x8889000B)",
-    "symptoms": "오디오 재생 또는 녹음 앱이 멈추거나 소리가 끊기며, WASAPI 클라이언트가 이전 버퍼 작업이 완료되기 전에 추가 버퍼 작업을 요청해 0x8889000B가 발생할 수 있습니다. 배타 모드 스트림, 오디오 엔드포인트 변경, 드라이버 지연 또는 앱의 버퍼 처리 순서 문제와 연관될 수 있습니다.",
-    "symptoms_en": "Audio playback or recording apps may hang or stutter, and a WASAPI client may request another buffer operation before the previous one completes, resulting in 0x8889000B. This can be associated with exclusive-mode streams, audio endpoint changes, driver latency, or incorrect buffer-operation ordering in the app.",
-    "script": "Restart-Service -Name Audiosrv, AudioEndpointBuilder -Force; Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name,Status,StartType; Get-PnpDevice -Class MEDIA | Select-Object FriendlyName,Status,InstanceId | Format-Table -AutoSize",
+    "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
+    "category": "성능/프리징",
+    "code": "0x000000EF (CRITICAL_PROCESS_DIED)",
+    "title": "Windows 10/11에서 CRITICAL_PROCESS_DIED(0xEF) 블루스크린 및 반복 프리징 진단",
+    "title_en": "Diagnosing CRITICAL_PROCESS_DIED (0xEF) Blue Screens and Repeated Freezes in Windows 10/11",
+    "symptoms": "중요한 Windows 프로세스가 종료되거나 손상되면 0xEF 블루스크린이 발생하고, 재부팅 후에도 멈춤이나 반복 충돌이 이어질 수 있습니다. 시스템 파일 손상, 저장 장치 오류, 드라이버 문제 등이 원인일 수 있으며, 덤프 파일과 시스템 무결성 검사로 범위를 좁힙니다.",
+    "symptoms_en": "If a critical Windows process terminates or becomes corrupted, the system may bug-check with 0xEF; freezes or repeated crashes can continue after restart. System-file corruption, storage problems, or driver issues can contribute. Reviewing crash dumps and checking system integrity helps narrow the cause.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Checking Windows image health...'\nDISM.exe /Online /Cleanup-Image /ScanHealth\nWrite-Host 'Checking protected system files...'\nsfc.exe /scannow\nWrite-Host 'Recent bug-check events:'\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 10 -ErrorAction SilentlyContinue | Select-Object TimeCreated, ProviderName, Message | Format-List\nWrite-Host 'Recent bug-check dump files:'\nGet-ChildItem -Path 'C:\\Windows\\Minidump' -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 FullName, LastWriteTime",
     "manualSteps": [
-      "설정 > 시스템 > 소리에서 기본 출력/입력 장치가 올바르게 선택되었는지 확인합니다.",
-      "문제가 발생한 오디오 앱을 완전히 종료한 뒤 다시 실행하고, 가능하면 공유 모드로 재생을 시도합니다.",
-      "장치 관리자에서 오디오 장치를 제거하지 않고 '드라이버 업데이트' 또는 '장치 사용 안 함/사용'을 통해 드라이버 상태를 점검합니다.",
-      "Windows 업데이트와 오디오 드라이버 업데이트를 적용한 뒤 시스템을 재시작합니다.",
-      "문제가 지속되면 오디오 엔드포인트 서비스 상태와 장치 인스턴스를 PowerShell 진단 결과와 비교해 확인합니다."
+      "관리자 권한 터미널에서 `DISM.exe /Online /Cleanup-Image /RestoreHealth`를 실행하고 완료될 때까지 기다립니다.",
+      "`sfc /scannow`를 실행해 보호된 Windows 시스템 파일을 검사하고 복구합니다.",
+      "이벤트 뷰어의 Windows 로그 > 시스템에서 BugCheck 이벤트를 확인하고, `C:\\Windows\\Minidump`의 덤프가 있으면 원인 드라이버나 프로세스를 분석합니다.",
+      "최근 설치한 드라이버나 하드웨어를 확인하고, 제조업체의 Windows 10/11용 안정 버전 드라이버로 업데이트하거나 문제가 시작된 직후 설치한 항목을 롤백합니다."
     ],
     "manualSteps_en": [
-      "In Settings > System > Sound, verify that the correct output and input devices are selected.",
-      "Fully close and reopen the affected audio app, and try playback in shared mode if possible.",
-      "In Device Manager, check the audio device driver status using driver update or disable/enable without removing the device.",
-      "Apply Windows and audio driver updates, then restart the system.",
-      "If the issue persists, compare the PowerShell diagnostic results with the audio endpoint service status and device instances."
+      "In an elevated terminal, run `DISM.exe /Online /Cleanup-Image /RestoreHealth` and let it finish.",
+      "Run `sfc /scannow` to scan and repair protected Windows system files.",
+      "Check BugCheck events under Event Viewer > Windows Logs > System; if present, analyze dump files in `C:\\Windows\\Minidump` to identify a likely driver or process.",
+      "Review recently installed drivers and hardware. Update to a stable Windows 10/11 driver from the manufacturer, or roll back an item installed just before the crashes began."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/windows/win32/coreaudio/audclnt-e-buffer-operation-pending",
-      "https://support.microsoft.com/windows/fix-sound-problems-in-windows-787ca01f-4f3b-4b8d-9d3e-"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died",
+      "https://support.microsoft.com/en-us/windows/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9292,48 +9433,45 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Windows 10"
     ],
     "searchKeywords": [
-      "0x8889000B",
-      "WASAPI 버퍼 작업 대기",
-      "Windows 11 오디오 끊김",
-      "AUDCLNT_E_BUFFER_OPERATION_PENDING",
-      "Windows 10 sound stutter",
-      "audio endpoint buffer"
+      "CRITICAL_PROCESS_DIED 0xEF 해결",
+      "0xEF 블루스크린 덤프 분석",
+      "Windows 11 critical process died",
+      "Windows 10 system file repair",
+      "반복 프리징 BugCheck 진단"
     ],
     "upvoteCount": 0,
     "upvotedBy": [],
     "downvotedBy": [],
     "isLatest": true,
-    "createdAt": "2026-12-07T13:37:52.251Z",
-    "updatedAt": "2026-12-07T13:37:52.251Z",
-    "verifiedAt": "2026-12-07T13:37:52.251Z",
+    "createdAt": "2026-12-08T04:26:40.108Z",
+    "updatedAt": "2026-12-08T04:26:40.108Z",
+    "verifiedAt": "2026-12-08T04:26:40.108Z",
     "verificationStatus": "verified"
   },
   {
-    "id": "gh-0x8889000d-mxdblk59-3",
+    "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
     "category": "오디오/사운드",
-    "code": "0x8889000D",
-    "title": "Windows 10/11 WASAPI 배타 모드 허용 안 됨 오류 (0x8889000D)",
-    "title_en": "Windows 10/11 WASAPI Exclusive Mode Not Allowed Error (0x8889000D)",
-    "symptoms": "오디오 앱이 배타 모드로 스트림을 열려고 할 때 시스템 또는 다른 앱이 해당 엔드포인트의 배타 모드 사용을 허용하지 않아 0x8889000D가 발생할 수 있습니다. 시스템 사운드, 통신 앱, 다른 미디어 플레이어가 장치를 점유 중이거나 배타 모드 설정이 비활성화된 경우에 나타날 수 있습니다.",
-    "symptoms_en": "An audio app may receive 0x8889000D when it tries to open a stream in exclusive mode and the system or another app does not allow exclusive-mode access to that endpoint. This can occur when system sounds, communication apps, or another media player are using the device, or when exclusive-mode access is disabled.",
-    "script": "Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name,Status,StartType; Get-PnpDevice -Class MEDIA -Status OK | Select-Object FriendlyName,InstanceId; Write-Host 'Restarting Windows Audio services...'; Restart-Service -Name Audiosrv, AudioEndpointBuilder -Force",
+    "code": "0x8007001F-0x3000D",
+    "title": "Windows 10/11 기능 업데이트의 FIRST_BOOT·MIGRATE_DATA 단계에서 발생하는 오디오 드라이버 마이그레이션 실패 (0x8007001F-0x3000D)",
+    "title_en": "Audio Driver Migration Failure During the FIRST_BOOT/MIGRATE_DATA Phase of a Windows 10/11 Feature Update (0x8007001F-0x3000D)",
+    "symptoms": "Windows 기능 업데이트가 FIRST_BOOT 단계의 MIGRATE_DATA 작업 중 0x8007001F-0x3000D로 롤백될 수 있습니다. 오디오 드라이버나 연결된 주변 장치의 호환성·마이그레이션 문제가 원인 후보이며, 이 코드는 오디오 전용 오류가 아니므로 설치 로그에서 관련 드라이버를 확인해야 합니다.",
+    "symptoms_en": "A Windows feature update may roll back with 0x8007001F-0x3000D during the MIGRATE_DATA operation in the FIRST_BOOT phase. Audio-driver or connected-device compatibility and migration problems are possible causes, but this is not an audio-specific code; check setup logs to identify the implicated driver.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output '=== Audio devices and drivers ==='\nGet-PnpDevice -Class Media -ErrorAction SilentlyContinue | Format-Table Status, FriendlyName, InstanceId -AutoSize\nGet-CimInstance Win32_PnPSignedDriver -ErrorAction SilentlyContinue | Where-Object { $_.DeviceClass -eq 'MEDIA' } | Select-Object DeviceName, Manufacturer, DriverVersion, InfName | Format-Table -AutoSize\nWrite-Output '=== Recent Windows setup log references ==='\n$logs = @('C:\\$WINDOWS.~BT\\Sources\\Panther\\setupact.log','C:\\$WINDOWS.~BT\\Sources\\Panther\\setuperr.log')\nforeach ($log in $logs) { if (Test-Path -LiteralPath $log) { Write-Output \"--- $log ---\"; Select-String -LiteralPath $log -Pattern '0x8007001F|0x3000D|audio|media|driver|MIGRATE_DATA' -CaseSensitive:$false | Select-Object -Last 40 } }\nWrite-Output 'Diagnostic only: no drivers, services, or files were changed.'",
     "manualSteps": [
-      "설정 > 시스템 > 소리 > 고급에서 '애플리케이션이 이 장치를 배타적으로 제어하도록 허용' 옵션을 확인합니다.",
-      "다른 오디오 앱, 브라우저 탭, 통신 앱을 종료한 뒤 배타 모드 앱을 다시 실행합니다.",
-      "소리 제어판에서 기본 장치를 다시 선택하고, 테스트 재생으로 장치가 정상 동작하는지 확인합니다.",
-      "오디오 드라이버를 최신 버전으로 업데이트하고 시스템을 재시작합니다.",
-      "문제가 계속되면 공유 모드로 전환해 앱이 정상 재생되는지 확인하고, 배타 모드 충돌 원인을 분리합니다."
+      "관리자 권한 PowerShell에서 제공된 진단 스크립트를 실행하고, Panther 설치 로그에서 실패 시점 전후의 드라이버 이름이나 장치 인스턴스를 확인합니다.",
+      "장치 관리자에서 확인된 오디오 장치의 제조사와 모델을 확인한 뒤, PC 또는 오디오 장치 제조사의 Windows 11/10 호환 드라이버를 설치합니다. 임의의 드라이버 제거 도구는 사용하지 않습니다.",
+      "USB 헤드셋, 외장 사운드 카드, 도킹 스테이션 등 필수적이지 않은 오디오 주변 장치를 분리하고 다시 업데이트를 시도합니다.",
+      "업데이트가 계속 실패하면 Windows 설치 로그를 보존하고, Microsoft 설치 오류 안내에 따라 SetupDiag로 로그를 분석해 실제 차단 드라이버를 특정합니다."
     ],
     "manualSteps_en": [
-      "In Settings > System > Sound > Advanced, check the option that allows applications to take exclusive control of the device.",
-      "Close other audio apps, browser tabs, and communication apps, then reopen the exclusive-mode app.",
-      "In the Sound control panel, reselect the default device and test playback to confirm normal operation.",
-      "Update the audio driver to the latest version and restart the system.",
-      "If the issue continues, switch to shared mode to confirm normal playback and isolate the exclusive-mode conflict."
+      "Run the supplied diagnostic script in an elevated PowerShell session. Check the Panther setup logs around the failure for a driver name or device instance.",
+      "Identify the audio device model in Device Manager and install a Windows 11/10-compatible driver from the PC or audio-device manufacturer. Avoid third-party driver-removal utilities.",
+      "Disconnect nonessential audio peripherals, such as USB headsets, external sound cards, and docking stations, then retry the update.",
+      "If setup still fails, preserve the setup logs and use SetupDiag as described in Microsoft's installation-error guidance to identify the actual blocking driver."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/windows/win32/coreaudio/audclnt-e-exclusive-mode-not-allowed",
-      "https://support.microsoft.com/windows/fix-sound-problems-in-windows-787ca01f-4f3b-4b8d-9d3e-"
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/resolve-windows-10-upgrade-errors",
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/setupdiag"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9341,20 +9479,20 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Windows 10"
     ],
     "searchKeywords": [
-      "0x8889000D",
-      "WASAPI 배타 모드",
-      "exclusive mode not allowed",
-      "Windows 11 오디오 앱 오류",
-      "AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED",
-      "Windows 10 sound exclusive"
+      "0x8007001F-0x3000D 오디오 드라이버",
+      "Windows 기능 업데이트 MIGRATE_DATA 실패",
+      "FIRST_BOOT 오디오 드라이버 마이그레이션",
+      "0x8007001F-0x3000D audio driver",
+      "Windows SetupDiag Panther logs audio",
+      "Windows feature update driver migration failure"
     ],
     "upvoteCount": 0,
     "upvotedBy": [],
     "downvotedBy": [],
     "isLatest": true,
-    "createdAt": "2026-12-07T13:37:52.251Z",
-    "updatedAt": "2026-12-07T13:37:52.251Z",
-    "verifiedAt": "2026-12-07T13:37:52.251Z",
+    "createdAt": "2026-12-08T04:26:40.108Z",
+    "updatedAt": "2026-12-08T04:26:40.108Z",
+    "verifiedAt": "2026-12-08T04:26:40.108Z",
     "verificationStatus": "verified"
   }
 ];
