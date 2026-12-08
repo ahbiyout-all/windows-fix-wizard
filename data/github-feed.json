@@ -1,27 +1,21 @@
 {
-  "lastCollectedAt": "2026-12-08T04:26:40.108Z",
+  "lastCollectedAt": "2026-12-08T18:37:27.014Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 207,
+  "targetCategory": "디스플레이/그래픽",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 209,
   "newIssues": [
     {
-      "id": "gh-0x80070020-mxe76gtm-1",
-      "code": "0x80070020",
-      "title": "Windows 10/11에서 파일을 사용할 수 없음: 다른 프로세스가 파일을 잠근 오류 0x80070020",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
-      "code": "0x000000EF (CRITICAL_PROCESS_DIED)",
-      "title": "Windows 10/11에서 CRITICAL_PROCESS_DIED(0xEF) 블루스크린 및 반복 프리징 진단",
-      "category": "성능/프리징"
-    },
-    {
-      "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
-      "code": "0x8007001F-0x3000D",
-      "title": "Windows 10/11 기능 업데이트의 FIRST_BOOT·MIGRATE_DATA 단계에서 발생하는 오디오 드라이버 마이그레이션 실패 (0x8007001F-0x3000D)",
+      "id": "gh-0xc00d36fa-mxf1kn8z-1",
+      "code": "0xC00D36FA",
+      "title": "Windows 10/11 미디어 재생 오류 0xC00D36FA: 오디오 장치 점유 및 앱 출력 경로 진단",
       "category": "오디오/사운드"
+    },
+    {
+      "id": "gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2",
+      "code": "0xC0000142 (STATUS_DLL_INIT_FAILED)",
+      "title": "Windows 10/11 그래픽 앱 시작 시 DLL 초기화 실패(0xC0000142) 진단",
+      "category": "디스플레이/그래픽"
     }
   ]
 }
