@@ -1,21 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-08T18:37:27.014Z",
-  "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 209,
+  "lastCollectedAt": "2026-12-09T05:51:23.424Z",
+  "modelUsed": "Kilo Code (kilo-auto/free) [Keyless]",
+  "targetCategory": "오디오/사운드",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 212,
   "newIssues": [
     {
-      "id": "gh-0xc00d36fa-mxf1kn8z-1",
-      "code": "0xC00D36FA",
-      "title": "Windows 10/11 미디어 재생 오류 0xC00D36FA: 오디오 장치 점유 및 앱 출력 경로 진단",
-      "category": "오디오/사운드"
+      "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
+      "code": "0x133 (DPC_WATCHDOG_VIOLATION)",
+      "title": "Windows 10/11에서 DPC_WATCHDOG_VIOLATION(0x133) 블루스크린과 간헐적 멈춤 진단",
+      "category": "성능/프리징"
     },
     {
-      "id": "gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2",
-      "code": "0xC0000142 (STATUS_DLL_INIT_FAILED)",
-      "title": "Windows 10/11 그래픽 앱 시작 시 DLL 초기화 실패(0xC0000142) 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x80070015-mxfpotsu-2",
+      "code": "0x80070015",
+      "title": "Windows 10/11에서 드라이브 준비 안 됨 오류 0x80070015: 저장소 장치 응답 지연 진단",
+      "category": "파일 시스템/저장소"
+    },
+    {
+      "id": "gh-0x8889000c-mxfppmz4-3",
+      "code": "0x8889000C",
+      "title": "Windows 10/11 WASAPI 오디오 버퍼 콜백 스레드 미등록 오류 (0x8889000C)",
+      "category": "오디오/사운드"
     }
   ]
 }
