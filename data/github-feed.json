@@ -1,27 +1,28 @@
 {
-  "lastCollectedAt": "2026-12-09T05:51:23.424Z",
-  "modelUsed": "Kilo Code (kilo-auto/free) [Keyless]",
-  "targetCategory": "오디오/사운드",
+  "lastCollectedAt": "2026-12-09T09:13:31.255Z",
+  "modelUsed": "Pollinations (openai-fast) [Keyless]",
+  "targetCategory": "시스템/블루스크린",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 212,
+  "totalIssuesCount": 215,
   "newIssues": [
     {
-      "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
-      "code": "0x133 (DPC_WATCHDOG_VIOLATION)",
-      "title": "Windows 10/11에서 DPC_WATCHDOG_VIOLATION(0x133) 블루스크린과 간헐적 멈춤 진단",
-      "category": "성능/프리징"
+      "id": "ai-cron-1796807502500-0",
+      "code": "0x80070652",
+      "title": "Microsoft Defender 플랫폼 업데이트 설치 충돌 (0x80070652)",
+      "category": "보안/백신"
     },
     {
-      "id": "gh-0x80070015-mxfpotsu-2",
-      "code": "0x80070015",
-      "title": "Windows 10/11에서 드라이브 준비 안 됨 오류 0x80070015: 저장소 장치 응답 지연 진단",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "gh-0x8889000c-mxfppmz4-3",
-      "code": "0x8889000C",
-      "title": "Windows 10/11 WASAPI 오디오 버퍼 콜백 스레드 미등록 오류 (0x8889000C)",
+      "id": "ai-cron-1796807557815-0",
+      "code": "0x8007001D",
+      "title": "Windows 10/11 오디오 장치 드라이버 설치 중 잘못된 데이터 오류 (0x8007001D)",
       "category": "오디오/사운드"
+    },
+    {
+      "id": "ai-cron-1796807611230-0",
+      "code": "UNEXPECTED_STORE_EXCEPTION (0x00000154)",
+      "title": "Windows 10/11 UNEXPECTED_STORE_EXCEPTION (0x00000154) 블루스크린 진단 및 복구",
+      "category": "시스템/블루스크린"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }
