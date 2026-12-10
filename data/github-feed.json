@@ -1,22 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-10T08:48:41.475Z",
+  "lastCollectedAt": "2026-12-10T09:44:53.588Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "파일 시스템/저장소",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 217,
+  "targetCategory": "보안/백신",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 218,
   "newIssues": [
     {
-      "id": "ai-cron-1796892352376-0",
-      "code": "0xC1900101",
-      "title": "드라이버 호환성 문제로 Windows 업그레이드가 되돌아가는 경우(0xC1900101)",
-      "category": "하드웨어/드라이버"
-    },
-    {
-      "id": "ai-cron-1796892504474-0",
-      "code": "0x80070020",
-      "title": "파일 사용 중 오류 0x80070020으로 디스크 검사 또는 파일 작업이 차단됨",
-      "category": "파일 시스템/저장소"
+      "id": "ai-cron-1796895863417-0",
+      "code": "0x800700AA",
+      "title": "Microsoft Defender 오프라인 검사 요청 시 다른 프로세스 사용 중 오류 (0x800700AA)",
+      "category": "보안/백신"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }

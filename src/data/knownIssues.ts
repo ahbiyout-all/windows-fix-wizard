@@ -9872,5 +9872,38 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-10T17:48:23.374+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1796892504474-0"
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x800700AA",
+    "title": "Microsoft Defender 오프라인 검사 요청 시 다른 프로세스 사용 중 오류 (0x800700AA)",
+    "title_en": "Microsoft Defender Offline Scan Fails Because a Resource Is in Use (0x800700AA)",
+    "symptoms": "Windows 보안에서 Microsoft Defender 오프라인 검사를 시작할 때 리소스가 사용 중이라는 메시지와 함께 0x800700AA가 나타날 수 있습니다. 검사 요청이 다른 보안 검사나 시스템 작업과 겹칠 때 재시작 후에도 반복될 수 있습니다.",
+    "symptoms_en": "Starting a Microsoft Defender Offline scan in Windows Security may return 0x800700AA with a message that a resource is in use. The request can conflict with another security scan or system operation and may recur after a restart.",
+    "script": "$ErrorActionPreference = 'Stop'\n$service = Get-Service -Name WinDefend\nif ($service.Status -ne 'Running') { Start-Service -Name WinDefend }\nStart-MpScan -ScanType CustomScan -ScanPath $env:SystemDrive\\\nGet-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated",
+    "manualSteps": [
+      "열려 있는 다른 백신 검사나 보안 작업이 완료될 때까지 기다립니다.",
+      "PC를 다시 시작하고 로그인한 뒤 Windows 보안을 엽니다.",
+      "바이러스 및 위협 방지 > 검사 옵션 > Microsoft Defender 오프라인 검사를 선택합니다.",
+      "검사 결과가 계속 실패하면 Windows 보안의 보호 업데이트에서 보안 인텔리전스를 업데이트한 뒤 다시 시도합니다."
+    ],
+    "manualSteps_en": [
+      "Wait for any other antivirus scan or security operation to finish.",
+      "Restart the PC, sign in, and open Windows Security.",
+      "Go to Virus & threat protection > Scan options and select Microsoft Defender Offline scan.",
+      "If it still fails, update security intelligence under Protection updates in Windows Security and try again."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-10T18:44:23.406+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796895863417-0"
   }
 ];
