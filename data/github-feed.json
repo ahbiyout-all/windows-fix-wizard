@@ -1,15 +1,22 @@
 {
-  "lastCollectedAt": "2026-12-09T21:11:07.324Z",
+  "lastCollectedAt": "2026-12-10T08:48:41.475Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 216,
+  "targetCategory": "파일 시스템/저장소",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 217,
   "newIssues": [
     {
-      "id": "gh-0xc004f015-mxgmi1o9-1",
-      "code": "0xC004F015",
-      "title": "Windows 정품 인증 오류 0xC004F015: 라이선스 파일 손상 또는 누락 진단",
-      "category": "정품인증"
+      "id": "ai-cron-1796892352376-0",
+      "code": "0xC1900101",
+      "title": "드라이버 호환성 문제로 Windows 업그레이드가 되돌아가는 경우(0xC1900101)",
+      "category": "하드웨어/드라이버"
+    },
+    {
+      "id": "ai-cron-1796892504474-0",
+      "code": "0x80070020",
+      "title": "파일 사용 중 오류 0x80070020으로 디스크 검사 또는 파일 작업이 차단됨",
+      "category": "파일 시스템/저장소"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }
