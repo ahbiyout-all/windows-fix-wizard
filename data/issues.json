@@ -9903,5 +9903,96 @@
     "createdAt": "2026-12-10T18:44:23.406+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1796895863417-0"
+  },
+  {
+    "id": "gh-0x80070057--e-invalidarg--mxhdq3ph-1",
+    "category": "오디오/사운드",
+    "code": "0x80070057 (E_INVALIDARG)",
+    "title": "Windows 10/11 Bluetooth 오디오 연결에서 잘못된 매개 변수 오류 (0x80070057) 진단",
+    "title_en": "Diagnose Invalid Parameter Error (0x80070057) in Windows 10/11 Bluetooth Audio Connections",
+    "symptoms": "Bluetooth 헤드셋을 연결하거나 오디오 장치로 전환할 때 연결 또는 재생이 실패하고, 앱이나 장치 로그에 0x80070057이 표시될 수 있습니다. 이 HRESULT는 잘못된 매개 변수를 뜻하며, Bluetooth 장치 제거 후 재페어링과 오디오 장치 상태 확인으로 문제 범위를 좁힐 수 있습니다.",
+    "symptoms_en": "Connecting a Bluetooth headset or switching to it as the audio output may fail, with 0x80070057 appearing in an app or device log. This HRESULT indicates an invalid parameter; removing and re-pairing the device and checking audio-device status can help isolate the issue.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Bluetooth audio-related devices:'\nGet-PnpDevice -Class Bluetooth,Media -PresentOnly | Where-Object { $_.FriendlyName -match 'Bluetooth|Headset|Headphone|Audio' } | Format-Table Status,Class,FriendlyName,InstanceId -AutoSize\nWrite-Host 'Bluetooth and audio service status:'\nGet-Service bthserv,Audiosrv,AudioEndpointBuilder | Format-Table Status,Name,StartType -AutoSize\nWrite-Host 'Recent relevant System events:'\nGet-WinEvent -FilterHashtable @{LogName='System'; StartTime=(Get-Date).AddDays(-2)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match '0x80070057|Bluetooth|BTH|audio' } | Select-Object -First 10 TimeCreated,Id,ProviderName,Message | Format-List",
+    "manualSteps": [
+      "설정 > Bluetooth 및 장치에서 문제가 있는 헤드셋을 제거한 뒤 Bluetooth를 껐다 켜고 다시 페어링합니다.",
+      "설정 > 시스템 > 소리에서 헤드셋을 출력 장치로 선택하고, 볼륨이 음소거되지 않았는지 확인합니다.",
+      "장치 관리자에서 Bluetooth 어댑터와 헤드셋 관련 장치의 상태를 확인합니다. 오류가 있으면 PC 제조업체가 제공하는 호환 드라이버를 설치합니다.",
+      "services.msc를 열어 Bluetooth 지원 서비스, Windows Audio, Windows Audio Endpoint Builder가 실행 중인지 확인한 뒤 다시 연결을 시험합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Bluetooth & devices, remove the affected headset, toggle Bluetooth off and on, and pair it again.",
+      "In Settings > System > Sound, select the headset as the output device and check that it is not muted.",
+      "Check the Bluetooth adapter and headset-related devices in Device Manager. If a device shows an error, install a compatible driver from the PC manufacturer.",
+      "Open services.msc and check that Bluetooth Support Service, Windows Audio, and Windows Audio Endpoint Builder are running; then test the connection again."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/fix-bluetooth-problems-in-windows-723e092f-03fa-858b-5c80-131ec3fba75c",
+      "https://learn.microsoft.com/en-us/windows/win32/seccrypto/common-hresult-values"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Bluetooth 오디오 0x80070057",
+      "Windows 헤드셋 잘못된 매개 변수",
+      "Bluetooth headset invalid parameter HRESULT",
+      "Windows Bluetooth audio pairing error"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-10T09:44:06.716Z",
+    "updatedAt": "2026-12-10T09:44:06.716Z",
+    "verifiedAt": "2026-12-10T09:44:06.716Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80240016--wu-e-install-not-allowed--mxhdt2pv-2",
+    "category": "디스플레이/그래픽",
+    "code": "0x80240016 (WU_E_INSTALL_NOT_ALLOWED)",
+    "title": "Windows 10/11 디스플레이 드라이버 업데이트 오류 0x80240016: 다른 업데이트 작업 진행 중",
+    "title_en": "Windows 10/11 Display Driver Update Error 0x80240016: Another Update Operation Is in Progress",
+    "symptoms": "Windows Update에서 디스플레이 드라이버 업데이트가 0x80240016으로 실패하거나 설치 대기 상태에 머물 수 있습니다. 다른 업데이트 설치 또는 재시작이 진행 중인 상태에서 업데이트를 시작하면 발생할 수 있는 Windows Update 오류입니다.",
+    "symptoms_en": "A display driver update through Windows Update may fail with 0x80240016 or remain pending. This Windows Update error can occur when another update installation or restart is already in progress.",
+    "script": "# Non-destructive diagnostics: inspect update services, pending restart indicators, and recent Windows Update events.\n$services = Get-Service -Name wuauserv,bits,cryptsvc -ErrorAction SilentlyContinue | Select-Object Name,Status,StartType\n$pendingPaths = @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Auto Update\\RebootRequired','HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\RebootPending')\n$pending = foreach ($path in $pendingPaths) { [pscustomobject]@{ Path = $path; Exists = Test-Path $path } }\n$events = Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-WindowsUpdateClient/Operational'; StartTime = (Get-Date).AddDays(-7) } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match '80240016|display|driver' } | Select-Object -First 10 TimeCreated,Id,LevelDisplayName,Message\n[pscustomobject]@{ Services = $services; PendingRestartIndicators = $pending; RecentRelevantEvents = $events } | Format-List",
+    "manualSteps": [
+      "설정 > Windows 업데이트에서 진행 중인 업데이트가 있는지 확인하고, 설치가 끝나면 PC를 다시 시작합니다.",
+      "재부팅 후 Windows 업데이트를 다시 실행하고, 디스플레이 드라이버 업데이트가 계속 실패하는지 확인합니다.",
+      "장치 관리자 > 디스플레이 어댑터에서 그래픽 장치를 선택하고 드라이버 업데이트를 시도하거나, PC 제조업체의 지원 페이지에서 해당 모델용 드라이버를 확인합니다.",
+      "오류가 반복되면 Windows 업데이트 문제 해결사를 실행하고, 앞서 기록한 업데이트 이벤트 로그에서 실패 시각과 세부 정보를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > Windows Update, check whether an update is already in progress, and restart the PC after it finishes.",
+      "Run Windows Update again after restarting and check whether the display driver update still fails.",
+      "In Device Manager > Display adapters, try updating the graphics device driver, or check the PC manufacturer's support page for a model-specific driver.",
+      "If the error recurs, run the Windows Update troubleshooter and review the update event log for details around the failure time."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://support.microsoft.com/en-us/windows/fix-windows-update-errors-188c2b0f-10a7-d72f-65b8-32d177eb136c"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "디스플레이 드라이버 업데이트 0x80240016",
+      "Windows Update 설치 작업 진행 중 오류",
+      "0x80240016 display driver update",
+      "WU_E_INSTALL_NOT_ALLOWED Windows",
+      "Windows 업데이트 재시작 대기 드라이버"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-10T09:44:06.716Z",
+    "updatedAt": "2026-12-10T09:44:06.716Z",
+    "verifiedAt": "2026-12-10T09:44:06.716Z",
+    "verificationStatus": "verified"
   }
 ]
