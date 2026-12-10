@@ -1,6 +1,74 @@
-# Patch Note - System Update (v3.123.5)
+# Patch Note - System Update (v3.123.9)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.9] - 2026-12-10 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **GitHub 자동 통합 시 링크 점검 이력 및 `link_repair_proposals.json` 동기화 누락 수정 (`server.ts`)**:
+  - 기존 `syncGithubDatasetIntoMainData`가 `remote.updatedAt > existing.updatedAt`만 비교하여 GitHub Actions가 수행한 링크 상태 점검 결과(`lastLinkCheckAt`, `hasBrokenLinks`, `brokenLinks` — 36건 점검/44건 깨짐)를 로컬 DB에 반영하지 못하던 문제(`6건 점검/14건 깨짐` 불일치)를 해결하고, `data/link_repair_proposals.json`도 함께 안전 병합(`mergeRemoteLinkProposalsSafe`)·승인 항목 쿨다운 해제하도록 개선했습니다.
+- **워치독 `runAiSync` 패스별 키 쿨다운 재필터링 및 키리스 우선 라우팅·귀속 오류 수정 (`server.ts`)**:
+  - 패스 루프 진입 전에만 `validKeys`를 필터링해 만료된 Gemini 키(`CUSTOM_API_KEY`, `GEMINI_API_KEY`)를 6패스 내내 재시도하고 실패 귀속을 `CUSTOM_API_KEY`로 고정하던 결함을 수정해, 매 패스마다 `keyInvalidUntil`/`keyThrottledUntil`을 재검사하고 비-Gemini 주 모델 또는 무키 상태 시 키리스 풀을 우선 호출·정확한 `keySourceUsed` 및 필터 보류 사유를 기록하도록 개선했습니다.
+- **관리자 AI 회복성 허브 활성 모델 표시(`effectivePrimaryProvider`/`Model`) 유실 수정 (`src/App.tsx`, `server.ts`)**:
+  - `fetchResilienceStatus`가 서버가 계산한 `effectivePrimaryProvider`, `effectivePrimaryModel`, `fallbackOverridden`, `geminiConfigured`를 상태에 저장하지 않고 누락하던 버그를 해결하고, 탐색·자동교체·승격·설정 저장 엔드포인트 응답을 `buildResilienceStatusFields`로 일원화했습니다.
+- **OVH `429 Retry-After` 22일 오표기 차단 및 부팅 스케줄러 충돌 완화 (`lib/ai-resilience-router.ts`, `server.ts`)**:
+  - OVHcloud가 비정상적으로 큰 `Retry-After`(약 22일)를 반환해도 내부 6시간 상한에 맞춰 `"최대 6시간 우회 대기"`로 표기하도록 교정하고, 부팅 시 6시간 주기 모델 탐색·자동 교정 타이머를 지연 분산시켜(`85초`/`115초`) 과부하 경합(`0개 벤치마크`)을 방지했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **일일 할당량 차트 강제·이벤트 캐시 무효화 및 전역 버전 `v3.123.9` 동기화 (`src/components/DailyQuotaUsageChart.tsx`, `src/App.tsx`, `src/components/QuickSystemScanUtility.tsx`, `lib/link-repair-engine.ts`, `package.json`)**:
+  - `DailyQuotaUsageChart`의 수동 새로고침·AI 탐색/교체 이벤트(`winfix:quota-refresh`) 발생 시 `sessionStorage` 캐시를 즉시 비우고 최신 실측 데이터를 재조회하며, 패시브 캐시 TTL을 2분으로 단축했습니다.
+
+---
+
+## [v3.123.8] - 2026-12-09 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **링크 자동 교정 Microsoft Learn 공식 검색 API 그라운딩 보강 (`lib/link-repair-engine.ts`)**:
+  - 기존 무키 AI 단독 추론 시 `support.microsoft.com` GUID URL 등 실존하지 않는 404 경로를 추측해 자동 교정 성공률이 `0/6건(skippedCount: 6)`에 머무르던 원인을 해결했습니다.
+  - 교정 엔진에 `searchMicrosoftLearnOfficialDocs`(`learn.microsoft.com/api/search`, `ko-kr`·`en-us` 다국어 폴백 및 일반 랜딩 페이지 필터)를 통합하여 AI 후보 선정·검증과 직접 공식 검색 폴백이 모두 HTTP 200 실검증을 거쳐 자동 반영되도록 개선했습니다.
+- **GitHub 자동 통합·저장 시 최신 링크 검증 이력 덮어쓰기 차단 (`server.ts`)**:
+  - `syncGithubDatasetIntoMainData` 및 `saveIssuesToServer`가 원격 데이터를 병합할 때 `sourceUrls` 변경 없이 로컬 `lastLinkCheckAt`이 더 최신인 항목의 `hasBrokenLinks`/`brokenLinks`/`lastLinkCheckAt` 필드를 덮어써 유지보수 검출 건수(30건 -> 19건 불일치)가 유실되던 버그를 수정했습니다.
+- **워크플로 텔레메트리 만료 캐시 부팅 정리 누락 수정 (`server.ts`)**:
+  - `data/github_workflow_telemetry_cache.json` 내 모든 캐시 키가 12시간 TTL을 초과한 경우 `compacted` 플래그가 `false`로 남아 `987 KB` 비대 파일이 디스크에 그대로 잔존하던 조건을 수정해 만료·초과·로그 키 존재 시 또는 `120 KB` 초과 시 부팅 즉시 컴팩트 재저장하도록 개선했습니다.
+- **일일 쿼터 통계 누적치 오집계 제거 및 AI 벤치마크 호출 반영 (`server.ts`)**:
+  - `ensureDailyQuotaStatsUpToToday`가 `ai-model-registry.json`의 전체 누적 요청 수를 당일 일일 통계(`todayEntry`)에 덮어쓰던 잘못된 동기화를 제거하고, 6시간 주기/수동 무키 AI 모델 벤치마크 실행 시 실제 키리스 AI 프로브 호출 수를 일일 쿼터 지표(`recordDailyQuotaMetric`)에 정확히 기록하도록 보완했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **링크 자동 교정 무성과 점검 로그 가시성 보강 & 시스템 버전 동기화 (`server.ts`, `src/App.tsx`, `src/components/QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `package.json`)**:
+  - `runServerLinkAutoRepair` 직접 실행 시 교정 시도 후 전건 대기 처리된 경우에도 백엔드 동기화 로그(`warning`)를 남겨 관리자 콘솔 추적성을 높이고, 전역 시스템 버전을 `v3.123.8`로 동기화했습니다.
+
+---
+
+## [v3.123.7] - 2026-12-07 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **GitOps 단일 원자 커밋(Git Trees API) 전환으로 다중 커밋·Pages 빌드 연쇄 취소 해소 (`server.ts`)**:
+  - `pushUpdatedIssuesToGithubIfConfigured`가 `data/issues.json`, `src/data/knownIssues.ts`, `data/link_repair_proposals.json`, `data/github-feed.json`을 파일별 개별 `PUT` 커밋으로 순차 푸시하던 구조를 GitHub Git Data Trees API(`blobs -> tree -> commit -> ref`) 기반 단일 원자 커밋으로 통합해 동기화당 1회 커밋·1회 GitHub Pages 빌드만 트리거되도록 개선했습니다.
+- **수집 캐던스 워치독 쿨다운 디스크 영속화 (`server.ts`)**:
+  - `runCollectorCadenceWatchdog`의 40분 쿨다운(`lastWatchdogCatchupAt`)을 `data/collector_watchdog_state.json`에 즉시 기록·복원하도록 변경해 서버 재시작 직후 3분 간격으로 중복 실행되던 이상 현상을 차단했습니다.
+- **원격 이슈 병합 시 최신 링크 검사 이력 보존 및 Microsoft 링크 검증 내성 강화 (`server.ts`, `lib/link-repair-engine.ts`)**:
+  - `mergeRemoteIssuesSafe`가 원격 이슈를 병합할 때 로컬 `lastLinkCheckAt`이 더 최신이면 `hasBrokenLinks`/`brokenLinks` 검사 상태를 보존하도록 수정하고, `verifyUrlWithStatus`의 타임아웃을 9.5초로 확장하며 `Sec-Fetch-*` 헤더, 배치 동시성 완화(2건·200ms 간격), 공식 Microsoft 도메인 HTTP `429` 재시도·완화 처리를 적용했습니다.
+- **워크플로 텔레메트리 캐시 경량화 (`server.ts`)**:
+  - `data/github_workflow_telemetry_cache.json` 저장 시 불필요한 GitHub API URL 필드를 제거하고 최대 25키·실행 15건·12시간 TTL로 제한해 약 987 KB까지 비대화되던 캐시 크기를 경량화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **Monitoring 일일 쿼터 실측 동기화 & AI 활성 모델 KPI 정합화 (`server.ts`, `lib/ai-resilience-router.ts`, `src/components/DailyQuotaUsageChart.tsx`, `src/App.tsx`)**:
+  - `ensureDailyQuotaStatsUpToToday`의 고정 더미 수치(`19420`/`48500`/`expectedDailySyncs` 강제 덮어쓰기)를 제거하고 실제 파일 DB 읽기/쓰기 델타, Gemini·키리스 전체 AI 호출 수(`registerAiUsageListener`), 실제 일일 GitOps 동기화 건수를 추적하도록 개선했습니다.
+  - 상단 `DailyQuotaUsageChart`와 하단 요약 카드(`winfix:quota-updated` 동기화)가 동일한 실측 수치를 표시하며, `ai-keys` 탭 KPI는 Gemini 키 만료·미설정 시 실제 라우팅 중인 활성 키리스 모델(`effectivePrimaryProvider`/`effectivePrimaryModel`)을 자동 전환 배지와 함께 정확히 표시합니다.
+
+---
+
+## [v3.123.6] - 2026-12-07 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **GitHub Actions 수집기 JSON 래퍼 언래핑·필드 별칭 보강 (`scripts/github-collector.ts`)**:
+  - OpenAI 호환 무키 모델(`json_object` 모드)이 최상위 배열 대신 `{ issues/items/guides/results/solutions/... }` 래퍼 객체나 `errorCode`/`issueTitle`/`description`/`steps` 별칭으로 응답할 때 항목이 버려져 1/3건만 수집되던 부분 수집 원인을 해소했습니다.
+- **수집 워크플로우 리베이스 충돌 안전 병합 및 실패 명시 (`/.github/workflows/windows-fix-collector.yml`, `server.ts`)**:
+  - `git pull --rebase` 실패 시 `|| true`로 무시하던 기존 로직을 `git rebase --abort` + 원격·로컬 `data/issues.json` 합집합 병합(`knownIssues.ts` 및 `github-feed.json` 총량 자동 재동기화) 후 커밋·푸시하도록 개선하고, 3회 푸시 실패 시 워크플로우 실패를 정확히 보고하도록 보강했습니다.
+- **슬립 인스턴스 기상 시 캐던스 워치독 지연 보충 트리거 추가 (`server.ts`)**:
+  - `triggerStaleGithubAutoIntegrateIfNeeded`가 GitHub 최신본 통합 후 15초 뒤 `runCollectorCadenceWatchdog('wake-stale')`를 호출해 GitHub Actions 공용 러너 스케줄 누락 구간을 자동 보완합니다.
 
 ---
 

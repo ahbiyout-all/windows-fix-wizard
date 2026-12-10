@@ -1,4 +1,4 @@
-# Automated AI & GitOps Sync Documentation (v3.123.5)
+# Automated AI & GitOps Sync Documentation (v3.123.6)
 
 This document explains how automated data collection, HMAC-signed webhooks, Content Drift triangle telemetry, 6-hour AI model discovery/rotation and Microsoft link repair schedules, daily quota backfill (`ensureDailyQuotaStatsUpToToday`), and 3-way synchronization (**Live Service `https://windows-fix-wizard.ai.studio` ↔ GitHub Repository ↔ GitHub Pages**) work in Windows Fix Wizard.
 
@@ -54,7 +54,7 @@ Windows Fix Wizard operates on a **Zero Cloud DB** architecture (`data/*.json` a
 - **Workflow Proxies & Telemetry Cache (`server.ts`)**: `GET /api/github/workflow-status`, `workflow-runs`, `workflow-run-jobs`, and `workflow-job-logs` persist last good runs in `data/github_workflow_telemetry_cache.json` (`stale: true` badge on GitHub 403/429 rate limits).
 
 ## 6. Automated `curl` E2E Pipeline Verification (`[1/9]`–`[9/9]`)
-Run `scripts/verify-sync-pipeline.sh` to audit health, version parity (`v3.123.5`), feed integrity, webhook guards, admin auth guards (including disabled `register` and unified passkey checks), PAT workflow telemetry, auto-integrate non-destructiveness, pre-flight script rollback compilation, and optional remote/PWA build probes:
+Run `scripts/verify-sync-pipeline.sh` to audit health, version parity (`v3.123.6`), feed integrity, webhook guards, admin auth guards (including disabled `register` and unified passkey checks), PAT workflow telemetry, auto-integrate non-destructiveness, pre-flight script rollback compilation, and optional remote/PWA build probes:
 - **Local API Suite**: `npm run verify:sync`
 - **Full Check (Remote Pages + Live URL + Lint + PWA Build)**:
   `bash scripts/verify-sync-pipeline.sh --check-remote --shared-url https://windows-fix-wizard.ai.studio --with-build`

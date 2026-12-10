@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.5)
+# Patch Note - System Update (v3.123.6)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.5`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.6`.)
+
+---
+
+## [v3.123.6] - 2026-12-07 (KST)
+
+### 🔧 GitHub 수집기 JSON 언래핑 · 워크플로우 충돌 안전 병합 · 기상 워치독 보강 (`v3.123.6`)
+- **수집기 JSON 래퍼 언래핑 및 워크플로우 충돌 복구 (`scripts/github-collector.ts`, `.github/workflows/windows-fix-collector.yml`, `server.ts`)**: 무키 모델의 `{ items/guides/results/... }` 래퍼 응답과 별칭 필드를 정상 추출해 3건 목표 대비 부분 누락을 방지하고, 워크플로우 푸시 시 `git pull --rebase` 충돌이 발생해도 원격·로컬 이슈를 합집합 병합 후 재커밋하도록 개선했습니다.
+- **슬립 복귀 후 누락 주기 자동 보충 (`server.ts`)**: `triggerStaleGithubAutoIntegrateIfNeeded`가 원격 통합 완료 후 `runCollectorCadenceWatchdog('wake-stale')`를 예약 실행해 GitHub Actions 크론 스킵 구간을 자동 보완합니다.
 
 ---
 

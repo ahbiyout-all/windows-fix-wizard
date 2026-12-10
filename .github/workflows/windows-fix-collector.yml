@@ -112,10 +112,48 @@ jobs:
             TIMESTAMP=$(date -u +'%Y-%m-%d %H:%M UTC')
             git commit -m "🤖 [GitOps] Autonomous AI Windows Fixes collected ($TIMESTAMP)"
             
+            PUSHED=0
             for i in {1..3}; do
-              git pull --rebase origin ${{ github.ref_name }} || true
-              git push origin HEAD:${{ github.ref_name }} && break || sleep 5
+              if git push origin HEAD:${{ github.ref_name }}; then
+                PUSHED=1
+                break
+              fi
+              git fetch origin ${{ github.ref_name }} || true
+              if ! git pull --rebase origin ${{ github.ref_name }}; then
+                git rebase --abort 2>/dev/null || true
+                node -e '
+                  const fs = require("fs"), { execSync } = require("child_process");
+                  try {
+                    const NL = String.fromCharCode(10), Q = String.fromCharCode(34);
+                    const remoteIssues = JSON.parse(execSync("git show origin/${{ github.ref_name }}:data/issues.json", { encoding: "utf8" }));
+                    const localIssues = JSON.parse(fs.readFileSync("data/issues.json", "utf8"));
+                    const byId = new Set(remoteIssues.map(x => x && x.id));
+                    for (const item of localIssues) {
+                      if (item && item.id && !byId.has(item.id)) {
+                        remoteIssues.push(item);
+                        byId.add(item.id);
+                      }
+                    }
+                    fs.writeFileSync("data/issues.json", JSON.stringify(remoteIssues, null, 2) + NL);
+                    const hdr = "import { KnownIssue } from " + Q + "../types" + Q + ";" + NL + NL + "export const KNOWN_ISSUES: KnownIssue[] = ";
+                    fs.writeFileSync("src/data/knownIssues.ts", hdr + JSON.stringify(remoteIssues, null, 2) + ";" + NL);
+                    if (fs.existsSync("data/github-feed.json")) {
+                      const feed = JSON.parse(fs.readFileSync("data/github-feed.json", "utf8"));
+                      feed.totalIssuesCount = remoteIssues.length;
+                      fs.writeFileSync("data/github-feed.json", JSON.stringify(feed, null, 2) + NL);
+                    }
+                  } catch (e) { console.warn("Union-merge fallback warning:", e.message); }
+                '
+                git reset --soft origin/${{ github.ref_name }}
+                git add data/issues.json data/github-feed.json src/data/knownIssues.ts data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json 2>/dev/null || true
+                git commit -m "🤖 [GitOps] Autonomous AI Windows Fixes collected ($TIMESTAMP)" || true
+              fi
+              sleep 5
             done
+            if [ "$PUSHED" != "1" ]; then
+              echo "::error::GitOps push failed after 3 attempts"
+              exit 1
+            fi
             echo "✅ Successfully committed and pushed updated dataset to repository."
             echo "dataset_changed=true" >> $GITHUB_OUTPUT
           else

@@ -98,11 +98,14 @@ export async function fetchWithValidatedRedirects(
     const resp = await fetch(currentUrl, {
       method,
       redirect: 'manual',
-      signal: (AbortSignal as any).timeout(6500),
+      signal: (AbortSignal as any).timeout(9500),
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
         Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
+        'Sec-Fetch-Dest': 'document',
+        'Sec-Fetch-Mode': 'navigate',
+        'Sec-Fetch-Site': 'none',
         ...extraHeaders
       }
     });
@@ -131,19 +134,30 @@ export async function verifyUrlWithStatus(
   if (!isSafeExternalHttpUrl(rawUrl)) {
     return { reachable: false, status: null };
   }
+  const isOfficialMs = isOfficialMicrosoftDomain(rawUrl);
   try {
     const headResp = await fetchWithValidatedRedirects(rawUrl, 'HEAD');
     if (headResp.ok) {
       return { reachable: true, status: headResp.status, finalUrl: headResp.finalUrl };
     }
-    if (headResp.status === 405 || headResp.status === 403 || headResp.status === 400 || headResp.status === 406 || headResp.status === 429) {
+    if (headResp.status === 405 || headResp.status === 403 || headResp.status === 400 || headResp.status === 406 || headResp.status === 429 || headResp.status >= 500) {
       const rangeResp = await fetchWithValidatedRedirects(rawUrl, 'GET', { Range: 'bytes=0-0' });
       if (rangeResp.ok) {
         return { reachable: true, status: rangeResp.status, finalUrl: rangeResp.finalUrl };
       }
-      if (rangeResp.status === 400 || rangeResp.status === 403 || rangeResp.status === 405 || rangeResp.status === 406 || rangeResp.status === 416) {
+      if (rangeResp.status === 400 || rangeResp.status === 403 || rangeResp.status === 405 || rangeResp.status === 406 || rangeResp.status === 416 || rangeResp.status === 429) {
+        if (rangeResp.status === 429) {
+          await new Promise((r) => setTimeout(r, 700));
+        }
         const plainGetResp = await fetchWithValidatedRedirects(rawUrl, 'GET');
-        return { reachable: plainGetResp.ok, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
+        if (plainGetResp.ok) {
+          return { reachable: true, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
+        }
+        // Only soft-pass 429 rate-limiting on official Microsoft hosts; 404/410 remain strictly broken
+        if (isOfficialMs && plainGetResp.status === 429) {
+          return { reachable: true, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
+        }
+        return { reachable: false, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
       }
       return { reachable: false, status: rangeResp.status, finalUrl: rangeResp.finalUrl };
     }
@@ -370,11 +384,119 @@ async function verifyCandidateList(
   return null;
 }
 
+function isGenericMicrosoftLandingUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    const p = u.pathname.replace(/\/+$/, '').toLowerCase();
+    return (
+      p === '' ||
+      p === '/ko-kr' ||
+      p === '/en-us' ||
+      p === '/ko-kr/windows' ||
+      p === '/en-us/windows' ||
+      p === '/ko-kr/docs' ||
+      p === '/en-us/docs' ||
+      p === '/ko-kr/search' ||
+      p === '/en-us/search'
+    );
+  } catch {
+    return true;
+  }
+}
+
+export async function searchMicrosoftLearnOfficialDocs(params: {
+  issue: {
+    code?: string;
+    title?: string;
+    title_en?: string;
+    category?: string;
+  };
+  brokenUrl: string;
+}): Promise<Array<{ url: string; title?: string; reason?: string }>> {
+  const { issue, brokenUrl } = params;
+  const rawCode = String(issue.code || '').trim();
+  const hasSpecificCode = rawCode.length >= 3 && rawCode.toUpperCase() !== 'N/A';
+
+  // Extract meaningful technical tokens from English title or broken URL slug when error code alone is ambiguous
+  const titleEn = String(issue.title_en || '').replace(/[^\w\s.-]/g, ' ').trim();
+  const titleKo = String(issue.title || '').replace(/[^\uAC00-\uD7A3a-zA-Z0-9\s.-]/g, ' ').trim();
+  let urlSlugTokens = '';
+  try {
+    const parsedBroken = new URL(brokenUrl);
+    const lastSeg = parsedBroken.pathname.split('/').filter(Boolean).pop() || '';
+    urlSlugTokens = decodeURIComponent(lastSeg)
+      .replace(/-[0-9a-f]{8}-[0-9a-f-]{10,}$/i, '')
+      .replace(/[-_]+/g, ' ')
+      .trim();
+  } catch {}
+
+  const queries: Array<{ q: string; locale: string }> = [];
+  if (hasSpecificCode) {
+    queries.push({ q: `windows ${rawCode}`, locale: 'ko-kr' });
+    queries.push({ q: `windows ${rawCode}`, locale: 'en-us' });
+  }
+  const combinedEn = [hasSpecificCode ? rawCode : '', titleEn || urlSlugTokens]
+    .filter(Boolean)
+    .join(' ')
+    .trim()
+    .slice(0, 90);
+  if (combinedEn && (!hasSpecificCode || combinedEn !== rawCode)) {
+    queries.push({ q: combinedEn, locale: 'en-us' });
+  }
+  if (!hasSpecificCode && titleKo) {
+    queries.push({ q: titleKo.slice(0, 80), locale: 'ko-kr' });
+  }
+
+  const results: Array<{ url: string; title?: string; reason?: string }> = [];
+  const seen = new Set<string>();
+  const brokenNorm = brokenUrl.trim().replace(/\/+$/, '').toLowerCase();
+
+  for (const { q, locale } of queries.slice(0, 3)) {
+    try {
+      const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
+      const resp = await fetch(apiUrl, {
+        headers: {
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.9',
+          Accept: 'application/json'
+        },
+        signal: (AbortSignal as any).timeout(7000)
+      });
+      if (!resp.ok) continue;
+      const data: any = await resp.json();
+      const hits = Array.isArray(data?.results) ? data.results : [];
+      for (const hit of hits) {
+        const hitUrl = typeof hit?.url === 'string' ? hit.url.trim() : '';
+        if (!hitUrl || !isSafeExternalHttpUrl(hitUrl) || !isOfficialMicrosoftDomain(hitUrl)) continue;
+        if (isGenericMicrosoftLandingUrl(hitUrl)) continue;
+        const norm = hitUrl.replace(/\/+$/, '').toLowerCase();
+        if (norm === brokenNorm || seen.has(norm)) continue;
+        seen.add(norm);
+        const cleanTitle = String(hit?.title || 'Microsoft Learn Official Documentation')
+          .replace(/<[^>]+>/g, '')
+          .trim()
+          .slice(0, 140);
+        results.push({
+          url: hitUrl,
+          title: cleanTitle || 'Microsoft Learn Official Documentation',
+          reason: `Microsoft Learn 공식 검색(${locale}) 기반 대체 문서 검증 통과`
+        });
+        if (results.length >= 8) break;
+      }
+      if (results.length >= 4) break;
+    } catch {
+      // non-fatal, continue fallback queries
+    }
+  }
+  return results;
+}
+
 /**
- * Free-AI-First Discovery Cascade:
- * 1. Keyless AI providers (Pollinations, OVHcloud, Duck.ai, Custom Public HTTPS Keyless)
- * 2. Keyed Free-Tier AI providers (Groq, Mistral, NVIDIA, Cohere, OpenRouter :free, Cloudflare, HuggingFace, Cerebras, DeepInfra)
- * 3. Gemini Search Grounding Fallback (`gemini-4-hydrogen` + googleSearch tool)
+ * Free-AI-First Discovery Cascade with Official Microsoft Learn Search Grounding:
+ * 0. Query live Microsoft Learn Search API for real canonical HTTP 200 URLs
+ * 1. Keyless AI providers (Pollinations, OVHcloud, Duck.ai, Custom Public HTTPS Keyless) rank/supplement candidates
+ * 2. Keyed Free-Tier AI providers (Groq, Mistral, NVIDIA, Cohere, OpenRouter :free, Cloudflare, HF, Cerebras, DeepInfra)
+ * 3. Direct verified Microsoft Learn Search API candidates if LLM candidates fail HTTP verification
+ * 4. Gemini Search Grounding Fallback (`gemini-4-hydrogen` + googleSearch tool)
  */
 export async function discoverOfficialMicrosoftReplacement(params: {
   issue: {
@@ -392,16 +514,29 @@ export async function discoverOfficialMicrosoftReplacement(params: {
   const { issue, brokenUrl } = params;
   const registry = params.registry || loadAiModelRegistry();
 
+  // Step 0: Fetch live canonical URLs from Microsoft Learn Official Search API
+  const msLearnCandidates = await searchMicrosoftLearnOfficialDocs({ issue, brokenUrl }).catch(() => []);
+  const msLearnBlock =
+    msLearnCandidates.length > 0
+      ? [
+          `Verified Official Microsoft Learn Search Hits (prefer selecting the best match from these real URLs if relevant):`,
+          ...msLearnCandidates.slice(0, 5).map((c, idx) => `${idx + 1}. ${c.title || 'MS Learn Doc'} -> ${c.url}`)
+        ].join('\n')
+      : '';
+
   const rawPrompt = [
-    `Find 1-3 currently active official Microsoft Learn or Microsoft Support documentation URLs (https://learn.microsoft.com/... or https://support.microsoft.com/...) that replace a broken Windows troubleshooting reference link.`,
+    `Select or provide 1-3 currently active official Microsoft Learn or Microsoft Support documentation URLs (https://learn.microsoft.com/... or https://support.microsoft.com/...) that replace a broken Windows troubleshooting reference link.`,
     `Issue Code: ${issue.code || 'N/A'}`,
     `Issue Title: ${issue.title || issue.title_en || ''}`,
     `Category: ${issue.category || ''}`,
     `Symptoms: ${String(issue.symptoms || '').slice(0, 260)}`,
     `Broken URL: ${brokenUrl}`,
+    msLearnBlock,
     `Rules: Return ONLY canonical active https://learn.microsoft.com or https://support.microsoft.com URLs. Do NOT invent non-existent paths.`,
     `Return strict JSON ONLY: { "candidates": [ { "url": "https://learn.microsoft.com/...", "title": "Official Page Title", "reason": "Korean 1-sentence reason" } ] }`
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   const safeExternalPrompt = sanitizePromptForKeylessEndpoint(
     buildExternalFallbackPrompt(rawPrompt, { responseMimeType: 'application/json' })
@@ -421,7 +556,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
     'deepinfra'
   ];
 
-  // Tier 1: Unified Keyless / Zero-Signup AI Pool first (ranked across built-in + auto-discovered + manual endpoints)
+  // Tier 1: Unified Keyless / Zero-Signup AI Pool + MS Learn Search candidates
   if (registry.keylessFallbackEnabled !== false) {
     try {
       const keylessRes = await callUnifiedKeylessPool(safeExternalPrompt, {
@@ -431,7 +566,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       });
       if (keylessRes?.text) {
         recordRegistryUsage(keylessRes.provider, keylessRes.modelUsed, false);
-        const candidates = extractCandidateUrlsFromAiResponse(keylessRes.text);
+        const candidates = extractCandidateUrlsFromAiResponse(keylessRes.text, msLearnCandidates);
         const verified = await verifyCandidateList(
           candidates,
           brokenUrl,
@@ -462,7 +597,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       });
       if (res?.text) {
         recordRegistryUsage(pid, res.modelUsed, false);
-        const candidates = extractCandidateUrlsFromAiResponse(res.text);
+        const candidates = extractCandidateUrlsFromAiResponse(res.text, msLearnCandidates);
         const verified = await verifyCandidateList(candidates, brokenUrl, pid, res.modelUsed, 'free-key');
         if (verified) return verified;
       }
@@ -471,7 +606,19 @@ export async function discoverOfficialMicrosoftReplacement(params: {
     }
   }
 
-  // Tier 3: Gemini Search Grounding Fallback (runs ONLY if Free/Keyless tiers yielded no verified HTTP 200 MS URL)
+  // Tier 3: Direct Microsoft Learn Official Search API fallback (works even if all LLMs failed or returned 404 guesses)
+  if (msLearnCandidates.length > 0) {
+    const directVerified = await verifyCandidateList(
+      msLearnCandidates,
+      brokenUrl,
+      'microsoft-learn-search',
+      'learn.microsoft.com/api/search',
+      'keyless'
+    );
+    if (directVerified) return directVerified;
+  }
+
+  // Tier 4: Gemini Search Grounding Fallback (runs ONLY if Free/Keyless/MS-Learn tiers yielded no verified HTTP 200 MS URL)
   const effectiveGeminiKey = (
     params.geminiApiKey ||
     process.env.GEMINI_API_KEY ||

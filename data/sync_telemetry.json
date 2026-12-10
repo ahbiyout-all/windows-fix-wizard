@@ -1,0 +1,74 @@
+{
+  "totalSyncSuccesses": 4,
+  "totalSyncFailures": 1,
+  "syncRunRecords": [
+    {
+      "id": "gh-pull-1796892887592",
+      "timestamp": "2026-12-10T17:54:47.592+09:00",
+      "durationMs": 857,
+      "syncedItemsCount": 16,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "gh-pull-1796892821367",
+      "timestamp": "2026-12-10T17:53:41.367+09:00",
+      "durationMs": 1124,
+      "syncedItemsCount": 3,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "gh-pull-1796892417797",
+      "timestamp": "2026-12-10T17:46:57.797+09:00",
+      "durationMs": 863,
+      "syncedItemsCount": 40,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "run-1796892192812",
+      "timestamp": "2026-12-10T17:43:12.812+09:00",
+      "durationMs": 25267,
+      "syncedItemsCount": 0,
+      "success": false,
+      "errorMessage": "API Standby (API key not valid. Please pass a valid API key.)",
+      "keySourceUsed": "CUSTOM_API_KEY"
+    },
+    {
+      "id": "gh-pull-1796892097789",
+      "timestamp": "2026-12-10T17:41:37.789+09:00",
+      "durationMs": 913,
+      "syncedItemsCount": 36,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    }
+  ],
+  "apiKeyUsageStats": {
+    "GITHUB_ACTIONS": {
+      "keyName": "GITHUB_ACTIONS",
+      "successCount": 4,
+      "failureCount": 0,
+      "throttledCount": 0
+    },
+    "CUSTOM_API_KEY": {
+      "keyName": "CUSTOM_API_KEY",
+      "successCount": 0,
+      "failureCount": 6,
+      "throttledCount": 0
+    },
+    "GEMINI_API_KEY": {
+      "keyName": "GEMINI_API_KEY",
+      "successCount": 0,
+      "failureCount": 6,
+      "throttledCount": 0
+    },
+    "KEYLESS_NO_AUTH": {
+      "keyName": "KEYLESS_NO_AUTH",
+      "successCount": 1,
+      "failureCount": 0,
+      "throttledCount": 0
+    }
+  },
+  "updatedAt": "2026-12-10T17:54:47.594+09:00"
+}

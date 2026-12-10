@@ -43,6 +43,8 @@ export interface DailyQuotaRecord {
   serverDbWrites: number;
   gitopsSyncs: number;
   geminiRequests: number;
+  keylessAiRequests?: number;
+  totalAiRequests?: number;
   geminiTokens: number;
   geminiRequestsQuota: number;
   readQuotaPercent: number;
@@ -129,7 +131,9 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
     setIsLoading(true);
     // Instant Cache Hydration: Only hydrate when cached mode is 'live' and already includes today's KST date
     const cacheKey = `winfix_daily_quota_${timeRange}`;
-    if (!forceRefresh) {
+    if (forceRefresh) {
+      try { sessionStorage.removeItem(cacheKey); } catch (_) {}
+    } else {
       try {
         const cached = sessionStorage.getItem(cacheKey);
         if (cached) {
@@ -144,11 +148,15 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
             Array.isArray(parsed.records) &&
             parsed.records.length > 0 &&
             lastRecDate === todayKst &&
-            (Date.now() - parsed.timestamp < 10 * 60 * 1000)
+            (Date.now() - parsed.timestamp < 2 * 60 * 1000)
           ) {
             setRecords(parsed.records);
             setDataSourceMode('live');
             setLastRefreshed(parsed.lastRefreshed || new Date().toLocaleTimeString());
+            const cachedToday = parsed.records[parsed.records.length - 1];
+            if (cachedToday) {
+              window.dispatchEvent(new CustomEvent('winfix:quota-updated', { detail: cachedToday }));
+            }
             setIsLoading(false);
             return;
           }
@@ -169,22 +177,25 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
           });
         }
         if (data && data.success && Array.isArray(data.records) && data.records.length > 0) {
-          const fallbackSyncs = Number(data?.summary?.gitopsSchedule?.expectedDailySyncs ?? 8);
           const normalized: DailyQuotaRecord[] = data.records.map((r: any) => {
-            const geminiRequests = Number(r.geminiRequests ?? 325);
+            const geminiRequests = Number(r.geminiRequests ?? 0);
+            const keylessAiRequests = Number(r.keylessAiRequests ?? 0);
+            const totalAiRequests = Number(r.totalAiRequests ?? (geminiRequests + keylessAiRequests));
             const serverDbReads = Number(r.serverDbReads ?? r.firestoreReads ?? 0);
             const serverDbWrites = Number(r.serverDbWrites ?? r.firestoreWrites ?? 0);
-            
+
             return {
               date: r.date || '',
               dayLabel: r.dayLabel || '',
-              jamstackReads: Number(r.jamstackReads ?? 19420),
-              indexedDbQueries: Number(r.indexedDbQueries ?? 48500),
+              jamstackReads: Number(r.jamstackReads ?? 0),
+              indexedDbQueries: Number(r.indexedDbQueries ?? 0),
               serverDbReads,
               serverDbWrites,
-              gitopsSyncs: Number(r.gitopsSyncs ?? fallbackSyncs),
+              gitopsSyncs: Number(r.gitopsSyncs ?? 0),
               geminiRequests,
-              geminiTokens: Number(r.geminiTokens ?? 360000),
+              keylessAiRequests,
+              totalAiRequests,
+              geminiTokens: Number(r.geminiTokens ?? 0),
               geminiRequestsQuota: Number(r.geminiRequestsQuota ?? GEMINI_REQUESTS_QUOTA),
               readQuotaPercent: 0,
               writeQuotaPercent: 0,
@@ -196,6 +207,10 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
           setDataSourceMode('live');
           const timeStr = new Date().toLocaleTimeString();
           setLastRefreshed(timeStr);
+          const latestToday = normalized[normalized.length - 1];
+          if (latestToday) {
+            window.dispatchEvent(new CustomEvent('winfix:quota-updated', { detail: latestToday }));
+          }
           try {
             sessionStorage.setItem(cacheKey, JSON.stringify({ records: normalized, sourceMode: 'live', lastRefreshed: timeStr, timestamp: Date.now() }));
           } catch (_) {}
@@ -221,6 +236,17 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
     fetchDailyUsage();
   }, [fetchDailyUsage]);
 
+  useEffect(() => {
+    const onQuotaRefresh = () => {
+      ['7', '14', '30'].forEach((d) => {
+        try { sessionStorage.removeItem(`winfix_daily_quota_${d}`); } catch (_) {}
+      });
+      void fetchDailyUsage(true);
+    };
+    window.addEventListener('winfix:quota-refresh', onQuotaRefresh);
+    return () => window.removeEventListener('winfix:quota-refresh', onQuotaRefresh);
+  }, [fetchDailyUsage]);
+
   const filteredRecords = useMemo(() => {
     const days = parseInt(timeRange, 10);
     return records.slice(-days);
@@ -229,32 +255,39 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
   const todayRecord = useMemo(() => {
     if (filteredRecords.length === 0) {
       return {
-        jamstackReads: 19420,
-        indexedDbQueries: 48500,
-        serverDbReads: 1200,
-        serverDbWrites: 240,
-        gitopsSyncs: gitopsSchedule.expectedDailySyncs,
-        geminiRequests: 325,
-        geminiQuotaPercent: 21.7,
+        jamstackReads: 0,
+        indexedDbQueries: 0,
+        serverDbReads: 0,
+        serverDbWrites: 0,
+        gitopsSyncs: 0,
+        geminiRequests: 0,
+        keylessAiRequests: 0,
+        totalAiRequests: 0,
+        geminiQuotaPercent: 0,
         readQuotaPercent: 0,
         writeQuotaPercent: 0,
         status: 'safe' as const
       };
     }
     const last = filteredRecords[filteredRecords.length - 1];
+    const geminiRequests = Number(last.geminiRequests ?? 0);
+    const keylessAiRequests = Number(last.keylessAiRequests ?? 0);
+    const totalAiRequests = Number(last.totalAiRequests ?? (geminiRequests + keylessAiRequests));
     return {
-      jamstackReads: Number(last.jamstackReads ?? 19420),
-      indexedDbQueries: Number(last.indexedDbQueries ?? 48500),
+      jamstackReads: Number(last.jamstackReads ?? 0),
+      indexedDbQueries: Number(last.indexedDbQueries ?? 0),
       serverDbReads: Number(last.serverDbReads ?? 0),
       serverDbWrites: Number(last.serverDbWrites ?? 0),
-      gitopsSyncs: Number(last.gitopsSyncs ?? gitopsSchedule.expectedDailySyncs),
-      geminiRequests: Number(last.geminiRequests ?? 325),
-      geminiQuotaPercent: Number(last.geminiQuotaPercent ?? 21.7),
+      gitopsSyncs: Number(last.gitopsSyncs ?? 0),
+      geminiRequests,
+      keylessAiRequests,
+      totalAiRequests,
+      geminiQuotaPercent: Number(last.geminiQuotaPercent ?? 0),
       readQuotaPercent: 0,
       writeQuotaPercent: 0,
       status: last.status || 'safe'
     };
-  }, [filteredRecords, gitopsSchedule.expectedDailySyncs]);
+  }, [filteredRecords]);
 
   const isApproachingQuota = useMemo(() => {
     return (todayRecord.geminiQuotaPercent || 0) >= 70;
@@ -358,8 +391,8 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
                 <PieChart>
                   <Pie
                     data={[
-                      { name: 'Cached', value: todayRecord.indexedDbQueries || 48500 },
-                      { name: 'Remote', value: (todayRecord.serverDbReads || 0) + (todayRecord.geminiRequests || 0) || 1500 }
+                      { name: 'Local/DB', value: Math.max(1, (todayRecord.indexedDbQueries || 0) + (todayRecord.serverDbReads || 0)) },
+                      { name: 'External AI', value: todayRecord.totalAiRequests || todayRecord.geminiRequests || 0 }
                     ]}
                     cx="50%"
                     cy="50%"
@@ -381,33 +414,26 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
             <div className="flex-1 grid grid-cols-2 gap-4 w-full">
               <div className="space-y-1">
                 <p className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-tight">
-                  {language === 'en' ? 'Local Cache Hits' : '로컬 캐시 처리 (저비용)'}
+                  {language === 'en' ? 'Local/Server DB Ops' : '로컬 · 파일 DB 처리 (무과금)'}
                 </p>
                 <div className="text-lg font-black text-slate-900 dark:text-slate-100 font-mono">
                   {(() => {
-                    const idb = todayRecord.indexedDbQueries ?? 48500;
-                    const reads = todayRecord.serverDbReads ?? 1200;
-                    const ai = todayRecord.geminiRequests ?? 300;
-                    const total = idb + reads + ai;
-                    return total > 0 ? Math.round((idb / total) * 100) : 100;
+                    const localOps = (todayRecord.indexedDbQueries || 0) + (todayRecord.serverDbReads || 0) + (todayRecord.serverDbWrites || 0);
+                    const ai = todayRecord.totalAiRequests || todayRecord.geminiRequests || 0;
+                    const total = localOps + ai;
+                    return total > 0 ? Math.round((localOps / total) * 100) : 100;
                   })()}%
                 </div>
-                <p className="text-[9px] text-slate-500">Served by IndexedDB</p>
+                <p className="text-[9px] text-slate-500">Served by File DB & IndexedDB</p>
               </div>
               <div className="space-y-1">
                 <p className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-tight">
-                  {language === 'en' ? 'AI Calls' : 'AI 진단 호출'}
+                  {language === 'en' ? 'External AI Calls' : '외부 AI 호출 (Gemini+키리스)'}
                 </p>
                 <div className="text-lg font-black text-slate-900 dark:text-slate-100 font-mono">
-                  {(() => {
-                    const idb = todayRecord.indexedDbQueries ?? 48500;
-                    const reads = todayRecord.serverDbReads ?? 1200;
-                    const ai = todayRecord.geminiRequests ?? 300;
-                    const total = idb + reads + ai;
-                    return total > 0 ? 100 - Math.round((idb / total) * 100) : 0;
-                  })()}%
+                  {(todayRecord.totalAiRequests || todayRecord.geminiRequests || 0).toLocaleString()}건
                 </div>
-                <p className="text-[9px] text-slate-500">Gemini AI Engine</p>
+                <p className="text-[9px] text-slate-500">Gemini {todayRecord.geminiRequests} · Keyless {todayRecord.keylessAiRequests || 0}</p>
               </div>
               <div className="col-span-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -529,13 +555,13 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
           </div>
         </div>
 
-        {/* Metric 3: Gemini AI API Requests */}
+        {/* Metric 3: Gemini & Keyless AI API Requests */}
         <div className="p-4 rounded-xl border border-indigo-200 dark:border-indigo-800/60 bg-indigo-50/30 dark:bg-indigo-950/20 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
               <span className="font-semibold flex items-center gap-1.5 text-indigo-800 dark:text-indigo-300">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                Gemini AI API (RPD)
+                AI Engine Calls (Gemini / Keyless)
               </span>
               <span className="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
                 {todayRecord?.geminiQuotaPercent ?? 0}%
@@ -543,9 +569,11 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
             </div>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-xl font-mono font-black text-slate-900 dark:text-slate-100">
-                {(todayRecord?.geminiRequests ?? 0).toLocaleString()}
+                {(todayRecord?.totalAiRequests ?? ((todayRecord?.geminiRequests ?? 0) + (todayRecord?.keylessAiRequests ?? 0))).toLocaleString()}
               </span>
-              <span className="text-xs text-slate-400 font-mono">/ 1,500</span>
+              <span className="text-xs text-slate-400 font-mono">
+                ({todayRecord?.geminiRequests ?? 0} Gemini · {todayRecord?.keylessAiRequests ?? 0} Keyless)
+              </span>
             </div>
           </div>
           <div className="mt-3">
@@ -562,7 +590,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
               />
             </div>
             <p className="text-[10px] text-slate-400 mt-1.5">
-              {(GEMINI_REQUESTS_QUOTA - (todayRecord?.geminiRequests ?? 0)).toLocaleString()} {language === 'en' ? 'requests remaining today' : '회 오늘 잔여'}
+              {(GEMINI_REQUESTS_QUOTA - (todayRecord?.geminiRequests ?? 0)).toLocaleString()} {language === 'en' ? 'Gemini requests remaining today' : '회 Gemini 무료 한도 잔여'}
             </p>
           </div>
         </div>
@@ -584,9 +612,9 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
               </span>
             </div>
             <div className="flex items-center gap-2 mt-1.5">
-              <span className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1">
-                <CheckCircle2 className="w-4 h-4 text-purple-500" />
-                {(todayRecord?.gitopsSyncs ?? gitopsSchedule.expectedDailySyncs)} Sync Runs / Day
+              <span className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1 font-mono">
+                <CheckCircle2 className="w-4 h-4 text-purple-500 shrink-0" />
+                {todayRecord?.gitopsSyncs ?? 0} / {gitopsSchedule.expectedDailySyncs} Syncs Today
               </span>
             </div>
           </div>

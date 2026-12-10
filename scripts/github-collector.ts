@@ -565,9 +565,18 @@ JSON Schema:
     let parsedItems: any[] = [];
     try {
       const parsed = parseAiJson(aiResult.text);
-      parsedItems = Array.isArray(parsed)
-        ? parsed
-        : (parsed && Array.isArray((parsed as any).issues) ? (parsed as any).issues : [parsed]);
+      if (Array.isArray(parsed)) {
+        parsedItems = parsed;
+      } else if (parsed && typeof parsed === 'object') {
+        const wrapperKeys = ['issues', 'data', 'items', 'guides', 'results', 'solutions', 'errors', 'entries', 'troubleshootingGuides', 'records'];
+        const matchedKey = wrapperKeys.find((k) => Array.isArray((parsed as any)[k]));
+        if (matchedKey) {
+          parsedItems = (parsed as any)[matchedKey];
+        } else {
+          const firstArrayVal = Object.values(parsed).find((v) => Array.isArray(v));
+          parsedItems = Array.isArray(firstArrayVal) ? firstArrayVal : [parsed];
+        }
+      }
     } catch (parseErr: any) {
       console.warn(`⚠️ Failed to parse JSON from AI response (attempt #${attemptIdx + 1}):`, parseErr.message);
       console.log('Raw output preview:', aiResult.text.trim().substring(0, 300));
@@ -590,8 +599,8 @@ JSON Schema:
     for (const raw of parsedItems) {
       if (newIssues.length >= batchSize) break;
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
-      const code = asCleanString((raw as any).code);
-      const title = asCleanString((raw as any).title);
+      const code = asCleanString((raw as any).code || (raw as any).errorCode || (raw as any).error_code);
+      const title = asCleanString((raw as any).title || (raw as any).title_en || (raw as any).issueTitle || (raw as any).name);
 
       if (!title) continue;
 
@@ -615,10 +624,10 @@ JSON Schema:
       const issueId = `gh-${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now().toString(36)}-${newIssues.length + 1}`;
       const resolvedCategory = asCleanString((raw as any).category) || attemptCategory;
       const resolvedTitleEn = asCleanString((raw as any).title_en) || title;
-      const resolvedSymptoms = asCleanString((raw as any).symptoms) || title;
+      const resolvedSymptoms = asCleanString((raw as any).symptoms || (raw as any).symptoms_en || (raw as any).description || (raw as any).summary) || title;
       const resolvedSymptomsEn = asCleanString((raw as any).symptoms_en) || resolvedSymptoms;
       const resolvedScript = asCleanString((raw as any).script);
-      const resolvedSteps = asCleanStringArray((raw as any).manualSteps);
+      const resolvedSteps = asCleanStringArray((raw as any).manualSteps || (raw as any).steps || (raw as any).resolutionSteps);
       const resolvedStepsEn = asCleanStringArray((raw as any).manualSteps_en);
       const resolvedUrls = filterSafeHttpUrls((raw as any).sourceUrls);
       const resolvedVersions = asCleanStringArray((raw as any).windowsVersions);

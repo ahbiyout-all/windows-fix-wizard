@@ -168,7 +168,8 @@
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00",
-    "updatedAt": "2026-12-10T17:42:07.374+09:00"
+    "updatedAt": "2026-12-10T17:42:07.374+09:00",
+    "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green"
   },
   {
     "id": "seed-store-failed",
@@ -211,7 +212,8 @@
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00",
-    "updatedAt": "2026-12-10T17:42:07.374+09:00"
+    "updatedAt": "2026-12-10T17:42:07.374+09:00",
+    "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green"
   },
   {
     "id": "seed-defender-failed",
@@ -552,7 +554,8 @@
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00",
-    "updatedAt": "2026-12-10T17:42:07.374+09:00"
+    "updatedAt": "2026-12-10T17:42:07.374+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-network-0x800704cf",
@@ -884,7 +887,8 @@
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-10T17:43:29.974+09:00",
-    "updatedAt": "2026-12-10T17:43:29.974+09:00"
+    "updatedAt": "2026-12-10T17:43:29.974+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-storage-0x80070570",
@@ -8741,40 +8745,6 @@
     "verificationStatus": "verified"
   },
   {
-    "category": "파일 시스템/저장소",
-    "code": "0x80070020",
-    "title": "파일 사용 중 오류 0x80070020으로 디스크 검사 또는 파일 작업이 차단됨",
-    "title_en": "File-in-use error 0x80070020 blocks disk checks or file operations",
-    "symptoms": "파일이나 볼륨이 다른 프로세스에서 사용 중이라는 메시지와 함께 복사, 이동, 백업 또는 디스크 검사 작업이 실패할 수 있습니다. 오류는 공유 위반(Sharing violation)을 나타내며, 재부팅 후에도 특정 파일에서 반복되면 해당 파일을 점유한 앱이나 서비스가 원인일 수 있습니다.",
-    "symptoms_en": "Copy, move, backup, or disk-check operations may fail with a message that a file or volume is in use by another process. The code indicates a sharing violation; if it recurs for a particular file after reboot, an application or service may be holding it open.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Checking the system volume without making repairs...'\nchkdsk.exe $env:SystemDrive /scan\nWrite-Output 'This scan does not request offline repairs. Review the output before taking further action.'",
-    "manualSteps": [
-      "오류가 난 작업과 정확한 파일 또는 드라이브 문자를 기록하고, 해당 파일을 열어 둔 앱을 정상적으로 저장한 뒤 닫습니다.",
-      "작업 관리자에서 관련 앱이 남아 있는지 확인합니다. 원인을 모르면 프로세스를 강제 종료하지 말고 PC를 재시작한 뒤 다시 시도합니다.",
-      "관리자 권한 터미널에서 `chkdsk C: /scan`을 실행합니다. C: 대신 문제가 있는 볼륨 문자를 사용하며, 이 명령은 온라인 검사를 수행합니다.",
-      "오류가 계속되면 Microsoft 안내에 따라 파일을 점유한 프로세스를 식별하고, 필요할 때만 해당 앱의 작업을 종료하거나 앱을 업데이트합니다."
-    ],
-    "manualSteps_en": [
-      "Record the failed operation and the exact file or drive letter. Save and close applications that may have the file open.",
-      "Check Task Manager for related applications. If the owner is unclear, do not force-terminate processes; restart the PC and retry.",
-      "In an administrator terminal, run `chkdsk C: /scan`, substituting the affected volume letter for C:. This performs an online scan.",
-      "If the error persists, use Microsoft's guidance to identify the process holding the file, and close its task or update the application only when appropriate."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-error-0x80070020",
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
-    ],
-    "isLatest": true,
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "source": "Autonomous Cadence Collector (watchdog-catchup)",
-    "createdAt": "2026-12-10T17:48:23.374+09:00",
-    "verificationStatus": "verified",
-    "id": "ai-cron-1796892504474-0"
-  },
-  {
     "id": "gh-0xc00d36fa-mxf1kn8z-1",
     "category": "오디오/사운드",
     "code": "0xC00D36FA",
@@ -9866,5 +9836,39 @@
     "updatedAt": "2026-12-09T21:11:07.324Z",
     "verifiedAt": "2026-12-09T21:11:07.324Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070020",
+    "title": "파일 사용 중 오류 0x80070020으로 디스크 검사 또는 파일 작업이 차단됨",
+    "title_en": "File-in-use error 0x80070020 blocks disk checks or file operations",
+    "symptoms": "파일이나 볼륨이 다른 프로세스에서 사용 중이라는 메시지와 함께 복사, 이동, 백업 또는 디스크 검사 작업이 실패할 수 있습니다. 오류는 공유 위반(Sharing violation)을 나타내며, 재부팅 후에도 특정 파일에서 반복되면 해당 파일을 점유한 앱이나 서비스가 원인일 수 있습니다.",
+    "symptoms_en": "Copy, move, backup, or disk-check operations may fail with a message that a file or volume is in use by another process. The code indicates a sharing violation; if it recurs for a particular file after reboot, an application or service may be holding it open.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Checking the system volume without making repairs...'\nchkdsk.exe $env:SystemDrive /scan\nWrite-Output 'This scan does not request offline repairs. Review the output before taking further action.'",
+    "manualSteps": [
+      "오류가 난 작업과 정확한 파일 또는 드라이브 문자를 기록하고, 해당 파일을 열어 둔 앱을 정상적으로 저장한 뒤 닫습니다.",
+      "작업 관리자에서 관련 앱이 남아 있는지 확인합니다. 원인을 모르면 프로세스를 강제 종료하지 말고 PC를 재시작한 뒤 다시 시도합니다.",
+      "관리자 권한 터미널에서 `chkdsk C: /scan`을 실행합니다. C: 대신 문제가 있는 볼륨 문자를 사용하며, 이 명령은 온라인 검사를 수행합니다.",
+      "오류가 계속되면 Microsoft 안내에 따라 파일을 점유한 프로세스를 식별하고, 필요할 때만 해당 앱의 작업을 종료하거나 앱을 업데이트합니다."
+    ],
+    "manualSteps_en": [
+      "Record the failed operation and the exact file or drive letter. Save and close applications that may have the file open.",
+      "Check Task Manager for related applications. If the owner is unclear, do not force-terminate processes; restart the PC and retry.",
+      "In an administrator terminal, run `chkdsk C: /scan`, substituting the affected volume letter for C:. This performs an online scan.",
+      "If the error persists, use Microsoft's guidance to identify the process holding the file, and close its task or update the application only when appropriate."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-error-0x80070020",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-10T17:48:23.374+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796892504474-0"
   }
 ]

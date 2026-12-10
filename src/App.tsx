@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.5";
+const APP_VERSION = "3.123.9";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1537,6 +1537,10 @@ export default function App() {
       };
     };
     readiness: Record<ResilienceProviderId, { configured: boolean; envHint: string; keyless?: boolean }>;
+    effectivePrimaryProvider?: string | null;
+    effectivePrimaryModel?: string | null;
+    fallbackOverridden?: boolean;
+    geminiConfigured?: boolean;
     strategyCatalog: ResilienceStrategyItem[];
   }
 
@@ -1853,6 +1857,14 @@ export default function App() {
     });
   }, []);
 
+  const [serverTodayQuota, setServerTodayQuota] = useState<{
+    serverDbReads: number;
+    serverDbWrites: number;
+    geminiRequests: number;
+    keylessAiRequests: number;
+    totalAiRequests: number;
+  } | null>(null);
+
   useEffect(() => {
     // Clear old quota tracking
     const today = getKSTISOString().split('T')[0];
@@ -1862,6 +1874,20 @@ export default function App() {
         localStorage.removeItem(key);
       }
     }
+    const onQuotaUpdate = (ev: Event) => {
+      const detail = (ev as CustomEvent)?.detail;
+      if (detail && typeof detail === 'object') {
+        setServerTodayQuota({
+          serverDbReads: Number(detail.serverDbReads || 0),
+          serverDbWrites: Number(detail.serverDbWrites || 0),
+          geminiRequests: Number(detail.geminiRequests || 0),
+          keylessAiRequests: Number(detail.keylessAiRequests || 0),
+          totalAiRequests: Number(detail.totalAiRequests ?? ((detail.geminiRequests || 0) + (detail.keylessAiRequests || 0)))
+        });
+      }
+    };
+    window.addEventListener('winfix:quota-updated', onQuotaUpdate);
+    return () => window.removeEventListener('winfix:quota-updated', onQuotaUpdate);
   }, []);
   
   const [expandedIssue, setExpandedIssue] = useState<string | null>(null);
@@ -3961,6 +3987,10 @@ export default function App() {
         setResilienceStatus({
           registry: data.registry,
           readiness: data.readiness,
+          effectivePrimaryProvider: data.effectivePrimaryProvider ?? null,
+          effectivePrimaryModel: data.effectivePrimaryModel ?? null,
+          fallbackOverridden: Boolean(data.fallbackOverridden),
+          geminiConfigured: Boolean(data.geminiConfigured),
           strategyCatalog: Array.isArray(data.strategyCatalog) ? data.strategyCatalog : []
         });
       }
@@ -3993,8 +4023,13 @@ export default function App() {
       setResilienceStatus((prev) => ({
         registry: data.registry,
         readiness: data.readiness || prev?.readiness || ({} as any),
+        effectivePrimaryProvider: data.effectivePrimaryProvider ?? prev?.effectivePrimaryProvider ?? null,
+        effectivePrimaryModel: data.effectivePrimaryModel ?? prev?.effectivePrimaryModel ?? null,
+        fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev?.fallbackOverridden,
+        geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev?.geminiConfigured,
         strategyCatalog: prev?.strategyCatalog || []
       }));
+      window.dispatchEvent(new CustomEvent('winfix:quota-refresh'));
       setResilienceNotice({
         type: 'success',
         message: `실시간 모델 탐색 완료: 카탈로그 후보 ${data.catalogCandidatesFound || 0} · 웹검색 ${data.webSearchCandidatesFound || 0} · 신규 무키 활성 ${data.autoActivatedCount || 0} · 보안차단 ${data.securityRejectedCount || 0} · Gemini ${data.geminiDiscoveredCount || 0} · OVH ${data.ovhDiscoveredCount || 0} · Pollinations ${data.pollinationsDiscoveredCount || 0}`
@@ -4028,8 +4063,13 @@ export default function App() {
       setResilienceStatus((prev) => ({
         registry: data.registry,
         readiness: data.readiness || prev?.readiness || ({} as any),
+        effectivePrimaryProvider: data.effectivePrimaryProvider ?? prev?.effectivePrimaryProvider ?? null,
+        effectivePrimaryModel: data.effectivePrimaryModel ?? prev?.effectivePrimaryModel ?? null,
+        fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev?.fallbackOverridden,
+        geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev?.geminiConfigured,
         strategyCatalog: prev?.strategyCatalog || []
       }));
+      window.dispatchEvent(new CustomEvent('winfix:quota-refresh'));
       const rot = data.rotation;
       const disc = data.discovery;
       setResilienceNotice({
@@ -4062,7 +4102,11 @@ export default function App() {
       setResilienceStatus((prev) => (prev ? {
         ...prev,
         registry: data.registry,
-        readiness: data.readiness || prev.readiness
+        readiness: data.readiness || prev.readiness,
+        effectivePrimaryProvider: data.effectivePrimaryProvider ?? prev.effectivePrimaryProvider ?? null,
+        effectivePrimaryModel: data.effectivePrimaryModel ?? prev.effectivePrimaryModel ?? null,
+        fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev.fallbackOverridden,
+        geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev.geminiConfigured
       } : prev));
       setResilienceNotice({
         type: 'success',
@@ -4159,7 +4203,11 @@ export default function App() {
       setResilienceStatus((prev) => (prev ? {
         ...prev,
         registry: data.registry,
-        readiness: data.readiness || prev.readiness
+        readiness: data.readiness || prev.readiness,
+        effectivePrimaryProvider: data.effectivePrimaryProvider ?? prev.effectivePrimaryProvider ?? null,
+        effectivePrimaryModel: data.effectivePrimaryModel ?? prev.effectivePrimaryModel ?? null,
+        fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev.fallbackOverridden,
+        geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev.geminiConfigured
       } : prev));
       setResilienceNotice({
         type: 'success',
@@ -15535,19 +15583,19 @@ export default function App() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-4">
-                    {/* Jamstack & Gemini Stat Indicators */}
+                    {/* Synchronized Server DB & AI Call Indicators */}
                     <div className="flex items-center gap-3 bg-white dark:bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-2xs">
                       <div className="text-left sm:text-right">
-                        <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">{language === 'en' ? 'Jamstack Feed' : '정적 피드 (Jamstack)'}</p>
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">{language === 'en' ? 'Local/Server DB Ops' : '서버 DB · 로컬 피드'}</p>
                         <p className="text-xs sm:text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
-                          {quotaUsage.reads.toLocaleString()} <span className="text-[10px] font-normal text-emerald-500 font-sans">무제한 (CDN)</span>
+                          {(serverTodayQuota ? (serverTodayQuota.serverDbReads + serverTodayQuota.serverDbWrites + quotaUsage.reads) : quotaUsage.reads).toLocaleString()} <span className="text-[10px] font-normal text-emerald-500 font-sans">무제한 (로컬)</span>
                         </p>
                       </div>
                       <div className="w-[1px] h-6 bg-slate-200 dark:bg-slate-700" />
                       <div className="text-left sm:text-right">
-                        <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">{language === 'en' ? 'Gemini AI' : 'Gemini AI 호출'}</p>
+                        <p className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">{language === 'en' ? 'AI Calls (Today)' : 'AI 호출 (Gemini·키리스)'}</p>
                         <p className="text-xs sm:text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">
-                          {quotaUsage.writes.toLocaleString()} <span className="text-[10px] font-normal text-slate-400">/ 1.5k</span>
+                          {(serverTodayQuota ? serverTodayQuota.totalAiRequests : quotaUsage.writes).toLocaleString()} <span className="text-[10px] font-normal text-slate-400">({serverTodayQuota?.geminiRequests ?? 0}G / 1.5k)</span>
                         </p>
                       </div>
                     </div>
@@ -17667,8 +17715,17 @@ export default function App() {
                 {/* 4 KPI Summary Tiles */}
                 {(() => {
                   const reg = resilienceStatus?.registry;
-                  const activePrimary = reg?.activePrimaryModel || reg?.geminiModels.find((m) => m.enabled)?.id || 'gemini-4-hydrogen';
-                  const activeProvider = reg?.activePrimaryProvider || reg?.providerOrder?.[0] || 'gemini';
+                  const activePrimary =
+                    resilienceStatus?.effectivePrimaryModel ||
+                    reg?.activePrimaryModel ||
+                    reg?.geminiModels.find((m) => m.enabled)?.id ||
+                    'pollinations:openai-fast';
+                  const activeProvider =
+                    resilienceStatus?.effectivePrimaryProvider ||
+                    reg?.activePrimaryProvider ||
+                    reg?.providerOrder?.[0] ||
+                    'pollinations';
+                  const isFallbackOverridden = Boolean(resilienceStatus?.fallbackOverridden);
                   const openBreakerCount = reg ? Object.keys(reg.circuitBreakers || {}).length : 0;
                   const configuredCount = resilienceStatus?.readiness
                     ? Object.values(resilienceStatus.readiness).filter((r: any) => Boolean(r?.configured)).length
@@ -17681,18 +17738,25 @@ export default function App() {
                   return (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          {language === 'en' ? 'Active Primary Model' : '현재 대표 AI 모델'}
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
+                          <span>{language === 'en' ? 'Active Primary Model' : '현재 활성 AI 모델'}</span>
+                          {isFallbackOverridden && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[9px] font-bold">
+                              키리스 자동전환
+                            </span>
+                          )}
                         </div>
                         <div className="mt-1.5 font-mono text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
                           {activeProvider} · {activePrimary}
                         </div>
                         <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                          {reg?.routingPolicy === 'keyless-auto'
-                            ? '정책: 무키 자동교체 우선 (Keyless-Auto)'
-                            : reg?.routingPolicy === 'gemini-first'
-                              ? '정책: Gemini 우선 폴백'
-                              : '정책: 할당량 지능 분산 (Quota-Split)'}
+                          {isFallbackOverridden
+                            ? 'Gemini 키 미설정/만료 → 활성 키리스 실사용 중'
+                            : reg?.routingPolicy === 'keyless-auto'
+                              ? '정책: 무키 자동교체 우선 (Keyless-Auto)'
+                              : reg?.routingPolicy === 'gemini-first'
+                                ? '정책: Gemini 우선 폴백'
+                                : '정책: 할당량 지능 분산 (Quota-Split)'}
                         </div>
                       </div>
 

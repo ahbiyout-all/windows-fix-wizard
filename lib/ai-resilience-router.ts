@@ -251,7 +251,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.123.5',
+  version: '3.123.9',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -853,7 +853,7 @@ export function loadAiModelRegistry(): AiModelRegistry {
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.123.5',
+        version: '3.123.9',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -1271,7 +1271,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
       try {
         const resp = await fetch(spec.modelsUrl, {
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
         });
         if (resp.url && !isSafePublicHttpsUrl(resp.url)) {
           securityRejectedCount++;
@@ -1305,7 +1305,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         try {
           const resp = await fetch(feed.url, {
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -1610,6 +1610,7 @@ export async function discoverLiveModels(options?: {
   autoActivatedCount: number;
   securityRejectedCount: number;
   invalidGeminiKeys: string[];
+  geminiWorking: boolean;
   errors: string[];
 }> {
   const registry = loadAiModelRegistry();
@@ -1736,7 +1737,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -1760,7 +1761,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -1791,7 +1792,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -1851,7 +1852,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -1875,7 +1876,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -1899,7 +1900,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -1927,7 +1928,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9'
           }
         });
         if (cohereResp.ok) {
@@ -1975,7 +1976,7 @@ export async function discoverLiveModels(options?: {
     try {
       const mResp = await fetch(candidateModelsUrl, {
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.5' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.9' }
       });
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
       if (mResp.ok) {
@@ -2036,6 +2037,7 @@ export async function discoverLiveModels(options?: {
     autoActivatedCount,
     securityRejectedCount,
     invalidGeminiKeys: Array.from(invalidGeminiKeySet),
+    geminiWorking: Boolean(workingGeminiKey),
     errors
   };
 }
@@ -2628,7 +2630,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.5'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.9'
             },
             body: JSON.stringify({
               model,
@@ -2703,7 +2705,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.5'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.9'
             },
             body: JSON.stringify({
               model,
@@ -2939,7 +2941,7 @@ async function callSingleCustomKeylessEndpoint(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.5'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.9'
       },
       body: JSON.stringify({
         model,
@@ -3148,7 +3150,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.123.5'
+        'User-Agent': 'WindowsFixWizard-Probe/3.123.9'
       },
       body: JSON.stringify({
         model,
@@ -3344,11 +3346,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.5' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.9' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.5' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.9' },
           extraBody: { private: true }
         }
       };
@@ -3436,19 +3438,26 @@ export async function probeExternalProvider(params: {
           retrySec = Math.max(1, Math.round((parsedMs - Date.now()) / 1000));
         }
       }
+      const maxCooldownSec =
+        isKeyless && provider === 'ovh' ? 6 * 3600 : isKeyless && provider === 'pollinations' ? 3600 : 86400;
+      const rawValidSec = Number.isFinite(retrySec) && retrySec > 0 ? retrySec : 0;
+      const effectiveCooldownSec = rawValidSec > 0 ? Math.min(rawValidSec, maxCooldownSec) : 0;
       const humanWait = (() => {
-        if (!Number.isFinite(retrySec) || retrySec <= 0) return '';
-        if (retrySec >= 86400) return `약 ${Math.round(retrySec / 86400)}일 후 재시도`;
-        if (retrySec >= 3600) return `약 ${Math.round(retrySec / 3600)}시간 후 재시도`;
-        if (retrySec >= 60) return `약 ${Math.round(retrySec / 60)}분 후 재시도`;
-        return `${retrySec}초 후 재시도`;
+        if (effectiveCooldownSec <= 0) return '';
+        if (rawValidSec > maxCooldownSec) {
+          return `최대 ${Math.round(maxCooldownSec / 3600)}시간 우회 대기`;
+        }
+        if (effectiveCooldownSec >= 86400) return `약 ${Math.round(effectiveCooldownSec / 86400)}일 후 재시도`;
+        if (effectiveCooldownSec >= 3600) return `약 ${Math.round(effectiveCooldownSec / 3600)}시간 후 재시도`;
+        if (effectiveCooldownSec >= 60) return `약 ${Math.round(effectiveCooldownSec / 60)}분 후 재시도`;
+        return `${effectiveCooldownSec}초 후 재시도`;
       })();
       if (isKeyless && provider === 'ovh') {
-        const cooldownMs = Math.min(Math.max((Number.isFinite(retrySec) && retrySec > 0 ? retrySec : 120) * 1000, 60 * 1000), 6 * 3600 * 1000);
+        const cooldownMs = Math.min(Math.max((rawValidSec > 0 ? rawValidSec : 120) * 1000, 60 * 1000), 6 * 3600 * 1000);
         ovhCooldownUntil = Date.now() + cooldownMs;
         ovhCooldownMessage = `OVHcloud 익명 IP 한도 초과 (${humanWait || '일시 대기'})`;
       } else if (isKeyless && provider === 'pollinations') {
-        const cooldownMs = Math.min(Math.max((Number.isFinite(retrySec) && retrySec > 0 ? retrySec : 60) * 1000, 30 * 1000), 3600 * 1000);
+        const cooldownMs = Math.min(Math.max((rawValidSec > 0 ? rawValidSec : 60) * 1000, 30 * 1000), 3600 * 1000);
         pollinationsCooldownUntil = Date.now() + cooldownMs;
         pollinationsCooldownMessage = `Pollinations 공용 IP 한도 초과 (${humanWait || '일시 대기'})`;
       }
@@ -3666,6 +3675,7 @@ function updateBenchmarkRecord(
 export async function benchmarkAndRotateModels(options?: {
   trigger?: ModelRotationHistoryEntry['trigger'];
   registry?: AiModelRegistry;
+  geminiUsable?: boolean;
 }): Promise<{
   registry: AiModelRegistry;
   benchmarkedCount: number;
@@ -3927,6 +3937,12 @@ export async function benchmarkAndRotateModels(options?: {
 
   let nextPrimaryProvider: string = registry.routingPolicy === 'keyless-auto' ? topKeylessProvider : (registry.providerOrder[0] || 'gemini');
   let nextPrimaryModel: string | null = null;
+  if (nextPrimaryProvider === 'gemini' && (options?.geminiUsable === false || !readiness?.gemini?.configured)) {
+    const healthyKeyedFallback = (registry.providerOrder || []).find(
+      (pid) => pid !== 'gemini' && Boolean(readiness?.[pid]?.configured)
+    );
+    nextPrimaryProvider = healthyKeyedFallback || topKeylessProvider;
+  }
   if (nextPrimaryProvider === 'gemini') {
     nextPrimaryModel = getHealthyGeminiCandidates('auto', registry)[0] || 'gemini-4-hydrogen';
   } else if (nextPrimaryProvider.startsWith('custom:')) {
@@ -4024,10 +4040,20 @@ export async function discoverAndRotateModels(options?: {
 
   const rotation = await benchmarkAndRotateModels({
     trigger: options?.trigger || 'schedule-6h',
-    registry
+    registry,
+    geminiUsable: discovery.geminiWorking
   });
 
   return { discovery, rotation };
+}
+
+type AiUsageListener = (info: { provider: string; modelUsed: string; wasFailover: boolean }) => void;
+const aiUsageListeners: AiUsageListener[] = [];
+
+export function registerAiUsageListener(listener: AiUsageListener): void {
+  if (typeof listener === 'function' && !aiUsageListeners.includes(listener)) {
+    aiUsageListeners.push(listener);
+  }
 }
 
 export function recordRegistryUsage(provider: ProviderId | 'custom' | string, modelUsed: string, wasFailover = false): void {
@@ -4052,5 +4078,10 @@ export function recordRegistryUsage(provider: ProviderId | 'custom' | string, mo
     registry.telemetry.lastModelUsed = modelUsed;
     registry.telemetry.lastUpdatedAt = new Date().toISOString();
     saveAiModelRegistry(registry);
+    for (const listener of aiUsageListeners) {
+      try {
+        listener({ provider: normalizedProvider, modelUsed, wasFailover });
+      } catch (_) {}
+    }
   } catch (_) {}
 }

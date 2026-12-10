@@ -34,6 +34,7 @@ import {
   buildExternalFallbackPrompt,
   stripMarkdownJsonFences,
   recordRegistryUsage,
+  registerAiUsageListener,
   getProviderServerReadiness,
   isProhibitedGeminiModel,
   normalizeProviderOrder,
@@ -253,7 +254,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.5';
+  return '3.123.9';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -623,8 +624,14 @@ async function ensureIssuesSeeded(): Promise<any[]> {
   return issuesSeedPromise;
 }
 
+let pendingServerDbReads = 0;
+let pendingServerDbWrites = 0;
+
 function readLocalCollection(collection: string): any[] {
   const filePath = getJsonFilePath(collection);
+  if (collection !== 'quota_usage_stats') {
+    pendingServerDbReads++;
+  }
   if (!fs.existsSync(filePath)) {
     if (collection === 'issues') {
       void ensureIssuesSeeded();
@@ -689,6 +696,9 @@ function writeLocalCollection(collection: string, data: any[]) {
   const filePath = getJsonFilePath(collection);
   try {
     writeJsonFileAtomic(filePath, data);
+    if (collection !== 'quota_usage_stats') {
+      pendingServerDbWrites++;
+    }
     if (collection === 'issues' && Array.isArray(data)) {
       syncKnownIssuesTsIfEnabled(data);
     }
@@ -864,16 +874,45 @@ function generateInitialQuotaRecords(days: number = 30): any[] {
   return list;
 }
 
-function ensureDailyQuotaStatsUpToToday(expectedDailySyncsOverride?: number): any[] {
-  const expectedDailySyncs = typeof expectedDailySyncsOverride === 'number'
-    ? expectedDailySyncsOverride
-    : getConfiguredDailyGitopsSyncs();
+function createEmptyDailyQuotaRecord(dateStr: string): any {
+  const [, mm, dd] = dateStr.split('-');
+  return {
+    date: dateStr,
+    dayLabel: `${mm}/${dd}`,
+    jamstackReads: 0,
+    indexedDbQueries: 0,
+    gitopsSyncs: 0,
+    serverDbReads: 0,
+    serverDbWrites: 0,
+    geminiRequests: 0,
+    keylessAiRequests: 0,
+    totalAiRequests: 0,
+    geminiTokens: 0,
+    geminiRequestsQuota: 1500,
+    readQuotaPercent: 0,
+    writeQuotaPercent: 0,
+    geminiQuotaPercent: 0,
+    status: 'safe'
+  };
+}
+
+function isSyntheticStaticQuotaStub(rec: any): boolean {
+  if (!rec || typeof rec !== 'object') return false;
+  return (
+    Number(rec.jamstackReads) === 19420 &&
+    Number(rec.indexedDbQueries) === 48500 &&
+    Number(rec.serverDbReads) === 19420 &&
+    Number(rec.serverDbWrites) === 48500
+  );
+}
+
+function ensureDailyQuotaStatsUpToToday(_expectedDailySyncsOverride?: number): any[] {
   const todayKey = getKSTISOString().split('T')[0];
 
   let list = readLocalCollection('quota_usage_stats');
   let modified = false;
   if (!Array.isArray(list) || list.length === 0) {
-    list = generateInitialQuotaRecords(30);
+    list = [createEmptyDailyQuotaRecord(todayKey)];
     modified = true;
   }
 
@@ -886,11 +925,11 @@ function ensureDailyQuotaStatsUpToToday(expectedDailySyncsOverride?: number): an
   }
   let normalized = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
   if (normalized.length === 0) {
-    normalized = generateInitialQuotaRecords(30);
+    normalized = [createEmptyDailyQuotaRecord(todayKey)];
     modified = true;
   }
 
-  // Backfill any missing dates between last recorded date and today (KST)
+  // Backfill any missing dates between last recorded date and today (KST) with honest zero-baselines
   const lastDateStr = normalized[normalized.length - 1].date;
   if (lastDateStr < todayKey) {
     const startMs = Date.parse(`${lastDateStr}T00:00:00Z`);
@@ -902,23 +941,7 @@ function ensureDailyQuotaStatsUpToToday(expectedDailySyncsOverride?: number): an
         const dt = new Date(baseCursorMs + d * 86400000);
         const dateStr = dt.toISOString().slice(0, 10);
         if (!byDate.has(dateStr)) {
-          const [, mm, dd] = dateStr.split('-');
-          normalized.push({
-            date: dateStr,
-            dayLabel: `${mm}/${dd}`,
-            jamstackReads: 19420,
-            indexedDbQueries: 48500,
-            gitopsSyncs: expectedDailySyncs,
-            serverDbReads: 19420,
-            serverDbWrites: 48500,
-            geminiRequests: 0,
-            geminiTokens: 0,
-            geminiRequestsQuota: 1500,
-            readQuotaPercent: 0,
-            writeQuotaPercent: 0,
-            geminiQuotaPercent: 0,
-            status: 'safe'
-          });
+          normalized.push(createEmptyDailyQuotaRecord(dateStr));
           modified = true;
         }
       }
@@ -926,9 +949,51 @@ function ensureDailyQuotaStatsUpToToday(expectedDailySyncsOverride?: number): an
     }
   }
 
-  const todayEntry = normalized.find((item: any) => item.date === todayKey);
-  if (todayEntry && todayEntry.gitopsSyncs !== expectedDailySyncs) {
-    todayEntry.gitopsSyncs = expectedDailySyncs;
+  let todayEntry = normalized.find((item: any) => item.date === todayKey);
+  if (!todayEntry) {
+    todayEntry = createEmptyDailyQuotaRecord(todayKey);
+    normalized.push(todayEntry);
+    modified = true;
+  }
+
+  // Replace any legacy hardcoded 19420/48500 stub on today's entry with real telemetry
+  if (isSyntheticStaticQuotaStub(todayEntry)) {
+    todayEntry.jamstackReads = 0;
+    todayEntry.indexedDbQueries = 0;
+    todayEntry.serverDbReads = 0;
+    todayEntry.serverDbWrites = 0;
+    todayEntry.gitopsSyncs = Math.min(Number(todayEntry.gitopsSyncs || 0), 3);
+    modified = true;
+  }
+
+  // Flush buffered real Server DB read/write deltas
+  if (pendingServerDbReads > 0 || pendingServerDbWrites > 0) {
+    todayEntry.serverDbReads = (Number(todayEntry.serverDbReads) || 0) + pendingServerDbReads;
+    todayEntry.serverDbWrites = (Number(todayEntry.serverDbWrites) || 0) + pendingServerDbWrites;
+    pendingServerDbReads = 0;
+    pendingServerDbWrites = 0;
+    modified = true;
+  }
+
+  // Keep today's daily quota strictly day-scoped (cumulative all-time registry totals belong in registry telemetry only)
+  const computedTotal = Math.max(
+    Number(todayEntry.totalAiRequests || 0),
+    (Number(todayEntry.geminiRequests) || 0) + (Number(todayEntry.keylessAiRequests) || 0)
+  );
+  if (todayEntry.totalAiRequests !== computedTotal) {
+    todayEntry.totalAiRequests = computedTotal;
+    modified = true;
+  }
+
+  const geminiReqs = Number(todayEntry.geminiRequests || 0);
+  const nextPct = parseFloat(((geminiReqs / 1500) * 100).toFixed(1));
+  if (todayEntry.geminiQuotaPercent !== nextPct) {
+    todayEntry.geminiQuotaPercent = nextPct;
+    modified = true;
+  }
+  const nextStatus = nextPct >= 90 ? 'critical' : nextPct >= 70 ? 'warning' : 'safe';
+  if (todayEntry.status !== nextStatus) {
+    todayEntry.status = nextStatus;
     modified = true;
   }
 
@@ -948,32 +1013,18 @@ function recordDailyQuotaMetric(metrics: {
   indexedDbQueries?: number;
   serverDbReads?: number;
   serverDbWrites?: number;
+  gitopsSyncs?: number;
   geminiRequests?: number;
+  keylessAiRequests?: number;
   geminiTokens?: number;
   haFallback?: number;
 }) {
   try {
     const today = getKSTISOString().split('T')[0];
-    const dayLabel = `${today.split('-')[1]}/${today.split('-')[2]}`;
     let list = ensureDailyQuotaStatsUpToToday();
     let todayItem = list.find((item: any) => item.date === today);
     if (!todayItem) {
-      todayItem = {
-        date: today,
-        dayLabel,
-        jamstackReads: 19420,
-        indexedDbQueries: 48500,
-        gitopsSyncs: getConfiguredDailyGitopsSyncs(),
-        serverDbReads: 19420,
-        serverDbWrites: 48500,
-        geminiRequests: 0,
-        geminiTokens: 0,
-        geminiRequestsQuota: 1500,
-        readQuotaPercent: 0,
-        writeQuotaPercent: 0,
-        geminiQuotaPercent: 0,
-        status: 'safe'
-      };
+      todayItem = createEmptyDailyQuotaRecord(today);
       list.push(todayItem);
     }
 
@@ -981,9 +1032,15 @@ function recordDailyQuotaMetric(metrics: {
     if (metrics.indexedDbQueries) todayItem.indexedDbQueries = (todayItem.indexedDbQueries || 0) + metrics.indexedDbQueries;
     if (metrics.serverDbReads) todayItem.serverDbReads = (todayItem.serverDbReads || 0) + metrics.serverDbReads;
     if (metrics.serverDbWrites) todayItem.serverDbWrites = (todayItem.serverDbWrites || 0) + metrics.serverDbWrites;
+    if (metrics.gitopsSyncs) todayItem.gitopsSyncs = (todayItem.gitopsSyncs || 0) + metrics.gitopsSyncs;
     if (metrics.geminiRequests) todayItem.geminiRequests = (todayItem.geminiRequests || 0) + metrics.geminiRequests;
+    if (metrics.keylessAiRequests) todayItem.keylessAiRequests = (todayItem.keylessAiRequests || 0) + metrics.keylessAiRequests;
     if (metrics.geminiTokens) todayItem.geminiTokens = (todayItem.geminiTokens || 0) + metrics.geminiTokens;
 
+    todayItem.totalAiRequests = Math.max(
+      Number(todayItem.totalAiRequests || 0),
+      (Number(todayItem.geminiRequests) || 0) + (Number(todayItem.keylessAiRequests) || 0)
+    );
     todayItem.geminiQuotaPercent = parseFloat((((todayItem.geminiRequests || 0) / 1500) * 100).toFixed(1));
 
     if (todayItem.geminiQuotaPercent >= 90) {
@@ -1003,6 +1060,12 @@ function recordDailyQuotaMetric(metrics: {
     // non-blocking
   }
 }
+
+registerAiUsageListener(({ provider }) => {
+  if (provider !== 'gemini') {
+    recordDailyQuotaMetric({ keylessAiRequests: 1 });
+  }
+});
 
 const LAST_KNOWN_GOOD_PATH = path.join(DATA_DIR, "last_known_good_backup.json");
 const LKG_SNAPSHOTS_DIR = path.join(DATA_DIR, "last_known_good_snapshots");
@@ -1270,12 +1333,26 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
 
       let issueId = canPreserveIncomingId ? rawIncomingId : `ai-cron-${Date.now()}-${addedCount}`;
       if (matchedLocalIdx !== -1) {
-        issueId = localIssues[matchedLocalIdx].id || issueId;
+        const existingLocal = localIssues[matchedLocalIdx];
+        issueId = existingLocal.id || issueId;
+        const sameSourceUrls =
+          JSON.stringify(Array.isArray(existingLocal.sourceUrls) ? existingLocal.sourceUrls : []) ===
+          JSON.stringify(Array.isArray(cleanIssue.sourceUrls) ? cleanIssue.sourceUrls : []);
+        const localCheckMs = existingLocal.lastLinkCheckAt ? new Date(existingLocal.lastLinkCheckAt).getTime() : 0;
+        const incomingCheckMs = cleanIssue.lastLinkCheckAt ? new Date(cleanIssue.lastLinkCheckAt).getTime() : 0;
+        const keepLocalLinkState = sameSourceUrls && localCheckMs > 0 && localCheckMs >= incomingCheckMs;
         localIssues[matchedLocalIdx] = {
-          ...localIssues[matchedLocalIdx],
+          ...existingLocal,
           ...cleanIssue,
           id: issueId,
-          updatedAt: getKSTISOString()
+          ...(keepLocalLinkState
+            ? {
+                hasBrokenLinks: Boolean(existingLocal.hasBrokenLinks),
+                brokenLinks: Array.isArray(existingLocal.brokenLinks) ? existingLocal.brokenLinks : [],
+                lastLinkCheckAt: existingLocal.lastLinkCheckAt
+              }
+            : {}),
+          updatedAt: cleanIssue.updatedAt || getKSTISOString()
         };
         updatedCount++;
       } else {
@@ -1995,7 +2072,7 @@ async function runAiSync(options?: { targetCount?: number; trigger?: string }) {
         syncedItemsCount: 0,
         success: false,
         errorMessage: result?.message || "Google AI Server High Demand / Standby",
-        keySourceUsed: keyInfo.keySource || "UNKNOWN"
+        keySourceUsed: result?.keySourceUsed || keyInfo.keySource || "UNKNOWN"
       });
       if (syncRunRecords.length > 20) syncRunRecords.pop();
       saveSyncTelemetryState();
@@ -2210,6 +2287,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   let lastCategoryUsed = primaryCategory;
   let lastFailureReason = '';
   let lastWinningKeylessSourceKey: string | null = null;
+  let lastKeySourceAttempted = '';
 
   const syncRegistry = loadAiModelRegistry();
   const modelsToTry = getHealthyGeminiCandidates(collectorOpts.modelPreference, syncRegistry);
@@ -2279,12 +2357,27 @@ IMPORTANT JSON FORMATTING RULES:
     let modelUsed = '';
     let providerUsed: ProviderId | 'custom' | null = null;
     const latestRegistry = loadAiModelRegistry();
+    const passNow = Date.now();
+    const activePassKeys = validKeys.filter((k) => {
+      const invalidUntil = keyInvalidUntil.get(k.value) || 0;
+      const throttledUntil = keyThrottledUntil.get(k.name) || 0;
+      return passNow >= invalidUntil && passNow >= throttledUntil;
+    });
 
-    // 1. Keyless-Auto primary if selected (Unified Ranked Keyless Pool)
-    if (latestRegistry.routingPolicy === 'keyless-auto' && latestRegistry.keylessFallbackEnabled !== false) {
+    const preferKeylessFirst =
+      latestRegistry.keylessFallbackEnabled !== false &&
+      (
+        latestRegistry.routingPolicy === 'keyless-auto' ||
+        (latestRegistry.activePrimaryProvider && latestRegistry.activePrimaryProvider !== 'gemini') ||
+        activePassKeys.length === 0
+      );
+
+    // 1. Keyless-Auto / non-Gemini primary if selected or no healthy Gemini key remains
+    if (preferKeylessFirst) {
+      lastKeySourceAttempted = 'KEYLESS_NO_AUTH';
       const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
         registry: latestRegistry,
-        maxTokens: 4096,
+        maxTokens: 2800,
         timeoutMs: 36000,
         maxCooldownWaitMs: 35000,
         preferAlternateAfter: lastWinningKeylessSourceKey
@@ -2295,13 +2388,15 @@ IMPORTANT JSON FORMATTING RULES:
         providerUsed = unifiedRes.provider;
         lastWinningKeylessSourceKey = unifiedRes.sourceKey;
         recordRegistryUsage(unifiedRes.provider, unifiedRes.modelUsed, false);
+        recordApiKeyUsageMetric(unifiedRes.keyUsed || 'KEYLESS_NO_AUTH', 'success');
       }
     }
 
-    // 2. Gemini keyed attempts
-    if (!rawText && validKeys.length > 0) {
-      for (const k of validKeys) {
+    // 2. Gemini keyed attempts (re-filtered per pass against live cooldowns)
+    if (!rawText && activePassKeys.length > 0) {
+      for (const k of activePassKeys) {
         if (rawText) break;
+        lastKeySourceAttempted = k.name;
         const ai = new GoogleGenAI({
           apiKey: k.value,
           httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
@@ -2371,11 +2466,12 @@ IMPORTANT JSON FORMATTING RULES:
 
     // 3. Keyed external free-tier + Keyless fallback (always reachable even with 0 Gemini keys!)
     if (!rawText) {
-      let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 4096 });
-      if (!secResult && latestRegistry.keylessFallbackEnabled !== false) {
+      let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 2800 });
+      if (!secResult && !preferKeylessFirst && latestRegistry.keylessFallbackEnabled !== false) {
+        lastKeySourceAttempted = 'KEYLESS_NO_AUTH';
         const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
           registry: latestRegistry,
-          maxTokens: 4096,
+          maxTokens: 2800,
           timeoutMs: 36000,
           maxCooldownWaitMs: 35000,
           preferAlternateAfter: lastWinningKeylessSourceKey
@@ -2394,6 +2490,7 @@ IMPORTANT JSON FORMATTING RULES:
         rawText = secResult.text;
         modelUsed = secResult.modelUsed;
         providerUsed = secResult.provider;
+        lastKeySourceAttempted = secResult.keyUsed || 'KEYLESS_NO_AUTH';
         recordRegistryUsage(secResult.provider, secResult.modelUsed, true);
         recordApiKeyUsageMetric(secResult.keyUsed || String(secResult.provider || 'KEYLESS').toUpperCase(), 'success');
       }
@@ -2408,6 +2505,7 @@ IMPORTANT JSON FORMATTING RULES:
         ? parsedData
         : (parsedData && Array.isArray((parsedData as any).issues) ? (parsedData as any).issues : [parsedData]);
     } catch (parseErr: any) {
+      lastFailureReason = `${modelUsed || providerUsed || 'AI'} JSON 파싱 보류 (${parseErr.message})`;
       console.warn(`[Engine Sync] JSON parse issue (pass #${passIdx + 1}):`, parseErr.message);
       continue;
     }
@@ -2469,6 +2567,8 @@ IMPORTANT JSON FORMATTING RULES:
           category: acc.category
         });
       }
+    } else {
+      lastFailureReason = `${modelUsed || providerUsed || 'AI'} 후보 ${parsedItems.length}건 중복·유효성 필터로 보류`;
     }
   }
 
@@ -2510,6 +2610,7 @@ IMPORTANT JSON FORMATTING RULES:
     success: false,
     throttled: true,
     standby: true,
+    keySourceUsed: lastKeySourceAttempted || validKeys[0]?.name || 'KEYLESS_NO_AUTH',
     message: `API Standby (${lastFailureReason.substring(0, 100) || 'Temporary server load or awaiting candidates'})`
   };
 }
@@ -2654,9 +2755,17 @@ function mergeRemoteIssuesSafe(
       const remoteTime = cleanRemote.updatedAt ? new Date(cleanRemote.updatedAt).getTime() : 0;
       const localTime = existing?.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
       if (Number.isFinite(remoteTime) && remoteTime > (Number.isFinite(localTime) ? localTime : 0)) {
+        const localCheckMs = existing?.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
+        const remoteCheckMs = cleanRemote?.lastLinkCheckAt ? new Date(cleanRemote.lastLinkCheckAt).getTime() : 0;
+        const preserveLocalLinkCheck = Number.isFinite(localCheckMs) && localCheckMs > (Number.isFinite(remoteCheckMs) ? remoteCheckMs : 0);
         safeLocal[matchedIdx] = {
           ...existing,
           ...cleanRemote,
+          ...(preserveLocalLinkCheck ? {
+            hasBrokenLinks: existing.hasBrokenLinks,
+            brokenLinks: existing.brokenLinks,
+            lastLinkCheckAt: existing.lastLinkCheckAt
+          } : {}),
           id: existing?.id || cleanRemote.id
         };
         updatedFromRemote++;
@@ -2689,7 +2798,11 @@ function mergeRemoteLinkProposalsSafe(localProposals: any[], remoteProposals: an
       }
     }
   }
-  return safeLocal;
+  const getProposalTime = (p: any): number => {
+    const t = new Date(p?.resolvedAt || p?.updatedAt || p?.createdAt || 0).getTime();
+    return Number.isFinite(t) ? t : 0;
+  };
+  return safeLocal.sort((a, b) => getProposalTime(b) - getProposalTime(a));
 }
 
 async function decodeGithubFileJson(
@@ -2739,159 +2852,276 @@ async function pushUpdatedIssuesToGithubIfConfigured(
       'Content-Type': 'application/json'
     };
 
-    const pushSingleRepoFileWithMerge = async (
-      repoFilePath: string,
-      buildContent: (remoteParsed: any | null) => { contentText: string; onAfterMerge?: () => void },
-      message: string
-    ) => {
+    const readRemoteFileInfo = async (repoFilePath: string) => {
       const fileUrl = `https://api.github.com/repos/${targetRepo}/contents/${repoFilePath}?ref=${encodeURIComponent(targetBranch)}`;
-      const maxAttempts = 3;
-      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-        let fileSha: string | undefined;
-        let remoteContentClean = '';
-        let remoteParsed: any | null = null;
-        const getRes = await fetch(fileUrl, { headers, signal: AbortSignal.timeout(10000) });
-        if (getRes.status === 401 || getRes.status === 403) {
-          throw new Error(`GitHub auth/permission rejected (${getRes.status})`);
-        }
-        if (getRes.ok) {
-          const info: any = await getRes.json();
-          fileSha = info.sha;
-          remoteContentClean = String(info.content || '').replace(/\s+/g, '');
-          remoteParsed = await decodeGithubFileJson(info, headers, targetRepo, targetBranch, repoFilePath);
-        }
+      const getRes = await fetch(fileUrl, { headers, signal: AbortSignal.timeout(10000) });
+      if (getRes.status === 401 || getRes.status === 403) {
+        throw new Error(`GitHub auth/permission rejected (${getRes.status})`);
+      }
+      if (!getRes.ok) {
+        return { fileSha: undefined, remoteContentClean: '', remoteParsed: null as any };
+      }
+      const info: any = await getRes.json();
+      const fileSha = info.sha as string | undefined;
+      const remoteContentClean = String(info.content || '').replace(/\s+/g, '');
+      const remoteParsed = await decodeGithubFileJson(info, headers, targetRepo, targetBranch, repoFilePath);
+      return { fileSha, remoteContentClean, remoteParsed };
+    };
 
-        const { contentText, onAfterMerge } = buildContent(remoteParsed);
-        const contentBase64 = Buffer.from(contentText, 'utf8').toString('base64');
-        if (remoteContentClean && remoteContentClean === contentBase64.replace(/\s+/g, '')) {
-          if (onAfterMerge) onAfterMerge();
-          return { changed: false as const };
+    const collectorOptsPath = path.join(DATA_DIR, 'github-collector-options.json');
+    const collectorOpts = readJsonFileSafe(collectorOptsPath, { autoIntegrateSeed: true });
+    const feedPath = path.join(DATA_DIR, 'github-feed.json');
+    const maxAttempts = 3;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      let finalIssues = readLocalCollection('issues');
+      let mergedRemoteCount = 0;
+
+      interface StagedRepoFile {
+        path: string;
+        contentText: string;
+        fileSha?: string;
+        changed: boolean;
+        onAfterMerge?: () => void;
+      }
+
+      const stagedFiles: StagedRepoFile[] = [];
+
+      // 1. Stage data/issues.json with union-merge against latest remote
+      const remoteIssuesInfo = await readRemoteFileInfo('data/issues.json');
+      const remoteIssuesArr = Array.isArray(remoteIssuesInfo.remoteParsed)
+        ? remoteIssuesInfo.remoteParsed
+        : (Array.isArray(remoteIssuesInfo.remoteParsed?.issues) ? remoteIssuesInfo.remoteParsed.issues : []);
+      const latestLocalIssues = readLocalCollection('issues');
+      const mergedIssuesRes = mergeRemoteIssuesSafe(latestLocalIssues, remoteIssuesArr);
+      finalIssues = mergedIssuesRes.merged;
+      mergedRemoteCount = mergedIssuesRes.addedFromRemote + mergedIssuesRes.updatedFromRemote;
+      const issuesContentText = JSON.stringify(finalIssues, null, 2);
+      const issuesBase64Clean = Buffer.from(issuesContentText, 'utf8').toString('base64').replace(/\s+/g, '');
+      const issuesChanged = !(remoteIssuesInfo.remoteContentClean && remoteIssuesInfo.remoteContentClean === issuesBase64Clean);
+      stagedFiles.push({
+        path: 'data/issues.json',
+        contentText: issuesContentText,
+        fileSha: remoteIssuesInfo.fileSha,
+        changed: issuesChanged,
+        onAfterMerge: () => {
+          if (mergedRemoteCount > 0) {
+            writeLocalCollection('issues', finalIssues);
+          }
         }
-        const putRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${repoFilePath}`, {
+      });
+
+      // 2. Stage src/data/knownIssues.ts bundle seed if autoIntegrateSeed enabled
+      if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(finalIssues)) {
+        try {
+          const remoteKnownInfo = await readRemoteFileInfo('src/data/knownIssues.ts');
+          const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(finalIssues, null, 2)};\n`;
+          const tsBase64Clean = Buffer.from(tsContent, 'utf8').toString('base64').replace(/\s+/g, '');
+          const tsChanged = !(remoteKnownInfo.remoteContentClean && remoteKnownInfo.remoteContentClean === tsBase64Clean);
+          stagedFiles.push({
+            path: 'src/data/knownIssues.ts',
+            contentText: tsContent,
+            fileSha: remoteKnownInfo.fileSha,
+            changed: tsChanged
+          });
+        } catch (_) {}
+      }
+
+      // 3. Stage data/link_repair_proposals.json if requested
+      if (includeRepairLog) {
+        try {
+          const remoteRepairInfo = await readRemoteFileInfo('data/link_repair_proposals.json');
+          const localProposals = readLinkRepairProposals();
+          const remoteProposals = Array.isArray(remoteRepairInfo.remoteParsed) ? remoteRepairInfo.remoteParsed : [];
+          const mergedProposals = mergeRemoteLinkProposalsSafe(localProposals, remoteProposals);
+          const proposalsText = JSON.stringify(mergedProposals, null, 2);
+          const proposalsBase64Clean = Buffer.from(proposalsText, 'utf8').toString('base64').replace(/\s+/g, '');
+          const proposalsChanged = !(remoteRepairInfo.remoteContentClean && remoteRepairInfo.remoteContentClean === proposalsBase64Clean);
+          stagedFiles.push({
+            path: 'data/link_repair_proposals.json',
+            contentText: proposalsText,
+            fileSha: remoteRepairInfo.fileSha,
+            changed: proposalsChanged,
+            onAfterMerge: () => {
+              if (mergedProposals.length !== localProposals.length) {
+                writeLinkRepairProposals(mergedProposals);
+              }
+            }
+          });
+        } catch (_) {}
+      }
+
+      // 4. Stage data/github-feed.json if requested or issues changed
+      if (options?.syncFeed || issuesChanged) {
+        try {
+          const localFeed = fs.existsSync(feedPath) ? readJsonFileSafe<any>(feedPath, null) : null;
+          const remoteFeedInfo = await readRemoteFileInfo('data/github-feed.json');
+          const remoteFeed = remoteFeedInfo.remoteParsed && typeof remoteFeedInfo.remoteParsed === 'object'
+            ? remoteFeedInfo.remoteParsed
+            : null;
+          const localAt = localFeed?.lastCollectedAt ? new Date(localFeed.lastCollectedAt).getTime() : 0;
+          const remoteAt = remoteFeed?.lastCollectedAt ? new Date(remoteFeed.lastCollectedAt).getTime() : 0;
+          const chosenFeed = (options?.syncFeed && localFeed) || localAt >= remoteAt
+            ? { ...(remoteFeed || {}), ...(localFeed || {}), totalIssuesCount: finalIssues.length }
+            : { ...(remoteFeed || {}), totalIssuesCount: finalIssues.length };
+          const feedText = JSON.stringify(chosenFeed, null, 2);
+          const feedBase64Clean = Buffer.from(feedText, 'utf8').toString('base64').replace(/\s+/g, '');
+          const feedChanged = !(remoteFeedInfo.remoteContentClean && remoteFeedInfo.remoteContentClean === feedBase64Clean);
+          stagedFiles.push({
+            path: 'data/github-feed.json',
+            contentText: feedText,
+            fileSha: remoteFeedInfo.fileSha,
+            changed: feedChanged,
+            onAfterMerge: () => {
+              writeJsonFileAtomic(feedPath, chosenFeed);
+            }
+          });
+        } catch (_) {}
+      }
+
+      const changedFiles = stagedFiles.filter((f) => f.changed);
+      if (changedFiles.length === 0) {
+        for (const f of stagedFiles) {
+          if (f.onAfterMerge) f.onAfterMerge();
+        }
+        return { synced: true, skippedReason: 'no_changes', mergedRemoteCount };
+      }
+
+      let commitSha: string | undefined;
+      let commitUrl: string | undefined;
+      let retryConflict = false;
+
+      if (changedFiles.length === 1) {
+        const single = changedFiles[0];
+        const putRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${single.path}`, {
           method: 'PUT',
           headers,
           signal: AbortSignal.timeout(12000),
           body: JSON.stringify({
-            message,
-            content: contentBase64,
+            message: commitMessage,
+            content: Buffer.from(single.contentText, 'utf8').toString('base64'),
             branch: targetBranch,
-            ...(fileSha ? { sha: fileSha } : {})
+            ...(single.fileSha ? { sha: single.fileSha } : {})
           })
         });
         if ((putRes.status === 409 || putRes.status === 422) && attempt < maxAttempts) {
-          await new Promise((r) => setTimeout(r, 600 * attempt));
-          continue;
-        }
-        if (!putRes.ok) {
+          retryConflict = true;
+        } else if (!putRes.ok) {
           throw new Error(`GitHub push failed (${putRes.status})`);
+        } else {
+          const putJson: any = await putRes.json();
+          commitSha = putJson?.commit?.sha;
+          commitUrl = putJson?.commit?.html_url;
         }
-        if (onAfterMerge) onAfterMerge();
-        const putJson: any = await putRes.json();
-        return { changed: true as const, sha: putJson?.commit?.sha, url: putJson?.commit?.html_url };
+      } else {
+        // Atomic single-commit push via GitHub Git Data API (prevents multi-commit storms & cancelled Pages builds)
+        const refRes = await fetch(`https://api.github.com/repos/${targetRepo}/git/ref/heads/${encodeURIComponent(targetBranch)}`, {
+          headers,
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!refRes.ok) throw new Error(`GitHub ref fetch failed (${refRes.status})`);
+        const refData: any = await refRes.json();
+        const headCommitSha = refData?.object?.sha;
+        if (!headCommitSha) throw new Error('GitHub ref missing object SHA');
+
+        const headCommitRes = await fetch(`https://api.github.com/repos/${targetRepo}/git/commits/${headCommitSha}`, {
+          headers,
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!headCommitRes.ok) throw new Error(`GitHub commit fetch failed (${headCommitRes.status})`);
+        const headCommitData: any = await headCommitRes.json();
+        const baseTreeSha = headCommitData?.tree?.sha;
+        if (!baseTreeSha) throw new Error('GitHub commit missing base tree SHA');
+
+        const treeEntries: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string }> = [];
+        for (const f of changedFiles) {
+          const blobRes = await fetch(`https://api.github.com/repos/${targetRepo}/git/blobs`, {
+            method: 'POST',
+            headers,
+            signal: AbortSignal.timeout(12000),
+            body: JSON.stringify({
+              content: f.contentText,
+              encoding: 'utf-8'
+            })
+          });
+          if (!blobRes.ok) throw new Error(`GitHub blob creation failed for ${f.path} (${blobRes.status})`);
+          const blobData: any = await blobRes.json();
+          treeEntries.push({ path: f.path, mode: '100644', type: 'blob', sha: blobData.sha });
+        }
+
+        const treeRes = await fetch(`https://api.github.com/repos/${targetRepo}/git/trees`, {
+          method: 'POST',
+          headers,
+          signal: AbortSignal.timeout(12000),
+          body: JSON.stringify({
+            base_tree: baseTreeSha,
+            tree: treeEntries
+          })
+        });
+        if (!treeRes.ok) throw new Error(`GitHub tree creation failed (${treeRes.status})`);
+        const treeData: any = await treeRes.json();
+
+        const atomicSummary = `${commitMessage} [atomic ${changedFiles.length} files]`;
+        const newCommitRes = await fetch(`https://api.github.com/repos/${targetRepo}/git/commits`, {
+          method: 'POST',
+          headers,
+          signal: AbortSignal.timeout(12000),
+          body: JSON.stringify({
+            message: atomicSummary,
+            tree: treeData.sha,
+            parents: [headCommitSha]
+          })
+        });
+        if (!newCommitRes.ok) throw new Error(`GitHub commit creation failed (${newCommitRes.status})`);
+        const newCommitData: any = await newCommitRes.json();
+
+        const patchRefRes = await fetch(`https://api.github.com/repos/${targetRepo}/git/refs/heads/${encodeURIComponent(targetBranch)}`, {
+          method: 'PATCH',
+          headers,
+          signal: AbortSignal.timeout(12000),
+          body: JSON.stringify({
+            sha: newCommitData.sha,
+            force: false
+          })
+        });
+        if ((patchRefRes.status === 409 || patchRefRes.status === 422) && attempt < maxAttempts) {
+          retryConflict = true;
+        } else if (!patchRefRes.ok) {
+          throw new Error(`GitHub ref update failed (${patchRefRes.status})`);
+        } else {
+          commitSha = newCommitData.sha;
+          commitUrl = newCommitData.html_url || `https://github.com/${targetRepo}/commit/${newCommitData.sha}`;
+        }
       }
-      throw new Error('GitHub push conflict retry exhausted');
-    };
 
-    let finalIssues = readLocalCollection('issues');
-    let mergedRemoteCount = 0;
+      if (retryConflict) {
+        await new Promise((r) => setTimeout(r, 700 * attempt));
+        continue;
+      }
 
-    const issuesRes = await pushSingleRepoFileWithMerge(
-      'data/issues.json',
-      (remoteParsed) => {
-        const remoteArr = Array.isArray(remoteParsed) ? remoteParsed : (Array.isArray(remoteParsed?.issues) ? remoteParsed.issues : []);
-        const latestLocal = readLocalCollection('issues');
-        const mergedRes = mergeRemoteIssuesSafe(latestLocal, remoteArr);
-        finalIssues = mergedRes.merged;
-        mergedRemoteCount = mergedRes.addedFromRemote + mergedRes.updatedFromRemote;
-        return {
-          contentText: JSON.stringify(finalIssues, null, 2),
-          onAfterMerge: () => {
-            if (mergedRemoteCount > 0) {
-              writeLocalCollection('issues', finalIssues);
-            }
-          }
-        };
-      },
-      commitMessage
-    );
+      for (const f of stagedFiles) {
+        if (f.onAfterMerge) f.onAfterMerge();
+      }
+      recordDailyQuotaMetric({ gitopsSyncs: 1 });
 
-    const collectorOptsPath = path.join(DATA_DIR, 'github-collector-options.json');
-    const collectorOpts = readJsonFileSafe(collectorOptsPath, { autoIntegrateSeed: true });
-    if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(finalIssues)) {
-      try {
-        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(finalIssues, null, 2)};\n`;
-        await pushSingleRepoFileWithMerge(
-          'src/data/knownIssues.ts',
-          () => ({ contentText: tsContent }),
-          `${commitMessage} (sync seed bundle)`
-        );
-      } catch (_) {}
-    }
-
-    if (includeRepairLog) {
-      try {
-        await pushSingleRepoFileWithMerge(
-          'data/link_repair_proposals.json',
-          (remoteParsed) => {
-            const localProposals = readLinkRepairProposals();
-            const remoteProposals = Array.isArray(remoteParsed) ? remoteParsed : [];
-            const mergedProposals = mergeRemoteLinkProposalsSafe(localProposals, remoteProposals);
-            return {
-              contentText: JSON.stringify(mergedProposals, null, 2),
-              onAfterMerge: () => {
-                if (mergedProposals.length !== localProposals.length) {
-                  writeLinkRepairProposals(mergedProposals);
-                }
-              }
-            };
-          },
-          '🔗 [Auto-Repair] Sync official Microsoft link repair audit log'
-        );
-      } catch (_) {}
-    }
-
-    if (options?.syncFeed || issuesRes.changed) {
-      try {
-        const feedPath = path.join(DATA_DIR, 'github-feed.json');
-        const localFeed = fs.existsSync(feedPath) ? readJsonFileSafe<any>(feedPath, null) : null;
-        await pushSingleRepoFileWithMerge(
-          'data/github-feed.json',
-          (remoteParsed) => {
-            const remoteFeed = remoteParsed && typeof remoteParsed === 'object' ? remoteParsed : null;
-            const localAt = localFeed?.lastCollectedAt ? new Date(localFeed.lastCollectedAt).getTime() : 0;
-            const remoteAt = remoteFeed?.lastCollectedAt ? new Date(remoteFeed.lastCollectedAt).getTime() : 0;
-            const chosenFeed = (options?.syncFeed && localFeed) || localAt >= remoteAt
-              ? { ...(remoteFeed || {}), ...(localFeed || {}), totalIssuesCount: finalIssues.length }
-              : { ...(remoteFeed || {}), totalIssuesCount: finalIssues.length };
-            return {
-              contentText: JSON.stringify(chosenFeed, null, 2),
-              onAfterMerge: () => {
-                writeJsonFileAtomic(feedPath, chosenFeed);
-              }
-            };
-          },
-          `📊 [GitOps] Sync github-feed.json metadata (${finalIssues.length} issues)`
-        );
-      } catch (_) {}
-    }
-
-    if (issuesRes.changed) {
       try {
         updateGithubConfigPreserveSecrets({
           repo: targetRepo,
           branch: targetBranch,
           lastSyncAt: getKSTISOString(),
-          lastSyncStatus: `GitOps Union-Merged Sync: ${String(issuesRes.sha || '').slice(0, 7) || 'OK'}`
+          lastSyncStatus: `GitOps Atomic Sync (${changedFiles.length} files): ${String(commitSha || '').slice(0, 7) || 'OK'}`
         });
       } catch (_) {}
+
+      return {
+        synced: true,
+        commitSha,
+        commitUrl,
+        mergedRemoteCount
+      };
     }
 
-    return {
-      synced: true,
-      commitSha: issuesRes.sha,
-      commitUrl: issuesRes.url,
-      mergedRemoteCount
-    };
+    throw new Error('GitHub atomic push conflict retry exhausted');
   } catch (err: any) {
     return { synced: false, skippedReason: err?.message || 'github_sync_error' };
   }
@@ -2989,6 +3219,12 @@ async function runServerLinkAutoRepair(options: {
         type: 'success',
         source: 'link-auto-repair',
         message: `깨진 링크 자동 교정 완료 (${options.triggeredBy}): 자동 반영 ${result.report.autoAppliedCount}건 (무료 AI ${result.report.freeAiRepairedCount}, Gemini 폴백 ${result.report.geminiFallbackRepairedCount}), 자가 치유 ${result.report.selfHealedCount}건`
+      });
+    } else if (options.triggeredBy !== 'maintenance' && result.report.processedBrokenUrlsCount > 0) {
+      await logSyncEvent({
+        type: 'info',
+        source: 'link-auto-repair',
+        message: `깨진 링크 자동 교정 점검 (${options.triggeredBy}): ${result.report.processedBrokenUrlsCount}건 시도 · 신규 교정 0건 (${result.report.skippedCount}건 24시간 재시도 대기)`
       });
     }
 
@@ -3256,9 +3492,9 @@ async function runMaintenance(options: {
           if (item?.id) issueIndexById.set(String(item.id), idx);
         });
 
-        // Concurrency pool of 5 issues at a time
-        for (let i = 0; i < issuesToCheck.length; i += 5) {
-          const chunk = issuesToCheck.slice(i, i + 5);
+        // Concurrency pool of 2 issues at a time with polite pacing to avoid Microsoft WAF rate limits
+        for (let i = 0; i < issuesToCheck.length; i += 2) {
+          const chunk = issuesToCheck.slice(i, i + 2);
           await Promise.all(chunk.map(async (data: any) => {
             const urls: string[] = Array.isArray(data.sourceUrls) ? data.sourceUrls : [];
             if (urls.length === 0) return;
@@ -3287,6 +3523,9 @@ async function runMaintenance(options: {
               if (data.id) brokenIssueIds.push(String(data.id));
             }
           }));
+          if (i + 2 < issuesToCheck.length) {
+            await new Promise((r) => setTimeout(r, 200));
+          }
         }
 
         if (localIssuesChanged) {
@@ -3417,6 +3656,12 @@ const runScheduledModelDiscovery = async (forceRotate = false) => {
     });
     markInvalidGeminiKeysFromDiscovery(res?.discovery?.invalidGeminiKeys);
     if (res?.rotation) {
+      const keylessProbes = Array.isArray(res.rotation.results)
+        ? res.rotation.results.filter((r: any) => r?.isKeyless).length
+        : 0;
+      if (keylessProbes > 0) {
+        recordDailyQuotaMetric({ keylessAiRequests: keylessProbes });
+      }
       const discSummary = res.discovery;
       await logSyncEvent({
         type: 'info',
@@ -3428,7 +3673,7 @@ const runScheduledModelDiscovery = async (forceRotate = false) => {
 };
 setTimeout(() => {
   void runScheduledModelDiscovery(false);
-}, 40000);
+}, 85000);
 cron.schedule("15 */6 * * *", () => {
   void runScheduledModelDiscovery(true);
 });
@@ -3453,7 +3698,7 @@ const runScheduledLinkAutoRepair = async (skipIfFresh = false) => {
 };
 setTimeout(() => {
   void runScheduledLinkAutoRepair(true);
-}, 55000);
+}, 115000);
 cron.schedule("30 */6 * * *", () => {
   void runScheduledLinkAutoRepair(false);
 });
@@ -3470,8 +3715,23 @@ setTimeout(async () => {
 }, 45000); // 45 seconds after boot
 
 // 3-Hour Collection Cadence Watchdog (guarantees e.g. 3 issues / 3 hours even if GitHub Actions drops or yields < batchSize)
-let lastWatchdogCatchupAt = 0;
+const WATCHDOG_STATE_PATH = path.join(DATA_DIR, 'collector_watchdog_state.json');
+let lastWatchdogCatchupAt = (() => {
+  const saved = readJsonFileSafe<{ lastCatchupAt?: number }>(WATCHDOG_STATE_PATH, {});
+  return typeof saved?.lastCatchupAt === 'number' && Number.isFinite(saved.lastCatchupAt) ? saved.lastCatchupAt : 0;
+})();
 let isCadenceWatchdogRunning = false;
+
+function persistWatchdogState(patch: { lastCatchupAt: number; lastReason: string; lastMode: string; lastAddedCount?: number }) {
+  try {
+    const prev = readJsonFileSafe<Record<string, any>>(WATCHDOG_STATE_PATH, {});
+    writeJsonFileAtomic(WATCHDOG_STATE_PATH, {
+      ...prev,
+      ...patch,
+      updatedAt: getKSTISOString()
+    });
+  } catch (_) {}
+}
 
 function getIntervalHoursFromCronExpr(cronExpr: string): number {
   const parts = String(cronExpr || '').trim().split(/\s+/);
@@ -3510,8 +3770,6 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     await syncGithubDatasetIntoMainData({ force: true, reason: `watchdog-${reason}` }).catch(() => {});
 
     // Guard against unpushable local-only drift when GitHub Actions handles scheduled collection:
-    // If local autonomous engine is disabled AND no GitHub PAT is configured to commit top-ups upstream,
-    // skip generating unpushable ai-cron-* items so local/Cloud Run instances stay aligned with GitHub/Pages.
     const maintSettings = await getMaintenanceSettings();
     const ghCfg = readLocalCollection('github_config')[0] || {};
     const { token: resolvedPat } = resolveServerGithubToken(ghCfg);
@@ -3521,8 +3779,12 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     }
 
     const nowMs = Date.now();
-    // Respect 40-minute cooldown between backend catch-up/top-up runs
-    if (lastWatchdogCatchupAt > 0 && nowMs - lastWatchdogCatchupAt < 40 * 60 * 1000) {
+    // Re-read disk-persisted cooldown so server restarts cannot double-fire within 40 minutes
+    const persistedState = readJsonFileSafe<{ lastCatchupAt?: number }>(WATCHDOG_STATE_PATH, {});
+    const persistedLastAt = typeof persistedState?.lastCatchupAt === 'number' ? persistedState.lastCatchupAt : 0;
+    const effectiveLastCatchupAt = Math.max(lastWatchdogCatchupAt, persistedLastAt);
+    lastWatchdogCatchupAt = effectiveLastCatchupAt;
+    if (effectiveLastCatchupAt > 0 && nowMs - effectiveLastCatchupAt < 40 * 60 * 1000) {
       return;
     }
 
@@ -3551,8 +3813,11 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     }
 
     const deficit = targetBatchSize - collectedInWindow;
-    lastWatchdogCatchupAt = nowMs;
     const modeLabel = collectedInWindow === 0 ? 'watchdog-catchup' : 'watchdog-topup';
+    // Persist cooldown timestamp BEFORE executing runAiSync so restarts/crashes won't re-trigger immediately
+    lastWatchdogCatchupAt = nowMs;
+    persistWatchdogState({ lastCatchupAt: nowMs, lastReason: reason, lastMode: modeLabel });
+
     await logSyncEvent({
       type: 'info',
       source: 'collector-cadence-watchdog',
@@ -3563,6 +3828,7 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     const addedCount = syncOutcome?.success && 'result' in syncOutcome
       ? Number(syncOutcome.result?.syncedItemsCount || 0)
       : 0;
+    persistWatchdogState({ lastCatchupAt: nowMs, lastReason: reason, lastMode: modeLabel, lastAddedCount: addedCount });
     if (addedCount > 0) {
       await pushUpdatedIssuesToGithubIfConfigured(
         `🤖 [Cadence Watchdog] Auto-synced ${addedCount} top-up solution(s)`,
@@ -3742,11 +4008,27 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         } else {
           const remoteTime = remote.updatedAt ? new Date(remote.updatedAt).getTime() : 0;
           const localTime = existing.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
-          if (remoteTime > localTime) {
+          const sameSourceUrls =
+            JSON.stringify(Array.isArray(existing.sourceUrls) ? existing.sourceUrls : []) ===
+            JSON.stringify(Array.isArray(remote.sourceUrls) ? remote.sourceUrls : []);
+          const localCheckMs = existing.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
+          const remoteCheckMs = remote.lastLinkCheckAt ? new Date(remote.lastLinkCheckAt).getTime() : 0;
+          const remoteHasNewerLinkCheck = sameSourceUrls && remoteCheckMs > localCheckMs;
+
+          if (remoteTime > localTime || remoteHasNewerLinkCheck) {
+            const keepLocalLinkState = sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs;
             deltaIssues.push({
               ...remote,
               id: existing.id || remote.id,
-              source: remote.source || existing.source || 'GitHub Actions Autonomous Collector'
+              source: remote.source || existing.source || 'GitHub Actions Autonomous Collector',
+              updatedAt: remoteTime > localTime ? remote.updatedAt : (existing.updatedAt || remote.updatedAt),
+              ...(keepLocalLinkState
+                ? {
+                    hasBrokenLinks: Boolean(existing.hasBrokenLinks),
+                    brokenLinks: Array.isArray(existing.brokenLinks) ? existing.brokenLinks : [],
+                    lastLinkCheckAt: existing.lastLinkCheckAt
+                  }
+                : {})
             });
           }
         }
@@ -3771,7 +4053,7 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         await logSyncEvent({
           type: 'success',
           source: 'github-auto-integrate',
-          message: `GitHub 자동 수집 데이터 ${added}건 메인데이터에 자동 통합 완료 (원인: ${reason}, 총 ${readLocalCollection('issues').length}건)`,
+          message: `GitHub 자동 수집 데이터 ${added}건 신규 · ${updated}건 갱신 통합 완료 (원인: ${reason}, 총 ${readLocalCollection('issues').length}건)`,
           details: { repo: targetRepo, branch: targetBranch, added, updated, reason }
         });
 
@@ -3786,9 +4068,46 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         });
         if (syncRunRecords.length > 20) syncRunRecords.pop();
         recordApiKeyUsageMetric('GITHUB_ACTIONS', 'success');
+        recordDailyQuotaMetric({ gitopsSyncs: 1 });
         saveSyncTelemetryState();
       }
     }
+
+    // Best-effort sync of data/link_repair_proposals.json so admin workbench reflects GitHub Actions auto-repairs immediately
+    let proposalsSyncedCount = 0;
+    try {
+      const remoteProposals = await fetchGithubRepoJson('data/link_repair_proposals.json', 5000);
+      if (Array.isArray(remoteProposals) && remoteProposals.length > 0) {
+        const localProposals = readLinkRepairProposals();
+        const mergedProposals = mergeRemoteLinkProposalsSafe(localProposals, remoteProposals);
+        if (JSON.stringify(mergedProposals) !== JSON.stringify(localProposals)) {
+          writeLinkRepairProposals(mergedProposals);
+          proposalsSyncedCount = Math.max(0, mergedProposals.length - localProposals.length);
+          try {
+            const repairCfg = readLinkAutoRepairConfig(DATA_DIR);
+            if (repairCfg.failedUrlCooldowns && Object.keys(repairCfg.failedUrlCooldowns).length > 0) {
+              const approvedUrls = new Set(
+                mergedProposals
+                  .filter((p: any) => p?.status === 'approved' && typeof p?.brokenUrl === 'string')
+                  .map((p: any) => String(p.brokenUrl).trim())
+              );
+              let cooldownChanged = false;
+              const nextCooldowns: Record<string, string> = {};
+              for (const [u, until] of Object.entries(repairCfg.failedUrlCooldowns)) {
+                if (approvedUrls.has(String(u).trim())) {
+                  cooldownChanged = true;
+                } else {
+                  nextCooldowns[u] = String(until);
+                }
+              }
+              if (cooldownChanged) {
+                writeLinkAutoRepairConfig({ ...repairCfg, failedUrlCooldowns: nextCooldowns }, DATA_DIR);
+              }
+            }
+          } catch {}
+        }
+      }
+    } catch {}
 
     const actualTotalCount = readLocalCollection('issues').length;
     try {
@@ -3807,6 +4126,7 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
       skipped: false,
       added,
       updated,
+      proposalsSynced: proposalsSyncedCount,
       feedUpdated,
       totalIssuesCount: actualTotalCount,
       lastSyncAt: getKSTISOString()
@@ -3829,7 +4149,13 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
 function triggerStaleGithubAutoIntegrateIfNeeded(reason: string = 'wake-stale') {
   const STALE_MS = 15 * 60 * 1000;
   if (!isGithubAutoIntegrateRunning && Date.now() - lastGithubAutoIntegrateTime > STALE_MS) {
-    void syncGithubDatasetIntoMainData({ reason }).catch(() => {});
+    void syncGithubDatasetIntoMainData({ reason })
+      .then(() => {
+        setTimeout(() => {
+          void runCollectorCadenceWatchdog('wake-stale').catch(() => {});
+        }, 15000);
+      })
+      .catch(() => {});
   }
 }
 
@@ -4978,19 +5304,56 @@ async function startServer() {
   // ==========================================
   // ADAPTIVE AI MODEL RESILIENCE & FREE-TIER ROUTING ENDPOINTS
   // ==========================================
+  const buildResilienceStatusFields = (registry: ReturnType<typeof loadAiModelRegistry>) => {
+    const readiness = getProviderServerReadiness(registry);
+    const rankedKeylessPool = getRankedKeylessPool(registry, { includeCooldownProviders: true });
+    const validServerGeminiKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder);
+    const geminiConfigured = Boolean(readiness?.gemini?.configured) && validServerGeminiKeys.length > 0;
+    let effectivePrimaryProvider = registry.activePrimaryProvider || registry.providerOrder[0] || 'gemini';
+    let effectivePrimaryModel = registry.activePrimaryModel || null;
+    let fallbackOverridden = false;
+
+    if (effectivePrimaryProvider === 'gemini' && !geminiConfigured) {
+      if (readiness.gemini) {
+        readiness.gemini.configured = false;
+      }
+      const configuredExternal = (registry.providerOrder || []).find(
+        (pid) => pid !== 'gemini' && Boolean(readiness?.[pid]?.configured)
+      );
+      const topKeyless = rankedKeylessPool[0] || null;
+      if (topKeyless && (registry.routingPolicy === 'keyless-auto' || !configuredExternal)) {
+        effectivePrimaryProvider = topKeyless.kind === 'custom' ? `custom:${topKeyless.endpointId}` : topKeyless.provider;
+        effectivePrimaryModel = topKeyless.modelId;
+        fallbackOverridden = true;
+      } else if (configuredExternal) {
+        effectivePrimaryProvider = configuredExternal;
+        effectivePrimaryModel = registry.providerModels?.[configuredExternal as Exclude<ProviderId, 'gemini'>]?.[0] || effectivePrimaryModel;
+        fallbackOverridden = true;
+      }
+    }
+
+    return {
+      readiness,
+      rankedKeylessPool,
+      effectivePrimaryProvider,
+      effectivePrimaryModel,
+      fallbackOverridden,
+      geminiConfigured
+    };
+  };
+
   app.get("/api/ai/resilience-status", requireAdmin, (req, res) => {
     try {
       const registry = loadAiModelRegistry();
       if (pruneExpiredCircuitBreakers(registry)) {
         saveAiModelRegistry(registry);
       }
-      const readiness = getProviderServerReadiness(registry);
-      const rankedKeylessPool = getRankedKeylessPool(registry, { includeCooldownProviders: true });
+      const statusFields = buildResilienceStatusFields(registry);
+
       res.json({
         success: true,
         registry,
-        readiness,
-        rankedKeylessPool,
+        ...statusFields,
         strategyCatalog: PROVIDER_STRATEGY_CATALOG
       });
     } catch (err: any) {
@@ -5009,6 +5372,12 @@ async function startServer() {
           rotate: true
         });
         const d = result.discovery;
+        const manualKeylessProbes = Array.isArray(result.rotation?.results)
+          ? result.rotation.results.filter((r: any) => r?.isKeyless).length
+          : 0;
+        if (manualKeylessProbes > 0) {
+          recordDailyQuotaMetric({ keylessAiRequests: manualKeylessProbes });
+        }
         markInvalidGeminiKeysFromDiscovery(d.invalidGeminiKeys);
         await logSyncEvent({
           type: 'info',
@@ -5019,7 +5388,7 @@ async function startServer() {
           success: true,
           ...d,
           rotation: result.rotation,
-          readiness: getProviderServerReadiness(d.registry)
+          ...buildResilienceStatusFields(d.registry)
         });
       }
 
@@ -5035,7 +5404,7 @@ async function startServer() {
       res.json({
         success: true,
         ...discovery,
-        readiness: getProviderServerReadiness(discovery.registry)
+        ...buildResilienceStatusFields(discovery.registry)
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -5158,7 +5527,7 @@ async function startServer() {
           source: 'ai-auto-rotation',
           message: `운영자가 ${pid}:${mid} 모델을 주 라우팅으로 승격했습니다 (정책: ${registry.routingPolicy}).`
         });
-        return res.json({ success: true, promoted: true, registry, readiness: getProviderServerReadiness(registry) });
+        return res.json({ success: true, promoted: true, registry, ...buildResilienceStatusFields(registry) });
       }
 
       const validKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder);
@@ -5169,6 +5538,12 @@ async function startServer() {
           trigger: 'manual',
           rotate: true
         });
+        const manualRotateKeylessProbes = Array.isArray(result.rotation?.results)
+          ? result.rotation.results.filter((r: any) => r?.isKeyless).length
+          : 0;
+        if (manualRotateKeylessProbes > 0) {
+          recordDailyQuotaMetric({ keylessAiRequests: manualRotateKeylessProbes });
+        }
         markInvalidGeminiKeysFromDiscovery(result.discovery.invalidGeminiKeys);
         await logSyncEvent({
           type: 'info',
@@ -5180,11 +5555,17 @@ async function startServer() {
           discovery: result.discovery,
           rotation: result.rotation,
           registry: result.discovery.registry,
-          readiness: getProviderServerReadiness(result.discovery.registry)
+          ...buildResilienceStatusFields(result.discovery.registry)
         });
       }
 
       const rotation = await benchmarkAndRotateModels({ trigger: 'manual' });
+      const benchmarkKeylessProbes = Array.isArray(rotation?.results)
+        ? rotation.results.filter((r: any) => r?.isKeyless).length
+        : 0;
+      if (benchmarkKeylessProbes > 0) {
+        recordDailyQuotaMetric({ keylessAiRequests: benchmarkKeylessProbes });
+      }
       await logSyncEvent({
         type: 'info',
         source: 'ai-auto-rotation',
@@ -5194,7 +5575,7 @@ async function startServer() {
         success: true,
         rotation,
         registry: rotation.registry,
-        readiness: getProviderServerReadiness(rotation.registry)
+        ...buildResilienceStatusFields(rotation.registry)
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -5345,7 +5726,7 @@ async function startServer() {
         source: 'ai-resilience-config',
         message: `AI 라우팅 정책 업데이트 (${registry.routingPolicy}, 키리스 폴백: ${registry.keylessFallbackEnabled ? 'ON' : 'OFF'}, 6h 자동교체: ${registry.autoRotateEnabled ? 'ON' : 'OFF'}, 순서: ${registry.providerOrder.join(' -> ')})`
       });
-      res.json({ success: true, registry, readiness: getProviderServerReadiness(registry) });
+      res.json({ success: true, registry, ...buildResilienceStatusFields(registry) });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
     }
@@ -5895,13 +6276,8 @@ async function startServer() {
       const collectorOpts = loadCollectorOptions();
       const expectedDailySyncs = getConfiguredDailyGitopsSyncs();
       const list = ensureDailyQuotaStatsUpToToday(expectedDailySyncs);
-      const todayKey = getKSTISOString().split('T')[0];
-      const records = list.slice(-days).map((rec: any) => (
-        rec && rec.date === todayKey
-          ? { ...rec, gitopsSyncs: expectedDailySyncs }
-          : rec
-      ));
-      const today = records[records.length - 1] || { gitopsSyncs: expectedDailySyncs };
+      const records = list.slice(-days);
+      const today = records[records.length - 1] || createEmptyDailyQuotaRecord(getKSTISOString().split('T')[0]);
       res.json({
         success: true,
         records,
@@ -12215,10 +12591,48 @@ jobs:
             TIMESTAMP=$(date -u +'%Y-%m-%d %H:%M UTC')
             git commit -m "🤖 [GitOps] Autonomous AI Windows Fixes collected ($TIMESTAMP)"
 
+            PUSHED=0
             for i in {1..3}; do
-              git pull --rebase origin \${{ github.ref_name }} || true
-              git push origin HEAD:\${{ github.ref_name }} && break || sleep 5
+              if git push origin HEAD:\${{ github.ref_name }}; then
+                PUSHED=1
+                break
+              fi
+              git fetch origin \${{ github.ref_name }} || true
+              if ! git pull --rebase origin \${{ github.ref_name }}; then
+                git rebase --abort 2>/dev/null || true
+                node -e '
+                  const fs = require("fs"), { execSync } = require("child_process");
+                  try {
+                    const NL = String.fromCharCode(10), Q = String.fromCharCode(34);
+                    const remoteIssues = JSON.parse(execSync("git show origin/\${{ github.ref_name }}:data/issues.json", { encoding: "utf8" }));
+                    const localIssues = JSON.parse(fs.readFileSync("data/issues.json", "utf8"));
+                    const byId = new Set(remoteIssues.map(x => x && x.id));
+                    for (const item of localIssues) {
+                      if (item && item.id && !byId.has(item.id)) {
+                        remoteIssues.push(item);
+                        byId.add(item.id);
+                      }
+                    }
+                    fs.writeFileSync("data/issues.json", JSON.stringify(remoteIssues, null, 2) + NL);
+                    const hdr = "import { KnownIssue } from " + Q + "../types" + Q + ";" + NL + NL + "export const KNOWN_ISSUES: KnownIssue[] = ";
+                    fs.writeFileSync("src/data/knownIssues.ts", hdr + JSON.stringify(remoteIssues, null, 2) + ";" + NL);
+                    if (fs.existsSync("data/github-feed.json")) {
+                      const feed = JSON.parse(fs.readFileSync("data/github-feed.json", "utf8"));
+                      feed.totalIssuesCount = remoteIssues.length;
+                      fs.writeFileSync("data/github-feed.json", JSON.stringify(feed, null, 2) + NL);
+                    }
+                  } catch (e) { console.warn("Union-merge fallback warning:", e.message); }
+                '
+                git reset --soft origin/\${{ github.ref_name }}
+                git add data/issues.json data/github-feed.json src/data/knownIssues.ts data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json 2>/dev/null || true
+                git commit -m "🤖 [GitOps] Autonomous AI Windows Fixes collected ($TIMESTAMP)" || true
+              fi
+              sleep 5
             done
+            if [ "$PUSHED" != "1" ]; then
+              echo "::error::GitOps push failed after 3 attempts"
+              exit 1
+            fi
             echo "✅ Successfully committed and pushed updated dataset to repository."
             echo "dataset_changed=true" >> $GITHUB_OUTPUT
           else
@@ -12396,28 +12810,94 @@ jobs:
     }
   });
 
-  // 5-2. Server-side GitHub Actions Workflow Telemetry Proxies (with memory + disk stale cache fallback on 403/429)
+  // 5-2. Server-side GitHub Actions Workflow Telemetry Proxies (with compact bounded disk cache)
   const workflowTelemetryCache = new Map<string, { payload: any; cachedAt: number }>();
   const WORKFLOW_TELEMETRY_CACHE_PATH = path.join(DATA_DIR, 'github_workflow_telemetry_cache.json');
+  const WORKFLOW_TELEMETRY_MAX_KEYS = 25;
+  const WORKFLOW_TELEMETRY_TTL_MS = 12 * 3600 * 1000;
+
+  const compactWorkflowRun = (r: any) => {
+    if (!r || typeof r !== 'object') return null;
+    return {
+      id: r.id,
+      name: r.name,
+      display_title: r.display_title,
+      run_number: r.run_number,
+      event: r.event,
+      status: r.status,
+      conclusion: r.conclusion,
+      workflow_id: r.workflow_id,
+      path: r.path,
+      head_branch: r.head_branch,
+      head_sha: r.head_sha,
+      html_url: r.html_url,
+      created_at: r.created_at,
+      updated_at: r.updated_at,
+      run_started_at: r.run_started_at,
+      actor: r.actor ? { login: r.actor.login, avatar_url: r.actor.avatar_url } : undefined
+    };
+  };
+
+  const compactTelemetryPayload = (key: string, payload: any) => {
+    if (!payload || typeof payload !== 'object') return payload;
+    if (key.startsWith('wf-status:') && payload.run) {
+      return { ...payload, run: compactWorkflowRun(payload.run) };
+    }
+    if (key.startsWith('wf-runs:') && Array.isArray(payload.runs)) {
+      return { ...payload, runs: payload.runs.slice(0, 15).map(compactWorkflowRun).filter(Boolean) };
+    }
+    return payload;
+  };
+
   try {
     if (fs.existsSync(WORKFLOW_TELEMETRY_CACHE_PATH)) {
       const savedCache = JSON.parse(fs.readFileSync(WORKFLOW_TELEMETRY_CACHE_PATH, 'utf8'));
+      const nowBoot = Date.now();
+      let compacted = false;
+      let droppedOrSkipped = false;
       if (savedCache && typeof savedCache === 'object' && !Array.isArray(savedCache)) {
         for (const [k, v] of Object.entries(savedCache)) {
+          if (k.startsWith('wf-job-log:')) {
+            droppedOrSkipped = true;
+            continue;
+          }
           const entry = v as any;
-          if (entry && typeof entry.cachedAt === 'number' && entry.payload && workflowTelemetryCache.size < 60) {
-            workflowTelemetryCache.set(k, { payload: entry.payload, cachedAt: entry.cachedAt });
+          if (
+            entry &&
+            typeof entry.cachedAt === 'number' &&
+            nowBoot - entry.cachedAt < WORKFLOW_TELEMETRY_TTL_MS &&
+            entry.payload &&
+            workflowTelemetryCache.size < WORKFLOW_TELEMETRY_MAX_KEYS
+          ) {
+            workflowTelemetryCache.set(k, {
+              payload: compactTelemetryPayload(k, entry.payload),
+              cachedAt: entry.cachedAt
+            });
+            compacted = true;
+          } else {
+            droppedOrSkipped = true;
           }
         }
+      } else {
+        droppedOrSkipped = true;
+      }
+      const diskSize = fs.statSync(WORKFLOW_TELEMETRY_CACHE_PATH).size;
+      if (droppedOrSkipped || (compacted && diskSize > 120 * 1024) || diskSize > 120 * 1024) {
+        const compactObj: Record<string, { payload: any; cachedAt: number }> = {};
+        for (const [k, v] of workflowTelemetryCache.entries()) {
+          if (!k.startsWith('wf-job-log:')) compactObj[k] = v;
+        }
+        writeJsonFileAtomic(WORKFLOW_TELEMETRY_CACHE_PATH, compactObj);
       }
     }
   } catch (_) {}
 
   const persistWorkflowTelemetryCache = () => {
     try {
+      const now = Date.now();
       const obj: Record<string, { payload: any; cachedAt: number }> = {};
       for (const [k, v] of workflowTelemetryCache.entries()) {
-        if (!k.startsWith('wf-job-log:')) {
+        if (!k.startsWith('wf-job-log:') && now - v.cachedAt < WORKFLOW_TELEMETRY_TTL_MS) {
           obj[k] = v;
         }
       }
@@ -12426,11 +12906,16 @@ jobs:
   };
 
   const setWorkflowTelemetryCache = (key: string, payload: any, now: number) => {
-    if (workflowTelemetryCache.size >= 60) {
-      const oldestKey = workflowTelemetryCache.keys().next().value;
-      if (oldestKey) workflowTelemetryCache.delete(oldestKey);
+    const compacted = compactTelemetryPayload(key, payload);
+    if (workflowTelemetryCache.has(key)) {
+      workflowTelemetryCache.delete(key);
     }
-    workflowTelemetryCache.set(key, { payload, cachedAt: now });
+    while (workflowTelemetryCache.size >= WORKFLOW_TELEMETRY_MAX_KEYS) {
+      const oldestKey = workflowTelemetryCache.keys().next().value;
+      if (!oldestKey) break;
+      workflowTelemetryCache.delete(oldestKey);
+    }
+    workflowTelemetryCache.set(key, { payload: compacted, cachedAt: now });
     if (!key.startsWith('wf-job-log:')) {
       persistWorkflowTelemetryCache();
     }
