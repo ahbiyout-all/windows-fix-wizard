@@ -10,6 +10,24 @@
       "code": "0x0000003B (SYSTEM_SERVICE_EXCEPTION)",
       "title": "Windows 10/11 SYSTEM_SERVICE_EXCEPTION (0x0000003B): 시스템 서비스 예외 블루스크린 진단",
       "category": "시스템/블루스크린"
+    },
+    {
+      "id": "gh-0xc004c003-mvr80dj1",
+      "code": "0xC004C003",
+      "title": "Windows 10/11 정품 인증 오류 0xC004C003 해결 방법",
+      "category": "정품인증"
+    },
+    {
+      "id": "gh-0xc004f074-mvr80dj1",
+      "code": "0xC004F074",
+      "title": "Windows 10/11 KMS 정품 인증 오류 0xC004F074 해결 방법",
+      "category": "정품인증"
+    },
+    {
+      "id": "gh-0x80073d02-mvrllz42",
+      "code": "0x80073D02",
+      "title": "Microsoft Store 앱 업데이트 및 설치 중 0x80073D02 배포 차단 오류 해결 방법",
+      "category": "스토어/앱"
     }
   ]
 }
