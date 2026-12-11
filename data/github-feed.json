@@ -16,6 +16,30 @@
       "code": "0x8007274C",
       "title": "Windows 10/11 네트워크 연결에서 원격 호스트 응답 시간 초과 (0x8007274C) 진단",
       "category": "네트워크"
+    },
+    {
+      "id": "gh-0x8007003b-mvnst7a5",
+      "code": "0x8007003B",
+      "title": "SMB 네트워크 공유 파일 전송 중 예기치 않은 네트워크 오류 발생 (0x8007003B)",
+      "category": "네트워크"
+    },
+    {
+      "id": "gh-0x80072ee2-mvnst7a5",
+      "code": "0x80072EE2",
+      "title": "네트워크 연결 시간 초과 오류 및 서버 응답 없음 (0x80072EE2)",
+      "category": "네트워크"
+    },
+    {
+      "id": "gh-0xc004f213-mvoisoi0",
+      "code": "0xC004F213",
+      "title": "하드웨어 교체 후 Windows 제품 키 미발견 오류 (0xC004F213)",
+      "category": "정품인증"
+    },
+    {
+      "id": "gh-0x800f0831-mvovr02w",
+      "code": "0x800f0831",
+      "title": "Windows 누적 업데이트 패키지 누락 설치 실패 오류 (0x800f0831)",
+      "category": "업데이트"
     }
   ]
 }

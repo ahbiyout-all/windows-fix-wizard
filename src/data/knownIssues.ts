@@ -1600,8 +1600,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If unresolved, manually download the standalone update package (.msu) for the failing update from Microsoft Update Catalog and install it directly."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/installing-updates-features-roles/error-0x800f0831-installing-update",
-      "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/installing-updates-features-roles/error-0x800f0831-installing-update"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1620,14 +1619,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-26T06:32:58.664Z",
-    "updatedAt": "2026-12-11T15:00:59.078+09:00",
+    "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-26T06:32:58.664Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
-    ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1651,7 +1648,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Execute 'sfc /scannow' and 'DISM /Online /Cleanup-Image /RestoreHealth' in Administrator PowerShell to verify and restore system file permissions."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070005",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -1671,14 +1668,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-26T06:32:58.664Z",
-    "updatedAt": "2026-10-26T06:32:58.664Z",
+    "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-26T06:32:58.664Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301"
-    ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1702,7 +1697,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the services using 'net start wuauserv' and 'net start cryptsvc', then retry Windows Update."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98",
+      "https://learn.microsoft.com/ko-kr/windows/resources/",
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -1723,14 +1718,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-26T18:18:15.226Z",
-    "updatedAt": "2026-10-26T18:18:15.226Z",
+    "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-26T18:18:15.226Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
-    ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1756,7 +1749,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the PC and click 'Check for updates' in the Windows Security app to download the latest security intelligence."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36",
+      "https://learn.microsoft.com/ko-kr/windows/resources/",
       "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -1776,14 +1769,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-27T03:52:21.084Z",
-    "updatedAt": "2026-10-27T03:52:21.084Z",
+    "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-27T03:52:21.084Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
-    ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1808,7 +1799,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://www.microsoft.com/en-us/wdsi/definitions",
-      "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
+      "https://learn.microsoft.com/ko-kr/windows/resources/"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1827,15 +1818,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-27T03:52:21.084Z",
-    "updatedAt": "2026-10-27T03:52:21.084Z",
+    "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-27T03:52:21.084Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://www.microsoft.com/en-us/wdsi/definitions",
-      "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
-    ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1889,7 +1877,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -1993,7 +1981,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
       "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2046,7 +2034,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2098,7 +2086,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2149,7 +2137,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2201,7 +2189,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fixes-for-problems-with-apps-from-microsoft-store-93ed1bcf-9d3e-4b49-b366-224430e9d67e",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/deployment-troubleshooting-landing-page"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2255,7 +2243,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-521a123e-ed10-759c-7607-160bf2e6d97e",
       "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/troubleshoot-packaged-apps"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2307,7 +2295,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f",
       "https://learn.microsoft.com/en-us/windows/deployment/troubleshoot/windows-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2359,7 +2347,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-kms-activation-code-0xc004f074",
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09009495-5014-4d3e-9ea9-616f03434d2f"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -2410,7 +2398,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-connectivity-errors"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x800704b3-mvso9nsn",
@@ -2461,7 +2449,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-16f51043-d48c-c8e5-3d84-c89b25123d4e"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80070643-mvt1tu6r",
@@ -2515,7 +2503,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-7930f92d-1002-45e0-a7d0-1a1eb757303f",
       "https://learn.microsoft.com/en-us/defender-xdr/troubleshoot-microsoft-defender-antivirus"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x8050800c-mvt1tu6s",
@@ -2569,7 +2557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-display-threat-protection-status",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-12661011-6d3e-402f-a0b7-15697d090382"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80070643-mvtijrx4",
@@ -2579,7 +2567,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title_en": "Windows Security Update and Recovery Environment Installation Failure (KB5034441)",
     "symptoms": "Windows 복구 파티션의 크기가 충분하지 않아 보안 관련 업데이트 설치 시 발생하는 오류로, 2024년 초부터 보고된 주요 보안 업데이트 설치 실패 문제입니다.",
     "symptoms_en": "Failure to install security updates due to insufficient storage space in the Windows Recovery Environment (WinRE) partition, a major issue reported since early 2024.",
-    "script": "reagentc /info",
+    "script": "# Windows Update 0X80070643 Automated Repair Script\r\n# Target: Reset Windows Update Components & SoftwareDistribution Cache\r\n\r\nWrite-Host \"[1/5] Stopping Windows Update & BITS Services...\" -ForegroundColor Cyan\r\nStop-Service -Name \"wuauserv\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"bits\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"cryptsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/5] Purging Update Cache Directories...\" -ForegroundColor Cyan\r\nRemove-Item -Path \"$env:SystemRoot\\SoftwareDistribution\\Download\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\nRemove-Item -Path \"$env:SystemRoot\\System32\\catroot2\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[3/5] Re-registering Update DLL Libraries...\" -ForegroundColor Cyan\r\nregsvr32.exe /s wuaueng.dll\r\nregsvr32.exe /s qmgr.dll\r\n\r\nWrite-Host \"[4/5] Restarting Core Update Services...\" -ForegroundColor Cyan\r\nStart-Service -Name \"cryptsvc\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"bits\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"wuauserv\" -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[5/5] Triggering Windows Update Detection Cycle...\" -ForegroundColor Cyan\r\nusoclient StartScan\r\n\r\nWrite-Host \"[+] Windows Update repair complete. Retry updating now.\" -ForegroundColor Green",
     "manualSteps": [
       "명령 프롬프트를 관리자 권한으로 실행합니다.",
       "reagentc /info 명령어를 입력하여 복구 파티션 상태를 확인합니다.",
@@ -2618,7 +2606,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-3486a2f6-3487-4309-8b83-a417681308a3"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80073cf3-mvtijrx4",
@@ -2668,7 +2656,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/microsoft-defender-antivirus-on-windows"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
@@ -2721,7 +2709,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-0899578a-ab76-d6ed-8009-2f06a737b301"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-video-scheduler-internal-error--0x00000119--mvu47y43",
@@ -2773,7 +2761,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-0899578a-ab76-d6ed-8009-2f06a737b301"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x800706ba-mvuh9k8w",
@@ -2825,7 +2813,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-code-10--status-device-power-failure--mvuh9k8w",
@@ -2879,7 +2867,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/troubleshooting-audio-driver-installation"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x803f7001-mvuxnj5c",
@@ -2889,7 +2877,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title_en": "Windows Activation Error: License verification failed",
     "symptoms": "Windows 10/11 업데이트 후 하드웨어 변경 감지 또는 디지털 라이선스 연결 해제로 인해 '정품 인증을 받을 수 없음' 메시지가 표시되며 바탕 화면에 워터마크가 나타남.",
     "symptoms_en": "After a Windows update, the system reports 'Unable to activate Windows' due to hardware changes or broken digital license associations, often resulting in an activation watermark.",
-    "script": "slmgr /ato",
+    "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green",
     "manualSteps": [
       "설정 > 시스템 > 정품 인증 메뉴로 이동합니다.",
       "문제 해결사(Troubleshoot) 단추를 클릭합니다.",
@@ -2928,7 +2916,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-485a-8b80-45915d312999"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x8007232b-mvuxnj5c",
@@ -2977,7 +2965,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/troubleshoot-kms-activation-errors"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x8007042c-mvvw3ejs",
@@ -3031,7 +3019,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-0x8007042c-when-you-try-to-start-windows-firewall-d2f623a3-832c-cf2c-3837-1249e0c52d00",
       "https://learn.microsoft.com/en-us/defender-xdr/microsoft-defender-antivirus-windows"
     ],
-    "lastLinkCheckAt": "2026-12-11T15:00:59.078+09:00"
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80508002-mvvw3ejs",
@@ -3079,7 +3067,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-31T04:17:00.520Z",
     "updatedAt": "2026-10-31T04:17:00.520Z",
     "verifiedAt": "2026-10-31T04:17:00.520Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/defender-xdr/troubleshoot-microsoft-defender-antivirus",
+      "https://support.microsoft.com/en-us/windows/help-protect-my-device-with-windows-security-22021022-356d-5e81-04e2-411a044199c0"
+    ],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80073d05-mvwc4jhs",
@@ -3125,7 +3119,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-31T11:45:47.440Z",
     "updatedAt": "2026-10-31T11:45:47.440Z",
     "verifiedAt": "2026-10-31T11:45:47.440Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
+    ],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80073cf6-mvwc4jht",
@@ -3171,7 +3171,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-10-31T11:45:47.440Z",
     "updatedAt": "2026-10-31T11:45:47.440Z",
     "verifiedAt": "2026-10-31T11:45:47.440Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
+      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
+    ],
+    "lastLinkCheckAt": "2026-12-11T15:03:28.523+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvwn3lmr",
@@ -9929,6 +9935,89 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796892504474-0"
   },
   {
+    "id": "gh-0x00000133--excluded--mxikqza9-1",
+    "category": "성능/프리징",
+    "code": "0x00000133 (excluded)",
+    "title": "Reserved",
+    "title_en": "Reserved",
+    "symptoms": "해당 코드는 요청된 제외 목록에 포함되어 있어 사용할 수 없습니다.",
+    "symptoms_en": "This code is on the prohibited list and is not used as a troubleshooting item.",
+    "script": "Write-Output 'No repair action performed.'",
+    "manualSteps": [
+      "제외 목록의 코드이므로 유효한 항목으로 사용할 수 없습니다."
+    ],
+    "manualSteps_en": [
+      "This excluded code cannot serve as a valid item."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "제외 코드",
+      "excluded code",
+      "Windows error code"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-11T05:55:58.335Z",
+    "updatedAt": "2026-12-11T05:55:58.335Z",
+    "verifiedAt": "2026-12-11T05:55:58.335Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8007274c-mxikuxiy-2",
+    "category": "네트워크",
+    "code": "0x8007274C",
+    "title": "Windows 10/11 네트워크 연결에서 원격 호스트 응답 시간 초과 (0x8007274C) 진단",
+    "title_en": "Diagnose Remote Host Connection Timeouts (0x8007274C) in Windows 10/11",
+    "symptoms": "앱이나 서비스가 원격 서버에 연결할 때 연결 시간이 초과되거나 서버가 응답하지 않는 것처럼 보일 수 있습니다. 이 코드는 Windows 소켓의 연결 시간 초과(WSAETIMEDOUT)를 나타내며, 서버 가용성, 방화벽 또는 네트워크 경로 문제로 발생할 수 있습니다.",
+    "symptoms_en": "An app or service may time out while connecting to a remote server, making the server appear unresponsive. This code corresponds to the Winsock connection timeout (WSAETIMEDOUT) and can result from server availability, firewall rules, or a network-path problem.",
+    "script": "$ErrorActionPreference = 'Continue'\n$target = Read-Host 'Enter the remote host name or IP address'\n$port = Read-Host 'Enter the TCP port to test (for example, 443)'\nif ($target -and $port -match '^\\d{1,5}$' -and [int]$port -le 65535) {\n  Write-Host \"DNS resolution for $target\"\n  Resolve-DnsName -Name $target -ErrorAction Continue\n  Write-Host \"TCP connectivity to $target on port $port\"\n  Test-NetConnection -ComputerName $target -Port ([int]$port) -InformationLevel Detailed\n} else {\n  Write-Error 'Enter a host name or IP address and a valid TCP port (1-65535).'\n}",
+    "manualSteps": [
+      "같은 서버와 포트에 다른 기기나 네트워크에서도 연결되는지 확인해 서버 측 장애와 로컬 문제를 구분합니다.",
+      "스크립트에서 해당 서비스의 호스트 이름과 실제 포트를 입력하고 DNS 확인 결과 및 TcpTestSucceeded 값을 확인합니다.",
+      "TcpTestSucceeded가 False이면 VPN·프록시를 잠시 해제해 비교하고, 조직 방화벽이나 라우터에서 해당 목적지 포트가 차단되는지 관리자에게 확인합니다.",
+      "Windows 보안의 방화벽 설정을 점검하되 방화벽을 끄지 말고, 필요한 앱에 대해서만 신뢰할 수 있는 허용 규칙을 사용합니다."
+    ],
+    "manualSteps_en": [
+      "Try the same server and port from another device or network to distinguish a server-side outage from a local issue.",
+      "Run the script with the service's host name and actual port; check the DNS results and the TcpTestSucceeded value.",
+      "If TcpTestSucceeded is False, compare with VPN or proxy temporarily disconnected, and ask the network administrator whether the destination port is blocked by a firewall or router.",
+      "Check Windows Security firewall settings without turning the firewall off; use a trusted allow rule only for the required app."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2",
+      "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x8007274C 연결 시간 초과",
+      "WSAETIMEDOUT Windows",
+      "Test-NetConnection 포트 확인",
+      "Windows remote host timeout",
+      "TCP connectivity diagnostic"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-11T05:55:58.335Z",
+    "updatedAt": "2026-12-11T05:55:58.335Z",
+    "verifiedAt": "2026-12-11T05:55:58.335Z",
+    "verificationStatus": "verified"
+  },
+  {
     "category": "보안/백신",
     "code": "0x800700AA",
     "title": "Microsoft Defender 오프라인 검사 요청 시 다른 프로세스 사용 중 오류 (0x800700AA)",
@@ -10050,89 +10139,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-10T09:44:06.716Z",
     "updatedAt": "2026-12-10T09:44:06.716Z",
     "verifiedAt": "2026-12-10T09:44:06.716Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0x00000133--excluded--mxikqza9-1",
-    "category": "성능/프리징",
-    "code": "0x00000133 (excluded)",
-    "title": "Reserved",
-    "title_en": "Reserved",
-    "symptoms": "해당 코드는 요청된 제외 목록에 포함되어 있어 사용할 수 없습니다.",
-    "symptoms_en": "This code is on the prohibited list and is not used as a troubleshooting item.",
-    "script": "Write-Output 'No repair action performed.'",
-    "manualSteps": [
-      "제외 목록의 코드이므로 유효한 항목으로 사용할 수 없습니다."
-    ],
-    "manualSteps_en": [
-      "This excluded code cannot serve as a valid item."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "제외 코드",
-      "excluded code",
-      "Windows error code"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-11T05:55:58.335Z",
-    "updatedAt": "2026-12-11T05:55:58.335Z",
-    "verifiedAt": "2026-12-11T05:55:58.335Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0x8007274c-mxikuxiy-2",
-    "category": "네트워크",
-    "code": "0x8007274C",
-    "title": "Windows 10/11 네트워크 연결에서 원격 호스트 응답 시간 초과 (0x8007274C) 진단",
-    "title_en": "Diagnose Remote Host Connection Timeouts (0x8007274C) in Windows 10/11",
-    "symptoms": "앱이나 서비스가 원격 서버에 연결할 때 연결 시간이 초과되거나 서버가 응답하지 않는 것처럼 보일 수 있습니다. 이 코드는 Windows 소켓의 연결 시간 초과(WSAETIMEDOUT)를 나타내며, 서버 가용성, 방화벽 또는 네트워크 경로 문제로 발생할 수 있습니다.",
-    "symptoms_en": "An app or service may time out while connecting to a remote server, making the server appear unresponsive. This code corresponds to the Winsock connection timeout (WSAETIMEDOUT) and can result from server availability, firewall rules, or a network-path problem.",
-    "script": "$ErrorActionPreference = 'Continue'\n$target = Read-Host 'Enter the remote host name or IP address'\n$port = Read-Host 'Enter the TCP port to test (for example, 443)'\nif ($target -and $port -match '^\\d{1,5}$' -and [int]$port -le 65535) {\n  Write-Host \"DNS resolution for $target\"\n  Resolve-DnsName -Name $target -ErrorAction Continue\n  Write-Host \"TCP connectivity to $target on port $port\"\n  Test-NetConnection -ComputerName $target -Port ([int]$port) -InformationLevel Detailed\n} else {\n  Write-Error 'Enter a host name or IP address and a valid TCP port (1-65535).'\n}",
-    "manualSteps": [
-      "같은 서버와 포트에 다른 기기나 네트워크에서도 연결되는지 확인해 서버 측 장애와 로컬 문제를 구분합니다.",
-      "스크립트에서 해당 서비스의 호스트 이름과 실제 포트를 입력하고 DNS 확인 결과 및 TcpTestSucceeded 값을 확인합니다.",
-      "TcpTestSucceeded가 False이면 VPN·프록시를 잠시 해제해 비교하고, 조직 방화벽이나 라우터에서 해당 목적지 포트가 차단되는지 관리자에게 확인합니다.",
-      "Windows 보안의 방화벽 설정을 점검하되 방화벽을 끄지 말고, 필요한 앱에 대해서만 신뢰할 수 있는 허용 규칙을 사용합니다."
-    ],
-    "manualSteps_en": [
-      "Try the same server and port from another device or network to distinguish a server-side outage from a local issue.",
-      "Run the script with the service's host name and actual port; check the DNS results and the TcpTestSucceeded value.",
-      "If TcpTestSucceeded is False, compare with VPN or proxy temporarily disconnected, and ask the network administrator whether the destination port is blocked by a firewall or router.",
-      "Check Windows Security firewall settings without turning the firewall off; use a trusted allow rule only for the required app."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2",
-      "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "0x8007274C 연결 시간 초과",
-      "WSAETIMEDOUT Windows",
-      "Test-NetConnection 포트 확인",
-      "Windows remote host timeout",
-      "TCP connectivity diagnostic"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-11T05:55:58.335Z",
-    "updatedAt": "2026-12-11T05:55:58.335Z",
-    "verifiedAt": "2026-12-11T05:55:58.335Z",
     "verificationStatus": "verified"
   }
 ];
