@@ -50,6 +50,9 @@ import {
   verifyUrlWithStatus,
   verifySingleUrlReachable,
   isOfficialMicrosoftDomain,
+  isInvalidOrRefusalIssue,
+  isGenericMicrosoftLandingUrl,
+  isOffTopicMicrosoftUrl,
   readLinkRepairProposals as readLinkRepairProposalsEngine,
   writeLinkRepairProposals as writeLinkRepairProposalsEngine,
   readLinkAutoRepairConfig,
@@ -254,7 +257,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.9';
+  return '3.123.11';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1289,11 +1292,11 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         continue;
       }
 
-      // 1. Structural Validation
+      // 1. Structural & Semantic Refusal Validation
       const requiredFields = ['title', 'code', 'category', 'symptoms'];
       const missing = requiredFields.filter(f => !cleanIssue[f] || typeof cleanIssue[f] !== 'string' || !cleanIssue[f].trim());
-      if (missing.length > 0) {
-        console.warn(`Skipping invalid issue data: missing ${missing.join(', ')}`);
+      if (missing.length > 0 || isInvalidOrRefusalIssue(cleanIssue)) {
+        console.warn(`Skipping invalid or refusal issue data: ${missing.length > 0 ? `missing ${missing.join(', ')}` : cleanIssue?.id || cleanIssue?.code}`);
         skippedCount++;
         continue;
       }
@@ -1335,30 +1338,64 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
       if (matchedLocalIdx !== -1) {
         const existingLocal = localIssues[matchedLocalIdx];
         issueId = existingLocal.id || issueId;
+        const incomingUrlsRaw = Array.isArray(cleanIssue.sourceUrls) ? cleanIssue.sourceUrls : [];
+        const existingUrlsRaw = Array.isArray(existingLocal.sourceUrls) ? existingLocal.sourceUrls : [];
+        const incomingSpecificUrls = incomingUrlsRaw.filter(
+          (u: any) =>
+            typeof u === 'string' &&
+            !isGenericMicrosoftLandingUrl(u) &&
+            !isOffTopicMicrosoftUrl(u, cleanIssue)
+        );
+        const existingSpecificUrls = existingUrlsRaw.filter(
+          (u: any) =>
+            typeof u === 'string' &&
+            !isGenericMicrosoftLandingUrl(u) &&
+            !isOffTopicMicrosoftUrl(u, existingLocal)
+        );
+        const useExistingSpecificUrls =
+          incomingSpecificUrls.length === 0 && existingSpecificUrls.length > 0;
+        const resolvedSourceUrls = useExistingSpecificUrls
+          ? existingSpecificUrls
+          : (incomingSpecificUrls.length > 0 ? incomingSpecificUrls : incomingUrlsRaw);
         const sameSourceUrls =
-          JSON.stringify(Array.isArray(existingLocal.sourceUrls) ? existingLocal.sourceUrls : []) ===
-          JSON.stringify(Array.isArray(cleanIssue.sourceUrls) ? cleanIssue.sourceUrls : []);
+          JSON.stringify(existingUrlsRaw) === JSON.stringify(resolvedSourceUrls);
         const localCheckMs = existingLocal.lastLinkCheckAt ? new Date(existingLocal.lastLinkCheckAt).getTime() : 0;
         const incomingCheckMs = cleanIssue.lastLinkCheckAt ? new Date(cleanIssue.lastLinkCheckAt).getTime() : 0;
-        const keepLocalLinkState = sameSourceUrls && localCheckMs > 0 && localCheckMs >= incomingCheckMs;
+        const keepLocalLinkState = useExistingSpecificUrls || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= incomingCheckMs);
+        const rawBroken = keepLocalLinkState
+          ? (Array.isArray(existingLocal.brokenLinks) ? existingLocal.brokenLinks : [])
+          : (Array.isArray(cleanIssue.brokenLinks) ? cleanIssue.brokenLinks : []);
+        const reconciledBroken = rawBroken.filter((u: any) => typeof u === 'string' && resolvedSourceUrls.includes(u));
         localIssues[matchedLocalIdx] = {
           ...existingLocal,
           ...cleanIssue,
+          sourceUrls: resolvedSourceUrls,
           id: issueId,
-          ...(keepLocalLinkState
-            ? {
-                hasBrokenLinks: Boolean(existingLocal.hasBrokenLinks),
-                brokenLinks: Array.isArray(existingLocal.brokenLinks) ? existingLocal.brokenLinks : [],
-                lastLinkCheckAt: existingLocal.lastLinkCheckAt
-              }
+          brokenLinks: reconciledBroken,
+          hasBrokenLinks: reconciledBroken.length > 0,
+          ...(keepLocalLinkState && existingLocal.lastLinkCheckAt
+            ? { lastLinkCheckAt: existingLocal.lastLinkCheckAt }
             : {}),
           updatedAt: cleanIssue.updatedAt || getKSTISOString()
         };
         updatedCount++;
       } else {
+        const incomingUrlsRaw = Array.isArray(cleanIssue.sourceUrls) ? cleanIssue.sourceUrls : [];
+        const incomingSpecificUrls = incomingUrlsRaw.filter(
+          (u: any) =>
+            typeof u === 'string' &&
+            !isGenericMicrosoftLandingUrl(u) &&
+            !isOffTopicMicrosoftUrl(u, cleanIssue)
+        );
+        const resolvedNewUrls = incomingSpecificUrls.length > 0 ? incomingSpecificUrls : incomingUrlsRaw;
+        const rawNewBroken = Array.isArray(cleanIssue.brokenLinks) ? cleanIssue.brokenLinks : [];
+        const reconciledNewBroken = rawNewBroken.filter((u: any) => typeof u === 'string' && resolvedNewUrls.includes(u));
         localIssues.push({
           ...cleanIssue,
           id: issueId,
+          sourceUrls: resolvedNewUrls,
+          brokenLinks: reconciledNewBroken,
+          hasBrokenLinks: reconciledNewBroken.length > 0,
           source: cleanIssue.source || "Automated AI Search (Autonomous Engine)",
           createdAt: cleanIssue.createdAt || getKSTISOString()
         });
@@ -2528,6 +2565,7 @@ IMPORTANT JSON FORMATTING RULES:
       const normCode = code.toLowerCase();
       const normTitle = title.toLowerCase().replace(/\s+/g, '');
       if (
+        isInvalidOrRefusalIssue(item) ||
         existingTitlesSet.has(normTitle) ||
         (dedupStrictness === 'strict' && normCode.length >= 4 && existingCodesSet.has(normCode))
       ) {
@@ -2737,6 +2775,9 @@ function mergeRemoteIssuesSafe(
     if (!cleanRemote || !cleanRemote.title || !cleanRemote.code || !cleanRemote.category || !cleanRemote.symptoms) {
       continue;
     }
+    if (isInvalidOrRefusalIssue(cleanRemote)) {
+      continue;
+    }
     const remoteId = cleanRemote.id ? String(cleanRemote.id) : '';
     const remoteKey = `${String(cleanRemote.code || '').toUpperCase().trim()}::${String(cleanRemote.title || '').toLowerCase().trim()}`;
     let matchedIdx = remoteId && indexById.has(remoteId) ? indexById.get(remoteId)! : -1;
@@ -2745,8 +2786,21 @@ function mergeRemoteIssuesSafe(
     }
 
     if (matchedIdx === -1) {
+      const remoteUrlsRaw = Array.isArray(cleanRemote.sourceUrls) ? cleanRemote.sourceUrls : [];
+      const remoteSpecific = remoteUrlsRaw.filter(
+        (u: any) => typeof u === 'string' && !isGenericMicrosoftLandingUrl(u) && !isOffTopicMicrosoftUrl(u, cleanRemote)
+      );
+      const nextUrls = remoteSpecific.length > 0 ? remoteSpecific : remoteUrlsRaw;
+      const nextBroken = (Array.isArray(cleanRemote.brokenLinks) ? cleanRemote.brokenLinks : []).filter(
+        (u: any) => typeof u === 'string' && nextUrls.includes(u)
+      );
       const nextIdx = safeLocal.length;
-      safeLocal.push(cleanRemote);
+      safeLocal.push({
+        ...cleanRemote,
+        sourceUrls: nextUrls,
+        brokenLinks: nextBroken,
+        hasBrokenLinks: nextBroken.length > 0
+      });
       if (remoteId) indexById.set(remoteId, nextIdx);
       if (remoteKey !== '::') indexByCodeTitle.set(remoteKey, nextIdx);
       addedFromRemote++;
@@ -2755,17 +2809,34 @@ function mergeRemoteIssuesSafe(
       const remoteTime = cleanRemote.updatedAt ? new Date(cleanRemote.updatedAt).getTime() : 0;
       const localTime = existing?.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
       if (Number.isFinite(remoteTime) && remoteTime > (Number.isFinite(localTime) ? localTime : 0)) {
+        const remoteUrlsRaw = Array.isArray(cleanRemote.sourceUrls) ? cleanRemote.sourceUrls : [];
+        const existingUrlsRaw = Array.isArray(existing?.sourceUrls) ? existing.sourceUrls : [];
+        const remoteSpecific = remoteUrlsRaw.filter(
+          (u: any) => typeof u === 'string' && !isGenericMicrosoftLandingUrl(u) && !isOffTopicMicrosoftUrl(u, cleanRemote)
+        );
+        const existingSpecific = existingUrlsRaw.filter(
+          (u: any) => typeof u === 'string' && !isGenericMicrosoftLandingUrl(u) && !isOffTopicMicrosoftUrl(u, existing)
+        );
+        const resolvedUrls =
+          remoteSpecific.length > 0
+            ? remoteSpecific
+            : (existingSpecific.length > 0 ? existingSpecific : remoteUrlsRaw);
         const localCheckMs = existing?.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
         const remoteCheckMs = cleanRemote?.lastLinkCheckAt ? new Date(cleanRemote.lastLinkCheckAt).getTime() : 0;
-        const preserveLocalLinkCheck = Number.isFinite(localCheckMs) && localCheckMs > (Number.isFinite(remoteCheckMs) ? remoteCheckMs : 0);
+        const preserveLocalLinkCheck =
+          (remoteSpecific.length === 0 && existingSpecific.length > 0) ||
+          (Number.isFinite(localCheckMs) && localCheckMs > (Number.isFinite(remoteCheckMs) ? remoteCheckMs : 0));
+        const rawBroken = preserveLocalLinkCheck
+          ? (Array.isArray(existing?.brokenLinks) ? existing.brokenLinks : [])
+          : (Array.isArray(cleanRemote?.brokenLinks) ? cleanRemote.brokenLinks : []);
+        const reconciledBroken = rawBroken.filter((u: any) => typeof u === 'string' && resolvedUrls.includes(u));
         safeLocal[matchedIdx] = {
           ...existing,
           ...cleanRemote,
-          ...(preserveLocalLinkCheck ? {
-            hasBrokenLinks: existing.hasBrokenLinks,
-            brokenLinks: existing.brokenLinks,
-            lastLinkCheckAt: existing.lastLinkCheckAt
-          } : {}),
+          sourceUrls: resolvedUrls,
+          brokenLinks: reconciledBroken,
+          hasBrokenLinks: reconciledBroken.length > 0,
+          ...(preserveLocalLinkCheck && existing?.lastLinkCheckAt ? { lastLinkCheckAt: existing.lastLinkCheckAt } : {}),
           id: existing?.id || cleanRemote.id
         };
         updatedFromRemote++;
@@ -3130,6 +3201,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
 async function runServerLinkAutoRepair(options: {
   triggeredBy: 'scheduler-6h' | 'maintenance' | 'manual';
   skipScan?: boolean;
+  scannedCountHint?: number;
   scanLimit?: number;
   maxRepairs?: number;
   targetIssueId?: string;
@@ -3166,6 +3238,7 @@ async function runServerLinkAutoRepair(options: {
       maxRepairs: options.maxRepairs ?? cfg.maxRepairsPerRun,
       autoApply: options.autoApply,
       skipScan: options.skipScan,
+      scannedCountHint: options.scannedCountHint,
       targetIssueId: options.targetIssueId,
       forceRetryCooldown: options.forceRetryCooldown
     });
@@ -3428,11 +3501,13 @@ async function runMaintenance(options: {
       const effectiveMonths = cleanupMonths > 0 ? cleanupMonths : 1;
       cleanupSummary = pruneOldDatabaseLogs(effectiveMonths);
 
-      // Sanitize malformed orphan records in issues.json if any exist
+      // Sanitize malformed orphan or AI refusal stub records in issues.json if any exist
       let malformedRemoved = 0;
       const allIssues = readLocalCollection('issues');
       if (Array.isArray(allIssues) && allIssues.length > 0) {
-        const cleanIssues = allIssues.filter((item: any) => item && typeof item === 'object' && item.id && item.title);
+        const cleanIssues = allIssues.filter(
+          (item: any) => item && typeof item === 'object' && item.id && item.title && !isInvalidOrRefusalIssue(item)
+        );
         malformedRemoved = allIssues.length - cleanIssues.length;
         if (malformedRemoved > 0) {
           writeLocalCollection('issues', cleanIssues);
@@ -3539,7 +3614,8 @@ async function runMaintenance(options: {
           try {
             const repairRes = await runServerLinkAutoRepair({
               triggeredBy: 'maintenance',
-              skipScan: true
+              skipScan: true,
+              scannedCountHint: checkedCount
             });
             if (!repairRes.lockSkipped && repairRes.report) {
               linkResult += ` · 무료 AI 자동 교정 ${repairRes.report.autoAppliedCount}건 반영`;
@@ -3647,7 +3723,10 @@ function initializeBackgroundSchedulers() {
 // Non-blocking periodic Live AI Model Discovery & 6-Hour Benchmark Auto-Rotation
 const runScheduledModelDiscovery = async (forceRotate = false) => {
   try {
-    const validGeminiKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder).map((k) => k.value);
+    const nowMs = Date.now();
+    const validGeminiKeys = getAllAvailableKeys()
+      .filter((k) => !k.isPlaceholder && nowMs >= (keyInvalidUntil.get(k.value) || 0))
+      .map((k) => k.value);
     const res = await discoverAndRotateModels({
       geminiApiKeys: validGeminiKeys,
       trigger: 'schedule-6h',
@@ -3802,7 +3881,7 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
 
     const issues = readLocalCollection('issues');
     const collectedInWindow = issues.filter((item: any) => {
-      if (!item?.createdAt) return false;
+      if (!item?.createdAt || isInvalidOrRefusalIssue(item)) return false;
       const t = new Date(item.createdAt).getTime();
       if (!Number.isFinite(t)) return false;
       return t >= nowMs - windowMs && t <= nowMs + 60000;
@@ -3835,6 +3914,16 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
         false,
         { syncFeed: true }
       ).catch(() => {});
+    } else {
+      const outcomeDetail =
+        (syncOutcome && 'message' in syncOutcome && syncOutcome.message) ||
+        (syncOutcome && 'error' in syncOutcome && syncOutcome.error) ||
+        '신규 후보 없음(중복/API 대기)';
+      await logSyncEvent({
+        type: 'info',
+        source: 'collector-cadence-watchdog',
+        message: `${intervalHours}시간 주기 보완 완료: 신규 추가 0건 (${String(outcomeDetail).slice(0, 120)})`
+      });
     }
   } catch (wdErr: any) {
     console.warn('[Collector Watchdog] Skipped:', wdErr?.message || wdErr);
@@ -3994,40 +4083,84 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         return clean;
       };
 
+      // Strip any local invalid/refusal placeholder stubs before delta merging
+      const filteredLocalIssues = localIssues.filter((item: any) => !isInvalidOrRefusalIssue(item));
+      if (filteredLocalIssues.length < localIssues.length) {
+        writeLocalCollection('issues', filteredLocalIssues);
+      }
+
       const deltaIssues: any[] = [];
       for (const rawRemote of remoteIssues) {
         const remote = sanitizeRemoteIssue(rawRemote);
         if (!remote || !remote.title || !remote.code || !remote.category || !remote.symptoms) continue;
+        if (isInvalidOrRefusalIssue(remote)) continue;
         const remoteKey = `${String(remote.code || '').toUpperCase().trim()}::${String(remote.title || '').toLowerCase().trim()}`;
         const existing = (remote.id && localById.get(String(remote.id))) || localByCodeTitle.get(remoteKey);
         if (!existing) {
+          const remoteUrlsRaw = Array.isArray(remote.sourceUrls) ? remote.sourceUrls : [];
+          const remoteSpecificUrls = remoteUrlsRaw.filter(
+            (u: any) =>
+              typeof u === 'string' &&
+              !isGenericMicrosoftLandingUrl(u) &&
+              !isOffTopicMicrosoftUrl(u, remote)
+          );
+          const effectiveNewUrls = remoteSpecificUrls.length > 0 ? remoteSpecificUrls : remoteUrlsRaw;
+          const reconciledNewBroken = (Array.isArray(remote.brokenLinks) ? remote.brokenLinks : []).filter(
+            (u: any) => typeof u === 'string' && effectiveNewUrls.includes(u)
+          );
           deltaIssues.push({
             ...remote,
+            sourceUrls: effectiveNewUrls,
+            brokenLinks: reconciledNewBroken,
+            hasBrokenLinks: reconciledNewBroken.length > 0,
             source: remote.source || 'GitHub Actions Autonomous Collector'
           });
         } else {
           const remoteTime = remote.updatedAt ? new Date(remote.updatedAt).getTime() : 0;
           const localTime = existing.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
+          const remoteUrlsRaw = Array.isArray(remote.sourceUrls) ? remote.sourceUrls : [];
+          const existingUrlsRaw = Array.isArray(existing.sourceUrls) ? existing.sourceUrls : [];
+          const remoteSpecificUrls = remoteUrlsRaw.filter(
+            (u: any) =>
+              typeof u === 'string' &&
+              !isGenericMicrosoftLandingUrl(u) &&
+              !isOffTopicMicrosoftUrl(u, remote)
+          );
+          const existingSpecificUrls = existingUrlsRaw.filter(
+            (u: any) =>
+              typeof u === 'string' &&
+              !isGenericMicrosoftLandingUrl(u) &&
+              !isOffTopicMicrosoftUrl(u, existing)
+          );
+          const effectiveRemoteUrls =
+            remoteSpecificUrls.length > 0
+              ? remoteSpecificUrls
+              : (existingSpecificUrls.length > 0 ? existingSpecificUrls : remoteUrlsRaw);
+          const preserveLocalUrls = remoteSpecificUrls.length === 0 && existingSpecificUrls.length > 0;
           const sameSourceUrls =
-            JSON.stringify(Array.isArray(existing.sourceUrls) ? existing.sourceUrls : []) ===
-            JSON.stringify(Array.isArray(remote.sourceUrls) ? remote.sourceUrls : []);
+            JSON.stringify(existingUrlsRaw) === JSON.stringify(effectiveRemoteUrls);
           const localCheckMs = existing.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
           const remoteCheckMs = remote.lastLinkCheckAt ? new Date(remote.lastLinkCheckAt).getTime() : 0;
           const remoteHasNewerLinkCheck = sameSourceUrls && remoteCheckMs > localCheckMs;
 
           if (remoteTime > localTime || remoteHasNewerLinkCheck) {
-            const keepLocalLinkState = sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs;
+            const keepLocalLinkState = preserveLocalUrls || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
+            const rawBroken = keepLocalLinkState
+              ? (Array.isArray(existing.brokenLinks) ? existing.brokenLinks : [])
+              : (Array.isArray(remote.brokenLinks) ? remote.brokenLinks : []);
+            const reconciledBroken = rawBroken.filter(
+              (u: any) => typeof u === 'string' && effectiveRemoteUrls.includes(u)
+            );
             deltaIssues.push({
               ...remote,
               id: existing.id || remote.id,
+              sourceUrls: effectiveRemoteUrls,
               source: remote.source || existing.source || 'GitHub Actions Autonomous Collector',
               updatedAt: remoteTime > localTime ? remote.updatedAt : (existing.updatedAt || remote.updatedAt),
-              ...(keepLocalLinkState
-                ? {
-                    hasBrokenLinks: Boolean(existing.hasBrokenLinks),
-                    brokenLinks: Array.isArray(existing.brokenLinks) ? existing.brokenLinks : [],
-                    lastLinkCheckAt: existing.lastLinkCheckAt
-                  }
+              brokenLinks: reconciledBroken,
+              hasBrokenLinks: reconciledBroken.length > 0,
+              ...(keepLocalLinkState && existing.lastLinkCheckAt
+                ? { lastLinkCheckAt: existing.lastLinkCheckAt }
                 : {})
             });
           }
@@ -11185,16 +11318,24 @@ jobs:
       const issuesWithLinks = issues.filter((i: any) => Array.isArray(i?.sourceUrls) && i.sourceUrls.length > 0);
       const checkedIssues = issuesWithLinks.filter((i: any) => Boolean(i.lastLinkCheckAt));
       const brokenIssues = issuesWithLinks
-        .filter((i: any) => Boolean(i.hasBrokenLinks) && Array.isArray(i.brokenLinks) && i.brokenLinks.length > 0)
-        .map((i: any) => ({
-          id: i.id,
-          code: i.code,
-          title: i.title,
-          category: i.category,
-          sourceUrls: i.sourceUrls,
-          brokenLinks: i.brokenLinks,
-          lastLinkCheckAt: i.lastLinkCheckAt || null
-        }));
+        .map((i: any) => {
+          const srcSet = new Set(Array.isArray(i.sourceUrls) ? i.sourceUrls : []);
+          const activeBroken = Array.isArray(i.brokenLinks)
+            ? i.brokenLinks.filter((u: string) => srcSet.has(u))
+            : [];
+          return {
+            id: i.id,
+            code: i.code,
+            title: i.title,
+            category: i.category,
+            sourceUrls: i.sourceUrls,
+            brokenLinks: activeBroken,
+            hasActiveBroken: Boolean(i.hasBrokenLinks) && activeBroken.length > 0,
+            lastLinkCheckAt: i.lastLinkCheckAt || null
+          };
+        })
+        .filter((i: any) => i.hasActiveBroken)
+        .map(({ hasActiveBroken: _ignored, ...rest }: any) => rest);
 
       const brokenUrlsCount = brokenIssues.reduce((acc: number, item: any) => acc + (item.brokenLinks?.length || 0), 0);
       const pendingProposalsCount = proposals.filter((p: any) => p.status === 'pending').length;

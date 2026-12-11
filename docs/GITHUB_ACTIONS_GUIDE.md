@@ -243,9 +243,9 @@ GitHub Actions가 문제 없이 자동 커밋하고 AI API를 호출하려면 **
 ### 2) 실시간 웹 그라운딩 (Google Search Grounding)
 `tools: [{ googleSearch: {} }]` 옵션을 활성화하여, 단순 사전 학습된 지식이 아니라 **Microsoft 공식 지원 문서(support.microsoft.com), Windows 11 24H2/23H2 최신 릴리즈 노트, TechNet 포럼**의 실시간 오류 해결책을 검색하고 반영합니다.
 
-### 3) 스마트 중복 방지 알고리즘 (Zero-Duplication Engine)
+### 3) 스마트 중복 방지 및 AI 거절 스텁·오매칭 URL 차단 (`Zero-Duplication & Integrity Guard`)
 - 기존 `data/issues.json`에 이미 존재하는 오류 코드(`avoidCodes`)와 최근 제목 목록(`avoidTitles`)을 추출하여 프롬프트의 회피 리스트로 전달합니다.
-- AI가 응답한 후에도 코드와 제목의 정규화(공백 및 대소문자 제거) 비교를 통해 2차 필터링을 수행합니다.
+- AI가 응답한 후에도 코드/제목 정규화 중복 비교뿐만 아니라, `isInvalidOrRefusalIssue`(제외 목록 오독 거절 스텁 차단) 및 `isGenericMicrosoftLandingUrl`/`isOffTopicMicrosoftUrl`(일반 포털 및 비-Windows 제품·주제 불일치 Microsoft URL 제거)로 2차 필터링을 수행합니다.
 
 ### 4) 안전한 PowerShell 스크립트 검증
 생성된 모든 PowerShell 명령어는 시스템을 파괴하는 위험 명령어(`Format-Volume`, `rm -rf`, 무분별한 파일 삭제 등)가 배제되며, 진단(`sfc`, `dism`, `netsh`, 서비스 재기동 등) 위주의 안전한 명령어로 표준화됩니다.
@@ -288,7 +288,7 @@ INPUT_TOPIC="네트워크" BATCH_SIZE=2 npm run collect:github
 
 ---
 
-## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.123.3 최신)
+## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.123.11 최신)
 
 Windows Fix Wizard 웹 애플리케이션의 **관리자 콘솔 (Admin Console)**은 `GitOps · 수집 제어` · `Pages 배포 로그` · `AI 라우터 · 키 관리` · `모니터링 · 복구` · `이슈 DB · 백업 · 관리자` 5대 상단 서브탭으로 구성되며(관리자 전용 2탭 인증 보호), **`GitOps · 수집 제어`** 탭(`GitHub Actions & GitOps 자율 데이터 수집 센터`)에서 모든 수집·동기화 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
 

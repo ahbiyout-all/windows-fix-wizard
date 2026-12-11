@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.9";
+const APP_VERSION = "3.123.11";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -862,6 +862,17 @@ const computeFullDatasetBreakdown = (
 
   for (const issue of safeList) {
     if (!issue) continue;
+    const issueIdLower = String(issue.id || '').toLowerCase();
+    const issueCodeLower = String(issue.code || '').toLowerCase();
+    const issueTitleLower = String(issue.title || '').trim().toLowerCase();
+    if (
+      issueIdLower.includes('--excluded--') ||
+      /\(excluded\)/i.test(issueCodeLower) ||
+      issueTitleLower === 'reserved' ||
+      issueTitleLower === 'excluded'
+    ) {
+      continue;
+    }
     const src = String(issue.source || '').toLowerCase();
     const idStr = String(issue.id || '').toLowerCase();
     const isGithub = src.includes('github') || idStr.startsWith('gh-') || idStr.includes('github');
@@ -11851,13 +11862,18 @@ export default function App() {
               ]);
       const safeUrls = extractHttpUrlsList(Array.isArray(bestMatch.sourceUrls) ? bestMatch.sourceUrls : []);
 
+      const resolvedKbScript =
+        bestMatch.script && bestMatch.script.trim().length >= 15
+          ? bestMatch.script.trim()
+          : generateDefaultPowerShellScript(bestMatch.code, bestMatch.category, displayTitle);
+
       return {
         code: bestMatch.code,
         title: displayTitle,
         diagnosis: `[${isEn ? 'Microsoft Knowledge Base' : '내장 Microsoft 해결 가이드'}: ${displayTitle}]\n${displaySymptoms}`,
-        isScriptApplicable: Boolean(bestMatch.script && bestMatch.script.trim().length > 0),
-        script: bestMatch.script ? bestMatch.script.trim() : "",
-        scriptSafetyWarning: bestMatch.script
+        isScriptApplicable: Boolean(resolvedKbScript && resolvedKbScript.trim().length > 0),
+        script: resolvedKbScript,
+        scriptSafetyWarning: resolvedKbScript
           ? (isEn ? "Execute with Administrator privileges in PowerShell after creating a system restore point." : "시스템 복원 지점을 생성한 후 관리자 권한 PowerShell에서 신중하게 실행하십시오.")
           : (isEn ? "No automated script required." : "스크립트가 제공되지 않는 가이드입니다."),
         manualSteps: steps,
@@ -13156,17 +13172,22 @@ export default function App() {
                       isEn && issue.manualSteps_en && issue.manualSteps_en.length > 0
                         ? issue.manualSteps_en
                         : issue.manualSteps || [];
+                    const resolvedTitle = isEn ? (issue.title_en || issue.title) : issue.title;
+                    const resolvedWizardScript =
+                      issue.script && issue.script.trim().length >= 15
+                        ? issue.script.trim()
+                        : generateDefaultPowerShellScript(issue.code, issue.category, resolvedTitle);
                     setWizardRollbackEnabled(includeRollback);
                     setWizardSafetyOverride(false);
                     setError(null);
-                    setQuery(issue.code ? `${issue.code} ${isEn ? (issue.title_en || issue.title) : issue.title}` : issue.title);
+                    setQuery(issue.code ? `${issue.code} ${resolvedTitle}` : issue.title);
                     setResult({
                       code: issue.code,
-                      title: isEn ? (issue.title_en || issue.title) : issue.title,
-                      diagnosis: `[${isEn ? 'Guided KB Match' : '증상 마법사 검증 가이드'}: ${issue.code ? `${issue.code} · ` : ''}${isEn ? (issue.title_en || issue.title) : issue.title}]\n${isEn ? (issue.symptoms_en || issue.symptoms) : (issue.symptoms || issue.title)}`,
-                      isScriptApplicable: Boolean(issue.script && issue.script.trim().length > 0),
-                      script: issue.script || '',
-                      scriptSafetyWarning: issue.script
+                      title: resolvedTitle,
+                      diagnosis: `[${isEn ? 'Guided KB Match' : '증상 마법사 검증 가이드'}: ${issue.code ? `${issue.code} · ` : ''}${resolvedTitle}]\n${isEn ? (issue.symptoms_en || issue.symptoms) : (issue.symptoms || issue.title)}`,
+                      isScriptApplicable: Boolean(resolvedWizardScript && resolvedWizardScript.trim().length > 0),
+                      script: resolvedWizardScript,
+                      scriptSafetyWarning: resolvedWizardScript
                         ? (isEn
                             ? 'Pre-flight validated PowerShell fix. Keep Auto-Rollback enabled to create a System Restore Point & automatic registry backup before changes.'
                             : '사전 안전 검증(AST+린트)이 연동된 PowerShell 스크립트입니다. 자동 롤백 포인트 생성을 켜두면 실행 전 시스템 복원 지점과 레지스트리 백업이 자동 생성됩니다.')

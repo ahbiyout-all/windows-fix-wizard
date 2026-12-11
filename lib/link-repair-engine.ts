@@ -74,6 +74,46 @@ export function isSafeExternalHttpUrl(rawUrl: unknown): boolean {
   }
 }
 
+export function isInvalidOrRefusalIssue(raw: any): boolean {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return true;
+  const id = String(raw.id || '').trim().toLowerCase();
+  const code = String(raw.code || '').trim().toLowerCase();
+  const title = String(raw.title || '').trim().toLowerCase();
+  const titleEn = String(raw.title_en || '').trim().toLowerCase();
+  const symptoms = String(raw.symptoms || '').trim().toLowerCase();
+  const symptomsEn = String(raw.symptoms_en || '').trim().toLowerCase();
+  const script = String(raw.script || '').trim().toLowerCase();
+  const stepsText = [
+    ...(Array.isArray(raw.manualSteps) ? raw.manualSteps : []),
+    ...(Array.isArray(raw.manualSteps_en) ? raw.manualSteps_en : [])
+  ]
+    .map((s) => String(s || '').toLowerCase())
+    .join(' ');
+
+  if (!title || title.length < 3 || !code || !symptoms || symptoms.length < 4) {
+    return true;
+  }
+  if (id.includes('--excluded--') || /\(excluded\)/i.test(code)) {
+    return true;
+  }
+  const placeholderTitles = new Set(['reserved', 'excluded', 'n/a', 'none', 'skip', 'placeholder', 'invalid']);
+  if (placeholderTitles.has(title) || (titleEn && placeholderTitles.has(titleEn))) {
+    return true;
+  }
+  const combinedNarrative = `${symptoms} ${symptomsEn} ${stepsText}`;
+  if (
+    /제외\s*목록|제외.*포함되어.*사용할 수 없|유효한 항목으로 사용할 수 없|prohibited list|exclusion list|excluded code|cannot serve as a valid|not used as a troubleshooting|unable to fulfill|cannot generate.*excluded/i.test(
+      combinedNarrative
+    )
+  ) {
+    return true;
+  }
+  if (/no repair action performed|no action performed/i.test(script)) {
+    return true;
+  }
+  return false;
+}
+
 export function isOfficialMicrosoftDomain(rawUrl: string): boolean {
   try {
     const parsed = new URL(rawUrl);
@@ -339,6 +379,7 @@ function extractCandidateUrlsFromAiResponse(
   for (const c of candidates) {
     const cleanUrl = String(c.url || '').trim();
     if (!cleanUrl || seen.has(cleanUrl)) continue;
+    if (isGenericMicrosoftLandingUrl(cleanUrl)) continue;
     seen.add(cleanUrl);
     deduped.push({ ...c, url: cleanUrl });
   }
@@ -350,13 +391,26 @@ async function verifyCandidateList(
   brokenUrl: string,
   providerLabel: string,
   modelLabel: string,
-  tier: 'keyless' | 'free-key' | 'gemini-search'
+  tier: 'keyless' | 'free-key' | 'gemini-search',
+  issue?: {
+    code?: string;
+    title?: string;
+    title_en?: string;
+    category?: string;
+  }
 ): Promise<DiscoveredMicrosoftUrlResult | null> {
   const brokenNorm = brokenUrl.trim().replace(/\/+$/, '').toLowerCase();
-  for (const cand of candidates.slice(0, 6)) {
+  for (const cand of candidates.slice(0, 8)) {
     if (!cand?.url) continue;
     const rawCand = cand.url.trim();
-    if (!isSafeExternalHttpUrl(rawCand) || !isOfficialMicrosoftDomain(rawCand)) continue;
+    if (
+      !isSafeExternalHttpUrl(rawCand) ||
+      !isOfficialMicrosoftDomain(rawCand) ||
+      isGenericMicrosoftLandingUrl(rawCand) ||
+      isOffTopicMicrosoftUrl(rawCand, issue)
+    ) {
+      continue;
+    }
 
     const check = await verifyUrlWithStatus(rawCand);
     const resolvedUrl = (check.finalUrl || rawCand).trim();
@@ -365,7 +419,9 @@ async function verifyCandidateList(
       check.reachable &&
       resolvedNorm !== brokenNorm &&
       isSafeExternalHttpUrl(resolvedUrl) &&
-      isOfficialMicrosoftDomain(resolvedUrl)
+      isOfficialMicrosoftDomain(resolvedUrl) &&
+      !isGenericMicrosoftLandingUrl(resolvedUrl) &&
+      !isOffTopicMicrosoftUrl(resolvedUrl, issue)
     ) {
       return {
         url: resolvedUrl,
@@ -384,23 +440,91 @@ async function verifyCandidateList(
   return null;
 }
 
-function isGenericMicrosoftLandingUrl(rawUrl: string): boolean {
+export function isGenericMicrosoftLandingUrl(rawUrl: string): boolean {
   try {
     const u = new URL(rawUrl);
     const p = u.pathname.replace(/\/+$/, '').toLowerCase();
-    return (
-      p === '' ||
-      p === '/ko-kr' ||
-      p === '/en-us' ||
-      p === '/ko-kr/windows' ||
-      p === '/en-us/windows' ||
-      p === '/ko-kr/docs' ||
-      p === '/en-us/docs' ||
-      p === '/ko-kr/search' ||
-      p === '/en-us/search'
-    );
+    const noLocale = p.replace(/^\/[a-z]{2}-[a-z]{2}(?=\/|$)/, '') || '/';
+    const genericPaths = new Set([
+      '',
+      '/',
+      '/windows',
+      '/windows/resources',
+      '/windows/deployment',
+      '/windows/release-health',
+      '/windows/experience',
+      '/windows-update',
+      '/docs',
+      '/search',
+      '/troubleshoot',
+      '/troubleshoot/windows',
+      '/troubleshoot/windows-client',
+      '/troubleshoot/windows-server',
+      '/support',
+      '/support/windows',
+      '/help'
+    ]);
+    if (genericPaths.has(p) || genericPaths.has(noLocale)) {
+      return true;
+    }
+    return false;
   } catch {
     return true;
+  }
+}
+
+export function isOffTopicMicrosoftUrl(
+  rawUrl: string,
+  issue?: {
+    code?: string;
+    title?: string;
+    title_en?: string;
+    category?: string;
+  }
+): boolean {
+  try {
+    const u = new URL(rawUrl);
+    const p = u.pathname.toLowerCase();
+    const noLocale = p.replace(/^\/[a-z]{2}-[a-z]{2}(?=\/|$)/, '') || '/';
+    const contextText = `${issue?.code || ''} ${issue?.title || ''} ${issue?.title_en || ''} ${issue?.category || ''}`.toLowerCase();
+
+    // Block non-Windows enterprise product troubleshooting paths (SQL, Azure, Exchange, M365, Intune, etc.)
+    const nonWindowsRules: Array<{ pathRe: RegExp; allowIfRe: RegExp }> = [
+      { pathRe: /^\/(?:troubleshoot\/)?sql(?:\/|$)/, allowIfRe: /\bsql\b|database engine/ },
+      { pathRe: /^\/(?:troubleshoot\/)?azure(?:\/|$)/, allowIfRe: /\bazure\b/ },
+      { pathRe: /^\/(?:troubleshoot\/)?exchange(?:\/|$)/, allowIfRe: /\bexchange\b/ },
+      { pathRe: /^\/(?:troubleshoot\/)?dynamics/, allowIfRe: /\bdynamics\b/ },
+      { pathRe: /^\/(?:troubleshoot\/)?power-(?:bi|apps|automate)(?:\/|$)/, allowIfRe: /power\s?(?:bi|apps|automate)/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|m365|sharepoint|teams|onedrive|office)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:intune|mem|configmgr)(?:\/|$)/, allowIfRe: /\bintune\b|\bsccm\b|configmgr/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:dotnet|visualstudio|vs|copilot)(?:\/|$)/, allowIfRe: /\.net|dotnet|visual studio|copilot/ }
+    ];
+    for (const rule of nonWindowsRules) {
+      if (rule.pathRe.test(noLocale) && !rule.allowIfRe.test(contextText)) {
+        return true;
+      }
+    }
+
+    // Prevent Windows Update generic fixers from being attached to non-Update issues (e.g. Activation, Network Share, Audio, BSOD)
+    if (issue && (issue.category || issue.title || issue.title_en || issue.code)) {
+      const isUpdateArticle =
+        /fix-windows-update-errors|windows-update-issues-troubleshooting|additional-resources-for-windows-update|troubleshoot-windows-update/.test(
+          noLocale
+        );
+      if (isUpdateArticle) {
+        const hasUpdateContext =
+          /업데이트|\bupdate\b|wuauserv|\bbits\b|\bwsus\b|\bkb\d{6,}\b|0x8024|0x800f0|0x80072ee2|0x80072efe|0x80070002|0x80070003|0x80070020|0x80070422|0x800705b4|winre/i.test(
+            contextText
+          );
+        if (!hasUpdateContext) {
+          return true;
+        }
+      }
+    }
+
+    return false;
+  } catch {
+    return false;
   }
 }
 
@@ -430,12 +554,25 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       .trim();
   } catch {}
 
+  const categoryHintMap: Array<{ re: RegExp; hint: string }> = [
+    { re: /정품인증|activation|slmgr|product\s?key|0xc004/i, hint: 'windows activation error codes' },
+    { re: /네트워크|network|dns|tcp|winsock|smb|shared|0x800704cf|0x80070035/i, hint: 'windows networking troubleshoot' },
+    { re: /업데이트|update|wuauserv|bits|0x8024|0x800f0/i, hint: 'windows update troubleshoot' },
+    { re: /스토어|store|appx|0x80073/i, hint: 'microsoft store appx troubleshoot' },
+    { re: /보안|백신|defender|smartscreen|tpm|bitlocker/i, hint: 'microsoft defender windows security' },
+    { re: /오디오|사운드|audio|sound|wasapi/i, hint: 'windows audio sound troubleshoot' },
+    { re: /디스플레이|그래픽|display|graphics|dxgi|wddm/i, hint: 'windows display graphics driver' },
+    { re: /블루스크린|bsod|bugcheck|kernel|system/i, hint: 'windows bug check stop error' },
+    { re: /저장소|디스크|파일|ntfs|storage|disk|vss/i, hint: 'windows storage ntfs disk' }
+  ];
+  const matchedHint = categoryHintMap.find((m) => m.re.test(`${issue.category || ''} ${titleEn} ${rawCode}`))?.hint || '';
+
   const queries: Array<{ q: string; locale: string }> = [];
   if (hasSpecificCode) {
+    queries.push({ q: `windows ${rawCode} ${matchedHint}`.trim(), locale: 'en-us' });
     queries.push({ q: `windows ${rawCode}`, locale: 'ko-kr' });
-    queries.push({ q: `windows ${rawCode}`, locale: 'en-us' });
   }
-  const combinedEn = [hasSpecificCode ? rawCode : '', titleEn || urlSlugTokens]
+  const combinedEn = [hasSpecificCode ? rawCode : '', titleEn || urlSlugTokens || matchedHint]
     .filter(Boolean)
     .join(' ')
     .trim()
@@ -447,7 +584,18 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
     queries.push({ q: titleKo.slice(0, 80), locale: 'ko-kr' });
   }
 
-  const results: Array<{ url: string; title?: string; reason?: string }> = [];
+  const normalizedCodeLower = rawCode.toLowerCase();
+  const shortHexCode = normalizedCodeLower.replace(/^0x0+/, '0x');
+  const techTokens = Array.from(
+    new Set(
+      `${titleEn} ${urlSlugTokens} ${matchedHint}`
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((t) => t.length >= 4 && !['windows', 'error', 'issue', 'failed', 'troubleshooting', 'microsoft'].includes(t))
+    )
+  ).slice(0, 10);
+
+  const scoredResults: Array<{ url: string; title?: string; reason?: string; score: number }> = [];
   const seen = new Set<string>();
   const brokenNorm = brokenUrl.trim().replace(/\/+$/, '').toLowerCase();
 
@@ -456,7 +604,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.9',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.11',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)
@@ -467,7 +615,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       for (const hit of hits) {
         const hitUrl = typeof hit?.url === 'string' ? hit.url.trim() : '';
         if (!hitUrl || !isSafeExternalHttpUrl(hitUrl) || !isOfficialMicrosoftDomain(hitUrl)) continue;
-        if (isGenericMicrosoftLandingUrl(hitUrl)) continue;
+        if (isGenericMicrosoftLandingUrl(hitUrl) || isOffTopicMicrosoftUrl(hitUrl, issue)) continue;
         const norm = hitUrl.replace(/\/+$/, '').toLowerCase();
         if (norm === brokenNorm || seen.has(norm)) continue;
         seen.add(norm);
@@ -475,19 +623,45 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
           .replace(/<[^>]+>/g, '')
           .trim()
           .slice(0, 140);
-        results.push({
-          url: hitUrl,
-          title: cleanTitle || 'Microsoft Learn Official Documentation',
-          reason: `Microsoft Learn 공식 검색(${locale}) 기반 대체 문서 검증 통과`
-        });
-        if (results.length >= 8) break;
+        const hay = `${norm} ${cleanTitle.toLowerCase()}`;
+        let score = 0;
+        const codeMatched = hasSpecificCode && (hay.includes(normalizedCodeLower) || (shortHexCode.length >= 4 && hay.includes(shortHexCode)));
+        if (codeMatched) {
+          score += 100;
+        }
+        let tokenMatches = 0;
+        for (const tok of techTokens) {
+          if (hay.includes(tok)) {
+            score += 12;
+            tokenMatches++;
+          }
+        }
+        // Only grant /troubleshoot/ bonus when the article already matches code or at least 1 topic token
+        if ((codeMatched || tokenMatches > 0) && /\/(troubleshoot|debugger|bug-check|support)\/|error-|resolve-/.test(norm)) {
+          score += 35;
+        }
+        if (/\/resources\/?$|overview\/?$/i.test(norm)) {
+          score -= 40;
+        }
+        if (locale === 'ko-kr' && score > 0) {
+          score += 5;
+        }
+        // Enforce minimum semantic relevance threshold so unrelated articles are never auto-applied
+        if (codeMatched || (tokenMatches >= 2 && score >= 45)) {
+          scoredResults.push({
+            url: hitUrl,
+            title: cleanTitle || 'Microsoft Learn Official Documentation',
+            reason: `Microsoft Learn 공식 검색(${locale}) 기반 대체 문서 검증 통과`,
+            score
+          });
+        }
       }
-      if (results.length >= 4) break;
     } catch {
       // non-fatal, continue fallback queries
     }
   }
-  return results;
+  scoredResults.sort((a, b) => b.score - a.score);
+  return scoredResults.slice(0, 8).map(({ score: _score, ...rest }) => rest);
 }
 
 /**
@@ -572,7 +746,8 @@ export async function discoverOfficialMicrosoftReplacement(params: {
           brokenUrl,
           keylessRes.provider,
           keylessRes.modelUsed,
-          'keyless'
+          'keyless',
+          issue
         );
         if (verified) return verified;
       }
@@ -598,7 +773,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       if (res?.text) {
         recordRegistryUsage(pid, res.modelUsed, false);
         const candidates = extractCandidateUrlsFromAiResponse(res.text, msLearnCandidates);
-        const verified = await verifyCandidateList(candidates, brokenUrl, pid, res.modelUsed, 'free-key');
+        const verified = await verifyCandidateList(candidates, brokenUrl, pid, res.modelUsed, 'free-key', issue);
         if (verified) return verified;
       }
     } catch {
@@ -613,7 +788,8 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       brokenUrl,
       'microsoft-learn-search',
       'learn.microsoft.com/api/search',
-      'keyless'
+      'keyless',
+      issue
     );
     if (directVerified) return directVerified;
   }
@@ -664,7 +840,8 @@ export async function discoverOfficialMicrosoftReplacement(params: {
           brokenUrl,
           'gemini-search',
           modelName,
-          'gemini-search'
+          'gemini-search',
+          issue
         );
         if (verified) return verified;
       } catch (err: any) {
@@ -692,6 +869,7 @@ export async function runAutonomousLinkRepairCycle(options: {
   maxRepairs?: number;
   autoApply?: boolean;
   skipScan?: boolean;
+  scannedCountHint?: number;
   targetIssueId?: string;
   forceRetryCooldown?: boolean;
 }): Promise<{
@@ -720,12 +898,12 @@ export async function runAutonomousLinkRepairCycle(options: {
   });
 
   let changedIssues = false;
-  let scannedIssuesCount = 0;
+  let scannedIssuesCount = options.skipScan ? Math.max(0, Number(options.scannedCountHint || 0)) : 0;
 
   // Phase A: Rotating scan of stale / previously-flagged issues (unless skipped)
   if (!options.skipScan) {
     const scanTargets = workingIssues
-      .filter((issue) => Array.isArray(issue?.sourceUrls) && issue.sourceUrls.length > 0)
+      .filter((issue) => !isInvalidOrRefusalIssue(issue) && Array.isArray(issue?.sourceUrls) && issue.sourceUrls.length > 0)
       .filter((issue) => !options.targetIssueId || issue.id === options.targetIssueId)
       .sort((a, b) => {
         // Prioritize already-broken issues first, then never-checked / oldest checks
@@ -879,7 +1057,7 @@ export async function runAutonomousLinkRepairCycle(options: {
               )
             : [verified.url];
           const nextBrokenLinks = Array.isArray(curIssue.brokenLinks)
-            ? curIssue.brokenLinks.filter((u: string) => u !== brokenUrl)
+            ? curIssue.brokenLinks.filter((u: string) => u !== brokenUrl && nextSourceUrls.includes(u))
             : [];
           workingIssues[issueIdx] = {
             ...curIssue,
@@ -916,6 +1094,23 @@ export async function runAutonomousLinkRepairCycle(options: {
         brokenUrl,
         reason: itemErr?.message || '공식 URL 탐색 중 오류 발생'
       });
+    }
+  }
+
+  // Reconcile stale brokenLinks flags across all workingIssues (never keep URLs absent from sourceUrls)
+  for (let idx = 0; idx < workingIssues.length; idx++) {
+    const it = workingIssues[idx];
+    const srcs: string[] = Array.isArray(it?.sourceUrls) ? it.sourceUrls : [];
+    const curBroken: string[] = Array.isArray(it?.brokenLinks) ? it.brokenLinks : [];
+    const reconciledBroken = curBroken.filter((u) => srcs.includes(u));
+    const nextHasBroken = reconciledBroken.length > 0;
+    if (reconciledBroken.length !== curBroken.length || Boolean(it?.hasBrokenLinks) !== nextHasBroken) {
+      workingIssues[idx] = {
+        ...it,
+        brokenLinks: reconciledBroken,
+        hasBrokenLinks: nextHasBroken
+      };
+      changedIssues = true;
     }
   }
 

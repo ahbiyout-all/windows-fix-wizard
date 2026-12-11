@@ -150,7 +150,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Force online activation registry synchronization immediately by running 'slmgr.vbs /ato'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/activation-error-0xc004c003-product-key-blocked"
     ],
     "windowsVersions": [
       "Windows 10",
@@ -169,7 +169,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00",
+    "lastLinkCheckAt": "2026-12-11T08:56:16.838Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green"
   },
@@ -194,7 +194,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Launch Admin PowerShell and deploy UWP registration: 'Get-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\"}'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/ko-kr/answers/questions/2698891/0x80073cf9"
     ],
     "windowsVersions": [
       "Windows 10",
@@ -213,7 +213,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00",
+    "lastLinkCheckAt": "2026-12-11T08:56:19.847Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green"
   },
@@ -538,7 +538,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "reagentc /info; Write-Host 'WinRE partition inspection completed'",
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/ko-kr/answers/questions/2189243/windows-server2022-kb5034439-0x80070643"
     ],
     "windowsVersions": [
       "Windows 10",
@@ -555,7 +555,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00",
+    "lastLinkCheckAt": "2026-12-11T08:56:21.744Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
@@ -680,48 +680,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-11-19T18:45:18.962+09:00"
-  },
-  {
-    "id": "kb-store-0x803f8001",
-    "category": "스토어/앱",
-    "code": "0x803F8001",
-    "title": "Microsoft Store 앱 라이선스 확인 실패 (0x803F8001)",
-    "title_en": "Microsoft Store Check Your Account / Game Launch Error (0x803F8001)",
-    "symptoms": "Minecraft, Xbox 앱 또는 스토어 앱 실행 시 '현재 계정에서 이 앱을 사용할 수 없습니다' 또는 0x803F8001 오류 코드가 출력됩니다.",
-    "symptoms_en": "Minecraft, Xbox app, or Store apps fail to launch with 'Check your account' or error code 0x803F8001.",
-    "manualSteps": [
-      "Microsoft Store 및 Xbox 앱에서 로그아웃한 뒤 동일한 정품 구매 계정으로 재로그인합니다.",
-      "설정 > 시간 및 언어에서 날짜 및 시간과 표준 시간대를 '자동으로 설정'으로 동기화합니다.",
-      "Win + R을 누르고 'wsreset.exe'를 실행하여 스토어 캐시를 초기화합니다.",
-      "설정 > 앱 > 설치된 앱 > '게임 서비스(Gaming Services)' 고급 옵션에서 '복구' 및 '초기화'를 실행합니다."
-    ],
-    "manualSteps_en": [
-      "Sign out from Microsoft Store and Xbox App, then sign back in with correct account.",
-      "Ensure Date & Time and Time Zone are synchronized automatically in Settings.",
-      "Run 'wsreset.exe' to clear Microsoft Store cache.",
-      "Reset 'Gaming Services' and 'Microsoft Store' in Settings > Apps."
-    ],
-    "script": "wsreset.exe; Get-AppxPackage *WindowsStore* | Reset-AppxPackage",
-    "sourceUrls": [
-      "https://support.xbox.com/en-US/help/errors/error-code-0x803F8001"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "0x803F8001",
-      "Microsoft Store",
-      "스토어",
-      "마인크래프트",
-      "Xbox",
-      "wsreset"
-    ],
-    "isLatest": true,
-    "createdAt": "2026-09-03T07:45:54.488Z",
-    "hasBrokenLinks": false,
-    "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:19.373+09:00"
   },
   {
     "id": "kb-store-0x80073d05",
@@ -1212,7 +1170,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Right-click both services, click 'Start', and reboot the system to restore audio playback."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/",
       "https://learn.microsoft.com/en-us/windows/win32/services/service-user-accounts"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -1407,8 +1364,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Navigate to `HKEY_LOCAL_MACHINE\\\\SOFTWARE\\\\Policies\\\\Microsoft\\\\Windows Defender`, delete or set the DWORD values `DisableAntiSpyware` and `DisableAntiVirus` to '0', then restart the PC."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows",
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1456,7 +1412,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Temporarily pause real-time network scanning in Windows Defender Firewall or third-party antivirus and restart the PC."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/en-us/answers/questions/3861340/0x8007003b-during-file-transfer"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1475,12 +1431,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-25T12:22:56.284Z",
-    "updatedAt": "2026-12-11T17:51:04.021+09:00",
+    "updatedAt": "2026-12-11T08:58:31.746Z",
     "verifiedAt": "2026-10-25T12:22:56.284Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-11T08:58:31.746Z"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1504,7 +1460,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Temporarily disable active VPN connections and third-party firewall applications, then restart your system."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting",
+      "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-ethernet-connection-problems-in-windows"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1523,12 +1480,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-25T12:22:56.284Z",
-    "updatedAt": "2026-12-11T17:51:04.021+09:00",
+    "updatedAt": "2026-12-11T08:58:31.878Z",
     "verifiedAt": "2026-10-25T12:22:56.284Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1552,7 +1509,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If an embedded OEM product key exists on the new motherboard, copy the detected key and re-enter it under 'Change product key'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/ko-kr/windows-server/get-started/activation-error-codes"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1571,12 +1528,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-26T00:30:21.960Z",
-    "updatedAt": "2026-12-11T17:51:04.021+09:00",
+    "updatedAt": "2026-12-11T08:58:32.018Z",
     "verifiedAt": "2026-10-26T00:30:21.960Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1622,11 +1579,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-26T06:32:58.664Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-0x800f0831-installing-update",
-      "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-19ffdef1-0396-3925-2a3a-356f21223943"
-    ],
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
   },
   {
@@ -1676,7 +1630,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070005-4c07c724-4054-4a47-a86d-0045f20a8301",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting"
     ],
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
@@ -1703,7 +1656,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the services using 'net start wuauserv' and 'net start cryptsvc', then retry Windows Update."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/",
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -1727,10 +1679,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-26T18:18:15.226Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x800f0988-or-0x800f081f-when-installing-updates-7132e4d0-bf6e-473f-85f0-622f6723ef98"
-    ],
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
   },
   {
@@ -1757,7 +1707,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the PC and click 'Check for updates' in the Windows Security app to download the latest security intelligence."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/",
       "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -1780,10 +1729,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-27T03:52:21.084Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/how-to-troubleshoot-definition-update-issues-for-windows-defender-11488c9f-356c-0f9c-7f30-f20387431c36"
-    ],
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
   },
   {
@@ -1808,8 +1755,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, download and run the standalone Security Intelligence update installer directly from Microsoft Security Intelligence Portal (microsoft.com/en-us/wdsi/definitions)."
     ],
     "sourceUrls": [
-      "https://www.microsoft.com/en-us/wdsi/definitions",
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://www.microsoft.com/en-us/wdsi/definitions"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1833,8 +1779,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://www.microsoft.com/en-us/wdsi/definitions",
-      "https://learn.microsoft.com/en-us/defender-endpoint/manage-updates-baselines-microsoft-defender-antivirus"
+      "https://www.microsoft.com/en-us/wdsi/definitions"
     ],
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
   },
@@ -1862,7 +1807,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Navigate to Settings > Windows Update and click Retry to complete the installation."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/",
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3231msgdesc"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -1886,10 +1830,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-11T17:47:11.347+09:00",
     "verifiedAt": "2026-10-27T11:40:25.456Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4941169a-3c03-4123-bc92-24d12b113944"
-    ],
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
   },
   {
@@ -1965,7 +1907,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run Command Prompt as Administrator and execute 'sc config lanmanworkstation start= auto' to ensure the required workstation service runs automatically."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/ko-kr/answers/questions/2592182/0x80070035"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1988,12 +1930,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-11T17:47:11.347+09:00",
     "verifiedAt": "2026-10-27T17:32:41.141Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/troubleshoot/windows-server/networking/error-0x80070035-cannot-find-network-path",
-      "https://support.microsoft.com/topic/file-sharing-over-a-network-in-windows-b587046d-96ce-4410-a6cb-020b61010b99"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T08:56:30.429Z"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -2017,7 +1956,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run Command Prompt as Administrator and execute 'netsh winhttp reset proxy' to clear stale HTTP proxy settings."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
+      "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-ethernet-connection-problems-in-windows"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2040,12 +1980,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-11T17:47:11.347+09:00",
     "verifiedAt": "2026-10-27T17:32:41.141Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-70404449-a09b-43a4-a574-b49fb55e2241",
-      "https://learn.microsoft.com/troubleshoot/windows-client/networking/network-connectivity-troubleshooting"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2069,7 +2006,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Ensure you are signed in with the correct Microsoft account that holds the digital entitlement and re-activate."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows/resources/",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -2094,7 +2030,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-090702b9-d7b3-462e-a9df-a5723d2e6900",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
@@ -2578,7 +2513,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title_en": "Windows Security Update and Recovery Environment Installation Failure (KB5034441)",
     "symptoms": "Windows 복구 파티션의 크기가 충분하지 않아 보안 관련 업데이트 설치 시 발생하는 오류로, 2024년 초부터 보고된 주요 보안 업데이트 설치 실패 문제입니다.",
     "symptoms_en": "Failure to install security updates due to insufficient storage space in the Windows Recovery Environment (WinRE) partition, a major issue reported since early 2024.",
-    "script": "reagentc /info",
+    "script": "# Windows Update 0X80070643 Automated Repair Script\r\n# Target: Reset Windows Update Components & SoftwareDistribution Cache\r\n\r\nWrite-Host \"[1/5] Stopping Windows Update & BITS Services...\" -ForegroundColor Cyan\r\nStop-Service -Name \"wuauserv\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"bits\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"cryptsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/5] Purging Update Cache Directories...\" -ForegroundColor Cyan\r\nRemove-Item -Path \"$env:SystemRoot\\SoftwareDistribution\\Download\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\nRemove-Item -Path \"$env:SystemRoot\\System32\\catroot2\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[3/5] Re-registering Update DLL Libraries...\" -ForegroundColor Cyan\r\nregsvr32.exe /s wuaueng.dll\r\nregsvr32.exe /s qmgr.dll\r\n\r\nWrite-Host \"[4/5] Restarting Core Update Services...\" -ForegroundColor Cyan\r\nStart-Service -Name \"cryptsvc\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"bits\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"wuauserv\" -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[5/5] Triggering Windows Update Detection Cycle...\" -ForegroundColor Cyan\r\nusoclient StartScan\r\n\r\nWrite-Host \"[+] Windows Update repair complete. Retry updating now.\" -ForegroundColor Green",
     "manualSteps": [
       "명령 프롬프트를 관리자 권한으로 실행합니다.",
       "reagentc /info 명령어를 입력하여 복구 파티션 상태를 확인합니다.",
@@ -2775,58 +2710,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
   },
   {
-    "id": "gh-0x800706ba-mvuh9k8w",
-    "category": "오디오/사운드",
-    "code": "0x800706BA",
-    "title": "Windows 오디오 서비스 응답 없음 및 RPC 서버를 사용할 수 없음 오류 (0x800706BA)",
-    "title_en": "Windows Audio Service Unresponsive and RPC Server Unavailable Error (0x800706BA)",
-    "symptoms": "Windows 10/11 누적 업데이트 진행 후 작업 표시줄의 음량 아이콘에 빨간색 'X' 표시가 나타나며 사운드가 재생되지 않습니다. Windows Audio 서비스(Audiosrv) 또는 AudioEndpointBuilder 서비스가 예기치 않게 중지되고, 서비스를 수동 시작하려고 할 때 'RPC 서버를 사용할 수 없습니다 (0x800706BA)' 오류 메시지가 발생합니다.",
-    "symptoms_en": "After installing Windows 10/11 cumulative updates, a red 'X' appears on the taskbar volume icon and no sound is generated. The Windows Audio service (Audiosrv) or AudioEndpointBuilder service stops unexpectedly, throwing error 0x800706BA (The RPC server is unavailable) when attempting to start them manually.",
-    "script": "Get-Service -Name Audiosrv, AudioEndpointBuilder, RpcSs | Set-Service -StartupType Automatic; Restart-Service -Name RpcSs -Force -ErrorAction SilentlyContinue; Restart-Service -Name AudioEndpointBuilder -Force -ErrorAction SilentlyContinue; Restart-Service -Name Audiosrv -Force; Write-Output 'Windows Audio services successfully re-configured and restarted.'",
-    "manualSteps": [
-      "Win + R 키를 누르고 'services.msc'를 입력하여 서비스 관리자를 엽니다.",
-      "'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', 'Windows Audio' 서비스의 상태가 '실행 중'인지 확인합니다.",
-      "각 서비스의 속성 창에서 시작 유형을 '자동'으로 변경하고, 중지 상태인 경우 '시작' 버튼을 누릅니다.",
-      "설정 변경 후 PC를 다시 시작하여 오디오 출력이 정상화되었는지 확인합니다."
-    ],
-    "manualSteps_en": [
-      "Press Win + R, type 'services.msc', and press Enter to open Services.",
-      "Locate 'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', and 'Windows Audio' services.",
-      "Open properties for each service, set Startup type to 'Automatic', and click 'Start' if stopped.",
-      "Restart your PC after applying changes and verify if audio output is restored."
-    ],
-    "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "Windows Audio Service",
-      "0x800706BA",
-      "RPC Server Unavailable sound",
-      "오디오 서비스 응답 없음",
-      "사운드 빨간색 X 오류"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-10-30T04:34:07.424Z",
-    "updatedAt": "2026-10-30T04:34:07.424Z",
-    "verifiedAt": "2026-10-30T04:34:07.424Z",
-    "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
-  },
-  {
     "id": "gh-code-10--status-device-power-failure--mvuh9k8w",
     "category": "오디오/사운드",
     "code": "Code 10 (STATUS_DEVICE_POWER_FAILURE)",
@@ -2888,7 +2771,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title_en": "Windows Activation Error: License verification failed",
     "symptoms": "Windows 10/11 업데이트 후 하드웨어 변경 감지 또는 디지털 라이선스 연결 해제로 인해 '정품 인증을 받을 수 없음' 메시지가 표시되며 바탕 화면에 워터마크가 나타남.",
     "symptoms_en": "After a Windows update, the system reports 'Unable to activate Windows' due to hardware changes or broken digital license associations, often resulting in an activation watermark.",
-    "script": "slmgr /ato",
+    "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green",
     "manualSteps": [
       "설정 > 시스템 > 정품 인증 메뉴로 이동합니다.",
       "문제 해결사(Troubleshoot) 단추를 클릭합니다.",
@@ -3979,7 +3862,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-03T00:35:02.676Z",
     "updatedAt": "2026-11-03T00:35:02.676Z",
     "verifiedAt": "2026-11-03T00:35:02.676Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-671752b5-e630-4e58-9411-7393437e6d01"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:07.160+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzyhifp",
@@ -4026,7 +3914,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-03T00:35:02.676Z",
     "updatedAt": "2026-11-03T00:35:02.676Z",
     "verifiedAt": "2026-11-03T00:35:02.676Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/february-13-2024-kb5034765-os-builds-22621-3155-and-22631-3155-70362f6d-ef72-46c9-b7b2-10e39c4d2dd6"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:07.162+09:00"
   },
   {
     "id": "gh-0x80073d02-mw0qmi1q",
@@ -4073,7 +3966,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-03T13:42:44.701Z",
     "updatedAt": "2026-11-03T13:42:44.701Z",
     "verifiedAt": "2026-11-03T13:42:44.701Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/account-billing/fixes-or-workarounds-for-recent-issues-in-the-microsoft-store-12a84e62-c0cb-4654-be7d-304b087aed09",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-package-deployment-troubleshooting"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:07.611+09:00"
   },
   {
     "id": "gh-0x80073cf9-mw0qmi1q",
@@ -4120,7 +4019,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-03T13:42:44.701Z",
     "updatedAt": "2026-11-03T13:42:44.701Z",
     "verifiedAt": "2026-11-03T13:42:44.701Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:07.613+09:00"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mw1af634",
@@ -4167,7 +4071,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-03T22:56:54.927Z",
     "updatedAt": "2026-11-03T22:56:54.927Z",
     "verifiedAt": "2026-11-03T22:56:54.927Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/symptom/how-to-fix-whea-uncorrectable-error-0x00000124"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:08.050+09:00"
   },
   {
     "id": "gh-0x00000050--page-fault-in-nonpaged-area--mw1af634",
@@ -4214,7 +4123,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-03T22:56:54.927Z",
     "updatedAt": "2026-11-03T22:56:54.927Z",
     "verifiedAt": "2026-11-03T22:56:54.927Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-4b55700f-4681-54a9-8477-718b34e4d138"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:08.053+09:00"
   },
   {
     "id": "gh-0x80073d02-mw1nd94q",
@@ -4260,7 +4174,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-04T04:59:20.570Z",
     "updatedAt": "2026-11-04T04:59:20.570Z",
     "verifiedAt": "2026-11-04T04:59:20.570Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-app-deployment-issues"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:08.418+09:00"
   },
   {
     "id": "gh-0x80244017-mw1nd94q",
@@ -4306,7 +4225,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-04T04:59:20.570Z",
     "updatedAt": "2026-11-04T04:59:20.570Z",
     "verifiedAt": "2026-11-04T04:59:20.570Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/ko-kr/windows/microsoft-store%EC%97%90-%EC%84%B8%EC%9A%B4-%EC%97%B0%EA%B2%B0-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:08.311+09:00"
   },
   {
     "id": "gh-0xc004c003-mw26cauc",
@@ -4352,7 +4276,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-04T13:50:28.836Z",
     "updatedAt": "2026-11-04T13:50:28.836Z",
     "verifiedAt": "2026-11-04T13:50:28.836Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9",
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:08.761+09:00"
   },
   {
     "id": "gh-0xc004f074-mw26cauc",
@@ -4398,7 +4328,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-04T13:50:28.836Z",
     "updatedAt": "2026-11-04T13:50:28.836Z",
     "verifiedAt": "2026-11-04T13:50:28.836Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:08.868+09:00"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mw2qj4dl",
@@ -4445,7 +4380,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-04T23:15:39.369Z",
     "updatedAt": "2026-11-04T23:15:39.369Z",
     "verifiedAt": "2026-11-04T23:15:39.369Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:09.328+09:00"
   },
   {
     "id": "gh-whea-uncorrectable-error--0x00000124--mw2qj4dl",
@@ -4492,7 +4432,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-04T23:15:39.369Z",
     "updatedAt": "2026-11-04T23:15:39.369Z",
     "verifiedAt": "2026-11-04T23:15:39.369Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/how-to-fix-whea-uncorrectable-error-08da0ce5-b0d1-42da-91e6-6e676794e33d"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:09.176+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw33jiv7",
@@ -4539,7 +4484,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-05T05:19:53.154Z",
     "updatedAt": "2026-11-05T05:19:53.154Z",
     "verifiedAt": "2026-11-05T05:19:53.154Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
+      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62bfe8-6772-556a-4f4d-4956623549e4"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:09.765+09:00"
   },
   {
     "id": "gh-code-43--graphics-device-error--mw33jiv7",
@@ -4586,7 +4537,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-05T05:19:53.154Z",
     "updatedAt": "2026-11-05T05:19:53.154Z",
     "verifiedAt": "2026-11-05T05:19:53.154Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-19544158-450f-48d8-be94-39fa2799db68",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-code-43"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:09.746+09:00"
   },
   {
     "id": "gh-0x80070643-mw3m9k8k",
@@ -4634,7 +4591,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-05T14:04:01.076Z",
     "updatedAt": "2026-11-05T14:04:01.076Z",
     "verifiedAt": "2026-11-05T14:04:01.076Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-79452b48-de8e-438c-a5d6-0b82f066060f"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:10.191+09:00"
   },
   {
     "id": "gh-0x800f081f-mw3m9k8k",
@@ -4682,7 +4644,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-05T14:04:01.076Z",
     "updatedAt": "2026-11-05T14:04:01.076Z",
     "verifiedAt": "2026-11-05T14:04:01.076Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-795e5682-9620-471e-978d-b86e0600a2e3",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshoot"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:47:10.196+09:00"
   },
   {
     "id": "gh-0x80073d05-mw461p9y",
@@ -5395,8 +5363,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Execute System File Checker commands (sfc /scannow and DISM) to repair corrupted network system files."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-windows-update-errors-1888695e-054f-4e9d-7e44-d8470a640904",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshooting"
+      "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-ethernet-connection-problems-in-windows",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5418,7 +5386,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-07T21:29:21.455Z",
     "updatedAt": "2026-11-07T21:29:21.455Z",
     "verifiedAt": "2026-11-07T21:29:21.455Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
   },
   {
     "id": "gh-0x80073d02-mw7cfs5c",
@@ -5743,55 +5714,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Intel SST Code 10 fix",
       "Windows 11 사운드 드라이버 오류",
       "Audio Controller Code 10"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-11-09T04:50:09.216Z",
-    "updatedAt": "2026-11-09T04:50:09.216Z",
-    "verifiedAt": "2026-11-09T04:50:09.216Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0x800706ba-mw8s8p1d",
-    "category": "오디오/사운드",
-    "code": "0x800706BA",
-    "title": "Windows 10/11 오디오 서비스 'RPC 서버를 사용할 수 없습니다 (0x800706BA)' 오류 해결 방법",
-    "title_en": "How to Fix Windows 10/11 Audio Service 'RPC Server is Unavailable (0x800706BA)' Error",
-    "symptoms": "작업 표시줄 오디오 아이콘에 빨간색 X 표시가 나타나며 사운드가 출력되지 않습니다. 오디오 문제 해결사를 실행하거나 음량을 조절할 때 'RPC 서버를 사용할 수 없습니다 (0x800706BA)' 메시지가 출력되며 Windows Audio (Audiosrv) 서비스가 강제 종료되는 현상입니다.",
-    "symptoms_en": "A red 'X' mark appears on the taskbar audio icon, preventing any sound playback. Running the Audio Troubleshooter or adjusting volume displays 'The RPC server is unavailable (0x800706BA)' and causes the Windows Audio (Audiosrv) service to terminate.",
-    "script": "# Windows Audio RPC Dependent Services Recovery Script\n$audioServices = @('RpcSs', 'DcomLaunch', 'AudioEndpointBuilder', 'Audiosrv')\n\nforeach ($svcName in $audioServices) {\n    $svc = Get-Service -Name $svcName -ErrorAction SilentlyContinue\n    if ($svc) {\n        Set-Service -Name $svcName -StartupType Automatic\n        if ($svc.Status -ne 'Running') {\n            Start-Service -Name $svcName -ErrorAction SilentlyContinue\n            Write-Host \"Started service: $svcName\" -ForegroundColor Green\n        } else {\n            Write-Host \"Service $svcName is already running.\" -ForegroundColor Cyan\n        }\n    }\n}\n\n# Restart AudioEndpointBuilder and Audiosrv to re-establish RPC binding\nRestart-Service -Name AudioEndpointBuilder -Force -ErrorAction SilentlyContinue\nRestart-Service -Name Audiosrv -Force -ErrorAction SilentlyContinue\nWrite-Host 'Audio Services RPC bindings refreshed successfully.' -ForegroundColor Green",
-    "manualSteps": [
-      "Win + R 키를 누르고 'services.msc'를 입력하여 서비스 관리자를 열어줍니다.",
-      "'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', 'Windows Audio' 서비스의 상태가 모두 '실행 중'인지 확인합니다.",
-      "해당 서비스들의 시작 유형을 마우스 우클릭 -> 속성에서 [자동]으로 변경합니다.",
-      "명령 프롬프트를 관리자 권한으로 실행하고 `netsh winsock reset` 명령을 입력하여 오디오 통신 소켓을 초기화합니다.",
-      "PC를 다시 시작한 후 오디오 출력이 정상 작동하는지 확인합니다."
-    ],
-    "manualSteps_en": [
-      "Press Win + R, type 'services.msc', and press Enter to open Services management.",
-      "Verify that 'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', and 'Windows Audio' services are all showing 'Running' status.",
-      "Right-click each service, select Properties, and set their Startup type to 'Automatic'.",
-      "Open Command Prompt as Administrator and run `netsh winsock reset` to clear audio network sockets.",
-      "Reboot your computer and confirm that audio playback is restored."
-    ],
-    "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302370e-854e-4e22-a73a-79f019407640",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/rpc-errors-troubleshooting"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "오디오 0x800706BA",
-      "RPC 서버를 사용할 수 없습니다 오디오",
-      "Audio RPC server unavailable 0x800706BA",
-      "Windows Audio service 0x800706BA",
-      "Audiosrv RPC error",
-      "사운드 RPC 오류"
     ],
     "upvoteCount": 0,
     "upvotedBy": [],
@@ -10028,77 +9950,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796892504474-0"
   },
   {
-    "category": "하드웨어/드라이버",
-    "code": "0xC00000E5 (STATUS_INTERNAL_ERROR)",
-    "title": "Windows 10/11에서 장치 드라이버 설치 오류 0xC00000E5: 드라이버 서명 적용 상태 확인",
-    "title_en": "Windows 10/11 device driver installation error 0xC00000E5: Check driver-signature enforcement status",
-    "symptoms": "장치 드라이버를 설치하거나 로드할 때 0xC00000E5가 표시되고 장치가 작동하지 않을 수 있습니다. 이 상태 코드는 내부 오류를 뜻하며, 단독으로 특정 드라이버 문제를 확정하지는 않습니다. 아래 절차는 시스템 파일을 변경하지 않고 코드와 서명 적용 상태를 확인합니다.",
-    "symptoms_en": "When installing or loading a device driver, Windows may report 0xC00000E5 and the device may not work. This status code indicates an internal error and does not, by itself, identify a specific driver fault. The steps below inspect the code and signature-enforcement status without modifying system files.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Recent System events mentioning 0xC00000E5:'\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; StartTime = (Get-Date).AddDays(-7) } -MaxEvents 500 | Where-Object { $_.Message -match '0xC00000E5|C00000E5' } | Select-Object -First 10 TimeCreated, Id, ProviderName, LevelDisplayName, Message | Format-List\nWrite-Host 'Driver-signature enforcement status:'\nbcdedit /enum '{current}' | Select-String -Pattern 'testsigning|nointegritychecks'\nWrite-Host 'No system settings were changed.'",
-    "manualSteps": [
-      "시작 버튼을 마우스 오른쪽 버튼으로 클릭하고 장치 관리자를 엽니다. 문제가 있는 장치의 속성에서 장치 상태와 오류 메시지를 확인합니다.",
-      "장치 관리자에서 해당 장치를 선택하고 드라이버 탭의 드라이버 업데이트를 실행합니다. 가능하면 Windows Update 또는 장치 제조업체의 공식 지원 페이지에서 제공하는 호환 드라이버를 사용합니다.",
-      "관리자 권한 터미널에서 스크립트를 실행해 최근 시스템 이벤트와 현재 부팅 항목의 서명 적용 관련 설정을 확인합니다. 출력만 확인하며 설정은 변경하지 않습니다.",
-      "문제가 계속되면 관리자 권한 터미널에서 `sfc /scannow`를 실행하고, 검사 결과에 따라 Windows를 다시 시작합니다. 이벤트 뷰어의 시스템 로그에서 관련 드라이버 공급자와 오류 시각도 확인합니다."
-    ],
-    "manualSteps_en": [
-      "Right-click Start and open Device Manager. Open the affected device's Properties and review its device status and error message.",
-      "Select the device in Device Manager and choose Update driver on the Driver tab. Use a compatible driver from Windows Update or the device manufacturer's official support site when available.",
-      "Run the script in an elevated terminal to inspect recent System events and signature-enforcement-related settings for the current boot entry. Review the output; the script does not change settings.",
-      "If the issue persists, run `sfc /scannow` in an elevated terminal and restart Windows if indicated by the results. Also check the System log in Event Viewer for the driver provider and time of the error."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing",
-      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
-    ],
-    "isLatest": true,
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "source": "Autonomous Cadence Collector (watchdog-topup)",
-    "createdAt": "2026-12-11T17:51:08.320+09:00",
-    "verificationStatus": "verified",
-    "id": "ai-cron-1796979070220-0"
-  },
-  {
-    "id": "gh-0x00000133--excluded--mxikqza9-1",
-    "category": "성능/프리징",
-    "code": "0x00000133 (excluded)",
-    "title": "Reserved",
-    "title_en": "Reserved",
-    "symptoms": "해당 코드는 요청된 제외 목록에 포함되어 있어 사용할 수 없습니다.",
-    "symptoms_en": "This code is on the prohibited list and is not used as a troubleshooting item.",
-    "script": "Write-Output 'No repair action performed.'",
-    "manualSteps": [
-      "제외 목록의 코드이므로 유효한 항목으로 사용할 수 없습니다."
-    ],
-    "manualSteps_en": [
-      "This excluded code cannot serve as a valid item."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "제외 코드",
-      "excluded code",
-      "Windows error code"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-11T05:55:58.335Z",
-    "updatedAt": "2026-12-11T05:55:58.335Z",
-    "verifiedAt": "2026-12-11T05:55:58.335Z",
-    "verificationStatus": "verified"
-  },
-  {
     "id": "gh-0x8007274c-mxikuxiy-2",
     "category": "네트워크",
     "code": "0x8007274C",
@@ -10267,5 +10118,182 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-10T09:44:06.716Z",
     "verifiedAt": "2026-12-10T09:44:06.716Z",
     "verificationStatus": "verified"
+  },
+  {
+    "id": "kb-store-0x803f8001",
+    "category": "스토어/앱",
+    "code": "0x803F8001",
+    "title": "Microsoft Store 앱 라이선스 확인 실패 (0x803F8001)",
+    "title_en": "Microsoft Store Check Your Account / Game Launch Error (0x803F8001)",
+    "symptoms": "Minecraft, Xbox 앱 또는 스토어 앱 실행 시 '현재 계정에서 이 앱을 사용할 수 없습니다' 또는 0x803F8001 오류 코드가 출력됩니다.",
+    "symptoms_en": "Minecraft, Xbox app, or Store apps fail to launch with 'Check your account' or error code 0x803F8001.",
+    "manualSteps": [
+      "Microsoft Store 및 Xbox 앱에서 로그아웃한 뒤 동일한 정품 구매 계정으로 재로그인합니다.",
+      "설정 > 시간 및 언어에서 날짜 및 시간과 표준 시간대를 '자동으로 설정'으로 동기화합니다.",
+      "Win + R을 누르고 'wsreset.exe'를 실행하여 스토어 캐시를 초기화합니다.",
+      "설정 > 앱 > 설치된 앱 > '게임 서비스(Gaming Services)' 고급 옵션에서 '복구' 및 '초기화'를 실행합니다."
+    ],
+    "manualSteps_en": [
+      "Sign out from Microsoft Store and Xbox App, then sign back in with correct account.",
+      "Ensure Date & Time and Time Zone are synchronized automatically in Settings.",
+      "Run 'wsreset.exe' to clear Microsoft Store cache.",
+      "Reset 'Gaming Services' and 'Microsoft Store' in Settings > Apps."
+    ],
+    "script": "wsreset.exe; Get-AppxPackage *WindowsStore* | Reset-AppxPackage",
+    "sourceUrls": [
+      "https://support.xbox.com/en-US/help/errors/error-code-0x803F8001"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x803F8001",
+      "Microsoft Store",
+      "스토어",
+      "마인크래프트",
+      "Xbox",
+      "wsreset"
+    ],
+    "isLatest": true,
+    "createdAt": "2026-09-03T07:45:54.488Z",
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-11-19T18:45:19.373+09:00"
+  },
+  {
+    "id": "gh-0x800706ba-mvuh9k8w",
+    "category": "오디오/사운드",
+    "code": "0x800706BA",
+    "title": "Windows 오디오 서비스 응답 없음 및 RPC 서버를 사용할 수 없음 오류 (0x800706BA)",
+    "title_en": "Windows Audio Service Unresponsive and RPC Server Unavailable Error (0x800706BA)",
+    "symptoms": "Windows 10/11 누적 업데이트 진행 후 작업 표시줄의 음량 아이콘에 빨간색 'X' 표시가 나타나며 사운드가 재생되지 않습니다. Windows Audio 서비스(Audiosrv) 또는 AudioEndpointBuilder 서비스가 예기치 않게 중지되고, 서비스를 수동 시작하려고 할 때 'RPC 서버를 사용할 수 없습니다 (0x800706BA)' 오류 메시지가 발생합니다.",
+    "symptoms_en": "After installing Windows 10/11 cumulative updates, a red 'X' appears on the taskbar volume icon and no sound is generated. The Windows Audio service (Audiosrv) or AudioEndpointBuilder service stops unexpectedly, throwing error 0x800706BA (The RPC server is unavailable) when attempting to start them manually.",
+    "script": "Get-Service -Name Audiosrv, AudioEndpointBuilder, RpcSs | Set-Service -StartupType Automatic; Restart-Service -Name RpcSs -Force -ErrorAction SilentlyContinue; Restart-Service -Name AudioEndpointBuilder -Force -ErrorAction SilentlyContinue; Restart-Service -Name Audiosrv -Force; Write-Output 'Windows Audio services successfully re-configured and restarted.'",
+    "manualSteps": [
+      "Win + R 키를 누르고 'services.msc'를 입력하여 서비스 관리자를 엽니다.",
+      "'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', 'Windows Audio' 서비스의 상태가 '실행 중'인지 확인합니다.",
+      "각 서비스의 속성 창에서 시작 유형을 '자동'으로 변경하고, 중지 상태인 경우 '시작' 버튼을 누릅니다.",
+      "설정 변경 후 PC를 다시 시작하여 오디오 출력이 정상화되었는지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Press Win + R, type 'services.msc', and press Enter to open Services.",
+      "Locate 'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', and 'Windows Audio' services.",
+      "Open properties for each service, set Startup type to 'Automatic', and click 'Start' if stopped.",
+      "Restart your PC after applying changes and verify if audio output is restored."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Windows Audio Service",
+      "0x800706BA",
+      "RPC Server Unavailable sound",
+      "오디오 서비스 응답 없음",
+      "사운드 빨간색 X 오류"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-10-30T04:34:07.424Z",
+    "updatedAt": "2026-10-30T04:34:07.424Z",
+    "verifiedAt": "2026-10-30T04:34:07.424Z",
+    "verificationStatus": "verified",
+    "hasBrokenLinks": true,
+    "brokenLinks": [
+      "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
+    ],
+    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+  },
+  {
+    "id": "gh-0x800706ba-mw8s8p1d",
+    "category": "오디오/사운드",
+    "code": "0x800706BA",
+    "title": "Windows 10/11 오디오 서비스 'RPC 서버를 사용할 수 없습니다 (0x800706BA)' 오류 해결 방법",
+    "title_en": "How to Fix Windows 10/11 Audio Service 'RPC Server is Unavailable (0x800706BA)' Error",
+    "symptoms": "작업 표시줄 오디오 아이콘에 빨간색 X 표시가 나타나며 사운드가 출력되지 않습니다. 오디오 문제 해결사를 실행하거나 음량을 조절할 때 'RPC 서버를 사용할 수 없습니다 (0x800706BA)' 메시지가 출력되며 Windows Audio (Audiosrv) 서비스가 강제 종료되는 현상입니다.",
+    "symptoms_en": "A red 'X' mark appears on the taskbar audio icon, preventing any sound playback. Running the Audio Troubleshooter or adjusting volume displays 'The RPC server is unavailable (0x800706BA)' and causes the Windows Audio (Audiosrv) service to terminate.",
+    "script": "# Windows Audio RPC Dependent Services Recovery Script\n$audioServices = @('RpcSs', 'DcomLaunch', 'AudioEndpointBuilder', 'Audiosrv')\n\nforeach ($svcName in $audioServices) {\n    $svc = Get-Service -Name $svcName -ErrorAction SilentlyContinue\n    if ($svc) {\n        Set-Service -Name $svcName -StartupType Automatic\n        if ($svc.Status -ne 'Running') {\n            Start-Service -Name $svcName -ErrorAction SilentlyContinue\n            Write-Host \"Started service: $svcName\" -ForegroundColor Green\n        } else {\n            Write-Host \"Service $svcName is already running.\" -ForegroundColor Cyan\n        }\n    }\n}\n\n# Restart AudioEndpointBuilder and Audiosrv to re-establish RPC binding\nRestart-Service -Name AudioEndpointBuilder -Force -ErrorAction SilentlyContinue\nRestart-Service -Name Audiosrv -Force -ErrorAction SilentlyContinue\nWrite-Host 'Audio Services RPC bindings refreshed successfully.' -ForegroundColor Green",
+    "manualSteps": [
+      "Win + R 키를 누르고 'services.msc'를 입력하여 서비스 관리자를 열어줍니다.",
+      "'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', 'Windows Audio' 서비스의 상태가 모두 '실행 중'인지 확인합니다.",
+      "해당 서비스들의 시작 유형을 마우스 우클릭 -> 속성에서 [자동]으로 변경합니다.",
+      "명령 프롬프트를 관리자 권한으로 실행하고 `netsh winsock reset` 명령을 입력하여 오디오 통신 소켓을 초기화합니다.",
+      "PC를 다시 시작한 후 오디오 출력이 정상 작동하는지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Press Win + R, type 'services.msc', and press Enter to open Services management.",
+      "Verify that 'Remote Procedure Call (RPC)', 'Windows Audio Endpoint Builder', and 'Windows Audio' services are all showing 'Running' status.",
+      "Right-click each service, select Properties, and set their Startup type to 'Automatic'.",
+      "Open Command Prompt as Administrator and run `netsh winsock reset` to clear audio network sockets.",
+      "Reboot your computer and confirm that audio playback is restored."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302370e-854e-4e22-a73a-79f019407640",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/rpc-errors-troubleshooting"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 0x800706BA",
+      "RPC 서버를 사용할 수 없습니다 오디오",
+      "Audio RPC server unavailable 0x800706BA",
+      "Windows Audio service 0x800706BA",
+      "Audiosrv RPC error",
+      "사운드 RPC 오류"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-11-09T04:50:09.216Z",
+    "updatedAt": "2026-11-09T04:50:09.216Z",
+    "verifiedAt": "2026-11-09T04:50:09.216Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0xC00000E5 (STATUS_INTERNAL_ERROR)",
+    "title": "Windows 10/11에서 장치 드라이버 설치 오류 0xC00000E5: 드라이버 서명 적용 상태 확인",
+    "title_en": "Windows 10/11 device driver installation error 0xC00000E5: Check driver-signature enforcement status",
+    "symptoms": "장치 드라이버를 설치하거나 로드할 때 0xC00000E5가 표시되고 장치가 작동하지 않을 수 있습니다. 이 상태 코드는 내부 오류를 뜻하며, 단독으로 특정 드라이버 문제를 확정하지는 않습니다. 아래 절차는 시스템 파일을 변경하지 않고 코드와 서명 적용 상태를 확인합니다.",
+    "symptoms_en": "When installing or loading a device driver, Windows may report 0xC00000E5 and the device may not work. This status code indicates an internal error and does not, by itself, identify a specific driver fault. The steps below inspect the code and signature-enforcement status without modifying system files.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Recent System events mentioning 0xC00000E5:'\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; StartTime = (Get-Date).AddDays(-7) } -MaxEvents 500 | Where-Object { $_.Message -match '0xC00000E5|C00000E5' } | Select-Object -First 10 TimeCreated, Id, ProviderName, LevelDisplayName, Message | Format-List\nWrite-Host 'Driver-signature enforcement status:'\nbcdedit /enum '{current}' | Select-String -Pattern 'testsigning|nointegritychecks'\nWrite-Host 'No system settings were changed.'",
+    "manualSteps": [
+      "시작 버튼을 마우스 오른쪽 버튼으로 클릭하고 장치 관리자를 엽니다. 문제가 있는 장치의 속성에서 장치 상태와 오류 메시지를 확인합니다.",
+      "장치 관리자에서 해당 장치를 선택하고 드라이버 탭의 드라이버 업데이트를 실행합니다. 가능하면 Windows Update 또는 장치 제조업체의 공식 지원 페이지에서 제공하는 호환 드라이버를 사용합니다.",
+      "관리자 권한 터미널에서 스크립트를 실행해 최근 시스템 이벤트와 현재 부팅 항목의 서명 적용 관련 설정을 확인합니다. 출력만 확인하며 설정은 변경하지 않습니다.",
+      "문제가 계속되면 관리자 권한 터미널에서 `sfc /scannow`를 실행하고, 검사 결과에 따라 Windows를 다시 시작합니다. 이벤트 뷰어의 시스템 로그에서 관련 드라이버 공급자와 오류 시각도 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Right-click Start and open Device Manager. Open the affected device's Properties and review its device status and error message.",
+      "Select the device in Device Manager and choose Update driver on the Driver tab. Use a compatible driver from Windows Update or the device manufacturer's official support site when available.",
+      "Run the script in an elevated terminal to inspect recent System events and signature-enforcement-related settings for the current boot entry. Review the output; the script does not change settings.",
+      "If the issue persists, run `sfc /scannow` in an elevated terminal and restart Windows if indicated by the results. Also check the System log in Event Viewer for the driver provider and time of the error."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-11T17:51:08.320+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1796979070220-0"
   }
 ];

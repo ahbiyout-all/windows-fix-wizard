@@ -1,6 +1,47 @@
-# Patch Note - System Update (v3.123.9)
+# Patch Note - System Update (v3.123.11)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.11] - 2026-12-11 (KST)
+
+### 🛡️ Security Hardening & Data Integrity
+- **비-Windows 제품·주제 오매칭 Microsoft URL 원천 차단 (`lib/link-repair-engine.ts`, `scripts/github-collector.ts`, `server.ts`)**:
+  - `isOffTopicMicrosoftUrl` 및 확장된 `isGenericMicrosoftLandingUrl`(`/windows/resources/`, `/windows/experience/`)을 도입하여 `/sql/`, `/azure/`, `/exchange/`, `/dynamics`, `/power-*`, `/microsoft-365/`, `/intune/`, `/dotnet/`, `/visualstudio/`, `/copilot/` 등 비관련 제품 문서나 정품 인증·네트워크 공유·오디오·블루스크린 이슈에 오매칭되던 Windows Update 문서가 수집기(`github-collector.ts`), 링크 교정 후보(`verifyCandidateList`), 서버 병합(`saveIssuesToServer`, `mergeRemoteIssuesSafe`, `syncGithubDatasetIntoMainData`) 단계에서 유입되지 않도록 차단했습니다.
+  - `searchMicrosoftLearnOfficialDocs`에 카테고리별 영문 검색 힌트 및 최소 관련도 임계치(`codeMatched || (tokenMatches >= 2 && score >= 45)`)를 적용해 무관한 문서가 `/troubleshoot/` 가산점만으로 상위 랭킹에 오르던 결함을 수정했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **`brokenLinks` 잔여 오경보 불일치 전 구간 정합화 (`lib/link-repair-engine.ts`, `server.ts`, `data/issues.json`, `data/link_repair_proposals.json`, `src/data/knownIssues.ts`)**:
+  - `sourceUrls`가 이미 정상 HTTP 200 URL로 교체·정리된 이후에도 과거 깨진 URL이 `brokenLinks` 배열에 잔존해 관리자 링크 교정 워크벤치에 허위 `hasBrokenLinks: true` 경고를 표시하던 결함(7건 불일치)을 해결했습니다.
+  - `saveIssuesToServer`, `mergeRemoteIssuesSafe`, `syncGithubDatasetIntoMainData`, `runAutonomousLinkRepairCycle` 및 `GET /api/admin/links/proposals`가 항상 `brokenLinks`를 활성 `sourceUrls` 교집합으로 자동 재계산·일치시키도록 수정했습니다.
+  - 지식베이스 전수 감사에서 검출된 오매칭·404 링크 4건(`gh-0x80072ee2-mvnst7a5` SQL 문서, `gh-0xc004f213-mvoisoi0`·`gh-0x800704cf-mvqyr8s5` Update 문서 오매칭, `gh-0x80072efe-mw6x1z5b` 404 URL)을 실제 HTTP 200 검증된 공식 Microsoft 문서로 교정하고, 과거 일반 포털(`/windows/resources/`) 교정 이력을 정리했습니다.
+- **시드 이슈 마법사/로컬 진단 폴백 PowerShell 스크립트 누락 보강 (`src/App.tsx`)**:
+  - `script` 필드가 생략된 초기 시드 7건(`seed-*`)에 대해 가이드북 카드와 달리 로컬 진단 폴백(`local-kb-fallback`) 및 `SymptomDiagnosticWizard` 처방 선택(`onSelectIssueSolution`)이 빈 문자열(`""`)을 반환하던 불일치를 수정해 `generateDefaultPowerShellScript` 기본 복구 스크립트를 일관 생성하도록 보완했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·데이터셋·11종 운영 문서 `v3.123.11` 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 코드·레지스트리(`data/ai-model-registry.json`)·번들 시드(`src/data/knownIssues.ts`)·`/docs/` 전 문서 11종과 `README.md`의 버전 및 아키텍처 설명을 `v3.123.11` (`220+` 공인 솔루션) 기준으로 통일했습니다.
+
+---
+
+## [v3.123.10] - 2026-12-11 (KST)
+
+### 🛡️ Security Hardening & Data Integrity
+- **AI 제외 목록 메타 거절/더미 스텁(`0x00000133 (excluded)` / `Reserved`) DB 유입 차단 (`lib/link-repair-engine.ts`, `scripts/github-collector.ts`, `server.ts`, `src/App.tsx`)**:
+  - 지난 24시간 AI 자동 수집에서 프롬프트 제외 목록을 오독해 생성된 거절 응답(`gh-0x00000133--excluded--mxikqza9-1`, `"Reserved"`, `"No repair action performed."`)이 DB(`222건`)와 당일 수집 건수·워치독 윈도우 카운트를 오염시키던 문제를 확인·제거하고, 공용 `isInvalidOrRefusalIssue` 검증기를 수집기·`runAiSyncInternal`·`saveIssuesToServer`·`syncGithubDatasetIntoMainData`·`runCollectorCadenceWatchdog`·`runMaintenance`·클라이언트 통계(`computeFullDatasetBreakdown`) 전 구간에 일괄 적용했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **링크 자동 교정 일반 포털(`/ko-kr/windows/resources/`) 오치환 차단 및 다국어 정밀 랭킹 도입 (`lib/link-repair-engine.ts`)**:
+  - 지난 24시간 자동 교정 17건 중 14건이 개별 오류 문서 대신 일반 허브 페이지(`https://learn.microsoft.com/ko-kr/windows/resources/`)로 치환되던 원인을 규명하고, `isGenericMicrosoftLandingUrl` 차단 범위 확대, `extractCandidateUrlsFromAiResponse` 및 `verifyCandidateList` 최종 리다이렉트 URL 검증 강제, `searchMicrosoftLearnOfficialDocs`의 `en-us`/`ko-kr` 병행 조회 및 오류코드·트러블슈팅 슬러그 점수화 랭킹을 구현했습니다.
+- **정기 유지보수 연동 링크 자동 교정 점검 수(`scannedIssuesCount: 0`) 및 워치독 완료 로그 누락 수정 (`server.ts`, `lib/link-repair-engine.ts`)**:
+  - `runMaintenance`가 `skipScan: true`로 `runServerLinkAutoRepair`를 호출할 때 실제 검증 문서 수(`scannedCountHint`)를 전달해 `link_auto_repair_config.json`에 `0건`으로 오기록되던 문제를 수정하고, `runCollectorCadenceWatchdog`가 보충 결과 `0건` 종료 시에도 백엔드 동기화 로그에 사유를 명시하도록 개선했습니다.
+- **무키 모델 6시간 탐색·벤치마크 시 Gemini 무효키 재조회 경합 및 텔레메트리 덮어쓰기 방지 (`lib/ai-resilience-router.ts`, `server.ts`)**:
+  - `runScheduledModelDiscovery`에서 `keyInvalidUntil` 격리 키를 사전 제외하고 `discoverLiveModels`의 장문 원시 JSON 오류 메시지를 정제했으며, `benchmarkAndRotateModels` 저장 시 동시 실행된 `recordRegistryUsage` 텔레메트리 누적치를 병합 보존하도록 수정했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **지식베이스 오염 링크 정리 및 전역 시스템 버전 `v3.123.10` 동기화 (`package.json`, `src/App.tsx`, `src/components/QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`)**:
+  - 오염된 더미 스텁과 제네릭 `/windows/resources/` 링크를 정리하고 전 모듈·패치노트 버전을 `v3.123.10`으로 통일했습니다.
 
 ---
 

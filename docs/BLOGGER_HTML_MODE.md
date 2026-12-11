@@ -1,4 +1,4 @@
-# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.123.3)
+# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.123.11)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[HTML 편집 모드 (`<>`)]** 에디터에 그대로 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있는 반응형 인라인 HTML 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -9,7 +9,7 @@
 
 ```html
 <!-- ========================================================================== -->
-<!-- 🛠️ Windows Fix Wizard v3.123.3 Official Google Blogger Template -->
+<!-- 🛠️ Windows Fix Wizard v3.123.11 Official Google Blogger Template -->
 <!-- 순서: 1.제목 - 2.본문 - 3.업데이트 - 4.앱 그림 - 5.다운로드 - 6.버전정보 - 7.시스템 요구 사항 - 8.제작자 및 공식 채널 안내 - 9.전체 업데이트 - 10.추천 태그 -->
 <!-- ========================================================================== -->
 
@@ -18,7 +18,7 @@
   <!-- [1. 제목 (Title Header Card)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.123.3
+      🚀 OFFICIAL SYSTEM RELEASE v3.123.11
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -67,17 +67,17 @@
   <!-- [3. 업데이트 (Latest Updates)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.123.3 주요 업데이트 사항
+      🚀 최신 v3.123.11 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
-        <li><b>🔐 관리자 콘솔 전수 점검 · 인증 게이트 &amp; 경고 메일·로그 뷰어 복원 (v3.123.3)</b>: 미인증 콘솔 조기 마운트 차단, 공용 <code>adminAuth</code> 인증·다운로드 유틸 통일, <code>fetchLogSummary</code> 루프 제거, 테스트 경고 메일 발송 UI/API 복원 및 백엔드 로그 심각도 배지·정적 폴백을 보강했습니다.</li>
-        <li><b>🔍 자아성찰 심층 점검 &amp; 인증·모델 승격 정합화 (v3.123.2)</b>: 잔여 관리자 패널 패스키/세션 토큰 검증 통일, <code>DATA_DIR</code> 경로 일치, 수동 주력 승격(<code>promoteProvider</code>) 시 격리 플래그 자동 해제 및 코드·전 문서 동기화를 완료했습니다.</li>
-        <li><b>📊 일일 할당량 연속 보정 &amp; Gemini 멀티키 페일오버 (v3.123.1)</b>: <code>ensureDailyQuotaStatsUpToToday</code> 날짜 연속 병합, OVH 임베딩 모델 제외·공용 IP 429 일시 쿨다운·<code>custom</code> 통계 분리 및 6홉 링크 재검증(<code>GET</code> 폴백)을 구현했습니다.</li>
-        <li><b>🛡️ 회원가입 폐지 · 무로그인 즉시 이용 &amp; 관리자 5대 서브탭 (v3.121.0 ~ v3.123.0)</b>: 로그인 없는 익명 추천(<code>winfix_client_voter_id</code>)·로컬 <code>나의 실험실</code> 보관함 일원화와 관리자 전용 2탭 인증·5대 서브탭(<code>GitOps · 수집 제어</code>~<code>이슈 DB · 백업 · 관리자</code>) 개편을 완료했습니다.</li>
-        <li><b>🧠 AI 진단 정규화 &amp; 하이브리드 무가입·무키 AI 자동 발굴 (v3.122.0 ~ v3.122.1)</b>: 진단 응답 정규화·경쟁 상태 방지, <code>Pollinations Gen v1</code>·<code>LLM7</code>·공개 디렉터리·웹 검색 자동 발굴 무키 AI의 보안/한국어 JSON 검증 즉시 활성화 및 자동 격리를 적용했습니다.</li>
+        <li><b>🔍 자아성찰 심층 감사 · 오매칭 Microsoft URL 차단 &amp; <code>brokenLinks</code>·시드 스크립트 정합화 (v3.123.11)</b>: <code>isOffTopicMicrosoftUrl</code> 및 Learn 검색 관련도 임계치 강화로 비-Windows·주제 불일치 URL을 차단하고, 잔여 <code>brokenLinks</code> 오경보 제거·4건 교정·시드 7건 진단 PowerShell 스크립트 생성 폴백을 통일했습니다.</li>
+        <li><b>🛡️ AI 거절 스텁 차단 · 제네릭 포털 오치환 방지 &amp; Git Trees 원자 커밋 (v3.123.7 ~ v3.123.10)</b>: <code>isInvalidOrRefusalIssue</code> 거절 스텁 차단, Microsoft Learn 검색 그라운딩·원격 링크 이력/제안 병합, 워치독 키 쿨다운 재필터링, Git Trees API 단일 원자 커밋 및 실측 일일 쿼터 연동을 구현했습니다.</li>
+        <li><b>🔐 진단 마법사 1:1 집계 · GitOps 합집합 병합 &amp; 관리자 콘솔 게이트 (v3.123.3 ~ v3.123.6)</b>: 수집기 JSON 언래핑·원격 합집합 푸시, 진단 마법사 6대 영역 1:1 상호 배타 분류, 미인증 401 폭주 차단 및 경고 메일 테스트 발송 복원을 완료했습니다.</li>
+        <li><b>📊 무로그인 즉시 진단 · 관리자 2탭 인증 &amp; 일일 할당량 자동 보정 (v3.123.0 ~ v3.123.2)</b>: 공개 회원가입 폐지, 익명 추천(<code>winfix_client_voter_id</code>)·로컬 <code>나의 실험실</code> 일원화 및 Gemini 멀티키 페일오버·공용 429 쿨다운을 구현했습니다.</li>
+        <li><b>🧠 AI 진단 정규화 &amp; 하이브리드 무가입·무키 AI 자동 발굴 (v3.122.0 ~ v3.122.1)</b>: <code>Pollinations Gen v1</code>·<code>LLM7</code>·공개 디렉터리·웹 검색 자동 발굴 무키 AI의 보안/한국어 JSON 검증 즉시 활성화 및 자동 격리를 적용했습니다.</li>
         <li><b>🎯 증상 선택형 4단계 진단 마법사 &amp; Pre-Flight AST+자동 롤백 래퍼</b>: 오류 코드 없이도 단계별 진단과 <code>Checkpoint-Computer</code>·<code>Restore_Registry.cmd</code> 자동 백업을 제공합니다.</li>
-        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 185+ 공인 DB</b>: 브라우저 샌드박스 실행 이력 30건 저장·재실행과 IndexedDB 오프라인 초고속 검색을 지원합니다.</li>
+        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 220+ 공인 DB</b>: 브라우저 샌드박스 실행 이력 30건 저장·재실행과 IndexedDB 오프라인 초고속 검색을 지원합니다.</li>
       </ul>
     </div>
   </div>
@@ -98,7 +98,7 @@
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.123.3)
+          https://windows-fix-wizard.ai.studio/ (v3.123.11)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -196,11 +196,11 @@
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.3</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.11</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 06일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 11일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -216,7 +216,7 @@
         </tr>
         <tr>
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">데이터 및 보안 아키텍처</th>
-          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (185+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고</td>
+          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (220+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고</td>
         </tr>
       </tbody>
     </table>
@@ -270,6 +270,14 @@
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.123.11 (2026-12-11)</b>: 자아성찰 심층 감사 — <code>isOffTopicMicrosoftUrl</code> 비-Windows·주제 오매칭 차단 및 Learn 검색 관련도 임계치 강화, <code>brokenLinks</code> 잔여 오경보 전 구간 정합화·오매칭/404 4건 교정, 시드 이슈 7건 진단 스크립트 폴백 통일 및 전 문서 <code>v3.123.11</code> 동기화</li>
+        <li><b>v3.123.10 (2026-12-11)</b>: AI 제외 목록 오독 더미 스텁(<code>isInvalidOrRefusalIssue</code>) 차단, 제네릭 <code>/windows/resources/</code> 오치환 방지 및 다국어 랭킹 강화, <code>runMaintenance</code> 점검 수 보정 및 무키 탐색 무효키 경합·텔레메트리 보존 수정</li>
+        <li><b>v3.123.9 (2026-12-10)</b>: GitHub 자동 통합 시 원격 링크 점검 이력 및 <code>link_repair_proposals.json</code> 병합, 워치독 매 패스 키 쿨다운 재필터링, AI 활성 모델 표시 복원 및 OVH 429 6시간 상한 표기·부팅 스케줄러 지연 분산</li>
+        <li><b>v3.123.8 (2026-12-09)</b>: Microsoft Learn 공식 검색 API 그라운딩 보강, 원격 병합 시 최신 로컬 링크 점검 이력 보존, 만료 텔레메트리 캐시 컴팩트 정리 및 일일 쿼터 벤치마크 실측 반영</li>
+        <li><b>v3.123.7 (2026-12-07)</b>: GitOps Git Data Trees API 단일 원자 커밋 전환, 수집 워치독 쿨다운 디스크 영속화, Microsoft 링크 429 완화 재시도 및 모니터링 일일 쿼터 실측 I/O·AI 호출 연동</li>
+        <li><b>v3.123.6 (2026-12-07)</b>: GitHub Actions 수집기 JSON 래퍼 언래핑·별칭 보강, 워크플로우 리베이스 충돌 안전 합집합 병합 및 슬립 기상 워치독 자동 보충 트리거</li>
+        <li><b>v3.123.5 (2026-12-06)</b>: GitHub 자동 푸시 원격 합집합 병합(Union-Merge)·<code>409/422</code> 재시도·Raw CDN 우회 및 유실 수집분 복구, 클라이언트 일괄 AI 수집 JSON 언래핑 보강</li>
+        <li><b>v3.123.4 (2026-12-06)</b>: 진단 마법사 6대 영역 1:1 상호 배타 분류로 중복 집계 해소, 라이브 DB 풀/카운트/GitHub 피드 총량 동기화 및 진단 마법사 DB 총계 배지 표시</li>
         <li><b>v3.123.3 (2026-12-06)</b>: 관리자 콘솔 전수 점검 — 미인증 진입 401 API 폭주 차단 게이트, 전 컴포넌트 공용 <code>adminAuth</code> 세션·다운로드 유틸 통일, <code>fetchLogSummary</code> 루프 제거, 테스트 경고 메일 UI/API 복원 및 <code>monitoring</code> 뷰 통합·백엔드 로그 배지 교정</li>
         <li><b>v3.123.2 (2026-12-05)</b>: 자아성찰 심층 점검 오류 수정 — 잔여 관리자 패널 패스키/세션 인증 헤더 검증 통일, <code>server.ts</code> <code>DATA_DIR</code> 일관화, 수동 주력 승격(<code>promoteProvider</code>) 시 격리 상태 초기화 및 전 문서 11종 <code>v3.123.2</code> 동기화</li>
         <li><b>v3.123.1 (2026-12-05)</b>: <code>ensureDailyQuotaStatsUpToToday</code> 일일 할당량 연속 보정, <code>discoverLiveModels</code>·<code>key-status</code> Gemini 멀티키 페일오버, OVH 임베딩 모델 제외·공용 429 일시 쿨다운·<code>custom</code> 사용량 분리 및 링크 검증 6홉 리다이렉트/<code>GET</code> 폴백 적용</li>

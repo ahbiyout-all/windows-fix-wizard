@@ -27,6 +27,9 @@ import {
   type ProviderId
 } from '../lib/ai-resilience-router';
 import {
+  isGenericMicrosoftLandingUrl,
+  isInvalidOrRefusalIssue,
+  isOffTopicMicrosoftUrl,
   readLinkAutoRepairConfig,
   runAutonomousLinkRepairCycle,
   writeLinkAutoRepairConfig,
@@ -629,7 +632,11 @@ JSON Schema:
       const resolvedScript = asCleanString((raw as any).script);
       const resolvedSteps = asCleanStringArray((raw as any).manualSteps || (raw as any).steps || (raw as any).resolutionSteps);
       const resolvedStepsEn = asCleanStringArray((raw as any).manualSteps_en);
-      const resolvedUrls = filterSafeHttpUrls((raw as any).sourceUrls);
+      const rawUrls = filterSafeHttpUrls((raw as any).sourceUrls).filter(
+        (u) => !isOffTopicMicrosoftUrl(u, { code, title, title_en: resolvedTitleEn, category: resolvedCategory })
+      );
+      const specificUrls = rawUrls.filter((u) => !isGenericMicrosoftLandingUrl(u));
+      const resolvedUrls = specificUrls.length > 0 ? specificUrls : rawUrls;
       const resolvedVersions = asCleanStringArray((raw as any).windowsVersions);
       const resolvedKeywords = asCleanStringArray((raw as any).searchKeywords);
 
@@ -668,6 +675,12 @@ JSON Schema:
         verificationStatus: 'verified'
       };
 
+      if (isInvalidOrRefusalIssue(formattedIssue)) {
+        console.log(`⏭️ Skipping AI refusal/placeholder stub: [${cleanCode}] ${title}`);
+        if (code) rejectedCodesThisRun.push(code);
+        continue;
+      }
+
       newIssues.push(formattedIssue);
       batchNormalizedTitles.add(normalizedTitle);
       if (normalizedCode) avoidCodes.add(normalizedCode);
@@ -680,7 +693,14 @@ JSON Schema:
 
   targetCategory = activeCategoryUsed;
 
-  let combinedIssues: KnownIssue[] = [...existingIssues, ...newIssues];
+  const rawCombinedCount = existingIssues.length + newIssues.length;
+  let combinedIssues: KnownIssue[] = [...existingIssues, ...newIssues].filter(
+    (item) => !isInvalidOrRefusalIssue(item)
+  );
+  const prunedInvalidCount = rawCombinedCount - combinedIssues.length;
+  if (prunedInvalidCount > 0) {
+    console.log(`🧹 Pruned ${prunedInvalidCount} invalid/refusal placeholder stub(s) from dataset.`);
+  }
   if (!generatedAtLeastOnce) {
     console.warn('⚠️ Could not generate issue content across candidate models (quota exhausted or API unavailable). Continuing with link health cycle...');
   } else {
@@ -746,7 +766,7 @@ JSON Schema:
     }
   }
 
-  const datasetChanged = newIssues.length > 0 || Boolean(linkRepairRes?.changedIssues);
+  const datasetChanged = newIssues.length > 0 || prunedInvalidCount > 0 || Boolean(linkRepairRes?.changedIssues);
   if (datasetChanged) {
     // Save updated issues.json
     fs.writeFileSync(issuesFilePath, JSON.stringify(combinedIssues, null, 2), 'utf-8');

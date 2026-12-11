@@ -1,6 +1,46 @@
-# Patch Note - System Update (v3.123.6)
+# Patch Note - System Update (v3.123.11)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.6`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.11`.)
+
+---
+
+## [v3.123.11] - 2026-12-11 (KST)
+
+### 🔧 자아성찰 심층 감사 · 오매칭 Microsoft URL 차단 · `brokenLinks` 정합화 · 진단 스크립트 폴백 보강 (`v3.123.11`)
+- **비-Windows·주제 불일치 Microsoft URL 차단 및 Learn 검색 임계치 강화 (`lib/link-repair-engine.ts`, `scripts/github-collector.ts`, `server.ts`)**: `isOffTopicMicrosoftUrl`과 확장된 `isGenericMicrosoftLandingUrl`(`/windows/resources/`, `/windows/experience/`)을 수집·교정·병합 전 구간에 적용해 `/sql/` 등 타 제품 문서나 비-업데이트 이슈의 Update 문서 오매칭을 원천 차단하고, `searchMicrosoftLearnOfficialDocs`에 카테고리별 영문 쿼리 힌트와 최소 관련도 기준(`codeMatched || (tokenMatches >= 2 && score >= 45)`)을 도입했습니다.
+- **`brokenLinks` 잔여 오경보 해소·4건 교정·시드 폴백 스크립트 통일 (`server.ts`, `src/App.tsx`, `data/issues.json`, `data/link_repair_proposals.json`, `src/data/knownIssues.ts`)**: `sourceUrls`와 어긋나던 잔여 `brokenLinks` 불일치(7건)를 서버 쓰기/병합/조회 API 전 구간에서 자동 재계산하도록 수정하고, 오매칭·404 링크 4건(`0x80072EE2`, `0xC004F213`, `0x800704CF`, `0x80072EFE`)을 HTTP 200 공식 URL로 교정, 구형 제네릭 제안 이력을 정화했으며, `local-kb-fallback`·`SymptomDiagnosticWizard`의 시드 이슈 7건 빈 스크립트 반환 결함을 `generateDefaultPowerShellScript` 폴백으로 해소하고 11종 문서를 `v3.123.11`로 동기화했습니다.
+
+---
+
+## [v3.123.10] - 2026-12-11 (KST)
+
+### 🛡️ AI 거절 더미 스텁 차단 · 일반 포털 오치환 방지 · 워치독/유지보수 로그 정합화 (`v3.123.10`)
+- **AI 제외 목록 오독 더미 스텁 차단 (`lib/link-repair-engine.ts`, `scripts/github-collector.ts`, `server.ts`, `src/App.tsx`)**: `0x00000133 (excluded)` / `Reserved` 거절 응답을 제거하고 공용 `isInvalidOrRefusalIssue` 검증기를 수집·동기화·통계 전 구간에 적용했습니다.
+- **제네릭 `/windows/resources/` 오치환 차단 & 스케줄러 경합 해결 (`lib/link-repair-engine.ts`, `lib/ai-resilience-router.ts`, `server.ts`)**: `isGenericMicrosoftLandingUrl` 및 최종 리다이렉트 검증·다국어 랭킹을 강화하고, `runMaintenance` `scannedCountHint`, 워치독 0건 로그, 무효 Gemini 키 사전 제외 및 `benchmarkAndRotateModels` 텔레메트리 병합 보존을 적용했습니다.
+
+---
+
+## [v3.123.9] - 2026-12-10 (KST)
+
+### 🔧 GitHub 링크 점검·교정 제안 병합 · 워치독 패스별 키 필터 · AI 활성 모델 KPI 동기화 (`v3.123.9`)
+- **원격 링크 점검 및 제안 병합 보강 (`server.ts`)**: `syncGithubDatasetIntoMainData`가 `lastLinkCheckAt`/`hasBrokenLinks`/`brokenLinks`와 `data/link_repair_proposals.json`(`mergeRemoteLinkProposalsSafe`)을 함께 병합하도록 수정했습니다.
+- **워치독 키리스 라우팅 · 활성 모델 표시 · OVH 429 표기 교정 (`server.ts`, `lib/ai-resilience-router.ts`, `DailyQuotaUsageChart.tsx`, `src/App.tsx`)**: 워치독 매 패스별 키 쿨다운 재검증, `effectivePrimaryProvider`/`Model` 상태 반영(`buildResilienceStatusFields`), OVH 429 `"최대 6시간 우회 대기"` 표기 교정, 부팅 스케줄러 분산(`85s`/`115s`) 및 일일 쿼터 이벤트(`winfix:quota-refresh`) 캐시 무효화를 구현했습니다.
+
+---
+
+## [v3.123.8] - 2026-12-09 (KST)
+
+### 🔧 Microsoft Learn API 그라운딩 · 링크 이력 보존 · 텔레메트리 캐시 컴팩트 (`v3.123.8`)
+- **Microsoft Learn 공식 검색 API 그라운딩 & 검사 이력 보존 (`lib/link-repair-engine.ts`, `server.ts`)**: `searchMicrosoftLearnOfficialDocs`를 도입해 무키 AI 추론 한계를 보완하고, 원격 병합 시 더 최신인 로컬 `lastLinkCheckAt` 상태를 덮어쓰지 않도록 개선했습니다.
+- **만료 텔레메트리 캐시 컴팩트 · 일일 쿼터 실측 보강 (`server.ts`)**: `github_workflow_telemetry_cache.json` 부팅 시 컴팩트 정리를 보완하고, `ensureDailyQuotaStatsUpToToday` 누적치 오집계 제거 및 벤치마크 키리스 프로브 호출 기록을 추가했습니다.
+
+---
+
+## [v3.123.7] - 2026-12-07 (KST)
+
+### 🔧 GitOps 단일 원자 커밋(Git Trees API) · 워치독 쿨다운 영속화 · 일일 쿼터 실측 동기화 (`v3.123.7`)
+- **Git Trees API 단일 원자 커밋 & 워치독 쿨다운 영속화 (`server.ts`, `lib/link-repair-engine.ts`)**: 다중 파일 순차 `PUT`으로 인한 Pages 빌드 연쇄 취소를 Git Trees API 단일 커밋으로 통합하고, `collector_watchdog_state.json` 영속화, Microsoft 링크 429 재시도 완화, `github_workflow_telemetry_cache.json` 경량화를 적용했습니다.
+- **모니터링 일일 쿼터 실측화 & AI 활성 모델 배지 (`server.ts`, `lib/ai-resilience-router.ts`, `DailyQuotaUsageChart.tsx`, `src/App.tsx`)**: 고정 더미 시드를 제거하고 파일 DB I/O 델타 및 `registerAiUsageListener` 기반 실측 통계를 연결했습니다.
 
 ---
 
