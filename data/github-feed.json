@@ -1,16 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-11T08:51:13.219Z",
+  "lastCollectedAt": "2026-12-11T23:38:47.337Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "하드웨어/드라이버",
+  "targetCategory": "시스템/블루스크린",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 222,
+  "totalIssuesCount": 223,
   "newIssues": [
     {
-      "id": "ai-cron-1796979070220-0",
-      "code": "0xC00000E5 (STATUS_INTERNAL_ERROR)",
-      "title": "Windows 10/11에서 장치 드라이버 설치 오류 0xC00000E5: 드라이버 서명 적용 상태 확인",
-      "category": "하드웨어/드라이버"
+      "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
+      "code": "0x0000003B (SYSTEM_SERVICE_EXCEPTION)",
+      "title": "Windows 10/11 SYSTEM_SERVICE_EXCEPTION (0x0000003B): 시스템 서비스 예외 블루스크린 진단",
+      "category": "시스템/블루스크린"
     }
-  ],
-  "source": "watchdog-topup"
+  ]
 }
