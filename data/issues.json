@@ -10466,5 +10466,42 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false
+  },
+  {
+    "category": "네트워크",
+    "code": "0x80070035",
+    "title": "Windows 11에서 네트워크 경로를 찾을 수 없음 (0x80070035)",
+    "title_en": "Windows 11 Network Path Not Found (0x80070035)",
+    "symptoms": "파일 탐색기에서 공유 폴더나 NAS에 접속할 때 “네트워크 경로를 찾을 수 없습니다”라는 메시지가 표시됩니다. IP 주소로는 연결되지만 컴퓨터 이름으로는 연결되지 않거나, Windows 11 업데이트 후 기존 네트워크 공유에 접근할 수 없는 경우가 있습니다. 장치가 같은 네트워크에 있는지, 공유 및 검색 설정과 이름 확인이 정상인지 확인해야 합니다.",
+    "symptoms_en": "File Explorer displays “The network path was not found” when you access a shared folder or NAS. The device may be reachable by IP address but not by computer name, or an existing network share may stop working after a Windows 11 update. Check that devices are on the same network and that sharing, discovery, and name resolution are working.",
+    "script": "Get-NetConnectionProfile; Get-Service LanmanWorkstation,FDResPub,FDPhost | Select-Object Name,Status,StartType; Test-NetConnection -ComputerName <server-name> -Port 445",
+    "manualSteps": [
+      "공유 폴더를 제공하는 PC나 NAS가 켜져 있고 같은 네트워크에 연결되어 있는지 확인합니다.",
+      "설정에서 네트워크 프로필을 ‘개인 네트워크’로 변경한 뒤, 고급 네트워크 설정의 고급 공유 설정에서 네트워크 검색과 파일 및 프린터 공유를 켭니다.",
+      "파일 탐색기 주소창에 \\\\서버이름\\공유이름 대신 \\\\서버IP주소\\공유이름을 입력해 이름 확인 문제인지 확인합니다.",
+      "Windows 방화벽에서 파일 및 프린터 공유가 허용되어 있는지 확인합니다. 공용 네트워크에서 방화벽을 끄지는 마세요.",
+      "NAS의 SMB 설정과 Windows 자격 증명 관리자에 저장된 계정 정보를 확인하고, 변경 후 다시 연결합니다."
+    ],
+    "manualSteps_en": [
+      "Make sure the PC or NAS hosting the share is powered on and connected to the same network.",
+      "Set the network profile to Private, then turn on Network discovery and File and printer sharing under Advanced sharing settings.",
+      "Try \\\\server-IP-address\\share-name instead of \\\\server-name\\share-name to check for a name-resolution problem.",
+      "Check that File and Printer Sharing is allowed through Windows Firewall. Do not disable the firewall on a public network.",
+      "Check the NAS SMB settings and any saved credentials in Credential Manager, then reconnect."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/file-sharing-over-a-network-in-windows-b58704a6-1b43-4f82-7f2d-4c4b7f1f1c7a",
+      "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-166a28c4-14c6-bdb9-7f4b-1c7a9f3f0f77"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797063847038-0",
+    "createdAt": "2026-12-11T18:18:23.091+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   }
 ]
