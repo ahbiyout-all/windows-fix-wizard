@@ -2471,7 +2471,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-display-threat-protection-status",
       "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-12661011-6d3e-402f-a0b7-15697d090382"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80070643-mvtijrx4",
@@ -2719,7 +2719,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/troubleshooting-audio-driver-installation"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x803f7001-mvuxnj5c",
@@ -2743,7 +2743,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Select your current PC from the device list and click Activate."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-485a-8b80-45915d312999"
+      "https://support.microsoft.com/en-us/windows/activation/activate-windows"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2761,14 +2761,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-30T12:12:53.040Z",
-    "updatedAt": "2026-10-30T12:12:53.040Z",
+    "updatedAt": "2026-12-12T23:57:09.715+09:00",
     "verifiedAt": "2026-10-30T12:12:53.040Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-485a-8b80-45915d312999"
-    ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x8007232b-mvuxnj5c",
@@ -2792,7 +2790,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Contact your network administrator to verify and re-configure the organization's KMS server address."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/troubleshoot-kms-activation-errors"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/activation-error-0x8007232b-dns-name-does-not-exist"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2810,14 +2808,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-30T12:12:53.040Z",
-    "updatedAt": "2026-10-30T12:12:53.040Z",
+    "updatedAt": "2026-12-12T23:57:09.715+09:00",
     "verifiedAt": "2026-10-30T12:12:53.040Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/troubleshoot-kms-activation-errors"
-    ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x8007042c-mvvw3ejs",
@@ -2871,7 +2867,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-0x8007042c-when-you-try-to-start-windows-firewall-d2f623a3-832c-cf2c-3837-1249e0c52d00",
       "https://learn.microsoft.com/en-us/defender-xdr/microsoft-defender-antivirus-windows"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80508002-mvvw3ejs",
@@ -2925,7 +2921,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/defender-xdr/troubleshoot-microsoft-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/help-protect-my-device-with-windows-security-22021022-356d-5e81-04e2-411a044199c0"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80073d05-mvwc4jhs",
@@ -2977,7 +2973,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80073cf6-mvwc4jht",
@@ -3029,7 +3025,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvwn3lmr",
@@ -3082,7 +3078,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-10b4104d-6169-2ea0-d5e9-74e41b1840e7"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-error-809-mvwn3lmr",
@@ -3135,7 +3131,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-l2tp-ipsec-server-behind-nat-t",
       "https://support.microsoft.com/en-us/windows/connect-to-a-vpn-in-windows-3d29aeb1-f4b5-4213-0b20-20e3023214b9"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0xc004f213-mvww0sue",
@@ -3187,7 +3183,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0xc004c008-mvww0sue",
@@ -3241,7 +3237,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/slmgrvbs-options"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x00000139-mvxc9125",
@@ -3294,7 +3290,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x000000e6-mvxc9125",
@@ -3346,7 +3342,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x800704cf-mvxtobzs",
@@ -3401,7 +3397,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/welcome-networking"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80072ee7-mvxtobzs",
@@ -3456,7 +3452,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/dns-client-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-code-43-mvycy9iz",
@@ -3508,7 +3504,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-4718100b-0361-4601-576f-3c6c97ee2e92"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x0000003b-mvycy9iz",
@@ -3560,7 +3556,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c622672-00b6-3922-11a8-23372072fb08"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0xc004c003-mvyrrrow",
@@ -3612,7 +3608,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
       "https://learn.microsoft.com/troubleshoot/windows-client/deployment/activation-error-0xc004c003"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x803fa067-mvyrrrow",
@@ -4082,9 +4078,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x50--page-fault-in-nonpaged-area",
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-4b55700f-4681-54a9-8477-718b34e4d138"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80073d02-mw1nd94q",
@@ -4135,7 +4132,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-app-deployment-issues"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80244017-mw1nd94q",
@@ -4186,7 +4183,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/microsoft-store%EC%97%90-%EC%84%B8%EC%9A%B4-%EC%97%B0%EA%B2%B0-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0xc004c003-mw26cauc",
@@ -4238,7 +4235,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0xc004f074-mw26cauc",
@@ -4287,9 +4284,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mw2qj4dl",
@@ -4339,10 +4337,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died"
+      "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-whea-uncorrectable-error--0x00000124--mw2qj4dl",
@@ -4392,10 +4389,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/how-to-fix-whea-uncorrectable-error-08da0ce5-b0d1-42da-91e6-6e676794e33d",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error"
+      "https://support.microsoft.com/en-us/windows/how-to-fix-whea-uncorrectable-error-08da0ce5-b0d1-42da-91e6-6e676794e33d"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw33jiv7",
@@ -4448,7 +4444,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62bfe8-6772-556a-4f4d-4956623549e4"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-code-43--graphics-device-error--mw33jiv7",
@@ -4501,7 +4497,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-19544158-450f-48d8-be94-39fa2799db68",
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-code-43"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80070643-mw3m9k8k",
@@ -4552,9 +4548,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-79452b48-de8e-438c-a5d6-0b82f066060f"
+      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-79452b48-de8e-438c-a5d6-0b82f066060f",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x800f081f-mw3m9k8k",
@@ -4608,7 +4605,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-795e5682-9620-471e-978d-b86e0600a2e3",
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshoot"
     ],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
   },
   {
     "id": "gh-0x80073d05-mw461p9y",
@@ -10255,6 +10252,150 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796979070220-0"
   },
   {
+    "id": "gh-0xc004e003-mxkjajub-1",
+    "category": "정품인증",
+    "code": "0xC004E003",
+    "title": "Windows 정품 인증 오류 0xC004E003: 라이선스 평가 서비스가 제품 키를 거부함",
+    "title_en": "Windows Activation Error 0xC004E003: License Evaluation Service Rejects the Product Key",
+    "symptoms": "정품 인증 중 제품 키를 확인할 수 없다는 메시지와 함께 0xC004E003이 표시될 수 있습니다. 라이선스 평가 구성 요소가 키 또는 설치된 Windows 에디션의 사용 조건을 승인하지 못할 때 발생할 수 있습니다. 키와 에디션을 확인하고, 오류가 계속되면 Microsoft 지원에 문의하세요.",
+    "symptoms_en": "Activation may show error 0xC004E003 with a message that the product key cannot be validated. It can occur when the licensing evaluation component does not accept the key or the installed Windows edition's license terms. Check the key and edition; contact Microsoft Support if the error persists.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Windows edition and activation status:'\ndism.exe /Online /Get-CurrentEdition\ncscript.exe //Nologo \"$env:windir\\System32\\slmgr.vbs\" /dlv\nWrite-Output 'Licensing service status:'\nGet-Service sppsvc | Select-Object Name, Status, StartType\nWrite-Output 'No settings are changed by this diagnostic.'",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증(Windows 10에서는 설정 > 업데이트 및 보안 > 정품 인증)에서 설치된 에디션과 활성화 상태를 확인합니다.",
+      "실행 중인 에디션에 맞는 정품 제품 키인지 확인합니다. 제품 키를 공개 채팅이나 웹사이트에 입력하지 마세요.",
+      "인터넷 연결을 확인한 뒤 정품 인증 문제 해결사를 실행합니다. 표시되지 않으면 에디션 및 계정 권한을 확인합니다.",
+      "오류가 계속되면 제품 키 증빙과 오류 코드를 준비해 Microsoft 지원 또는 판매처에 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > System > Activation (in Windows 10, Settings > Update & Security > Activation) and check the installed edition and activation status.",
+      "Verify that the genuine product key matches the installed edition. Do not post the key in public chats or websites.",
+      "Check the internet connection and run the Activation troubleshooter. If it is unavailable, verify the edition and account permissions.",
+      "If the error persists, contact Microsoft Support or the seller with proof of purchase and the error code."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/troubleshoot-activation-error-codes",
+      "https://support.microsoft.com/en-us/windows/using-the-activation-troubleshooter"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC004E003 정품 인증",
+      "라이선스 평가 서비스 오류",
+      "Windows 제품 키 확인 실패",
+      "0xC004E003 activation",
+      "Windows license evaluation error"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-12T14:52:24.646Z",
+    "updatedAt": "2026-12-12T14:52:24.646Z",
+    "verifiedAt": "2026-12-12T14:52:24.646Z",
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
+  },
+  {
+    "id": "gh-0xc004f009-mxkjajuc-2",
+    "category": "정품인증",
+    "code": "0xC004F009",
+    "title": "Windows 정품 인증 오류 0xC004F009: 유예 기간 만료 후 라이선스 복구",
+    "title_en": "Windows Activation Error 0xC004F009: Recovering a License After the Grace Period Expires",
+    "symptoms": "Windows의 정품 인증 유예 기간이 끝난 뒤 0xC004F009가 표시될 수 있습니다. 조직에서 관리하는 볼륨 라이선스 장치라면 조직의 활성화 정책이나 관리 서버에 다시 연결해야 할 수 있고, 개인용 장치라면 올바른 제품 키 또는 디지털 라이선스를 확인해야 합니다.",
+    "symptoms_en": "Error 0xC004F009 can appear after Windows activation's grace period has expired. A volume-licensed device managed by an organization may need to reconnect to its activation policy or management server; a personal device should have its correct product key or digital license checked.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Edition and detailed licensing status:'\ndism.exe /Online /Get-CurrentEdition\ncscript.exe //Nologo \"$env:windir\\System32\\slmgr.vbs\" /dlv\nWrite-Output 'Activation-related service status:'\nGet-Service sppsvc | Select-Object Name, Status, StartType\nWrite-Output 'This diagnostic does not install a key or change activation settings.'",
+    "manualSteps": [
+      "설정의 정품 인증 페이지에서 Windows 에디션, 활성화 상태, 표시된 오류 코드를 확인합니다.",
+      "회사 또는 학교 장치라면 조직 네트워크나 VPN에 연결하고, IT 관리자에게 볼륨 라이선스 상태를 확인해 달라고 요청합니다.",
+      "개인 장치라면 설치된 에디션에 맞는 정품 키를 확인하거나, 디지털 라이선스에 연결된 Microsoft 계정으로 로그인합니다.",
+      "정품 인증 문제 해결사를 실행합니다. 해결되지 않으면 구매 증빙과 진단 결과를 준비해 Microsoft 지원에 문의합니다."
+    ],
+    "manualSteps_en": [
+      "On the Activation settings page, check the Windows edition, activation status, and displayed error code.",
+      "For a work or school device, connect to the organization network or VPN and ask IT to check the volume-licensing status.",
+      "For a personal device, verify a genuine key for the installed edition or sign in with the Microsoft account associated with its digital license.",
+      "Run the Activation troubleshooter. If unresolved, contact Microsoft Support with proof of purchase and diagnostic results."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/troubleshoot-activation-error-codes",
+      "https://support.microsoft.com/en-us/windows/using-the-activation-troubleshooter"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC004F009 정품 인증",
+      "정품 인증 유예 기간 만료",
+      "볼륨 라이선스 활성화 오류",
+      "0xC004F009 activation",
+      "Windows activation grace period expired"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-12T14:52:24.646Z",
+    "updatedAt": "2026-12-12T14:52:24.646Z",
+    "verifiedAt": "2026-12-12T14:52:24.646Z",
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
+  },
+  {
+    "id": "gh-0x80071771-mxkjc2pv-3",
+    "category": "파일 시스템/저장소",
+    "code": "0x80071771",
+    "title": "Windows 10/11에서 암호화된 파일을 열 수 없음 (0x80071771): EFS 복구 키와 인증서 확인",
+    "title_en": "Cannot Open an Encrypted File in Windows 10/11 (0x80071771): Check the EFS Recovery Key and Certificate",
+    "symptoms": "파일을 열거나 복사할 때 “지정된 파일을 해독할 수 없습니다”라는 메시지와 함께 0x80071771이 표시될 수 있습니다. 이 오류는 EFS로 암호화된 파일을 현재 사용자에게 해당하는 인증서와 개인 키 없이 열려고 할 때 발생할 수 있으며, Windows를 다시 설치하거나 사용자 프로필을 바꾸거나 파일을 다른 PC로 옮긴 뒤 나타나기도 합니다. 아래 스크립트는 파일의 EFS 암호화 상태와 현재 사용자의 인증서 목록을 조회할 뿐, 파일을 변경하거나 암호화를 해제하지 않습니다.",
+    "symptoms_en": "Opening or copying a file may fail with “The specified file could not be decrypted” and error 0x80071771. This can occur when an EFS-encrypted file is accessed without the certificate and private key associated with the user who encrypted it, including after reinstalling Windows, changing profiles, or moving the file to another PC. The script below only checks the file's EFS status and the current user's certificate store; it does not modify or decrypt files.",
+    "script": "$Path = Read-Host 'Enter the full path to the affected file'; if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { Write-Error 'File not found'; return }; $Item = Get-Item -LiteralPath $Path -Force; [pscustomobject]@{ Path = $Item.FullName; Encrypted = [bool]($Item.Attributes -band [IO.FileAttributes]::Encrypted); EfsCertificates = (Get-ChildItem Cert:\\CurrentUser\\My -ErrorAction SilentlyContinue | Where-Object { $_.EnhancedKeyUsageList.ObjectId.Value -contains '1.3.6.1.4.1.311.10.3.4' } | Select-Object Subject, Thumbprint, HasPrivateKey) } | Format-List",
+    "manualSteps": [
+      "관리자 권한이 아닌 원래 파일을 암호화한 사용자 계정으로 로그인한 뒤, 파일의 속성 > 고급에서 ‘데이터 보호를 위해 내용을 암호화’가 선택되어 있는지 확인합니다.",
+      "암호화에 사용한 계정의 EFS 인증서와 개인 키를 백업해 둔 PFX 파일이 있으면, 인증서 가져오기 마법사에서 현재 사용자 저장소로 가져옵니다. 개인 키가 포함되지 않은 인증서만으로는 파일을 복구할 수 없습니다.",
+      "조직 PC라면 도메인 관리자에게 EFS 데이터 복구 에이전트의 복구 인증서 사용 가능 여부를 확인합니다. 개인 PC라면 이전 Windows 설치의 사용자 프로필이나 백업에서 해당 EFS 인증서와 개인 키를 찾습니다.",
+      "키를 가져온 뒤 파일을 다시 열어 확인합니다. 복구가 확인되기 전에는 암호화된 원본을 삭제하거나 덮어쓰지 마세요."
+    ],
+    "manualSteps_en": [
+      "Sign in with the original user account that encrypted the file, then check the file's Properties > Advanced to confirm whether “Encrypt contents to secure data” is enabled.",
+      "If you have a PFX backup containing the EFS certificate and private key, import it into the Current User certificate store using the Certificate Import Wizard. A certificate without its private key cannot decrypt the file.",
+      "On a domain-managed PC, ask the administrator whether an EFS Data Recovery Agent certificate is available. On a personal PC, look in the previous Windows profile or backups for the EFS certificate and private key.",
+      "After importing the key, try opening the file again. Do not delete or overwrite the encrypted original until recovery is confirmed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/efs-file-encryption-recovery",
+      "https://learn.microsoft.com/en-us/windows/win32/fileio/encrypting-and-decrypting-files"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x80071771 파일 복호화 오류",
+      "EFS 인증서 개인 키 복구",
+      "Windows EFS encrypted file recovery",
+      "0x80071771 decrypt specified file",
+      "EFS PFX 인증서 가져오기"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-12T14:52:24.646Z",
+    "updatedAt": "2026-12-12T14:52:24.646Z",
+    "verifiedAt": "2026-12-12T14:52:24.646Z",
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
+  },
+  {
     "category": "파일 시스템/저장소",
     "code": "0x80070091",
     "title": "폴더가 비어 있지 않아 삭제할 수 없음 (0x80070091)",
@@ -10444,143 +10585,5 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797065240346-0",
     "brokenLinks": [],
     "hasBrokenLinks": false
-  },
-  {
-    "id": "gh-0xc004e003-mxkjajub-1",
-    "category": "정품인증",
-    "code": "0xC004E003",
-    "title": "Windows 정품 인증 오류 0xC004E003: 라이선스 평가 서비스가 제품 키를 거부함",
-    "title_en": "Windows Activation Error 0xC004E003: License Evaluation Service Rejects the Product Key",
-    "symptoms": "정품 인증 중 제품 키를 확인할 수 없다는 메시지와 함께 0xC004E003이 표시될 수 있습니다. 라이선스 평가 구성 요소가 키 또는 설치된 Windows 에디션의 사용 조건을 승인하지 못할 때 발생할 수 있습니다. 키와 에디션을 확인하고, 오류가 계속되면 Microsoft 지원에 문의하세요.",
-    "symptoms_en": "Activation may show error 0xC004E003 with a message that the product key cannot be validated. It can occur when the licensing evaluation component does not accept the key or the installed Windows edition's license terms. Check the key and edition; contact Microsoft Support if the error persists.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Windows edition and activation status:'\ndism.exe /Online /Get-CurrentEdition\ncscript.exe //Nologo \"$env:windir\\System32\\slmgr.vbs\" /dlv\nWrite-Output 'Licensing service status:'\nGet-Service sppsvc | Select-Object Name, Status, StartType\nWrite-Output 'No settings are changed by this diagnostic.'",
-    "manualSteps": [
-      "설정 > 시스템 > 정품 인증(Windows 10에서는 설정 > 업데이트 및 보안 > 정품 인증)에서 설치된 에디션과 활성화 상태를 확인합니다.",
-      "실행 중인 에디션에 맞는 정품 제품 키인지 확인합니다. 제품 키를 공개 채팅이나 웹사이트에 입력하지 마세요.",
-      "인터넷 연결을 확인한 뒤 정품 인증 문제 해결사를 실행합니다. 표시되지 않으면 에디션 및 계정 권한을 확인합니다.",
-      "오류가 계속되면 제품 키 증빙과 오류 코드를 준비해 Microsoft 지원 또는 판매처에 문의합니다."
-    ],
-    "manualSteps_en": [
-      "Open Settings > System > Activation (in Windows 10, Settings > Update & Security > Activation) and check the installed edition and activation status.",
-      "Verify that the genuine product key matches the installed edition. Do not post the key in public chats or websites.",
-      "Check the internet connection and run the Activation troubleshooter. If it is unavailable, verify the edition and account permissions.",
-      "If the error persists, contact Microsoft Support or the seller with proof of purchase and the error code."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/troubleshoot-activation-error-codes",
-      "https://support.microsoft.com/en-us/windows/using-the-activation-troubleshooter"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "0xC004E003 정품 인증",
-      "라이선스 평가 서비스 오류",
-      "Windows 제품 키 확인 실패",
-      "0xC004E003 activation",
-      "Windows license evaluation error"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-12T14:52:24.646Z",
-    "updatedAt": "2026-12-12T14:52:24.646Z",
-    "verifiedAt": "2026-12-12T14:52:24.646Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0xc004f009-mxkjajuc-2",
-    "category": "정품인증",
-    "code": "0xC004F009",
-    "title": "Windows 정품 인증 오류 0xC004F009: 유예 기간 만료 후 라이선스 복구",
-    "title_en": "Windows Activation Error 0xC004F009: Recovering a License After the Grace Period Expires",
-    "symptoms": "Windows의 정품 인증 유예 기간이 끝난 뒤 0xC004F009가 표시될 수 있습니다. 조직에서 관리하는 볼륨 라이선스 장치라면 조직의 활성화 정책이나 관리 서버에 다시 연결해야 할 수 있고, 개인용 장치라면 올바른 제품 키 또는 디지털 라이선스를 확인해야 합니다.",
-    "symptoms_en": "Error 0xC004F009 can appear after Windows activation's grace period has expired. A volume-licensed device managed by an organization may need to reconnect to its activation policy or management server; a personal device should have its correct product key or digital license checked.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Edition and detailed licensing status:'\ndism.exe /Online /Get-CurrentEdition\ncscript.exe //Nologo \"$env:windir\\System32\\slmgr.vbs\" /dlv\nWrite-Output 'Activation-related service status:'\nGet-Service sppsvc | Select-Object Name, Status, StartType\nWrite-Output 'This diagnostic does not install a key or change activation settings.'",
-    "manualSteps": [
-      "설정의 정품 인증 페이지에서 Windows 에디션, 활성화 상태, 표시된 오류 코드를 확인합니다.",
-      "회사 또는 학교 장치라면 조직 네트워크나 VPN에 연결하고, IT 관리자에게 볼륨 라이선스 상태를 확인해 달라고 요청합니다.",
-      "개인 장치라면 설치된 에디션에 맞는 정품 키를 확인하거나, 디지털 라이선스에 연결된 Microsoft 계정으로 로그인합니다.",
-      "정품 인증 문제 해결사를 실행합니다. 해결되지 않으면 구매 증빙과 진단 결과를 준비해 Microsoft 지원에 문의합니다."
-    ],
-    "manualSteps_en": [
-      "On the Activation settings page, check the Windows edition, activation status, and displayed error code.",
-      "For a work or school device, connect to the organization network or VPN and ask IT to check the volume-licensing status.",
-      "For a personal device, verify a genuine key for the installed edition or sign in with the Microsoft account associated with its digital license.",
-      "Run the Activation troubleshooter. If unresolved, contact Microsoft Support with proof of purchase and diagnostic results."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/troubleshoot-activation-error-codes",
-      "https://support.microsoft.com/en-us/windows/using-the-activation-troubleshooter"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "0xC004F009 정품 인증",
-      "정품 인증 유예 기간 만료",
-      "볼륨 라이선스 활성화 오류",
-      "0xC004F009 activation",
-      "Windows activation grace period expired"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-12T14:52:24.646Z",
-    "updatedAt": "2026-12-12T14:52:24.646Z",
-    "verifiedAt": "2026-12-12T14:52:24.646Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0x80071771-mxkjc2pv-3",
-    "category": "파일 시스템/저장소",
-    "code": "0x80071771",
-    "title": "Windows 10/11에서 암호화된 파일을 열 수 없음 (0x80071771): EFS 복구 키와 인증서 확인",
-    "title_en": "Cannot Open an Encrypted File in Windows 10/11 (0x80071771): Check the EFS Recovery Key and Certificate",
-    "symptoms": "파일을 열거나 복사할 때 “지정된 파일을 해독할 수 없습니다”라는 메시지와 함께 0x80071771이 표시될 수 있습니다. 이 오류는 EFS로 암호화된 파일을 현재 사용자에게 해당하는 인증서와 개인 키 없이 열려고 할 때 발생할 수 있으며, Windows를 다시 설치하거나 사용자 프로필을 바꾸거나 파일을 다른 PC로 옮긴 뒤 나타나기도 합니다. 아래 스크립트는 파일의 EFS 암호화 상태와 현재 사용자의 인증서 목록을 조회할 뿐, 파일을 변경하거나 암호화를 해제하지 않습니다.",
-    "symptoms_en": "Opening or copying a file may fail with “The specified file could not be decrypted” and error 0x80071771. This can occur when an EFS-encrypted file is accessed without the certificate and private key associated with the user who encrypted it, including after reinstalling Windows, changing profiles, or moving the file to another PC. The script below only checks the file's EFS status and the current user's certificate store; it does not modify or decrypt files.",
-    "script": "$Path = Read-Host 'Enter the full path to the affected file'; if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { Write-Error 'File not found'; return }; $Item = Get-Item -LiteralPath $Path -Force; [pscustomobject]@{ Path = $Item.FullName; Encrypted = [bool]($Item.Attributes -band [IO.FileAttributes]::Encrypted); EfsCertificates = (Get-ChildItem Cert:\\CurrentUser\\My -ErrorAction SilentlyContinue | Where-Object { $_.EnhancedKeyUsageList.ObjectId.Value -contains '1.3.6.1.4.1.311.10.3.4' } | Select-Object Subject, Thumbprint, HasPrivateKey) } | Format-List",
-    "manualSteps": [
-      "관리자 권한이 아닌 원래 파일을 암호화한 사용자 계정으로 로그인한 뒤, 파일의 속성 > 고급에서 ‘데이터 보호를 위해 내용을 암호화’가 선택되어 있는지 확인합니다.",
-      "암호화에 사용한 계정의 EFS 인증서와 개인 키를 백업해 둔 PFX 파일이 있으면, 인증서 가져오기 마법사에서 현재 사용자 저장소로 가져옵니다. 개인 키가 포함되지 않은 인증서만으로는 파일을 복구할 수 없습니다.",
-      "조직 PC라면 도메인 관리자에게 EFS 데이터 복구 에이전트의 복구 인증서 사용 가능 여부를 확인합니다. 개인 PC라면 이전 Windows 설치의 사용자 프로필이나 백업에서 해당 EFS 인증서와 개인 키를 찾습니다.",
-      "키를 가져온 뒤 파일을 다시 열어 확인합니다. 복구가 확인되기 전에는 암호화된 원본을 삭제하거나 덮어쓰지 마세요."
-    ],
-    "manualSteps_en": [
-      "Sign in with the original user account that encrypted the file, then check the file's Properties > Advanced to confirm whether “Encrypt contents to secure data” is enabled.",
-      "If you have a PFX backup containing the EFS certificate and private key, import it into the Current User certificate store using the Certificate Import Wizard. A certificate without its private key cannot decrypt the file.",
-      "On a domain-managed PC, ask the administrator whether an EFS Data Recovery Agent certificate is available. On a personal PC, look in the previous Windows profile or backups for the EFS certificate and private key.",
-      "After importing the key, try opening the file again. Do not delete or overwrite the encrypted original until recovery is confirmed."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/efs-file-encryption-recovery",
-      "https://learn.microsoft.com/en-us/windows/win32/fileio/encrypting-and-decrypting-files"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "0x80071771 파일 복호화 오류",
-      "EFS 인증서 개인 키 복구",
-      "Windows EFS encrypted file recovery",
-      "0x80071771 decrypt specified file",
-      "EFS PFX 인증서 가져오기"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-12T14:52:24.646Z",
-    "updatedAt": "2026-12-12T14:52:24.646Z",
-    "verifiedAt": "2026-12-12T14:52:24.646Z",
-    "verificationStatus": "verified"
   }
 ];

@@ -22,6 +22,18 @@
       "code": "0x80071771",
       "title": "Windows 10/11에서 암호화된 파일을 열 수 없음 (0x80071771): EFS 복구 키와 인증서 확인",
       "category": "파일 시스템/저장소"
+    },
+    {
+      "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
+      "code": "VIDEO_TDR_FAILURE (0x00000116)",
+      "title": "디스플레이 드라이버 응답 중단 및 복구 실패 오류 (VIDEO_TDR_FAILURE 0x00000116)",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "gh-video-scheduler-internal-error--0x00000119--mvu47y43",
+      "code": "VIDEO_SCHEDULER_INTERNAL_ERROR (0x00000119)",
+      "title": "비디오 스케줄러 내부 시스템 오류 및 블루스크린 (VIDEO_SCHEDULER_INTERNAL_ERROR 0x00000119)",
+      "category": "디스플레이/그래픽"
     }
   ]
 }
