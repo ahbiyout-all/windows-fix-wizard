@@ -1,16 +1,22 @@
 {
-  "lastCollectedAt": "2026-12-12T08:24:11.479Z",
+  "lastCollectedAt": "2026-12-12T08:47:26.045Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "파일 시스템/저장소",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 225,
+  "targetCategory": "스토어/앱",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 227,
   "newIssues": [
     {
-      "id": "ai-cron-1797063826875-0",
-      "code": "0x80070091",
-      "title": "폴더가 비어 있지 않아 삭제할 수 없음 (0x80070091)",
-      "category": "파일 시스템/저장소"
+      "id": "ai-cron-1797065192646-0",
+      "code": "0xC1900101",
+      "title": "Windows 10/11 기능 업데이트 오류 0xC1900101: 드라이버 호환성 문제",
+      "category": "하드웨어/드라이버"
+    },
+    {
+      "id": "ai-cron-1797065240346-0",
+      "code": "0x80073D19",
+      "title": "Microsoft Store 앱 설치 중 사용자 로그오프 상태 오류 0x80073D19 해결 방법",
+      "category": "스토어/앱"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }
