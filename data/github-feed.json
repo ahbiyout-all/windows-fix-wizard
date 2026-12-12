@@ -1,33 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-11T23:38:47.337Z",
+  "lastCollectedAt": "2026-12-12T08:24:11.479Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "시스템/블루스크린",
+  "targetCategory": "파일 시스템/저장소",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 224,
+  "totalIssuesCount": 225,
   "newIssues": [
     {
-      "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
-      "code": "0x0000003B (SYSTEM_SERVICE_EXCEPTION)",
-      "title": "Windows 10/11 SYSTEM_SERVICE_EXCEPTION (0x0000003B): 시스템 서비스 예외 블루스크린 진단",
-      "category": "시스템/블루스크린"
-    },
-    {
-      "id": "gh-0xc004c003-mvr80dj1",
-      "code": "0xC004C003",
-      "title": "Windows 10/11 정품 인증 오류 0xC004C003 해결 방법",
-      "category": "정품인증"
-    },
-    {
-      "id": "gh-0xc004f074-mvr80dj1",
-      "code": "0xC004F074",
-      "title": "Windows 10/11 KMS 정품 인증 오류 0xC004F074 해결 방법",
-      "category": "정품인증"
-    },
-    {
-      "id": "gh-0x80073d02-mvrllz42",
-      "code": "0x80073D02",
-      "title": "Microsoft Store 앱 업데이트 및 설치 중 0x80073D02 배포 차단 오류 해결 방법",
-      "category": "스토어/앱"
+      "id": "ai-cron-1797063826875-0",
+      "code": "0x80070091",
+      "title": "폴더가 비어 있지 않아 삭제할 수 없음 (0x80070091)",
+      "category": "파일 시스템/저장소"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }
