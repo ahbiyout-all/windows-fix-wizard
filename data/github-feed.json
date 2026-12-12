@@ -3,7 +3,7 @@
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "시스템/블루스크린",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 223,
+  "totalIssuesCount": 224,
   "newIssues": [
     {
       "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
