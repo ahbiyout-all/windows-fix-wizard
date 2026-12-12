@@ -1,22 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-12T08:47:26.045Z",
+  "lastCollectedAt": "2026-12-12T14:52:24.646Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "스토어/앱",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 227,
+  "targetCategory": "파일 시스템/저장소",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 230,
   "newIssues": [
     {
-      "id": "ai-cron-1797065192646-0",
-      "code": "0xC1900101",
-      "title": "Windows 10/11 기능 업데이트 오류 0xC1900101: 드라이버 호환성 문제",
-      "category": "하드웨어/드라이버"
+      "id": "gh-0xc004e003-mxkjajub-1",
+      "code": "0xC004E003",
+      "title": "Windows 정품 인증 오류 0xC004E003: 라이선스 평가 서비스가 제품 키를 거부함",
+      "category": "정품인증"
     },
     {
-      "id": "ai-cron-1797065240346-0",
-      "code": "0x80073D19",
-      "title": "Microsoft Store 앱 설치 중 사용자 로그오프 상태 오류 0x80073D19 해결 방법",
-      "category": "스토어/앱"
+      "id": "gh-0xc004f009-mxkjajuc-2",
+      "code": "0xC004F009",
+      "title": "Windows 정품 인증 오류 0xC004F009: 유예 기간 만료 후 라이선스 복구",
+      "category": "정품인증"
+    },
+    {
+      "id": "gh-0x80071771-mxkjc2pv-3",
+      "code": "0x80071771",
+      "title": "Windows 10/11에서 암호화된 파일을 열 수 없음 (0x80071771): EFS 복구 키와 인증서 확인",
+      "category": "파일 시스템/저장소"
     }
-  ],
-  "source": "watchdog-topup"
+  ]
 }
