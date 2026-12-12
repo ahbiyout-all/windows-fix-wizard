@@ -1626,11 +1626,9 @@
     "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-26T06:32:58.664Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1775,11 +1773,9 @@
     "updatedAt": "2026-12-11T15:03:28.523+09:00",
     "verifiedAt": "2026-10-27T03:52:21.084Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://www.microsoft.com/en-us/wdsi/definitions"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -2497,7 +2493,7 @@
       "Retry the Windows update."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-3486a2f6-3487-4309-8b83-a417681308a3"
+      "https://learn.microsoft.com/ko-kr/answers/questions/2189243/windows-server2022-kb5034439-0x80070643"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2515,14 +2511,12 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-29T12:22:17.367Z",
-    "updatedAt": "2026-10-29T12:22:17.367Z",
+    "updatedAt": "2026-12-12T17:44:31.045+09:00",
     "verifiedAt": "2026-10-29T12:22:17.367Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-3486a2f6-3487-4309-8b83-a417681308a3"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80073cf3-mvtijrx4",
@@ -2546,7 +2540,7 @@
       "Restart the PC."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/microsoft-defender-antivirus-on-windows"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2565,14 +2559,12 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-29T12:22:17.367Z",
-    "updatedAt": "2026-10-29T12:22:17.367Z",
+    "updatedAt": "2026-12-12T17:44:31.045+09:00",
     "verifiedAt": "2026-10-29T12:22:17.367Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/microsoft-defender-antivirus-on-windows"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
@@ -2937,7 +2929,7 @@
       "https://learn.microsoft.com/en-us/defender-xdr/troubleshoot-microsoft-defender-antivirus",
       "https://support.microsoft.com/en-us/windows/help-protect-my-device-with-windows-security-22021022-356d-5e81-04e2-411a044199c0"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:25.221+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80073d05-mvwc4jhs",
@@ -2989,7 +2981,7 @@
       "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:29.620+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80073cf6-mvwc4jht",
@@ -3041,7 +3033,7 @@
       "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:29.820+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvwn3lmr",
@@ -3094,7 +3086,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-10b4104d-6169-2ea0-d5e9-74e41b1840e7"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:32.120+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-error-809-mvwn3lmr",
@@ -3147,7 +3139,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-l2tp-ipsec-server-behind-nat-t",
       "https://support.microsoft.com/en-us/windows/connect-to-a-vpn-in-windows-3d29aeb1-f4b5-4213-0b20-20e3023214b9"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:32.092+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0xc004f213-mvww0sue",
@@ -3199,7 +3191,7 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:34.520+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0xc004c008-mvww0sue",
@@ -3253,7 +3245,7 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/slmgrvbs-options"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:34.335+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x00000139-mvxc9125",
@@ -3306,7 +3298,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:37.421+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x000000e6-mvxc9125",
@@ -3358,7 +3350,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:37.722+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x800704cf-mvxtobzs",
@@ -3413,7 +3405,7 @@
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/welcome-networking"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:43.921+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80072ee7-mvxtobzs",
@@ -3468,7 +3460,7 @@
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/dns-client-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:49:44.219+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-code-43-mvycy9iz",
@@ -3518,10 +3510,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-4718100b-0361-4601-576f-3c6c97ee2e92",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-failed-post-start"
+      "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-4718100b-0361-4601-576f-3c6c97ee2e92"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:50:05.819+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x0000003b-mvycy9iz",
@@ -3571,10 +3562,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c622672-00b6-3922-11a8-23372072fb08",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x3b--system-service-exception"
+      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c622672-00b6-3922-11a8-23372072fb08"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:50:06.320+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0xc004c003-mvyrrrow",
@@ -3678,7 +3668,7 @@
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
       "https://learn.microsoft.com/windows/deployment/upgrade/windows-10-edition-upgrade"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:50:29.021+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzdns80",
@@ -3837,7 +3827,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-671752b5-e630-4e58-9411-7393437e6d01"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:07.160+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzyhifp",
@@ -3889,7 +3879,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/february-13-2024-kb5034765-os-builds-22621-3155-and-22631-3155-70362f6d-ef72-46c9-b7b2-10e39c4d2dd6"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:07.162+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80073d02-mw0qmi1q",
@@ -3942,7 +3932,7 @@
       "https://support.microsoft.com/en-us/account-billing/fixes-or-workarounds-for-recent-issues-in-the-microsoft-store-12a84e62-c0cb-4654-be7d-304b087aed09",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-package-deployment-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:07.611+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80073cf9-mw0qmi1q",
@@ -3992,9 +3982,10 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6"
+      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6",
+      "https://learn.microsoft.com/en-us/windows/application-management/apps-in-windows-10"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:07.613+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mw1af634",
@@ -4044,9 +4035,10 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error",
       "https://support.microsoft.com/en-us/symptom/how-to-fix-whea-uncorrectable-error-0x00000124"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:08.050+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x00000050--page-fault-in-nonpaged-area--mw1af634",
@@ -4098,7 +4090,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-4b55700f-4681-54a9-8477-718b34e4d138"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:08.053+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80073d02-mw1nd94q",
@@ -4149,7 +4141,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-app-deployment-issues"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:08.418+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80244017-mw1nd94q",
@@ -4200,7 +4192,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/microsoft-store%EC%97%90-%EC%84%B8%EC%9A%B4-%EC%97%B0%EA%B2%B0-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:08.311+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0xc004c003-mw26cauc",
@@ -4252,7 +4244,7 @@
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:08.761+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0xc004f074-mw26cauc",
@@ -4303,7 +4295,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:08.868+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mw2qj4dl",
@@ -4353,9 +4345,10 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef"
+      "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:09.328+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-whea-uncorrectable-error--0x00000124--mw2qj4dl",
@@ -4405,9 +4398,10 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/how-to-fix-whea-uncorrectable-error-08da0ce5-b0d1-42da-91e6-6e676794e33d"
+      "https://support.microsoft.com/en-us/windows/how-to-fix-whea-uncorrectable-error-08da0ce5-b0d1-42da-91e6-6e676794e33d",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:09.176+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw33jiv7",
@@ -4460,7 +4454,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62bfe8-6772-556a-4f4d-4956623549e4"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:09.765+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-code-43--graphics-device-error--mw33jiv7",
@@ -4513,7 +4507,7 @@
       "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-19544158-450f-48d8-be94-39fa2799db68",
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-code-43"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:09.746+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80070643-mw3m9k8k",
@@ -4566,7 +4560,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-79452b48-de8e-438c-a5d6-0b82f066060f"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:10.191+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x800f081f-mw3m9k8k",
@@ -4620,7 +4614,7 @@
       "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-795e5682-9620-471e-978d-b86e0600a2e3",
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshoot"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:47:10.196+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
   },
   {
     "id": "gh-0x80073d05-mw461p9y",
