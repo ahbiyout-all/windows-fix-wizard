@@ -1,23 +1,17 @@
 {
-  "lastCollectedAt": "2026-12-13T08:59:44.583Z",
+  "lastCollectedAt": "2026-12-13T09:30:54.893Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "하드웨어/드라이버",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 232,
+  "targetCategory": "성능/프리징",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 233,
   "newIssues": [
     {
-      "id": "ai-cron-1797152125480-0",
-      "code": "0x800705B4 (ERROR_TIMEOUT)",
-      "title": "Windows 10/11에서 시간 초과 오류 0x800705B4로 멈춘 작업과 응답 지연 진단",
+      "id": "ai-cron-1797154254854-0",
+      "code": "0x8007000E (E_OUTOFMEMORY)",
+      "title": "Windows 10/11에서 메모리 부족 오류 0x8007000E로 앱이 멈추거나 종료되는 문제 진단",
       "category": "성능/프리징"
-    },
-    {
-      "id": "ai-cron-1797152200180-0",
-      "code": "0x800F0923",
-      "title": "Windows 10/11 드라이버 호환성 오류 0x800F0923: 업그레이드 차단 장치 확인",
-      "category": "하드웨어/드라이버"
     }
   ],
-  "source": "watchdog-catchup",
+  "source": "watchdog-topup",
   "updatedAt": "2026-12-13T08:34:22.658Z"
 }
