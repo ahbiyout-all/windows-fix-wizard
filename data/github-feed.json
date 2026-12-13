@@ -1,15 +1,21 @@
 {
-  "lastCollectedAt": "2026-12-13T08:31:15.458Z",
+  "lastCollectedAt": "2026-12-13T08:59:44.583Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "성능/프리징",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 231,
+  "targetCategory": "하드웨어/드라이버",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 232,
   "newIssues": [
     {
-      "id": "ai-cron-1797150627593-0",
-      "code": "0x0000009E (USER_MODE_HEALTH_MONITOR)",
-      "title": "Windows 10/11 USER_MODE_HEALTH_MONITOR(0x9E) 블루스크린 및 응답 정지 진단",
+      "id": "ai-cron-1797152125480-0",
+      "code": "0x800705B4 (ERROR_TIMEOUT)",
+      "title": "Windows 10/11에서 시간 초과 오류 0x800705B4로 멈춘 작업과 응답 지연 진단",
       "category": "성능/프리징"
+    },
+    {
+      "id": "ai-cron-1797152200180-0",
+      "code": "0x800F0923",
+      "title": "Windows 10/11 드라이버 호환성 오류 0x800F0923: 업그레이드 차단 장치 확인",
+      "category": "하드웨어/드라이버"
     }
   ],
   "source": "watchdog-catchup",
