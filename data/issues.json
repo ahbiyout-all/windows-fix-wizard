@@ -1751,7 +1751,7 @@
       "If the issue persists, download and run the standalone Security Intelligence update installer directly from Microsoft Security Intelligence Portal (microsoft.com/en-us/wdsi/definitions)."
     ],
     "sourceUrls": [
-      "https://www.microsoft.com/en-us/wdsi/defenderupdates"
+      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-security-intelligence-not-updated"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1770,12 +1770,12 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-27T03:52:21.084Z",
-    "updatedAt": "2026-12-11T15:03:28.523+09:00",
+    "updatedAt": "2026-12-13T17:32:47.236+09:00",
     "verifiedAt": "2026-10-27T03:52:21.084Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -2712,7 +2712,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/troubleshooting-audio-driver-installation"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x803f7001-mvuxnj5c",
@@ -2931,8 +2931,7 @@
       "Open PowerShell as Administrator, execute the provided re-registration script, and restart your system."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2951,15 +2950,12 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T11:45:47.440Z",
-    "updatedAt": "2026-10-31T11:45:47.440Z",
+    "updatedAt": "2026-12-13T17:32:47.236+09:00",
     "verifiedAt": "2026-10-31T11:45:47.440Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80073cf6-mvwc4jht",
@@ -2984,7 +2980,7 @@
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
-      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3003,15 +2999,14 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T11:45:47.440Z",
-    "updatedAt": "2026-10-31T11:45:47.440Z",
+    "updatedAt": "2026-12-13T17:32:47.236+09:00",
     "verifiedAt": "2026-10-31T11:45:47.440Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
-      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvwn3lmr",
@@ -3064,7 +3059,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-10b4104d-6169-2ea0-d5e9-74e41b1840e7"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-error-809-mvwn3lmr",
@@ -3117,7 +3112,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-l2tp-ipsec-server-behind-nat-t",
       "https://support.microsoft.com/en-us/windows/connect-to-a-vpn-in-windows-3d29aeb1-f4b5-4213-0b20-20e3023214b9"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0xc004f213-mvww0sue",
@@ -3169,7 +3164,7 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0xc004c008-mvww0sue",
@@ -3223,7 +3218,7 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/slmgrvbs-options"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x00000139-mvxc9125",
@@ -3276,7 +3271,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x000000e6-mvxc9125",
@@ -3329,7 +3324,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xe6--driver-verifier-dma-violation",
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x800704cf-mvxtobzs",
@@ -3384,7 +3379,7 @@
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/welcome-networking"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80072ee7-mvxtobzs",
@@ -3439,7 +3434,7 @@
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/dns-client-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-code-43-mvycy9iz",
@@ -3491,7 +3486,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-4718100b-0361-4601-576f-3c6c97ee2e92"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x0000003b-mvycy9iz",
@@ -3543,7 +3538,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c622672-00b6-3922-11a8-23372072fb08"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0xc004c003-mvyrrrow",
@@ -3595,7 +3590,7 @@
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
       "https://learn.microsoft.com/troubleshoot/windows-client/deployment/activation-error-0xc004c003"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:50:39.821+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x803fa067-mvyrrrow",
@@ -3647,7 +3642,7 @@
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
       "https://learn.microsoft.com/windows/deployment/upgrade/windows-10-edition-upgrade"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzdns80",
@@ -3701,7 +3696,7 @@
       "https://support.microsoft.com/en-us/windows/windows-update-error-0x800f0922-927978e8-6e86-4e5a-9351-40ff8d12ef24",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:50:50.221+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x800f081f-mvzdns80",
@@ -3752,9 +3747,10 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors",
+      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:50:51.919+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80070643-mvzyhifp",
@@ -3804,10 +3800,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-671752b5-e630-4e58-9411-7393437e6d01",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshooting"
+      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-671752b5-e630-4e58-9411-7393437e6d01"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzyhifp",
@@ -3857,10 +3852,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/february-13-2024-kb5034765-os-builds-22621-3155-and-22631-3155-70362f6d-ef72-46c9-b7b2-10e39c4d2dd6",
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2"
+      "https://support.microsoft.com/en-us/topic/february-13-2024-kb5034765-os-builds-22621-3155-and-22631-3155-70362f6d-ef72-46c9-b7b2-10e39c4d2dd6"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80073d02-mw0qmi1q",
@@ -3913,7 +3907,7 @@
       "https://support.microsoft.com/en-us/account-billing/fixes-or-workarounds-for-recent-issues-in-the-microsoft-store-12a84e62-c0cb-4654-be7d-304b087aed09",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-package-deployment-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80073cf9-mw0qmi1q",
@@ -3963,10 +3957,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6",
-      "https://learn.microsoft.com/en-us/windows/application-management/apps-in-windows-10"
+      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mw1af634",
@@ -4016,10 +4009,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error",
       "https://support.microsoft.com/en-us/symptom/how-to-fix-whea-uncorrectable-error-0x00000124"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x00000050--page-fault-in-nonpaged-area--mw1af634",
@@ -4071,7 +4063,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-4b55700f-4681-54a9-8477-718b34e4d138"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80073d02-mw1nd94q",
@@ -4122,7 +4114,7 @@
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-app-deployment-issues"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x80244017-mw1nd94q",
@@ -4173,7 +4165,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/microsoft-store%EC%97%90-%EC%84%B8%EC%9A%B4-%EC%97%B0%EA%B2%B0-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0xc004c003-mw26cauc",
@@ -4225,7 +4217,7 @@
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0xc004f074-mw26cauc",
@@ -4274,10 +4266,9 @@
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mw2qj4dl",
@@ -4329,7 +4320,7 @@
     "brokenLinks": [
       "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-whea-uncorrectable-error--0x00000124--mw2qj4dl",
@@ -6218,9 +6209,7 @@
     "createdAt": "2026-11-12T00:10:41.898Z",
     "updatedAt": "2026-11-12T00:10:41.898Z",
     "verifiedAt": "2026-11-12T00:10:41.898Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800f0922-mwcskvaj",
@@ -6269,9 +6258,7 @@
     "createdAt": "2026-11-12T00:10:41.898Z",
     "updatedAt": "2026-11-12T00:10:41.898Z",
     "verifiedAt": "2026-11-12T00:10:41.898Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800f0922-mwdnpls9",
@@ -6315,9 +6302,7 @@
     "createdAt": "2026-11-12T14:42:10.953Z",
     "updatedAt": "2026-11-12T14:42:10.953Z",
     "verifiedAt": "2026-11-12T14:42:10.953Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80073701-mwdnpls9",
@@ -6361,9 +6346,7 @@
     "createdAt": "2026-11-12T14:42:10.953Z",
     "updatedAt": "2026-11-12T14:42:10.953Z",
     "verifiedAt": "2026-11-12T14:42:10.953Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80073cf9-mwe67gvt",
@@ -6408,9 +6391,7 @@
     "createdAt": "2026-11-12T23:19:57.496Z",
     "updatedAt": "2026-11-12T23:19:57.496Z",
     "verifiedAt": "2026-11-12T23:19:57.496Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070005-mwe67gvt",
@@ -6453,9 +6434,7 @@
     "createdAt": "2026-11-12T23:19:57.496Z",
     "updatedAt": "2026-11-12T23:19:57.496Z",
     "verifiedAt": "2026-11-12T23:19:57.496Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-critical-process-died-mwej41k4",
@@ -6498,9 +6477,7 @@
     "createdAt": "2026-11-13T05:21:12.675Z",
     "updatedAt": "2026-11-13T05:21:12.675Z",
     "verifiedAt": "2026-11-13T05:21:12.675Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070002-mwej41k4",
@@ -6543,9 +6520,7 @@
     "createdAt": "2026-11-13T05:21:12.675Z",
     "updatedAt": "2026-11-13T05:21:12.675Z",
     "verifiedAt": "2026-11-13T05:21:12.675Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-video-tdr-failure--nvlddmkm-sys--mwf1lla5",
@@ -6591,9 +6566,7 @@
     "createdAt": "2026-11-13T13:58:44.477Z",
     "updatedAt": "2026-11-13T13:58:44.477Z",
     "verifiedAt": "2026-11-13T13:58:44.477Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007010b-mwf1lla5",
@@ -6639,9 +6612,7 @@
     "createdAt": "2026-11-13T13:58:44.477Z",
     "updatedAt": "2026-11-13T13:58:44.477Z",
     "verifiedAt": "2026-11-13T13:58:44.477Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800f0922-mwflk30d",
@@ -6684,9 +6655,7 @@
     "createdAt": "2026-11-13T23:17:26.460Z",
     "updatedAt": "2026-11-13T23:17:26.460Z",
     "verifiedAt": "2026-11-13T23:17:26.460Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070643-mwflk30d",
@@ -6729,9 +6698,7 @@
     "createdAt": "2026-11-13T23:17:26.460Z",
     "updatedAt": "2026-11-13T23:17:26.460Z",
     "verifiedAt": "2026-11-13T23:17:26.460Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x00000119-mwfy4w3n",
@@ -6777,9 +6744,7 @@
     "createdAt": "2026-11-14T05:09:32.674Z",
     "updatedAt": "2026-11-14T05:09:32.674Z",
     "verifiedAt": "2026-11-14T05:09:32.674Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-code-43-mwfy4w3n",
@@ -6825,9 +6790,7 @@
     "createdAt": "2026-11-14T05:09:32.674Z",
     "updatedAt": "2026-11-14T05:09:32.674Z",
     "verifiedAt": "2026-11-14T05:09:32.674Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x00000133--dpc-watchdog-violation--mwgeylt1",
@@ -6872,9 +6835,7 @@
     "createdAt": "2026-11-14T13:00:32.868Z",
     "updatedAt": "2026-11-14T13:00:32.868Z",
     "verifiedAt": "2026-11-14T13:00:32.868Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mwgeylt1",
@@ -6919,9 +6880,7 @@
     "createdAt": "2026-11-14T13:00:32.868Z",
     "updatedAt": "2026-11-14T13:00:32.868Z",
     "verifiedAt": "2026-11-14T13:00:32.868Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070005-mwgyegq5",
@@ -6966,9 +6925,7 @@
     "createdAt": "2026-11-14T22:04:45.484Z",
     "updatedAt": "2026-11-14T22:04:45.484Z",
     "verifiedAt": "2026-11-14T22:04:45.484Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070643-mwgyegq5",
@@ -7014,9 +6971,7 @@
     "createdAt": "2026-11-14T22:04:45.484Z",
     "updatedAt": "2026-11-14T22:04:45.484Z",
     "verifiedAt": "2026-11-14T22:04:45.484Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80073cf9-mwhdcv3j",
@@ -7061,9 +7016,7 @@
     "createdAt": "2026-11-15T05:03:25.038Z",
     "updatedAt": "2026-11-15T05:03:25.038Z",
     "verifiedAt": "2026-11-15T05:03:25.038Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070005-mwhdcv3j",
@@ -7108,9 +7061,7 @@
     "createdAt": "2026-11-15T05:03:25.038Z",
     "updatedAt": "2026-11-15T05:03:25.038Z",
     "verifiedAt": "2026-11-15T05:03:25.038Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x000000d1--driver-irql-not-less-or-equal--mwies6lo",
@@ -7157,9 +7108,7 @@
     "createdAt": "2026-11-15T22:31:05.580Z",
     "updatedAt": "2026-11-15T22:31:05.580Z",
     "verifiedAt": "2026-11-15T22:31:05.580Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x0000009f--driver-power-state-failure--mwies6lp",
@@ -7206,9 +7155,7 @@
     "createdAt": "2026-11-15T22:31:05.580Z",
     "updatedAt": "2026-11-15T22:31:05.580Z",
     "verifiedAt": "2026-11-15T22:31:05.580Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7252,9 +7199,7 @@
     "createdAt": "2026-11-19T19:59:29.970Z",
     "updatedAt": "2026-11-19T19:59:29.970Z",
     "verifiedAt": "2026-11-19T19:59:29.970Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8024402f-mwp3rfp5",
@@ -7301,9 +7246,7 @@
     "createdAt": "2026-11-20T14:56:58.168Z",
     "updatedAt": "2026-11-20T14:56:58.168Z",
     "verifiedAt": "2026-11-20T14:56:58.168Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8024402e-mwqmysvd",
@@ -7348,9 +7291,7 @@
     "createdAt": "2026-11-21T16:42:20.712Z",
     "updatedAt": "2026-11-21T16:42:20.712Z",
     "verifiedAt": "2026-11-21T16:42:20.712Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8024402d-mwqmysvd",
@@ -7395,9 +7336,7 @@
     "createdAt": "2026-11-21T16:42:20.712Z",
     "updatedAt": "2026-11-21T16:42:20.712Z",
     "verifiedAt": "2026-11-21T16:42:20.712Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007000d-mwr0eafl",
@@ -7441,9 +7380,7 @@
     "createdAt": "2026-11-21T22:58:18.320Z",
     "updatedAt": "2026-11-21T22:58:18.320Z",
     "verifiedAt": "2026-11-21T22:58:18.320Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070032-mwtr9xyz",
@@ -7488,9 +7425,7 @@
     "createdAt": "2026-11-23T21:06:17.530Z",
     "updatedAt": "2026-11-23T21:06:17.530Z",
     "verifiedAt": "2026-11-23T21:06:17.530Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8024403e-mwtr9xyz",
@@ -7535,9 +7470,7 @@
     "createdAt": "2026-11-23T21:06:17.530Z",
     "updatedAt": "2026-11-23T21:06:17.530Z",
     "verifiedAt": "2026-11-23T21:06:17.530Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007000a-mwuhr1x8",
@@ -7581,9 +7514,7 @@
     "createdAt": "2026-11-24T09:27:25.819Z",
     "updatedAt": "2026-11-24T09:27:25.819Z",
     "verifiedAt": "2026-11-24T09:27:25.819Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007000c-mwuhr1x8",
@@ -7627,9 +7558,7 @@
     "createdAt": "2026-11-24T09:27:25.819Z",
     "updatedAt": "2026-11-24T09:27:25.819Z",
     "verifiedAt": "2026-11-24T09:27:25.819Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007000f-mwvu0wgq",
@@ -7674,9 +7603,7 @@
     "createdAt": "2026-11-25T07:58:46.874Z",
     "updatedAt": "2026-11-25T07:58:46.874Z",
     "verifiedAt": "2026-11-25T07:58:46.874Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800106ba-mx02y4q5",
@@ -7722,9 +7649,7 @@
     "createdAt": "2026-11-28T07:19:24.801Z",
     "updatedAt": "2026-11-28T07:19:24.801Z",
     "verifiedAt": "2026-11-28T07:19:24.801Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7770,9 +7695,7 @@
     "createdAt": "2026-11-28T07:19:24.801Z",
     "updatedAt": "2026-11-28T07:19:24.801Z",
     "verifiedAt": "2026-11-28T07:19:24.801Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7819,9 +7742,7 @@
     "createdAt": "2026-11-28T17:27:10.655Z",
     "updatedAt": "2026-11-28T17:27:10.655Z",
     "verifiedAt": "2026-11-28T17:27:10.655Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc0210000-mx11oty6",
@@ -7866,9 +7787,7 @@
     "createdAt": "2026-11-28T23:31:56.197Z",
     "updatedAt": "2026-11-28T23:31:56.197Z",
     "verifiedAt": "2026-11-28T23:31:56.197Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x88890008-mx1heokz",
@@ -7914,9 +7833,7 @@
     "createdAt": "2026-11-29T06:51:59.026Z",
     "updatedAt": "2026-11-29T06:51:59.026Z",
     "verifiedAt": "2026-11-29T06:51:59.026Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc004f050-mx2540aa-1",
@@ -7962,9 +7879,7 @@
     "createdAt": "2026-11-29T17:55:33.121Z",
     "updatedAt": "2026-11-29T17:55:33.121Z",
     "verifiedAt": "2026-11-29T17:55:33.121Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc004f06c-mx2ixtqm-1",
@@ -8010,9 +7925,7 @@
     "createdAt": "2026-11-30T00:22:35.450Z",
     "updatedAt": "2026-11-30T00:22:35.450Z",
     "verifiedAt": "2026-11-30T00:22:35.450Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8058,9 +7971,7 @@
     "createdAt": "2026-11-30T13:51:04.204Z",
     "updatedAt": "2026-11-30T13:51:04.204Z",
     "verifiedAt": "2026-11-30T13:51:04.204Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc000009a--status-insufficient-resources--mx4a4ac6-1",
@@ -8106,9 +8017,7 @@
     "createdAt": "2026-12-01T05:51:05.155Z",
     "updatedAt": "2026-12-01T05:51:05.155Z",
     "verifiedAt": "2026-12-01T05:51:05.155Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x000000c2--bad-pool-caller--mx5ixx3k-1",
@@ -8154,9 +8063,7 @@
     "createdAt": "2026-12-02T02:45:53.263Z",
     "updatedAt": "2026-12-02T02:45:53.263Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8201,9 +8108,7 @@
     "createdAt": "2026-12-02T02:45:53.263Z",
     "updatedAt": "2026-12-02T02:45:53.263Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8024001e-mx5iy68u-3",
@@ -8248,9 +8153,7 @@
     "createdAt": "2026-12-02T02:45:53.263Z",
     "updatedAt": "2026-12-02T02:45:53.263Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007045d-mx6xrva7-1",
@@ -8296,9 +8199,7 @@
     "createdAt": "2026-12-03T02:28:09.496Z",
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x0000007e--system-thread-exception-not-handled--mx6xt7p0-2",
@@ -8345,9 +8246,7 @@
     "createdAt": "2026-12-03T02:28:09.496Z",
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8393,9 +8292,7 @@
     "createdAt": "2026-12-03T02:28:09.496Z",
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "category": "파일 시스템/저장소",
@@ -8429,9 +8326,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-03T18:14:31.293+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796289271300-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796289271300-0"
   },
   {
     "category": "파일 시스템/저장소",
@@ -8465,9 +8360,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-03T18:14:31.293+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796289271300-1",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796289271300-1"
   },
   {
     "category": "하드웨어/드라이버",
@@ -8501,9 +8394,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-03T18:15:15.430+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796289315440-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796289315440-0"
   },
   {
     "category": "스토어/앱",
@@ -8538,9 +8429,7 @@
     ],
     "source": "AI Auto-Search",
     "id": "ai-cron-1796289318828-0",
-    "createdAt": "2026-12-03T18:08:29.381+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "createdAt": "2026-12-03T18:08:29.381+09:00"
   },
   {
     "category": "스토어/앱",
@@ -8575,9 +8464,7 @@
     ],
     "source": "AI Auto-Search",
     "id": "ai-cron-1796289318828-1",
-    "createdAt": "2026-12-03T18:08:29.381+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "createdAt": "2026-12-03T18:08:29.381+09:00"
   },
   {
     "category": "성능/프리징",
@@ -8611,9 +8498,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-06T17:29:46.166+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796545786173-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796545786173-0"
   },
   {
     "category": "성능/프리징",
@@ -8647,9 +8532,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-06T17:29:46.166+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796545786173-1",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796545786173-1"
   },
   {
     "category": "하드웨어/드라이버",
@@ -8685,9 +8568,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-06T17:30:59.829+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796545859835-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796545859835-0"
   },
   {
     "id": "gh-0x8889000a-mxaq2p03-1",
@@ -8734,9 +8615,7 @@
     "createdAt": "2026-12-05T18:04:30.861Z",
     "updatedAt": "2026-12-05T18:04:30.861Z",
     "verifiedAt": "2026-12-05T18:04:30.861Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007007e-mxb358k5-1",
@@ -8783,9 +8662,7 @@
     "createdAt": "2026-12-06T00:10:25.747Z",
     "updatedAt": "2026-12-06T00:10:25.747Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070055-mxb35nh4-2",
@@ -8828,9 +8705,7 @@
     "createdAt": "2026-12-06T00:10:25.747Z",
     "updatedAt": "2026-12-06T00:10:25.747Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80042306-mxb3775e-3",
@@ -8878,9 +8753,7 @@
     "createdAt": "2026-12-06T00:10:25.747Z",
     "updatedAt": "2026-12-06T00:10:25.747Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007001f-0x20006-mxbj8pj5-1",
@@ -8925,9 +8798,7 @@
     "createdAt": "2026-12-06T07:41:03.202Z",
     "updatedAt": "2026-12-06T07:41:03.202Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070017-mxbjaogl-2",
@@ -8974,9 +8845,7 @@
     "createdAt": "2026-12-06T07:41:03.202Z",
     "updatedAt": "2026-12-06T07:41:03.202Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
@@ -9024,9 +8893,7 @@
     "createdAt": "2026-12-06T07:41:03.202Z",
     "updatedAt": "2026-12-06T07:41:03.202Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc00d36fa-mxf1kn8z-1",
@@ -9072,9 +8939,7 @@
     "createdAt": "2026-12-08T18:37:27.014Z",
     "updatedAt": "2026-12-08T18:37:27.014Z",
     "verifiedAt": "2026-12-08T18:37:27.014Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2",
@@ -9120,9 +8985,7 @@
     "createdAt": "2026-12-08T18:37:27.014Z",
     "updatedAt": "2026-12-08T18:37:27.014Z",
     "verifiedAt": "2026-12-08T18:37:27.014Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070020-mxe76gtm-1",
@@ -9167,9 +9030,7 @@
     "createdAt": "2026-12-08T04:26:40.108Z",
     "updatedAt": "2026-12-08T04:26:40.108Z",
     "verifiedAt": "2026-12-08T04:26:40.108Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
@@ -9215,9 +9076,7 @@
     "createdAt": "2026-12-08T04:26:40.108Z",
     "updatedAt": "2026-12-08T04:26:40.108Z",
     "verifiedAt": "2026-12-08T04:26:40.108Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
@@ -9264,9 +9123,7 @@
     "createdAt": "2026-12-08T04:26:40.108Z",
     "updatedAt": "2026-12-08T04:26:40.108Z",
     "verifiedAt": "2026-12-08T04:26:40.108Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
@@ -9312,9 +9169,7 @@
     "createdAt": "2026-12-07T13:37:52.251Z",
     "updatedAt": "2026-12-07T13:37:52.251Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8889000b-mxdblk58-2",
@@ -9363,9 +9218,7 @@
     "createdAt": "2026-12-07T13:37:52.251Z",
     "updatedAt": "2026-12-07T13:37:52.251Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8889000d-mxdblk59-3",
@@ -9414,9 +9267,7 @@
     "createdAt": "2026-12-07T13:37:52.251Z",
     "updatedAt": "2026-12-07T13:37:52.251Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "category": "파일 시스템/저장소",
@@ -9450,9 +9301,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:42:18.681+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796636539582-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796636539582-0"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9487,9 +9336,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:16:46.262+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796635008862-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796635008862-0"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9524,9 +9371,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:16:46.562+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796635009162-1",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796635009162-1"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9561,9 +9406,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:16:46.562+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796635009162-2",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796635009162-2"
   },
   {
     "id": "gh-driver-power-state-failure--0x0000009f--mxcixzgj-1",
@@ -9609,9 +9452,7 @@
     "createdAt": "2026-12-07T00:18:57.140Z",
     "updatedAt": "2026-12-07T00:18:57.140Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8889000f-mxcj1xje-2",
@@ -9656,9 +9497,7 @@
     "createdAt": "2026-12-07T00:18:57.140Z",
     "updatedAt": "2026-12-07T00:18:57.140Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0xc004f034-mxcj3rxj-3",
@@ -9704,9 +9543,7 @@
     "createdAt": "2026-12-07T00:18:57.140Z",
     "updatedAt": "2026-12-07T00:18:57.140Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070006-mxc5bp14-1",
@@ -9753,9 +9590,7 @@
     "createdAt": "2026-12-06T17:56:33.331Z",
     "updatedAt": "2026-12-06T17:56:33.331Z",
     "verifiedAt": "2026-12-06T17:56:33.331Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9789,9 +9624,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T17:42:00.396+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796632920407-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796632920407-0"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9825,9 +9658,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T17:42:00.396+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796632920409-1",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796632920409-1"
   },
   {
     "category": "성능/프리징",
@@ -9861,9 +9692,7 @@
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-07T18:10:12.839+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796634612847-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796634612847-0"
   },
   {
     "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
@@ -9909,9 +9738,7 @@
     "createdAt": "2026-12-09T05:51:23.424Z",
     "updatedAt": "2026-12-09T05:51:23.424Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80070015-mxfpotsu-2",
@@ -9960,9 +9787,7 @@
     "createdAt": "2026-12-09T05:51:23.424Z",
     "updatedAt": "2026-12-09T05:51:23.424Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x8889000c-mxfppmz4-3",
@@ -10011,9 +9836,7 @@
     "createdAt": "2026-12-09T05:51:23.424Z",
     "updatedAt": "2026-12-09T05:51:23.424Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "category": "보안/백신",
@@ -10047,9 +9870,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-09T18:11:42.490+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796807502500-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796807502500-0"
   },
   {
     "category": "오디오/사운드",
@@ -10083,9 +9904,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-09T18:12:37.806+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796807557815-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796807557815-0"
   },
   {
     "category": "시스템/블루스크린",
@@ -10121,9 +9940,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-09T18:13:31.219+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796807611230-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796807611230-0"
   },
   {
     "id": "gh-0xc004f015-mxgmi1o9-1",
@@ -10169,9 +9986,7 @@
     "createdAt": "2026-12-09T21:11:07.324Z",
     "updatedAt": "2026-12-09T21:11:07.324Z",
     "verifiedAt": "2026-12-09T21:11:07.324Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10205,9 +10020,7 @@
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-10T17:48:23.374+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796892504474-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796892504474-0"
   },
   {
     "id": "gh-0x8007274c-mxikuxiy-2",
@@ -10253,9 +10066,7 @@
     "createdAt": "2026-12-11T05:55:58.335Z",
     "updatedAt": "2026-12-11T05:55:58.335Z",
     "verifiedAt": "2026-12-11T05:55:58.335Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "category": "보안/백신",
@@ -10288,9 +10099,7 @@
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-10T18:44:23.406+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796895863417-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "id": "ai-cron-1796895863417-0"
   },
   {
     "id": "gh-0x80070057--e-invalidarg--mxhdq3ph-1",
@@ -10335,9 +10144,7 @@
     "createdAt": "2026-12-10T09:44:06.716Z",
     "updatedAt": "2026-12-10T09:44:06.716Z",
     "verifiedAt": "2026-12-10T09:44:06.716Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "gh-0x80240016--wu-e-install-not-allowed--mxhdt2pv-2",
@@ -10383,9 +10190,7 @@
     "createdAt": "2026-12-10T09:44:06.716Z",
     "updatedAt": "2026-12-10T09:44:06.716Z",
     "verifiedAt": "2026-12-10T09:44:06.716Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "id": "kb-store-0x803f8001",
@@ -10479,7 +10284,7 @@
       "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
     ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:32:47.236+09:00"
   },
   {
     "id": "gh-0x800706ba-mw8s8p1d",
@@ -10528,9 +10333,7 @@
     "createdAt": "2026-11-09T04:50:09.216Z",
     "updatedAt": "2026-11-09T04:50:09.216Z",
     "verifiedAt": "2026-11-09T04:50:09.216Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "verificationStatus": "verified"
   },
   {
     "category": "하드웨어/드라이버",
@@ -10553,7 +10356,8 @@
       "If the issue persists, run `sfc /scannow` in an elevated terminal and restart Windows if indicated by the results. Also check the System log in Event Viewer for the driver provider and time of the error."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing",
+      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -10563,10 +10367,7 @@
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-11T17:51:08.320+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796979070220-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "id": "ai-cron-1796979070220-0"
   },
   {
     "category": "파일 시스템/저장소",
