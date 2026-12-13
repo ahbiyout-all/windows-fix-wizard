@@ -1,6 +1,57 @@
-# Patch Note - System Update (v3.123.11)
+# Patch Note - System Update (v3.123.13)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.13] - 2026-12-13 (KST)
+
+### 🚀 Major New Features & Integrations
+- **Microsoft Support GUID · Taxonomy 2b 구조 검증 및 Strict HTTP 2xx 그라운딩 파이프라인 고도화 (`lib/link-repair-engine.ts`, `scripts/github-collector.ts`, `server.ts`)**:
+  - `hasMalformedSupportMicrosoftUrl` 검증기를 신설하여 truncated 하이픈(`-9d3e-`), 조작 네임스페이스(`/symptom*`), 깨진 한글 슬러그(`세운`), 비-Hex GUID 및 순차 Hex·변형 복제 GUID(`1a2b3c4d`, `1d2e3f4a5b6c`, 변조 `188c*`/`7302*`), GUID 없는 레거시 평면 경로를 조기 차단하는 동시에 정상 HTTP 200을 반환하는 최신 Microsoft Support Taxonomy 경로(`/windows/(experience|deployment|hardware|security)/...`, Rule 2b)는 정확히 허용하도록 정밀화했습니다.
+  - GitHub 수집기(`scripts/github-collector.ts`)와 서버 동기화(`runAiSyncInternal`) 모두 저장 직전 `{ strict2xx: true, allowSupportWafSoftPass: false }` 실검증 및 `discoverOfficialMicrosoftReplacement` 공식 검색 폴백을 거쳐 HTTP 2xx 미통과 링크는 제네릭 URL 폴백 없이 원천 차단하도록 강화했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **원격 병합 비정상 URL 유입·덮어쓰기 이중 차단 (`server.ts`, `lib/link-repair-engine.ts`)**:
+  - `syncGithubDatasetIntoMainData`에 `!hasMalformedSupportMicrosoftUrl` 필터를 추가하고, 로컬에서 정상 HTTP 200으로 검증 완료된 최신 상태(`localVerifiedCleanAfterRemote`: `localCheckMs > remoteTime`)를 구형 원격 저장소 항목이 덮어쓰지 않도록 보호 가드를 적용했습니다.
+  - `verifyCandidateList` 대체 후보는 오직 `strict2xx: true`(`200 <= status < 300`) 및 `!hasMalformedSupportMicrosoftUrl` 통과 URL만 채택하며 `429` 또는 `403 WAF` 응답은 교정 후보로 승격하지 않도록 보안성을 강화했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **Azure Front Door WAF (`x-azure-ref` 403) vs 실제 `404` 분리 · Akamai `429` 3배 증폭 차단 (`lib/link-repair-engine.ts`, `server.ts`)**:
+  - 지난 24시간 관리자 점검에서 다수 링크(`28/30`, `35/40`)가 동시에 실패로 잡히던 원인이 실제 404/AI 변형 링크 외에도 Azure WAF `x-azure-ref` 403 및 `HEAD`→`Range GET`→`GET` 3중 재시도(`i += 5`, 지연 없음)가 유발한 Akamai `429` 스로틀링임을 규명했습니다.
+  - `fetchWithValidatedRedirects`가 `azureWafBlocked`를 판별하고, `verifyUrlWithStatus`가 `429` 재시도를 단일 `GET`(900ms 대기)으로 축소·Support `403`은 단일 `GET`으로 `404` vs WAF `403`을 정밀 구분하며, `/api/admin/links/scan` 및 `runAutonomousLinkRepairCycle` 동시성을 `2`건·`250ms` 페이싱으로 조정(`remainingUncheckedCount` 반환, `isInvalidOrRefusalIssue` 스킵)했습니다.
+- **`failedUrlCooldowns` 해제 키 불일치(`brokenUrl` → `originalUrl`) 및 Knowledge Base 전수 교정 (`server.ts`, `lib/link-repair-engine.ts`, `data/issues.json`, `src/data/knownIssues.ts`, `data/link_repair_proposals.json`)**:
+  - `syncGithubDatasetIntoMainData`가 제안 승인을 확인해 쿨다운을 해제할 때 `p.originalUrl || p.brokenUrl`을 참조하도록 수정하고, `isGenericMicrosoftLandingUrl`(`/answers/tags/*`)·`isOffTopicMicrosoftUrl`(`/defender-office-365/`, `/purview/`, `/sentinel/`, `/windows-365/` 및 `common-windows-update-errors` 등 확장 `isUpdateArticle` 정규식)을 보강했습니다.
+  - 전체 231개 이슈를 전수 감사하여 HTTP 404·AI 변형 GUID·비관련 오매칭 링크를 Microsoft Learn HTTP 200 공식 문서(`Cleanmgr`, `AudioClient`, `OPM/Media Foundation`, `DWM`, `Activation`, `Device Manager Code 43`, `0xC1900101` 등)로 전면 교정하고 `brokenLinks`·`github-feed.json`·`src/data/knownIssues.ts`를 100% 정합화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·UI·AI 라우터·레지스트리·11종 문서 `v3.123.13` 일괄 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 클라이언트·서버·AI 라우터(`User-Agent`)·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-13 KST`)를 `v3.123.13`으로 동기화했습니다.
+
+---
+
+## [v3.123.12] - 2026-12-12 (KST)
+
+### 🚀 Major New Features & Integrations
+- **신규 AI 수집 이슈 저장 전 공식 Microsoft URL 실검증 파이프라인 연동 (`server.ts`, `lib/link-repair-engine.ts`)**:
+  - `runAiSyncInternal`에서 새로 생성·채택된 AI 해결책이 `data/issues.json`에 저장되기 직전 `verifyUrlWithStatus` + `discoverOfficialMicrosoftReplacement`를 통해 실제 HTTP 200 공식 Microsoft 문서 URL 여부를 사전 검증·보정하도록 통합하여 AI가 추론한 404 GUID 링크가 DB로 유입되는 경로를 원천 차단했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **Private Vault 복원 시 최신 런타임 상태 역덮어쓰기 차단 (`server.ts`, `data/system_config.json`)**:
+  - 부팅 시 `rehydrateSystemFromPrivateVaultIfNeeded`가 호출하는 `applyRestoredSystemConfig` (`'merge'` 모드)에서 `lastMaintenanceAt`, `lastLinkVerifyAt`, `lastMaintenanceResult`, `lastSyncAt`, `lastCronResult`, `updatedAt` 타임스탬프를 비교하도록 가드를 추가해 구형 Vault 스냅샷(`2026-11-21`)이 최신 로컬 유지보수·링크 검증 이력(`2026-12-12`)을 되돌리는 현상을 방지하고, 부팅 시 `maintenance_config.json` 기준 자동 정합화 및 `SIGTERM`/`SIGINT` 종료·유지보수 완료 시 일일 할당량(`ensureDailyQuotaStatsUpToToday`) 플러시를 추가했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **워치독 키리스 AI 페일오버·오류 귀속 정화 및 쿨다운 경합 완화 (`server.ts`)**:
+  - `runAiSyncInternal`에서 `INVALID_KEY` Gemini 키를 6시간 격리하고, 키리스 우선(`preferKeylessFirst`) 실행 중 1차 키리스 풀이 일시 쿨다운일 때 무관한 Gemini 무효키 오류(`"API key not valid. Please pass a valid API key."`)가 대기 사유로 오표기되던 문제와 3차 `callUnifiedKeylessPool` 재시도 차단 조건을 해소했습니다.
+  - `runCollectorCadenceWatchdog`가 `runMaintenance` 내 링크 자동 교정 직후 15초 이내에 실행될 경우 8초 지연 분산 실행하도록 조정해 공용 무료 엔드포인트 레이트리밋 동시 충돌을 방지했습니다.
+- **원격 링크 제안 병합 정화·Store/개발자 경로 오매칭 차단·MS Learn 포럼 하향 (`lib/link-repair-engine.ts`, `server.ts`, `data/link_repair_proposals.json`, `data/issues.json`, `src/data/knownIssues.ts`)**:
+  - `sanitizeAndDeduplicateLinkProposals`를 신설하고 `writeLinkRepairProposals`·`runAutonomousLinkRepairCycle`·`mergeRemoteLinkProposalsSafe`·`syncGithubDatasetIntoMainData` 전 구간에 연결하여, GitHub 원격 병합 시 구형 제네릭(`/windows/resources/`), 비관련(`/troubleshoot/developer/visualstudio/`), 중복 제안(`issueId + proposedUrl`)이 재오염되는 현상을 차단하고 제안 큐를 `83건 → 36건`으로 정화했습니다.
+  - `isOffTopicMicrosoftUrl`에서 Microsoft Store/Appx 앱 업데이트 이슈(`gh-0x80073d02-mvrllz42`) 제목의 `"업데이트"` 토큰이 Windows OS Update 문서(`fix-windows-update-errors`)와 오매칭되던 결함 및 `/troubleshoot/developer/(dotnet|visualstudio|copilot)` 경로 누락을 수정하고, `searchMicrosoftLearnOfficialDocs`에 Q&A 포럼(`/answers/(questions|comments)/` `-45`점) 하향·공식 기술 문서(`+25`점) 가점을 적용했습니다.
+  - 감사에서 적발된 4건(`gh-0x80070005-mvovr02w`, `gh-0x80240022-mvq5gacc`, `gh-0x80073d02-mvrllz42`, `ai-cron-1797063847038-0`)을 실제 HTTP 200 검증된 공식 Microsoft 문서로 교정하고 `brokenLinks`를 일괄 정합화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·데이터셋·11종 운영 문서 `v3.123.12` 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 클라이언트·서버·AI 라우터·링크 교정 엔진·레지스트리(`data/ai-model-registry.json`) 및 `/docs/` 11종 운영 문서·`README.md`의 버전과 릴리즈 날짜(`2026-12-12 KST`)를 `v3.123.12`로 일관화했습니다.
 
 ---
 

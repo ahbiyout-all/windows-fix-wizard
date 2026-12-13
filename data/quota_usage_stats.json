@@ -830,5 +830,41 @@
     "writeQuotaPercent": 0,
     "geminiQuotaPercent": 0,
     "status": "safe"
+  },
+  {
+    "date": "2026-12-12",
+    "dayLabel": "12/12",
+    "jamstackReads": 0,
+    "indexedDbQueries": 0,
+    "gitopsSyncs": 1,
+    "serverDbReads": 21,
+    "serverDbWrites": 5,
+    "geminiRequests": 0,
+    "keylessAiRequests": 2,
+    "totalAiRequests": 2,
+    "geminiTokens": 0,
+    "geminiRequestsQuota": 1500,
+    "readQuotaPercent": 0,
+    "writeQuotaPercent": 0,
+    "geminiQuotaPercent": 0,
+    "status": "safe"
+  },
+  {
+    "date": "2026-12-13",
+    "dayLabel": "12/13",
+    "jamstackReads": 0,
+    "indexedDbQueries": 0,
+    "gitopsSyncs": 5,
+    "serverDbReads": 64,
+    "serverDbWrites": 28,
+    "geminiRequests": 0,
+    "keylessAiRequests": 4,
+    "totalAiRequests": 4,
+    "geminiTokens": 0,
+    "geminiRequestsQuota": 1500,
+    "readQuotaPercent": 0,
+    "writeQuotaPercent": 0,
+    "geminiQuotaPercent": 0,
+    "status": "safe"
   }
 ]

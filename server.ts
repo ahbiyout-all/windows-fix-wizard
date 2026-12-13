@@ -53,6 +53,9 @@ import {
   isInvalidOrRefusalIssue,
   isGenericMicrosoftLandingUrl,
   isOffTopicMicrosoftUrl,
+  hasMalformedSupportMicrosoftUrl,
+  sanitizeAndDeduplicateLinkProposals,
+  discoverOfficialMicrosoftReplacement,
   readLinkRepairProposals as readLinkRepairProposalsEngine,
   writeLinkRepairProposals as writeLinkRepairProposalsEngine,
   readLinkAutoRepairConfig,
@@ -257,7 +260,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.11';
+  return '3.123.13';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -2325,6 +2328,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   let lastFailureReason = '';
   let lastWinningKeylessSourceKey: string | null = null;
   let lastKeySourceAttempted = '';
+  let lastKeylessFailureReason = '';
 
   const syncRegistry = loadAiModelRegistry();
   const modelsToTry = getHealthyGeminiCandidates(collectorOpts.modelPreference, syncRegistry);
@@ -2426,14 +2430,20 @@ IMPORTANT JSON FORMATTING RULES:
         lastWinningKeylessSourceKey = unifiedRes.sourceKey;
         recordRegistryUsage(unifiedRes.provider, unifiedRes.modelUsed, false);
         recordApiKeyUsageMetric(unifiedRes.keyUsed || 'KEYLESS_NO_AUTH', 'success');
+      } else {
+        lastKeylessFailureReason = 'Keyless AI 풀 일시 쿨다운 또는 응답 대기';
       }
     }
 
     // 2. Gemini keyed attempts (re-filtered per pass against live cooldowns)
     if (!rawText && activePassKeys.length > 0) {
+      let onlyInvalidKeyErrors = true;
+      let geminiAttemptedFailure = '';
       for (const k of activePassKeys) {
         if (rawText) break;
-        lastKeySourceAttempted = k.name;
+        if (!preferKeylessFirst) {
+          lastKeySourceAttempted = k.name;
+        }
         const ai = new GoogleGenAI({
           apiKey: k.value,
           httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
@@ -2473,6 +2483,7 @@ IMPORTANT JSON FORMATTING RULES:
               rawText = result.text;
               modelUsed = `${k.name} (${modelName})`;
               providerUsed = 'gemini';
+              lastKeySourceAttempted = k.name;
               recordRegistryUsage('gemini', modelName, false);
               recordApiKeyUsageMetric(k.name, 'success');
               break;
@@ -2480,16 +2491,18 @@ IMPORTANT JSON FORMATTING RULES:
           } catch (genErr: any) {
             const cleanMsg = getCleanErrorMessage(genErr);
             const classified = classifyAiError(genErr);
-            lastFailureReason = cleanMsg;
+            geminiAttemptedFailure = cleanMsg;
             if (classified.type === 'MODEL_NOT_FOUND_404') {
+              onlyInvalidKeyErrors = false;
               tripCircuitBreaker(syncRegistry, modelName, 'gemini', 404, cleanMsg);
               continue;
             }
             if (classified.type === 'INVALID_KEY') {
               recordApiKeyUsageMetric(k.name, 'failure');
-              keyInvalidUntil.set(k.value, Date.now() + 30 * 60 * 1000);
+              keyInvalidUntil.set(k.value, Date.now() + 6 * 3600 * 1000);
               break;
             }
+            onlyInvalidKeyErrors = false;
             if (classified.type === 'QUOTA_EXHAUSTED_429') {
               recordApiKeyUsageMetric(k.name, 'throttled');
               keyThrottledUntil.set(k.name, Date.now() + 15 * 60 * 1000);
@@ -2499,12 +2512,22 @@ IMPORTANT JSON FORMATTING RULES:
           }
         }
       }
+      if (!rawText && geminiAttemptedFailure) {
+        if (!preferKeylessFirst || !onlyInvalidKeyErrors) {
+          lastFailureReason = geminiAttemptedFailure;
+        } else if (!lastFailureReason) {
+          lastFailureReason = lastKeylessFailureReason || 'Keyless AI 풀 일시 대기 (무효 Gemini 키 격리 완료)';
+        }
+      }
     }
 
-    // 3. Keyed external free-tier + Keyless fallback (always reachable even with 0 Gemini keys!)
+    // 3. Keyed external free-tier + Keyless fallback (always reachable; allows paced retry if Step 1 hit burst cooldown)
     if (!rawText) {
       let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 2800 });
-      if (!secResult && !preferKeylessFirst && latestRegistry.keylessFallbackEnabled !== false) {
+      if (!secResult && latestRegistry.keylessFallbackEnabled !== false) {
+        if (preferKeylessFirst) {
+          await new Promise((r) => setTimeout(r, 2500));
+        }
         lastKeySourceAttempted = 'KEYLESS_NO_AUTH';
         const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
           registry: latestRegistry,
@@ -2521,6 +2544,8 @@ IMPORTANT JSON FORMATTING RULES:
             keyUsed: unifiedRes.keyUsed,
             provider: unifiedRes.provider
           };
+        } else if (!lastFailureReason && lastKeylessFailureReason) {
+          lastFailureReason = lastKeylessFailureReason;
         }
       }
       if (secResult?.text) {
@@ -2573,13 +2598,71 @@ IMPORTANT JSON FORMATTING RULES:
         continue;
       }
 
+      // Live-verify & ground sourceUrls before inserting newly collected issues into DB
+      const candidateUrls = (Array.isArray(item.sourceUrls) ? item.sourceUrls : [])
+        .map((u: any) => (typeof u === 'string' ? u.trim() : ''))
+        .filter(
+          (u: string) =>
+            u &&
+            isOfficialMicrosoftDomain(u) &&
+            !hasMalformedSupportMicrosoftUrl(u) &&
+            !isGenericMicrosoftLandingUrl(u) &&
+            !isOffTopicMicrosoftUrl(u, item)
+        );
+      const verifiedUrls: string[] = [];
+      const brokenUrls: string[] = [];
+      for (const u of candidateUrls.slice(0, 3)) {
+        try {
+          const chk = await verifyUrlWithStatus(u, { strict2xx: true, allowSupportWafSoftPass: false });
+          const finalU = (chk.finalUrl || u).trim();
+          if (
+            chk.reachable &&
+            chk.status !== null &&
+            chk.status >= 200 &&
+            chk.status < 300 &&
+            isOfficialMicrosoftDomain(finalU) &&
+            !hasMalformedSupportMicrosoftUrl(finalU) &&
+            !isGenericMicrosoftLandingUrl(finalU) &&
+            !isOffTopicMicrosoftUrl(finalU, item)
+          ) {
+            if (!verifiedUrls.includes(finalU)) {
+              verifiedUrls.push(finalU);
+            }
+          } else {
+            brokenUrls.push(u);
+          }
+        } catch {
+          brokenUrls.push(u);
+        }
+      }
+      if (verifiedUrls.length === 0) {
+        try {
+          const grounded = await discoverOfficialMicrosoftReplacement({
+            issue: { code, title, title_en: item.title_en, category: item.category || categoryName, symptoms: item.symptoms },
+            brokenUrl: brokenUrls[0] || candidateUrls[0] || 'https://learn.microsoft.com/en-us/troubleshoot/',
+            geminiApiKey: activePassKeys[0]?.value,
+            registry: latestRegistry
+          });
+          if (grounded?.url) {
+            verifiedUrls.push(grounded.url);
+          }
+        } catch {}
+      }
+      const nowItemIso = getKSTISOString();
+      const finalSourceUrls = verifiedUrls;
+      const finalBroken: string[] = [];
+
       acceptedPass.push({
         ...item,
         category: String(item.category || categoryName).trim() || categoryName,
+        sourceUrls: finalSourceUrls,
+        brokenLinks: finalBroken,
+        hasBrokenLinks: finalBroken.length > 0,
+        ...(finalSourceUrls.length > 0 ? { lastLinkCheckAt: nowItemIso } : {}),
         source: triggerLabel === 'runAiSync'
           ? 'Automated AI Search (Autonomous Engine)'
           : `Autonomous Cadence Collector (${triggerLabel})`,
-        createdAt: getKSTISOString(),
+        createdAt: nowItemIso,
         isLatest: true,
         verificationStatus: 'verified'
       });
@@ -2849,31 +2932,32 @@ function mergeRemoteIssuesSafe(
 
 function mergeRemoteLinkProposalsSafe(localProposals: any[], remoteProposals: any[]): any[] {
   const safeLocal = Array.isArray(localProposals) ? [...localProposals] : [];
-  if (!Array.isArray(remoteProposals) || remoteProposals.length === 0) return safeLocal;
-  const byId = new Map<string, number>();
-  safeLocal.forEach((p: any, idx: number) => {
-    if (p?.id) byId.set(String(p.id), idx);
-  });
-  for (const rawRemote of remoteProposals) {
-    const clean = sanitizePlainObject(rawRemote);
-    if (!clean || !clean.id) continue;
-    const idx = byId.get(String(clean.id));
-    if (idx === undefined) {
-      byId.set(String(clean.id), safeLocal.length);
-      safeLocal.push(clean);
-    } else {
-      const rt = new Date(clean.resolvedAt || clean.updatedAt || clean.createdAt || 0).getTime();
-      const lt = new Date(safeLocal[idx]?.resolvedAt || safeLocal[idx]?.updatedAt || safeLocal[idx]?.createdAt || 0).getTime();
-      if (Number.isFinite(rt) && rt > (Number.isFinite(lt) ? lt : 0)) {
-        safeLocal[idx] = clean;
-      }
-    }
-  }
-  const getProposalTime = (p: any): number => {
-    const t = new Date(p?.resolvedAt || p?.updatedAt || p?.createdAt || 0).getTime();
-    return Number.isFinite(t) ? t : 0;
-  };
-  return safeLocal.sort((a, b) => getProposalTime(b) - getProposalTime(a));
+  const combinedInput = Array.isArray(remoteProposals) && remoteProposals.length > 0
+    ? (() => {
+        const byId = new Map<string, number>();
+        safeLocal.forEach((p: any, idx: number) => {
+          if (p?.id) byId.set(String(p.id), idx);
+        });
+        for (const rawRemote of remoteProposals) {
+          const clean = sanitizePlainObject(rawRemote);
+          if (!clean || !clean.id) continue;
+          const idx = byId.get(String(clean.id));
+          if (idx === undefined) {
+            byId.set(String(clean.id), safeLocal.length);
+            safeLocal.push(clean);
+          } else {
+            const rt = new Date(clean.resolvedAt || clean.updatedAt || clean.checkedAt || clean.createdAt || 0).getTime();
+            const lt = new Date(safeLocal[idx]?.resolvedAt || safeLocal[idx]?.updatedAt || safeLocal[idx]?.checkedAt || safeLocal[idx]?.createdAt || 0).getTime();
+            if (Number.isFinite(rt) && rt > (Number.isFinite(lt) ? lt : 0)) {
+              safeLocal[idx] = clean;
+            }
+          }
+        }
+        return safeLocal;
+      })()
+    : safeLocal;
+
+  return sanitizeAndDeduplicateLinkProposals(combinedInput);
 }
 
 async function decodeGithubFileJson(
@@ -3577,8 +3661,24 @@ async function runMaintenance(options: {
             checkedCount++;
             const brokenLinks: string[] = [];
             for (const url of urls) {
-              const ok = await verifySingleUrlReachable(url);
-              if (!ok) brokenLinks.push(url);
+              if (
+                hasMalformedSupportMicrosoftUrl(url) ||
+                isGenericMicrosoftLandingUrl(url) ||
+                isOffTopicMicrosoftUrl(url, data)
+              ) {
+                brokenLinks.push(url);
+                continue;
+              }
+              const check = await verifyUrlWithStatus(url);
+              const resolvedUrl = (check.finalUrl || url).trim();
+              if (
+                !check.reachable ||
+                hasMalformedSupportMicrosoftUrl(resolvedUrl) ||
+                isGenericMicrosoftLandingUrl(resolvedUrl) ||
+                isOffTopicMicrosoftUrl(resolvedUrl, data)
+              ) {
+                brokenLinks.push(url);
+              }
             }
 
             const hasBroken = brokenLinks.length > 0;
@@ -3672,6 +3772,10 @@ async function runMaintenance(options: {
       message: `유지보수 완료 (${triggeredBy}): 로그 ${cleanupSummary.totalPurged}건 정리 · 링크 ${checkedCount}건 검사(오류 ${brokenLinksCount}건)`,
       details: report
     });
+
+    try {
+      ensureDailyQuotaStatsUpToToday();
+    } catch (_) {}
 
     console.log(`[MAINTENANCE] Completed in ${durationMs}ms.`);
     return report;
@@ -3891,6 +3995,15 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
       return;
     }
 
+    // Stagger watchdog if link-auto-repair or maintenance just finished within 15s to prevent keyless pool rate-limit burst collisions
+    try {
+      const repairCfg = readLinkAutoRepairConfig(DATA_DIR);
+      const lastRepairMs = repairCfg?.lastAutoRepairAt ? new Date(repairCfg.lastAutoRepairAt).getTime() : 0;
+      if (lastRepairMs > 0 && Date.now() - lastRepairMs < 15000) {
+        await new Promise((r) => setTimeout(r, 8000));
+      }
+    } catch {}
+
     const deficit = targetBatchSize - collectedInWindow;
     const modeLabel = collectedInWindow === 0 ? 'watchdog-catchup' : 'watchdog-topup';
     // Persist cooldown timestamp BEFORE executing runAiSync so restarts/crashes won't re-trigger immediately
@@ -4101,6 +4214,7 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
           const remoteSpecificUrls = remoteUrlsRaw.filter(
             (u: any) =>
               typeof u === 'string' &&
+              !hasMalformedSupportMicrosoftUrl(u) &&
               !isGenericMicrosoftLandingUrl(u) &&
               !isOffTopicMicrosoftUrl(u, remote)
           );
@@ -4123,27 +4237,35 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
           const remoteSpecificUrls = remoteUrlsRaw.filter(
             (u: any) =>
               typeof u === 'string' &&
+              !hasMalformedSupportMicrosoftUrl(u) &&
               !isGenericMicrosoftLandingUrl(u) &&
               !isOffTopicMicrosoftUrl(u, remote)
           );
           const existingSpecificUrls = existingUrlsRaw.filter(
             (u: any) =>
               typeof u === 'string' &&
+              !hasMalformedSupportMicrosoftUrl(u) &&
               !isGenericMicrosoftLandingUrl(u) &&
               !isOffTopicMicrosoftUrl(u, existing)
           );
+          const localCheckMs = existing.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
+          const localVerifiedCleanAfterRemote =
+            existingSpecificUrls.length > 0 &&
+            existing.hasBrokenLinks !== true &&
+            localCheckMs > remoteTime;
           const effectiveRemoteUrls =
-            remoteSpecificUrls.length > 0
-              ? remoteSpecificUrls
-              : (existingSpecificUrls.length > 0 ? existingSpecificUrls : remoteUrlsRaw);
-          const preserveLocalUrls = remoteSpecificUrls.length === 0 && existingSpecificUrls.length > 0;
+            localVerifiedCleanAfterRemote
+              ? existingSpecificUrls
+              : remoteSpecificUrls.length > 0
+                ? remoteSpecificUrls
+                : (existingSpecificUrls.length > 0 ? existingSpecificUrls : remoteUrlsRaw);
+          const preserveLocalUrls = localVerifiedCleanAfterRemote || (remoteSpecificUrls.length === 0 && existingSpecificUrls.length > 0);
           const sameSourceUrls =
             JSON.stringify(existingUrlsRaw) === JSON.stringify(effectiveRemoteUrls);
-          const localCheckMs = existing.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
           const remoteCheckMs = remote.lastLinkCheckAt ? new Date(remote.lastLinkCheckAt).getTime() : 0;
           const remoteHasNewerLinkCheck = sameSourceUrls && remoteCheckMs > localCheckMs;
 
-          if (remoteTime > localTime || remoteHasNewerLinkCheck) {
+          if ((remoteTime > localTime && !localVerifiedCleanAfterRemote) || remoteHasNewerLinkCheck) {
             const keepLocalLinkState = preserveLocalUrls || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
             const rawBroken = keepLocalLinkState
               ? (Array.isArray(existing.brokenLinks) ? existing.brokenLinks : [])
@@ -4210,35 +4332,36 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
     let proposalsSyncedCount = 0;
     try {
       const remoteProposals = await fetchGithubRepoJson('data/link_repair_proposals.json', 5000);
-      if (Array.isArray(remoteProposals) && remoteProposals.length > 0) {
-        const localProposals = readLinkRepairProposals();
-        const mergedProposals = mergeRemoteLinkProposalsSafe(localProposals, remoteProposals);
-        if (JSON.stringify(mergedProposals) !== JSON.stringify(localProposals)) {
-          writeLinkRepairProposals(mergedProposals);
-          proposalsSyncedCount = Math.max(0, mergedProposals.length - localProposals.length);
-          try {
-            const repairCfg = readLinkAutoRepairConfig(DATA_DIR);
-            if (repairCfg.failedUrlCooldowns && Object.keys(repairCfg.failedUrlCooldowns).length > 0) {
-              const approvedUrls = new Set(
-                mergedProposals
-                  .filter((p: any) => p?.status === 'approved' && typeof p?.brokenUrl === 'string')
-                  .map((p: any) => String(p.brokenUrl).trim())
-              );
-              let cooldownChanged = false;
-              const nextCooldowns: Record<string, string> = {};
-              for (const [u, until] of Object.entries(repairCfg.failedUrlCooldowns)) {
-                if (approvedUrls.has(String(u).trim())) {
-                  cooldownChanged = true;
-                } else {
-                  nextCooldowns[u] = String(until);
-                }
-              }
-              if (cooldownChanged) {
-                writeLinkAutoRepairConfig({ ...repairCfg, failedUrlCooldowns: nextCooldowns }, DATA_DIR);
+      const localProposals = readLinkRepairProposals();
+      const mergedProposals = mergeRemoteLinkProposalsSafe(
+        localProposals,
+        Array.isArray(remoteProposals) ? remoteProposals : []
+      );
+      if (JSON.stringify(mergedProposals) !== JSON.stringify(localProposals)) {
+        writeLinkRepairProposals(mergedProposals);
+        proposalsSyncedCount = Math.abs(mergedProposals.length - localProposals.length);
+        try {
+          const repairCfg = readLinkAutoRepairConfig(DATA_DIR);
+          if (repairCfg.failedUrlCooldowns && Object.keys(repairCfg.failedUrlCooldowns).length > 0) {
+            const approvedUrls = new Set(
+              mergedProposals
+                .filter((p: any) => p?.status === 'approved' && (typeof p?.originalUrl === 'string' || typeof p?.brokenUrl === 'string'))
+                .map((p: any) => String(p.originalUrl || p.brokenUrl).trim())
+            );
+            let cooldownChanged = false;
+            const nextCooldowns: Record<string, string> = {};
+            for (const [u, until] of Object.entries(repairCfg.failedUrlCooldowns)) {
+              if (approvedUrls.has(String(u).trim())) {
+                cooldownChanged = true;
+              } else {
+                nextCooldowns[u] = String(until);
               }
             }
-          } catch {}
-        }
+            if (cooldownChanged) {
+              writeLinkAutoRepairConfig({ ...repairCfg, failedUrlCooldowns: nextCooldowns }, DATA_DIR);
+            }
+          }
+        } catch {}
       }
     } catch {}
 
@@ -7608,6 +7731,13 @@ async function startServer() {
       restoredSections.push('API Keys');
     }
 
+    const runtimeTimestampFields = new Set(['lastMaintenanceAt', 'lastLinkVerifyAt', 'lastMaintenanceResult', 'lastSyncAt', 'lastCronResult', 'updatedAt']);
+    const isIncomingNewerTs = (incomingVal: unknown, existingVal: unknown): boolean => {
+      const incMs = incomingVal ? new Date(String(incomingVal)).getTime() : 0;
+      const curMs = existingVal ? new Date(String(existingVal)).getTime() : 0;
+      return Number.isFinite(incMs) && incMs > (Number.isFinite(curMs) ? curMs : 0);
+    };
+
     // 2. System config (provider keys, SMTP, thresholds, etc.)
     if (payload.systemConfig && typeof payload.systemConfig === 'object' && !Array.isArray(payload.systemConfig)) {
       const cleanIncomingSys = sanitizePlainObject(payload.systemConfig) || {};
@@ -7620,6 +7750,18 @@ async function startServer() {
         const existingSys = readSystemConfigObject();
         const nextSys: Record<string, any> = { ...existingSys };
         for (const [k, v] of Object.entries(cleanIncomingSys)) {
+          if (runtimeTimestampFields.has(k)) {
+            if (k === 'lastMaintenanceResult') {
+              const incResTs = (v as any)?.timestamp;
+              const curResTs = existingSys?.lastMaintenanceResult?.timestamp;
+              if (v && (!existingSys?.lastMaintenanceResult || isIncomingNewerTs(incResTs, curResTs))) {
+                nextSys[k] = v;
+              }
+            } else if (v && (!existingSys[k] || isIncomingNewerTs(v, existingSys[k]))) {
+              nextSys[k] = v;
+            }
+            continue;
+          }
           if (v !== undefined && v !== null && String(v).trim() !== '') {
             nextSys[k] = v;
           } else if (!(k in nextSys)) {
@@ -7636,10 +7778,33 @@ async function startServer() {
     // 3. Maintenance config + reschedule live engine/maintenance cron
     if (payload.maintenanceConfig && typeof payload.maintenanceConfig === 'object' && !Array.isArray(payload.maintenanceConfig)) {
       const cleanMaint = sanitizePlainObject(payload.maintenanceConfig) || {};
-      const currentMaint = readJsonFileSafe(path.join(DATA_DIR, 'maintenance_config.json'), {});
-      const nextMaint = mode === 'replace'
-        ? { ...cleanMaint, updatedAt: getKSTISOString() }
-        : { ...currentMaint, ...cleanMaint, updatedAt: getKSTISOString() };
+      const currentMaint: Record<string, any> = readJsonFileSafe(path.join(DATA_DIR, 'maintenance_config.json'), {}) || {};
+      let nextMaint: Record<string, any>;
+      if (mode === 'replace') {
+        nextMaint = { ...cleanMaint, updatedAt: getKSTISOString() };
+      } else {
+        nextMaint = { ...currentMaint };
+        for (const [k, v] of Object.entries(cleanMaint)) {
+          if (runtimeTimestampFields.has(k)) {
+            if (k === 'lastMaintenanceResult') {
+              const incResTs = (v as any)?.timestamp;
+              const curResTs = currentMaint?.lastMaintenanceResult?.timestamp;
+              if (v && (!currentMaint?.lastMaintenanceResult || isIncomingNewerTs(incResTs, curResTs))) {
+                nextMaint[k] = v;
+              }
+            } else if (v && (!currentMaint[k] || isIncomingNewerTs(v, currentMaint[k]))) {
+              nextMaint[k] = v;
+            }
+            continue;
+          }
+          if (v !== undefined && v !== null && String(v).trim() !== '') {
+            nextMaint[k] = v;
+          } else if (!(k in nextMaint)) {
+            nextMaint[k] = v;
+          }
+        }
+        nextMaint.updatedAt = getKSTISOString();
+      }
       writeJsonFileAtomic(path.join(DATA_DIR, 'maintenance_config.json'), nextMaint);
       try {
         setupEngineScheduler(Number(nextMaint.engineIntervalMin) || 60, nextMaint.engineEnabled === true);
@@ -11412,7 +11577,7 @@ jobs:
       const nowIso = getKSTISOString();
 
       const targets = issues
-        .filter((issue: any) => Array.isArray(issue?.sourceUrls) && issue.sourceUrls.length > 0)
+        .filter((issue: any) => !isInvalidOrRefusalIssue(issue) && Array.isArray(issue?.sourceUrls) && issue.sourceUrls.length > 0)
         .filter((issue: any) => !onlyUnchecked || !issue.lastLinkCheckAt)
         .sort((a: any, b: any) => {
           const aTime = a.lastLinkCheckAt ? new Date(a.lastLinkCheckAt).getTime() : 0;
@@ -11430,16 +11595,32 @@ jobs:
       let brokenIssuesFound = 0;
       let brokenUrlsFound = 0;
 
-      for (let i = 0; i < targets.length; i += 5) {
-        const chunk = targets.slice(i, i + 5);
+      // Polite concurrency of 2 + 250ms pacing to prevent Akamai edge 429 throttling
+      for (let i = 0; i < targets.length; i += 2) {
+        const chunk = targets.slice(i, i + 2);
         await Promise.all(chunk.map(async (item: any) => {
           const urls: string[] = Array.isArray(item.sourceUrls) ? item.sourceUrls : [];
           if (urls.length === 0) return;
           checkedIssuesCount++;
           const brokenLinks: string[] = [];
           for (const url of urls) {
+            if (
+              hasMalformedSupportMicrosoftUrl(url) ||
+              isGenericMicrosoftLandingUrl(url) ||
+              isOffTopicMicrosoftUrl(url, item)
+            ) {
+              brokenLinks.push(url);
+              brokenUrlsFound++;
+              continue;
+            }
             const check = await verifyUrlWithStatus(url);
-            if (!check.reachable) {
+            const resolvedUrl = (check.finalUrl || url).trim();
+            if (
+              !check.reachable ||
+              hasMalformedSupportMicrosoftUrl(resolvedUrl) ||
+              isGenericMicrosoftLandingUrl(resolvedUrl) ||
+              isOffTopicMicrosoftUrl(resolvedUrl, item)
+            ) {
               brokenLinks.push(url);
               brokenUrlsFound++;
             }
@@ -11455,7 +11636,18 @@ jobs:
           }
           if (brokenLinks.length > 0) brokenIssuesFound++;
         }));
+        if (i + 2 < targets.length) {
+          await new Promise((r) => setTimeout(r, 250));
+        }
       }
+
+      const remainingUncheckedCount = issues.filter(
+        (issue: any) =>
+          !isInvalidOrRefusalIssue(issue) &&
+          Array.isArray(issue?.sourceUrls) &&
+          issue.sourceUrls.length > 0 &&
+          !issue.lastLinkCheckAt
+      ).length;
 
       writeLocalCollection('issues', issues);
       addLocalLog("logs_admin", {
@@ -11472,6 +11664,7 @@ jobs:
         checkedIssuesCount,
         brokenIssuesFound,
         brokenUrlsFound,
+        remainingUncheckedCount,
         checkedAt: nowIso
       });
     } catch (err: any) {
@@ -14026,12 +14219,39 @@ jobs:
     setImmediate(() => {
       void ensureIssuesSeeded();
       try { ensureDailyQuotaStatsUpToToday(); } catch (_) {}
+      try {
+        // Ensure system_config.json preserves newest maintenance telemetry from maintenance_config.json on boot
+        const maintCfg: Record<string, any> = readJsonFileSafe(path.join(DATA_DIR, 'maintenance_config.json'), {}) || {};
+        const sysCfg = readSystemConfigObject();
+        const maintMs = maintCfg?.lastMaintenanceAt ? new Date(maintCfg.lastMaintenanceAt).getTime() : 0;
+        const sysMs = sysCfg?.lastMaintenanceAt ? new Date(sysCfg.lastMaintenanceAt).getTime() : 0;
+        if (maintMs > sysMs) {
+          writeSystemConfigObject({
+            lastMaintenanceAt: maintCfg.lastMaintenanceAt,
+            lastLinkVerifyAt: maintCfg.lastLinkVerifyAt || sysCfg.lastLinkVerifyAt || null,
+            lastMaintenanceResult: maintCfg.lastMaintenanceResult || sysCfg.lastMaintenanceResult || null
+          });
+        }
+      } catch (_) {}
       void rehydrateSystemFromPrivateVaultIfNeeded();
       initializeBackgroundSchedulers();
       if (process.env.NODE_ENV !== "production") {
         void getViteServer().catch(() => {});
       }
     });
+  });
+
+  const flushTelemetryOnShutdown = () => {
+    try { ensureDailyQuotaStatsUpToToday(); } catch (_) {}
+    try { saveSyncTelemetryState(); } catch (_) {}
+  };
+  process.once('SIGTERM', () => {
+    flushTelemetryOnShutdown();
+    process.exit(0);
+  });
+  process.once('SIGINT', () => {
+    flushTelemetryOnShutdown();
+    process.exit(0);
   });
 
   serverRef.on("error", (err: any) => {

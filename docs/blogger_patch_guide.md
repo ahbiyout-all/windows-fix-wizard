@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.11)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.13)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.11)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.13)
 
 ---
 
@@ -53,6 +53,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
+- **24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 & WAF/429 오탐 해소 · 231건 전수 링크 교정 (v3.123.13)**: `hasMalformedSupportMicrosoftUrl`로 AI 변형 GUID를 차단하되 HTTP 200 MS Support Taxonomy 2b 경로를 정확히 허용하고, Azure Front Door WAF `403`(`x-azure-ref`)과 실제 `404` 분리·2건/250ms 페이싱·수집기/서버 Strict HTTP `2xx` 그라운딩·원격 병합 보호 가드(`localVerifiedCleanAfterRemote`) 및 231건 지식베이스 링크 전수 교정을 완료했습니다.
+- **24h 관리자 기록 전수 감사 · Vault 상태 보호 & 워치독·링크 제안 정화 (v3.123.12)**: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 병합 중복 제거(`sanitizeAndDeduplicateLinkProposals`)·Store/개발자 경로 오매칭 차단 및 MS Learn 포럼 하향·4건 교정을 완료했습니다.
 - **자아성찰 심층 감사 · 오매칭 Microsoft URL 차단 & `brokenLinks`·시드 스크립트 정합화 (v3.123.11)**: `isOffTopicMicrosoftUrl` 및 Learn 검색 관련도 임계치 강화로 비-Windows·주제 불일치 URL 유입을 차단하고, 잔여 `brokenLinks` 오경보 제거·오매칭 4건 교정·시드 7건 진단 PowerShell 스크립트 생성 폴백을 통일했습니다.
 - **AI 거절 스텁 차단 · 제네릭 포털 오치환 방지 · Git Trees 원자 커밋 (v3.123.7 ~ v3.123.10)**: `isInvalidOrRefusalIssue`로 거절 스텁 유입을 차단하고, Microsoft Learn 검색 그라운딩·원격 링크 이력/제안 병합·워치독 키 쿨다운 재필터링·Git Trees API 단일 원자 커밋·실측 일일 쿼터 동기화를 구축했습니다.
 - **진단 마법사 1:1 집계 · GitOps 합집합 푸시 & 관리자 콘솔 게이트 (v3.123.3 ~ v3.123.6)**: 수집기 JSON 래퍼 언래핑·GitHub 원격 합집합 병합·진단 마법사 6대 영역 1:1 상호 배타 분류·미인증 401 폭주 차단 및 경고 메일 테스트 발송 복원을 완료했습니다.
@@ -66,7 +68,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.11 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.13 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -105,8 +107,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.11** (Official Stable Release) |
-| **최신 업데이트 일자** | 2026년 12월 11일 (KST) |
+| **소프트웨어 버전** | **v3.123.13** (Official Stable Release) |
+| **최신 업데이트 일자** | 2026년 12월 13일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
 | **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
@@ -133,6 +135,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.123.13 (2026-12-13)**: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(`hasMalformedSupportMicrosoftUrl`), Azure WAF `403`·Akamai `429` 오탐 해소(`2`건/`250ms` 페이싱), 수집기/서버 Strict `2xx` 그라운딩 및 원격 병합 최신 검증 상태 보호·`originalUrl` 쿨다운 해제, 231건 KB 링크 전수 교정 및 `v3.123.13` 동기화
+- **v3.123.12 (2026-12-12)**: 24h 관리자 기록 전수 감사 — `applyRestoredSystemConfig` 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(`83건 → 36건`), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정
 - **v3.123.11 (2026-12-11)**: 자아성찰 심층 감사 — `isOffTopicMicrosoftUrl` 비-Windows·주제 오매칭 URL 차단 및 Learn 검색 관련도 임계치 강화, `brokenLinks` 잔여 오경보 전 구간 정합화·오매칭/404 4건 교정, 시드 이슈 7건 마법사/로컬 진단 PowerShell 스크립트 폴백 통일 및 전 문서 `v3.123.11` 동기화
 - **v3.123.10 (2026-12-11)**: AI 제외 목록 오독 더미 스텁(`isInvalidOrRefusalIssue`) 차단, 제네릭 `/windows/resources/` 오치환 방지 및 다국어 랭킹 강화, `runMaintenance` 점검 수 보정 및 무키 탐색 무효키 경합·텔레메트리 보존 수정
 - **v3.123.9 (2026-12-10)**: GitHub 자동 통합 시 원격 링크 점검 이력 및 `link_repair_proposals.json` 병합, 워치독 매 패스 키 쿨다운 재필터링, AI 활성 모델(`effectivePrimaryProvider`/`Model`) 표시 복원 및 OVH 429 6시간 상한 표기·부팅 스케줄러 지연 분산
@@ -195,7 +199,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.123.11
+      🚀 OFFICIAL SYSTEM RELEASE v3.123.13
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -244,10 +248,12 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.123.11 주요 업데이트 사항
+      🚀 최신 v3.123.13 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>🧭 24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 &amp; WAF/429 오탐 해소 (v3.123.13)</b>: <code>hasMalformedSupportMicrosoftUrl</code>로 AI 변형 GUID 차단과 최신 MS Support Taxonomy 2b 경로 허용을 동시 구현하고, Azure WAF <code>403</code> vs 실제 <code>404</code> 정밀 분리·2건/250ms 페이싱·수집기/서버 Strict <code>2xx</code> 그라운딩·원격 병합 보호 및 231건 지식베이스 링크를 전수 교정했습니다.</li>
+        <li><b>📌 24h 관리자 기록 전수 감사 · Vault 상태 보호 &amp; 워치독·링크 제안 정화 (v3.123.12)</b>: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 정화(<code>sanitizeAndDeduplicateLinkProposals</code>)·Store/개발자 경로 오매칭 차단 및 Learn Q&amp;A 포럼 하향을 적용했습니다.</li>
         <li><b>🔍 자아성찰 심층 감사 · 오매칭 Microsoft URL 차단 &amp; <code>brokenLinks</code>·시드 스크립트 정합화 (v3.123.11)</b>: <code>isOffTopicMicrosoftUrl</code> 및 Learn 검색 관련도 임계치 강화로 비-Windows·주제 불일치 URL을 차단하고, 잔여 <code>brokenLinks</code> 오경보 제거·4건 교정·시드 7건 진단 PowerShell 스크립트 생성 폴백을 통일했습니다.</li>
         <li><b>🛡️ AI 거절 스텁 차단 · 제네릭 포털 오치환 방지 &amp; Git Trees 원자 커밋 (v3.123.7 ~ v3.123.10)</b>: <code>isInvalidOrRefusalIssue</code> 거절 스텁 차단, Microsoft Learn 검색 그라운딩·원격 링크 이력/제안 병합, 워치독 키 쿨다운 재필터링, Git Trees API 단일 원자 커밋 및 실측 일일 쿼터 연동을 구현했습니다.</li>
         <li><b>🔐 진단 마법사 1:1 집계 · GitOps 합집합 병합 &amp; 관리자 콘솔 게이트 (v3.123.3 ~ v3.123.6)</b>: 수집기 JSON 언래핑·원격 합집합 푸시, 진단 마법사 6대 영역 1:1 상호 배타 분류, 미인증 401 폭주 차단 및 경고 메일 테스트 발송 복원을 완료했습니다.</li>
@@ -273,7 +279,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.123.11)
+          https://windows-fix-wizard.ai.studio/ (v3.123.13)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -366,11 +372,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.11</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.13</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 11일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 13일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -440,6 +446,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.123.13 (2026-12-13)</b>: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(<code>hasMalformedSupportMicrosoftUrl</code>), Azure WAF <code>403</code>·Akamai <code>429</code> 오탐 해소(<code>2</code>건/<code>250ms</code> 페이싱), 수집기/서버 Strict <code>2xx</code> 그라운딩 및 원격 병합 최신 검증 상태 보호·<code>originalUrl</code> 쿨다운 해제, 231건 KB 링크 전수 교정 및 <code>v3.123.13</code> 동기화</li>
+        <li><b>v3.123.12 (2026-12-12)</b>: 24h 관리자 기록 전수 감사 — <code>applyRestoredSystemConfig</code> 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(<code>83건 → 36건</code>), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정</li>
         <li><b>v3.123.11 (2026-12-11)</b>: 자아성찰 심층 감사 — <code>isOffTopicMicrosoftUrl</code> 비-Windows·주제 오매칭 차단 및 Learn 검색 관련도 임계치 강화, <code>brokenLinks</code> 잔여 오경보 전 구간 정합화·오매칭/404 4건 교정, 시드 이슈 7건 진단 스크립트 폴백 통일 및 전 문서 <code>v3.123.11</code> 동기화</li>
         <li><b>v3.123.10 (2026-12-11)</b>: AI 제외 목록 오독 더미 스텁(<code>isInvalidOrRefusalIssue</code>) 차단, 제네릭 <code>/windows/resources/</code> 오치환 방지 및 다국어 랭킹 강화, <code>runMaintenance</code> 점검 수 보정 및 무키 탐색 무효키 경합·텔레메트리 보존 수정</li>
         <li><b>v3.123.9 (2026-12-10)</b>: GitHub 자동 통합 시 원격 링크 점검 이력 및 <code>link_repair_proposals.json</code> 병합, 워치독 매 패스 키 쿨다운 재필터링, AI 활성 모델 표시 복원 및 OVH 429 6시간 상한 표기·부팅 스케줄러 지연 분산</li>

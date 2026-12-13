@@ -125,11 +125,76 @@ export function isOfficialMicrosoftDomain(rawUrl: string): boolean {
   }
 }
 
+export function hasMalformedSupportMicrosoftUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    const host = u.hostname.toLowerCase();
+    if (host !== 'support.microsoft.com' && !host.endsWith('.support.microsoft.com')) {
+      return false;
+    }
+    const p = u.pathname.replace(/\/+$/, '');
+    const lowerPath = p.toLowerCase();
+    const noLocale = lowerPath.replace(/^\/[a-z]{2}-[a-z]{2}(?=\/|$)/, '') || '/';
+
+    // 1. Truncated trailing hyphen in slug or partial GUID (e.g., "...-9d3e-")
+    if (/-$/.test(lowerPath)) {
+      return true;
+    }
+
+    // 2. Known fabricated namespaces or garbled slugs
+    if (/^\/symptom(?:s|\/|$|-)/.test(noLocale) || decodeURIComponent(lowerPath).includes('세운')) {
+      return true;
+    }
+
+    // 2b. Microsoft Support modern structured taxonomy paths (return HTTP 200 without GUIDs)
+    if (/^\/windows\/(?:experience|deployment|hardware|security)\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(noLocale)) {
+      return false;
+    }
+
+    // 3. Check GUID validity if URL ends with a hyphenated 5-part ID-like suffix
+    const lastSeg = noLocale.split('/').filter(Boolean).pop() || '';
+    const fivePartTail = lastSeg.match(/([0-9a-z]+-[0-9a-z]+-[0-9a-z]+-[0-9a-z]+-[0-9a-z]+)$/i);
+    if (fivePartTail) {
+      const candidateId = fivePartTail[1].toLowerCase();
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(candidateId)) {
+        return true;
+      }
+      // Reject obvious sequential-hex AI hallucinated UUIDs and near-clone mutations of canonical Support GUIDs
+      if (
+        /(?:1a2b3c4d|3a1b2c4d|1e2f3a4b5c6d|1d2e3f4a5b6c|1a2b3c4d5e6f|6e2d4c3a1b2c|1c9e0f2b4d3e|5d9a1b2c3d4e|2f3d4e5f6a7b|01234567|12345678|abcdef01|fedcba98|893f1d5e|795e5682|19bc41eb|2f7a1e3b|5c4e2b4d|6e5b1c3e|5c8d6e4b|4f2e1a3d|7b6d8d1e|9a0d5b5f|9426eef8|1fa90056|8610eb3f|c470661a|a33a5b0b|19544158|f0e54451)/.test(
+          candidateId
+        )
+      ) {
+        return true;
+      }
+      if (/^188c(?:2b0f|2b3f|8b0f)-10(?:a7|95)-/i.test(candidateId) && candidateId !== '188c2b0f-10a7-d72f-65b8-32d177eb136c') {
+        return true;
+      }
+      if (/^7302(?:5246|3700)-/i.test(candidateId) && candidateId !== '73025246-b61c-40fb-671a-2535c7cd56c8') {
+        return true;
+      }
+      return false;
+    }
+
+    // 4. Legacy flat Support article paths (/windows/*, /topic/*, /account-billing/*, /surface/*) without /help/<id>, /kb/<id>, or GUID
+    if (
+      /^\/(?:windows|topic|account-billing|surface|edge)\//.test(noLocale) &&
+      !/^\/(?:help|kb)\/\d+/.test(noLocale)
+    ) {
+      return true;
+    }
+
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 export async function fetchWithValidatedRedirects(
   rawUrl: string,
   method: 'HEAD' | 'GET',
   extraHeaders: Record<string, string> = {}
-): Promise<{ status: number; finalUrl: string; ok: boolean }> {
+): Promise<{ status: number; finalUrl: string; ok: boolean; azureWafBlocked?: boolean }> {
   let currentUrl = rawUrl;
   for (let hop = 0; hop < 6; hop++) {
     if (!isSafeExternalHttpUrl(currentUrl)) {
@@ -160,42 +225,109 @@ export async function fetchWithValidatedRedirects(
       currentUrl = new URL(location, currentUrl).href;
       continue;
     }
-    try {
-      await resp.body?.cancel();
-    } catch {}
-    return { status: resp.status, finalUrl: currentUrl, ok: resp.ok || resp.status === 206 };
+    const hasAzureRef = Boolean(resp.headers.get('x-azure-ref'));
+    let wafTextHit = false;
+    if (resp.status === 403 && method === 'GET' && !hasAzureRef) {
+      try {
+        const preview = (await resp.text()).slice(0, 512);
+        wafTextHit = /request is blocked|azure front door/i.test(preview);
+      } catch {}
+    } else {
+      try {
+        await resp.body?.cancel();
+      } catch {}
+    }
+    return {
+      status: resp.status,
+      finalUrl: currentUrl,
+      ok: resp.ok || resp.status === 206,
+      azureWafBlocked: resp.status === 403 && (hasAzureRef || wafTextHit)
+    };
   }
   return { status: 310, finalUrl: currentUrl, ok: false };
 }
 
 export async function verifyUrlWithStatus(
-  rawUrl: string
-): Promise<{ reachable: boolean; status: number | null; finalUrl?: string }> {
+  rawUrl: string,
+  options: { strict2xx?: boolean; allowSupportWafSoftPass?: boolean } = {}
+): Promise<{ reachable: boolean; status: number | null; finalUrl?: string; wafBlocked?: boolean }> {
+  const strict2xx = Boolean(options.strict2xx);
+  const allowSupportWafSoftPass = !strict2xx && options.allowSupportWafSoftPass !== false;
+
   if (!isSafeExternalHttpUrl(rawUrl)) {
     return { reachable: false, status: null };
   }
+  if (hasMalformedSupportMicrosoftUrl(rawUrl)) {
+    return { reachable: false, status: 400, finalUrl: rawUrl };
+  }
   const isOfficialMs = isOfficialMicrosoftDomain(rawUrl);
+  const isSupportHost = (() => {
+    try {
+      const h = new URL(rawUrl).hostname.toLowerCase();
+      return h === 'support.microsoft.com' || h.endsWith('.support.microsoft.com');
+    } catch {
+      return false;
+    }
+  })();
+
   try {
     const headResp = await fetchWithValidatedRedirects(rawUrl, 'HEAD');
     if (headResp.ok) {
+      if (hasMalformedSupportMicrosoftUrl(headResp.finalUrl)) {
+        return { reachable: false, status: 400, finalUrl: headResp.finalUrl };
+      }
       return { reachable: true, status: headResp.status, finalUrl: headResp.finalUrl };
     }
-    if (headResp.status === 405 || headResp.status === 403 || headResp.status === 400 || headResp.status === 406 || headResp.status === 429 || headResp.status >= 500) {
+
+    // Do NOT retry 429 with both Range GET + Plain GET (prevents 3x Akamai rate-limit amplification)
+    if (headResp.status === 429) {
+      await new Promise((r) => setTimeout(r, 900));
+      const plainGet429 = await fetchWithValidatedRedirects(rawUrl, 'GET');
+      if (plainGet429.ok) {
+        return { reachable: true, status: plainGet429.status, finalUrl: plainGet429.finalUrl };
+      }
+      if (!strict2xx && isOfficialMs && plainGet429.status === 429) {
+        return { reachable: true, status: 429, finalUrl: plainGet429.finalUrl };
+      }
+      return { reachable: false, status: plainGet429.status, finalUrl: plainGet429.finalUrl };
+    }
+
+    // Azure Front Door WAF on support.microsoft.com: single GET confirms 200 vs 404 vs WAF 403 (skip Range GET)
+    if (headResp.status === 403 && isSupportHost) {
+      const getSupport = await fetchWithValidatedRedirects(rawUrl, 'GET');
+      if (getSupport.ok) {
+        if (hasMalformedSupportMicrosoftUrl(getSupport.finalUrl)) {
+          return { reachable: false, status: 400, finalUrl: getSupport.finalUrl };
+        }
+        return { reachable: true, status: getSupport.status, finalUrl: getSupport.finalUrl };
+      }
+      if (getSupport.status === 403 && getSupport.azureWafBlocked) {
+        if (allowSupportWafSoftPass && !isGenericMicrosoftLandingUrl(getSupport.finalUrl)) {
+          return { reachable: true, status: 403, finalUrl: getSupport.finalUrl, wafBlocked: true };
+        }
+        return { reachable: false, status: 403, finalUrl: getSupport.finalUrl, wafBlocked: true };
+      }
+      return { reachable: false, status: getSupport.status, finalUrl: getSupport.finalUrl };
+    }
+
+    if (headResp.status === 405 || headResp.status === 403 || headResp.status === 400 || headResp.status === 406 || headResp.status >= 500) {
       const rangeResp = await fetchWithValidatedRedirects(rawUrl, 'GET', { Range: 'bytes=0-0' });
       if (rangeResp.ok) {
         return { reachable: true, status: rangeResp.status, finalUrl: rangeResp.finalUrl };
       }
-      if (rangeResp.status === 400 || rangeResp.status === 403 || rangeResp.status === 405 || rangeResp.status === 406 || rangeResp.status === 416 || rangeResp.status === 429) {
-        if (rangeResp.status === 429) {
-          await new Promise((r) => setTimeout(r, 700));
+      if (rangeResp.status === 429) {
+        if (!strict2xx && isOfficialMs) {
+          return { reachable: true, status: 429, finalUrl: rangeResp.finalUrl };
         }
+        return { reachable: false, status: 429, finalUrl: rangeResp.finalUrl };
+      }
+      if (rangeResp.status === 400 || rangeResp.status === 403 || rangeResp.status === 405 || rangeResp.status === 406 || rangeResp.status === 416) {
         const plainGetResp = await fetchWithValidatedRedirects(rawUrl, 'GET');
         if (plainGetResp.ok) {
           return { reachable: true, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
         }
-        // Only soft-pass 429 rate-limiting on official Microsoft hosts; 404/410 remain strictly broken
-        if (isOfficialMs && plainGetResp.status === 429) {
-          return { reachable: true, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
+        if (!strict2xx && isOfficialMs && plainGetResp.status === 429) {
+          return { reachable: true, status: 429, finalUrl: plainGetResp.finalUrl };
         }
         return { reachable: false, status: plainGetResp.status, finalUrl: plainGetResp.finalUrl };
       }
@@ -207,8 +339,11 @@ export async function verifyUrlWithStatus(
   }
 }
 
-export async function verifySingleUrlReachable(rawUrl: string): Promise<boolean> {
-  const res = await verifyUrlWithStatus(rawUrl);
+export async function verifySingleUrlReachable(
+  rawUrl: string,
+  options?: { strict2xx?: boolean; allowSupportWafSoftPass?: boolean }
+): Promise<boolean> {
+  const res = await verifyUrlWithStatus(rawUrl, options);
   return res.reachable;
 }
 
@@ -243,13 +378,52 @@ export function readLinkRepairProposals(dataDir: string = resolveDefaultDataDir(
   }
 }
 
+export function sanitizeAndDeduplicateLinkProposals(
+  proposals: LinkRepairProposal[]
+): LinkRepairProposal[] {
+  if (!Array.isArray(proposals)) return [];
+  const getTime = (p: any): number => {
+    const t = new Date(p?.resolvedAt || p?.updatedAt || p?.checkedAt || p?.createdAt || 0).getTime();
+    return Number.isFinite(t) ? t : 0;
+  };
+  const sorted = [...proposals]
+    .filter((p) => {
+      if (!p || typeof p !== 'object' || !p.id || !p.issueId || !p.proposedUrl) return false;
+      const propUrl = String(p.proposedUrl).trim();
+      if (!isSafeExternalHttpUrl(propUrl) || !isOfficialMicrosoftDomain(propUrl)) return false;
+      if (hasMalformedSupportMicrosoftUrl(propUrl)) return false;
+      if (isGenericMicrosoftLandingUrl(propUrl)) return false;
+      if (
+        isOffTopicMicrosoftUrl(propUrl, {
+          code: p.issueCode,
+          title: p.issueTitle
+        })
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .sort((a, b) => getTime(b) - getTime(a));
+
+  const seenPair = new Set<string>();
+  const deduped: LinkRepairProposal[] = [];
+  for (const p of sorted) {
+    const normProp = String(p.proposedUrl || '').trim().replace(/\/+$/, '').toLowerCase();
+    const pairKey = `${String(p.issueId)}::${normProp}`;
+    if (seenPair.has(pairKey)) continue;
+    seenPair.add(pairKey);
+    deduped.push(p);
+  }
+  return deduped.slice(0, 500);
+}
+
 export function writeLinkRepairProposals(
   proposals: LinkRepairProposal[],
   dataDir: string = resolveDefaultDataDir()
 ): void {
   writeJsonAtomicSafe(
     getLinkRepairProposalsPath(dataDir),
-    Array.isArray(proposals) ? proposals.slice(0, 500) : []
+    sanitizeAndDeduplicateLinkProposals(Array.isArray(proposals) ? proposals : [])
   );
 }
 
@@ -406,20 +580,26 @@ async function verifyCandidateList(
     if (
       !isSafeExternalHttpUrl(rawCand) ||
       !isOfficialMicrosoftDomain(rawCand) ||
+      hasMalformedSupportMicrosoftUrl(rawCand) ||
       isGenericMicrosoftLandingUrl(rawCand) ||
       isOffTopicMicrosoftUrl(rawCand, issue)
     ) {
       continue;
     }
 
-    const check = await verifyUrlWithStatus(rawCand);
+    // Strict HTTP 2xx only for replacement candidates (never soft-pass 429 or WAF 403 as a repaired link)
+    const check = await verifyUrlWithStatus(rawCand, { strict2xx: true, allowSupportWafSoftPass: false });
     const resolvedUrl = (check.finalUrl || rawCand).trim();
     const resolvedNorm = resolvedUrl.replace(/\/+$/, '').toLowerCase();
     if (
       check.reachable &&
+      check.status !== null &&
+      check.status >= 200 &&
+      check.status < 300 &&
       resolvedNorm !== brokenNorm &&
       isSafeExternalHttpUrl(resolvedUrl) &&
       isOfficialMicrosoftDomain(resolvedUrl) &&
+      !hasMalformedSupportMicrosoftUrl(resolvedUrl) &&
       !isGenericMicrosoftLandingUrl(resolvedUrl) &&
       !isOffTopicMicrosoftUrl(resolvedUrl, issue)
     ) {
@@ -429,7 +609,7 @@ async function verifyCandidateList(
         status: check.status,
         reason: String(
           cand.reason ||
-            `${tier === 'gemini-search' ? 'Gemini Search Grounding 폴백' : `무료 AI (${providerLabel})`} + HTTP ${check.status || 200} 검증 통과`
+            `${tier === 'gemini-search' ? 'Gemini Search Grounding 폴백' : `무료 AI (${providerLabel})`} + HTTP ${check.status} 검증 통과`
         ).slice(0, 240),
         aiProviderUsed: providerLabel,
         aiModelUsed: modelLabel,
@@ -462,9 +642,10 @@ export function isGenericMicrosoftLandingUrl(rawUrl: string): boolean {
       '/troubleshoot/windows-server',
       '/support',
       '/support/windows',
-      '/help'
+      '/help',
+      '/answers'
     ]);
-    if (genericPaths.has(p) || genericPaths.has(noLocale)) {
+    if (genericPaths.has(p) || genericPaths.has(noLocale) || /^\/answers\/tags(?:\/|$)/.test(noLocale)) {
       return true;
     }
     return false;
@@ -488,7 +669,7 @@ export function isOffTopicMicrosoftUrl(
     const noLocale = p.replace(/^\/[a-z]{2}-[a-z]{2}(?=\/|$)/, '') || '/';
     const contextText = `${issue?.code || ''} ${issue?.title || ''} ${issue?.title_en || ''} ${issue?.category || ''}`.toLowerCase();
 
-    // Block non-Windows enterprise product troubleshooting paths (SQL, Azure, Exchange, M365, Intune, etc.)
+    // Block non-Windows enterprise product troubleshooting paths (SQL, Azure, Exchange, M365, Intune, Defender O365, Purview, Sentinel, etc.)
     const nonWindowsRules: Array<{ pathRe: RegExp; allowIfRe: RegExp }> = [
       { pathRe: /^\/(?:troubleshoot\/)?sql(?:\/|$)/, allowIfRe: /\bsql\b|database engine/ },
       { pathRe: /^\/(?:troubleshoot\/)?azure(?:\/|$)/, allowIfRe: /\bazure\b/ },
@@ -496,8 +677,9 @@ export function isOffTopicMicrosoftUrl(
       { pathRe: /^\/(?:troubleshoot\/)?dynamics/, allowIfRe: /\bdynamics\b/ },
       { pathRe: /^\/(?:troubleshoot\/)?power-(?:bi|apps|automate)(?:\/|$)/, allowIfRe: /power\s?(?:bi|apps|automate)/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|m365|sharepoint|teams|onedrive|office)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:defender-office-365|microsoft-defender-office-365|purview|sentinel|windows-365)(?:\/|$)/, allowIfRe: /office\s?365|exchange|purview|sentinel|windows\s?365|cloud\s?pc/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:intune|mem|configmgr)(?:\/|$)/, allowIfRe: /\bintune\b|\bsccm\b|configmgr/ },
-      { pathRe: /^\/(?:troubleshoot\/)?(?:dotnet|visualstudio|vs|copilot)(?:\/|$)/, allowIfRe: /\.net|dotnet|visual studio|copilot/ }
+      { pathRe: /^\/(?:troubleshoot\/)?(?:developer\/)?(?:dotnet|visualstudio|vs|copilot|developer)(?:\/|$)/, allowIfRe: /\.net|dotnet|visual studio|copilot/ }
     ];
     for (const rule of nonWindowsRules) {
       if (rule.pathRe.test(noLocale) && !rule.allowIfRe.test(contextText)) {
@@ -505,18 +687,21 @@ export function isOffTopicMicrosoftUrl(
       }
     }
 
-    // Prevent Windows Update generic fixers from being attached to non-Update issues (e.g. Activation, Network Share, Audio, BSOD)
+    // Prevent Windows Update generic fixers from being attached to non-Update issues (e.g. Activation, Network Share, Audio, BSOD, Store App Updates)
     if (issue && (issue.category || issue.title || issue.title_en || issue.code)) {
       const isUpdateArticle =
-        /fix-windows-update-errors|windows-update-issues-troubleshooting|additional-resources-for-windows-update|troubleshoot-windows-update/.test(
+        /fix-windows-update-errors|windows-update-issues-troubleshooting|additional-resources-for-windows-update|troubleshoot-windows-update|common-windows-update-errors|windows-update-fails|windows-update-logs/.test(
           noLocale
         );
       if (isUpdateArticle) {
-        const hasUpdateContext =
-          /업데이트|\bupdate\b|wuauserv|\bbits\b|\bwsus\b|\bkb\d{6,}\b|0x8024|0x800f0|0x80072ee2|0x80072efe|0x80070002|0x80070003|0x80070020|0x80070422|0x800705b4|winre/i.test(
+        const isStoreOrAppxContext =
+          /0x80073d|0x80073cf|microsoft\s*store|스토어|appx|msix|auinstallagent/i.test(contextText) &&
+          !/업데이트/.test(String(issue.category || ''));
+        const hasWindowsOsUpdateContext =
+          /windows\s*update|윈도우\s*업데이트|누적\s*업데이트|보안\s*업데이트|wuauserv|\bbits\b|\bwsus\b|\bkb\d{6,}\b|0x8024|0x800f0|0x80072ee2|0x80072efe|0x80070002|0x80070003|0x80070020|0x80070422|0x800705b4|winre/i.test(
             contextText
-          );
-        if (!hasUpdateContext) {
+          ) || /업데이트/.test(String(issue.category || ''));
+        if (isStoreOrAppxContext || !hasWindowsOsUpdateContext) {
           return true;
         }
       }
@@ -604,7 +789,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.11',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.13',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)
@@ -624,6 +809,8 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
           .trim()
           .slice(0, 140);
         const hay = `${norm} ${cleanTitle.toLowerCase()}`;
+        const isQnaForum = /\/answers\/(questions|comments)\//.test(norm);
+        const isCuratedDoc = /\/(troubleshoot|windows-client|windows-hardware|defender-endpoint|windows\/win32|windows\/deployment|support)\//.test(norm);
         let score = 0;
         const codeMatched = hasSpecificCode && (hay.includes(normalizedCodeLower) || (shortHexCode.length >= 4 && hay.includes(shortHexCode)));
         if (codeMatched) {
@@ -640,14 +827,26 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
         if ((codeMatched || tokenMatches > 0) && /\/(troubleshoot|debugger|bug-check|support)\/|error-|resolve-/.test(norm)) {
           score += 35;
         }
+        if (isCuratedDoc && (codeMatched || tokenMatches > 0)) {
+          score += 25;
+        }
+        if (/\/windows-client\//.test(norm)) {
+          score += 10;
+        } else if (/\/windows-server\//.test(norm) && !/windows\s*server/i.test(`${titleEn} ${titleKo}`)) {
+          score -= 10;
+        }
+        if (isQnaForum) {
+          // Strongly deprioritize Q&A forum threads behind curated official documentation
+          score -= 45;
+        }
         if (/\/resources\/?$|overview\/?$/i.test(norm)) {
           score -= 40;
         }
-        if (locale === 'ko-kr' && score > 0) {
+        if (locale === 'ko-kr' && score > 0 && !isQnaForum) {
           score += 5;
         }
-        // Enforce minimum semantic relevance threshold so unrelated articles are never auto-applied
-        if (codeMatched || (tokenMatches >= 2 && score >= 45)) {
+        // Enforce minimum semantic relevance threshold so unrelated articles or low-signal Q&A threads are skipped
+        if ((codeMatched && score >= 55) || (tokenMatches >= 2 && score >= 45)) {
           scoredResults.push({
             url: hitUrl,
             title: cleanTitle || 'Microsoft Learn Official Documentation',
@@ -916,8 +1115,8 @@ export async function runAutonomousLinkRepairCycle(options: {
       })
       .slice(0, scanLimit);
 
-    for (let i = 0; i < scanTargets.length; i += 5) {
-      const chunk = scanTargets.slice(i, i + 5);
+    for (let i = 0; i < scanTargets.length; i += 2) {
+      const chunk = scanTargets.slice(i, i + 2);
       await Promise.all(
         chunk.map(async (item) => {
           const urls: string[] = Array.isArray(item.sourceUrls) ? item.sourceUrls : [];
@@ -925,8 +1124,24 @@ export async function runAutonomousLinkRepairCycle(options: {
           scannedIssuesCount++;
           const brokenLinks: string[] = [];
           for (const url of urls) {
+            if (
+              hasMalformedSupportMicrosoftUrl(url) ||
+              isGenericMicrosoftLandingUrl(url) ||
+              isOffTopicMicrosoftUrl(url, item)
+            ) {
+              brokenLinks.push(url);
+              continue;
+            }
             const check = await verifyUrlWithStatus(url);
-            if (!check.reachable) brokenLinks.push(url);
+            const targetCheckUrl = (check.finalUrl || url).trim();
+            if (
+              !check.reachable ||
+              hasMalformedSupportMicrosoftUrl(targetCheckUrl) ||
+              isGenericMicrosoftLandingUrl(targetCheckUrl) ||
+              isOffTopicMicrosoftUrl(targetCheckUrl, item)
+            ) {
+              brokenLinks.push(url);
+            }
           }
           const idx = issueIndexById.get(String(item.id));
           if (idx !== undefined) {
@@ -944,6 +1159,9 @@ export async function runAutonomousLinkRepairCycle(options: {
           }
         })
       );
+      if (i + 2 < scanTargets.length) {
+        await new Promise((r) => setTimeout(r, 250));
+      }
     }
   }
 
@@ -992,8 +1210,20 @@ export async function runAutonomousLinkRepairCycle(options: {
   for (const { issueIdx, brokenUrl } of workItems) {
     const issue = workingIssues[issueIdx];
     try {
-      const origCheck = await verifyUrlWithStatus(brokenUrl);
-      if (origCheck.reachable) {
+      const origUrlBad =
+        hasMalformedSupportMicrosoftUrl(brokenUrl) ||
+        isGenericMicrosoftLandingUrl(brokenUrl) ||
+        isOffTopicMicrosoftUrl(brokenUrl, issue);
+      const origCheck = origUrlBad
+        ? { reachable: false, status: 400, finalUrl: brokenUrl }
+        : await verifyUrlWithStatus(brokenUrl);
+      const resolvedOrig = (origCheck.finalUrl || brokenUrl).trim();
+      const isTrulyHealthy =
+        origCheck.reachable &&
+        !hasMalformedSupportMicrosoftUrl(resolvedOrig) &&
+        !isGenericMicrosoftLandingUrl(resolvedOrig) &&
+        !isOffTopicMicrosoftUrl(resolvedOrig, issue);
+      if (isTrulyHealthy) {
         const remainingBroken = Array.isArray(issue.brokenLinks)
           ? issue.brokenLinks.filter((u: string) => u !== brokenUrl)
           : [];
@@ -1114,7 +1344,7 @@ export async function runAutonomousLinkRepairCycle(options: {
     }
   }
 
-  const mergedProposals = [...newlyCreated, ...existingProposals].slice(0, 500);
+  const mergedProposals = sanitizeAndDeduplicateLinkProposals([...newlyCreated, ...existingProposals]);
   writeLinkRepairProposals(mergedProposals, dataDir);
 
   const durationMs = Date.now() - startedMs;

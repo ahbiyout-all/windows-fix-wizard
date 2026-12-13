@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.123.11)
+# Patch Note - System Update (v3.123.13)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.11`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.13`.)
+
+---
+
+## [v3.123.13] - 2026-12-13 (KST)
+
+### 🔧 24h 관리자 기록 전수 감사 · Support GUID/Taxonomy 2b 구조 검증 · WAF/429 오탐 방지 · 231건 전수 링크 교정 (`v3.123.13`)
+- **Support URL 구조·Strict 2xx 그라운딩 & WAF/429 페이싱 (`lib/link-repair-engine.ts`, `scripts/github-collector.ts`, `server.ts`)**: `hasMalformedSupportMicrosoftUrl`(Rule 2b 최신 Taxonomy 경로 허용·조작/변형 복제 GUID 차단)을 신설하고, `429`/`403 WAF` 3중 재시도를 단일 `GET`+`2`건/`250ms` 페이싱으로 개선해 Azure Front Door WAF 403과 실제 404를 분리했습니다. 수집기·`runAiSyncInternal`·`verifyCandidateList`에 Strict HTTP `2xx` 실검증을 적용하고, `syncGithubDatasetIntoMainData`가 로컬 최신 검증 상태를 역덮어쓰기하지 않도록 보호하며 `failedUrlCooldowns` 키(`originalUrl`)를 교정했습니다.
+- **오매칭 확장 차단·전수 DB 교정 & `v3.123.13` 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `data/link_repair_proposals.json`, `docs/*`)**: `/defender-office-365/`, `/answers/tags/*` 및 Update 정규식 확장을 반영하고, 전체 231건 KB의 HTTP 404·AI 변형 GUID·오매칭 링크를 검증된 Microsoft Learn HTTP 200 공식 문서로 일괄 교정 및 전 코드·11종 문서를 `v3.123.13`으로 동기화했습니다.
+
+---
+
+## [v3.123.12] - 2026-12-12 (KST)
+
+### 🔧 24h 관리자 기록 전수 감사 · Vault 상태 역덮어쓰기 차단 · 워치독 키리스 페일오버 · 제안 병합 정화 (`v3.123.12`)
+- **Vault 런타임 타임스탬프 가드 & 워치독 키리스 귀속 정화 (`server.ts`, `data/system_config.json`)**: `applyRestoredSystemConfig` 병합 시 최신 `lastMaintenanceAt`·`lastLinkVerifyAt`·`lastSyncAt` 타임스탬프가 구형 스냅샷(`2026-11-21`)으로 역덮어쓰기되지 않도록 차단하고 부팅 정합화·종료 시 할당량 플러시를 적용했습니다. 또한 `INVALID_KEY` 6시간 격리, `preferKeylessFirst` 무효키 오귀속 제거·3차 키리스 재시도, 유지보수 직후 워치독 8초 지연 분산, 신규 AI 수집 URL 저장 전 공식 HTTP 200 실검증을 연동했습니다.
+- **원격 제안 병합 정화·Store/개발자 경로 오매칭 차단·MS Learn 포럼 하향 (`lib/link-repair-engine.ts`, `data/link_repair_proposals.json`, `data/issues.json`, `src/data/knownIssues.ts`)**: `sanitizeAndDeduplicateLinkProposals`로 구형 제네릭·오매칭·중복 제안을 전 구간 차단(`83건 → 36건` 정화)하고, Store/Appx 업데이트 이슈(`0x80073D02`) 및 `/troubleshoot/developer/` 오매칭 차단·MS Learn Q&A 포럼 감점(`-45`)·공식 문서(`+25`) 가점, 4건 공식 URL 교정 및 11종 문서를 `v3.123.12`로 동기화했습니다.
 
 ---
 

@@ -40,7 +40,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:16.333+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "seed-network-dns",
@@ -83,7 +83,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:16.470+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "seed-system-bsod",
@@ -126,7 +126,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -169,7 +169,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T08:56:16.838Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green"
   },
@@ -213,7 +213,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T08:56:19.847Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green"
   },
@@ -257,7 +257,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -301,7 +301,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:17.350+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "seed-performance-leak",
@@ -343,7 +343,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -387,7 +387,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-02T11:46:25.567+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -429,7 +429,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
@@ -470,7 +470,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
@@ -513,7 +513,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
@@ -555,7 +555,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T08:56:21.744Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
@@ -581,7 +581,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "netsh winsock reset; netsh int ip reset; ipconfig /flushdns",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800704cf"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -597,7 +598,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:18.756+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "kb-system-kmode",
@@ -638,7 +640,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:18.361+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "kb-system-pagefault",
@@ -679,7 +681,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:18.962+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "kb-store-0x80073d05",
@@ -718,7 +720,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
@@ -761,7 +763,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
@@ -803,7 +805,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-06T17:11:04.972+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
@@ -846,7 +848,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-10T17:43:29.974+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:43:29.974+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
@@ -889,7 +891,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:19.535+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mvhwcok6",
@@ -944,7 +946,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-10T17:43:29.974+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -992,7 +994,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T03:03:01.548+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1043,7 +1045,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T09:26:47.506+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1095,7 +1097,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T09:26:47.506+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1144,7 +1146,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T09:26:47.506+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1195,7 +1197,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1243,7 +1245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:20.604+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800705b4-mvn314hk",
@@ -1291,7 +1293,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T09:30:25.708+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1340,7 +1342,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-07T09:30:25.708+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1388,7 +1390,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-10T17:42:07.374+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1436,7 +1438,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T08:58:31.746Z"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1485,7 +1487,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1533,7 +1535,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1581,7 +1583,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1630,7 +1632,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1679,7 +1681,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1729,7 +1731,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1777,7 +1779,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -1828,7 +1830,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -1879,7 +1881,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070035-mvqyr8s5",
@@ -1928,7 +1930,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T08:56:30.429Z"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -1978,7 +1980,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2026,7 +2028,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2075,7 +2077,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2123,7 +2125,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:36:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2173,7 +2175,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2221,7 +2223,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T08:45:51.366+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2269,7 +2271,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T08:45:51.366+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -2318,7 +2320,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:18:27.053+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704b3-mvso9nsn",
@@ -2367,7 +2369,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:18:27.053+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mvt1tu6r",
@@ -2417,7 +2419,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8050800c-mvt1tu6s",
@@ -2467,7 +2469,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T17:29:12.213+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mvtijrx4",
@@ -2514,7 +2516,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf3-mvtijrx4",
@@ -2562,7 +2564,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T17:29:12.213+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
@@ -2611,7 +2613,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-video-scheduler-internal-error--0x00000119--mvu47y43",
@@ -2661,7 +2663,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T23:53:46.823+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-code-10--status-device-power-failure--mvuh9k8w",
@@ -2687,8 +2689,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot the system and check if the audio driver conflict is resolved."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/hardware/drivers/update-drivers-through-device-manager-in-windows",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/troubleshooting-audio-driver-installation"
+      "https://support.microsoft.com/en-us/windows/hardware/drivers/update-drivers-through-device-manager-in-windows"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2707,14 +2708,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-30T04:34:07.424Z",
-    "updatedAt": "2026-12-13T15:02:12.740+09:00",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-30T04:34:07.424Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/troubleshooting-audio-driver-installation"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x803f7001-mvuxnj5c",
@@ -2738,7 +2737,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Select your current PC from the device list and click Activate."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/activation/activate-windows"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes",
+      "https://learn.microsoft.com/en-us/windows-server/get-started/activation-slmgr-vbs-options"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2756,12 +2756,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-30T12:12:53.040Z",
-    "updatedAt": "2026-12-12T23:57:09.715+09:00",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-30T12:12:53.040Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007232b-mvuxnj5c",
@@ -2808,7 +2808,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007042c-mvvw3ejs",
@@ -2858,7 +2858,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80508002-mvvw3ejs",
@@ -2884,8 +2884,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Go to 'Scan options' in Windows Security, select 'Microsoft Defender Offline scan', and restart to remove threats in a isolated environment."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus",
-      "https://support.microsoft.com/en-us/windows/help-protect-my-device-with-windows-security-22021022-356d-5e81-04e2-411a044199c0"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2904,12 +2903,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T04:17:00.520Z",
-    "updatedAt": "2026-12-13T17:29:12.213+09:00",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-31T04:17:00.520Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T17:29:12.213+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d05-mvwc4jhs",
@@ -2933,8 +2932,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Open PowerShell as Administrator, execute the provided re-registration script, and restart your system."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
+      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2953,15 +2951,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T11:45:47.440Z",
-    "updatedAt": "2026-10-31T11:45:47.440Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-31T11:45:47.440Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf6-mvwc4jht",
@@ -2985,7 +2980,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Re-register all default UWP package manifests using Administrator PowerShell and restart your PC."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -3005,15 +2999,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T11:45:47.440Z",
-    "updatedAt": "2026-10-31T11:45:47.440Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-31T11:45:47.440Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
-      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80072ee2-mvwn3lmr",
@@ -3037,7 +3028,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Navigate to Settings > Network & internet > Proxy, turn on 'Automatically detect settings', and disable manual proxy server usage."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-10b4104d-6169-2ea0-d5e9-74e41b1840e7"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -3058,15 +3048,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T16:52:59.331Z",
-    "updatedAt": "2026-10-31T16:52:59.331Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-31T16:52:59.331Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors",
-      "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-10b4104d-6169-2ea0-d5e9-74e41b1840e7"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-error-809-mvwn3lmr",
@@ -3090,7 +3077,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Verify that UDP ports 500, 4500, and 1701 are forwarded and allowed through your router and firewall settings."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-l2tp-ipsec-server-behind-nat-t",
       "https://support.microsoft.com/en-us/windows/connect-to-a-vpn-in-windows-3d29aeb1-f4b5-4213-0b20-20e3023214b9"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -3111,15 +3097,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T16:52:59.331Z",
-    "updatedAt": "2026-10-31T16:52:59.331Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-31T16:52:59.331Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-l2tp-ipsec-server-behind-nat-t",
-      "https://support.microsoft.com/en-us/windows/connect-to-a-vpn-in-windows-3d29aeb1-f4b5-4213-0b20-20e3023214b9"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f213-mvww0sue",
@@ -3143,8 +3126,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If an OEM key is stored in your BIOS firmware, open Command Prompt as administrator, run `wmic path softwarelicensingservice get OA3xOriginalProductKey`, and apply it via `slmgr.vbs /ipk <ProductKey>`."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3163,15 +3145,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T21:02:45.254Z",
-    "updatedAt": "2026-10-31T21:02:45.254Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-31T21:02:45.254Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004c008-mvww0sue",
@@ -3197,8 +3176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the previous PC is still operational, open Command Prompt as administrator and run `slmgr.vbs /upk` to uninstall the product key."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
-      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/slmgrvbs-options"
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3217,15 +3195,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T21:02:45.254Z",
-    "updatedAt": "2026-10-31T21:02:45.254Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-31T21:02:45.254Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
-      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/slmgrvbs-options"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000139-mvxc9125",
@@ -3249,7 +3224,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run the Windows Memory Diagnostic tool ('mdsched.exe') to test physical RAM for hardware memory faults."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -3270,15 +3244,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-01T04:37:03.004Z",
-    "updatedAt": "2026-11-01T04:37:03.004Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-01T04:37:03.004Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
-      "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000e6-mvxc9125",
@@ -3326,12 +3297,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-01T04:37:03.004Z",
     "verifiedAt": "2026-11-01T04:37:03.004Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xe6--driver-verifier-dma-violation",
-      "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mvxtobzs",
@@ -3357,8 +3325,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Go to Settings > Network & internet > Advanced network settings > Network reset, and click 'Reset now' to restore all default settings."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
-      "https://learn.microsoft.com/troubleshoot/windows-client/networking/welcome-networking"
+      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3378,15 +3345,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-01T12:44:50.488Z",
-    "updatedAt": "2026-11-01T12:44:50.488Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-01T12:44:50.488Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
-      "https://learn.microsoft.com/troubleshoot/windows-client/networking/welcome-networking"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80072ee7-mvxtobzs",
@@ -3412,8 +3376,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart your computer and verify network connectivity and system updates."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
-      "https://learn.microsoft.com/troubleshoot/windows-client/networking/dns-client-troubleshooting"
+      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3433,15 +3396,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-01T12:44:50.488Z",
-    "updatedAt": "2026-11-01T12:44:50.488Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-01T12:44:50.488Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
-      "https://learn.microsoft.com/troubleshoot/windows-client/networking/dns-client-troubleshooting"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-code-43-mvycy9iz",
@@ -3489,11 +3449,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-01T21:44:26.554Z",
     "verifiedAt": "2026-11-01T21:44:26.554Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-4718100b-0361-4601-576f-3c6c97ee2e92"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x0000003b-mvycy9iz",
@@ -3541,11 +3499,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-01T21:44:26.554Z",
     "verifiedAt": "2026-11-01T21:44:26.554Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c622672-00b6-3922-11a8-23372072fb08"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004c003-mvyrrrow",
@@ -3569,8 +3525,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Re-register your valid key by running 'cscript C:\\Windows\\System32\\slmgr.vbs /ipk <ProductKey>' followed by 'cscript C:\\Windows\\System32\\slmgr.vbs /ato' to force activation."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
-      "https://learn.microsoft.com/troubleshoot/windows-client/deployment/activation-error-0xc004c003"
+      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3589,15 +3544,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-02T04:39:17.743Z",
-    "updatedAt": "2026-11-02T04:39:17.743Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-02T04:39:17.743Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
-      "https://learn.microsoft.com/troubleshoot/windows-client/deployment/activation-error-0xc004c003"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:50:39.821+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x803fa067-mvyrrrow",
@@ -3621,8 +3573,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Navigate to Settings > System > Activation and enter your legitimate Windows Pro product key, or run 'cscript C:\\Windows\\System32\\slmgr.vbs /ato' in Administrator Command Prompt to complete activation."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
-      "https://learn.microsoft.com/windows/deployment/upgrade/windows-10-edition-upgrade"
+      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3641,15 +3592,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-02T04:39:17.743Z",
-    "updatedAt": "2026-11-02T04:39:17.743Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-02T04:39:17.743Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
-      "https://learn.microsoft.com/windows/deployment/upgrade/windows-10-edition-upgrade"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0922-mvzdns80",
@@ -3675,8 +3623,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Search and download the standalone update package (KB number) directly from the Microsoft Update Catalog site."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/windows-update-error-0x800f0922-927978e8-6e86-4e5a-9351-40ff8d12ef24",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting"
+      "https://support.microsoft.com/en-us/windows/windows-update-error-0x800f0922-927978e8-6e86-4e5a-9351-40ff8d12ef24"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3695,15 +3642,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-02T14:52:03.359Z",
-    "updatedAt": "2026-11-02T14:52:03.359Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-02T14:52:03.359Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/windows-update-error-0x800f0922-927978e8-6e86-4e5a-9351-40ff8d12ef24",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:50:50.221+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f081f-mvzdns80",
@@ -3729,7 +3673,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot the computer upon completion and attempt checking for updates again."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors",
       "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -3749,14 +3692,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-02T14:52:03.359Z",
-    "updatedAt": "2026-11-02T14:52:03.359Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-02T14:52:03.359Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:50:51.919+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mvzyhifp",
@@ -3804,12 +3745,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-03T00:35:02.676Z",
     "verifiedAt": "2026-11-03T00:35:02.676Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-671752b5-e630-4e58-9411-7393437e6d01",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshooting"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0922-mvzyhifp",
@@ -3857,12 +3795,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-03T00:35:02.676Z",
     "verifiedAt": "2026-11-03T00:35:02.676Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/february-13-2024-kb5034765-os-builds-22621-3155-and-22631-3155-70362f6d-ef72-46c9-b7b2-10e39c4d2dd6",
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d02-mw0qmi1q",
@@ -3886,8 +3821,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run PowerShell as Administrator to re-register the Microsoft Store package and restart the computer."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/account-billing/fixes-or-workarounds-for-recent-issues-in-the-microsoft-store-12a84e62-c0cb-4654-be7d-304b087aed09",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-package-deployment-troubleshooting"
+      "https://support.microsoft.com/en-us/account-billing/fixes-or-workarounds-for-recent-issues-in-the-microsoft-store-12a84e62-c0cb-4654-be7d-304b087aed09"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3907,15 +3841,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-03T13:42:44.701Z",
-    "updatedAt": "2026-11-03T13:42:44.701Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-03T13:42:44.701Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/account-billing/fixes-or-workarounds-for-recent-issues-in-the-microsoft-store-12a84e62-c0cb-4654-be7d-304b087aed09",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-package-deployment-troubleshooting"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf9-mw0qmi1q",
@@ -3939,7 +3870,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Open Microsoft Store, sign out of your account, sign back in, and retry downloading the apps."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6",
       "https://learn.microsoft.com/en-us/windows/application-management/apps-in-windows-10"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -3960,15 +3890,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-03T13:42:44.701Z",
-    "updatedAt": "2026-11-03T13:42:44.701Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-03T13:42:44.701Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6",
-      "https://learn.microsoft.com/en-us/windows/application-management/apps-in-windows-10"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mw1af634",
@@ -3992,8 +3919,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Adjust Power Plan Settings: In Control Panel Power Options, select the 'High Performance' plan and turn off PCI Express Link State Power Management."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error",
-      "https://support.microsoft.com/en-us/symptom/how-to-fix-whea-uncorrectable-error-0x00000124"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4013,15 +3939,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-03T22:56:54.927Z",
-    "updatedAt": "2026-11-03T22:56:54.927Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-03T22:56:54.927Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error",
-      "https://support.microsoft.com/en-us/symptom/how-to-fix-whea-uncorrectable-error-0x00000124"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000050--page-fault-in-nonpaged-area--mw1af634",
@@ -4069,11 +3992,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-03T22:56:54.927Z",
     "verifiedAt": "2026-11-03T22:56:54.927Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-4b55700f-4681-54a9-8477-718b34e4d138"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d02-mw1nd94q",
@@ -4097,7 +4018,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the system and try launching the store again."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-app-deployment-issues"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--12000-15999-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4117,14 +4039,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-04T04:59:20.570Z",
-    "updatedAt": "2026-11-04T04:59:20.570Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-04T04:59:20.570Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-app-deployment-issues"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80244017-mw1nd94q",
@@ -4148,7 +4068,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Check Windows Update to ensure that the latest network drivers are installed."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/microsoft-store%EC%97%90-%EC%84%B8%EC%9A%B4-%EC%97%B0%EA%B2%B0-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4168,14 +4089,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-04T04:59:20.570Z",
-    "updatedAt": "2026-11-04T04:59:20.570Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-04T04:59:20.570Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/microsoft-store%EC%97%90-%EC%84%B8%EC%9A%B4-%EC%97%B0%EA%B2%B0-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004c003-mw26cauc",
@@ -4199,8 +4118,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Select 'Change product key' and re-enter your valid 25-character product key if available."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
+      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4219,15 +4137,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-04T13:50:28.836Z",
-    "updatedAt": "2026-11-04T13:50:28.836Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-04T13:50:28.836Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f074-mw26cauc",
@@ -4274,12 +4189,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-04T13:50:28.836Z",
     "verifiedAt": "2026-11-04T13:50:28.836Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
-      "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mw2qj4dl",
@@ -4303,7 +4215,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Use System Restore to revert the system configuration back to a restore point prior to the error occurrence."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef",
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -4324,14 +4235,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-04T23:15:39.369Z",
-    "updatedAt": "2026-11-04T23:15:39.369Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-04T23:15:39.369Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-whea-uncorrectable-error--0x00000124--mw2qj4dl",
@@ -4379,11 +4288,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-04T23:15:39.369Z",
     "verifiedAt": "2026-11-04T23:15:39.369Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/how-to-fix-whea-uncorrectable-error-08da0ce5-b0d1-42da-91e6-6e676794e33d"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw33jiv7",
@@ -4407,7 +4314,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Open Registry Editor (regedit), navigate to HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers, create a DWORD (32-bit) named 'TdrDelay', and set its hexadecimal value to 8."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62bfe8-6772-556a-4f4d-4956623549e4"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -4428,15 +4334,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-05T05:19:53.154Z",
-    "updatedAt": "2026-11-05T05:19:53.154Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-05T05:19:53.154Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
-      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62bfe8-6772-556a-4f4d-4956623549e4"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-code-43--graphics-device-error--mw33jiv7",
@@ -4460,8 +4363,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Update the motherboard BIOS/UEFI to the latest version and ensure the Primary Graphics Adapter setting in BIOS is configured to PCIe/PEG."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-19544158-450f-48d8-be94-39fa2799db68",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-code-43"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-failed-post-start",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4481,15 +4384,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-05T05:19:53.154Z",
-    "updatedAt": "2026-11-05T05:19:53.154Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-05T05:19:53.154Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-19544158-450f-48d8-be94-39fa2799db68",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-code-43"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mw3m9k8k",
@@ -4538,12 +4438,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-05T14:04:01.076Z",
     "verifiedAt": "2026-11-05T14:04:01.076Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-79452b48-de8e-438c-a5d6-0b82f066060f",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f081f-mw3m9k8k",
@@ -4569,8 +4466,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the automatic update continues to fail, manually download the standalone KB package from the Microsoft Update Catalog (catalog.update.microsoft.com) and install it."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-795e5682-9620-471e-978d-b86e0600a2e3",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshoot"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4589,15 +4486,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-05T14:04:01.076Z",
-    "updatedAt": "2026-11-05T14:04:01.076Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-05T14:04:01.076Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-795e5682-9620-471e-978d-b86e0600a2e3",
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshoot"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d05-mw461p9y",
@@ -4621,7 +4515,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the PC and launch the Microsoft Store to reinstall the app."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-appx-package-deployment-errors",
       "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3df6-6a75-2365b210c4d9"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -4641,15 +4534,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-05T23:17:46.678Z",
-    "updatedAt": "2026-11-05T23:17:46.678Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-05T23:17:46.678Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-appx-package-deployment-errors",
-      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3df6-6a75-2365b210c4d9"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:02.523+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070005-mw461p9y",
@@ -4696,11 +4586,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-05T23:17:46.678Z",
     "verifiedAt": "2026-11-05T23:17:46.678Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-opening-microsoft-store-126a875d-8b71-59ba-1385-e49c7161c35a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:02.580+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070490-mw4iyvuy",
@@ -4726,8 +4614,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Go to Settings > Windows Update and click Check for updates to retry installation."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070490-e2b2fb98-1e0e-43a9-a9a7-897b48325779",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors"
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070490-e2b2fb98-1e0e-43a9-a9a7-897b48325779"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4746,15 +4633,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-06T05:19:30.250Z",
-    "updatedAt": "2026-11-06T05:19:30.250Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-06T05:19:30.250Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070490-e2b2fb98-1e0e-43a9-a9a7-897b48325779",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:03.264+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80246007-mw4iyvuz",
@@ -4781,7 +4665,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources",
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177d13e57"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4800,14 +4684,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-06T05:19:30.250Z",
-    "updatedAt": "2026-11-06T05:19:30.250Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-06T05:19:30.250Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177d13e57"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:02.830+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000139-mw4uenly",
@@ -4854,11 +4736,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-06T10:39:41.830Z",
     "verifiedAt": "2026-11-06T10:39:41.830Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-10-4b4574d1-d3b7-0573-7726-46e2d613522b"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:04.261+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x0000007b-mw4uenly",
@@ -4883,7 +4763,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7b--inaccessible-boot-device",
-      "https://support.microsoft.com/en-us/topic/troubleshoot-inaccessible-boot-device-error-in-windows-10-11-893f1d5e-d670-4bc3-9fa7-b4d08ec4f7ec"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-7b-or-inaccessible-boot-device-troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4902,14 +4782,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-06T10:39:41.830Z",
-    "updatedAt": "2026-11-06T10:39:41.830Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-06T10:39:41.830Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/troubleshoot-inaccessible-boot-device-error-in-windows-10-11-893f1d5e-d670-4bc3-9fa7-b4d08ec4f7ec"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:04.271+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007001f-mw5160ms",
@@ -4933,8 +4811,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run `sfc /scannow` and `DISM /Online /Cleanup-Image /RestoreHealth` in an elevated Command Prompt to repair corrupted system audio components."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40c6-b00d-34180f114003",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-10-upgrade-complete-error-0x8007001f"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4953,15 +4831,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-06T13:48:56.115Z",
-    "updatedAt": "2026-11-06T13:48:56.115Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-06T13:48:56.115Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40c6-b00d-34180f114003",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-10-upgrade-complete-error-0x8007001f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:04.701+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-error-1068-mw5160ms",
@@ -4985,8 +4860,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the computer and verify that the Windows Audio service automatically starts without error."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40c6-b00d-34180f114003",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-1068-when-start-service"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5005,15 +4880,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-06T13:48:56.115Z",
-    "updatedAt": "2026-11-06T13:48:56.115Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-06T13:48:56.115Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40c6-b00d-34180f114003",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-1068-when-start-service"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:04.706+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000139--kernel-security-check-failure--mw5kbi0m",
@@ -5062,7 +4934,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:04.973+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000f4--critical-object-termination--mw5kbi0m",
@@ -5111,7 +4983,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:05.099+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d05-mw5xbeoj",
@@ -5135,7 +5007,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the system and try installing again from the Microsoft Store."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-deployment-service-errors",
       "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3df6-6a75-a4342371b010"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -5154,15 +5025,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-07T04:48:55.315Z",
-    "updatedAt": "2026-11-07T04:48:55.315Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-07T04:48:55.315Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-deployment-service-errors",
-      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3df6-6a75-a4342371b010"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:05.772+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000b-mw5xbeoj",
@@ -5210,7 +5078,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:06.115+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mw6du650",
@@ -5234,7 +5102,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Uncheck 'Client for Microsoft Networks', click OK, then re-check it and click OK again."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/netsh-int-ip-reset-command"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5252,14 +5121,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-07T12:31:24.564Z",
-    "updatedAt": "2026-11-07T12:31:24.564Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-07T12:31:24.564Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/netsh-int-ip-reset-command"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:06.476+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80244010-mw6du651",
@@ -5306,7 +5173,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:06.723+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mw6x1z5b",
@@ -5330,8 +5197,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Open Credential Manager, navigate to Windows Credentials, and remove outdated network credentials causing authentication conflicts."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/network-subsystem-troubleshooting",
-      "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-1fa90056-92c2-6567-0ac9-5b20ed0e1797"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5351,14 +5218,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-07T21:29:21.455Z",
-    "updatedAt": "2026-11-07T21:29:21.455Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-07T21:29:21.455Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/network-subsystem-troubleshooting"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:07.136+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80072efe-mw6x1z5b",
@@ -5408,7 +5273,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-11T18:15:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d02-mw7cfs5c",
@@ -5432,8 +5297,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Launch PowerShell as Administrator, execute the Microsoft Store package re-registration command, and restart your PC."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/account-billing/microsoft-store-won-t-open-1544narrow-61f4-30cf-d912-70b54e4a727b",
-      "https://learn.microsoft.com/en-us/windows/msi/error-codes"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5452,15 +5316,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-08T04:39:59.807Z",
-    "updatedAt": "2026-11-08T04:39:59.807Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-08T04:39:59.807Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/account-billing/microsoft-store-won-t-open-1544narrow-61f4-30cf-d912-70b54e4a727b",
-      "https://learn.microsoft.com/en-us/windows/msi/error-codes"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:07.107+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d05-mw7cfs5c",
@@ -5509,7 +5370,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:07.578+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004c003-mw7txn5j",
@@ -5533,8 +5394,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Re-enter a valid 25-character Windows product key or contact Microsoft Support if the product key was incorrectly blocked."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d90571-0050-4159-a49f-a9b570e3a82b",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-error-codes"
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d90571-0050-4159-a49f-a9b570e3a82b"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5553,14 +5413,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-08T12:49:46.614Z",
-    "updatedAt": "2026-11-08T12:49:46.614Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-08T12:49:46.614Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-error-codes"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:07.542+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x803fa067-mw7txn5j",
@@ -5611,7 +5469,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:07.868+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704ec-mw8d09eu",
@@ -5663,7 +5521,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:08.004+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070424-mw8d09ev",
@@ -5689,8 +5547,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot the PC and run Windows Update to apply the latest Security Health Platform updates."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa868f-054c-416d-865e-7d721706733b",
-      "https://learn.microsoft.com/en-us/windows/security/application-security/device-control/microsoft-defender-antivirus-in-windows"
+      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa868f-054c-416d-865e-7d721706733b"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5710,14 +5567,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-08T21:43:41.478Z",
-    "updatedAt": "2026-11-08T21:43:41.478Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-08T21:43:41.478Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/security/application-security/device-control/microsoft-defender-antivirus-in-windows"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:08.483+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-code-10--audio-controller--mw8s8p1d",
@@ -5743,8 +5598,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the system and check if sound output is restored."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302370e-854e-4e22-a73a-79f019407640",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-error-codes"
+      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302370e-854e-4e22-a73a-79f019407640"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5764,14 +5618,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-09T04:50:09.216Z",
-    "updatedAt": "2026-11-09T04:50:09.216Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-09T04:50:09.216Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-error-codes"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:08.414+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x803f8001-mw9eppew",
@@ -5819,7 +5671,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:08.723+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80072f8f-mw9eppew",
@@ -5843,7 +5695,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart your computer and re-enter the product key in Settings."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/error-0x80072f8f-activation-fails"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes",
+      "https://learn.microsoft.com/en-us/windows/win32/wininet/wininet-errors"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -5862,14 +5715,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-09T15:19:14.408Z",
-    "updatedAt": "2026-11-09T15:19:14.408Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-09T15:19:14.408Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/error-0x80072f8f-activation-fails"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:08.905+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw9zxtkw",
@@ -5918,7 +5769,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:09.561+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-d3d-device-lost-mw9zxtkw",
@@ -5967,7 +5818,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:29:09.473+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mwc27fme",
@@ -5993,7 +5844,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the system and test Microsoft Account authentication or shared folder connectivity."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-troubleshooting-overview",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-166580f4-2792-7104-e576-92d95e0c0307"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -6014,14 +5864,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-11T11:52:25.045Z",
-    "updatedAt": "2026-11-11T11:52:25.045Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-11T11:52:25.045Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-troubleshooting-overview"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:09.971+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80072ee7-mwc27fme",
@@ -6045,8 +5893,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Temporarily disable third-party VPNs, firewalls, or secure DNS interception tools, then retry Windows Update or Microsoft Store operations."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client",
-      "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter-19bc41eb-249c-7d9c-d086-a30c7705c96f"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/active-directory/workplace-join-fail-error-0x80072ee7",
+      "https://learn.microsoft.com/en-us/windows/win32/wininet/wininet-errors"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6066,15 +5914,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-11T11:52:25.045Z",
-    "updatedAt": "2026-11-11T11:52:25.045Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-11T11:52:25.045Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client",
-      "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter-19bc41eb-249c-7d9c-d086-a30c7705c96f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:10.536+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070103-mwc5zvb2",
@@ -6098,7 +5943,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run the Windows Update Troubleshooter to clear the pending update cache."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c8b0f-1095-d323-e65a-31bbe49f755e"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/overview-of-the-driver-selection-process"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6116,14 +5962,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-11T13:38:30.589Z",
-    "updatedAt": "2026-11-11T13:38:30.589Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-11T13:38:30.589Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c8b0f-1095-d323-e65a-31bbe49f755e"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:10.737+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-dwm-exe-crash-mwc5zvb2",
@@ -6147,7 +5991,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run Command Prompt as Administrator and execute 'sfc /scannow' to repair system files."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-dwm-crashes"
+      "https://learn.microsoft.com/en-us/windows/win32/dwm/dwm-overview",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/timeout-detection-and-recovery"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6164,14 +6009,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-11T13:38:30.589Z",
-    "updatedAt": "2026-11-11T13:38:30.589Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-11T13:38:30.589Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-dwm-crashes"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-13T17:29:10.917+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mwcskvaj",
@@ -6197,8 +6040,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Go to Settings > Windows Update and click 'Check for updates' to re-attempt the installation."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-4da21244-e327-442d-1ea9-648b496bd809",
-      "https://learn.microsoft.com/windows/release-health/resolved-issues-windows-11-23h2"
+      "https://learn.microsoft.com/windows/release-health/resolved-issues-windows-11-23h2",
+      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/reagentc-command-line-options"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6218,11 +6061,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-12T00:10:41.898Z",
-    "updatedAt": "2026-11-12T00:10:41.898Z",
+    "updatedAt": "2026-12-13T08:37:09.430Z",
     "verifiedAt": "2026-11-12T00:10:41.898Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:37:09.430Z"
   },
   {
     "id": "gh-0x800f0922-mwcskvaj",
@@ -6249,7 +6093,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/windows/release-health/status-windows-11-23h2#3269msgdesc",
-      "https://support.microsoft.com/windows/windows-update-error-0x800f0922-8610eb3f-4e09-418a-81a1-37d45e0f7608"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6269,11 +6113,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-12T00:10:41.898Z",
-    "updatedAt": "2026-11-12T00:10:41.898Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-12T00:10:41.898Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0922-mwdnpls9",
@@ -6297,7 +6142,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the computer and attempt to update again."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177812681"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6315,11 +6161,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-12T14:42:10.953Z",
-    "updatedAt": "2026-11-12T14:42:10.953Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-12T14:42:10.953Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073701-mwdnpls9",
@@ -6365,7 +6212,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-12T14:42:10.953Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf9-mwe67gvt",
@@ -6412,7 +6260,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-12T23:19:57.496Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070005-mwe67gvt",
@@ -6434,7 +6283,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run PowerShell as Administrator and execute 'Get-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\"}'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/access-is-denied-error-when-installing-apps"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6453,11 +6303,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-12T23:19:57.496Z",
-    "updatedAt": "2026-11-12T23:19:57.496Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-12T23:19:57.496Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-critical-process-died-mwej41k4",
@@ -6502,7 +6353,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-13T05:21:12.675Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070002-mwej41k4",
@@ -6524,7 +6376,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run the Windows Update Troubleshooter to attempt automatic repairs."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d1778126af"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6543,11 +6396,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-13T05:21:12.675Z",
-    "updatedAt": "2026-11-13T05:21:12.675Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-13T05:21:12.675Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-video-tdr-failure--nvlddmkm-sys--mwf1lla5",
@@ -6595,7 +6449,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-13T13:58:44.477Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007010b-mwf1lla5",
@@ -6643,7 +6498,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-13T13:58:44.477Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0922-mwflk30d",
@@ -6665,7 +6521,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Retry the update in Settings > Windows Update."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b3f-10a7-d3f3-6568-36173a11005a"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6684,11 +6541,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-13T23:17:26.460Z",
-    "updatedAt": "2026-11-13T23:17:26.460Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-13T23:17:26.460Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mwflk30d",
@@ -6733,7 +6591,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-13T23:17:26.460Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000119-mwfy4w3n",
@@ -6781,7 +6640,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-14T05:09:32.674Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-code-43-mwfy4w3n",
@@ -6805,7 +6665,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "For desktop computers, power down completely, unplug the AC cable, reseat the graphics card in the PCIe slot, and verify all PCIe/12VHPWR power connectors are firmly locked in place."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/error-codes-in-device-manager-in-windows-f0e54451-8271-6c50-3382-365615c5f110"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-failed-post-start",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -6825,11 +6686,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-14T05:09:32.674Z",
-    "updatedAt": "2026-11-14T05:09:32.674Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-14T05:09:32.674Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000133--dpc-watchdog-violation--mwgeylt1",
@@ -6876,7 +6738,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-14T13:00:32.868Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mwgeylt1",
@@ -6923,7 +6786,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-14T13:00:32.868Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070005-mwgyegq5",
@@ -6970,7 +6834,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-14T22:04:45.484Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mwgyegq5",
@@ -6994,8 +6859,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Retry the latest security patch."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/security/operating-system-security/patch-management",
-      "https://support.microsoft.com/en-us/topic/kb5034441"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/reagentc-command-line-options"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7014,11 +6879,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-14T22:04:45.484Z",
-    "updatedAt": "2026-11-14T22:04:45.484Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-14T22:04:45.484Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf9-mwhdcv3j",
@@ -7065,7 +6931,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-15T05:03:25.038Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070005-mwhdcv3j",
@@ -7112,7 +6979,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-15T05:03:25.038Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000d1--driver-irql-not-less-or-equal--mwies6lo",
@@ -7161,7 +7029,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-15T22:31:05.580Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x0000009f--driver-power-state-failure--mwies6lp",
@@ -7210,7 +7079,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-15T22:31:05.580Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7232,8 +7102,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "3. Download the latest driver from the GPU manufacturer’s website (e.g., NVIDIA, AMD, Intel) and install it."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/windows/resolve-0x8007000e-error-when-installing-drivers-5b2d3a1c-9f4e-4e2b-8c3f-1a2b3c4d5e6f",
-      "https://learn.microsoft.com/windows-hardware/drivers/display/display-driver-installation-failures"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7252,11 +7122,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-19T19:59:29.970Z",
-    "updatedAt": "2026-11-19T19:59:29.970Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-19T19:59:29.970Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8024402f-mwp3rfp5",
@@ -7280,8 +7151,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "4. Restart the PC and test the internet connection again."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/0x8024402f-network-connection-issue-8f0e1d4a-2c3b-4f1d-9b6a-6e2d4c3a1b2c",
-      "https://learn.microsoft.com/en-us/windows-server/networking/diagnostics/network-connection-problems"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7301,11 +7172,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-20T14:56:58.168Z",
-    "updatedAt": "2026-11-20T14:56:58.168Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-20T14:56:58.168Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8024402e-mwqmysvd",
@@ -7327,8 +7199,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "After reboot, run Windows Update again to verify the error has been resolved."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-codes",
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x8024402e-5c4e2b4d-1f2d-4d4b-9e1f-1f0e8b5d5e3a"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7348,11 +7220,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-21T16:42:20.712Z",
-    "updatedAt": "2026-11-21T16:42:20.712Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-21T16:42:20.712Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8024402d-mwqmysvd",
@@ -7374,8 +7247,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "After reboot, attempt Windows Update again to see if the timeout issue is resolved."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-codes",
-      "https://support.microsoft.com/en-us/topic/windows-update-error-0x8024402d-2f7a1e3b-8c1d-4e2b-9f3a-4b6d9c1e0a7b"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7395,11 +7268,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-21T16:42:20.712Z",
-    "updatedAt": "2026-11-21T16:42:20.712Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-21T16:42:20.712Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000d-mwr0eafl",
@@ -7421,8 +7295,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Once the update completes successfully, restart the Defender service."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/command-line-operations",
-      "https://support.microsoft.com/en-us/windows/windows-defender-0x8007000d-error-3a1b2c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
+      "https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7441,11 +7315,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-21T22:58:18.320Z",
-    "updatedAt": "2026-11-21T22:58:18.320Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-21T22:58:18.320Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070032-mwtr9xyz",
@@ -7467,8 +7342,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "3. Reboot the computer and attempt to connect to the internet."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/reset-winsock-and-tcp-ip-stack-0x80070032-6e5b1c3e-7d2a-4f1c-8f6a-9c1b4d2a3f4e",
-      "https://learn.microsoft.com/en-us/windows-server/networking/diagnostics/netsh-winsock-reset"
+      "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2",
+      "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7488,11 +7363,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-23T21:06:17.530Z",
-    "updatedAt": "2026-11-23T21:06:17.530Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-23T21:06:17.530Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8024403e-mwtr9xyz",
@@ -7514,8 +7390,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "3. Reconnect to VPN or Wi‑Fi and verify normal operation."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-0x8024403e-4d2f9a1b-3c7e-4f8d-9a1e-2b3c4d5e6f7g",
-      "https://learn.microsoft.com/en-us/windows-server/networking/diagnostics/dhcp-client-restart"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
+      "https://learn.microsoft.com/en-us/windows/win32/winsock/windows-sockets-error-codes-2"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7535,11 +7411,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-23T21:06:17.530Z",
-    "updatedAt": "2026-11-23T21:06:17.530Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-23T21:06:17.530Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000a-mwuhr1x8",
@@ -7561,8 +7438,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot the system and verify the device in Sound settings."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/driver-signing-issues-0x8007000a-6a6b8e4c-5d5e-4f2a-9d4c-1c9e0f2b4d3e",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/pnputil"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7581,11 +7458,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-24T09:27:25.819Z",
-    "updatedAt": "2026-11-24T09:27:25.819Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-24T09:27:25.819Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000c-mwuhr1x8",
@@ -7607,8 +7485,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot the system and perform a sound test."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/windows-audio-service-failed-to-start-0x8007000c-4f2e1a3d-9b8c-4c3a-8f1d-2e5b7c6d9a0b",
-      "https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-startservice"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7627,11 +7504,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-24T09:27:25.819Z",
-    "updatedAt": "2026-11-24T09:27:25.819Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-24T09:27:25.819Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000f-mwvu0wgq",
@@ -7653,8 +7531,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot the PC and verify the output device appears in Sound settings"
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/stop-audio-from-working-after-a-windows-update-0x8007000f-5c8d6e4b-3e2b-4f3b-9b2d-1a5e2b8c9f4a",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/disable-audio-device"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7674,11 +7552,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-25T07:58:46.874Z",
-    "updatedAt": "2026-11-25T07:58:46.874Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-25T07:58:46.874Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800106ba-mx02y4q5",
@@ -7726,7 +7605,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-28T07:19:24.801Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7774,7 +7654,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-28T07:19:24.801Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7798,8 +7679,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Test another capture app. If only one app is affected, change its capture format or codec settings, or repair the app."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/medfound/mf-e-constants",
-      "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-"
+      "https://learn.microsoft.com/en-us/windows/win32/medfound/audio-video-playback",
+      "https://learn.microsoft.com/en-us/windows/win32/medfound/about-the-media-foundation-sdk"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7819,11 +7700,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-28T17:27:10.655Z",
-    "updatedAt": "2026-11-28T17:27:10.655Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-28T17:27:10.655Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc0210000-mx11oty6",
@@ -7847,8 +7729,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Update the app and browser, then retry playback. If the problem persists, run DISM /Online /Cleanup-Image /RestoreHealth in an elevated terminal, followed by sfc /scannow."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/medfound/output-protection-management",
-      "https://support.microsoft.com/en-us/windows/hdr-settings-in-windows"
+      "https://learn.microsoft.com/en-us/windows/win32/medfound/audio-video-playback",
+      "https://learn.microsoft.com/en-us/windows/win32/medfound/about-the-media-foundation-sdk"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -7866,11 +7748,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-28T23:31:56.197Z",
-    "updatedAt": "2026-11-28T23:31:56.197Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-28T23:31:56.197Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x88890008-mx1heokz",
@@ -7894,7 +7777,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Install the audio driver supplied for the exact device by its manufacturer, or roll back the driver in Device Manager if the issue began immediately after an update."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/ne-audioclient-audio_client_errors",
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -7914,11 +7796,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-29T06:51:59.026Z",
-    "updatedAt": "2026-11-29T06:51:59.026Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-29T06:51:59.026Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f050-mx2540aa-1",
@@ -7966,7 +7849,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-29T17:55:33.121Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f06c-mx2ixtqm-1",
@@ -8014,7 +7898,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-30T00:22:35.450Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8062,7 +7947,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-11-30T13:51:04.204Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc000009a--status-insufficient-resources--mx4a4ac6-1",
@@ -8110,7 +7996,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-01T05:51:05.155Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000c2--bad-pool-caller--mx5ixx3k-1",
@@ -8158,7 +8045,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-02T02:45:53.263Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8205,7 +8093,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-02T02:45:53.263Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8024001e-mx5iy68u-3",
@@ -8227,8 +8116,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the Windows Update service."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/windows-update-troubleshooter-c470661a-0eba-4c84-9d6e-5f2e4f7dd0ac",
-      "https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-search"
+      "https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-search",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -8248,11 +8137,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-02T02:45:53.263Z",
-    "updatedAt": "2026-12-02T02:45:53.263Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007045d-mx6xrva7-1",
@@ -8277,7 +8167,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk",
-      "https://support.microsoft.com/en-us/windows/open-disk-management-a33a5b0b-6c7d-4d13-9e26-5a9e3f9b3c3f"
+      "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -8296,11 +8186,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-03T02:28:09.496Z",
-    "updatedAt": "2026-12-03T02:28:09.496Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x0000007e--system-thread-exception-not-handled--mx6xt7p0-2",
@@ -8349,7 +8240,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-03T02:28:09.496Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8373,7 +8265,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Install Windows updates and restart, then test the application again. If the issue persists, note any repeatedly reported faulting module in Event Viewer and provide it to the application or graphics-driver support team."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--400-499-",
       "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -8393,11 +8284,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-03T02:28:09.496Z",
-    "updatedAt": "2026-12-03T02:28:09.496Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "파일 시스템/저장소",
@@ -8420,7 +8312,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Have the server administrator check the SMB connection and storage response latency."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-smb",
       "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/troubleshooting-smb"
     ],
     "isLatest": true,
@@ -8433,7 +8324,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796289271300-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "파일 시스템/저장소",
@@ -8456,8 +8349,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the device keeps disconnecting or makes unusual noises, stop using it and consult the manufacturer’s diagnostics or a data-recovery service."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy",
-      "https://support.microsoft.com/en-us/windows/safely-remove-hardware-in-windows-10-11-"
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -8469,7 +8361,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796289271300-1",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -8505,7 +8399,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796289315440-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "스토어/앱",
@@ -8530,8 +8425,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "After installation completes, try installing the desired app again from Microsoft Store."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/windows-10-release-information#2024-03-01",
-      "https://support.microsoft.com/en-us/topic/microsoft-store-app-install-failed-0x80073c00-2f3d5e1b-4e2a-9b4f-8c3e-5d9a1b2c3d4e"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -8542,7 +8436,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796289318828-0",
     "createdAt": "2026-12-03T18:08:29.381+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "스토어/앱",
@@ -8567,8 +8463,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "After freeing space, try installing the app again from Microsoft Store."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/windows-10-release-information#2024-05-15",
-      "https://support.microsoft.com/en-us/topic/microsoft-store-app-install-failed-0x80073c01-1a2b3c4d-5e6f-7g8h-9i0j-1234567890ab"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -8579,7 +8475,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796289318828-1",
     "createdAt": "2026-12-03T18:08:29.381+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "성능/프리징",
@@ -8615,7 +8513,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796545786173-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "성능/프리징",
@@ -8638,8 +8537,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Test search after indexing and run the Windows Search troubleshooter if the issue continues."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-problems-in-windows-search-9426eef8-3e53-4d68-8e0b-8a3d4a1b3e17",
-      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/fix-problems-in-windows-search"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -8651,7 +8550,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796545786173-1",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -8676,7 +8577,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the problem continues, retain the crash dump and System event log and contact the PC manufacturer's support."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xca--pdc-watchdog-timeout",
       "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
     ],
     "isLatest": true,
@@ -8689,7 +8589,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796545859835-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8889000a-mxaq2p03-1",
@@ -8713,7 +8615,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Increase the audio application's buffer size or latency setting for a test. On a laptop, compare playback using the Balanced or Best performance power mode."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/ne-audioclient-audiosessionstate",
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -8734,11 +8635,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-05T18:04:30.861Z",
-    "updatedAt": "2026-12-05T18:04:30.861Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-05T18:04:30.861Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007007e-mxb358k5-1",
@@ -8762,8 +8664,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run the script's DISM and SFC checks in an elevated terminal, then restart the PC."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-bluetooth-problems-in-windows-723e092f-03fa-858b-5c80-131ec3fba75c",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/system-error-codes--0-499-"
+      "https://support.microsoft.com/en-us/windows/fix-bluetooth-problems-in-windows-723e092f-03fa-858b-5c80-131ec3fba75c"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -8783,11 +8684,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-06T00:10:25.747Z",
-    "updatedAt": "2026-12-06T00:10:25.747Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070055-mxb35nh4-2",
@@ -8832,7 +8734,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-06T00:10:25.747Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80042306-mxb3775e-3",
@@ -8858,7 +8761,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Do not run commands that delete shadow copies or shadow storage. If further help is needed, provide the relevant events and backup-product details to Microsoft or the product vendor."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot-vss",
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-providers"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -8878,11 +8780,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-06T00:10:25.747Z",
-    "updatedAt": "2026-12-06T00:10:25.747Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007001f-0x20006-mxbj8pj5-1",
@@ -8906,7 +8809,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart and retry the update. If it still fails, inspect setuperr.log and setupact.log under C:\\Windows\\Panther for the failing device or driver."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-error-0x8007001f-0x20006"
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/resolution-procedures",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -8925,11 +8829,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-06T07:41:03.202Z",
-    "updatedAt": "2026-12-06T07:41:03.202Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070017-mxbjaogl-2",
@@ -8978,7 +8883,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-06T07:41:03.202Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
@@ -9004,7 +8910,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the error continues across multiple Direct3D apps, save the app logs and script diagnostics and contact the GPU or PC manufacturer's support."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/direct3d9/dxgi-error"
+      "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-error",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/timeout-detection-and-recovery"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9024,11 +8931,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-06T07:41:03.202Z",
-    "updatedAt": "2026-12-06T07:41:03.202Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc00d36fa-mxf1kn8z-1",
@@ -9053,7 +8961,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8",
-      "https://support.microsoft.com/en-us/windows/fix-apps-that-aren-t-working-in-windows-10-7b6d8d1e-2d4a-3c7a-8f3b-2d8f2e2d4f4a"
+      "https://learn.microsoft.com/en-us/windows/win32/medfound/audio-video-playback"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9072,11 +8980,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-08T18:37:27.014Z",
-    "updatedAt": "2026-12-08T18:37:27.014Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-08T18:37:27.014Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2",
@@ -9100,8 +9009,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If only one app remains affected, use its Repair option in Settings > Apps or reinstall it with the vendor's official installer."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
-      "https://support.microsoft.com/en-us/windows/using-system-file-checker-in-windows-9a0d5b5f-9d7e-4f7c-9a2c-1f1a3f7b4f5c"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9120,11 +9028,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-08T18:37:27.014Z",
-    "updatedAt": "2026-12-08T18:37:27.014Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-08T18:37:27.014Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070020-mxe76gtm-1",
@@ -9171,7 +9080,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-08T04:26:40.108Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
@@ -9219,7 +9129,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-08T04:26:40.108Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
@@ -9268,7 +9179,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-08T04:26:40.108Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
@@ -9316,7 +9228,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-07T13:37:52.251Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8889000b-mxdblk58-2",
@@ -9342,8 +9255,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, compare the PowerShell diagnostic results with the audio endpoint service status and device instances."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/windows/win32/coreaudio/audclnt-e-buffer-operation-pending",
-      "https://support.microsoft.com/windows/fix-sound-problems-in-windows-787ca01f-4f3b-4b8d-9d3e-"
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-getbuffer"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9363,11 +9275,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-07T13:37:52.251Z",
-    "updatedAt": "2026-12-07T13:37:52.251Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8889000d-mxdblk59-3",
@@ -9393,8 +9306,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue continues, switch to shared mode to confirm normal playback and isolate the exclusive-mode conflict."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/windows/win32/coreaudio/audclnt-e-exclusive-mode-not-allowed",
-      "https://support.microsoft.com/windows/fix-sound-problems-in-windows-787ca01f-4f3b-4b8d-9d3e-"
+      "https://learn.microsoft.com/en-us/windows/win32/api/audiosessiontypes/ne-audiosessiontypes-audclnt_sharemode"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9414,11 +9326,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-07T13:37:52.251Z",
-    "updatedAt": "2026-12-07T13:37:52.251Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "파일 시스템/저장소",
@@ -9442,7 +9355,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk",
-      "https://support.microsoft.com/en-us/windows/manage-drive-space-with-storage-sense-654f6ada-7bfc-45e5-966b-e24dedf1d15b"
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cleanmgr"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -9454,7 +9367,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796636539582-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:35:14.542Z",
+    "updatedAt": "2026-12-13T08:35:14.542Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9491,7 +9406,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796635008862-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9528,7 +9444,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796635009162-1",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9553,7 +9470,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, clean the driver installation and reinstall it."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x10e--video-memory-management-internal"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x10e---video-memory-management-internal"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -9565,7 +9482,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796635009162-2",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-driver-power-state-failure--0x0000009f--mxcixzgj-1",
@@ -9589,8 +9508,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run powercfg /requests in an elevated terminal to inspect sleep blockers. If the crash persists, save the results and the crash dump for the PC manufacturer's support team."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/power-management"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9609,11 +9527,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-07T00:18:57.140Z",
-    "updatedAt": "2026-12-07T00:18:57.140Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8889000f-mxcj1xje-2",
@@ -9637,7 +9556,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the app has its own device or sample-rate setting, match it to the Windows default format. If the issue persists, check for an audio driver update from the PC manufacturer."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/audclnt-constexpr"
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-isformatsupported"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9656,11 +9575,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-07T00:18:57.140Z",
-    "updatedAt": "2026-12-07T00:18:57.140Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f034-mxcj3rxj-3",
@@ -9708,7 +9628,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-07T00:18:57.140Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070006-mxc5bp14-1",
@@ -9757,7 +9678,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-06T17:56:33.331Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9780,8 +9702,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If it still fails, check the device manufacturer's official support page for a driver for your Windows version; do not force-install an unknown driver package."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
-      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -9793,7 +9714,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796632920407-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9816,8 +9739,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the failure persists, run DISM /Online /Cleanup-Image /RestoreHealth followed by sfc /scannow in an elevated terminal, then retry."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
-      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -9829,7 +9751,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796632920409-1",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "성능/프리징",
@@ -9865,7 +9789,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796634612847-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
@@ -9913,7 +9838,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-09T05:51:23.424Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070015-mxfpotsu-2",
@@ -9939,8 +9865,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue repeats after sleep or hibernation, check the disk S.M.A.R.T. status and the manufacturer's diagnostic tool."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/windows-server/storage/disk-management/overview-of-disk-management",
-      "https://support.microsoft.com/windows/fix-usb-device-not-recognized-error-in-windows-9c2b5d3e-0b5e-4f3a-9b2c-1d2e3f4a5b6c"
+      "https://learn.microsoft.com/windows-server/storage/disk-management/overview-of-disk-management"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -9960,11 +9885,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-09T05:51:23.424Z",
-    "updatedAt": "2026-12-09T05:51:23.424Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8889000c-mxfppmz4-3",
@@ -9990,8 +9916,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run sfc /scannow, then DISM /Online /Cleanup-Image /RestoreHealth from an elevated PowerShell prompt to check system files."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/audclnt-e-thread-not-registered",
-      "https://support.microsoft.com/en-us/windows/fix-sound-problems-in-windows-11-0b9c0b3e-9f3a-4b2e-9f0a-2f3d4e5f6a7b"
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -10011,11 +9936,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-09T05:51:23.424Z",
-    "updatedAt": "2026-12-09T05:51:23.424Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "보안/백신",
@@ -10051,7 +9977,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796807502500-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "오디오/사운드",
@@ -10087,7 +10014,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796807557815-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "시스템/블루스크린",
@@ -10125,7 +10053,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796807611230-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f015-mxgmi1o9-1",
@@ -10173,7 +10102,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-09T21:11:07.324Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10196,7 +10126,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the error persists, use Microsoft's guidance to identify the process holding the file, and close its task or update the application only when appropriate."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-error-0x80070020",
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
     ],
     "isLatest": true,
@@ -10209,7 +10138,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796892504474-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007274c-mxikuxiy-2",
@@ -10257,7 +10188,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-11T05:55:58.335Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "보안/백신",
@@ -10292,7 +10224,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1796895863417-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070057--e-invalidarg--mxhdq3ph-1",
@@ -10339,7 +10272,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-10T09:44:06.716Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80240016--wu-e-install-not-allowed--mxhdt2pv-2",
@@ -10387,7 +10321,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-10T09:44:06.716Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "kb-store-0x803f8001",
@@ -10429,7 +10364,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-11-19T18:45:19.373+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800706ba-mvuh9k8w",
@@ -10453,8 +10388,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart your PC after applying changes and verify if audio output is restored."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/certificates-and-public-key-infrastructure-pki/error-0x800706ba-certificate-enrollment",
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1700-3999-"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -10473,15 +10408,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-30T04:34:07.424Z",
-    "updatedAt": "2026-10-30T04:34:07.424Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-10-30T04:34:07.424Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
-    ],
-    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800706ba-mw8s8p1d",
@@ -10507,8 +10439,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot your computer and confirm that audio playback is restored."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302370e-854e-4e22-a73a-79f019407640",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/rpc-errors-troubleshooting"
+      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-7302370e-854e-4e22-a73a-79f019407640"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -10528,11 +10459,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-09T04:50:09.216Z",
-    "updatedAt": "2026-11-09T04:50:09.216Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-11-09T04:50:09.216Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -10568,7 +10500,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796979070220-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10604,7 +10536,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797063826875-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
@@ -10652,7 +10584,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "네트워크",
@@ -10689,7 +10621,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-11T18:18:23.091+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-12T17:36:00.000+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004e003-mxkjajub-1",
@@ -10713,8 +10645,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the error persists, contact Microsoft Support or the seller with proof of purchase and the error code."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/troubleshoot-activation-error-codes",
-      "https://support.microsoft.com/en-us/windows/using-the-activation-troubleshooter"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes",
+      "https://learn.microsoft.com/en-us/windows-server/get-started/activation-slmgr-vbs-options"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -10733,11 +10665,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-12T14:52:24.646Z",
-    "updatedAt": "2026-12-12T14:52:24.646Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-12T14:52:24.646Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f009-mxkjajuc-2",
@@ -10761,8 +10694,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run the Activation troubleshooter. If unresolved, contact Microsoft Support with proof of purchase and diagnostic results."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/troubleshoot-activation-error-codes",
-      "https://support.microsoft.com/en-us/windows/using-the-activation-troubleshooter"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes",
+      "https://learn.microsoft.com/en-us/windows-server/get-started/activation-slmgr-vbs-options"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -10781,11 +10714,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-12T14:52:24.646Z",
-    "updatedAt": "2026-12-12T14:52:24.646Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-12T14:52:24.646Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80071771-mxkjc2pv-3",
@@ -10809,8 +10743,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "After importing the key, try opening the file again. Do not delete or overwrite the encrypted original until recovery is confirmed."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/efs-file-encryption-recovery",
-      "https://learn.microsoft.com/en-us/windows/win32/fileio/encrypting-and-decrypting-files"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--6000-8199-",
+      "https://learn.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -10829,11 +10763,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-12T14:52:24.646Z",
-    "updatedAt": "2026-12-12T14:52:24.646Z",
+    "updatedAt": "2026-12-13T08:34:22.658Z",
     "verifiedAt": "2026-12-12T14:52:24.646Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -10856,7 +10791,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the update fails again, inspect setuperr.log in C:\\$WINDOWS.~BT\\Sources\\Panther or the Rollback folder to identify the failing driver, then follow the device manufacturer's support guidance."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-error-0xc1900101",
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/resolution-procedures",
       "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177eb136c"
     ],
     "isLatest": true,
@@ -10869,7 +10804,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1797065192646-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "스토어/앱",
@@ -10904,7 +10841,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1797065240346-0",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "성능/프리징",
@@ -10936,7 +10874,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:30:27.580+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-13T17:30:27.580+09:00",
     "verificationStatus": "verified",

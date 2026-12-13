@@ -27,11 +27,15 @@ import {
   type ProviderId
 } from '../lib/ai-resilience-router';
 import {
+  discoverOfficialMicrosoftReplacement,
+  hasMalformedSupportMicrosoftUrl,
   isGenericMicrosoftLandingUrl,
   isInvalidOrRefusalIssue,
+  isOfficialMicrosoftDomain,
   isOffTopicMicrosoftUrl,
   readLinkAutoRepairConfig,
   runAutonomousLinkRepairCycle,
+  verifyUrlWithStatus,
   writeLinkAutoRepairConfig,
   writeLinkRepairProposals
 } from '../lib/link-repair-engine';
@@ -49,6 +53,9 @@ interface KnownIssue {
   manualSteps: string[];
   manualSteps_en?: string[];
   sourceUrls: string[];
+  brokenLinks?: string[];
+  hasBrokenLinks?: boolean;
+  lastLinkCheckAt?: string;
   source?: string;
   windowsVersions?: string[];
   searchKeywords?: string[];
@@ -633,10 +640,46 @@ JSON Schema:
       const resolvedSteps = asCleanStringArray((raw as any).manualSteps || (raw as any).steps || (raw as any).resolutionSteps);
       const resolvedStepsEn = asCleanStringArray((raw as any).manualSteps_en);
       const rawUrls = filterSafeHttpUrls((raw as any).sourceUrls).filter(
-        (u) => !isOffTopicMicrosoftUrl(u, { code, title, title_en: resolvedTitleEn, category: resolvedCategory })
+        (u) =>
+          isOfficialMicrosoftDomain(u) &&
+          !hasMalformedSupportMicrosoftUrl(u) &&
+          !isGenericMicrosoftLandingUrl(u) &&
+          !isOffTopicMicrosoftUrl(u, { code, title, title_en: resolvedTitleEn, category: resolvedCategory })
       );
-      const specificUrls = rawUrls.filter((u) => !isGenericMicrosoftLandingUrl(u));
-      const resolvedUrls = specificUrls.length > 0 ? specificUrls : rawUrls;
+      const verifiedUrls: string[] = [];
+      for (const candU of rawUrls.slice(0, 3)) {
+        try {
+          const chk = await verifyUrlWithStatus(candU, { strict2xx: true, allowSupportWafSoftPass: false });
+          const finalU = (chk.finalUrl || candU).trim();
+          if (
+            chk.reachable &&
+            chk.status !== null &&
+            chk.status >= 200 &&
+            chk.status < 300 &&
+            isOfficialMicrosoftDomain(finalU) &&
+            !hasMalformedSupportMicrosoftUrl(finalU) &&
+            !isGenericMicrosoftLandingUrl(finalU) &&
+            !isOffTopicMicrosoftUrl(finalU, { code, title, title_en: resolvedTitleEn, category: resolvedCategory }) &&
+            !verifiedUrls.includes(finalU)
+          ) {
+            verifiedUrls.push(finalU);
+          }
+        } catch {}
+      }
+      if (verifiedUrls.length === 0) {
+        try {
+          const grounded = await discoverOfficialMicrosoftReplacement({
+            issue: { code: cleanCode, title, title_en: resolvedTitleEn, category: resolvedCategory, symptoms: resolvedSymptoms },
+            brokenUrl: rawUrls[0] || 'https://learn.microsoft.com/en-us/troubleshoot/',
+            geminiApiKey: hasGeminiKey ? apiKey : undefined,
+            registry
+          });
+          if (grounded?.url) {
+            verifiedUrls.push(grounded.url);
+          }
+        } catch {}
+      }
+      const resolvedUrls = verifiedUrls;
       const resolvedVersions = asCleanStringArray((raw as any).windowsVersions);
       const resolvedKeywords = asCleanStringArray((raw as any).searchKeywords);
 
@@ -659,9 +702,10 @@ JSON Schema:
           'Run Windows Settings > Troubleshooters.',
           'Run sfc /scannow in Administrator Command Prompt.'
         ],
-        sourceUrls: resolvedUrls.length > 0 ? resolvedUrls : [
-          'https://support.microsoft.com/windows'
-        ],
+        sourceUrls: resolvedUrls,
+        brokenLinks: [],
+        hasBrokenLinks: false,
+        ...(resolvedUrls.length > 0 ? { lastLinkCheckAt: nowIso } : {}),
         source: 'GitHub Actions Autonomous Collector',
         windowsVersions: resolvedVersions.length > 0 ? resolvedVersions : targetWindowsVersions,
         searchKeywords: resolvedKeywords.length > 0 ? resolvedKeywords : [cleanCode, attemptCategory, 'Windows Fix'],

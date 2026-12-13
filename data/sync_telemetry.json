@@ -1,7 +1,39 @@
 {
-  "totalSyncSuccesses": 6,
+  "totalSyncSuccesses": 10,
   "totalSyncFailures": 1,
   "syncRunRecords": [
+    {
+      "id": "run-1797150675458",
+      "timestamp": "2026-12-13T17:31:15.458+09:00",
+      "durationMs": 82491,
+      "syncedItemsCount": 1,
+      "success": true,
+      "keySourceUsed": "Pollinations (openai-fast) [Keyless]"
+    },
+    {
+      "id": "gh-pull-1797150592716",
+      "timestamp": "2026-12-13T17:29:52.716+09:00",
+      "durationMs": 777,
+      "syncedItemsCount": 1,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "gh-pull-1797150551846",
+      "timestamp": "2026-12-13T17:29:11.846+09:00",
+      "durationMs": 903,
+      "syncedItemsCount": 2,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "gh-pull-1797150523104",
+      "timestamp": "2026-12-13T17:28:43.104+09:00",
+      "durationMs": 1162,
+      "syncedItemsCount": 47,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
     {
       "id": "gh-pull-1796979476014",
       "timestamp": "2026-12-11T17:57:56.014+09:00",
@@ -63,14 +95,14 @@
   "apiKeyUsageStats": {
     "GITHUB_ACTIONS": {
       "keyName": "GITHUB_ACTIONS",
-      "successCount": 6,
+      "successCount": 9,
       "failureCount": 0,
       "throttledCount": 0
     },
     "CUSTOM_API_KEY": {
       "keyName": "CUSTOM_API_KEY",
       "successCount": 0,
-      "failureCount": 6,
+      "failureCount": 7,
       "throttledCount": 0
     },
     "GEMINI_API_KEY": {
@@ -81,10 +113,10 @@
     },
     "KEYLESS_NO_AUTH": {
       "keyName": "KEYLESS_NO_AUTH",
-      "successCount": 1,
+      "successCount": 2,
       "failureCount": 0,
       "throttledCount": 0
     }
   },
-  "updatedAt": "2026-12-11T17:57:56.016+09:00"
+  "updatedAt": "2026-12-13T17:31:15.458+09:00"
 }

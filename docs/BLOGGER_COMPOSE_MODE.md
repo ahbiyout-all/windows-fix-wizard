@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.11)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.13)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.11)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.13)
 
 ---
 
@@ -28,7 +28,9 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.123.11 최신 버전 주요 업데이트 안내
+### 🚀 이번 v3.123.13 최신 버전 주요 업데이트 안내
+- **24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 & WAF/429 오탐 해소 · 231건 전수 링크 교정 (v3.123.13)**: `hasMalformedSupportMicrosoftUrl`로 AI 변형 GUID를 차단하되 HTTP 200 MS Support Taxonomy 2b 경로를 정확히 허용하고, Azure Front Door WAF `403`(`x-azure-ref`)과 실제 `404` 분리·2건/250ms 페이싱·수집기/서버 Strict HTTP `2xx` 그라운딩·원격 병합 보호 가드(`localVerifiedCleanAfterRemote`) 및 231건 지식베이스 링크 전수 교정을 완료했습니다.
+- **24h 관리자 기록 전수 감사 · Vault 상태 보호 & 워치독·링크 제안 정화 (v3.123.12)**: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 병합 중복 제거(`sanitizeAndDeduplicateLinkProposals`)·Store/개발자 경로 오매칭 차단 및 MS Learn 포럼 하향·4건 교정을 완료했습니다.
 - **자아성찰 심층 감사 · 오매칭 Microsoft URL 차단 & `brokenLinks`·시드 스크립트 정합화 (v3.123.11)**: `isOffTopicMicrosoftUrl` 및 Learn 검색 관련도 임계치 강화로 비-Windows 제품·주제 불일치 URL 유입을 차단하고, 잔여 `brokenLinks` 오경보 제거·오매칭 4건 교정·시드 이슈 7건 마법사/로컬 진단 PowerShell 스크립트 생성 폴백을 통일했습니다.
 - **AI 거절 스텁 차단 · 일반 포털 오치환 방지 · Git Trees 원자 커밋 (v3.123.7 ~ v3.123.10)**: `isInvalidOrRefusalIssue`로 AI 제외 목록 오독 스텁 유입을 차단하고, 제네릭 `/windows/resources/` 오치환 방지·Microsoft Learn 공식 API 그라운딩·원격 링크 이력/제안 병합·워치독 키 쿨다운 재필터링·Git Trees API 단일 원자 커밋·실측 일일 쿼터 동기화를 구축했습니다.
 - **진단 마법사 1:1 집계 · GitOps 합집합 푸시 & 관리자 콘솔 보안 (v3.123.3 ~ v3.123.6)**: 수집기 JSON 래퍼 언래핑·GitHub 원격 합집합 병합·진단 마법사 6대 영역 1:1 상호 배타 분류·미인증 콘솔 401 게이트·경고 메일 테스트 발송 복원·`adminAuth` 공용 유틸을 적용했습니다.
@@ -42,7 +44,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.11 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.13 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -87,8 +89,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.11 (Official Stable Release)** |
-| **최신 업데이트 일자** | 2026년 12월 11일 (KST) |
+| **소프트웨어 버전** | **v3.123.13 (Official Stable Release)** |
+| **최신 업데이트 일자** | 2026년 12월 13일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
@@ -117,8 +119,10 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.11`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.13`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.123.13 (2026-12-13)**: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(`hasMalformedSupportMicrosoftUrl`), Azure WAF `403`·Akamai `429` 오탐 해소(`2`건/`250ms` 페이싱), 수집기/서버 Strict `2xx` 그라운딩 및 원격 병합 최신 검증 상태 보호·`originalUrl` 쿨다운 해제, 231건 KB 링크 전수 교정 및 `v3.123.13` 동기화
+- **v3.123.12 (2026-12-12)**: 24h 관리자 기록 전수 감사 — `applyRestoredSystemConfig` 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(`83건 → 36건`), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정
 - **v3.123.11 (2026-12-11)**: 자아성찰 심층 감사 — `isOffTopicMicrosoftUrl` 비-Windows·주제 오매칭 URL 차단 및 Learn 검색 관련도 임계치 강화, `brokenLinks` 잔여 오경보 전 구간 정합화·오매칭/404 4건 교정·제네릭 제안 정화, 시드 이슈 7건 마법사/로컬 진단 PowerShell 스크립트 폴백 통일 및 전 문서 `v3.123.11` 동기화
 - **v3.123.10 (2026-12-11)**: AI 제외 목록 오독 더미 스텁(`isInvalidOrRefusalIssue`) 차단, 제네릭 `/windows/resources/` 오치환 방지 및 다국어 랭킹 강화, `runMaintenance` 점검 수 보정 및 무키 탐색 무효키 경합·텔레메트리 보존 수정
 - **v3.123.9 (2026-12-10)**: GitHub 자동 통합 시 원격 링크 점검 이력 및 `link_repair_proposals.json` 병합, 워치독 매 패스 키 쿨다운 재필터링, AI 활성 모델(`effectivePrimaryProvider`/`Model`) 표시 복원 및 OVH 429 6시간 상한 표기·부팅 스케줄러 지연 분산
