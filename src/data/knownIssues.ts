@@ -1630,7 +1630,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1753,7 +1753,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, download and run the standalone Security Intelligence update installer directly from Microsoft Security Intelligence Portal (microsoft.com/en-us/wdsi/definitions)."
     ],
     "sourceUrls": [
-      "https://www.microsoft.com/en-us/wdsi/definitions"
+      "https://www.microsoft.com/en-us/wdsi/defenderupdates"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -1777,7 +1777,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
   },
   {
     "id": "gh-0x80070643-mvqm68dt",
@@ -2021,12 +2021,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-27T21:51:43.740Z",
-    "updatedAt": "2026-12-12T08:42:57.803+09:00",
+    "updatedAt": "2026-12-13T15:05:12.613+09:00",
     "verifiedAt": "2026-10-27T21:51:43.740Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T08:42:57.803+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0xc004f074-mvr80dj1",
@@ -2070,12 +2070,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-27T21:51:43.740Z",
-    "updatedAt": "2026-12-12T08:42:57.803+09:00",
+    "updatedAt": "2026-12-13T15:05:12.613+09:00",
     "verifiedAt": "2026-10-27T21:51:43.740Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T08:42:57.803+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80073d02-mvrllz42",
@@ -2099,7 +2099,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Go to Settings > Apps > Installed apps, find 'Microsoft Store', click Advanced Options, and perform 'Repair' and 'Reset'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2118,12 +2118,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-28T04:12:26.498Z",
-    "updatedAt": "2026-12-12T08:42:57.803+09:00",
+    "updatedAt": "2026-12-13T15:05:12.613+09:00",
     "verifiedAt": "2026-10-28T04:12:26.498Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T08:42:57.803+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:36:00.000+09:00"
   },
   {
     "id": "gh-0x80073cf9-mvrllz42",
@@ -2173,7 +2173,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T08:45:51.366+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2417,7 +2417,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:18:27.053+09:00"
+    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
   },
   {
     "id": "gh-0x8050800c-mvt1tu6s",
@@ -2443,8 +2443,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the system and rerun a manual scan."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-display-threat-protection-status",
-      "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-12661011-6d3e-402f-a0b7-15697d090382"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2463,15 +2462,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-29T04:34:13.395Z",
-    "updatedAt": "2026-10-29T04:34:13.395Z",
+    "updatedAt": "2026-12-13T17:29:12.213+09:00",
     "verifiedAt": "2026-10-29T04:34:13.395Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-display-threat-protection-status",
-      "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-12661011-6d3e-402f-a0b7-15697d090382"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T17:29:12.213+09:00"
   },
   {
     "id": "gh-0x80070643-mvtijrx4",
@@ -2542,7 +2538,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the PC."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2561,12 +2557,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-29T12:22:17.367Z",
-    "updatedAt": "2026-12-12T17:44:31.045+09:00",
+    "updatedAt": "2026-12-13T17:29:12.213+09:00",
     "verifiedAt": "2026-10-29T12:22:17.367Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-12T17:44:31.045+09:00"
+    "lastLinkCheckAt": "2026-12-13T17:29:12.213+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
@@ -2888,7 +2884,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Go to 'Scan options' in Windows Security, select 'Microsoft Defender Offline scan', and restart to remove threats in a isolated environment."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/defender-xdr/troubleshoot-microsoft-defender-antivirus",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus",
       "https://support.microsoft.com/en-us/windows/help-protect-my-device-with-windows-security-22021022-356d-5e81-04e2-411a044199c0"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -2908,15 +2904,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T04:17:00.520Z",
-    "updatedAt": "2026-10-31T04:17:00.520Z",
+    "updatedAt": "2026-12-13T17:29:12.213+09:00",
     "verifiedAt": "2026-10-31T04:17:00.520Z",
     "verificationStatus": "verified",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/defender-xdr/troubleshoot-microsoft-defender-antivirus",
-      "https://support.microsoft.com/en-us/windows/help-protect-my-device-with-windows-security-22021022-356d-5e81-04e2-411a044199c0"
-    ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-13T17:29:12.213+09:00"
   },
   {
     "id": "gh-0x80073d05-mvwc4jhs",
@@ -2968,7 +2961,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/app-installation-issues"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80073cf6-mvwc4jht",
@@ -3020,7 +3013,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting-appx-package-installation",
       "https://support.microsoft.com/en-us/windows/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3c14-be72-37d6dae777a2"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvwn3lmr",
@@ -3073,7 +3066,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-windows-update-errors",
       "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-10b4104d-6169-2ea0-d5e9-74e41b1840e7"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-error-809-mvwn3lmr",
@@ -3126,7 +3119,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-l2tp-ipsec-server-behind-nat-t",
       "https://support.microsoft.com/en-us/windows/connect-to-a-vpn-in-windows-3d29aeb1-f4b5-4213-0b20-20e3023214b9"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0xc004f213-mvww0sue",
@@ -3178,7 +3171,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0xc004c008-mvww0sue",
@@ -3232,7 +3225,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09096754-015a-4674-0c19-ea6284272f2e",
       "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/slmgrvbs-options"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x00000139-mvxc9125",
@@ -3285,7 +3278,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139-kernel-security-check-failure",
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x000000e6-mvxc9125",
@@ -3335,9 +3328,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xe6--driver-verifier-dma-violation",
       "https://support.microsoft.com/windows/troubleshoot-blue-screen-errors-5c62b728-795f-40d9-b570-5b86bd811d38"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x800704cf-mvxtobzs",
@@ -3392,7 +3386,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/welcome-networking"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80072ee7-mvxtobzs",
@@ -3447,7 +3441,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/fix-network-connection-issues-in-windows-15642510-b536-4d92-086b-2e44a46b3ef6",
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/dns-client-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-code-43-mvycy9iz",
@@ -3499,7 +3493,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-4718100b-0361-4601-576f-3c6c97ee2e92"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x0000003b-mvycy9iz",
@@ -3551,7 +3545,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c622672-00b6-3922-11a8-23372072fb08"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0xc004c003-mvyrrrow",
@@ -3603,7 +3597,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
       "https://learn.microsoft.com/troubleshoot/windows-client/deployment/activation-error-0xc004c003"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-11T17:50:39.821+09:00"
   },
   {
     "id": "gh-0x803fa067-mvyrrrow",
@@ -3655,7 +3649,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09cd354a-60cf-4a29-b3ab-d881e15f550f",
       "https://learn.microsoft.com/windows/deployment/upgrade/windows-10-edition-upgrade"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzdns80",
@@ -3709,7 +3703,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/windows-update-error-0x800f0922-927978e8-6e86-4e5a-9351-40ff8d12ef24",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-errors-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-11T17:50:50.221+09:00"
   },
   {
     "id": "gh-0x800f081f-mvzdns80",
@@ -3762,7 +3756,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-11T17:50:51.919+09:00"
   },
   {
     "id": "gh-0x80070643-mvzyhifp",
@@ -3812,9 +3806,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-671752b5-e630-4e58-9411-7393437e6d01"
+      "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-671752b5-e630-4e58-9411-7393437e6d01",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzyhifp",
@@ -3864,9 +3859,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/february-13-2024-kb5034765-os-builds-22621-3155-and-22631-3155-70362f6d-ef72-46c9-b7b2-10e39c4d2dd6"
+      "https://support.microsoft.com/en-us/topic/february-13-2024-kb5034765-os-builds-22621-3155-and-22631-3155-70362f6d-ef72-46c9-b7b2-10e39c4d2dd6",
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80073d02-mw0qmi1q",
@@ -3919,7 +3915,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/account-billing/fixes-or-workarounds-for-recent-issues-in-the-microsoft-store-12a84e62-c0cb-4654-be7d-304b087aed09",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-package-deployment-troubleshooting"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80073cf9-mw0qmi1q",
@@ -3969,9 +3965,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6"
+      "https://support.microsoft.com/en-us/windows/microsoft-store-doesn-t-open-1b20464d-572-47e2-45e0-1d46d22384a6",
+      "https://learn.microsoft.com/en-us/windows/application-management/apps-in-windows-10"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mw1af634",
@@ -4021,9 +4018,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": true,
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error",
       "https://support.microsoft.com/en-us/symptom/how-to-fix-whea-uncorrectable-error-0x00000124"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x00000050--page-fault-in-nonpaged-area--mw1af634",
@@ -4075,7 +4073,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-4b55700f-4681-54a9-8477-718b34e4d138"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80073d02-mw1nd94q",
@@ -4126,7 +4124,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-app-deployment-issues"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80244017-mw1nd94q",
@@ -4177,7 +4175,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/ko-kr/windows/microsoft-store%EC%97%90-%EC%84%B8%EC%9A%B4-%EC%97%B0%EA%B2%B0-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0xc004c003-mw26cauc",
@@ -4229,7 +4227,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9",
       "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-activation-error-codes"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0xc004f074-mw26cauc",
@@ -4281,7 +4279,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://support.microsoft.com/ko-kr/windows/get-help-with-windows-activation-errors-09d05e45-2551-4811-b047-3ba4914706a9"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mw2qj4dl",
@@ -4333,7 +4331,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/symptoms-stop-code-critical-process-died-0x000000ef"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-whea-uncorrectable-error--0x00000124--mw2qj4dl",
@@ -4385,7 +4383,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [
       "https://support.microsoft.com/en-us/windows/how-to-fix-whea-uncorrectable-error-08da0ce5-b0d1-42da-91e6-6e676794e33d"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw33jiv7",
@@ -4438,7 +4436,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116--video-tdr-failure",
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62bfe8-6772-556a-4f4d-4956623549e4"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-code-43--graphics-device-error--mw33jiv7",
@@ -4491,7 +4489,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-graphics-device-problems-with-error-code-43-19544158-450f-48d8-be94-39fa2799db68",
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-code-43"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80070643-mw3m9k8k",
@@ -4545,7 +4543,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5034441-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-january-9-2024-79452b48-de8e-438c-a5d6-0b82f066060f",
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x800f081f-mw3m9k8k",
@@ -4599,7 +4597,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-795e5682-9620-471e-978d-b86e0600a2e3",
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshoot"
     ],
-    "lastLinkCheckAt": "2026-12-12T23:57:09.715+09:00"
+    "lastLinkCheckAt": "2026-12-13T15:05:12.613+09:00"
   },
   {
     "id": "gh-0x80073d05-mw461p9y",
@@ -4645,7 +4643,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-05T23:17:46.678Z",
     "updatedAt": "2026-11-05T23:17:46.678Z",
     "verifiedAt": "2026-11-05T23:17:46.678Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/troubleshoot-appx-package-deployment-errors",
+      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3df6-6a75-2365b210c4d9"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:02.523+09:00"
   },
   {
     "id": "gh-0x80070005-mw461p9y",
@@ -4691,7 +4695,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-05T23:17:46.678Z",
     "updatedAt": "2026-11-05T23:17:46.678Z",
     "verifiedAt": "2026-11-05T23:17:46.678Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-opening-microsoft-store-126a875d-8b71-59ba-1385-e49c7161c35a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:02.580+09:00"
   },
   {
     "id": "gh-0x80070490-mw4iyvuy",
@@ -4739,7 +4748,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T05:19:30.250Z",
     "updatedAt": "2026-11-06T05:19:30.250Z",
     "verifiedAt": "2026-11-06T05:19:30.250Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/windows-update-error-0x80070490-e2b2fb98-1e0e-43a9-a9a7-897b48325779",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/fix-windows-update-errors"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:03.264+09:00"
   },
   {
     "id": "gh-0x80246007-mw4iyvuz",
@@ -4787,7 +4802,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T05:19:30.250Z",
     "updatedAt": "2026-11-06T05:19:30.250Z",
     "verifiedAt": "2026-11-06T05:19:30.250Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177d13e57"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:02.830+09:00"
   },
   {
     "id": "gh-0x00000139-mw4uenly",
@@ -4833,7 +4853,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T10:39:41.830Z",
     "updatedAt": "2026-11-06T10:39:41.830Z",
     "verifiedAt": "2026-11-06T10:39:41.830Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-10-4b4574d1-d3b7-0573-7726-46e2d613522b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:04.261+09:00"
   },
   {
     "id": "gh-0x0000007b-mw4uenly",
@@ -4879,7 +4904,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T10:39:41.830Z",
     "updatedAt": "2026-11-06T10:39:41.830Z",
     "verifiedAt": "2026-11-06T10:39:41.830Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/troubleshoot-inaccessible-boot-device-error-in-windows-10-11-893f1d5e-d670-4bc3-9fa7-b4d08ec4f7ec"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:04.271+09:00"
   },
   {
     "id": "gh-0x8007001f-mw5160ms",
@@ -4925,7 +4955,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T13:48:56.115Z",
     "updatedAt": "2026-11-06T13:48:56.115Z",
     "verifiedAt": "2026-11-06T13:48:56.115Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40c6-b00d-34180f114003",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-10-upgrade-complete-error-0x8007001f"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:04.701+09:00"
   },
   {
     "id": "gh-error-1068-mw5160ms",
@@ -4971,7 +5007,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T13:48:56.115Z",
     "updatedAt": "2026-11-06T13:48:56.115Z",
     "verifiedAt": "2026-11-06T13:48:56.115Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-sound-or-audio-problems-in-windows-73025246-b61c-40c6-b00d-34180f114003",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-1068-when-start-service"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:04.706+09:00"
   },
   {
     "id": "gh-0x00000139--kernel-security-check-failure--mw5kbi0m",
@@ -5017,7 +5059,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T22:45:04.630Z",
     "updatedAt": "2026-11-06T22:45:04.630Z",
     "verifiedAt": "2026-11-06T22:45:04.630Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:04.973+09:00"
   },
   {
     "id": "gh-0x000000f4--critical-object-termination--mw5kbi0m",
@@ -5063,7 +5108,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-06T22:45:04.630Z",
     "updatedAt": "2026-11-06T22:45:04.630Z",
     "verifiedAt": "2026-11-06T22:45:04.630Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:05.099+09:00"
   },
   {
     "id": "gh-0x80073d05-mw5xbeoj",
@@ -5108,7 +5156,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-07T04:48:55.315Z",
     "updatedAt": "2026-11-07T04:48:55.315Z",
     "verifiedAt": "2026-11-07T04:48:55.315Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/appx-deployment-service-errors",
+      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-3df6-6a75-a4342371b010"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:05.772+09:00"
   },
   {
     "id": "gh-0x8007000b-mw5xbeoj",
@@ -5153,7 +5207,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-07T04:48:55.315Z",
     "updatedAt": "2026-11-07T04:48:55.315Z",
     "verifiedAt": "2026-11-07T04:48:55.315Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:06.115+09:00"
   },
   {
     "id": "gh-0x800704cf-mw6du650",
@@ -5197,7 +5254,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-07T12:31:24.564Z",
     "updatedAt": "2026-11-07T12:31:24.564Z",
     "verifiedAt": "2026-11-07T12:31:24.564Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/netsh-int-ip-reset-command"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:06.476+09:00"
   },
   {
     "id": "gh-0x80244010-mw6du651",
@@ -5241,7 +5303,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-07T12:31:24.564Z",
     "updatedAt": "2026-11-07T12:31:24.564Z",
     "verifiedAt": "2026-11-07T12:31:24.564Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:06.723+09:00"
   },
   {
     "id": "gh-0x800704cf-mw6x1z5b",
@@ -5288,7 +5353,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-07T21:29:21.455Z",
     "updatedAt": "2026-11-07T21:29:21.455Z",
     "verifiedAt": "2026-11-07T21:29:21.455Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/network-subsystem-troubleshooting"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:07.136+09:00"
   },
   {
     "id": "gh-0x80072efe-mw6x1z5b",
@@ -5384,7 +5454,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-08T04:39:59.807Z",
     "updatedAt": "2026-11-08T04:39:59.807Z",
     "verifiedAt": "2026-11-08T04:39:59.807Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/account-billing/microsoft-store-won-t-open-1544narrow-61f4-30cf-d912-70b54e4a727b",
+      "https://learn.microsoft.com/en-us/windows/msi/error-codes"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:07.107+09:00"
   },
   {
     "id": "gh-0x80073d05-mw7cfs5c",
@@ -5430,7 +5506,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-08T04:39:59.807Z",
     "updatedAt": "2026-11-08T04:39:59.807Z",
     "verifiedAt": "2026-11-08T04:39:59.807Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:07.578+09:00"
   },
   {
     "id": "gh-0xc004c003-mw7txn5j",
@@ -5476,7 +5555,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-08T12:49:46.614Z",
     "updatedAt": "2026-11-08T12:49:46.614Z",
     "verifiedAt": "2026-11-08T12:49:46.614Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/resolve-error-codes"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:07.542+09:00"
   },
   {
     "id": "gh-0x803fa067-mw7txn5j",
@@ -5524,7 +5608,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-08T12:49:46.614Z",
     "updatedAt": "2026-11-08T12:49:46.614Z",
     "verifiedAt": "2026-11-08T12:49:46.614Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:07.868+09:00"
   },
   {
     "id": "gh-0x800704ec-mw8d09eu",
@@ -5573,7 +5660,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-08T21:43:41.478Z",
     "updatedAt": "2026-11-08T21:43:41.478Z",
     "verifiedAt": "2026-11-08T21:43:41.478Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:08.004+09:00"
   },
   {
     "id": "gh-0x80070424-mw8d09ev",
@@ -5622,7 +5712,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-08T21:43:41.478Z",
     "updatedAt": "2026-11-08T21:43:41.478Z",
     "verifiedAt": "2026-11-08T21:43:41.478Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/application-security/device-control/microsoft-defender-antivirus-in-windows"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:08.483+09:00"
   },
   {
     "id": "gh-code-10--audio-controller--mw8s8p1d",
@@ -5671,7 +5766,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-09T04:50:09.216Z",
     "updatedAt": "2026-11-09T04:50:09.216Z",
     "verifiedAt": "2026-11-09T04:50:09.216Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-error-codes"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:08.414+09:00"
   },
   {
     "id": "gh-0x803f8001-mw9eppew",
@@ -5716,7 +5816,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-09T15:19:14.408Z",
     "updatedAt": "2026-11-09T15:19:14.408Z",
     "verifiedAt": "2026-11-09T15:19:14.408Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:08.723+09:00"
   },
   {
     "id": "gh-0x80072f8f-mw9eppew",
@@ -5761,7 +5864,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-09T15:19:14.408Z",
     "updatedAt": "2026-11-09T15:19:14.408Z",
     "verifiedAt": "2026-11-09T15:19:14.408Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/error-0x80072f8f-activation-fails"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:08.905+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw9zxtkw",
@@ -5807,7 +5915,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-10T01:13:24.992Z",
     "updatedAt": "2026-11-10T01:13:24.992Z",
     "verifiedAt": "2026-11-10T01:13:24.992Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:09.561+09:00"
   },
   {
     "id": "gh-d3d-device-lost-mw9zxtkw",
@@ -5853,7 +5964,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-10T01:13:24.992Z",
     "updatedAt": "2026-11-10T01:13:24.992Z",
     "verifiedAt": "2026-11-10T01:13:24.992Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:29:09.473+09:00"
   },
   {
     "id": "gh-0x800704cf-mwc27fme",
@@ -5902,7 +6016,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-11T11:52:25.045Z",
     "updatedAt": "2026-11-11T11:52:25.045Z",
     "verifiedAt": "2026-11-11T11:52:25.045Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-troubleshooting-overview"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:09.971+09:00"
   },
   {
     "id": "gh-0x80072ee7-mwc27fme",
@@ -5949,7 +6068,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-11T11:52:25.045Z",
     "updatedAt": "2026-11-11T11:52:25.045Z",
     "verifiedAt": "2026-11-11T11:52:25.045Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client",
+      "https://support.microsoft.com/en-us/windows/windows-update-troubleshooter-19bc41eb-249c-7d9c-d086-a30c7705c96f"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:10.536+09:00"
   },
   {
     "id": "gh-0x80070103-mwc5zvb2",
@@ -5993,7 +6118,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-11T13:38:30.589Z",
     "updatedAt": "2026-11-11T13:38:30.589Z",
     "verifiedAt": "2026-11-11T13:38:30.589Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c8b0f-1095-d323-e65a-31bbe49f755e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:10.737+09:00"
   },
   {
     "id": "gh-dwm-exe-crash-mwc5zvb2",
@@ -6036,7 +6166,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-11T13:38:30.589Z",
     "updatedAt": "2026-11-11T13:38:30.589Z",
     "verifiedAt": "2026-11-11T13:38:30.589Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-dwm-crashes"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-13T17:29:10.917+09:00"
   },
   {
     "id": "gh-0x80070643-mwcskvaj",
@@ -6085,7 +6220,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-12T00:10:41.898Z",
     "updatedAt": "2026-11-12T00:10:41.898Z",
     "verifiedAt": "2026-11-12T00:10:41.898Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x800f0922-mwcskvaj",
@@ -6134,7 +6271,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-12T00:10:41.898Z",
     "updatedAt": "2026-11-12T00:10:41.898Z",
     "verifiedAt": "2026-11-12T00:10:41.898Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x800f0922-mwdnpls9",
@@ -6178,7 +6317,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-12T14:42:10.953Z",
     "updatedAt": "2026-11-12T14:42:10.953Z",
     "verifiedAt": "2026-11-12T14:42:10.953Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80073701-mwdnpls9",
@@ -6222,7 +6363,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-12T14:42:10.953Z",
     "updatedAt": "2026-11-12T14:42:10.953Z",
     "verifiedAt": "2026-11-12T14:42:10.953Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80073cf9-mwe67gvt",
@@ -6267,7 +6410,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-12T23:19:57.496Z",
     "updatedAt": "2026-11-12T23:19:57.496Z",
     "verifiedAt": "2026-11-12T23:19:57.496Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070005-mwe67gvt",
@@ -6310,7 +6455,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-12T23:19:57.496Z",
     "updatedAt": "2026-11-12T23:19:57.496Z",
     "verifiedAt": "2026-11-12T23:19:57.496Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-critical-process-died-mwej41k4",
@@ -6353,7 +6500,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-13T05:21:12.675Z",
     "updatedAt": "2026-11-13T05:21:12.675Z",
     "verifiedAt": "2026-11-13T05:21:12.675Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070002-mwej41k4",
@@ -6396,7 +6545,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-13T05:21:12.675Z",
     "updatedAt": "2026-11-13T05:21:12.675Z",
     "verifiedAt": "2026-11-13T05:21:12.675Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-video-tdr-failure--nvlddmkm-sys--mwf1lla5",
@@ -6442,7 +6593,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-13T13:58:44.477Z",
     "updatedAt": "2026-11-13T13:58:44.477Z",
     "verifiedAt": "2026-11-13T13:58:44.477Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007010b-mwf1lla5",
@@ -6488,7 +6641,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-13T13:58:44.477Z",
     "updatedAt": "2026-11-13T13:58:44.477Z",
     "verifiedAt": "2026-11-13T13:58:44.477Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x800f0922-mwflk30d",
@@ -6531,7 +6686,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-13T23:17:26.460Z",
     "updatedAt": "2026-11-13T23:17:26.460Z",
     "verifiedAt": "2026-11-13T23:17:26.460Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070643-mwflk30d",
@@ -6574,7 +6731,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-13T23:17:26.460Z",
     "updatedAt": "2026-11-13T23:17:26.460Z",
     "verifiedAt": "2026-11-13T23:17:26.460Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x00000119-mwfy4w3n",
@@ -6620,7 +6779,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-14T05:09:32.674Z",
     "updatedAt": "2026-11-14T05:09:32.674Z",
     "verifiedAt": "2026-11-14T05:09:32.674Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-code-43-mwfy4w3n",
@@ -6666,7 +6827,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-14T05:09:32.674Z",
     "updatedAt": "2026-11-14T05:09:32.674Z",
     "verifiedAt": "2026-11-14T05:09:32.674Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x00000133--dpc-watchdog-violation--mwgeylt1",
@@ -6711,7 +6874,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-14T13:00:32.868Z",
     "updatedAt": "2026-11-14T13:00:32.868Z",
     "verifiedAt": "2026-11-14T13:00:32.868Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mwgeylt1",
@@ -6756,7 +6921,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-14T13:00:32.868Z",
     "updatedAt": "2026-11-14T13:00:32.868Z",
     "verifiedAt": "2026-11-14T13:00:32.868Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070005-mwgyegq5",
@@ -6801,7 +6968,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-14T22:04:45.484Z",
     "updatedAt": "2026-11-14T22:04:45.484Z",
     "verifiedAt": "2026-11-14T22:04:45.484Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070643-mwgyegq5",
@@ -6847,7 +7016,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-14T22:04:45.484Z",
     "updatedAt": "2026-11-14T22:04:45.484Z",
     "verifiedAt": "2026-11-14T22:04:45.484Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80073cf9-mwhdcv3j",
@@ -6892,7 +7063,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-15T05:03:25.038Z",
     "updatedAt": "2026-11-15T05:03:25.038Z",
     "verifiedAt": "2026-11-15T05:03:25.038Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070005-mwhdcv3j",
@@ -6937,7 +7110,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-15T05:03:25.038Z",
     "updatedAt": "2026-11-15T05:03:25.038Z",
     "verifiedAt": "2026-11-15T05:03:25.038Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x000000d1--driver-irql-not-less-or-equal--mwies6lo",
@@ -6984,7 +7159,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-15T22:31:05.580Z",
     "updatedAt": "2026-11-15T22:31:05.580Z",
     "verifiedAt": "2026-11-15T22:31:05.580Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x0000009f--driver-power-state-failure--mwies6lp",
@@ -7031,7 +7208,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-15T22:31:05.580Z",
     "updatedAt": "2026-11-15T22:31:05.580Z",
     "verifiedAt": "2026-11-15T22:31:05.580Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7075,7 +7254,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-19T19:59:29.970Z",
     "updatedAt": "2026-11-19T19:59:29.970Z",
     "verifiedAt": "2026-11-19T19:59:29.970Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8024402f-mwp3rfp5",
@@ -7122,7 +7303,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-20T14:56:58.168Z",
     "updatedAt": "2026-11-20T14:56:58.168Z",
     "verifiedAt": "2026-11-20T14:56:58.168Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8024402e-mwqmysvd",
@@ -7167,7 +7350,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-21T16:42:20.712Z",
     "updatedAt": "2026-11-21T16:42:20.712Z",
     "verifiedAt": "2026-11-21T16:42:20.712Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8024402d-mwqmysvd",
@@ -7212,7 +7397,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-21T16:42:20.712Z",
     "updatedAt": "2026-11-21T16:42:20.712Z",
     "verifiedAt": "2026-11-21T16:42:20.712Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007000d-mwr0eafl",
@@ -7256,7 +7443,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-21T22:58:18.320Z",
     "updatedAt": "2026-11-21T22:58:18.320Z",
     "verifiedAt": "2026-11-21T22:58:18.320Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070032-mwtr9xyz",
@@ -7301,7 +7490,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-23T21:06:17.530Z",
     "updatedAt": "2026-11-23T21:06:17.530Z",
     "verifiedAt": "2026-11-23T21:06:17.530Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8024403e-mwtr9xyz",
@@ -7346,7 +7537,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-23T21:06:17.530Z",
     "updatedAt": "2026-11-23T21:06:17.530Z",
     "verifiedAt": "2026-11-23T21:06:17.530Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007000a-mwuhr1x8",
@@ -7390,7 +7583,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-24T09:27:25.819Z",
     "updatedAt": "2026-11-24T09:27:25.819Z",
     "verifiedAt": "2026-11-24T09:27:25.819Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007000c-mwuhr1x8",
@@ -7434,7 +7629,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-24T09:27:25.819Z",
     "updatedAt": "2026-11-24T09:27:25.819Z",
     "verifiedAt": "2026-11-24T09:27:25.819Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007000f-mwvu0wgq",
@@ -7479,7 +7676,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-25T07:58:46.874Z",
     "updatedAt": "2026-11-25T07:58:46.874Z",
     "verifiedAt": "2026-11-25T07:58:46.874Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x800106ba-mx02y4q5",
@@ -7525,7 +7724,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-28T07:19:24.801Z",
     "updatedAt": "2026-11-28T07:19:24.801Z",
     "verifiedAt": "2026-11-28T07:19:24.801Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7571,7 +7772,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-28T07:19:24.801Z",
     "updatedAt": "2026-11-28T07:19:24.801Z",
     "verifiedAt": "2026-11-28T07:19:24.801Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7618,7 +7821,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-28T17:27:10.655Z",
     "updatedAt": "2026-11-28T17:27:10.655Z",
     "verifiedAt": "2026-11-28T17:27:10.655Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc0210000-mx11oty6",
@@ -7663,7 +7868,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-28T23:31:56.197Z",
     "updatedAt": "2026-11-28T23:31:56.197Z",
     "verifiedAt": "2026-11-28T23:31:56.197Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x88890008-mx1heokz",
@@ -7709,7 +7916,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-29T06:51:59.026Z",
     "updatedAt": "2026-11-29T06:51:59.026Z",
     "verifiedAt": "2026-11-29T06:51:59.026Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc004f050-mx2540aa-1",
@@ -7755,7 +7964,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-29T17:55:33.121Z",
     "updatedAt": "2026-11-29T17:55:33.121Z",
     "verifiedAt": "2026-11-29T17:55:33.121Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc004f06c-mx2ixtqm-1",
@@ -7801,7 +8012,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-30T00:22:35.450Z",
     "updatedAt": "2026-11-30T00:22:35.450Z",
     "verifiedAt": "2026-11-30T00:22:35.450Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -7847,7 +8060,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-30T13:51:04.204Z",
     "updatedAt": "2026-11-30T13:51:04.204Z",
     "verifiedAt": "2026-11-30T13:51:04.204Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc000009a--status-insufficient-resources--mx4a4ac6-1",
@@ -7893,7 +8108,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-01T05:51:05.155Z",
     "updatedAt": "2026-12-01T05:51:05.155Z",
     "verifiedAt": "2026-12-01T05:51:05.155Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x000000c2--bad-pool-caller--mx5ixx3k-1",
@@ -7939,7 +8156,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-02T02:45:53.263Z",
     "updatedAt": "2026-12-02T02:45:53.263Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -7984,7 +8203,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-02T02:45:53.263Z",
     "updatedAt": "2026-12-02T02:45:53.263Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8024001e-mx5iy68u-3",
@@ -8029,7 +8250,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-02T02:45:53.263Z",
     "updatedAt": "2026-12-02T02:45:53.263Z",
     "verifiedAt": "2026-12-02T02:45:53.263Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007045d-mx6xrva7-1",
@@ -8075,7 +8298,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-03T02:28:09.496Z",
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x0000007e--system-thread-exception-not-handled--mx6xt7p0-2",
@@ -8122,7 +8347,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-03T02:28:09.496Z",
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8168,7 +8395,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-03T02:28:09.496Z",
     "updatedAt": "2026-12-03T02:28:09.496Z",
     "verifiedAt": "2026-12-03T02:28:09.496Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "파일 시스템/저장소",
@@ -8202,7 +8431,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-03T18:14:31.293+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796289271300-0"
+    "id": "ai-cron-1796289271300-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "파일 시스템/저장소",
@@ -8236,7 +8467,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-03T18:14:31.293+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796289271300-1"
+    "id": "ai-cron-1796289271300-1",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -8270,7 +8503,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-03T18:15:15.430+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796289315440-0"
+    "id": "ai-cron-1796289315440-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "스토어/앱",
@@ -8305,7 +8540,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "id": "ai-cron-1796289318828-0",
-    "createdAt": "2026-12-03T18:08:29.381+09:00"
+    "createdAt": "2026-12-03T18:08:29.381+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "스토어/앱",
@@ -8340,7 +8577,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "id": "ai-cron-1796289318828-1",
-    "createdAt": "2026-12-03T18:08:29.381+09:00"
+    "createdAt": "2026-12-03T18:08:29.381+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "성능/프리징",
@@ -8374,7 +8613,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-06T17:29:46.166+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796545786173-0"
+    "id": "ai-cron-1796545786173-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "성능/프리징",
@@ -8408,7 +8649,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-06T17:29:46.166+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796545786173-1"
+    "id": "ai-cron-1796545786173-1",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -8444,7 +8687,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-06T17:30:59.829+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796545859835-0"
+    "id": "ai-cron-1796545859835-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8889000a-mxaq2p03-1",
@@ -8491,7 +8736,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-05T18:04:30.861Z",
     "updatedAt": "2026-12-05T18:04:30.861Z",
     "verifiedAt": "2026-12-05T18:04:30.861Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007007e-mxb358k5-1",
@@ -8538,7 +8785,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T00:10:25.747Z",
     "updatedAt": "2026-12-06T00:10:25.747Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070055-mxb35nh4-2",
@@ -8581,7 +8830,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T00:10:25.747Z",
     "updatedAt": "2026-12-06T00:10:25.747Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80042306-mxb3775e-3",
@@ -8629,7 +8880,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T00:10:25.747Z",
     "updatedAt": "2026-12-06T00:10:25.747Z",
     "verifiedAt": "2026-12-06T00:10:25.747Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007001f-0x20006-mxbj8pj5-1",
@@ -8674,7 +8927,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T07:41:03.202Z",
     "updatedAt": "2026-12-06T07:41:03.202Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070017-mxbjaogl-2",
@@ -8721,7 +8976,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T07:41:03.202Z",
     "updatedAt": "2026-12-06T07:41:03.202Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
@@ -8769,7 +9026,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T07:41:03.202Z",
     "updatedAt": "2026-12-06T07:41:03.202Z",
     "verifiedAt": "2026-12-06T07:41:03.202Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc00d36fa-mxf1kn8z-1",
@@ -8815,7 +9074,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-08T18:37:27.014Z",
     "updatedAt": "2026-12-08T18:37:27.014Z",
     "verifiedAt": "2026-12-08T18:37:27.014Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2",
@@ -8861,7 +9122,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-08T18:37:27.014Z",
     "updatedAt": "2026-12-08T18:37:27.014Z",
     "verifiedAt": "2026-12-08T18:37:27.014Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070020-mxe76gtm-1",
@@ -8906,7 +9169,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-08T04:26:40.108Z",
     "updatedAt": "2026-12-08T04:26:40.108Z",
     "verifiedAt": "2026-12-08T04:26:40.108Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
@@ -8952,7 +9217,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-08T04:26:40.108Z",
     "updatedAt": "2026-12-08T04:26:40.108Z",
     "verifiedAt": "2026-12-08T04:26:40.108Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
@@ -8999,7 +9266,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-08T04:26:40.108Z",
     "updatedAt": "2026-12-08T04:26:40.108Z",
     "verifiedAt": "2026-12-08T04:26:40.108Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
@@ -9045,7 +9314,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-07T13:37:52.251Z",
     "updatedAt": "2026-12-07T13:37:52.251Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8889000b-mxdblk58-2",
@@ -9094,7 +9365,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-07T13:37:52.251Z",
     "updatedAt": "2026-12-07T13:37:52.251Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8889000d-mxdblk59-3",
@@ -9143,7 +9416,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-07T13:37:52.251Z",
     "updatedAt": "2026-12-07T13:37:52.251Z",
     "verifiedAt": "2026-12-07T13:37:52.251Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "파일 시스템/저장소",
@@ -9177,7 +9452,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:42:18.681+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796636539582-0"
+    "id": "ai-cron-1796636539582-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -9212,7 +9489,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:16:46.262+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796635008862-0"
+    "id": "ai-cron-1796635008862-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -9247,7 +9526,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:16:46.562+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796635009162-1"
+    "id": "ai-cron-1796635009162-1",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -9282,7 +9563,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T18:16:46.562+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796635009162-2"
+    "id": "ai-cron-1796635009162-2",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-driver-power-state-failure--0x0000009f--mxcixzgj-1",
@@ -9328,7 +9611,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-07T00:18:57.140Z",
     "updatedAt": "2026-12-07T00:18:57.140Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8889000f-mxcj1xje-2",
@@ -9373,7 +9658,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-07T00:18:57.140Z",
     "updatedAt": "2026-12-07T00:18:57.140Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc004f034-mxcj3rxj-3",
@@ -9419,7 +9706,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-07T00:18:57.140Z",
     "updatedAt": "2026-12-07T00:18:57.140Z",
     "verifiedAt": "2026-12-07T00:18:57.140Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070006-mxc5bp14-1",
@@ -9466,7 +9755,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-06T17:56:33.331Z",
     "updatedAt": "2026-12-06T17:56:33.331Z",
     "verifiedAt": "2026-12-06T17:56:33.331Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -9500,7 +9791,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T17:42:00.396+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796632920407-0"
+    "id": "ai-cron-1796632920407-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -9534,7 +9827,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-07T17:42:00.396+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796632920409-1"
+    "id": "ai-cron-1796632920409-1",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "성능/프리징",
@@ -9568,7 +9863,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-07T18:10:12.839+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796634612847-0"
+    "id": "ai-cron-1796634612847-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
@@ -9614,7 +9911,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-09T05:51:23.424Z",
     "updatedAt": "2026-12-09T05:51:23.424Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070015-mxfpotsu-2",
@@ -9663,7 +9962,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-09T05:51:23.424Z",
     "updatedAt": "2026-12-09T05:51:23.424Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8889000c-mxfppmz4-3",
@@ -9712,7 +10013,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-09T05:51:23.424Z",
     "updatedAt": "2026-12-09T05:51:23.424Z",
     "verifiedAt": "2026-12-09T05:51:23.424Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "보안/백신",
@@ -9746,7 +10049,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-09T18:11:42.490+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796807502500-0"
+    "id": "ai-cron-1796807502500-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "오디오/사운드",
@@ -9780,7 +10085,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-09T18:12:37.806+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796807557815-0"
+    "id": "ai-cron-1796807557815-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "시스템/블루스크린",
@@ -9816,7 +10123,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-09T18:13:31.219+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796807611230-0"
+    "id": "ai-cron-1796807611230-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0xc004f015-mxgmi1o9-1",
@@ -9862,7 +10171,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-09T21:11:07.324Z",
     "updatedAt": "2026-12-09T21:11:07.324Z",
     "verifiedAt": "2026-12-09T21:11:07.324Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "파일 시스템/저장소",
@@ -9896,7 +10207,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-catchup)",
     "createdAt": "2026-12-10T17:48:23.374+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796892504474-0"
+    "id": "ai-cron-1796892504474-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x8007274c-mxikuxiy-2",
@@ -9942,7 +10255,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-11T05:55:58.335Z",
     "updatedAt": "2026-12-11T05:55:58.335Z",
     "verifiedAt": "2026-12-11T05:55:58.335Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "보안/백신",
@@ -9975,7 +10290,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-10T18:44:23.406+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796895863417-0"
+    "id": "ai-cron-1796895863417-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80070057--e-invalidarg--mxhdq3ph-1",
@@ -10020,7 +10337,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-10T09:44:06.716Z",
     "updatedAt": "2026-12-10T09:44:06.716Z",
     "verifiedAt": "2026-12-10T09:44:06.716Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "gh-0x80240016--wu-e-install-not-allowed--mxhdt2pv-2",
@@ -10066,7 +10385,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-10T09:44:06.716Z",
     "updatedAt": "2026-12-10T09:44:06.716Z",
     "verifiedAt": "2026-12-10T09:44:06.716Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "kb-store-0x803f8001",
@@ -10160,7 +10481,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/ko-kr/windows/fix-sound-or-audio-problems-in-windows-73023700-e62d-4e10-b1d0-262c0744def1",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-audio-service-fails-to-start"
     ],
-    "lastLinkCheckAt": "2026-12-13T15:02:12.740+09:00"
+    "lastLinkCheckAt": "2026-12-11T17:51:04.021+09:00"
   },
   {
     "id": "gh-0x800706ba-mw8s8p1d",
@@ -10209,7 +10530,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-11-09T04:50:09.216Z",
     "updatedAt": "2026-11-09T04:50:09.216Z",
     "verifiedAt": "2026-11-09T04:50:09.216Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "category": "하드웨어/드라이버",
@@ -10232,8 +10555,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, run `sfc /scannow` in an elevated terminal and restart Windows if indicated by the results. Also check the System log in Event Viewer for the driver provider and time of the error."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing",
-      "https://support.microsoft.com/en-us/windows/update-drivers-through-device-manager-in-windows"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -10243,7 +10565,131 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-11T17:51:08.320+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1796979070220-0"
+    "id": "ai-cron-1796979070220-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070091",
+    "title": "폴더가 비어 있지 않아 삭제할 수 없음 (0x80070091)",
+    "title_en": "The directory is not empty (0x80070091)",
+    "symptoms": "폴더를 삭제하거나 이름을 바꾸는 동안 “디렉터리가 비어 있지 않습니다”라는 메시지가 표시됩니다. 폴더 내용이 보이지 않거나 파일 시스템 메타데이터 문제가 원인일 수 있습니다.",
+    "symptoms_en": "Deleting or renaming a folder displays “The directory is not empty.” The folder may appear empty, or file-system metadata may be involved.",
+    "script": "$ErrorActionPreference = 'Stop'\n$target = Read-Host 'Enter the affected folder path'\nif (-not (Test-Path -LiteralPath $target -PathType Container)) { throw 'Folder not found.' }\n$drive = [System.IO.Path]::GetPathRoot((Resolve-Path -LiteralPath $target).Path).TrimEnd('\\')\nWrite-Host \"Affected volume: $drive\"\nWrite-Host 'Checking the volume without making repairs...'\nchkdsk $drive\nWrite-Host 'No files were deleted. Review CHKDSK output; back up data before any repair.'",
+    "manualSteps": [
+      "영향받은 드라이브의 중요한 파일을 다른 저장 장치에 백업합니다.",
+      "관리자 권한 터미널에서 `chkdsk X:`를 실행하고 X를 해당 드라이브 문자로 바꿉니다. 이 검사는 수정 옵션 없이 상태를 확인합니다.",
+      "오류가 보고되면 백업을 확인한 뒤 관리자 권한으로 `chkdsk X: /f`를 실행합니다. 시스템 드라이브라면 재부팅 시 검사 예약 여부를 묻는 메시지가 표시될 수 있습니다.",
+      "검사가 끝난 후 폴더 삭제를 다시 시도하고 문제가 지속되면 드라이브 상태와 파일 시스템 오류를 추가로 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Back up important files from the affected drive to another storage device.",
+      "In an administrator terminal, run `chkdsk X:` and replace X with the affected drive letter. This checks the volume without repair options.",
+      "If errors are reported, confirm the backup and run `chkdsk X: /f` in an administrator terminal. For the system drive, Windows may offer to schedule the check at restart.",
+      "After the check completes, try deleting the folder again; if the problem persists, investigate drive health and file-system errors."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-12T17:23:44.875+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797063826875-0",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+  },
+  {
+    "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
+    "category": "시스템/블루스크린",
+    "code": "0x0000003B (SYSTEM_SERVICE_EXCEPTION)",
+    "title": "Windows 10/11 SYSTEM_SERVICE_EXCEPTION (0x0000003B): 시스템 서비스 예외 블루스크린 진단",
+    "title_en": "Windows 10/11 SYSTEM_SERVICE_EXCEPTION (0x0000003B): Diagnose a System Service Exception BSOD",
+    "symptoms": "SYSTEM_SERVICE_EXCEPTION 버그 검사 값 0x0000003B로 재부팅되며, 덤프에서 시스템 서비스 실행 중 발생한 예외가 보고될 수 있습니다. 결함 있는 드라이버, 손상된 시스템 메모리 또는 시스템 파일이 원인일 수 있으나, 정지 코드만으로 원인을 단정할 수는 없습니다.",
+    "symptoms_en": "Windows restarts with bug check 0x0000003B, and the dump may report an exception raised while a system service was executing. A faulty driver, corrupted system memory, or damaged system files can contribute; the stop code alone does not identify the cause.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Recent system bug-check events:'\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 1001; StartTime = (Get-Date).AddDays(-14) } -ErrorAction SilentlyContinue | Select-Object -First 10 TimeCreated, ProviderName, Message | Format-List\nWrite-Output 'Checking and repairing Windows component files (DISM, then SFC)...'\nDISM.exe /Online /Cleanup-Image /RestoreHealth\nsfc.exe /scannow\nWrite-Output 'Recent minidump files:'\nGet-ChildItem -Path \"$env:SystemRoot\\Minidump\" -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 FullName, LastWriteTime",
+    "manualSteps": [
+      "관리자 권한 터미널에서 스크립트를 실행하고, DISM 및 SFC가 완료될 때까지 기다립니다.",
+      "시스템 이벤트 로그에서 버그 검사 이벤트 1001의 시간과 덤프 파일 경로를 확인합니다.",
+      "문제 직전 설치되거나 업데이트된 드라이버를 확인하고, PC 또는 장치 제조업체의 지원 페이지에서 해당 모델용 안정 버전으로 업데이트하거나 롤백합니다.",
+      "오류가 반복되면 최근 추가한 하드웨어를 분리해 재현 여부를 확인하고, 덤프 분석을 위해 파일과 이벤트 정보를 보관합니다."
+    ],
+    "manualSteps_en": [
+      "Run the script in an elevated terminal and allow DISM and SFC to finish.",
+      "Check System event 1001 for the bug-check time and the path to the dump file.",
+      "Identify drivers installed or updated shortly before the crashes; update or roll back using a stable version for your PC or device model from its manufacturer's support site.",
+      "If the crash recurs, disconnect recently added hardware to test whether the issue reproduces, and keep the dump and event details for analysis."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x3b--system-service-exception"
+    ],
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "SYSTEM_SERVICE_EXCEPTION 0x3B",
+      "0x0000003B 블루스크린",
+      "Windows 버그 검사 덤프 분석",
+      "system service exception driver troubleshooting",
+      "DISM SFC 블루스크린 복구"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-11T23:38:47.337Z",
+    "updatedAt": "2026-12-11T23:38:47.337Z",
+    "verifiedAt": "2026-12-11T23:38:47.337Z",
+    "verificationStatus": "verified",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-12T17:35:00.000+09:00"
+  },
+  {
+    "category": "네트워크",
+    "code": "0x80070035",
+    "title": "Windows 11에서 네트워크 경로를 찾을 수 없음 (0x80070035)",
+    "title_en": "Windows 11 Network Path Not Found (0x80070035)",
+    "symptoms": "파일 탐색기에서 공유 폴더나 NAS에 접속할 때 “네트워크 경로를 찾을 수 없습니다”라는 메시지가 표시됩니다. IP 주소로는 연결되지만 컴퓨터 이름으로는 연결되지 않거나, Windows 11 업데이트 후 기존 네트워크 공유에 접근할 수 없는 경우가 있습니다. 장치가 같은 네트워크에 있는지, 공유 및 검색 설정과 이름 확인이 정상인지 확인해야 합니다.",
+    "symptoms_en": "File Explorer displays “The network path was not found” when you access a shared folder or NAS. The device may be reachable by IP address but not by computer name, or an existing network share may stop working after a Windows 11 update. Check that devices are on the same network and that sharing, discovery, and name resolution are working.",
+    "script": "Get-NetConnectionProfile; Get-Service LanmanWorkstation,FDResPub,FDPhost | Select-Object Name,Status,StartType; Test-NetConnection -ComputerName <server-name> -Port 445",
+    "manualSteps": [
+      "공유 폴더를 제공하는 PC나 NAS가 켜져 있고 같은 네트워크에 연결되어 있는지 확인합니다.",
+      "설정에서 네트워크 프로필을 ‘개인 네트워크’로 변경한 뒤, 고급 네트워크 설정의 고급 공유 설정에서 네트워크 검색과 파일 및 프린터 공유를 켭니다.",
+      "파일 탐색기 주소창에 \\\\서버이름\\공유이름 대신 \\\\서버IP주소\\공유이름을 입력해 이름 확인 문제인지 확인합니다.",
+      "Windows 방화벽에서 파일 및 프린터 공유가 허용되어 있는지 확인합니다. 공용 네트워크에서 방화벽을 끄지는 마세요.",
+      "NAS의 SMB 설정과 Windows 자격 증명 관리자에 저장된 계정 정보를 확인하고, 변경 후 다시 연결합니다."
+    ],
+    "manualSteps_en": [
+      "Make sure the PC or NAS hosting the share is powered on and connected to the same network.",
+      "Set the network profile to Private, then turn on Network discovery and File and printer sharing under Advanced sharing settings.",
+      "Try \\\\server-IP-address\\share-name instead of \\\\server-name\\share-name to check for a name-resolution problem.",
+      "Check that File and Printer Sharing is allowed through Windows Firewall. Do not disable the firewall on a public network.",
+      "Check the NAS SMB settings and any saved credentials in Credential Manager, then reconnect."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797063847038-0",
+    "createdAt": "2026-12-11T18:18:23.091+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-12T17:36:00.000+09:00"
   },
   {
     "id": "gh-0xc004e003-mxkjajub-1",
@@ -10386,126 +10832,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-12T14:52:24.646Z",
     "verifiedAt": "2026-12-12T14:52:24.646Z",
     "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
-  },
-  {
-    "category": "파일 시스템/저장소",
-    "code": "0x80070091",
-    "title": "폴더가 비어 있지 않아 삭제할 수 없음 (0x80070091)",
-    "title_en": "The directory is not empty (0x80070091)",
-    "symptoms": "폴더를 삭제하거나 이름을 바꾸는 동안 “디렉터리가 비어 있지 않습니다”라는 메시지가 표시됩니다. 폴더 내용이 보이지 않거나 파일 시스템 메타데이터 문제가 원인일 수 있습니다.",
-    "symptoms_en": "Deleting or renaming a folder displays “The directory is not empty.” The folder may appear empty, or file-system metadata may be involved.",
-    "script": "$ErrorActionPreference = 'Stop'\n$target = Read-Host 'Enter the affected folder path'\nif (-not (Test-Path -LiteralPath $target -PathType Container)) { throw 'Folder not found.' }\n$drive = [System.IO.Path]::GetPathRoot((Resolve-Path -LiteralPath $target).Path).TrimEnd('\\')\nWrite-Host \"Affected volume: $drive\"\nWrite-Host 'Checking the volume without making repairs...'\nchkdsk $drive\nWrite-Host 'No files were deleted. Review CHKDSK output; back up data before any repair.'",
-    "manualSteps": [
-      "영향받은 드라이브의 중요한 파일을 다른 저장 장치에 백업합니다.",
-      "관리자 권한 터미널에서 `chkdsk X:`를 실행하고 X를 해당 드라이브 문자로 바꿉니다. 이 검사는 수정 옵션 없이 상태를 확인합니다.",
-      "오류가 보고되면 백업을 확인한 뒤 관리자 권한으로 `chkdsk X: /f`를 실행합니다. 시스템 드라이브라면 재부팅 시 검사 예약 여부를 묻는 메시지가 표시될 수 있습니다.",
-      "검사가 끝난 후 폴더 삭제를 다시 시도하고 문제가 지속되면 드라이브 상태와 파일 시스템 오류를 추가로 확인합니다."
-    ],
-    "manualSteps_en": [
-      "Back up important files from the affected drive to another storage device.",
-      "In an administrator terminal, run `chkdsk X:` and replace X with the affected drive letter. This checks the volume without repair options.",
-      "If errors are reported, confirm the backup and run `chkdsk X: /f` in an administrator terminal. For the system drive, Windows may offer to schedule the check at restart.",
-      "After the check completes, try deleting the folder again; if the problem persists, investigate drive health and file-system errors."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
-    ],
-    "isLatest": true,
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "source": "Autonomous Cadence Collector (watchdog-catchup)",
-    "createdAt": "2026-12-12T17:23:44.875+09:00",
-    "verificationStatus": "verified",
-    "id": "ai-cron-1797063826875-0",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
-  },
-  {
-    "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
-    "category": "시스템/블루스크린",
-    "code": "0x0000003B (SYSTEM_SERVICE_EXCEPTION)",
-    "title": "Windows 10/11 SYSTEM_SERVICE_EXCEPTION (0x0000003B): 시스템 서비스 예외 블루스크린 진단",
-    "title_en": "Windows 10/11 SYSTEM_SERVICE_EXCEPTION (0x0000003B): Diagnose a System Service Exception BSOD",
-    "symptoms": "SYSTEM_SERVICE_EXCEPTION 버그 검사 값 0x0000003B로 재부팅되며, 덤프에서 시스템 서비스 실행 중 발생한 예외가 보고될 수 있습니다. 결함 있는 드라이버, 손상된 시스템 메모리 또는 시스템 파일이 원인일 수 있으나, 정지 코드만으로 원인을 단정할 수는 없습니다.",
-    "symptoms_en": "Windows restarts with bug check 0x0000003B, and the dump may report an exception raised while a system service was executing. A faulty driver, corrupted system memory, or damaged system files can contribute; the stop code alone does not identify the cause.",
-    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Recent system bug-check events:'\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 1001; StartTime = (Get-Date).AddDays(-14) } -ErrorAction SilentlyContinue | Select-Object -First 10 TimeCreated, ProviderName, Message | Format-List\nWrite-Output 'Checking and repairing Windows component files (DISM, then SFC)...'\nDISM.exe /Online /Cleanup-Image /RestoreHealth\nsfc.exe /scannow\nWrite-Output 'Recent minidump files:'\nGet-ChildItem -Path \"$env:SystemRoot\\Minidump\" -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 FullName, LastWriteTime",
-    "manualSteps": [
-      "관리자 권한 터미널에서 스크립트를 실행하고, DISM 및 SFC가 완료될 때까지 기다립니다.",
-      "시스템 이벤트 로그에서 버그 검사 이벤트 1001의 시간과 덤프 파일 경로를 확인합니다.",
-      "문제 직전 설치되거나 업데이트된 드라이버를 확인하고, PC 또는 장치 제조업체의 지원 페이지에서 해당 모델용 안정 버전으로 업데이트하거나 롤백합니다.",
-      "오류가 반복되면 최근 추가한 하드웨어를 분리해 재현 여부를 확인하고, 덤프 분석을 위해 파일과 이벤트 정보를 보관합니다."
-    ],
-    "manualSteps_en": [
-      "Run the script in an elevated terminal and allow DISM and SFC to finish.",
-      "Check System event 1001 for the bug-check time and the path to the dump file.",
-      "Identify drivers installed or updated shortly before the crashes; update or roll back using a stable version for your PC or device model from its manufacturer's support site.",
-      "If the crash recurs, disconnect recently added hardware to test whether the issue reproduces, and keep the dump and event details for analysis."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x3b--system-service-exception",
-      "https://support.microsoft.com/en-us/windows/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files"
-    ],
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "SYSTEM_SERVICE_EXCEPTION 0x3B",
-      "0x0000003B 블루스크린",
-      "Windows 버그 검사 덤프 분석",
-      "system service exception driver troubleshooting",
-      "DISM SFC 블루스크린 복구"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-11T23:38:47.337Z",
-    "updatedAt": "2026-12-11T23:38:47.337Z",
-    "verifiedAt": "2026-12-11T23:38:47.337Z",
-    "verificationStatus": "verified",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
-  },
-  {
-    "category": "네트워크",
-    "code": "0x80070035",
-    "title": "Windows 11에서 네트워크 경로를 찾을 수 없음 (0x80070035)",
-    "title_en": "Windows 11 Network Path Not Found (0x80070035)",
-    "symptoms": "파일 탐색기에서 공유 폴더나 NAS에 접속할 때 “네트워크 경로를 찾을 수 없습니다”라는 메시지가 표시됩니다. IP 주소로는 연결되지만 컴퓨터 이름으로는 연결되지 않거나, Windows 11 업데이트 후 기존 네트워크 공유에 접근할 수 없는 경우가 있습니다. 장치가 같은 네트워크에 있는지, 공유 및 검색 설정과 이름 확인이 정상인지 확인해야 합니다.",
-    "symptoms_en": "File Explorer displays “The network path was not found” when you access a shared folder or NAS. The device may be reachable by IP address but not by computer name, or an existing network share may stop working after a Windows 11 update. Check that devices are on the same network and that sharing, discovery, and name resolution are working.",
-    "script": "Get-NetConnectionProfile; Get-Service LanmanWorkstation,FDResPub,FDPhost | Select-Object Name,Status,StartType; Test-NetConnection -ComputerName <server-name> -Port 445",
-    "manualSteps": [
-      "공유 폴더를 제공하는 PC나 NAS가 켜져 있고 같은 네트워크에 연결되어 있는지 확인합니다.",
-      "설정에서 네트워크 프로필을 ‘개인 네트워크’로 변경한 뒤, 고급 네트워크 설정의 고급 공유 설정에서 네트워크 검색과 파일 및 프린터 공유를 켭니다.",
-      "파일 탐색기 주소창에 \\\\서버이름\\공유이름 대신 \\\\서버IP주소\\공유이름을 입력해 이름 확인 문제인지 확인합니다.",
-      "Windows 방화벽에서 파일 및 프린터 공유가 허용되어 있는지 확인합니다. 공용 네트워크에서 방화벽을 끄지는 마세요.",
-      "NAS의 SMB 설정과 Windows 자격 증명 관리자에 저장된 계정 정보를 확인하고, 변경 후 다시 연결합니다."
-    ],
-    "manualSteps_en": [
-      "Make sure the PC or NAS hosting the share is powered on and connected to the same network.",
-      "Set the network profile to Private, then turn on Network discovery and File and printer sharing under Advanced sharing settings.",
-      "Try \\\\server-IP-address\\share-name instead of \\\\server-name\\share-name to check for a name-resolution problem.",
-      "Check that File and Printer Sharing is allowed through Windows Firewall. Do not disable the firewall on a public network.",
-      "Check the NAS SMB settings and any saved credentials in Credential Manager, then reconnect."
-    ],
-    "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/file-sharing-over-a-network-in-windows-b58704a6-1b43-4f82-7f2d-4c4b7f1f1c7a",
-      "https://support.microsoft.com/en-us/windows/fix-network-connection-issues-in-windows-166a28c4-14c6-bdb9-7f4b-1c7a9f3f0f77"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1797063847038-0",
-    "createdAt": "2026-12-11T18:18:23.091+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false
   },
