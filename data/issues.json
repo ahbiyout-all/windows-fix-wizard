@@ -10903,5 +10903,41 @@
     "id": "ai-cron-1797065240346-0",
     "brokenLinks": [],
     "hasBrokenLinks": false
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x0000009E (USER_MODE_HEALTH_MONITOR)",
+    "title": "Windows 10/11 USER_MODE_HEALTH_MONITOR(0x9E) 블루스크린 및 응답 정지 진단",
+    "title_en": "Diagnose USER_MODE_HEALTH_MONITOR (0x9E) blue screens and system hangs on Windows 10/11",
+    "symptoms": "시스템 응답을 감시하는 사용자 모드 구성 요소가 제한 시간 안에 응답하지 못하면 0x9E 블루스크린이 발생할 수 있습니다. 특정 앱이나 서비스가 멈춘 뒤 시스템 전체가 응답하지 않거나 재부팅되는 경우 관련 덤프와 이벤트 기록을 확인합니다.",
+    "symptoms_en": "A 0x9E bug check can occur when a user-mode component monitored for system responsiveness fails to respond within the allowed interval. If the system hangs or restarts after an app or service stops responding, inspect the related dump and event records.",
+    "script": "$ErrorActionPreference = 'Continue'\n$since = (Get-Date).AddDays(-7)\nWrite-Output 'Recent bug-check and unexpected-shutdown events:'\nGet-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 1001, 41; StartTime = $since } -MaxEvents 30 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nWrite-Output 'Recent application hangs:'\nGet-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1002; StartTime = $since } -MaxEvents 20 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nWrite-Output 'Existing crash dump files:'\nGet-ChildItem -LiteralPath \"$env:SystemRoot\\Minidump\" -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 10 FullName, LastWriteTime, Length\nWrite-Output 'This diagnostic script makes no system changes.'",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 제공된 스크립트를 실행하고 블루스크린 시각과 이벤트 1001의 버그 검사 코드 및 매개 변수를 비교합니다.",
+      "이벤트 뷰어(eventvwr.msc)에서 Windows 로그 > 시스템을 열어 같은 시각의 오류와 경고를 확인하고, 애플리케이션 로그의 이벤트 1002에서 응답 중지 앱을 확인합니다.",
+      "Windows 보안 업데이트와 해당 앱의 업데이트를 설치합니다. 문제가 특정 앱에서 시작됐다면 앱을 업데이트하거나 제거한 뒤 재현 여부를 확인합니다.",
+      "문제가 계속되면 덤프 파일을 보존하고, Microsoft 안내에 따라 메모리 덤프 설정과 분석을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Run the supplied script in an elevated PowerShell window and compare the crash time with the bug-check code and parameters in event 1001.",
+      "In Event Viewer (eventvwr.msc), inspect Windows Logs > System for errors and warnings at the same time, and check Application event 1002 for the unresponsive app.",
+      "Install Windows security updates and updates for the affected app. If the issue began with one app, update or uninstall it and check whether the hang returns.",
+      "If the issue persists, preserve the dump files and follow Microsoft's guidance for configuring and analyzing memory dumps."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9e--user-mode-health-monitor"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T17:30:27.580+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-13T17:30:27.580+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797150627593-0"
   }
 ]
