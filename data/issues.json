@@ -10940,5 +10940,40 @@
     "createdAt": "2026-12-13T18:30:54.843+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797154254854-0"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x000000E6",
+    "title": "DRIVER_VERIFIER_DMA_VIOLATION 블루스크린 (0x000000E6)",
+    "title_en": "DRIVER_VERIFIER_DMA_VIOLATION Blue Screen (0x000000E6)",
+    "symptoms": "DMA(직접 메모리 액세스) 검증 중 드라이버가 잘못된 DMA 작업을 수행하면 발생할 수 있습니다. 블루스크린에 DRIVER_VERIFIER_DMA_VIOLATION이 표시되고, 매개 변수에 따라 위반한 드라이버나 DMA 관련 작업을 추적할 수 있습니다. 드라이버 검증기(Driver Verifier)를 사용하도록 설정한 뒤 재부팅할 때 문제가 나타나기도 합니다.",
+    "symptoms_en": "This can occur when a driver performs an invalid DMA operation detected by DMA verification. The blue screen displays DRIVER_VERIFIER_DMA_VIOLATION; its parameters can help identify the driver or DMA operation involved. The problem may appear after Driver Verifier is enabled and the system is restarted.",
+    "script": "Write-Host 'Driver Verifier status:'; verifier /querysettings; Write-Host 'Third-party drivers:'; Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DriverProviderName -and $_.DriverProviderName -notmatch 'Microsoft' } | Select-Object DeviceName, DriverProviderName, DriverVersion, DriverDate | Format-Table -AutoSize; Write-Host 'Minidump files:'; Get-ChildItem C:\\Windows\\Minidump -Filter *.dmp -ErrorAction SilentlyContinue | Select-Object FullName, LastWriteTime",
+    "manualSteps": [
+      "블루스크린이 반복되면 안전 모드로 부팅한 뒤 관리자 권한 터미널에서 verifier /reset을 실행하고 재부팅하세요. 이는 Driver Verifier 설정을 초기화하는 단계이며, 원인 드라이버를 고치는 작업은 아닙니다.",
+      "C:\\Windows\\Minidump의 최신 덤프를 WinDbg로 열고 !analyze -v를 실행해 매개 변수와 문제 드라이버를 확인하세요.",
+      "최근 설치하거나 업데이트한 저장장치·네트워크·칩셋 드라이버 및 펌웨어를 확인하세요. 제조업체의 호환 드라이버로 업데이트하거나, 문제가 시작된 직후라면 이전 버전으로 롤백하세요.",
+      "문제가 특정 외부 장치를 연결했을 때 시작되면 해당 장치를 분리하고, 장치 제조업체가 제공하는 펌웨어와 드라이버를 확인하세요."
+    ],
+    "manualSteps_en": [
+      "If the blue screen repeats, boot into Safe Mode, run verifier /reset in an elevated terminal, and restart. This resets Driver Verifier settings; it does not repair the offending driver.",
+      "Open the newest dump in C:\\Windows\\Minidump with WinDbg and run !analyze -v to inspect the parameters and identify a possible driver.",
+      "Check recently installed or updated storage, network, chipset drivers, and firmware. Install a compatible driver from the device manufacturer or roll back if the issue began after an update.",
+      "If the issue began after connecting a particular external device, disconnect it and check the manufacturer's driver and firmware."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xe6--driver-verifier-dma-violation",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/driver-verifier"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797154474483-0",
+    "createdAt": "2026-12-13T18:28:36.878+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   }
 ]
