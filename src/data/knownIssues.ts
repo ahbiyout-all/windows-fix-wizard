@@ -40,7 +40,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "seed-network-dns",
@@ -83,7 +83,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "seed-system-bsod",
@@ -126,7 +126,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -169,7 +169,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green"
   },
@@ -213,7 +213,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green"
   },
@@ -257,7 +257,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -301,7 +301,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "seed-performance-leak",
@@ -343,7 +343,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -387,7 +387,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
@@ -429,7 +429,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
@@ -470,7 +470,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
@@ -513,7 +513,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
@@ -555,7 +555,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
@@ -598,7 +598,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-13T08:34:22.658Z"
   },
   {
@@ -640,7 +640,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "kb-system-pagefault",
@@ -681,7 +681,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "kb-store-0x80073d05",
@@ -720,7 +720,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
@@ -763,7 +763,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
@@ -805,7 +805,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
@@ -848,7 +848,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
     "updatedAt": "2026-12-10T17:43:29.974+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
@@ -891,7 +891,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mvhwcok6",
@@ -946,7 +946,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -994,7 +994,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1045,7 +1045,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1097,7 +1097,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1146,7 +1146,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1197,7 +1197,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1245,7 +1245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x800705b4-mvn314hk",
@@ -1293,7 +1293,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -10942,5 +10942,89 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-13T18:30:54.843+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797154254854-0"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x000000E6",
+    "title": "DRIVER_VERIFIER_DMA_VIOLATION 블루스크린 (0x000000E6)",
+    "title_en": "DRIVER_VERIFIER_DMA_VIOLATION Blue Screen (0x000000E6)",
+    "symptoms": "DMA(직접 메모리 액세스) 검증 중 드라이버가 잘못된 DMA 작업을 수행하면 발생할 수 있습니다. 블루스크린에 DRIVER_VERIFIER_DMA_VIOLATION이 표시되고, 매개 변수에 따라 위반한 드라이버나 DMA 관련 작업을 추적할 수 있습니다. 드라이버 검증기(Driver Verifier)를 사용하도록 설정한 뒤 재부팅할 때 문제가 나타나기도 합니다.",
+    "symptoms_en": "This can occur when a driver performs an invalid DMA operation detected by DMA verification. The blue screen displays DRIVER_VERIFIER_DMA_VIOLATION; its parameters can help identify the driver or DMA operation involved. The problem may appear after Driver Verifier is enabled and the system is restarted.",
+    "script": "Write-Host 'Driver Verifier status:'; verifier /querysettings; Write-Host 'Third-party drivers:'; Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DriverProviderName -and $_.DriverProviderName -notmatch 'Microsoft' } | Select-Object DeviceName, DriverProviderName, DriverVersion, DriverDate | Format-Table -AutoSize; Write-Host 'Minidump files:'; Get-ChildItem C:\\Windows\\Minidump -Filter *.dmp -ErrorAction SilentlyContinue | Select-Object FullName, LastWriteTime",
+    "manualSteps": [
+      "블루스크린이 반복되면 안전 모드로 부팅한 뒤 관리자 권한 터미널에서 verifier /reset을 실행하고 재부팅하세요. 이는 Driver Verifier 설정을 초기화하는 단계이며, 원인 드라이버를 고치는 작업은 아닙니다.",
+      "C:\\Windows\\Minidump의 최신 덤프를 WinDbg로 열고 !analyze -v를 실행해 매개 변수와 문제 드라이버를 확인하세요.",
+      "최근 설치하거나 업데이트한 저장장치·네트워크·칩셋 드라이버 및 펌웨어를 확인하세요. 제조업체의 호환 드라이버로 업데이트하거나, 문제가 시작된 직후라면 이전 버전으로 롤백하세요.",
+      "문제가 특정 외부 장치를 연결했을 때 시작되면 해당 장치를 분리하고, 장치 제조업체가 제공하는 펌웨어와 드라이버를 확인하세요."
+    ],
+    "manualSteps_en": [
+      "If the blue screen repeats, boot into Safe Mode, run verifier /reset in an elevated terminal, and restart. This resets Driver Verifier settings; it does not repair the offending driver.",
+      "Open the newest dump in C:\\Windows\\Minidump with WinDbg and run !analyze -v to inspect the parameters and identify a possible driver.",
+      "Check recently installed or updated storage, network, chipset drivers, and firmware. Install a compatible driver from the device manufacturer or roll back if the issue began after an update.",
+      "If the issue began after connecting a particular external device, disconnect it and check the manufacturer's driver and firmware."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xe6--driver-verifier-dma-violation",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/driver-verifier"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797154474483-0",
+    "createdAt": "2026-12-13T18:28:36.878+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+  },
+  {
+    "id": "gh-0x88890018-mxmdmpr5-1",
+    "category": "오디오/사운드",
+    "code": "0x88890018",
+    "title": "Windows 10/11 오디오 장치 연결 해제 오류 (AUDCLNT_E_DEVICE_INVALIDATED, 0x88890018)",
+    "title_en": "Windows 10/11 Audio Device Invalidated Error (AUDCLNT_E_DEVICE_INVALIDATED, 0x88890018)",
+    "symptoms": "재생 중 오디오 출력 장치가 연결 해제되거나 기본 장치가 바뀌면 앱이 오디오 스트림을 계속 사용할 수 없어 재생이 멈추거나 장치를 다시 열라는 오류가 발생할 수 있습니다. 장치 전환, USB 오디오 장치 재연결, 드라이버 재시작 후에 나타날 수 있습니다.",
+    "symptoms_en": "If an audio endpoint is disconnected or the default device changes during playback, an application may be unable to continue using its audio stream and may stop playback or report that the device must be reopened. This can occur after switching endpoints, reconnecting a USB audio device, or restarting its driver.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Output 'Audio endpoints:'\nGet-PnpDevice -Class AudioEndpoint | Format-Table Status, FriendlyName, InstanceId -AutoSize\nWrite-Output 'Audio services:'\nGet-Service Audiosrv, AudioEndpointBuilder | Format-Table Status, Name, StartType -AutoSize\nWrite-Output 'Default playback endpoint can be reselected in Settings > System > Sound.'",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 현재 출력 장치를 확인하고, 연결된 다른 출력 장치로 전환했다가 원하는 장치를 다시 선택합니다.",
+      "USB 또는 Bluetooth 오디오 장치라면 연결을 해제한 뒤 다시 연결하고, Bluetooth 장치는 페어링 상태도 확인합니다.",
+      "설정 > 시스템 > 소리 > 문제 해결에서 출력 장치 문제 해결사를 실행합니다.",
+      "장치 관리자에서 해당 오디오 장치를 사용 안 함으로 설정한 뒤 다시 사용하도록 설정하거나, PC를 다시 시작합니다."
+    ],
+    "manualSteps_en": [
+      "Open Settings > System > Sound, check the current output device, switch to another available endpoint, then select the intended device again.",
+      "For USB or Bluetooth audio, disconnect and reconnect the device; for Bluetooth, also verify that it is paired.",
+      "Run the output-device troubleshooter from Settings > System > Sound.",
+      "In Device Manager, disable and re-enable the affected audio device, or restart the PC."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-13T21:45:52.245Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x88890018 오디오 장치 무효화",
+      "AUDCLNT_E_DEVICE_INVALIDATED 해결",
+      "Windows 출력 장치 연결 해제",
+      "0x88890018 audio endpoint invalidated",
+      "Windows audio device disconnected during playback"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-13T21:45:52.245Z",
+    "updatedAt": "2026-12-13T21:45:52.245Z",
+    "verifiedAt": "2026-12-13T21:45:52.245Z",
+    "verificationStatus": "verified"
   }
 ];
