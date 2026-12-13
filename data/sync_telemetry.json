@@ -1,7 +1,39 @@
 {
-  "totalSyncSuccesses": 10,
+  "totalSyncSuccesses": 14,
   "totalSyncFailures": 1,
   "syncRunRecords": [
+    {
+      "id": "gh-pull-1797154143066",
+      "timestamp": "2026-12-13T18:29:03.066+09:00",
+      "durationMs": 1344,
+      "syncedItemsCount": 2,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "gh-pull-1797153300796",
+      "timestamp": "2026-12-13T18:15:00.796+09:00",
+      "durationMs": 784,
+      "syncedItemsCount": 12,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "gh-pull-1797153076669",
+      "timestamp": "2026-12-13T18:11:16.669+09:00",
+      "durationMs": 930,
+      "syncedItemsCount": 12,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
+    {
+      "id": "gh-pull-1797153006989",
+      "timestamp": "2026-12-13T18:10:06.989+09:00",
+      "durationMs": 1246,
+      "syncedItemsCount": 54,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
     {
       "id": "run-1797150675458",
       "timestamp": "2026-12-13T17:31:15.458+09:00",
@@ -95,7 +127,7 @@
   "apiKeyUsageStats": {
     "GITHUB_ACTIONS": {
       "keyName": "GITHUB_ACTIONS",
-      "successCount": 9,
+      "successCount": 13,
       "failureCount": 0,
       "throttledCount": 0
     },
@@ -118,5 +150,5 @@
       "throttledCount": 0
     }
   },
-  "updatedAt": "2026-12-13T17:31:15.458+09:00"
+  "updatedAt": "2026-12-13T18:29:03.068+09:00"
 }

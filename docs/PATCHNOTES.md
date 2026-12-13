@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.13)
+# Patch Note - System Update (v3.123.14)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.13`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.14`.)
+
+---
+
+## [v3.123.14] - 2026-12-13 (KST)
+
+### 🔧 24h 관리자 기록 점검 · 원격 역오염/역제안 이중 차단 · 유지보수 경고 재산정 · 232건 전수 무결성 복구 (`v3.123.14`)
+- **원격 병합/저장 클린 보호 & 유지보수 직후 경고 재산정 (`server.ts`, `lib/link-repair-engine.ts`)**: `syncGithubDatasetIntoMainData`와 `saveIssuesToServer`에서 로컬 검증 완료 클린 이슈가 구형/오류 원격 데이터로 덮어씌워지며 `0 added, 12 updated` 루프와 허위 `hasBrokenLinks`가 재유입되던 결함을 차단하고, `runMaintenance` 완료 후 잔여 오류 건수를 즉시 재계산하도록 보강했습니다. 또한 `sanitizeAndDeduplicateLinkProposals`에서 동일 URL·역전(`learn`→`support`) 제안을 제거하고 `hasMalformedSupportMicrosoftUrl` 변형 GUID 차단 목록을 확장했습니다.
+- **232건 전수 404/오매칭 교정 & `v3.123.14` 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `data/link_repair_proposals.json`, `docs/*`)**: 404/400 Support URL 39건, 허위 플래그 4건, 신규 수집 `0x800705B4` Win32 코드 범위(`1300-1699`)를 Strict HTTP 200 공식 Learn 문서로 교정해 전체 `232건` 무결성(`brokenMeta: 0, liveBad: 0, badProposals: 0`)을 달성하고 전 코드·12종 문서를 `v3.123.14`로 동기화했습니다.
 
 ---
 

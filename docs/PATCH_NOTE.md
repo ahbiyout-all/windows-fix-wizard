@@ -1,6 +1,29 @@
-# Patch Note - System Update (v3.123.13)
+# Patch Note - System Update (v3.123.14)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.14] - 2026-12-13 (KST)
+
+### 🚀 Major New Features & Integrations
+- **유지보수 직후 관리자 링크 경고 통계 실시간 재산정 및 제안 큐 구조 정화 (`server.ts`, `lib/link-repair-engine.ts`)**:
+  - `runMaintenance`가 `runServerLinkAutoRepair` 완료(`changedIssues === true`) 직후 활성 DB의 잔여 `hasBrokenLinks`·`brokenIssueIds`를 즉시 재집계해 `lastMaintenanceResult.brokenLinksCount`와 `linkCheck` 요약에 반영함으로써 교정 완료 후에도 관리자 UI 배너에 이전 오류 건수(`20건`)가 잔류하던 불일치를 해소했습니다.
+  - `sanitizeAndDeduplicateLinkProposals`에 동일 URL 무의미 교정(`originalUrl === proposedUrl`) 및 정상/오류 방향이 역전된 `learn.microsoft.com` → `support.microsoft.com` 역제안 차단 규칙을 추가하고 대기 제안 큐를 정화(`30건` 역제안 제거)했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **원격 병합·서버 저장 시 클린 이슈 역오염 및 Support 변형 GUID 유입 이중 차단 (`server.ts`, `lib/link-repair-engine.ts`)**:
+  - `syncGithubDatasetIntoMainData` 및 `saveIssuesToServer`에 `remoteBrokenSet` / `incomingBrokenSet` 검증과 `!hasMalformedSupportMicrosoftUrl(u)` 가드를 추가하고, 로컬에서 이미 정상 검증된 클린 이슈(`localIsVerifiedClean && incomingFlaggedBroken` / `remoteFlaggedBroken`)를 구형/오류 원격 데이터셋이 덮어쓰거나 `remoteHasNewerLinkCheck`로 허위 `hasBrokenLinks: true`를 재주입하는 루프(`0 added, 12 updated`)를 원천 차단했습니다.
+  - `hasMalformedSupportMicrosoftUrl` 차단 패턴에 최근 24시간 수집·감사에서 적발된 HTTP 400/404 변형 Support GUID(`10b4104d`, `5c62b728`, `ec62f46c`, `70362f6d`, `4b55700f`, `93ed1bcf`, `ef3800e0`, `1748541c`, `09d8fb64`, `3ac80b08` 등)를 추가해 AI/원격 재유입을 선제 차단했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **지난 24시간 관리자 활동 오류 전수 교정 & 전수 232건 Strict HTTP 200 정합화 (`data/issues.json`, `src/data/knownIssues.ts`, `data/link_repair_proposals.json`, `data/maintenance_config.json`, `data/system_config.json`)**:
+  - 지난 24시간 관리자 로그 및 데이터셋 점검에서 확인된 404/400 깨진 URL 보유 이슈 39건, 허위 `hasBrokenLinks: true` 플래그 4건, 신규 수집 이슈 `#232`(`0x800705B4 ERROR_TIMEOUT` Win32 오류 범위 `1700-3999` → `1300-1699` 경로 오표기)를 모두 Strict HTTP 200 검증된 공식 Microsoft Learn URL로 교정했습니다.
+  - 전체 `232건`(`157` 고유 URL)을 `2`건/`250ms` 페이싱으로 전수 실검증해 `staticBad: 0`, `brokenMeta: 0`, `missingUrl: 0`, `refusalBad: 0`, `liveBad: 0`, `badProposals: 0` 상태를 달성하고 `maintenance_config.json`·`system_config.json`·`src/data/knownIssues.ts`·`github-feed.json`을 일괄 동기화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·AI 라우터·레지스트리·12종 운영 문서 `v3.123.14` 일괄 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 클라이언트·서버·AI 라우터(`User-Agent`)·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-13 KST`)를 `v3.123.14`로 동기화했습니다.
 
 ---
 

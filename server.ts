@@ -260,7 +260,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.13';
+  return '3.123.14';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1343,20 +1343,35 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         issueId = existingLocal.id || issueId;
         const incomingUrlsRaw = Array.isArray(cleanIssue.sourceUrls) ? cleanIssue.sourceUrls : [];
         const existingUrlsRaw = Array.isArray(existingLocal.sourceUrls) ? existingLocal.sourceUrls : [];
+        const incomingBrokenSet = new Set(
+          (Array.isArray(cleanIssue.brokenLinks) ? cleanIssue.brokenLinks : []).map((u: any) => String(u).trim())
+        );
         const incomingSpecificUrls = incomingUrlsRaw.filter(
           (u: any) =>
             typeof u === 'string' &&
+            !incomingBrokenSet.has(u.trim()) &&
+            !hasMalformedSupportMicrosoftUrl(u) &&
             !isGenericMicrosoftLandingUrl(u) &&
             !isOffTopicMicrosoftUrl(u, cleanIssue)
         );
         const existingSpecificUrls = existingUrlsRaw.filter(
           (u: any) =>
             typeof u === 'string' &&
+            !hasMalformedSupportMicrosoftUrl(u) &&
             !isGenericMicrosoftLandingUrl(u) &&
             !isOffTopicMicrosoftUrl(u, existingLocal)
         );
+        const incomingFlaggedBroken =
+          cleanIssue.hasBrokenLinks === true ||
+          incomingBrokenSet.size > 0 ||
+          incomingSpecificUrls.length === 0;
+        const localIsVerifiedClean =
+          existingSpecificUrls.length > 0 &&
+          existingLocal.hasBrokenLinks !== true &&
+          (!Array.isArray(existingLocal.brokenLinks) || existingLocal.brokenLinks.length === 0);
         const useExistingSpecificUrls =
-          incomingSpecificUrls.length === 0 && existingSpecificUrls.length > 0;
+          (incomingSpecificUrls.length === 0 && existingSpecificUrls.length > 0) ||
+          (localIsVerifiedClean && incomingFlaggedBroken);
         const resolvedSourceUrls = useExistingSpecificUrls
           ? existingSpecificUrls
           : (incomingSpecificUrls.length > 0 ? incomingSpecificUrls : incomingUrlsRaw);
@@ -1364,7 +1379,10 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
           JSON.stringify(existingUrlsRaw) === JSON.stringify(resolvedSourceUrls);
         const localCheckMs = existingLocal.lastLinkCheckAt ? new Date(existingLocal.lastLinkCheckAt).getTime() : 0;
         const incomingCheckMs = cleanIssue.lastLinkCheckAt ? new Date(cleanIssue.lastLinkCheckAt).getTime() : 0;
-        const keepLocalLinkState = useExistingSpecificUrls || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= incomingCheckMs);
+        const keepLocalLinkState =
+          useExistingSpecificUrls ||
+          (localIsVerifiedClean && incomingFlaggedBroken) ||
+          (sameSourceUrls && localCheckMs > 0 && localCheckMs >= incomingCheckMs);
         const rawBroken = keepLocalLinkState
           ? (Array.isArray(existingLocal.brokenLinks) ? existingLocal.brokenLinks : [])
           : (Array.isArray(cleanIssue.brokenLinks) ? cleanIssue.brokenLinks : []);
@@ -1387,6 +1405,7 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         const incomingSpecificUrls = incomingUrlsRaw.filter(
           (u: any) =>
             typeof u === 'string' &&
+            !hasMalformedSupportMicrosoftUrl(u) &&
             !isGenericMicrosoftLandingUrl(u) &&
             !isOffTopicMicrosoftUrl(u, cleanIssue)
         );
@@ -3719,6 +3738,21 @@ async function runMaintenance(options: {
             });
             if (!repairRes.lockSkipped && repairRes.report) {
               linkResult += ` · 무료 AI 자동 교정 ${repairRes.report.autoAppliedCount}건 반영`;
+              if (repairRes.changedIssues) {
+                const checkedIdSet = new Set(issuesToCheck.map((item: any) => String(item?.id || '')));
+                const refreshedIssues = readLocalCollection('issues');
+                const remainingBroken = refreshedIssues.filter(
+                  (item: any) =>
+                    item?.id &&
+                    checkedIdSet.has(String(item.id)) &&
+                    (item.hasBrokenLinks === true || (Array.isArray(item.brokenLinks) && item.brokenLinks.length > 0))
+                );
+                brokenLinksCount = remainingBroken.length;
+                brokenIssueIds.length = 0;
+                for (const item of remainingBroken.slice(0, 20)) {
+                  brokenIssueIds.push(String(item.id));
+                }
+              }
             }
           } catch (repErr: any) {
             console.warn("[MAINTENANCE] Link auto-repair pass skipped:", repErr?.message || repErr);
@@ -4234,9 +4268,13 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
           const localTime = existing.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
           const remoteUrlsRaw = Array.isArray(remote.sourceUrls) ? remote.sourceUrls : [];
           const existingUrlsRaw = Array.isArray(existing.sourceUrls) ? existing.sourceUrls : [];
+          const remoteBrokenSet = new Set(
+            (Array.isArray(remote.brokenLinks) ? remote.brokenLinks : []).map((u: any) => String(u).trim())
+          );
           const remoteSpecificUrls = remoteUrlsRaw.filter(
             (u: any) =>
               typeof u === 'string' &&
+              !remoteBrokenSet.has(u.trim()) &&
               !hasMalformedSupportMicrosoftUrl(u) &&
               !isGenericMicrosoftLandingUrl(u) &&
               !isOffTopicMicrosoftUrl(u, remote)
@@ -4249,10 +4287,17 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
               !isOffTopicMicrosoftUrl(u, existing)
           );
           const localCheckMs = existing.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
-          const localVerifiedCleanAfterRemote =
+          const remoteFlaggedBroken =
+            remote.hasBrokenLinks === true ||
+            remoteBrokenSet.size > 0 ||
+            remoteSpecificUrls.length === 0;
+          const localIsVerifiedClean =
             existingSpecificUrls.length > 0 &&
             existing.hasBrokenLinks !== true &&
-            localCheckMs > remoteTime;
+            (!Array.isArray(existing.brokenLinks) || existing.brokenLinks.length === 0);
+          const localVerifiedCleanAfterRemote =
+            localIsVerifiedClean &&
+            (localCheckMs > remoteTime || remoteFlaggedBroken);
           const effectiveRemoteUrls =
             localVerifiedCleanAfterRemote
               ? existingSpecificUrls
@@ -4263,10 +4308,10 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
           const sameSourceUrls =
             JSON.stringify(existingUrlsRaw) === JSON.stringify(effectiveRemoteUrls);
           const remoteCheckMs = remote.lastLinkCheckAt ? new Date(remote.lastLinkCheckAt).getTime() : 0;
-          const remoteHasNewerLinkCheck = sameSourceUrls && remoteCheckMs > localCheckMs;
+          const remoteHasNewerLinkCheck = sameSourceUrls && !remoteFlaggedBroken && remoteCheckMs > localCheckMs;
 
           if ((remoteTime > localTime && !localVerifiedCleanAfterRemote) || remoteHasNewerLinkCheck) {
-            const keepLocalLinkState = preserveLocalUrls || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
+            const keepLocalLinkState = preserveLocalUrls || (localIsVerifiedClean && remoteFlaggedBroken) || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
             const rawBroken = keepLocalLinkState
               ? (Array.isArray(existing.brokenLinks) ? existing.brokenLinks : [])
               : (Array.isArray(remote.brokenLinks) ? remote.brokenLinks : []);

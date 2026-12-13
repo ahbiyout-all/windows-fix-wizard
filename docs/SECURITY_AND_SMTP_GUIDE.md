@@ -1,4 +1,4 @@
-# WinFix Security Hardening & Real SMTP Gateway Guide (v3.123.13)
+# WinFix Security Hardening & Real SMTP Gateway Guide (v3.123.14)
 
 This document provides a detailed technical reference for the application security mechanisms, admin-only authentication boundaries, rate limiting policies, HTTP response headers, outbound URL/keyless-AI protections, and the real SMTP email delivery gateway implemented in Windows Fix Wizard.
 

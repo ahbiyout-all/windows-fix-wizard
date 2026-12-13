@@ -161,7 +161,7 @@ export function hasMalformedSupportMicrosoftUrl(rawUrl: string): boolean {
       }
       // Reject obvious sequential-hex AI hallucinated UUIDs and near-clone mutations of canonical Support GUIDs
       if (
-        /(?:1a2b3c4d|3a1b2c4d|1e2f3a4b5c6d|1d2e3f4a5b6c|1a2b3c4d5e6f|6e2d4c3a1b2c|1c9e0f2b4d3e|5d9a1b2c3d4e|2f3d4e5f6a7b|01234567|12345678|abcdef01|fedcba98|893f1d5e|795e5682|19bc41eb|2f7a1e3b|5c4e2b4d|6e5b1c3e|5c8d6e4b|4f2e1a3d|7b6d8d1e|9a0d5b5f|9426eef8|1fa90056|8610eb3f|c470661a|a33a5b0b|19544158|f0e54451)/.test(
+        /(?:1a2b3c4d|3a1b2c4d|1e2f3a4b5c6d|1d2e3f4a5b6c|1a2b3c4d5e6f|6e2d4c3a1b2c|1c9e0f2b4d3e|5d9a1b2c3d4e|2f3d4e5f6a7b|01234567|12345678|abcdef01|fedcba98|893f1d5e|795e5682|19bc41eb|2f7a1e3b|5c4e2b4d|6e5b1c3e|5c8d6e4b|4f2e1a3d|7b6d8d1e|9a0d5b5f|9426eef8|1fa90056|8610eb3f|c470661a|a33a5b0b|19544158|f0e54451|10b4104d|3d29aeb1|09096754|5c62b728|15642510|09cd354a|12a84e62|09d05e45|5c62bfe8|2365b210c4d9|a4342371b010|37d6dae777a2|e2b2fb98|09d90571|79aa868f|7302370e|166580f4|4718100b|08da0ce5|79452b48|126a875d|4b4574d1|c39005d4|b3b3ef5b|6e0da656|5c622672|927978e8|671752b5|6a78-3370b1fd0259|2d767185|5c62726c|88167f65|6dda-92e5d041fe09|7f0ba4a8|1b771343|ec62f46c|70362f6d|4b55700f|93ed1bcf|ef3800e0|1748541c|09d8fb64|3ac80b08)/.test(
           candidateId
         )
       ) {
@@ -389,10 +389,21 @@ export function sanitizeAndDeduplicateLinkProposals(
   const sorted = [...proposals]
     .filter((p) => {
       if (!p || typeof p !== 'object' || !p.id || !p.issueId || !p.proposedUrl) return false;
+      const origUrl = typeof p.originalUrl === 'string' ? p.originalUrl.trim() : '';
       const propUrl = String(p.proposedUrl).trim();
+      if (origUrl && origUrl.replace(/\/+$/, '').toLowerCase() === propUrl.replace(/\/+$/, '').toLowerCase()) {
+        return false;
+      }
       if (!isSafeExternalHttpUrl(propUrl) || !isOfficialMicrosoftDomain(propUrl)) return false;
       if (hasMalformedSupportMicrosoftUrl(propUrl)) return false;
       if (isGenericMicrosoftLandingUrl(propUrl)) return false;
+      try {
+        const origHost = origUrl ? new URL(origUrl).hostname.toLowerCase() : '';
+        const propHost = new URL(propUrl).hostname.toLowerCase();
+        if (origHost === 'learn.microsoft.com' && propHost === 'support.microsoft.com') {
+          return false;
+        }
+      } catch {}
       if (
         isOffTopicMicrosoftUrl(propUrl, {
           code: p.issueCode,
@@ -789,7 +800,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.13',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.14',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)

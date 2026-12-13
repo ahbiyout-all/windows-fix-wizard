@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.13)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.14)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.13)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.14)
 
 ---
 
@@ -28,7 +28,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.123.13 최신 버전 주요 업데이트 안내
+### 🚀 이번 v3.123.14 최신 버전 주요 업데이트 안내
+- **24h 관리자 기록 점검 · 원격 역오염/역제안 이중 차단 · 유지보수 경고 재산정 & 232건 무결성 복구 (v3.123.14)**: `syncGithubDatasetIntoMainData`와 `saveIssuesToServer`에서 로컬 검증 완료 클린 이슈가 구형/오류 원격 데이터로 덮어씌워지는 재동기화 루프와 허위 `hasBrokenLinks` 재유입을 차단하고, 유지보수 직후 잔여 오류 건수를 즉시 재산정하며 `sanitizeAndDeduplicateLinkProposals` 역전(`learn`→`support`) 제안 정화 및 `hasMalformedSupportMicrosoftUrl` 변형 GUID 차단 확장·전수 232건 Strict HTTP 200 공식 Learn 문서 정합화를 완료했습니다.
 - **24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 & WAF/429 오탐 해소 · 231건 전수 링크 교정 (v3.123.13)**: `hasMalformedSupportMicrosoftUrl`로 AI 변형 GUID를 차단하되 HTTP 200 MS Support Taxonomy 2b 경로를 정확히 허용하고, Azure Front Door WAF `403`(`x-azure-ref`)과 실제 `404` 분리·2건/250ms 페이싱·수집기/서버 Strict HTTP `2xx` 그라운딩·원격 병합 보호 가드(`localVerifiedCleanAfterRemote`) 및 231건 지식베이스 링크 전수 교정을 완료했습니다.
 - **24h 관리자 기록 전수 감사 · Vault 상태 보호 & 워치독·링크 제안 정화 (v3.123.12)**: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 병합 중복 제거(`sanitizeAndDeduplicateLinkProposals`)·Store/개발자 경로 오매칭 차단 및 MS Learn 포럼 하향·4건 교정을 완료했습니다.
 - **자아성찰 심층 감사 · 오매칭 Microsoft URL 차단 & `brokenLinks`·시드 스크립트 정합화 (v3.123.11)**: `isOffTopicMicrosoftUrl` 및 Learn 검색 관련도 임계치 강화로 비-Windows 제품·주제 불일치 URL 유입을 차단하고, 잔여 `brokenLinks` 오경보 제거·오매칭 4건 교정·시드 이슈 7건 마법사/로컬 진단 PowerShell 스크립트 생성 폴백을 통일했습니다.
@@ -44,7 +45,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.13 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.14 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -89,7 +90,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.13 (Official Stable Release)** |
+| **소프트웨어 버전** | **v3.123.14 (Official Stable Release)** |
 | **최신 업데이트 일자** | 2026년 12월 13일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
@@ -119,8 +120,9 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.13`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.14`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.123.14 (2026-12-13)**: 24h 관리자 기록 점검 — 원격 병합/저장 클린 이슈 역오염 차단(`0 added, 12 updated` 루프 및 허위 `hasBrokenLinks` 방지), `runMaintenance` 완료 후 경고 건수 실시간 재산정, 역전(`learn`→`support`)·동일 URL 제안 정화 및 변형 Support GUID 차단 확장·232건 전수 Strict HTTP 200 정합화
 - **v3.123.13 (2026-12-13)**: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(`hasMalformedSupportMicrosoftUrl`), Azure WAF `403`·Akamai `429` 오탐 해소(`2`건/`250ms` 페이싱), 수집기/서버 Strict `2xx` 그라운딩 및 원격 병합 최신 검증 상태 보호·`originalUrl` 쿨다운 해제, 231건 KB 링크 전수 교정 및 `v3.123.13` 동기화
 - **v3.123.12 (2026-12-12)**: 24h 관리자 기록 전수 감사 — `applyRestoredSystemConfig` 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(`83건 → 36건`), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정
 - **v3.123.11 (2026-12-11)**: 자아성찰 심층 감사 — `isOffTopicMicrosoftUrl` 비-Windows·주제 오매칭 URL 차단 및 Learn 검색 관련도 임계치 강화, `brokenLinks` 잔여 오경보 전 구간 정합화·오매칭/404 4건 교정·제네릭 제안 정화, 시드 이슈 7건 마법사/로컬 진단 PowerShell 스크립트 폴백 통일 및 전 문서 `v3.123.11` 동기화
