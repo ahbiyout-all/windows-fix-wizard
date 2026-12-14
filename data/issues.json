@@ -11015,11 +11015,11 @@
       "In Device Manager, disable and re-enable the affected audio device, or restart the PC."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows"
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/recovering-from-an-invalid-device-error"
     ],
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T21:45:52.245Z",
+    "lastLinkCheckAt": "2026-12-14T17:43:00.000+09:00",
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
       "Windows 11",
@@ -11037,8 +11037,8 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-13T21:45:52.245Z",
-    "updatedAt": "2026-12-13T21:45:52.245Z",
-    "verifiedAt": "2026-12-13T21:45:52.245Z",
+    "updatedAt": "2026-12-14T17:43:00.000+09:00",
+    "verifiedAt": "2026-12-14T17:43:00.000+09:00",
     "verificationStatus": "verified"
   },
   {
@@ -11138,7 +11138,7 @@
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x109---critical-structure-corruption",
-      "https://support.microsoft.com/en-us/windows/experience/backup-recovery/using-system-file-checker-in-windows"
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -11147,10 +11147,84 @@
     ],
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-14T17:18:21.596+09:00",
+    "lastLinkCheckAt": "2026-12-14T17:43:00.000+09:00",
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-14T17:18:21.596+09:00",
+    "updatedAt": "2026-12-14T17:43:00.000+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797236301608-0"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x0000007E",
+    "title": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED 블루스크린(0x0000007E)",
+    "title_en": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED Blue Screen (0x0000007E)",
+    "symptoms": "Windows가 예기치 않은 시스템 스레드 예외를 처리하지 못해 0x0000007E 오류와 함께 블루스크린이 표시되고 재부팅됩니다. 화면에 문제가 된 드라이버 파일명이 함께 나타날 수 있으며, 드라이버 업데이트·하드웨어 변경·시스템 업데이트 이후 발생하는 경우가 있습니다.",
+    "symptoms_en": "Windows displays a blue screen with bug check 0x0000007E and restarts after failing to handle a system thread exception. A driver filename may appear on the screen, and the issue can follow a driver update, hardware change, or system update.",
+    "script": "Get-CimInstance Win32_PnPSignedDriver | Select-Object DeviceName, DriverVersion, DriverDate, InfName | Sort-Object DriverDate -Descending",
+    "manualSteps": [
+      "블루스크린에 드라이버 파일명이 표시되면 기록하고, 해당 장치의 제조업체 지원 페이지에서 호환 드라이버를 설치하세요.",
+      "Windows가 정상적으로 시작되지 않으면 Windows 복구 환경에서 문제 해결 > 고급 옵션 > 시작 설정 > 다시 시작을 선택한 뒤 안전 모드로 부팅하세요.",
+      "최근 설치한 드라이버나 하드웨어를 제거하거나 이전 드라이버로 되돌린 다음 재시작하세요.",
+      "관리자 권한 터미널에서 sfc /scannow를 실행하고, 완료 후 DISM /Online /Cleanup-Image /RestoreHealth를 실행하세요.",
+      "오류가 계속되면 메모리 진단을 실행하고 덤프 파일을 확인해 충돌을 일으킨 드라이버를 좁히세요."
+    ],
+    "manualSteps_en": [
+      "If the blue screen names a driver file, record it and install a compatible driver from the device manufacturer's support site.",
+      "If Windows will not start normally, use Windows Recovery Environment: Troubleshoot > Advanced options > Startup Settings > Restart, then boot into Safe Mode.",
+      "Remove the recently installed driver or hardware, or roll the driver back, and restart.",
+      "Run sfc /scannow in an elevated terminal, then run DISM /Online /Cleanup-Image /RestoreHealth.",
+      "If the error persists, run Windows Memory Diagnostic and inspect crash dumps to identify the offending driver."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7e--system-thread-exception-not-handled",
+      "https://support.microsoft.com/en-us/windows/start-your-pc-in-safe-mode-in-windows-92c27cff-db89-8644-1ce4-b3e5e56fe234"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797239380240-0",
+    "createdAt": "2026-12-14T18:05:00.896+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x0000009F",
+    "title": "DRIVER_POWER_STATE_FAILURE 전원 상태 드라이버 블루스크린(0x0000009F)",
+    "title_en": "DRIVER_POWER_STATE_FAILURE Blue Screen (0x0000009F)",
+    "symptoms": "절전 모드 진입·해제, 종료 또는 재시작 중 드라이버가 전원 상태 변경 요청에 제때 응답하지 않아 0x0000009F 블루스크린이 발생할 수 있습니다. 노트북에서 도킹 스테이션, USB 장치, 무선 어댑터 또는 그래픽 드라이버와 관련해 나타나는 경우가 있습니다.",
+    "symptoms_en": "A 0x0000009F blue screen can occur during sleep, wake, shutdown, or restart when a driver fails to respond to a power-state transition request in time. On laptops, it may be associated with a dock, USB device, wireless adapter, or graphics driver.",
+    "script": "powercfg /a; powercfg /devicequery wake_armed",
+    "manualSteps": [
+      "최근 연결한 USB 장치나 도킹 스테이션을 분리하고 문제가 재현되는지 확인하세요.",
+      "장치 관리자에서 네트워크 어댑터, 그래픽 어댑터, 칩셋 및 USB 컨트롤러 드라이버를 제조업체의 최신 호환 버전으로 업데이트하세요.",
+      "문제가 드라이버 업데이트 직후 시작됐다면 장치 관리자에서 해당 장치의 드라이버 롤백을 시도하세요.",
+      "장치 관리자에서 해당 장치의 속성 > 전원 관리로 이동해 '전원을 절약하기 위해 컴퓨터가 이 장치를 끌 수 있음' 옵션을 해제하고 테스트하세요.",
+      "전원 설정을 기본값으로 복원하려면 관리자 권한 터미널에서 powercfg /restoredefaultschemes를 실행한 뒤 재시작하세요."
+    ],
+    "manualSteps_en": [
+      "Disconnect recently added USB devices or a docking station and check whether the issue recurs.",
+      "Update network, graphics, chipset, and USB controller drivers using compatible versions from the device manufacturer's support site.",
+      "If the problem began immediately after a driver update, try rolling back that device's driver in Device Manager.",
+      "In Device Manager, open the affected device's Properties > Power Management, clear \"Allow the computer to turn off this device to save power,\" and test again.",
+      "To restore default power schemes, run powercfg /restoredefaultschemes in an elevated terminal and restart."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797239380240-1",
+    "createdAt": "2026-12-14T18:05:00.896+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   }
 ]
