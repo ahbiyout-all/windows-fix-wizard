@@ -1,22 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-14T07:41:00.590Z",
+  "lastCollectedAt": "2026-12-14T08:18:21.646Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
-  "targetCategory": "하드웨어/드라이버",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 237,
+  "targetCategory": "성능/프리징",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 238,
   "newIssues": [
     {
-      "id": "ai-cron-1797234052020-0",
-      "code": "0x800F0923",
-      "title": "Windows 10/11 드라이버 호환성 차단 오류 0x800F0923",
-      "category": "하드웨어/드라이버"
-    },
-    {
-      "id": "ai-cron-1797234052021-1",
-      "code": "0x800F024B",
-      "title": "Windows 10/11 장치 드라이버 메타데이터 오류 0x800F024B",
-      "category": "하드웨어/드라이버"
+      "id": "ai-cron-1797236301608-0",
+      "code": "0x00000109 (CRITICAL_STRUCTURE_CORRUPTION)",
+      "title": "Windows 10/11에서 CRITICAL_STRUCTURE_CORRUPTION(0x109) 블루스크린과 간헐적 프리징 진단",
+      "category": "성능/프리징"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }

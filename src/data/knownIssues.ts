@@ -131,8 +131,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00",
-    "script": "# Windows System Integrity Repair Script (CRITICAL_PROCESS_DIED)\r\n# Target: SFC System File Checker & DISM Image Servicing\r\n\r\nWrite-Host \"[1/3] Running System File Checker (SFC)...\" -ForegroundColor Cyan\r\nsfc /scannow\r\n\r\nWrite-Host \"[2/3] Checking Component Store Health via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /CheckHealth\r\n\r\nWrite-Host \"[3/3] Restoring Component Store Corruption via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /RestoreHealth\r\n\r\nWrite-Host \"[+] System file integrity repair complete. Please restart your system.\" -ForegroundColor Green"
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-activation-error",
@@ -263,8 +262,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00",
-    "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green"
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-hardware-flicker",
@@ -352,8 +350,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00",
-    "script": "# Windows System Integrity Repair Script (SYSTEM_RESOURCES_MAX)\r\n# Target: SFC System File Checker & DISM Image Servicing\r\n\r\nWrite-Host \"[1/3] Running System File Checker (SFC)...\" -ForegroundColor Cyan\r\nsfc /scannow\r\n\r\nWrite-Host \"[2/3] Checking Component Store Health via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /CheckHealth\r\n\r\nWrite-Host \"[3/3] Restoring Component Store Corruption via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /RestoreHealth\r\n\r\nWrite-Host \"[+] System file integrity repair complete. Please restart your system.\" -ForegroundColor Green"
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "seed-fs-system",
@@ -397,8 +394,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00",
-    "script": "# Windows Update 0X80070057 Automated Repair Script\r\n# Target: Reset Windows Update Components & SoftwareDistribution Cache\r\n\r\nWrite-Host \"[1/5] Stopping Windows Update & BITS Services...\" -ForegroundColor Cyan\r\nStop-Service -Name \"wuauserv\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"bits\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"cryptsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/5] Purging Update Cache Directories...\" -ForegroundColor Cyan\r\nRemove-Item -Path \"$env:SystemRoot\\SoftwareDistribution\\Download\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\nRemove-Item -Path \"$env:SystemRoot\\System32\\catroot2\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[3/5] Re-registering Update DLL Libraries...\" -ForegroundColor Cyan\r\nregsvr32.exe /s wuaueng.dll\r\nregsvr32.exe /s qmgr.dll\r\n\r\nWrite-Host \"[4/5] Restarting Core Update Services...\" -ForegroundColor Cyan\r\nStart-Service -Name \"cryptsvc\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"bits\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"wuauserv\" -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[5/5] Triggering Windows Update Detection Cycle...\" -ForegroundColor Cyan\r\nusoclient StartScan\r\n\r\nWrite-Host \"[+] Windows Update repair complete. Retry updating now.\" -ForegroundColor Green"
+    "updatedAt": "2026-12-02T11:46:25.567+09:00"
   },
   {
     "id": "kb-update-0x80070003",
@@ -440,8 +436,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-03T11:31:47.218+09:00",
-    "source": "GitHub Actions Autonomous Collector"
+    "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-update-0x80070422",
@@ -482,8 +477,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-03T11:31:47.218+09:00",
-    "source": "GitHub Actions Autonomous Collector"
+    "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-update-0x800f081f",
@@ -526,8 +520,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-03T11:31:47.218+09:00",
-    "source": "GitHub Actions Autonomous Collector"
+    "updatedAt": "2026-12-03T11:31:47.218+09:00"
   },
   {
     "id": "kb-update-0x80070643",
@@ -720,7 +713,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Find the problematic app folder and append '.old' or delete it.",
       "Re-open Microsoft Store and retry the download."
     ],
-    "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green",
+    "script": "wsreset.exe",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
@@ -739,8 +732,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-06T17:11:04.972+09:00",
-    "source": "GitHub Actions Autonomous Collector"
+    "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -783,8 +775,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-06T17:11:04.972+09:00",
-    "source": "GitHub Actions Autonomous Collector"
+    "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "kb-hardware-code43",
@@ -826,8 +817,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
-    "updatedAt": "2026-12-06T17:11:04.972+09:00",
-    "source": "GitHub Actions Autonomous Collector"
+    "updatedAt": "2026-12-06T17:11:04.972+09:00"
   },
   {
     "id": "kb-performance-disk100",
@@ -11123,5 +11113,44 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-14T16:40:52.006+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797234052021-1"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x00000109 (CRITICAL_STRUCTURE_CORRUPTION)",
+    "title": "Windows 10/11에서 CRITICAL_STRUCTURE_CORRUPTION(0x109) 블루스크린과 간헐적 프리징 진단",
+    "title_en": "Diagnose CRITICAL_STRUCTURE_CORRUPTION (0x109) Blue Screens and Intermittent Freezes on Windows 10/11",
+    "symptoms": "시스템 커널 또는 중요 데이터 구조의 손상이 감지되면 0x109 블루스크린이 발생할 수 있습니다. 드라이버나 메모리 손상 등이 원인일 수 있으며, 발생 전 시스템이 멈추거나 응답하지 않을 수 있습니다.",
+    "symptoms_en": "A 0x109 bug check can occur when Windows detects corruption of the kernel or a critical data structure. Driver or memory corruption may be involved, and the system may freeze or become unresponsive beforehand.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Collecting non-destructive diagnostics for bug check 0x109...'\nGet-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 10 | Select-Object TimeCreated, ProviderName, Message | Format-List\nGet-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WHEA-Logger'} -MaxEvents 10 | Select-Object TimeCreated, Id, Message | Format-List\nGet-ChildItem -Path $env:SystemRoot\\Minidump -Filter '*.dmp' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 FullName, LastWriteTime\nWrite-Host 'Diagnostics only: no settings or files were changed.'",
+    "manualSteps": [
+      "오류가 다시 발생한 뒤 시작 메뉴에서 이벤트 뷰어를 열고 Windows 로그 > 시스템에서 오류 발생 시각의 BugCheck 이벤트(이벤트 ID 1001)를 확인합니다.",
+      "C:\\Windows\\Minidump에 생성된 최신 덤프 파일을 확인하고, 신뢰할 수 있는 디버깅 도구로 분석하거나 IT 지원 담당자에게 전달합니다.",
+      "최근 설치하거나 업데이트한 타사 드라이버를 확인합니다. 해당 장치 제조업체의 검증된 최신 드라이버가 있으면 설치하고, 문제가 업데이트 직후 시작됐다면 장치 관리자에서 이전 드라이버로 롤백합니다.",
+      "Windows 메모리 진단을 실행해 메모리 문제를 점검합니다. 진단 중에는 작업을 저장하고 재시작 안내에 따릅니다.",
+      "문제가 계속되면 중요한 파일을 백업한 뒤 덤프 파일, 오류 시각, 최근 드라이버 변경 사항을 함께 기록해 Microsoft 지원 또는 장치 제조업체에 문의합니다."
+    ],
+    "manualSteps_en": [
+      "After the error recurs, open Event Viewer and check Windows Logs > System for the BugCheck event (Event ID 1001) at the time of the crash.",
+      "Check for recent dump files in C:\\Windows\\Minidump. Analyze them with a trusted debugging tool or provide them to your IT support team.",
+      "Review recently installed or updated third-party drivers. Install a verified current driver from the device manufacturer, or use Device Manager to roll back a driver if the issue began immediately after its update.",
+      "Run Windows Memory Diagnostic to check for memory problems. Save your work first and follow the restart prompt.",
+      "If the problem persists, back up important files and contact Microsoft Support or the device manufacturer with the dump files, crash times, and recent driver changes."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x109---critical-structure-corruption",
+      "https://support.microsoft.com/en-us/windows/experience/backup-recovery/using-system-file-checker-in-windows"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-14T17:18:21.596+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-14T17:18:21.596+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797236301608-0"
   }
 ];
