@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.14)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.15)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.14)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.15)
 
 ---
 
@@ -53,6 +53,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
+- **24h 관리자 기록 점검 · Win32/HRESULT 코드 구간 자동 검증 · 유지보수 0건 오표기 해소 & 238건 정합화 (v3.123.15)**: `isOffTopicMicrosoftUrl`에 `0x8007XXXX`·`ERROR_<num>`과 Learn `system-error-codes--A-B-` 문서 구간 대조 검증기를 추가하고, `runMaintenance`의 `문서 0건 링크 검증` 오기록(`checkedCount: 0`) 해소·원격 병합 `!keepLocalLinkState` 무의미 재저장 루프 차단·`0x8007000E` 교정 및 전수 238건 Strict HTTP 200 무결성을 달성했습니다.
 - **24h 관리자 기록 점검 · 원격 역오염/역제안 이중 차단 · 유지보수 경고 재산정 & 232건 무결성 복구 (v3.123.14)**: `syncGithubDatasetIntoMainData`와 `saveIssuesToServer`에서 로컬 검증 완료 클린 이슈가 구형/오류 원격 데이터로 덮어씌워지는 재동기화 루프와 허위 `hasBrokenLinks` 재유입을 차단하고, 유지보수 직후 잔여 오류 건수를 즉시 재산정하며 `sanitizeAndDeduplicateLinkProposals` 역전(`learn`→`support`) 제안 정화 및 `hasMalformedSupportMicrosoftUrl` 변형 GUID 차단 확장·전수 232건 Strict HTTP 200 공식 Learn 문서 정합화를 완료했습니다.
 - **24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 & WAF/429 오탐 해소 · 231건 전수 링크 교정 (v3.123.13)**: `hasMalformedSupportMicrosoftUrl`로 AI 변형 GUID를 차단하되 HTTP 200 MS Support Taxonomy 2b 경로를 정확히 허용하고, Azure Front Door WAF `403`(`x-azure-ref`)과 실제 `404` 분리·2건/250ms 페이싱·수집기/서버 Strict HTTP `2xx` 그라운딩·원격 병합 보호 가드(`localVerifiedCleanAfterRemote`) 및 231건 지식베이스 링크 전수 교정을 완료했습니다.
 - **24h 관리자 기록 전수 감사 · Vault 상태 보호 & 워치독·링크 제안 정화 (v3.123.12)**: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 병합 중복 제거(`sanitizeAndDeduplicateLinkProposals`)·Store/개발자 경로 오매칭 차단 및 MS Learn 포럼 하향·4건 교정을 완료했습니다.
@@ -69,7 +70,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.14 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.15 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -108,8 +109,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.14** (Official Stable Release) |
-| **최신 업데이트 일자** | 2026년 12월 13일 (KST) |
+| **소프트웨어 버전** | **v3.123.15** (Official Stable Release) |
+| **최신 업데이트 일자** | 2026년 12월 14일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
 | **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
@@ -136,6 +137,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.123.15 (2026-12-14)**: 24h 관리자 기록 점검 — `isOffTopicMicrosoftUrl` Win32/HRESULT 코드 구간(`system-error-codes--A-B-`) 자동 대조 검증, `runMaintenance`의 `문서 0건 링크 검증` 오표기 해소 및 원격 병합 `!keepLocalLinkState` 무의미 재저장 차단, `0x8007000E` 교정 및 전수 238건 Strict HTTP 200 정합화
 - **v3.123.14 (2026-12-13)**: 24h 관리자 기록 점검 — 원격 병합/저장 클린 이슈 역오염 차단(`0 added, 12 updated` 루프 및 허위 `hasBrokenLinks` 방지), `runMaintenance` 완료 후 경고 건수 실시간 재산정, 역전(`learn`→`support`)·동일 URL 제안 정화 및 변형 Support GUID 차단 확장·232건 전수 Strict HTTP 200 정합화
 - **v3.123.13 (2026-12-13)**: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(`hasMalformedSupportMicrosoftUrl`), Azure WAF `403`·Akamai `429` 오탐 해소(`2`건/`250ms` 페이싱), 수집기/서버 Strict `2xx` 그라운딩 및 원격 병합 최신 검증 상태 보호·`originalUrl` 쿨다운 해제, 231건 KB 링크 전수 교정 및 `v3.123.13` 동기화
 - **v3.123.12 (2026-12-12)**: 24h 관리자 기록 전수 감사 — `applyRestoredSystemConfig` 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(`83건 → 36건`), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정
@@ -201,7 +203,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.123.14
+      🚀 OFFICIAL SYSTEM RELEASE v3.123.15
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -250,10 +252,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.123.14 주요 업데이트 사항
+      🚀 최신 v3.123.15 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>🔢 24h 관리자 기록 점검 · Win32/HRESULT 코드 구간 자동 검증 &amp; 유지보수 0건 오표기 해소 (v3.123.15)</b>: <code>isOffTopicMicrosoftUrl</code>에 <code>system-error-codes--A-B-</code> 구간 대조 가드를 추가하고, <code>runMaintenance</code>의 <code>문서 0건 링크 검증</code> 오표기 해소·원격 병합 <code>!keepLocalLinkState</code> 재저장 루프 방지·<code>0x8007000E</code> 교정 및 전수 238건 Strict HTTP 200 무결성을 달성했습니다.</li>
         <li><b>🧭 24h 관리자 기록 점검 · 원격 역오염/역제안 이중 차단 &amp; 232건 무결성 복구 (v3.123.14)</b>: 원격 병합·저장 시 로컬 검증 클린 이슈의 역덮어쓰기와 <code>0 added, 12 updated</code> 재동기화 루프를 차단하고, 유지보수 직후 잔여 오류 건수 실시간 재산정·역전(<code>learn</code>→<code>support</code>) 제안 정화·<code>hasMalformedSupportMicrosoftUrl</code> 변형 GUID 차단 확장 및 전수 232건 Strict HTTP 200 공식 Learn 문서 정합화를 완료했습니다.</li>
         <li><b>🧭 24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 &amp; WAF/429 오탐 해소 (v3.123.13)</b>: <code>hasMalformedSupportMicrosoftUrl</code>로 AI 변형 GUID 차단과 최신 MS Support Taxonomy 2b 경로 허용을 동시 구현하고, Azure WAF <code>403</code> vs 실제 <code>404</code> 정밀 분리·2건/250ms 페이싱·수집기/서버 Strict <code>2xx</code> 그라운딩·원격 병합 보호 및 231건 지식베이스 링크를 전수 교정했습니다.</li>
         <li><b>📌 24h 관리자 기록 전수 감사 · Vault 상태 보호 &amp; 워치독·링크 제안 정화 (v3.123.12)</b>: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 정화(<code>sanitizeAndDeduplicateLinkProposals</code>)·Store/개발자 경로 오매칭 차단 및 Learn Q&amp;A 포럼 하향을 적용했습니다.</li>
@@ -282,7 +285,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.123.14)
+          https://windows-fix-wizard.ai.studio/ (v3.123.15)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -375,11 +378,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.14</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.15</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 13일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 14일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -449,6 +452,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.123.15 (2026-12-14)</b>: 24h 관리자 기록 점검 — <code>isOffTopicMicrosoftUrl</code> Win32/HRESULT 코드 구간(<code>system-error-codes--A-B-</code>) 자동 대조 검증, <code>runMaintenance</code>의 <code>문서 0건 링크 검증</code> 오표기 해소 및 원격 병합 <code>!keepLocalLinkState</code> 재저장 차단, <code>0x8007000E</code> 교정 및 전수 238건 Strict HTTP 200 정합화</li>
         <li><b>v3.123.14 (2026-12-13)</b>: 24h 관리자 기록 점검 — 원격 병합/저장 클린 이슈 역오염 차단(<code>0 added, 12 updated</code> 루프 및 허위 <code>hasBrokenLinks</code> 방지), <code>runMaintenance</code> 완료 후 경고 건수 실시간 재산정, 역전(<code>learn</code>→<code>support</code>)·동일 URL 제안 정화 및 변형 Support GUID 차단 확장·232건 전수 Strict HTTP 200 정합화</li>
         <li><b>v3.123.13 (2026-12-13)</b>: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(<code>hasMalformedSupportMicrosoftUrl</code>), Azure WAF <code>403</code>·Akamai <code>429</code> 오탐 해소(<code>2</code>건/<code>250ms</code> 페이싱), 수집기/서버 Strict <code>2xx</code> 그라운딩 및 원격 병합 최신 검증 상태 보호·<code>originalUrl</code> 쿨다운 해제, 231건 KB 링크 전수 교정 및 <code>v3.123.13</code> 동기화</li>
         <li><b>v3.123.12 (2026-12-12)</b>: 24h 관리자 기록 전수 감사 — <code>applyRestoredSystemConfig</code> 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(<code>83건 → 36건</code>), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정</li>

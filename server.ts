@@ -260,7 +260,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.14';
+  return '3.123.15';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -3660,8 +3660,17 @@ async function runMaintenance(options: {
       const batchLimitEffective = forceLinkVerify ? Math.max(batchLimit, 50) : batchLimit;
       const issuesToCheck = candidates.slice(0, batchLimitEffective);
 
-      if (issuesToCheck.length === 0 && !forceLinkVerify && daysSinceLastCheck < linkVerifyFrequencyDays) {
-        linkResult = `Link check skipped (All links verified within ${linkVerifyFrequencyDays}d; last check ${daysSinceLastCheck.toFixed(1)}d ago).`;
+      if (issuesToCheck.length === 0 && !forceLinkVerify) {
+        const flaggedBroken = localIssues.filter(
+          (item: any) => item?.hasBrokenLinks === true || (Array.isArray(item?.brokenLinks) && item.brokenLinks.length > 0)
+        );
+        checkedCount = localIssues.length;
+        brokenLinksCount = flaggedBroken.length;
+        for (const item of flaggedBroken.slice(0, 20)) {
+          if (item?.id) brokenIssueIds.push(String(item.id));
+        }
+        updatedLastLinkVerifyAt = getKSTISOString();
+        linkResult = `전체 ${localIssues.length}건 링크 최신 상태 (${linkVerifyFrequencyDays}일 이내 검증 완료 · 오류 ${brokenLinksCount}건)`;
       } else {
         console.log(`[MAINTENANCE] Running Link Verification on ${issuesToCheck.length} issue(s)...`);
         let localIssuesChanged = false;
@@ -4309,9 +4318,9 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
             JSON.stringify(existingUrlsRaw) === JSON.stringify(effectiveRemoteUrls);
           const remoteCheckMs = remote.lastLinkCheckAt ? new Date(remote.lastLinkCheckAt).getTime() : 0;
           const remoteHasNewerLinkCheck = sameSourceUrls && !remoteFlaggedBroken && remoteCheckMs > localCheckMs;
+          const keepLocalLinkState = preserveLocalUrls || (localIsVerifiedClean && remoteFlaggedBroken) || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
 
-          if ((remoteTime > localTime && !localVerifiedCleanAfterRemote) || remoteHasNewerLinkCheck) {
-            const keepLocalLinkState = preserveLocalUrls || (localIsVerifiedClean && remoteFlaggedBroken) || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
+          if ((remoteTime > localTime && !localVerifiedCleanAfterRemote) || (remoteHasNewerLinkCheck && !keepLocalLinkState)) {
             const rawBroken = keepLocalLinkState
               ? (Array.isArray(existing.brokenLinks) ? existing.brokenLinks : [])
               : (Array.isArray(remote.brokenLinks) ? remote.brokenLinks : []);

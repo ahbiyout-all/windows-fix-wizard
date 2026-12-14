@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.14)
+# Patch Note - System Update (v3.123.15)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.14`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.15`.)
+
+---
+
+## [v3.123.15] - 2026-12-14 (KST)
+
+### 🔧 24h 관리자 기록 점검 · Win32/HRESULT 코드 구간 자동 검증 · 유지보수 0건 오표기 해소 · 238건 정합화 (`v3.123.15`)
+- **Win32 코드 구간 대조 가드 & 유지보수/동기화 안정화 (`lib/link-repair-engine.ts`, `server.ts`)**: `isOffTopicMicrosoftUrl`이 `0x8007XXXX`·`ERROR_<num>`과 Learn `system-error-codes--A-B-` URL 구간 불일치를 자동 차단하도록 보강하고, `runMaintenance`의 `문서 0건 링크 검증` 오기록(`checkedCount: 0`) 해소 및 `syncGithubDatasetIntoMainData`의 `!keepLocalLinkState` 무의미 재저장 가드를 적용했습니다.
+- **신규 수집 `0x8007000E` 교정 · 238건 전수 검증 & `v3.123.15` 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `docs/*`)**: `0x8007000E` 링크를 Strict HTTP 200 공식 Learn 문서(`system-error-codes--0-499-`, `common-hresult-values`)로 교정해 전체 `238건` 무결성을 달성하고 전 코드·12종 문서를 `v3.123.15`로 동기화했습니다.
 
 ---
 

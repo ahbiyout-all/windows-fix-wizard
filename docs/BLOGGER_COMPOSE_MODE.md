@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.14)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.15)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.14)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.15)
 
 ---
 
@@ -28,7 +28,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.123.14 최신 버전 주요 업데이트 안내
+### 🚀 이번 v3.123.15 최신 버전 주요 업데이트 안내
+- **24h 관리자 기록 점검 · Win32/HRESULT 코드 구간 자동 검증 · 유지보수 0건 오표기 해소 & 238건 정합화 (v3.123.15)**: `isOffTopicMicrosoftUrl`에 `0x8007XXXX`·`ERROR_<num>`과 Learn `system-error-codes--A-B-` 문서 구간 대조 검증기를 추가하고, `runMaintenance`의 `문서 0건 링크 검증` 오기록(`checkedCount: 0`) 해소·원격 병합 `!keepLocalLinkState` 무의미 재저장 루프 차단·`0x8007000E` 교정 및 전수 238건 Strict HTTP 200 무결성을 달성했습니다.
 - **24h 관리자 기록 점검 · 원격 역오염/역제안 이중 차단 · 유지보수 경고 재산정 & 232건 무결성 복구 (v3.123.14)**: `syncGithubDatasetIntoMainData`와 `saveIssuesToServer`에서 로컬 검증 완료 클린 이슈가 구형/오류 원격 데이터로 덮어씌워지는 재동기화 루프와 허위 `hasBrokenLinks` 재유입을 차단하고, 유지보수 직후 잔여 오류 건수를 즉시 재산정하며 `sanitizeAndDeduplicateLinkProposals` 역전(`learn`→`support`) 제안 정화 및 `hasMalformedSupportMicrosoftUrl` 변형 GUID 차단 확장·전수 232건 Strict HTTP 200 공식 Learn 문서 정합화를 완료했습니다.
 - **24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 & WAF/429 오탐 해소 · 231건 전수 링크 교정 (v3.123.13)**: `hasMalformedSupportMicrosoftUrl`로 AI 변형 GUID를 차단하되 HTTP 200 MS Support Taxonomy 2b 경로를 정확히 허용하고, Azure Front Door WAF `403`(`x-azure-ref`)과 실제 `404` 분리·2건/250ms 페이싱·수집기/서버 Strict HTTP `2xx` 그라운딩·원격 병합 보호 가드(`localVerifiedCleanAfterRemote`) 및 231건 지식베이스 링크 전수 교정을 완료했습니다.
 - **24h 관리자 기록 전수 감사 · Vault 상태 보호 & 워치독·링크 제안 정화 (v3.123.12)**: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 병합 중복 제거(`sanitizeAndDeduplicateLinkProposals`)·Store/개발자 경로 오매칭 차단 및 MS Learn 포럼 하향·4건 교정을 완료했습니다.
@@ -45,7 +46,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.14 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.15 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -90,8 +91,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.14 (Official Stable Release)** |
-| **최신 업데이트 일자** | 2026년 12월 13일 (KST) |
+| **소프트웨어 버전** | **v3.123.15 (Official Stable Release)** |
+| **최신 업데이트 일자** | 2026년 12월 14일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
@@ -120,8 +121,9 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.14`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.15`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.123.15 (2026-12-14)**: 24h 관리자 기록 점검 — `isOffTopicMicrosoftUrl` Win32/HRESULT 코드 구간(`system-error-codes--A-B-`) 자동 대조 검증, `runMaintenance`의 `문서 0건 링크 검증` 오표기 해소 및 원격 병합 `!keepLocalLinkState` 무의미 재저장 차단, `0x8007000E` 교정 및 전수 238건 Strict HTTP 200 정합화
 - **v3.123.14 (2026-12-13)**: 24h 관리자 기록 점검 — 원격 병합/저장 클린 이슈 역오염 차단(`0 added, 12 updated` 루프 및 허위 `hasBrokenLinks` 방지), `runMaintenance` 완료 후 경고 건수 실시간 재산정, 역전(`learn`→`support`)·동일 URL 제안 정화 및 변형 Support GUID 차단 확장·232건 전수 Strict HTTP 200 정합화
 - **v3.123.13 (2026-12-13)**: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(`hasMalformedSupportMicrosoftUrl`), Azure WAF `403`·Akamai `429` 오탐 해소(`2`건/`250ms` 페이싱), 수집기/서버 Strict `2xx` 그라운딩 및 원격 병합 최신 검증 상태 보호·`originalUrl` 쿨다운 해제, 231건 KB 링크 전수 교정 및 `v3.123.13` 동기화
 - **v3.123.12 (2026-12-12)**: 24h 관리자 기록 전수 감사 — `applyRestoredSystemConfig` 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(`83건 → 36건`), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정

@@ -1,6 +1,27 @@
-# Patch Note - System Update (v3.123.14)
+# Patch Note - System Update (v3.123.15)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.15] - 2026-12-14 (KST)
+
+### 🚀 Major New Features & Integrations
+- **Win32/HRESULT 오류 코드 구간 자동 대조 검증기 도입 (`lib/link-repair-engine.ts`)**:
+  - `isOffTopicMicrosoftUrl`에 `system-error-codes--<low>-<high>-` 문서 URL과 이슈의 Win32/HRESULT 코드(`0x8007XXXX` 하위 16비트 10진 변환 및 `ERROR_<num>`) 구간 일치 여부를 대조하는 검증 로직을 추가해, AI나 자동 교정 엔진이 실제 범위 밖의 오류 코드 문서를 연결하는 오매칭(예: `0x8007000E` `14` → `1700-3999` 오연결)을 수집·병합·유지보수 전 구간에서 자동 차단합니다.
+
+### 🛡️ Security Hardening & Authentication
+- **원격 동기화 무의미 재기록 루프 방지 가드 강화 (`server.ts`)**:
+  - `syncGithubDatasetIntoMainData`가 로컬 최신 링크 검증 상태 보존(`keepLocalLinkState === true`) 시 `remoteHasNewerLinkCheck` 분기로 불필요한 재저장을 반복하지 않도록 조건(`!keepLocalLinkState`)을 강화해 다중 부트/워치독 트리거 시 무의미한 `0 added, N updated` 루프를 방지했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **유지보수 스케줄러 `문서 0건 링크 검증` 오표기 해소 및 238건 전수 무결성 교정 (`server.ts`, `data/issues.json`, `src/data/knownIssues.ts`, `data/maintenance_config.json`, `data/system_config.json`)**:
+  - `runMaintenance`에서 최근 검증 주기 내 모든 이슈가 이미 최신 상태(`issuesToCheck.length === 0`)일 때 `daysSinceLastCheck >= linkVerifyFrequencyDays` 경계 조건으로 `문서 0건 링크 검증 완료` 및 `checkedCount: 0`을 기록하던 결함을 수정해 전체 활성 이슈 수(`checkedCount`)와 실제 잔여 오류 건수를 정확히 보고하도록 개선했습니다.
+  - 최근 24시간 내 신규 수집된 `ai-cron-1797154254854-0`(`0x8007000E E_OUTOFMEMORY`)의 잘못된 `system-error-codes--1700-3999-` 링크를 Strict HTTP 200 검증된 공식 Learn URL(`system-error-codes--0-499-`, `common-hresult-values`)로 교정하고, 전체 238건 전수 감사(`staticBad: 0`, `brokenMeta: 0`, `liveBad: 0`, `badProposals: 0`) 및 설정·시드 정합화를 완료했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·AI 라우터·레지스트리·12종 운영 문서 `v3.123.15` 일괄 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 클라이언트·서버·AI 라우터(`User-Agent`)·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-14 KST`)를 `v3.123.15`로 동기화했습니다.
 
 ---
 

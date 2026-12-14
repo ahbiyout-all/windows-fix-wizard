@@ -1,7 +1,7 @@
 {
-  "lastCatchupAt": 1797150592948,
+  "lastCatchupAt": 1797236286331,
   "lastReason": "boot",
-  "lastMode": "watchdog-catchup",
-  "updatedAt": "2026-12-13T17:31:15.459+09:00",
+  "lastMode": "watchdog-topup",
+  "updatedAt": "2026-12-14T17:18:21.647+09:00",
   "lastAddedCount": 1
 }

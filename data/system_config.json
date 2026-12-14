@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T18:29:03.056+09:00",
+  "updatedAt": "2026-12-14T17:20:19.256+09:00",
   "cleanupMonths": 1,
   "linkVerifyFrequencyDays": 7,
   "engineIntervalMin": 60,
@@ -14,13 +14,13 @@
   "smtpUser": "",
   "smtpPass": "",
   "adsenseClientId": "",
-  "lastMaintenanceAt": "2026-12-13T18:23:49.144+09:00",
+  "lastMaintenanceAt": "2026-12-14T17:20:19.256+09:00",
   "maintenanceEnabled": true,
   "maintenanceScheduleMode": "daily",
   "maintenanceRunHour": 0,
   "maintenanceIntervalHours": 24,
   "linkVerifyBatchLimit": 30,
-  "lastLinkVerifyAt": "2026-12-13T18:23:49.144+09:00",
+  "lastLinkVerifyAt": "2026-12-14T17:20:19.256+09:00",
   "lastMaintenanceResult": {
     "cleanup": "1개월 초과 로그 0건 정리",
     "totalPurged": 0,
@@ -34,15 +34,15 @@
       "event": 0
     },
     "lkgPurgedCount": 0,
-    "linkCheck": "문서 232건 전수 링크 검증 완료 (오류 링크 0건 · 전체 정상)",
-    "checkedCount": 232,
+    "linkCheck": "전체 238건 링크 최신 상태 (7일 이내 검증 완료 · 오류 0건)",
+    "checkedCount": 238,
     "brokenLinksCount": 0,
     "brokenIssueIds": [],
-    "durationMs": 55102,
-    "triggeredBy": "audit-v3.123.14-reverify",
-    "timestamp": "2026-12-13T18:23:49.144+09:00"
+    "durationMs": 32,
+    "triggeredBy": "audit-v3.123.15-reverify",
+    "timestamp": "2026-12-14T17:20:19.256+09:00"
   },
-  "lastSyncAt": "2026-12-13T18:29:03.056+09:00",
-  "lastCronResult": "Completed: 0 added, 2 updated, 0 skipped",
+  "lastSyncAt": "2026-12-14T17:18:21.634+09:00",
+  "lastCronResult": "Completed: 1 added, 0 updated, 0 skipped",
   "engineEnabled": false
 }

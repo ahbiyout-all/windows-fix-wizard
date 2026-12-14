@@ -1,7 +1,23 @@
 {
-  "totalSyncSuccesses": 14,
+  "totalSyncSuccesses": 16,
   "totalSyncFailures": 1,
   "syncRunRecords": [
+    {
+      "id": "run-1797236301647",
+      "timestamp": "2026-12-14T17:18:21.647+09:00",
+      "durationMs": 15282,
+      "syncedItemsCount": 1,
+      "success": true,
+      "keySourceUsed": "Pollinations (openai-fast) [Keyless]"
+    },
+    {
+      "id": "gh-pull-1797236215946",
+      "timestamp": "2026-12-14T17:16:55.946+09:00",
+      "durationMs": 913,
+      "syncedItemsCount": 11,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
     {
       "id": "gh-pull-1797154143066",
       "timestamp": "2026-12-13T18:29:03.066+09:00",
@@ -127,7 +143,7 @@
   "apiKeyUsageStats": {
     "GITHUB_ACTIONS": {
       "keyName": "GITHUB_ACTIONS",
-      "successCount": 13,
+      "successCount": 14,
       "failureCount": 0,
       "throttledCount": 0
     },
@@ -145,10 +161,10 @@
     },
     "KEYLESS_NO_AUTH": {
       "keyName": "KEYLESS_NO_AUTH",
-      "successCount": 2,
+      "successCount": 3,
       "failureCount": 0,
       "throttledCount": 0
     }
   },
-  "updatedAt": "2026-12-13T18:29:03.068+09:00"
+  "updatedAt": "2026-12-14T17:18:21.647+09:00"
 }

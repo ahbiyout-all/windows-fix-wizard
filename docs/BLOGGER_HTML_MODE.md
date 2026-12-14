@@ -1,4 +1,4 @@
-# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.123.14)
+# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.123.15)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[HTML 편집 모드 (`<>`)]** 에디터에 그대로 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있는 반응형 인라인 HTML 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -9,7 +9,7 @@
 
 ```html
 <!-- ========================================================================== -->
-<!-- 🛠️ Windows Fix Wizard v3.123.14 Official Google Blogger Template -->
+<!-- 🛠️ Windows Fix Wizard v3.123.15 Official Google Blogger Template -->
 <!-- 순서: 1.제목 - 2.본문 - 3.업데이트 - 4.앱 그림 - 5.다운로드 - 6.버전정보 - 7.시스템 요구 사항 - 8.제작자 및 공식 채널 안내 - 9.전체 업데이트 - 10.추천 태그 -->
 <!-- ========================================================================== -->
 
@@ -18,7 +18,7 @@
   <!-- [1. 제목 (Title Header Card)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.123.14
+      🚀 OFFICIAL SYSTEM RELEASE v3.123.15
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -67,10 +67,11 @@
   <!-- [3. 업데이트 (Latest Updates)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.123.14 주요 업데이트 사항
+      🚀 최신 v3.123.15 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>🔢 24h 관리자 기록 점검 · Win32/HRESULT 코드 구간 자동 검증 &amp; 유지보수 0건 오표기 해소 (v3.123.15)</b>: <code>isOffTopicMicrosoftUrl</code>에 <code>system-error-codes--A-B-</code> 구간 대조 가드를 추가하고, <code>runMaintenance</code>의 <code>문서 0건 링크 검증</code> 오표기 해소·원격 병합 <code>!keepLocalLinkState</code> 재저장 루프 방지·<code>0x8007000E</code> 교정 및 전수 238건 Strict HTTP 200 무결성을 달성했습니다.</li>
         <li><b>🧭 24h 관리자 기록 점검 · 원격 역오염/역제안 이중 차단 &amp; 232건 무결성 복구 (v3.123.14)</b>: 원격 병합·저장 시 로컬 검증 클린 이슈의 역덮어쓰기와 <code>0 added, 12 updated</code> 재동기화 루프를 차단하고, 유지보수 직후 잔여 오류 건수 실시간 재산정·역전(<code>learn</code>→<code>support</code>) 제안 정화·<code>hasMalformedSupportMicrosoftUrl</code> 변형 GUID 차단 확장 및 전수 232건 Strict HTTP 200 공식 Learn 문서 정합화를 완료했습니다.</li>
         <li><b>🧭 24h 관리자 기록 감사 · Support GUID/Taxonomy 2b 구조 검증 &amp; WAF/429 오탐 해소 (v3.123.13)</b>: <code>hasMalformedSupportMicrosoftUrl</code>로 AI 변형 GUID 차단과 최신 MS Support Taxonomy 2b 경로 허용을 동시 구현하고, Azure WAF <code>403</code> vs 실제 <code>404</code> 정밀 분리·2건/250ms 페이싱·수집기/서버 Strict <code>2xx</code> 그라운딩·원격 병합 보호 및 231건 지식베이스 링크를 전수 교정했습니다.</li>
         <li><b>📌 24h 관리자 기록 전수 감사 · Vault 상태 보호 &amp; 워치독·링크 제안 정화 (v3.123.12)</b>: Private Vault 복원 시 최신 유지보수·검증 타임스탬프 역덮어쓰기를 차단하고, 워치독 키리스 페일오버 오류 귀속 정화·신규 수집 URL HTTP 200 실검증·원격 제안 정화(<code>sanitizeAndDeduplicateLinkProposals</code>)·Store/개발자 경로 오매칭 차단 및 Learn Q&amp;A 포럼 하향을 적용했습니다.</li>
@@ -101,7 +102,7 @@
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.123.14)
+          https://windows-fix-wizard.ai.studio/ (v3.123.15)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -199,11 +200,11 @@
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.14</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.15</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 13일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 14일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -273,6 +274,7 @@
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.123.15 (2026-12-14)</b>: 24h 관리자 기록 점검 — <code>isOffTopicMicrosoftUrl</code> Win32/HRESULT 코드 구간(<code>system-error-codes--A-B-</code>) 자동 대조 검증, <code>runMaintenance</code>의 <code>문서 0건 링크 검증</code> 오표기 해소 및 원격 병합 <code>!keepLocalLinkState</code> 재저장 차단, <code>0x8007000E</code> 교정 및 전수 238건 Strict HTTP 200 정합화</li>
         <li><b>v3.123.14 (2026-12-13)</b>: 24h 관리자 기록 점검 — 원격 병합/저장 클린 이슈 역오염 차단(<code>0 added, 12 updated</code> 루프 및 허위 <code>hasBrokenLinks</code> 방지), <code>runMaintenance</code> 완료 후 경고 건수 실시간 재산정, 역전(<code>learn</code>→<code>support</code>)·동일 URL 제안 정화 및 변형 Support GUID 차단 확장·232건 전수 Strict HTTP 200 정합화</li>
         <li><b>v3.123.13 (2026-12-13)</b>: 24h 관리자 기록 감사 — Support GUID/Taxonomy 2b 구조 검증(<code>hasMalformedSupportMicrosoftUrl</code>), Azure WAF <code>403</code>·Akamai <code>429</code> 오탐 해소(<code>2</code>건/<code>250ms</code> 페이싱), 수집기/서버 Strict <code>2xx</code> 그라운딩 및 원격 병합 최신 검증 상태 보호·<code>originalUrl</code> 쿨다운 해제, 231건 KB 링크 전수 교정 및 <code>v3.123.13</code> 동기화</li>
         <li><b>v3.123.12 (2026-12-12)</b>: 24h 관리자 기록 전수 감사 — <code>applyRestoredSystemConfig</code> 타임스탬프 역덮어쓰기 차단·부팅 정합화, 워치독 키리스 페일오버·신규 수집 URL HTTP 200 실검증, 원격 링크 제안 병합 정화(<code>83건 → 36건</code>), Store/개발자 경로 오매칭 차단·MS Learn 포럼 감점 및 4건 교정</li>

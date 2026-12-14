@@ -718,6 +718,24 @@ export function isOffTopicMicrosoftUrl(
       }
     }
 
+    // Prevent mismatched Win32/HRESULT numeric ranges on Learn system-error-codes--A-B- pages (e.g. 0x8007000E -> 14 belongs in 0-499, not 1700-3999)
+    const errRangeMatch = noLocale.match(/\/windows\/win32\/debug\/system-error-codes--(\d+)-(\d+)-/);
+    if (errRangeMatch && issue?.code) {
+      const low = Number(errRangeMatch[1]);
+      const high = Number(errRangeMatch[2]);
+      const codeStr = String(issue.code);
+      const hrMatch = codeStr.match(/0x8007([0-9a-f]{4})/i);
+      const decMatch = /\bcode\s*\d+/i.test(codeStr)
+        ? null
+        : codeStr.match(/\bERROR[_\s-]+(\d+)\b|\bError\s+(\d+)\b/i);
+      const win32Code = hrMatch
+        ? parseInt(hrMatch[1], 16)
+        : (decMatch ? Number(decMatch[1] || decMatch[2]) : null);
+      if (win32Code !== null && Number.isFinite(low) && Number.isFinite(high) && (win32Code < low || win32Code > high)) {
+        return true;
+      }
+    }
+
     return false;
   } catch {
     return false;
@@ -800,7 +818,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.14',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.15',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)

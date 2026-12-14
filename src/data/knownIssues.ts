@@ -10941,7 +10941,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the problem continues, run Windows Memory Diagnostic and check for updates or support from the affected app's vendor."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1700-3999-"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+      "https://learn.microsoft.com/en-us/windows/win32/seccrypto/common-hresult-values"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -10950,11 +10951,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T18:30:54.843+09:00",
+    "lastLinkCheckAt": "2026-12-14T08:20:19.256Z",
     "source": "Autonomous Cadence Collector (watchdog-topup)",
     "createdAt": "2026-12-13T18:30:54.843+09:00",
     "verificationStatus": "verified",
-    "id": "ai-cron-1797154254854-0"
+    "id": "ai-cron-1797154254854-0",
+    "updatedAt": "2026-12-14T08:20:19.256Z"
   },
   {
     "category": "시스템/블루스크린",
