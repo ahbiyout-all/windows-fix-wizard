@@ -1,13 +1,13 @@
 {
   "version": "3.123.17",
-  "updatedAt": "2026-12-14T09:06:50.116Z",
-  "lastDiscoveryAt": "2026-12-14T09:06:47.785Z",
+  "updatedAt": "2026-12-14T14:25:21.190Z",
+  "lastDiscoveryAt": "2026-12-14T14:24:39.979Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
   "autoRotateEnabled": true,
   "rotationIntervalHours": 6,
-  "lastRotationAt": "2026-12-14T08:18:40.009Z",
-  "nextRotationAt": "2026-12-14T14:18:40.009Z",
+  "lastRotationAt": "2026-12-14T14:25:21.190Z",
+  "nextRotationAt": "2026-12-14T20:25:21.190Z",
   "activePrimaryProvider": "pollinations",
   "activePrimaryModel": "openai-fast",
   "providerOrder": [
@@ -184,6 +184,8 @@
     "recursive/flint-v1.1:free",
     "scaledown/toolcall:free",
     "liquid/lfm-3-1.7b:free",
+    "~z-ai/glm-latest:free",
+    "z-ai/glm-5.3:free",
     "nvidia/nemotron-3.5-lightning:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
@@ -193,17 +195,17 @@
   ],
   "ovhModels": [
     "gemma-4-26b-a4b",
-    "Qwen3.6-27B",
     "qwen3.6-35b-a3b",
-    "Qwen3.5-397B-A17B",
-    "Qwen3.8-27B",
     "Qwen3.5-9B",
+    "Qwen3.8-27B",
     "Mistral-Small-3.2-24B-Instruct-2506",
-    "DeepSeek-V4.1-Flash-1017",
+    "Qwen3.5-397B-A17B",
+    "Qwen3.6-27B",
     "Meta-Llama-3_3-70B-Instruct",
+    "DeepSeek-V4.1-Flash-1017",
     "solaria-3",
-    "nemotron3-nano-30b",
-    "Olala-v1.0-summarise"
+    "clef-flash",
+    "gpt-oss-120b"
   ],
   "duckaiModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
@@ -214,15 +216,15 @@
   ],
   "deepinfraModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "deepseek-ai/DeepSeek-V3",
+    "deepseek-ai/DeepSeek-V4-Pro-0813",
     "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-    "deepseek-ai/DeepSeek-V3.1",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "deepseek-ai/DeepSeek-V3",
+    "deepseek-ai/DeepSeek-R1-0528",
     "deepseek-ai/DeepSeek-V4-Flash",
     "deepseek-ai/DeepSeek-V4-Pro",
-    "deepseek-ai/DeepSeek-V4-Flash-0731",
-    "deepseek-ai/DeepSeek-V3.2"
+    "deepseek-ai/DeepSeek-V3.1",
+    "deepseek-ai/DeepSeek-V4.1-Flash"
   ],
   "providerModels": {
     "groq": [
@@ -259,6 +261,8 @@
       "recursive/flint-v1.1:free",
       "scaledown/toolcall:free",
       "liquid/lfm-3-1.7b:free",
+      "~z-ai/glm-latest:free",
+      "z-ai/glm-5.3:free",
       "nvidia/nemotron-3.5-lightning:free",
       "nvidia/nemotron-3-ultra-550b-a55b:free",
       "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
@@ -273,11 +277,11 @@
       "meta-llama/Llama-3.1-8B-Instruct",
       "meta-llama/Llama-3.3-70B-Instruct",
       "mistralai/Mistral-Large-4-1T-A52B",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "deepseek-ai/DeepSeek-V4.1-Flash",
       "deepseek-ai/DeepSeek-V4-Flash",
-      "deepseek-ai/DeepSeek-V3.2",
-      "deepseek-ai/DeepSeek-V4-Pro"
+      "deepseek-ai/DeepSeek-V3.2"
     ],
     "cerebras": [
       "gpt-oss-120b",
@@ -285,29 +289,29 @@
     ],
     "deepinfra": [
       "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "deepseek-ai/DeepSeek-V3",
+      "deepseek-ai/DeepSeek-V4-Pro-0813",
       "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-      "deepseek-ai/DeepSeek-V3.1",
-      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "deepseek-ai/DeepSeek-V4.1-Flash",
+      "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "deepseek-ai/DeepSeek-V3",
+      "deepseek-ai/DeepSeek-R1-0528",
       "deepseek-ai/DeepSeek-V4-Flash",
       "deepseek-ai/DeepSeek-V4-Pro",
-      "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "deepseek-ai/DeepSeek-V3.2"
+      "deepseek-ai/DeepSeek-V3.1",
+      "deepseek-ai/DeepSeek-V4.1-Flash"
     ],
     "ovh": [
       "gemma-4-26b-a4b",
-      "Qwen3.6-27B",
       "qwen3.6-35b-a3b",
-      "Qwen3.5-397B-A17B",
-      "Qwen3.8-27B",
       "Qwen3.5-9B",
+      "Qwen3.8-27B",
       "Mistral-Small-3.2-24B-Instruct-2506",
-      "DeepSeek-V4.1-Flash-1017",
+      "Qwen3.5-397B-A17B",
+      "Qwen3.6-27B",
       "Meta-Llama-3_3-70B-Instruct",
+      "DeepSeek-V4.1-Flash-1017",
       "solaria-3",
-      "nemotron3-nano-30b",
-      "Olala-v1.0-summarise"
+      "clef-flash",
+      "gpt-oss-120b"
     ],
     "pollinations": [
       "openai-fast"
@@ -327,13 +331,13 @@
       "modelId": "openai-fast",
       "isKeyless": true,
       "koreanJsonScore": 100,
-      "latencyMs": 439,
+      "latencyMs": 183,
       "jsonPassRate": 100,
-      "attempts": 18,
-      "successes": 18,
+      "attempts": 19,
+      "successes": 19,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-12-14T08:18:26.077Z"
+      "lastBenchmarkedAt": "2026-12-14T14:25:21.189Z"
     },
     "ovh:Meta-Llama-3_3-70B-Instruct": {
       "key": "ovh:Meta-Llama-3_3-70B-Instruct",
@@ -495,6 +499,19 @@
     }
   },
   "rotationHistory": [
+    {
+      "id": "rot-mxnd77za",
+      "rotatedAt": "2026-12-14T14:25:21.190Z",
+      "trigger": "github-actions",
+      "provider": "pollinations",
+      "fromModel": "openai-fast",
+      "toModel": "openai-fast",
+      "score": 100,
+      "latencyMs": 183,
+      "discoveredActivated": 0,
+      "quarantinedCount": 2,
+      "reason": "6h benchmark verification completed (1 probed, top keyless: pollinations:openai-fast)"
+    },
     {
       "id": "rot-mxn03nrd",
       "rotatedAt": "2026-12-14T08:18:40.009Z",
@@ -716,39 +733,14 @@
       "reason": "Benchmark rotation (github-actions): init -> gemini-4-hydrogen"
     }
   ],
-  "customKeylessEndpoints": [
-    {
-      "id": "ckep-auto-mxn035lo-xnqm",
-      "name": "Kilo Code",
-      "baseUrl": "https://api.kilo.ai/api/gateway",
-      "defaultModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "discoveredModels": [
-        "kilo-auto/free",
-        "nvidia/nemotron-3.5-lightning:free",
-        "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "meta/muse-ember-1.1:free",
-        "recursive/flint-v1.1:free",
-        "scaledown/toolcall:free"
-      ],
-      "enabled": true,
-      "addedAt": "2026-12-14T08:18:16.476Z",
-      "origin": "auto-catalog",
-      "discoverySource": "dir:mnfst-awesome-free-llm",
-      "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-14T08:18:35.552Z",
-      "lastLatencyMs": 9912,
-      "lastScore": 90,
-      "lastAutoPromotedAt": "2026-12-14T08:18:16.476Z"
-    }
-  ],
+  "customKeylessEndpoints": [],
   "keylessDiscoverySummary": {
-    "lastRunAt": "2026-12-14T09:06:47.785Z",
+    "lastRunAt": "2026-12-14T14:24:39.979Z",
     "catalogCandidatesFound": 4,
     "webSearchCandidatesFound": 0,
-    "securityRejectedCount": 1,
+    "securityRejectedCount": 2,
     "autoActivatedCount": 0,
-    "quarantinedCount": 0,
+    "quarantinedCount": 2,
     "topKeylessKey": "pollinations:openai-fast",
     "sourcesChecked": [
       "catalog:kilo-gateway",
@@ -761,14 +753,33 @@
       "Duck.ai keyless status: browser JS challenge (x-vqd-hash-1) active"
     ]
   },
-  "circuitBreakers": {},
+  "circuitBreakers": {
+    "custom:ckep-auto-mxn035lo-xnqm:nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "modelId": "custom:ckep-auto-mxn035lo-xnqm:nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "custom:ckep-auto-mxn035lo-xnqm",
+      "statusCode": 504,
+      "reason": "Kilo Code 타임아웃 격리",
+      "trippedAt": "2026-12-14T14:21:53.967Z",
+      "expiresAt": "2026-12-14T20:21:53.967Z",
+      "failureCount": 1
+    },
+    "custom:ckep-auto-mxn035lo-xnqm:kilo-auto/free": {
+      "modelId": "custom:ckep-auto-mxn035lo-xnqm:kilo-auto/free",
+      "provider": "custom:ckep-auto-mxn035lo-xnqm",
+      "statusCode": 504,
+      "reason": "Kilo Code 타임아웃 격리",
+      "trippedAt": "2026-12-14T14:22:29.982Z",
+      "expiresAt": "2026-12-14T20:22:29.982Z",
+      "failureCount": 1
+    }
+  },
   "telemetry": {
     "totalRequests": 39,
     "geminiRequests": 3,
     "freeProviderRequests": 36,
     "keylessRequests": 36,
     "failoverSaves": 21,
-    "circuitTrips404": 32,
+    "circuitTrips404": 34,
     "lastProviderUsed": "pollinations",
     "lastModelUsed": "Pollinations (openai-fast) [Keyless]",
     "lastUpdatedAt": "2026-12-14T08:18:21.646Z",
