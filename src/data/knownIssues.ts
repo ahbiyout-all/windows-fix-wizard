@@ -11194,7 +11194,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797239380240-0",
     "createdAt": "2026-12-14T18:05:00.896+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-14T19:10:58.061+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -11229,6 +11230,152 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797239380240-1",
     "createdAt": "2026-12-14T18:05:00.896+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-14T19:10:57.340+09:00"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073D02",
+    "title": "Microsoft Store 앱 설치 오류 0x80073D02: 사용 중인 앱을 닫아야 합니다",
+    "title_en": "Microsoft Store Install Error 0x80073D02: Close Apps in Use",
+    "symptoms": "Microsoft Store에서 앱을 설치하거나 업데이트할 때 0x80073D02가 표시되고 작업이 실패합니다. 오류는 대상 앱이나 관련 프로세스가 실행 중이어서 패키지 파일을 교체할 수 없을 때 발생할 수 있습니다. 앱을 닫은 뒤 다시 시도하거나 재부팅하면 해결되는 경우가 있습니다.",
+    "symptoms_en": "Microsoft Store displays 0x80073D02 when an app installation or update fails. The package files may be in use by the app or a related process, preventing Windows from replacing them. Closing the app and retrying, or restarting the device, may resolve the problem.",
+    "script": "Get-Process | Where-Object { $_.ProcessName -match 'MicrosoftStore|WinStore|AppInstaller' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; Start-Process 'ms-windows-store:'",
+    "manualSteps": [
+      "오류가 난 앱과 Microsoft Store를 모두 닫습니다. 작업 표시줄에서 앱을 닫아도 해결되지 않으면 작업 관리자를 열어 해당 앱의 프로세스를 종료합니다.",
+      "PC를 다시 시작한 다음 Microsoft Store를 열고 다운로드 또는 업데이트를 다시 시도합니다.",
+      "계속 실패하면 설정 > 앱 > 설치된 앱에서 해당 앱의 고급 옵션을 열고 먼저 복구를 선택합니다. 복구로 해결되지 않을 때만 초기화를 시도합니다.",
+      "Microsoft Store의 라이브러리에서 업데이트 확인을 실행합니다."
+    ],
+    "manualSteps_en": [
+      "Close the affected app and Microsoft Store. If needed, open Task Manager and end the affected app's process.",
+      "Restart the PC, open Microsoft Store, and retry the download or update.",
+      "If it still fails, open Settings > Apps > Installed apps, select the app's Advanced options, and choose Repair. Try Reset only if Repair does not help.",
+      "In Microsoft Store, open Library and select Get updates."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/usmt/usmt-error-messages",
+      "https://support.microsoft.com/en-us/account-billing/fix-problems-with-apps-from-microsoft-store-93ed0bcf-9c12-6c5d-0d5b-0c0e8a5d7e3b"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797243358315-0",
+    "createdAt": "2026-12-14T19:13:17.702+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x80073D01",
+    "title": "Microsoft Store 앱 배포 오류 0x80073D01: 보안 정책이 설치를 차단함",
+    "title_en": "Microsoft Store Deployment Error 0x80073D01: A Security Policy Blocks Installation",
+    "symptoms": "Microsoft Store 앱을 설치하거나 업데이트할 때 0x80073D01이 발생할 수 있습니다. 조직의 앱 제어 정책, AppLocker 또는 관련 배포 제한이 패키지 설치를 차단하면 나타납니다. 관리되는 PC에서는 정책을 우회하기보다 관리자에게 앱 허용 여부를 확인해야 합니다.",
+    "symptoms_en": "Error 0x80073D01 can appear when installing or updating a Microsoft Store app. It may occur when an organization app-control policy, AppLocker, or another deployment restriction blocks the package. On a managed PC, check with the administrator rather than attempting to bypass policy.",
+    "script": "Get-AppLockerPolicy -Effective -Xml | Out-File -FilePath \"$env:TEMP\\EffectiveAppLockerPolicy.xml\" -Encoding utf8; Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-AppLocker/Packaged app-Deployment'; StartTime = (Get-Date).AddDays(-2) } -ErrorAction SilentlyContinue | Select-Object -First 20 TimeCreated, Id, LevelDisplayName, Message",
+    "manualSteps": [
+      "PC가 회사나 학교에서 관리되는 경우, 오류가 난 앱의 이름과 발생 시각을 기록해 IT 관리자에게 전달하고 해당 패키지가 허용되는지 확인합니다.",
+      "이벤트 뷰어를 열고 응용 프로그램 및 서비스 로그 > Microsoft > Windows > AppLocker > Packaged app-Deployment에서 설치 시각의 차단 이벤트를 확인합니다.",
+      "관리자 권한 PowerShell에서 제공된 명령을 실행해 유효 AppLocker 정책을 임시 폴더에 저장하고, 관련 배포 이벤트가 기록됐는지 확인합니다.",
+      "개인 PC라면 설정 > 계정 > 회사 또는 학교 액세스에서 알 수 없는 조직 관리 연결이 있는지 확인합니다. 관리 연결을 제거하기 전에는 소유자나 관리자에게 확인합니다.",
+      "정책 차단이 확인되면 정책을 임의로 끄지 말고, 앱 배포를 담당하는 관리자에게 허용 규칙을 요청합니다."
+    ],
+    "manualSteps_en": [
+      "If the PC is managed by work or school, give the administrator the app name and failure time and ask whether the package is allowed.",
+      "Open Event Viewer and check Applications and Services Logs > Microsoft > Windows > AppLocker > Packaged app-Deployment for a block event at the installation time.",
+      "Run the supplied command in an elevated PowerShell window to save the effective AppLocker policy to a temporary file and check for related deployment events.",
+      "On a personal PC, check Settings > Accounts > Access work or school for an unfamiliar management connection. Consult its owner before disconnecting it.",
+      "If a policy block is confirmed, do not disable the policy yourself; ask the administrator responsible for app deployment to approve the package."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/applocker/applocker-overview"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797243358316-1",
+    "createdAt": "2026-12-14T19:13:17.702+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x0000007B",
+    "title": "INACCESSIBLE_BOOT_DEVICE 블루스크린: 부팅 장치 레지스트리 설정 및 저장소 드라이버 문제",
+    "title_en": "INACCESSIBLE_BOOT_DEVICE Blue Screen: Boot Registry and Storage Driver Issues",
+    "symptoms": "Windows 업데이트, BIOS/UEFI 설정 변경 또는 저장소 드라이버 변경 후 시작 과정에서 INACCESSIBLE_BOOT_DEVICE 블루스크린이 나타나고 재부팅이 반복될 수 있습니다. Windows가 시스템 드라이브에 접근하지 못하는 원인에는 부팅에 필요한 저장소 드라이버 설정 또는 레지스트리의 부팅 서비스 구성 문제가 포함됩니다. 레지스트리를 잘못 수정하면 부팅이 더 어려워질 수 있으므로 복구 환경에서 먼저 시스템 복원을 고려하세요.",
+    "symptoms_en": "After a Windows update, BIOS/UEFI change, or storage-driver change, Windows may show an INACCESSIBLE_BOOT_DEVICE blue screen during startup and repeatedly reboot. Windows can lose access to the system drive when boot-critical storage-driver settings or registry service configuration are incorrect. Incorrect registry edits can make booting harder, so consider System Restore from the recovery environment first.",
+    "script": "Write-Output \"Run this only after Windows starts successfully. Check storage-controller service configuration before making changes: reg query HKLM\\SYSTEM\\CurrentControlSet\\Services\\storahci /v Start; reg query HKLM\\SYSTEM\\CurrentControlSet\\Services\\iaStorV /v Start; reg query HKLM\\SYSTEM\\CurrentControlSet\\Services\\stornvme /v Start\"",
+    "manualSteps": [
+      "Windows 복구 환경에 진입해 문제 해결 > 고급 옵션 > 시스템 복원을 선택하고 문제가 생기기 전 복원 지점이 있는지 확인합니다.",
+      "최근 BIOS/UEFI에서 SATA 모드(AHCI/RAID)를 변경했다면, Windows 설치 당시 사용하던 모드로 되돌립니다. 변경 전 설정을 모른다면 임의로 전환하지 마세요.",
+      "안전 모드 또는 복구 환경에서 최근 설치한 저장소 컨트롤러·칩셋 드라이버나 업데이트를 제거하거나 제조사에서 제공하는 호환 드라이버로 복구합니다.",
+      "Windows가 부팅된 뒤에만 관리자 권한 터미널에서 storahci, iaStorV, stornvme 서비스의 레지스트리 값을 확인합니다. 임의로 Start 값을 바꾸지 말고 장치 모델과 드라이버 공급업체 지침을 확인하세요.",
+      "레지스트리 편집이 필요하다면 먼저 복원 지점과 레지스트리 백업을 만들고, 변경 전 값을 기록합니다. 부팅이 되지 않는 상태에서 오프라인 레지스트리를 직접 수정하는 작업은 숙련된 지원 담당자에게 맡기는 편이 안전합니다."
+    ],
+    "manualSteps_en": [
+      "Enter the Windows Recovery Environment and choose Troubleshoot > Advanced options > System Restore to check for a restore point from before the issue began.",
+      "If you recently changed the SATA mode (AHCI/RAID) in BIOS/UEFI, restore the mode used when Windows was installed. Do not switch modes arbitrarily if you do not know the original setting.",
+      "In Safe Mode or the recovery environment, remove a recently installed storage-controller or chipset driver or update, or restore a compatible driver from the device manufacturer.",
+      "Only after Windows boots, use an elevated terminal to inspect the storahci, iaStorV, and stornvme service registry values. Do not change Start values arbitrarily; check the device model and driver vendor guidance.",
+      "Before any registry edit, create a restore point and registry backup and record the original values. Offline registry edits on a system that cannot boot are better handled by a qualified support technician."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-7b-or-inaccessible-boot-device-troubleshooting"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797243358316-2",
+    "createdAt": "2026-12-14T19:14:33.943+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false
+  },
+  {
+    "category": "업데이트",
+    "code": "0x8024200B",
+    "title": "WSUS 업데이트 설치 실패 0x8024200B: 업데이트 파일 다운로드 및 배포 확인",
+    "title_en": "WSUS Update Installation Failure 0x8024200B: Check Update Download and Deployment",
+    "symptoms": "기업 환경에서 WSUS를 통해 업데이트를 배포할 때 설치가 실패하고 Windows Update 기록에 0x8024200B가 표시될 수 있습니다. 여러 장치에서 같은 업데이트가 반복 실패하거나, 클라이언트의 Windows Update 로그에 다운로드·설치 작업이 중단된 흔적이 나타날 수 있습니다. 프록시, WSUS 동기화 상태, 업데이트 파일 또는 클라이언트의 로컬 다운로드 캐시를 함께 점검해야 합니다.",
+    "symptoms_en": "In enterprise environments, updates deployed through WSUS may fail to install and show 0x8024200B in Windows Update history. The same update may repeatedly fail across multiple devices, or Windows Update logs may show interrupted download or installation activity. Check proxy access, WSUS synchronization, update files, and the client’s local download cache.",
+    "script": "Get-WindowsUpdateLog -LogPath \"$env:TEMP\\WindowsUpdate.log\"; Get-Service wuauserv,bits,cryptsvc | Select-Object Name,Status,StartType; Get-ChildItem \"$env:windir\\SoftwareDistribution\\Download\" -Force | Select-Object -First 10 Name,LastWriteTime",
+    "manualSteps": [
+      "먼저 같은 업데이트가 여러 장치에서 실패하는지 확인합니다. 여러 장치에 공통으로 나타나면 WSUS 동기화, 업데이트 승인 상태, 프록시·방화벽의 Microsoft 업데이트 관련 연결을 점검합니다.",
+      "영향받는 클라이언트에서 관리자 권한 PowerShell을 열고 Get-WindowsUpdateLog를 실행해 로그를 생성합니다. 실패 시각 전후의 오류와 해당 업데이트의 KB 번호를 확인합니다.",
+      "WSUS 콘솔에서 업데이트가 동기화 및 승인되었는지, 배포 대상 컴퓨터 그룹에 적용되었는지 확인합니다. WSUS 서버의 동기화 오류와 디스크 공간도 점검합니다.",
+      "단일 클라이언트 문제로 좁혀지면 업데이트 서비스를 중지한 뒤 SoftwareDistribution 다운로드 캐시를 초기화하고 서비스를 다시 시작합니다. 이 작업은 로컬 다운로드 캐시만 재생성하며 WSUS 승인 설정을 변경하지 않습니다.",
+      "캐시 초기화 후 업데이트 검색을 다시 실행합니다. 계속 실패하면 Windows Update 로그와 WSUS 서버 로그를 함께 비교해 프록시 차단, 손상된 콘텐츠 또는 클라이언트별 설치 문제를 구분합니다."
+    ],
+    "manualSteps_en": [
+      "Check whether the same update fails on multiple devices. If it does, investigate WSUS synchronization and approval, plus proxy or firewall access to Microsoft Update endpoints.",
+      "On an affected client, open an elevated PowerShell session and run Get-WindowsUpdateLog to generate a readable log. Review the error around the failure time and note the update’s KB number.",
+      "In the WSUS console, verify that the update is synchronized, approved, and targeted to the affected computer group. Also check WSUS synchronization errors and available disk space.",
+      "If the issue is isolated to one client, stop the update services, clear the local SoftwareDistribution download cache, and restart the services. This rebuilds the local download cache without changing WSUS approvals.",
+      "Search for updates again. If the failure continues, compare Windows Update and WSUS server logs to distinguish proxy blocking, damaged content, and a client-specific installation problem."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-logs",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-windows-server-update-services"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797243358317-3",
+    "createdAt": "2026-12-14T19:15:54.189+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false
   }
