@@ -40,7 +40,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-14T16:38:39.431+09:00",
+    "script": "# Windows Update 0X80070002 Automated Repair Script\r\n# Target: Reset Windows Update Components & SoftwareDistribution Cache\r\n\r\nWrite-Host \"[1/5] Stopping Windows Update & BITS Services...\" -ForegroundColor Cyan\r\nStop-Service -Name \"wuauserv\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"bits\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"cryptsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/5] Purging Update Cache Directories...\" -ForegroundColor Cyan\r\nRemove-Item -Path \"$env:SystemRoot\\SoftwareDistribution\\Download\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\nRemove-Item -Path \"$env:SystemRoot\\System32\\catroot2\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[3/5] Re-registering Update DLL Libraries...\" -ForegroundColor Cyan\r\nregsvr32.exe /s wuaueng.dll\r\nregsvr32.exe /s qmgr.dll\r\n\r\nWrite-Host \"[4/5] Restarting Core Update Services...\" -ForegroundColor Cyan\r\nStart-Service -Name \"cryptsvc\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"bits\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"wuauserv\" -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[5/5] Triggering Windows Update Detection Cycle...\" -ForegroundColor Cyan\r\nusoclient StartScan\r\n\r\nWrite-Host \"[+] Windows Update repair complete. Retry updating now.\" -ForegroundColor Green"
   },
   {
     "id": "seed-network-dns",
@@ -83,7 +85,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-14T16:38:39.431+09:00",
+    "script": "# Windows DNS_PROBE_FINISHED_NO_INTERNET Automatic Recovery Script\r\n# Target: Reset TCP/IP Stack, DNS Cache & Winsock Catalog\r\n\r\nWrite-Host \"[1/4] Flushing DNS Resolver Cache...\" -ForegroundColor Cyan\r\nipconfig /flushdns\r\n\r\nWrite-Host \"[2/4] Resetting Winsock & IP Interfaces...\" -ForegroundColor Cyan\r\nnetsh winsock reset\r\nnetsh int ip reset\r\n\r\nWrite-Host \"[3/4] Releasing & Renewing IPv4 Leases...\" -ForegroundColor Cyan\r\nipconfig /release\r\nipconfig /renew\r\n\r\nWrite-Host \"[4/4] Restarting Network Location Awareness Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"NlaSvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Network stack reset complete. Please restart your PC.\" -ForegroundColor Green"
   },
   {
     "id": "seed-system-bsod",
@@ -126,8 +130,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00",
+    "script": "# Windows System Integrity Repair Script (CRITICAL_PROCESS_DIED)\r\n# Target: SFC System File Checker & DISM Image Servicing\r\n\r\nWrite-Host \"[1/3] Running System File Checker (SFC)...\" -ForegroundColor Cyan\r\nsfc /scannow\r\n\r\nWrite-Host \"[2/3] Checking Component Store Health via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /CheckHealth\r\n\r\nWrite-Host \"[3/3] Restoring Component Store Corruption via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /RestoreHealth\r\n\r\nWrite-Host \"[+] System file integrity repair complete. Please restart your system.\" -ForegroundColor Green"
   },
   {
     "id": "seed-activation-error",
@@ -169,7 +174,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green"
   },
@@ -213,7 +218,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green"
   },
@@ -257,8 +262,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00",
+    "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green"
   },
   {
     "id": "seed-hardware-flicker",
@@ -301,7 +307,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-14T16:38:39.432+09:00",
+    "script": "# Windows System Integrity Repair Script (GRAPHICS_DRIVER_RESET)\r\n# Target: SFC System File Checker & DISM Image Servicing\r\n\r\nWrite-Host \"[1/3] Running System File Checker (SFC)...\" -ForegroundColor Cyan\r\nsfc /scannow\r\n\r\nWrite-Host \"[2/3] Checking Component Store Health via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /CheckHealth\r\n\r\nWrite-Host \"[3/3] Restoring Component Store Corruption via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /RestoreHealth\r\n\r\nWrite-Host \"[+] System file integrity repair complete. Please restart your system.\" -ForegroundColor Green"
   },
   {
     "id": "seed-performance-leak",
@@ -343,8 +351,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00",
+    "script": "# Windows System Integrity Repair Script (SYSTEM_RESOURCES_MAX)\r\n# Target: SFC System File Checker & DISM Image Servicing\r\n\r\nWrite-Host \"[1/3] Running System File Checker (SFC)...\" -ForegroundColor Cyan\r\nsfc /scannow\r\n\r\nWrite-Host \"[2/3] Checking Component Store Health via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /CheckHealth\r\n\r\nWrite-Host \"[3/3] Restoring Component Store Corruption via DISM...\" -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /RestoreHealth\r\n\r\nWrite-Host \"[+] System file integrity repair complete. Please restart your system.\" -ForegroundColor Green"
   },
   {
     "id": "seed-fs-system",
@@ -387,8 +396,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "System Grounding (Initial Setup)",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-02T11:46:25.567+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-02T11:46:25.567+09:00",
+    "script": "# Windows Update 0X80070057 Automated Repair Script\r\n# Target: Reset Windows Update Components & SoftwareDistribution Cache\r\n\r\nWrite-Host \"[1/5] Stopping Windows Update & BITS Services...\" -ForegroundColor Cyan\r\nStop-Service -Name \"wuauserv\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"bits\" -Force -ErrorAction SilentlyContinue\r\nStop-Service -Name \"cryptsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/5] Purging Update Cache Directories...\" -ForegroundColor Cyan\r\nRemove-Item -Path \"$env:SystemRoot\\SoftwareDistribution\\Download\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\nRemove-Item -Path \"$env:SystemRoot\\System32\\catroot2\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[3/5] Re-registering Update DLL Libraries...\" -ForegroundColor Cyan\r\nregsvr32.exe /s wuaueng.dll\r\nregsvr32.exe /s qmgr.dll\r\n\r\nWrite-Host \"[4/5] Restarting Core Update Services...\" -ForegroundColor Cyan\r\nStart-Service -Name \"cryptsvc\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"bits\" -ErrorAction SilentlyContinue\r\nStart-Service -Name \"wuauserv\" -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[5/5] Triggering Windows Update Detection Cycle...\" -ForegroundColor Cyan\r\nusoclient StartScan\r\n\r\nWrite-Host \"[+] Windows Update repair complete. Retry updating now.\" -ForegroundColor Green"
   },
   {
     "id": "kb-update-0x80070003",
@@ -429,8 +439,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-03T11:31:47.218+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-update-0x80070422",
@@ -470,8 +481,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-03T11:31:47.218+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-update-0x800f081f",
@@ -513,8 +525,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-03T11:31:47.218+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-03T11:31:47.218+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-update-0x80070643",
@@ -555,7 +568,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:42:07.374+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
@@ -599,7 +612,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "brokenLinks": [],
     "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-13T08:34:22.658Z"
+    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-system-kmode",
@@ -640,7 +654,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "updatedAt": "2026-12-14T16:38:39.433+09:00"
   },
   {
     "id": "kb-system-pagefault",
@@ -681,7 +697,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "updatedAt": "2026-12-14T16:38:39.433+09:00"
   },
   {
     "id": "kb-store-0x80073d05",
@@ -702,7 +720,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Find the problematic app folder and append '.old' or delete it.",
       "Re-open Microsoft Store and retry the download."
     ],
-    "script": "wsreset.exe",
+    "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
@@ -720,8 +738,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-06T17:11:04.972+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-activation-0xc004f074",
@@ -763,8 +782,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-06T17:11:04.972+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-hardware-code43",
@@ -805,8 +825,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
-    "updatedAt": "2026-12-06T17:11:04.972+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2026-12-06T17:11:04.972+09:00",
+    "source": "GitHub Actions Autonomous Collector"
   },
   {
     "id": "kb-performance-disk100",
@@ -848,7 +869,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
     "updatedAt": "2026-12-10T17:43:29.974+09:00",
     "source": "GitHub Actions Autonomous Collector"
   },
@@ -891,7 +912,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "updatedAt": "2026-12-14T16:38:39.434+09:00"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mvhwcok6",
@@ -946,7 +969,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800f0922-mvhwdyid",
@@ -994,7 +1017,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000133-mvmde3db",
@@ -1045,7 +1068,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000139-mvmde3db",
@@ -1097,7 +1120,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x88890004-mvmq3osg",
@@ -1146,7 +1169,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000437-mvmq3osg",
@@ -1197,7 +1220,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070641-mvn314hj",
@@ -1245,7 +1268,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800705b4-mvn314hk",
@@ -1293,7 +1316,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -10977,7 +11000,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-13T18:28:36.878+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00"
+    "lastLinkCheckAt": "2026-12-14T06:49:40.910+09:00",
+    "updatedAt": "2026-12-14T16:38:39.435+09:00"
   },
   {
     "id": "gh-0x88890018-mxmdmpr5-1",
@@ -11026,5 +11050,78 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-13T21:45:52.245Z",
     "verifiedAt": "2026-12-13T21:45:52.245Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x800F0923",
+    "title": "Windows 10/11 드라이버 호환성 차단 오류 0x800F0923",
+    "title_en": "Windows 10/11 Driver Compatibility Block Error 0x800F0923",
+    "symptoms": "Windows 업데이트 또는 기능 업데이트가 0x800F0923으로 실패하며, 호환되지 않는 드라이버나 소프트웨어가 업데이트 설치를 막는다는 메시지가 표시될 수 있습니다.",
+    "symptoms_en": "A Windows Update or feature update fails with 0x800F0923, sometimes stating that an incompatible driver or software is preventing installation.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Installed third-party drivers (review before changing anything):'\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceName -and $_.DriverProviderName -and $_.DriverProviderName -notmatch 'Microsoft' } | Sort-Object DeviceName | Select-Object DeviceName, DriverProviderName, DriverVersion, InfName | Format-Table -AutoSize\nWrite-Host \"`nWindows Update and Setup-related recent events (if available):\"\nGet-WinEvent -FilterHashtable @{LogName='Setup'; StartTime=(Get-Date).AddDays(-14)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match '0x800F0923|driver|compatib' } | Select-Object -First 20 TimeCreated, Id, ProviderName, Message | Format-List\nWrite-Host 'This diagnostic script makes no system changes. Update or temporarily remove only the confirmed incompatible driver or application.'",
+    "manualSteps": [
+      "Windows 업데이트의 실패 세부 정보나 Windows 설치 프로그램의 호환성 보고서에서 차단된 드라이버 또는 앱을 확인합니다.",
+      "장치 관리자에서 해당 장치를 찾아 제조업체 웹사이트 또는 Windows 업데이트가 제공하는 최신 호환 드라이버를 설치합니다.",
+      "최근 설치한 관련 앱이나 드라이버가 원인으로 확인되면 설정 > 앱 또는 장치 관리자에서 제거한 뒤 다시 업데이트를 시도합니다.",
+      "계속 실패하면 Microsoft의 Windows 설치 로그 및 오류 코드 안내에 따라 Setup 로그를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check Windows Update failure details or the Windows Setup compatibility report to identify the blocking driver or application.",
+      "Find the device in Device Manager and install a current compatible driver from its manufacturer or Windows Update.",
+      "If a recently installed related app or driver is confirmed as the cause, remove it through Settings > Apps or Device Manager, then retry the update.",
+      "If the failure continues, use Microsoft's Windows Setup log and error-code guidance to inspect Setup logs."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/setupdiag",
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/log-files"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-14T16:40:51.616+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-14T16:40:51.616+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797234052020-0"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x800F024B",
+    "title": "Windows 10/11 장치 드라이버 메타데이터 오류 0x800F024B",
+    "title_en": "Windows 10/11 Device Driver Metadata Error 0x800F024B",
+    "symptoms": "Windows Update에서 특정 장치 드라이버를 설치하지 못하고 0x800F024B를 표시할 수 있습니다. 장치 관리자에 해당 장치의 이전 드라이버가 남아 있거나 업데이트가 반복 실패할 수 있습니다.",
+    "symptoms_en": "Windows Update may fail to install a device driver and report 0x800F024B. The device may retain an older driver in Device Manager, or the update may repeatedly fail.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Devices with reported problems:'\nGet-CimInstance Win32_PnPEntity | Where-Object { $_.ConfigManagerErrorCode -and $_.ConfigManagerErrorCode -ne 0 } | Select-Object Name, PNPDeviceID, ConfigManagerErrorCode | Format-Table -AutoSize\nWrite-Host \"`nRecent Windows Update client events, if available:\"\nGet-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-WindowsUpdateClient/Operational'; StartTime=(Get-Date).AddDays(-14)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match '0x800F024B|driver|metadata' } | Select-Object -First 20 TimeCreated, Id, Message | Format-List\nWrite-Host 'Diagnostic only: no driver packages or device settings were changed.'",
+    "manualSteps": [
+      "기록된 오류가 특정 장치에 해당하는지 장치 관리자와 Windows 업데이트 기록에서 확인합니다.",
+      "장치 관리자에서 해당 장치의 속성을 열어 장치 상태와 하드웨어 ID를 확인하고, 제조업체 지원 페이지에서 정확한 모델의 Windows 10/11 드라이버를 받습니다.",
+      "설정 > Windows 업데이트에서 업데이트를 다시 확인하거나, 신뢰할 수 있는 제조업체 설치 프로그램으로 해당 드라이버를 설치합니다.",
+      "문제가 계속되면 장치 관리자에서 드라이버 업데이트 또는 이전 드라이버로 롤백을 시도합니다. 장치 제거 전에는 복구에 필요한 드라이버를 확보합니다."
+    ],
+    "manualSteps_en": [
+      "Use Device Manager and Windows Update history to determine whether the error corresponds to a particular device.",
+      "Open the device's Properties in Device Manager, check its status and hardware IDs, and obtain the exact Windows 10/11 driver from the manufacturer's support page.",
+      "Check for updates again in Settings > Windows Update, or install the driver using the manufacturer's trusted installer.",
+      "If the problem persists, try Update driver or Roll Back Driver in Device Manager. Obtain any needed replacement driver before uninstalling a device."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/overview-of-device-and-driver-installation"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-14T16:40:52.006+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-14T16:40:52.006+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797234052021-1"
   }
 ];
