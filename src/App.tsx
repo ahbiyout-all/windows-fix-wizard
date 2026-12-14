@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.15";
+const APP_VERSION = "3.123.17";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -2473,19 +2473,23 @@ export default function App() {
         console.warn("IndexedDB api_keys fetch error:", e);
       }
 
-      // 2. If running with Node.js backend (!IS_GITHUB_PAGES), check local server file (data/api_keys.json)
-      if (!loadedConfig && !IS_GITHUB_PAGES) {
-        try {
-          const authHeaders = await getAuthHeaders();
-          const resp = await fetch('/api/settings/api-keys', { headers: { ...authHeaders } });
-          if (resp.ok) {
-            const data = await parseJsonResponse(resp);
-            if (data.success && data.config && Array.isArray(data.config.keys) && data.config.keys.length > 0) {
-              loadedConfig = data.config;
-              detectedSource = '로컬 서버 파일 (data/api_keys.json)';
+      // 2. If running with Node.js backend (!IS_GITHUB_PAGES) and authenticated as admin, check local server file (data/api_keys.json)
+      if (!IS_GITHUB_PAGES) {
+        const authHeaders = await getAuthHeaders();
+        const hasAdminAuthHeader = Boolean(authHeaders.Authorization);
+
+        if (!loadedConfig && hasAdminAuthHeader) {
+          try {
+            const resp = await fetch('/api/settings/api-keys', { headers: { ...authHeaders } });
+            if (resp.ok) {
+              const data = await parseJsonResponse(resp);
+              if (data.success && data.config && Array.isArray(data.config.keys) && data.config.keys.length > 0) {
+                loadedConfig = data.config;
+                detectedSource = '로컬 서버 파일 (data/api_keys.json)';
+              }
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
 
         // Security hygiene: purge any legacy plaintext auxiliary keys from browser localStorage
         try {
@@ -2494,39 +2498,40 @@ export default function App() {
         } catch (_) {}
 
         // Load masked auxiliary key presence flags from server system_config (keys stay server-side only)
-        try {
-          const authHeaders = await getAuthHeaders();
-          const resp = await fetch('/api/system_config', { headers: { ...authHeaders } });
-          if (resp.ok) {
-            const data = await parseJsonResponse(resp);
-            if (data.success && data.config) {
-              setServerKeyPresence({
-                hasGroqKey: Boolean(data.config.hasGroqKey),
-                hasMistralKey: Boolean(data.config.hasMistralKey),
-                hasNvidiaKey: Boolean(data.config.hasNvidiaKey),
-                hasCohereKey: Boolean(data.config.hasCohereKey),
-                hasOpenrouterKey: Boolean(data.config.hasOpenrouterKey),
-                hasCloudflareAccountId: Boolean(data.config.hasCloudflareAccountId),
-                hasCloudflareToken: Boolean(data.config.hasCloudflareToken),
-                hasHuggingfaceKey: Boolean(data.config.hasHuggingfaceKey),
-                hasCerebrasKey: Boolean(data.config.hasCerebrasKey),
-                hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey)
-              });
-              if (data.config.stagingAutomationConfig && typeof data.config.stagingAutomationConfig === 'object') {
-                const rawCfg = data.config.stagingAutomationConfig;
-                const syncedCfg: StagingAutomationConfig = {
-                  enabled: rawCfg.enabled !== undefined ? Boolean(rawCfg.enabled) : DEFAULT_STAGING_AUTOMATION.enabled,
-                  threshold: Math.max(1, Math.min(100, Math.round(Number(rawCfg.threshold) || DEFAULT_STAGING_AUTOMATION.threshold))),
-                  intervalMinutes: Math.max(0, Math.min(1440, Math.round(Number(rawCfg.intervalMinutes ?? DEFAULT_STAGING_AUTOMATION.intervalMinutes)))),
-                  autoCommitGithub: rawCfg.autoCommitGithub !== undefined ? Boolean(rawCfg.autoCommitGithub) : DEFAULT_STAGING_AUTOMATION.autoCommitGithub,
-                  triggerPagesDeploy: rawCfg.triggerPagesDeploy !== undefined ? Boolean(rawCfg.triggerPagesDeploy) : DEFAULT_STAGING_AUTOMATION.triggerPagesDeploy,
-                };
-                setStagingAutomation(syncedCfg);
-                localStorage.setItem('winfix_staging_automation', JSON.stringify(syncedCfg));
+        if (hasAdminAuthHeader) {
+          try {
+            const resp = await fetch('/api/system_config', { headers: { ...authHeaders } });
+            if (resp.ok) {
+              const data = await parseJsonResponse(resp);
+              if (data.success && data.config) {
+                setServerKeyPresence({
+                  hasGroqKey: Boolean(data.config.hasGroqKey),
+                  hasMistralKey: Boolean(data.config.hasMistralKey),
+                  hasNvidiaKey: Boolean(data.config.hasNvidiaKey),
+                  hasCohereKey: Boolean(data.config.hasCohereKey),
+                  hasOpenrouterKey: Boolean(data.config.hasOpenrouterKey),
+                  hasCloudflareAccountId: Boolean(data.config.hasCloudflareAccountId),
+                  hasCloudflareToken: Boolean(data.config.hasCloudflareToken),
+                  hasHuggingfaceKey: Boolean(data.config.hasHuggingfaceKey),
+                  hasCerebrasKey: Boolean(data.config.hasCerebrasKey),
+                  hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey)
+                });
+                if (data.config.stagingAutomationConfig && typeof data.config.stagingAutomationConfig === 'object') {
+                  const rawCfg = data.config.stagingAutomationConfig;
+                  const syncedCfg: StagingAutomationConfig = {
+                    enabled: rawCfg.enabled !== undefined ? Boolean(rawCfg.enabled) : DEFAULT_STAGING_AUTOMATION.enabled,
+                    threshold: Math.max(1, Math.min(100, Math.round(Number(rawCfg.threshold) || DEFAULT_STAGING_AUTOMATION.threshold))),
+                    intervalMinutes: Math.max(0, Math.min(1440, Math.round(Number(rawCfg.intervalMinutes ?? DEFAULT_STAGING_AUTOMATION.intervalMinutes)))),
+                    autoCommitGithub: rawCfg.autoCommitGithub !== undefined ? Boolean(rawCfg.autoCommitGithub) : DEFAULT_STAGING_AUTOMATION.autoCommitGithub,
+                    triggerPagesDeploy: rawCfg.triggerPagesDeploy !== undefined ? Boolean(rawCfg.triggerPagesDeploy) : DEFAULT_STAGING_AUTOMATION.triggerPagesDeploy,
+                  };
+                  setStagingAutomation(syncedCfg);
+                  localStorage.setItem('winfix_staging_automation', JSON.stringify(syncedCfg));
+                }
               }
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
       }
 
       // 3. Fallback to LocalStorage

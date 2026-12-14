@@ -1,6 +1,50 @@
-# Patch Note - System Update (v3.123.15)
+# Patch Note - System Update (v3.123.17)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.17] - 2026-12-14 (KST)
+
+### 🚀 Major New Features & Integrations
+- **`script_rating` 로그 수명주기 5대 경로 통합 & 수동 푸시 시드 동기화 (`server.ts`)**:
+  - `logs_script_rating` 컬렉션을 자동 보존 정리(`pruneOldDatabaseLogs`), 관리자 요약 통계(`GET /api/logs/summary`), 월간 감사 아카이브(`buildAuditArchivePayload`), 전체 시스템 ZIP 내보내기(`GET /api/logs/export-all-zip`), 관리자 백업 복원 허용 목록(`POST /api/admin/restore`) 5개 경로에 일관 반영했습니다.
+  - `POST /api/github/push-to-repo` 수동 원격 푸시 시 `data/issues.json`뿐 아니라 `src/data/knownIssues.ts`도 함께 동기화되도록 개선했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **아웃바운드 URL·DNS·리다이렉트 심층 방어 & 재귀 입력 정제 (`lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `server.ts`)**:
+  - `isPrivateOrReservedIp`, `isPublicHostnameLiteral`, `assertPublicHostnameResolves`를 신설해 루프백·RFC1918·CGNAT·링크로컬/메타데이터(`169.254.0.0/16`)·IPv6 매핑(`::ffff:7f00:1`, `::ffff:a9fe:a9fe`)·단축 정수 IP·사설 DNS 해석 대상에 대한 연결을 차단하고, AI 카탈로그/무키 게이트웨이·링크 6홉 검증·SMTP 검증·웹훅 프로브·Vault GitHub 다운로드(`isSafeGithubDownloadUrl`)에 `redirect: 'manual'`과 사전 DNS 검증을 적용했습니다.
+  - `sanitizePlainValue` 재귀 키 정제(depth<=8) 및 `POST /api/logs/add` 정제 적용, 미인증 클라이언트 부팅 시 `/api/settings/api-keys`·`/api/system_config` 불필요 `401` 호출 방지(`fetchCloudApiKeyConfig` 인증 가드)를 구현했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **Release-Health 앵커 예외 정교화 & 240건 전수 오매칭 3건 HTTP 200 교정 (`lib/link-repair-engine.ts`, `data/issues.json`, `src/data/knownIssues.ts`)**:
+  - `isOffTopicMicrosoftUrl`이 `/release-health/status-*` 중 명시적 권고 앵커(`#\d+msgdesc`) 또는 `22H2~26H2` 빌드 맥락 링크를 정확히 허용하도록 정교화하고, `0x80073CF6`(`gh-0x80073cf6-mvwc4jht`)·`0x80073D05`(`gh-0x80073d05-mw461p9y`)·`0x800f0922`(`gh-0x800f0922-mvzyhifp`)의 오매칭/미앵커 URL 3건을 실시간 HTTP 200 공식 Learn 문서(`appxpkg/troubleshooting`, `apps-in-windows-10`, `status-windows-11-23h2#3269msgdesc`, `error-0x800f0922-installing-windows-updates`)로 교정해 240건 전수 무결성(`offCount: 0, genCount: 0, malCount: 0, brokenMetaCount: 0`)을 달성했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·AI 라우터·레지스트리·12종 운영 문서 `v3.123.17` 일괄 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 클라이언트·서버·AI 라우터(`User-Agent`)·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-14 KST`)를 `v3.123.17`로 일괄 동기화했습니다.
+
+---
+
+## [v3.123.16] - 2026-12-14 (KST)
+
+### 🚀 Major New Features & Integrations
+- **Microsoft Learn 심볼 식별자·어간 매칭 및 개념 가이드 우선 랭킹 강화 (`lib/link-repair-engine.ts`)**:
+  - `searchMicrosoftLearnOfficialDocs`에 영문 오류 심볼(`AUDCLNT_E_DEVICE_INVALIDATED` 등 `WORD_WORD` 패턴) 자동 추출 쿼리와 보수적 어간 매칭(`matchTokenWithStem`), URL/제목 직접 코드 일치(`+100`) 대 설명 스니펫(`+55`) 차등 가중치, 개념/복구 가이드(`/coreaudio/`, `recovering-from-`) 우선·Win32 API 메서드 레퍼런스(`/win32/api/*/nf-*`) 감점(`-25`) 로직을 도입해 `0x88890018` 등 장치·오디오 오류가 정확한 공식 복구 문서로 즉시 연결되도록 고도화했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **Microsoft Learn 오매칭 서브시스템(Windows Search · Sandbox · Teams) 차단 가드 확장 (`lib/link-repair-engine.ts`)**:
+  - `isOffTopicMicrosoftUrl`에 `microsoftteams`, `fix-problems-in-windows-search`(`/shell-experience/*search`), `/windows-sandbox/`, `/release-health/status-` 비관련 서브시스템 차단 규칙을 추가하고, `techTokens` 생성 시 `troubleshoot`·`problems` 등 범용 불용어를 제외하고 부모 경로가 아닌 최종 슬러그·제목 기준으로 매칭하도록 강화해 비관련 문서의 오매칭 유입을 차단했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **비동기 AI 모델 레지스트리 저장 시 `recordRegistryUsage` 텔레메트리 덮어쓰기 경쟁 상태 수정 (`lib/ai-resilience-router.ts`, `data/ai-model-registry.json`)**:
+  - `mergeTelemetryFromDisk` 공용 병합 헬퍼를 분리해 `saveAiModelRegistry` 기본 저장 경로(`discoverLiveModels`, `benchmarkAndRotateModels`, `callSingleCustomKeylessEndpoint` 등)에 적용함으로써 ~15–25초간 비동기 모델 카탈로그/프로브를 수행하는 동안 동시 발생한 `Pollinations (openai-fast) [Keyless]` 워치독 수집 사용량(`telemetry.totalRequests`, `keylessRequests`, `perProviderUsage`, `lastUpdatedAt`)이 구형 스냅샷으로 덮어씌워지던 결함을 해소하고 누락된 12월 14일 KST 사용량(`37→39`, `pollinations 12→14`)을 정합화했습니다.
+- **최근 24시간 신규 수집 이슈 HTTP 403 Support 링크 교정 및 시드 동기화 (`data/issues.json`, `src/data/knownIssues.ts`)**:
+  - 지난 24시간 내 수집된 `gh-0x88890018-mxmdmpr5-1`(`0x88890018`)과 `ai-cron-1797236301608-0`(`0x00000109 CRITICAL_STRUCTURE_CORRUPTION`)의 WAF HTTP 403 `support.microsoft.com` 참고 링크를 실시간 HTTP 200 검증 완료된 공식 Microsoft Learn URL(`recovering-from-an-invalid-device-error`, `windows-commands/sfc`)로 교정해 24시간 내 전체 신규 이슈 HTTP 200 무결성을 확보했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·AI 라우터·레지스트리·12종 운영 문서 `v3.123.16` 일괄 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 클라이언트·서버·AI 라우터(`User-Agent`)·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-14 KST`)를 `v3.123.16`으로 일괄 동기화했습니다.
 
 ---
 

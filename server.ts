@@ -29,6 +29,8 @@ import {
   probeExternalProvider,
   probeCustomKeylessEndpoint,
   isSafePublicHttpsUrl,
+  isPublicHostnameLiteral,
+  assertPublicHostnameResolves,
   getKeylessRateLimitStatus,
   contentsToPromptText,
   buildExternalFallbackPrompt,
@@ -85,14 +87,29 @@ const timingSafeEqualStrings = (a: string, b: string): boolean => {
   return crypto.timingSafeEqual(hashA, hashB);
 };
 
+const sanitizePlainValue = (val: any, depth = 0): any => {
+  if (depth > 8) return undefined;
+  if (val === null || typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') return val;
+  if (Array.isArray(val)) {
+    return val.map((el) => sanitizePlainValue(el, depth + 1)).filter((el) => el !== undefined);
+  }
+  if (typeof val === 'object') {
+    const clean: Record<string, any> = {};
+    for (const [k, v] of Object.entries(val)) {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+      const sanitizedChild = sanitizePlainValue(v, depth + 1);
+      if (sanitizedChild !== undefined) {
+        clean[k] = sanitizedChild;
+      }
+    }
+    return clean;
+  }
+  return undefined;
+};
+
 const sanitizePlainObject = (item: any): Record<string, any> | null => {
   if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
-  const clean: Record<string, any> = {};
-  for (const [k, v] of Object.entries(item)) {
-    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
-    clean[k] = v;
-  }
-  return clean;
+  return sanitizePlainValue(item, 0);
 };
 
 // Global inline cache and throttling configurations to self-heal and avoid 429 quota exhaustion
@@ -223,30 +240,25 @@ function isSafeExternalHttpUrl(rawUrl: unknown): boolean {
   try {
     const parsed = new URL(rawUrl.trim());
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
-    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
-    if (
-      !host ||
-      host === 'localhost' ||
-      host === '0.0.0.0' ||
-      host === '::' ||
-      host === '::1' ||
-      host.endsWith('.local') ||
-      host.endsWith('.internal') ||
-      host.endsWith('.localhost') ||
-      /^0\./.test(host) ||
-      /^127\./.test(host) ||
-      /^10\./.test(host) ||
-      /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host) ||
-      /^169\.254\./.test(host) ||
-      /^192\.168\./.test(host) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
-      /^(fc|fd)[0-9a-f]{2}:/i.test(host) ||
-      /^fe[89ab][0-9a-f]:/i.test(host) ||
-      /^::ffff:(127\.|10\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.)/i.test(host)
-    ) {
-      return false;
-    }
-    return true;
+    if (parsed.username || parsed.password) return false;
+    return isPublicHostnameLiteral(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function isSafeGithubDownloadUrl(rawUrl: unknown): boolean {
+  if (!isSafeExternalHttpUrl(rawUrl)) return false;
+  try {
+    const parsed = new URL(String(rawUrl).trim());
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host === 'raw.githubusercontent.com' ||
+      host === 'objects.githubusercontent.com' ||
+      host === 'api.github.com' ||
+      host === 'github.com'
+    );
   } catch {
     return false;
   }
@@ -260,7 +272,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.15';
+  return '3.123.17';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -2051,8 +2063,12 @@ async function sendEmailAlert(subject: string, htmlContent: string, recipientOve
 
   try {
     if (smtpHost && smtpUser && smtpPass) {
+      const cleanHost = String(smtpHost).trim();
+      if (!isPublicHostnameLiteral(cleanHost) || !(await assertPublicHostnameResolves(cleanHost))) {
+        throw new Error(`허용되지 않은 내부/사설 SMTP 호스트입니다: ${cleanHost}`);
+      }
       const transporter = nodemailer.createTransport({
-        host: smtpHost,
+        host: cleanHost,
         port: smtpPort,
         secure: smtpPort === 465,
         auth: {
@@ -2811,6 +2827,7 @@ function pruneOldDatabaseLogs(months: number): {
     { key: 'error', col: 'logs_error' },
     { key: 'backend', col: 'logs_backend' },
     { key: 'visitor', col: 'logs_visitor' },
+    { key: 'script_rating', col: 'logs_script_rating' },
     { key: 'event', col: 'system_event_logs' }
   ];
 
@@ -2991,8 +3008,11 @@ async function decodeGithubFileJson(
       const decoded = Buffer.from(info.content.replace(/\s+/g, ''), 'base64').toString('utf8');
       return JSON.parse(decoded);
     }
-    const fallbackUrl = info?.download_url || `https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/${repoFilePath}?t=${Date.now()}`;
-    const rawRes = await fetch(fallbackUrl, { headers, signal: AbortSignal.timeout(10000) });
+    const candidateUrl = info?.download_url || `https://raw.githubusercontent.com/${targetRepo}/${encodeURIComponent(targetBranch)}/${repoFilePath}?t=${Date.now()}`;
+    if (!isSafeGithubDownloadUrl(candidateUrl)) {
+      return null;
+    }
+    const rawRes = await fetch(candidateUrl, { headers, redirect: 'manual', signal: AbortSignal.timeout(10000) });
     if (rawRes.ok) {
       return await rawRes.json();
     }
@@ -5906,13 +5926,13 @@ async function startServer() {
         const cleanModelsUrl = typeof modelsUrl === 'string' ? modelsUrl.trim().slice(0, 280) : '';
         const cleanModel = typeof defaultModel === 'string' ? defaultModel.trim().slice(0, 120) : '';
 
-        if (!cleanName || !cleanModel || !isSafePublicHttpsUrl(cleanBase)) {
+        if (!cleanName || !cleanModel || !isSafePublicHttpsUrl(cleanBase) || !(await assertPublicHostnameResolves(cleanBase))) {
           return res.status(400).json({
             success: false,
-            error: "표시 이름, 기본 모델명, 그리고 유효한 공인 HTTPS 엔드포인트 URL이 필요합니다 (로컬/사설 IP 차단)."
+            error: "표시 이름, 기본 모델명, 그리고 공인 IP로 확인되는 HTTPS 엔드포인트 URL이 필요합니다 (로컬/사설 IP 차단)."
           });
         }
-        if (cleanModelsUrl && !isSafePublicHttpsUrl(cleanModelsUrl)) {
+        if (cleanModelsUrl && (!isSafePublicHttpsUrl(cleanModelsUrl) || !(await assertPublicHostnameResolves(cleanModelsUrl)))) {
           return res.status(400).json({
             success: false,
             error: "모델 목록 조회 URL(modelsUrl)은 공인 HTTPS 주소만 허용됩니다."
@@ -7611,6 +7631,7 @@ async function startServer() {
     const systemEventLogs = readLocalCollection('system_event_logs').slice(0, maxPerCollection);
     const feedbackLogs = readLocalCollection('logs_feedback').slice(0, maxPerCollection);
     const searchLogs = readLocalCollection('logs_search').slice(0, maxPerCollection);
+    const scriptRatingLogs = readLocalCollection('logs_script_rating').slice(0, maxPerCollection);
 
     const totalRecords =
       adminLogs.length +
@@ -7619,7 +7640,8 @@ async function startServer() {
       errorLogs.length +
       systemEventLogs.length +
       feedbackLogs.length +
-      searchLogs.length;
+      searchLogs.length +
+      scriptRatingLogs.length;
 
     return {
       payload: {
@@ -7635,7 +7657,8 @@ async function startServer() {
           error: errorLogs,
           systemEvents: systemEventLogs,
           feedback: feedbackLogs,
-          search: searchLogs
+          search: searchLogs,
+          scriptRating: scriptRatingLogs
         }
       },
       counts: {
@@ -7644,7 +7667,8 @@ async function startServer() {
         visitor: visitorLogs.length,
         backend: backendLogs.length,
         error: errorLogs.length,
-        systemEvents: systemEventLogs.length
+        systemEvents: systemEventLogs.length,
+        scriptRating: scriptRatingLogs.length
       },
       kstMonth,
       exportedAt
@@ -8075,9 +8099,10 @@ async function startServer() {
       const rawText = Buffer.from(String(fileInfo.content), 'base64').toString('utf8');
       return JSON.parse(rawText);
     }
-    if (fileInfo?.download_url && isSafeExternalHttpUrl(fileInfo.download_url)) {
+    if (fileInfo?.download_url && isSafeGithubDownloadUrl(fileInfo.download_url)) {
       const rawRes = await fetch(fileInfo.download_url, {
         headers: { 'Authorization': `Bearer ${params.authToken}`, 'User-Agent': 'WindowsFixWizard-PrivateVault' },
+        redirect: 'manual',
         signal: AbortSignal.timeout(15000)
       });
       return await rawRes.json();
@@ -9670,7 +9695,11 @@ jobs:
           return res.status(authResult.status).json({ success: false, error: authResult.error || "Admin authorization required for this log type" });
         }
       }
-      addLocalLog(`logs_${type}`, log);
+      const cleanLogPayload = sanitizePlainObject(log);
+      if (!cleanLogPayload) {
+        return res.status(400).json({ success: false, error: "Invalid log payload" });
+      }
+      addLocalLog(`logs_${type}`, cleanLogPayload);
       res.json({ success: true });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -9698,7 +9727,8 @@ jobs:
         { type: 'feedback', labelKo: '사용자 피드백 로그', labelEn: 'User Feedback Logs', icon: 'ThumbsUp', color: 'emerald' },
         { type: 'error', labelKo: '앱 시스템 에러 로그', labelEn: 'App Error Logs', icon: 'AlertTriangle', color: 'rose' },
         { type: 'backend', labelKo: '백엔드 엔진 로그', labelEn: 'Backend Engine Logs', icon: 'Database', color: 'indigo' },
-        { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', labelEn: 'Visitor & Security Logs', icon: 'Users', color: 'cyan' }
+        { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', labelEn: 'Visitor & Security Logs', icon: 'Users', color: 'cyan' },
+        { type: 'script_rating', labelKo: '스크립트 품질 평점 로그', labelEn: 'Script Rating Logs', icon: 'Star', color: 'amber' }
       ];
 
       let totalSizeBytes = 0;
@@ -9765,7 +9795,7 @@ jobs:
         throw new Error("Failed to create ZIP folder structure");
       }
 
-      const logTypes = ['admin', 'search', 'feedback', 'error', 'backend', 'visitor'];
+      const logTypes = ['admin', 'search', 'feedback', 'error', 'backend', 'visitor', 'script_rating'];
       const counts: Record<string, number> = {};
       let grandTotal = 0;
       const combinedData: Record<string, any[]> = {};
@@ -10183,6 +10213,7 @@ jobs:
         'logs_error',
         'logs_backend',
         'logs_visitor',
+        'logs_script_rating',
         'system_event_logs',
         'quota_usage_stats',
         'feedback',
@@ -10586,6 +10617,12 @@ jobs:
         return res.status(400).json({
           success: false,
           error: "유효한 SMTP 포트 번호(1~65535)를 입력하세요."
+        });
+      }
+      if (!isPublicHostnameLiteral(host) || !(await assertPublicHostnameResolves(host))) {
+        return res.status(400).json({
+          success: false,
+          error: "유효한 공인 SMTP 호스트 도메인 또는 공인 IP를 입력하세요 (내부·루프백·사설 대역 차단)."
         });
       }
 
@@ -11419,7 +11456,22 @@ jobs:
           : cleanedSharedInput;
         const t0 = Date.now();
         try {
+          if (!(await assertPublicHostnameResolves(normalizedShared))) {
+            return {
+              id: 'sharedWebhook',
+              label: 'AI Studio Shared Webhook',
+              status: 'unconfigured',
+              httpStatus: null,
+              latencyMs: null,
+              issueCount: null,
+              lastSyncedAt: null,
+              diagnosticCode: 'BLOCKED_PRIVATE_HOST',
+              message: '사설·루프백 또는 확인할 수 없는 공개 호스트는 점검 대상에서 제외되었습니다.',
+              targetUrl: ''
+            };
+          }
           const shRes = await fetch(`${normalizedShared}/api/health`, {
+            redirect: 'manual',
             signal: (AbortSignal as any).timeout(5000),
             headers: { 'User-Agent': 'WindowsFixWizard-TriangleProbe/1.0' }
           });
@@ -12367,6 +12419,38 @@ jobs:
         }
         putData = await putRes.json();
       }
+
+      // Best-effort sync of src/data/knownIssues.ts bundle seed if autoIntegrateSeed enabled
+      try {
+        const collectorOptsPath = path.join(DATA_DIR, 'github-collector-options.json');
+        const collectorOpts = readJsonFileSafe(collectorOptsPath, { autoIntegrateSeed: true });
+        if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(issues)) {
+          const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(issues, null, 2)};\n`;
+          const tsBase64Clean = Buffer.from(tsContent, 'utf8').toString('base64').replace(/\s+/g, '');
+          const knownUrl = `https://api.github.com/repos/${targetRepo}/contents/src/data/knownIssues.ts?ref=${encodeURIComponent(targetBranch)}`;
+          let knownSha: string | undefined;
+          let remoteKnownClean = '';
+          const knownGetRes = await fetch(knownUrl, { headers, signal: AbortSignal.timeout(8000) });
+          if (knownGetRes.ok) {
+            const knownInfo: any = await knownGetRes.json();
+            knownSha = knownInfo.sha;
+            remoteKnownClean = String(knownInfo.content || '').replace(/\s+/g, '');
+          }
+          if (!remoteKnownClean || remoteKnownClean !== tsBase64Clean) {
+            await fetch(`https://api.github.com/repos/${targetRepo}/contents/src/data/knownIssues.ts`, {
+              method: 'PUT',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              signal: AbortSignal.timeout(15000),
+              body: JSON.stringify({
+                message: `🔄 [GitOps] Sync src/data/knownIssues.ts bundle seed (${issues.length} issues)`,
+                content: Buffer.from(tsContent, 'utf8').toString('base64'),
+                branch: targetBranch,
+                ...(knownSha ? { sha: knownSha } : {})
+              })
+            });
+          }
+        }
+      } catch (_) {}
 
       // Best-effort sync of local data/github-feed.json (aligned totalIssuesCount) if changed
       try {

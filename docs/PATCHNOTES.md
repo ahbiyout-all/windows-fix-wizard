@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.123.15)
+# Patch Note - System Update (v3.123.17)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.15`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.17`.)
+
+---
+
+## [v3.123.17] - 2026-12-14 (KST)
+
+### 🔧 자아성찰 심층 감사 · 아웃바운드 URL/DNS 심층 방어 · `script_rating` 수명주기 통합 & 240건 전수 링크 정합화 (`v3.123.17`)
+- **아웃바운드/DNS 검증 · 재귀 입력 정제 & 로그/푸시 일원화 (`lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `server.ts`, `src/App.tsx`)**: 사설/루프백/메타데이터 IP 및 IPv6 매핑/DNS 해석을 사전 차단(`isPrivateOrReservedIp`, `assertPublicHostnameResolves`, `redirect: 'manual'`, `isSafeGithubDownloadUrl`)하고, `sanitizePlainValue` 재귀 정제·미인증 401 방지(`fetchCloudApiKeyConfig`)·`logs_script_rating` 5대 수명주기 반영 및 수동 GitHub 푸시 `knownIssues.ts` 동기화를 적용했습니다.
+- **240건 오매칭 3건 HTTP 200 교정 & `v3.123.17` 전수 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `docs/*`)**: `/release-health/status-*` 앵커(`#\d+msgdesc`) 허용 보정과 함께 `0x80073CF6`·`0x80073D05`·`0x800f0922` 3건의 URL을 HTTP 200 공식 Learn 문서로 교정(`240건` 전수 `offCount: 0, brokenMetaCount: 0`)하고 전 코드·12종 문서를 `v3.123.17`로 동기화했습니다.
+
+---
+
+## [v3.123.16] - 2026-12-14 (KST)
+
+### 🔧 24h 관리자 기록 점검 · AI 텔레메트리 덮어쓰기 경합 수정 · MS Learn 검색 랭킹/오매칭 차단 & 24h 신규 이슈 HTTP 200 정합화 (`v3.123.16`)
+- **비동기 레지스트리 텔레메트리 보호 & Learn 검색 정밀도 개선 (`lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`)**: `mergeTelemetryFromDisk`를 `saveAiModelRegistry` 기본 저장 경로에 통합해 `discoverLiveModels` 실행 중 동시 발생한 `recordRegistryUsage` 키리스 사용량이 유실되던 결함을 해소하고(`37→39`, `pollinations 12→14` 복구), `searchMicrosoftLearnOfficialDocs` 심볼 식별자 쿼리·어간 매칭·개념 가이드 우선 순위와 `isOffTopicMicrosoftUrl` 서브시스템(`Windows Search`/`Sandbox`/`Teams`) 차단 가드를 보강했습니다.
+- **24h 신규 수집 HTTP 403 링크 교정 & `v3.123.16` 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `docs/*`)**: `0x88890018`·`0x00000109` 이슈의 403 `support.microsoft.com` 링크를 HTTP 200 공식 Learn 문서(`recovering-from-an-invalid-device-error`, `windows-commands/sfc`)로 교정하고 전 코드·12종 문서를 `v3.123.16`으로 동기화했습니다.
 
 ---
 

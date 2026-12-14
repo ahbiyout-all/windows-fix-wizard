@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import dns from 'dns';
+import net from 'net';
 import { GoogleGenAI } from '@google/genai';
 
 export type ProviderId =
@@ -251,7 +253,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.123.15',
+  version: '3.123.17',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -645,6 +647,159 @@ let duckaiCooldownUntil = 0;
 let duckaiCooldownMessage = '';
 let huggingface402Until = 0;
 
+function isPrivateIpv4Octets(a: number, b: number, c: number, d: number): boolean {
+  if ([a, b, c, d].some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+  if (a === 0) return true; // 0.0.0.0/8
+  if (a === 10) return true; // 10.0.0.0/8
+  if (a === 100 && b >= 64 && b <= 127) return true; // 100.64.0.0/10 CGNAT
+  if (a === 127) return true; // 127.0.0.0/8 Loopback
+  if (a === 169 && b === 254) return true; // 169.254.0.0/16 Link-local / Cloud Metadata
+  if (a === 172 && b >= 16 && b <= 31) return true; // 172.16.0.0/12
+  if (a === 192 && b === 0 && c === 0) return true; // 192.0.0.0/24
+  if (a === 192 && b === 0 && c === 2) return true; // 192.0.2.0/24 TEST-NET-1
+  if (a === 192 && b === 168) return true; // 192.168.0.0/16
+  if (a === 198 && (b === 18 || b === 19)) return true; // 198.18.0.0/15
+  if (a === 198 && b === 51 && c === 100) return true; // 198.51.100.0/24 TEST-NET-2
+  if (a === 203 && b === 0 && c === 113) return true; // 203.0.113.0/24 TEST-NET-3
+  if (a >= 224) return true; // Multicast & Reserved (224.0.0.0/4+)
+  return false;
+}
+
+function parseIpv6ToWords(rawIpv6: string): number[] | null {
+  let cleanStr = rawIpv6.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  const zoneIdx = cleanStr.indexOf('%');
+  if (zoneIdx !== -1) cleanStr = cleanStr.slice(0, zoneIdx);
+  if (!cleanStr) return null;
+
+  if (cleanStr.includes('.')) {
+    const idx = cleanStr.lastIndexOf(':');
+    if (idx === -1) return null;
+    const tail = cleanStr.slice(idx + 1);
+    const octs = tail.split('.').map(Number);
+    if (octs.length !== 4 || octs.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return null;
+    const wA = ((octs[0] << 8) | octs[1]).toString(16);
+    const wB = ((octs[2] << 8) | octs[3]).toString(16);
+    cleanStr = `${cleanStr.slice(0, idx)}:${wA}:${wB}`;
+  }
+
+  const dblParts = cleanStr.split('::');
+  if (dblParts.length > 2) return null;
+  const left = dblParts[0] ? dblParts[0].split(':').filter(Boolean) : [];
+  const right = dblParts.length === 2 && dblParts[1] ? dblParts[1].split(':').filter(Boolean) : [];
+  if (dblParts.length === 1 && left.length !== 8) return null;
+  if (dblParts.length === 2 && left.length + right.length >= 8) return null;
+
+  const missing = dblParts.length === 2 ? 8 - (left.length + right.length) : 0;
+  const allHex = [...left, ...Array(missing).fill('0'), ...right];
+  if (allHex.length !== 8) return null;
+  const words: number[] = [];
+  for (const h of allHex) {
+    if (!/^[0-9a-f]{1,4}$/.test(h)) return null;
+    words.push(parseInt(h, 16));
+  }
+  return words;
+}
+
+export function isPrivateOrReservedIp(rawIp: string): boolean {
+  const clean = String(rawIp || '').trim().toLowerCase().replace(/^\[|\]$/g, '').split('%')[0];
+  if (!clean) return true;
+
+  const ipType = net.isIP(clean);
+  if (ipType === 4) {
+    const octs = clean.split('.').map(Number);
+    return isPrivateIpv4Octets(octs[0], octs[1], octs[2], octs[3]);
+  }
+  if (ipType === 6) {
+    const w = parseIpv6ToWords(clean);
+    if (!w) return true;
+    const isZeroPrefix5 = w[0] === 0 && w[1] === 0 && w[2] === 0 && w[3] === 0 && w[4] === 0;
+    // :: (unspecified) and ::1 (loopback)
+    if (isZeroPrefix5 && w[5] === 0 && w[6] === 0 && (w[7] === 0 || w[7] === 1)) return true;
+    // ::ffff:a.b.c.d / ::ffff:xxxx:xxxx (IPv4-mapped) or ::w6:w7 (IPv4-compatible)
+    if (isZeroPrefix5 && (w[5] === 0xffff || w[5] === 0)) {
+      return isPrivateIpv4Octets((w[6] >> 8) & 0xff, w[6] & 0xff, (w[7] >> 8) & 0xff, w[7] & 0xff);
+    }
+    // 64:ff9b::/96 NAT64 / 100::/64 discard
+    if (w[0] === 0x0064 && w[1] === 0xff9b && w[2] === 0 && w[3] === 0) return true;
+    if (w[0] === 0x0100 && w[1] === 0 && w[2] === 0 && w[3] === 0) return true;
+    // fc00::/7 Unique Local IPv6
+    if ((w[0] & 0xfe00) === 0xfc00) return true;
+    // fe80::/10 Link-local IPv6
+    if ((w[0] & 0xffc0) === 0xfe80) return true;
+    // ff00::/8 Multicast
+    if ((w[0] & 0xff00) === 0xff00) return true;
+    return false;
+  }
+  return true;
+}
+
+export function isPublicHostnameLiteral(rawHost: string): boolean {
+  const host = String(rawHost || '').trim().toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, '');
+  if (!host || host.length > 255) return false;
+  if (
+    host === 'localhost' ||
+    host === 'ip6-localhost' ||
+    host === 'ip6-loopback' ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal') ||
+    host.endsWith('.localhost') ||
+    host.endsWith('.arpa')
+  ) {
+    return false;
+  }
+  if (net.isIP(host) !== 0) {
+    return !isPrivateOrReservedIp(host);
+  }
+  // Reject integer / hex / octal shorthand numeric IPv4 literals (e.g. 2130706433, 0x7f.1, 0177.0.0.1)
+  if (/^(?:0x[0-9a-f]+|0[0-7]+|\d+)$/i.test(host)) return false;
+  if (/^(?:0x[0-9a-f]+|0[0-7]+|\d+)(?:\.(?:0x[0-9a-f]+|0[0-7]+|\d+)){1,3}$/i.test(host)) {
+    const parts = host.split('.');
+    if (parts.length !== 4 || parts.some((p) => /^0x/i.test(p) || (p.length > 1 && p.startsWith('0')) || Number(p) > 255)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export async function assertPublicHostnameResolves(hostOrUrl: string): Promise<boolean> {
+  let host = String(hostOrUrl || '').trim();
+  if (!host) return false;
+  if (/^https?:\/\//i.test(host)) {
+    try {
+      host = new URL(host).hostname;
+    } catch {
+      return false;
+    }
+  } else if (host.includes('/') || host.includes(':')) {
+    try {
+      const parsed = new URL(`http://${host}`);
+      host = parsed.hostname;
+    } catch {
+      host = host.replace(/^\[|\]$/g, '').split(':')[0];
+    }
+  }
+  host = host.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, '');
+  if (!isPublicHostnameLiteral(host)) return false;
+  if (net.isIP(host) !== 0) {
+    return !isPrivateOrReservedIp(host);
+  }
+  try {
+    const records = await Promise.race([
+      dns.promises.lookup(host, { all: true, verbatim: true }),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('DNS lookup timeout')), 4000))
+    ]);
+    if (!Array.isArray(records) || records.length === 0) return false;
+    for (const rec of records) {
+      if (!rec?.address || isPrivateOrReservedIp(rec.address)) {
+        return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function isSafePublicHttpsUrl(rawUrl: unknown): boolean {
   if (typeof rawUrl !== 'string') return false;
   const trimmed = rawUrl.trim();
@@ -653,30 +808,7 @@ export function isSafePublicHttpsUrl(rawUrl: unknown): boolean {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:') return false;
     if (parsed.username || parsed.password) return false;
-    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
-    if (
-      !host ||
-      host === 'localhost' ||
-      host === '0.0.0.0' ||
-      host === '::' ||
-      host === '::1' ||
-      host.endsWith('.local') ||
-      host.endsWith('.internal') ||
-      host.endsWith('.localhost') ||
-      /^0\./.test(host) ||
-      /^127\./.test(host) ||
-      /^10\./.test(host) ||
-      /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host) ||
-      /^169\.254\./.test(host) ||
-      /^192\.168\./.test(host) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
-      /^(fc|fd)[0-9a-f]{2}:/i.test(host) ||
-      /^fe[89ab][0-9a-f]:/i.test(host) ||
-      /^::ffff:(127\.|10\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.)/i.test(host)
-    ) {
-      return false;
-    }
-    return true;
+    return isPublicHostnameLiteral(parsed.hostname);
   } catch {
     return false;
   }
@@ -853,7 +985,7 @@ export function loadAiModelRegistry(): AiModelRegistry {
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.123.15',
+        version: '3.123.17',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -913,14 +1045,51 @@ export function loadAiModelRegistry(): AiModelRegistry {
   } catch (err: any) {
     console.warn('[AI Registry] Failed to read registry, using defaults:', err?.message || err);
   }
-  saveAiModelRegistry(DEFAULT_AI_MODEL_REGISTRY);
+  saveAiModelRegistry(DEFAULT_AI_MODEL_REGISTRY, { skipTelemetryMerge: true });
   return JSON.parse(JSON.stringify(DEFAULT_AI_MODEL_REGISTRY));
 }
 
-export function saveAiModelRegistry(registry: AiModelRegistry): void {
+export function mergeTelemetryFromDisk(registry: AiModelRegistry): void {
+  try {
+    if (!fs.existsSync(REGISTRY_PATH)) return;
+    const raw = fs.readFileSync(REGISTRY_PATH, 'utf8');
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    const freshTelemetry = parsed?.telemetry;
+    if (!freshTelemetry || typeof freshTelemetry !== 'object') return;
+    const cur = registry.telemetry;
+    cur.totalRequests = Math.max(cur.totalRequests || 0, Number(freshTelemetry.totalRequests) || 0);
+    cur.geminiRequests = Math.max(cur.geminiRequests || 0, Number(freshTelemetry.geminiRequests) || 0);
+    cur.freeProviderRequests = Math.max(cur.freeProviderRequests || 0, Number(freshTelemetry.freeProviderRequests) || 0);
+    cur.keylessRequests = Math.max(cur.keylessRequests || 0, Number(freshTelemetry.keylessRequests) || 0);
+    cur.failoverSaves = Math.max(cur.failoverSaves || 0, Number(freshTelemetry.failoverSaves) || 0);
+    cur.circuitTrips404 = Math.max(cur.circuitTrips404 || 0, Number(freshTelemetry.circuitTrips404) || 0);
+    const freshMs = freshTelemetry.lastUpdatedAt ? Date.parse(freshTelemetry.lastUpdatedAt) : 0;
+    const curMs = cur.lastUpdatedAt ? Date.parse(cur.lastUpdatedAt) : 0;
+    if (freshMs > curMs) {
+      cur.lastUpdatedAt = freshTelemetry.lastUpdatedAt;
+      cur.lastProviderUsed = freshTelemetry.lastProviderUsed;
+      cur.lastModelUsed = freshTelemetry.lastModelUsed;
+    }
+    if (freshTelemetry.perProviderUsage && typeof freshTelemetry.perProviderUsage === 'object') {
+      const curPer = cur.perProviderUsage as Record<string, number>;
+      for (const [k, v] of Object.entries(freshTelemetry.perProviderUsage)) {
+        curPer[k] = Math.max(curPer[k] || 0, Number(v) || 0);
+      }
+    }
+  } catch {}
+}
+
+export function saveAiModelRegistry(
+  registry: AiModelRegistry,
+  options?: { skipTelemetryMerge?: boolean }
+): void {
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!options?.skipTelemetryMerge) {
+      mergeTelemetryFromDisk(registry);
     }
     registry.updatedAt = new Date().toISOString();
     const serialized = JSON.stringify(registry, null, 2) + '\n';
@@ -1269,10 +1438,19 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
     ...seedSpecs.map(async (spec) => {
       sourcesChecked.push(spec.source);
       try {
+        if (!isSafePublicHttpsUrl(spec.modelsUrl) || !(await assertPublicHostnameResolves(spec.modelsUrl))) {
+          securityRejectedCount++;
+          return;
+        }
         const resp = await fetch(spec.modelsUrl, {
+          redirect: 'manual',
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
         });
+        if (resp.status >= 300 && resp.status < 400) {
+          securityRejectedCount++;
+          return;
+        }
         if (resp.url && !isSafePublicHttpsUrl(resp.url)) {
           securityRejectedCount++;
           return;
@@ -1304,8 +1482,9 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         sourcesChecked.push(feed.id);
         try {
           const resp = await fetch(feed.url, {
+            redirect: 'manual',
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -1742,7 +1921,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -1766,7 +1945,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -1797,7 +1976,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -1857,7 +2036,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -1881,7 +2060,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -1905,7 +2084,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -1933,7 +2112,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17'
           }
         });
         if (cohereResp.ok) {
@@ -1977,12 +2156,14 @@ export async function discoverLiveModels(options?: {
     const candidateModelsUrl = ep.modelsUrl && isSafePublicHttpsUrl(ep.modelsUrl)
       ? ep.modelsUrl
       : `${normalizeKeylessBaseUrl(ep.baseUrl)}/models`;
-    if (!isSafePublicHttpsUrl(candidateModelsUrl)) continue;
+    if (!isSafePublicHttpsUrl(candidateModelsUrl) || !(await assertPublicHostnameResolves(candidateModelsUrl))) continue;
     try {
       const mResp = await fetch(candidateModelsUrl, {
+        redirect: 'manual',
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.15' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.17' }
       });
+      if (mResp.status >= 300 && mResp.status < 400) continue;
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
       if (mResp.ok) {
         const json: any = await mResp.json().catch(() => null);
@@ -2023,7 +2204,8 @@ export async function discoverLiveModels(options?: {
   };
 
   registry.lastDiscoveryAt = nowIso;
-  saveAiModelRegistry(registry);
+  mergeTelemetryFromDisk(registry);
+  saveAiModelRegistry(registry, { skipTelemetryMerge: true });
 
   return {
     registry,
@@ -2635,7 +2817,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.15'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.17'
             },
             body: JSON.stringify({
               model,
@@ -2710,7 +2892,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.15'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.17'
             },
             body: JSON.stringify({
               model,
@@ -2934,7 +3116,7 @@ async function callSingleCustomKeylessEndpoint(
   sourceKey: string;
 } | null> {
   const completionUrl = buildCustomCompletionUrl(ep.baseUrl);
-  if (!isSafePublicHttpsUrl(completionUrl)) return null;
+  if (!isSafePublicHttpsUrl(completionUrl) || !(await assertPublicHostnameResolves(completionUrl))) return null;
   const bKey = `custom:${ep.id}:${model}`;
   if (isCircuitOpen(registry, bKey)) return null;
   const timeoutMs = Math.min(Math.max(Number(options?.timeoutMs) || 24000, 6000), 40000);
@@ -2943,10 +3125,11 @@ async function callSingleCustomKeylessEndpoint(
     const started = Date.now();
     const resp = await fetch(completionUrl, {
       method: 'POST',
+      redirect: 'manual',
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.15'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.17'
       },
       body: JSON.stringify({
         model,
@@ -2955,9 +3138,9 @@ async function callSingleCustomKeylessEndpoint(
         ...(options?.maxTokens ? { max_tokens: options.maxTokens } : {})
       })
     });
-    if (resp.url && !isSafePublicHttpsUrl(resp.url)) {
+    if ((resp.status >= 300 && resp.status < 400) || (resp.url && !isSafePublicHttpsUrl(resp.url))) {
       ep.consecutiveFailures = (ep.consecutiveFailures || 0) + 1;
-      ep.lastError = '비안전 리다이렉트 URL 차단됨';
+      ep.lastError = '리다이렉트 또는 비안전 대상 URL 차단됨';
       tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, 403, ep.lastError, 24);
       return null;
     }
@@ -3138,13 +3321,13 @@ export async function probeCustomKeylessEndpoint(
 }> {
   const started = Date.now();
   const completionUrl = buildCustomCompletionUrl(endpoint.baseUrl);
-  if (!isSafePublicHttpsUrl(completionUrl)) {
+  if (!isSafePublicHttpsUrl(completionUrl) || !(await assertPublicHostnameResolves(completionUrl))) {
     return {
       isValid: false,
       endpointId: endpoint.id,
       modelUsed: endpoint.defaultModel,
       latencyMs: Date.now() - started,
-      reason: '안전하지 않은 URL (공인 HTTPS 엔드포인트만 허용됨)'
+      reason: '안전하지 않은 URL 또는 사설 IP DNS 차단됨 (공인 HTTPS 엔드포인트만 허용)'
     };
   }
   const model = endpoint.defaultModel || endpoint.discoveredModels?.[0] || '';
@@ -3152,10 +3335,11 @@ export async function probeCustomKeylessEndpoint(
   try {
     const resp = await fetch(completionUrl, {
       method: 'POST',
+      redirect: 'manual',
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.123.15'
+        'User-Agent': 'WindowsFixWizard-Probe/3.123.17'
       },
       body: JSON.stringify({
         model,
@@ -3164,14 +3348,14 @@ export async function probeCustomKeylessEndpoint(
         max_tokens: maxTokens
       })
     });
-    if (resp.url && !isSafePublicHttpsUrl(resp.url)) {
+    if ((resp.status >= 300 && resp.status < 400) || (resp.url && !isSafePublicHttpsUrl(resp.url))) {
       return {
         isValid: false,
         endpointId: endpoint.id,
         modelUsed: model,
         latencyMs: Date.now() - started,
         httpStatus: resp.status,
-        reason: '안전하지 않은 리다이렉트 대상 차단됨'
+        reason: '리다이렉트 또는 비안전 대상 차단됨'
       };
     }
     const latencyMs = Date.now() - started;
@@ -3351,11 +3535,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.15' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.17' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.15' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.17' },
           extraBody: { private: true }
         }
       };
@@ -3993,31 +4177,9 @@ export async function benchmarkAndRotateModels(options?: {
   registry.rotationHistory = [entry, ...(registry.rotationHistory || [])].slice(0, 25);
 
   // Merge latest on-disk telemetry so concurrent recordRegistryUsage increments during async probes are never lost
-  try {
-    const freshTelemetry = loadAiModelRegistry().telemetry;
-    if (freshTelemetry) {
-      const cur = registry.telemetry;
-      cur.totalRequests = Math.max(cur.totalRequests || 0, freshTelemetry.totalRequests || 0);
-      cur.geminiRequests = Math.max(cur.geminiRequests || 0, freshTelemetry.geminiRequests || 0);
-      cur.freeProviderRequests = Math.max(cur.freeProviderRequests || 0, freshTelemetry.freeProviderRequests || 0);
-      cur.keylessRequests = Math.max(cur.keylessRequests || 0, freshTelemetry.keylessRequests || 0);
-      cur.failoverSaves = Math.max(cur.failoverSaves || 0, freshTelemetry.failoverSaves || 0);
-      cur.circuitTrips404 = Math.max(cur.circuitTrips404 || 0, freshTelemetry.circuitTrips404 || 0);
-      const freshMs = freshTelemetry.lastUpdatedAt ? Date.parse(freshTelemetry.lastUpdatedAt) : 0;
-      const curMs = cur.lastUpdatedAt ? Date.parse(cur.lastUpdatedAt) : 0;
-      if (freshMs > curMs) {
-        cur.lastUpdatedAt = freshTelemetry.lastUpdatedAt;
-        cur.lastProviderUsed = freshTelemetry.lastProviderUsed;
-        cur.lastModelUsed = freshTelemetry.lastModelUsed;
-      }
-      for (const [k, v] of Object.entries(freshTelemetry.perProviderUsage || {})) {
-        const curPer = cur.perProviderUsage as Record<string, number>;
-        curPer[k] = Math.max(curPer[k] || 0, Number(v) || 0);
-      }
-    }
-  } catch {}
+  mergeTelemetryFromDisk(registry);
 
-  saveAiModelRegistry(registry);
+  saveAiModelRegistry(registry, { skipTelemetryMerge: true });
 
   return {
     registry,
@@ -4107,7 +4269,7 @@ export function recordRegistryUsage(provider: ProviderId | 'custom' | string, mo
     registry.telemetry.lastProviderUsed = provider;
     registry.telemetry.lastModelUsed = modelUsed;
     registry.telemetry.lastUpdatedAt = new Date().toISOString();
-    saveAiModelRegistry(registry);
+    saveAiModelRegistry(registry, { skipTelemetryMerge: true });
     for (const listener of aiUsageListeners) {
       try {
         listener({ provider: normalizedProvider, modelUsed, wasFailover });

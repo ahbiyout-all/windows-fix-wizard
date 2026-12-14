@@ -1,6 +1,6 @@
-# 📝 구글 블로거 (Google Blogger / Blogspot) 공식 포스팅 통합 가이드 (v3.123.15)
+# 📝 구글 블로거 (Google Blogger / Blogspot) 공식 포스팅 통합 가이드 (v3.123.17)
 
-본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사 v3.123.15)** 서비스를 구글 블로거(Google Blogger / Blogspot)에 공식 소개·릴리즈 공지하기 위한 종합 관리 템플릿입니다.
+본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사 v3.123.17)** 서비스를 구글 블로거(Google Blogger / Blogspot)에 공식 소개·릴리즈 공지하기 위한 종합 관리 템플릿입니다.
 
 블로거의 에디터 작성 모드에 맞추어 아래 전용 문서를 그대로 복사해 사용하세요:
 
@@ -17,15 +17,15 @@
 
 구글 블로그 포스팅 시 아래의 10단계 순서를 엄격히 준수하여 발행합니다:
 
-1. **제목**: `[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.15)`
+1. **제목**: `[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.17)`
 2. **본문**: Windows 11/10 사용 중 마주치는 BSOD, 업데이트 실패, 네트워크/디스크 오류의 위험성과 무가입·무설치 자가치료 마법사의 해결 가치 소개
-3. **업데이트**: `v3.123.15` 최신 핵심 기능 (24h 관리자 기록 점검 — `isOffTopicMicrosoftUrl` Win32/HRESULT 코드 구간(`system-error-codes--A-B-`) 자동 대조 검증기 도입, 유지보수 스케줄러 `문서 0건 링크 검증` 오표기 해소 및 원격 동기화 `!keepLocalLinkState` 무의미 재저장 루프 차단, `0x8007000E` 교정 및 전수 238건 Strict HTTP 200 무결성 달성, 원격 병합·저장 클린 이슈 역오염·역전 링크 제안 정화, Support GUID 구조·Taxonomy 2b 검증 및 Azure WAF `403`/Akamai `429` 정밀 분리, 비-Windows 오매칭 차단·시드 폴백 스크립트 통일, AI 거절 스텁 차단, Git Trees API 단일 원자 커밋, 진단 마법사 영역별 1:1 상호 배타 집계, 무로그인 즉시 진단 및 관리자 전용 5대 서브탭, 하이브리드 무키 AI 자동 발굴/교체 및 Pre-Flight AST+자동 롤백 래퍼)
+3. **업데이트**: `v3.123.17` 최신 핵심 기능 (자아성찰 심층 감사 — 아웃바운드 URL·DNS·리다이렉트(`isPrivateOrReservedIp`/`assertPublicHostnameResolves`/`redirect:'manual'`) 및 `sanitizePlainValue` 재귀 정제 강화, `logs_script_rating` 수명주기 5대 경로 통합 및 수동 푸시 `knownIssues.ts` 동기화, 미인증 401 호출 방지, `0x80073CF6`·`0x80073D05`·`0x800f0922` 240건 전수 HTTP 200 링크 정합화, 비동기 AI 텔레메트리 덮어쓰기 경합 수정 및 MS Learn 심볼·구간 랭킹 강화, Support GUID/Taxonomy 2b 및 WAF `403`/Akamai `429` 분리, 비-Windows 오매칭 차단·AI 거절 스텁 차단·Git Trees API 원자 커밋, 무로그인 즉시 진단 및 하이브리드 무키 AI·Pre-Flight 자동 롤백 래퍼)
 4. **앱 그림**: 4단계 진단 마법사, Pre-Flight 안전 검증, PowerShell 샌드박스 UI 목업
 5. **다운로드**: 실서비스 웹 앱(`https://windows-fix-wizard.ai.studio/`), GitHub Pages 미러, GitHub 공식 저장소, 바탕화면 바로가기 안내
-6. **버전정보**: 소프트웨어 버전(`v3.123.15`), 릴리즈 일자(`2026-12-14 KST`), 라이선스(`MIT`), 기술 스택, 데이터셋 규모(`230+ 공인 DB + 3시간 주기 GitOps 자율 수집`)
+6. **버전정보**: 소프트웨어 버전(`v3.123.17`), 릴리즈 일자(`2026-12-14 KST`), 라이선스(`MIT`), 기술 스택, 데이터셋 규모(`240+ 공인 DB + 3시간 주기 GitOps 자율 수집`)
 7. **시스템 요구 사항**: 지원 OS (`Windows 11 · Windows 10`), 브라우저, Web Speech API 음성 인식, PowerShell 관리자 권한
 8. **제작자 및 공식 채널 안내**: 개발자 `AhBiYout` (`@AhBiYout-all`), 공식 블로그 `AhBiYout Vibe`, GitHub 저장소, 공식 협력 네트워크 `CISNet`, 문의 이메일
-9. **전체 업데이트**: `v3.0.0`부터 `v3.123.15`까지의 주요 **기능 개선(Feature Improvements)** 히스토리
+9. **전체 업데이트**: `v3.0.0`부터 `v3.123.17`까지의 주요 **기능 개선(Feature Improvements)** 히스토리
 10. **추천 태그**: 한글 및 영문 혼합 20개, 200자 이내 규격 태그 (`129자`)
 
 ---

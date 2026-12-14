@@ -4,11 +4,13 @@ import { GoogleGenAI } from '@google/genai';
 import {
   ALL_EXTERNAL_PROVIDER_IDS,
   KEYLESS_PROVIDER_IDS,
+  assertPublicHostnameResolves,
   buildExternalFallbackPrompt,
   callExternalFreeProvider,
   callUnifiedKeylessPool,
   classifyAiError,
   getHealthyGeminiCandidates,
+  isPublicHostnameLiteral,
   loadAiModelRegistry,
   recordRegistryUsage,
   resolveProviderCredentials,
@@ -45,30 +47,8 @@ export function isSafeExternalHttpUrl(rawUrl: unknown): boolean {
   try {
     const parsed = new URL(rawUrl.trim());
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
-    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
-    if (
-      !host ||
-      host === 'localhost' ||
-      host === '0.0.0.0' ||
-      host === '::' ||
-      host === '::1' ||
-      host.endsWith('.local') ||
-      host.endsWith('.internal') ||
-      host.endsWith('.localhost') ||
-      /^0\./.test(host) ||
-      /^127\./.test(host) ||
-      /^10\./.test(host) ||
-      /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host) ||
-      /^169\.254\./.test(host) ||
-      /^192\.168\./.test(host) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
-      /^(fc|fd)[0-9a-f]{2}:/i.test(host) ||
-      /^fe[89ab][0-9a-f]:/i.test(host) ||
-      /^::ffff:(127\.|10\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.)/i.test(host)
-    ) {
-      return false;
-    }
-    return true;
+    if (parsed.username || parsed.password) return false;
+    return isPublicHostnameLiteral(parsed.hostname);
   } catch {
     return false;
   }
@@ -197,7 +177,7 @@ export async function fetchWithValidatedRedirects(
 ): Promise<{ status: number; finalUrl: string; ok: boolean; azureWafBlocked?: boolean }> {
   let currentUrl = rawUrl;
   for (let hop = 0; hop < 6; hop++) {
-    if (!isSafeExternalHttpUrl(currentUrl)) {
+    if (!isSafeExternalHttpUrl(currentUrl) || !(await assertPublicHostnameResolves(currentUrl))) {
       throw new Error('Blocked unsafe redirect destination');
     }
     const resp = await fetch(currentUrl, {
@@ -687,7 +667,7 @@ export function isOffTopicMicrosoftUrl(
       { pathRe: /^\/(?:troubleshoot\/)?exchange(?:\/|$)/, allowIfRe: /\bexchange\b/ },
       { pathRe: /^\/(?:troubleshoot\/)?dynamics/, allowIfRe: /\bdynamics\b/ },
       { pathRe: /^\/(?:troubleshoot\/)?power-(?:bi|apps|automate)(?:\/|$)/, allowIfRe: /power\s?(?:bi|apps|automate)/ },
-      { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|m365|sharepoint|teams|onedrive|office)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|m365|sharepoint|teams|microsoftteams|onedrive|office)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:defender-office-365|microsoft-defender-office-365|purview|sentinel|windows-365)(?:\/|$)/, allowIfRe: /office\s?365|exchange|purview|sentinel|windows\s?365|cloud\s?pc/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:intune|mem|configmgr)(?:\/|$)/, allowIfRe: /\bintune\b|\bsccm\b|configmgr/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:developer\/)?(?:dotnet|visualstudio|vs|copilot|developer)(?:\/|$)/, allowIfRe: /\.net|dotnet|visual studio|copilot/ }
@@ -715,6 +695,22 @@ export function isOffTopicMicrosoftUrl(
         if (isStoreOrAppxContext || !hasWindowsOsUpdateContext) {
           return true;
         }
+      }
+
+      // Prevent unrelated subsystem docs (Windows Search, Windows Sandbox, generic Release Health status hubs) from matching unrelated errors
+      if (/fix-problems-in-windows-search|\/shell-experience\/.*search/i.test(noLocale) && !/\bsearch\b|indexing|cortana|wsearch|검색|색인/i.test(contextText)) {
+        return true;
+      }
+      if (/\/windows-sandbox(?:\/|$)/i.test(noLocale) && !/sandbox|샌드박스/i.test(contextText)) {
+        return true;
+      }
+      const hasSpecificAdvisoryFragment = /^#\d+msgdesc$/i.test(u.hash || '');
+      if (
+        /\/release-health\/status-/i.test(noLocale) &&
+        !hasSpecificAdvisoryFragment &&
+        !/release\s*health|22h2|23h2|24h2|25h2|26h2/i.test(contextText)
+      ) {
+        return true;
       }
     }
 
@@ -781,12 +777,21 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
   ];
   const matchedHint = categoryHintMap.find((m) => m.re.test(`${issue.category || ''} ${titleEn} ${rawCode}`))?.hint || '';
 
+  const cleanedTitleEnForQuery = titleEn
+    .replace(/\bWindows\s*(?:10|11)(?:\s*(?:\/|and)\s*(?:10|11))?\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const symbolIdent = `${rawCode} ${titleEn}`.match(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){1,}\b/)?.[0] || '';
+
   const queries: Array<{ q: string; locale: string }> = [];
   if (hasSpecificCode) {
     queries.push({ q: `windows ${rawCode} ${matchedHint}`.trim(), locale: 'en-us' });
+    if (symbolIdent && symbolIdent.toLowerCase() !== rawCode.toLowerCase()) {
+      queries.push({ q: `${symbolIdent} ${rawCode}`.trim(), locale: 'en-us' });
+    }
     queries.push({ q: `windows ${rawCode}`, locale: 'ko-kr' });
   }
-  const combinedEn = [hasSpecificCode ? rawCode : '', titleEn || urlSlugTokens || matchedHint]
+  const combinedEn = [hasSpecificCode ? rawCode : '', cleanedTitleEnForQuery || urlSlugTokens || matchedHint]
     .filter(Boolean)
     .join(' ')
     .trim()
@@ -800,25 +805,48 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
 
   const normalizedCodeLower = rawCode.toLowerCase();
   const shortHexCode = normalizedCodeLower.replace(/^0x0+/, '0x');
+  const symbolIdentLower = symbolIdent.toLowerCase();
+  const genericStopwords = new Set([
+    'windows', 'error', 'errors', 'issue', 'issues', 'problem', 'problems',
+    'failed', 'failure', 'unable', 'cannot', 'fix', 'fixes', 'fixed',
+    'resolve', 'resolving', 'troubleshoot', 'troubleshooting', 'microsoft',
+    'client', 'server', 'using', 'guide', 'support', 'help', 'learn',
+    'articles', 'documentation', 'overview', 'resources'
+  ]);
+  const rawTokenSource = `${titleEn} ${urlSlugTokens}`.trim() || matchedHint;
   const techTokens = Array.from(
     new Set(
-      `${titleEn} ${urlSlugTokens} ${matchedHint}`
+      rawTokenSource
         .toLowerCase()
         .split(/[^a-z0-9]+/)
-        .filter((t) => t.length >= 4 && !['windows', 'error', 'issue', 'failed', 'troubleshooting', 'microsoft'].includes(t))
+        .filter((t) => t.length >= 4 && !genericStopwords.has(t))
     )
-  ).slice(0, 10);
+  ).slice(0, 12);
+
+  const matchTokenWithStem = (target: string, tok: string): boolean => {
+    if (target.includes(tok)) return true;
+    if (tok.endsWith('ated') && tok.length >= 9) {
+      return target.includes(tok.slice(0, -4));
+    }
+    if (tok.endsWith('ed') && tok.length >= 6) {
+      return target.includes(tok.slice(0, -2));
+    }
+    if (tok.endsWith('ing') && tok.length >= 7) {
+      return target.includes(tok.slice(0, -3));
+    }
+    return false;
+  };
 
   const scoredResults: Array<{ url: string; title?: string; reason?: string; score: number }> = [];
   const seen = new Set<string>();
   const brokenNorm = brokenUrl.trim().replace(/\/+$/, '').toLowerCase();
 
-  for (const { q, locale } of queries.slice(0, 3)) {
+  for (const { q, locale } of queries.slice(0, 4)) {
     try {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.15',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.17',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)
@@ -826,7 +854,8 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       if (!resp.ok) continue;
       const data: any = await resp.json();
       const hits = Array.isArray(data?.results) ? data.results : [];
-      for (const hit of hits) {
+      for (let hitIdx = 0; hitIdx < hits.length; hitIdx++) {
+        const hit = hits[hitIdx];
         const hitUrl = typeof hit?.url === 'string' ? hit.url.trim() : '';
         if (!hitUrl || !isSafeExternalHttpUrl(hitUrl) || !isOfficialMicrosoftDomain(hitUrl)) continue;
         if (isGenericMicrosoftLandingUrl(hitUrl) || isOffTopicMicrosoftUrl(hitUrl, issue)) continue;
@@ -837,27 +866,50 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
           .replace(/<[^>]+>/g, '')
           .trim()
           .slice(0, 140);
-        const hay = `${norm} ${cleanTitle.toLowerCase()}`;
+        const cleanDesc = String(hit?.description || '')
+          .replace(/<[^>]+>/g, '')
+          .trim()
+          .toLowerCase();
+        const lastSlug = (norm.split('/').filter(Boolean).pop() || '').replace(/[-_]+/g, ' ');
+        const hay = `${lastSlug} ${cleanTitle.toLowerCase()}`;
+        const primaryHay = `${norm} ${cleanTitle.toLowerCase()}`;
         const isQnaForum = /\/answers\/(questions|comments)\//.test(norm);
         const isCuratedDoc = /\/(troubleshoot|windows-client|windows-hardware|defender-endpoint|windows\/win32|windows\/deployment|support)\//.test(norm);
+        const isApiMethodRef = /\/windows\/win32\/api\/[^/]+\/nf-/.test(norm);
         let score = 0;
-        const codeMatched = hasSpecificCode && (hay.includes(normalizedCodeLower) || (shortHexCode.length >= 4 && hay.includes(shortHexCode)));
-        if (codeMatched) {
+        const primaryCodeMatched =
+          (hasSpecificCode && (primaryHay.includes(normalizedCodeLower) || (shortHexCode.length >= 4 && primaryHay.includes(shortHexCode)))) ||
+          (symbolIdentLower.length >= 6 && primaryHay.includes(symbolIdentLower));
+        const descCodeMatched =
+          !primaryCodeMatched &&
+          Boolean(cleanDesc) &&
+          ((hasSpecificCode && (cleanDesc.includes(normalizedCodeLower) || (shortHexCode.length >= 4 && cleanDesc.includes(shortHexCode)))) ||
+            (symbolIdentLower.length >= 6 && cleanDesc.includes(symbolIdentLower)));
+        const codeMatched = primaryCodeMatched || descCodeMatched;
+        if (primaryCodeMatched) {
           score += 100;
+        } else if (descCodeMatched) {
+          score += 55;
         }
         let tokenMatches = 0;
         for (const tok of techTokens) {
-          if (hay.includes(tok)) {
-            score += 12;
+          if (matchTokenWithStem(hay, tok)) {
+            score += 15;
             tokenMatches++;
           }
         }
-        // Only grant /troubleshoot/ bonus when the article already matches code or at least 1 topic token
-        if ((codeMatched || tokenMatches > 0) && /\/(troubleshoot|debugger|bug-check|support)\/|error-|resolve-/.test(norm)) {
+        if (hitIdx <= 1 && (primaryCodeMatched || tokenMatches >= 2)) {
+          score += 20;
+        }
+        // Only grant /troubleshoot/ bonus when the article already matches the error code or at least 2 specific topic tokens
+        if ((codeMatched || tokenMatches >= 2) && /\/(troubleshoot|debugger|bug-check|support)\/|error-|resolve-|recovering-from-/.test(norm)) {
           score += 35;
         }
-        if (isCuratedDoc && (codeMatched || tokenMatches > 0)) {
+        if (isCuratedDoc && (codeMatched || tokenMatches >= 2)) {
           score += 25;
+        }
+        if (isApiMethodRef) {
+          score -= 25;
         }
         if (/\/windows-client\//.test(norm)) {
           score += 10;
@@ -875,7 +927,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
           score += 5;
         }
         // Enforce minimum semantic relevance threshold so unrelated articles or low-signal Q&A threads are skipped
-        if ((codeMatched && score >= 55) || (tokenMatches >= 2 && score >= 45)) {
+        if ((primaryCodeMatched && score >= 55) || (descCodeMatched && !isApiMethodRef && score >= 55) || (tokenMatches >= 2 && score >= 50)) {
           scoredResults.push({
             url: hitUrl,
             title: cleanTitle || 'Microsoft Learn Official Documentation',

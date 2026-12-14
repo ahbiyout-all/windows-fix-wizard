@@ -2991,7 +2991,8 @@
       "Re-register all default UWP package manifests using Administrator PowerShell and restart your PC."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/shell-experience/fix-problems-in-windows-search"
+      "https://learn.microsoft.com/ko-kr/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3010,12 +3011,12 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-10-31T11:45:47.440Z",
-    "updatedAt": "2026-12-13T09:18:12.026Z",
+    "updatedAt": "2026-12-14T18:15:57.558+09:00",
     "verifiedAt": "2026-10-31T11:45:47.440Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-14T18:15:57.558+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvwn3lmr",
@@ -3779,7 +3780,8 @@
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference",
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2"
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3269msgdesc",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/installing-updates-features-roles/error-0x800f0922-installing-windows-updates"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -3799,12 +3801,12 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-03T00:35:02.676Z",
-    "updatedAt": "2026-12-13T09:23:48.565Z",
+    "updatedAt": "2026-12-14T18:15:57.558+09:00",
     "verifiedAt": "2026-11-03T00:35:02.676Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:23:48.565Z"
+    "lastLinkCheckAt": "2026-12-14T18:15:57.558+09:00"
   },
   {
     "id": "gh-0x80073d02-mw0qmi1q",
@@ -4519,7 +4521,8 @@
       "Restart the PC and launch the Microsoft Store to reinstall the app."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/shell-experience/fix-problems-in-windows-search"
+      "https://learn.microsoft.com/ko-kr/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/en-us/windows/application-management/apps-in-windows-10"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -4538,12 +4541,12 @@
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-05T23:17:46.678Z",
-    "updatedAt": "2026-12-13T09:18:12.026Z",
+    "updatedAt": "2026-12-14T18:15:57.558+09:00",
     "verifiedAt": "2026-11-05T23:17:46.678Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-14T18:15:57.558+09:00"
   },
   {
     "id": "gh-0x80070005-mw461p9y",
