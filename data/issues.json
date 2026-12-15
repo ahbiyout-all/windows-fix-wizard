@@ -11383,51 +11383,6 @@
     "updatedAt": "2026-12-14T23:24:28.305+09:00"
   },
   {
-    "id": "gh-0x00000133--dpc-watchdog-violation----prohibited--omitted-mxnd3qv0-1",
-    "category": "성능/프리징",
-    "code": "0x00000133 (DPC_WATCHDOG_VIOLATION) — prohibited; omitted",
-    "title": "제공 불가",
-    "title_en": "Unavailable",
-    "symptoms": "요청에 명시된 금지 목록에 해당 코드가 포함되어 있어 사용할 수 없습니다.",
-    "symptoms_en": "This code is explicitly prohibited by the request and cannot be used.",
-    "script": "Write-Output 'No valid item supplied.'",
-    "manualSteps": [
-      "금지 목록을 확인해 주세요.",
-      "사용 가능한 코드 목록을 제공해 주세요.",
-      "그 목록을 바탕으로 항목을 작성할 수 있습니다."
-    ],
-    "manualSteps_en": [
-      "Check the prohibited-code list.",
-      "Provide an eligible code list.",
-      "Items can be prepared from that list."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x133-dpc-watchdog-violation"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-14T14:17:43.975Z",
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "프리징",
-      "금지 코드",
-      "freeze",
-      "prohibited code"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-14T14:17:43.975Z",
-    "updatedAt": "2026-12-14T14:17:43.975Z",
-    "verifiedAt": "2026-12-14T14:17:43.975Z",
-    "verificationStatus": "verified"
-  },
-  {
     "id": "gh-0xc02625a0-mxnd4z5b-2",
     "category": "디스플레이/그래픽",
     "code": "0xC02625A0",
