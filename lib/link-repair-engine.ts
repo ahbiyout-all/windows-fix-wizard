@@ -54,6 +54,35 @@ export function isSafeExternalHttpUrl(rawUrl: unknown): boolean {
   }
 }
 
+export function extractCanonicalErrorCodes(rawCode: unknown): string[] {
+  const clean = String(rawCode || '').trim();
+  if (!clean || clean.toUpperCase() === 'N/A') return [];
+  const keys = new Set<string>();
+  const lower = clean.toLowerCase();
+  keys.add(lower);
+
+  const hexMatches = lower.match(/0x[0-9a-f]{1,8}/g) || [];
+  for (const hex of hexMatches) {
+    keys.add(hex);
+    const body = hex.slice(2);
+    if (body.length > 0 && body.length <= 4) {
+      keys.add(`0x${body.padStart(8, '0')}`);
+    }
+  }
+
+  const symbolMatches = clean.match(/\b[A-Z][A-Z0-9]{1,}(?:_[A-Z0-9]{2,})+\b/g) || [];
+  for (const sym of symbolMatches) {
+    keys.add(sym.toLowerCase());
+  }
+
+  const win32CodeMatch = lower.match(/\b(?:code|error)\s*[:#-]?\s*(\d{1,5})\b/i);
+  if (win32CodeMatch) {
+    keys.add(`code_${win32CodeMatch[1]}`);
+  }
+
+  return Array.from(keys);
+}
+
 export function isInvalidOrRefusalIssue(raw: any): boolean {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return true;
   const id = String(raw.id || '').trim().toLowerCase();
@@ -73,22 +102,46 @@ export function isInvalidOrRefusalIssue(raw: any): boolean {
   if (!title || title.length < 3 || !code || !symptoms || symptoms.length < 4) {
     return true;
   }
-  if (id.includes('--excluded--') || /\(excluded\)/i.test(code)) {
+  if (
+    id.includes('--excluded--') ||
+    id.includes('--prohibited') ||
+    id.includes('--omitted') ||
+    id.includes('--unavailable') ||
+    /\((?:excluded|prohibited|omitted|unavailable)\)/i.test(code) ||
+    /(?:—|--|-)\s*(?:excluded|prohibited|omitted|unavailable)\b/i.test(code) ||
+    /제공\s*불가|금지\s*목록/i.test(code)
+  ) {
     return true;
   }
-  const placeholderTitles = new Set(['reserved', 'excluded', 'n/a', 'none', 'skip', 'placeholder', 'invalid']);
+  const placeholderTitles = new Set([
+    'reserved',
+    'excluded',
+    'prohibited',
+    'omitted',
+    'unavailable',
+    'n/a',
+    'none',
+    'skip',
+    'placeholder',
+    'invalid',
+    '제공 불가',
+    '제공불가',
+    '사용 불가',
+    '금지됨',
+    '생략됨'
+  ]);
   if (placeholderTitles.has(title) || (titleEn && placeholderTitles.has(titleEn))) {
     return true;
   }
   const combinedNarrative = `${symptoms} ${symptomsEn} ${stepsText}`;
   if (
-    /제외\s*목록|제외.*포함되어.*사용할 수 없|유효한 항목으로 사용할 수 없|prohibited list|exclusion list|excluded code|cannot serve as a valid|not used as a troubleshooting|unable to fulfill|cannot generate.*excluded/i.test(
+    /제외\s*목록|금지\s*목록|제외.*포함되어.*사용할 수 없|금지.*포함되어.*사용할 수 없|유효한 항목으로 사용할 수 없|제공할\s*수\s*없|제공\s*불가|prohibited list|exclusion list|excluded code|explicitly prohibited|prohibited by the request|cannot be used|cannot serve as a valid|not used as a troubleshooting|unable to fulfill|cannot generate.*excluded/i.test(
       combinedNarrative
     )
   ) {
     return true;
   }
-  if (/no repair action performed|no action performed/i.test(script)) {
+  if (/no repair action performed|no action performed|no valid item supplied/i.test(script)) {
     return true;
   }
   return false;
@@ -697,11 +750,14 @@ export function isOffTopicMicrosoftUrl(
         }
       }
 
-      // Prevent unrelated subsystem docs (Windows Search, Windows Sandbox, generic Release Health status hubs) from matching unrelated errors
+      // Prevent unrelated subsystem docs (Windows Search, Windows Sandbox, USMT, generic Release Health status hubs) from matching unrelated errors
       if (/fix-problems-in-windows-search|\/shell-experience\/.*search/i.test(noLocale) && !/\bsearch\b|indexing|cortana|wsearch|검색|색인/i.test(contextText)) {
         return true;
       }
       if (/\/windows-sandbox(?:\/|$)/i.test(noLocale) && !/sandbox|샌드박스/i.test(contextText)) {
+        return true;
+      }
+      if (/\/windows\/deployment\/usmt(?:\/|$)/i.test(noLocale) && !/\busmt\b|user state migration|scanstate|loadstate/i.test(contextText)) {
         return true;
       }
       const hasSpecificAdvisoryFragment = /^#\d+msgdesc$/i.test(u.hash || '');
@@ -846,7 +902,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.17',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.18',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)

@@ -28,6 +28,7 @@ import {
 } from '../lib/ai-resilience-router';
 import {
   discoverOfficialMicrosoftReplacement,
+  extractCanonicalErrorCodes,
   hasMalformedSupportMicrosoftUrl,
   isGenericMicrosoftLandingUrl,
   isInvalidOrRefusalIssue,
@@ -162,8 +163,15 @@ async function runCollector() {
     }
   }
 
-  // Build complete avoidance list (all unique error codes + per-category counts)
-  const avoidCodes = new Set(existingIssues.map(i => (i.code || '').trim().toLowerCase()).filter(Boolean));
+  // Build complete avoidance list (all unique canonical error codes + per-category counts)
+  const avoidCodes = new Set<string>();
+  for (const item of existingIssues) {
+    const rawCode = String(item.code || '').trim().toLowerCase();
+    if (rawCode) avoidCodes.add(rawCode);
+    for (const canonicalKey of extractCanonicalErrorCodes(item.code)) {
+      avoidCodes.add(canonicalKey);
+    }
+  }
   const allUniqueCodesDisplay = Array.from(new Set(existingIssues.map(i => (i.code || '').trim()).filter(Boolean)));
   const categoryCounts = new Map<string, number>();
   for (const cat of CATEGORIES) categoryCounts.set(cat, 0);
@@ -316,8 +324,8 @@ function generateDefaultPowerShellScript(code: string = '', category: string = '
       .join(', ');
     const conciseCodesList = Array.from(
       new Set([
-        ...categoryCodes.slice(-30),
-        ...allUniqueCodesDisplay.slice(-35),
+        ...categoryCodes,
+        ...allUniqueCodesDisplay,
         ...rejectedCodesThisRun,
         ...newIssues.map((i) => i.code)
       ])
@@ -328,6 +336,7 @@ Target OS focus: ${JSON.stringify(targetWindowsVersions)}.
 CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Attempt #${attemptNum}):
 - You MUST return a JSON array of EXACTLY ${requestedCount} distinct items (array length === ${requestedCount}). Do NOT return only 1 item when ${requestedCount} are requested!
 - NEVER generate ANY of these already-registered error codes: [${conciseCodesList}].
+- NEVER return a placeholder, refusal, or "prohibited / omitted / 제공 불가" entry for a forbidden code — always skip that code and choose a completely DIFFERENT valid Windows error code.
 - Do NOT generate issues similar to existing titles in this category: [${categoryTitles || 'none'}].
 - Also avoid these recent titles: [${recentGlobalTitles}].
 - Do NOT use generic cliché codes like 0x80070002, 0x80070005, 0x8024402f, 0x800f081f, or 0x80070422 if listed above. Pick genuine, specific error codes (e.g., driver/BSOD bugcheck codes, BitLocker/TPM/WinRE codes, audio/WASAPI/bluetooth codes, Storage/NTFS/VSS codes, Windows Update/Defender/AppX specific codes) NOT in the forbidden list!
@@ -615,11 +624,15 @@ JSON Schema:
       if (!title) continue;
 
       const normalizedCode = code.toLowerCase().trim();
+      const canonicalKeys = extractCanonicalErrorCodes(code);
       const normalizedTitle = title.toLowerCase().replace(/\s+/g, '');
       const isDupTitle =
         batchNormalizedTitles.has(normalizedTitle) ||
         existingIssues.some(ex => typeof ex?.title === 'string' && ex.title.toLowerCase().replace(/\s+/g, '') === normalizedTitle);
-      const isDupCodeStrict = dedupStrictness === 'strict' && normalizedCode.length >= 4 && avoidCodes.has(normalizedCode);
+      const isDupCodeStrict =
+        dedupStrictness === 'strict' &&
+        ((normalizedCode.length >= 4 && avoidCodes.has(normalizedCode)) ||
+          canonicalKeys.some((k) => k.length >= 4 && avoidCodes.has(k)));
       const isDupCodeAndTitle = existingIssues.some(
         ex => typeof ex?.code === 'string' && typeof ex?.title === 'string' && ex.code.toLowerCase().trim() === normalizedCode && ex.title.toLowerCase().replace(/\s+/g, '') === normalizedTitle
       );
@@ -728,6 +741,7 @@ JSON Schema:
       newIssues.push(formattedIssue);
       batchNormalizedTitles.add(normalizedTitle);
       if (normalizedCode) avoidCodes.add(normalizedCode);
+      for (const k of canonicalKeys) avoidCodes.add(k);
     }
 
     if (newIssues.length >= batchSize) {
@@ -830,7 +844,7 @@ JSON Schema:
       console.log('ℹ️ Skipping src/data/knownIssues.ts sync (autoIntegrateSeed: false).');
     }
 
-    // Update github-feed.json when new issues were collected
+    // Update github-feed.json when new issues were collected or invalid entries were pruned
     if (newIssues.length > 0) {
       const feedData = {
         lastCollectedAt: nowIso,
@@ -847,6 +861,22 @@ JSON Schema:
       };
       fs.writeFileSync(feedFilePath, JSON.stringify(feedData, null, 2), 'utf-8');
       console.log(`📄 Wrote feed summary to ${feedFilePath}`);
+    } else if (prunedInvalidCount > 0 && fs.existsSync(feedFilePath)) {
+      try {
+        const prevFeed = JSON.parse(fs.readFileSync(feedFilePath, 'utf-8'));
+        const validIds = new Set(combinedIssues.map(i => i.id));
+        const filteredNewIssues = Array.isArray(prevFeed.newIssues)
+          ? prevFeed.newIssues.filter((entry: any) => validIds.has(entry?.id))
+          : [];
+        const nextFeed = {
+          ...prevFeed,
+          newlyAddedCount: filteredNewIssues.length,
+          totalIssuesCount: combinedIssues.length,
+          newIssues: filteredNewIssues
+        };
+        fs.writeFileSync(feedFilePath, JSON.stringify(nextFeed, null, 2), 'utf-8');
+        console.log(`📄 Synchronized feed summary after pruning (${combinedIssues.length} total)`);
+      } catch {}
     }
 
     // Optional Webhook Push to Live Web Application (HMAC-SHA256 signed)

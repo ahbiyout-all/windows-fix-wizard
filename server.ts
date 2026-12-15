@@ -53,6 +53,7 @@ import {
   verifySingleUrlReachable,
   isOfficialMicrosoftDomain,
   isInvalidOrRefusalIssue,
+  extractCanonicalErrorCodes,
   isGenericMicrosoftLandingUrl,
   isOffTopicMicrosoftUrl,
   hasMalformedSupportMicrosoftUrl,
@@ -272,7 +273,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.17';
+  return '3.123.18';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1330,6 +1331,14 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
       if (matchedLocalIdx === -1 && cleanIssue.title) {
         matchedLocalIdx = localIssues.findIndex(i => i.title?.toLowerCase().trim() === cleanIssue.title?.toLowerCase().trim());
       }
+      if (matchedLocalIdx === -1 && skipDuplicates && cleanIssue.code && cleanIssue.code !== 'N/A') {
+        const incomingKeys = new Set(extractCanonicalErrorCodes(cleanIssue.code));
+        if (incomingKeys.size > 0) {
+          matchedLocalIdx = localIssues.findIndex((i: any) =>
+            extractCanonicalErrorCodes(i?.code).some((k) => incomingKeys.has(k))
+          );
+        }
+      }
 
       if (matchedLocalIdx !== -1 && skipDuplicates) {
         duplicateSkippedCount++;
@@ -1421,15 +1430,88 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
             !isGenericMicrosoftLandingUrl(u) &&
             !isOffTopicMicrosoftUrl(u, cleanIssue)
         );
-        const resolvedNewUrls = incomingSpecificUrls.length > 0 ? incomingSpecificUrls : incomingUrlsRaw;
-        const rawNewBroken = Array.isArray(cleanIssue.brokenLinks) ? cleanIssue.brokenLinks : [];
-        const reconciledNewBroken = rawNewBroken.filter((u: any) => typeof u === 'string' && resolvedNewUrls.includes(u));
+        let resolvedNewUrls = incomingSpecificUrls.length > 0 ? incomingSpecificUrls : incomingUrlsRaw;
+        let resolvedNewBroken = (Array.isArray(cleanIssue.brokenLinks) ? cleanIssue.brokenLinks : []).filter(
+          (u: any) => typeof u === 'string' && resolvedNewUrls.includes(u)
+        );
+        let verifiedLiveAt: string | undefined = typeof cleanIssue.lastLinkCheckAt === 'string' ? cleanIssue.lastLinkCheckAt : undefined;
+        let nextVerificationStatus = cleanIssue.verificationStatus;
+
+        if (issuesData.length <= 25 && !cleanIssue.lastLinkCheckAt) {
+          const verifiedLiveUrls: string[] = [];
+          const failedLiveUrls: string[] = [];
+          for (const candidateUrl of incomingSpecificUrls.slice(0, 4)) {
+            try {
+              const chk = await verifyUrlWithStatus(candidateUrl, { strict2xx: true, allowSupportWafSoftPass: false });
+              const finalU = (chk.finalUrl || candidateUrl).trim();
+              if (
+                chk.reachable &&
+                chk.status !== null &&
+                chk.status >= 200 &&
+                chk.status < 300 &&
+                isOfficialMicrosoftDomain(finalU) &&
+                !hasMalformedSupportMicrosoftUrl(finalU) &&
+                !isGenericMicrosoftLandingUrl(finalU) &&
+                !isOffTopicMicrosoftUrl(finalU, cleanIssue)
+              ) {
+                if (!verifiedLiveUrls.includes(finalU)) {
+                  verifiedLiveUrls.push(finalU);
+                }
+              } else {
+                failedLiveUrls.push(candidateUrl);
+              }
+            } catch {
+              failedLiveUrls.push(candidateUrl);
+            }
+          }
+
+          if (verifiedLiveUrls.length === 0) {
+            try {
+              const nowKeyMs = Date.now();
+              const activePassKeys = getAllAvailableKeys().filter(
+                (k) =>
+                  !k.isPlaceholder &&
+                  nowKeyMs >= (keyThrottledUntil.get(k.name) || 0) &&
+                  nowKeyMs >= (keyInvalidUntil.get(k.value) || 0)
+              );
+              const grounded = await discoverOfficialMicrosoftReplacement({
+                issue: {
+                  id: issueId,
+                  code: cleanIssue.code,
+                  title: cleanIssue.title,
+                  title_en: cleanIssue.title_en,
+                  category: cleanIssue.category,
+                  symptoms: cleanIssue.symptoms
+                },
+                brokenUrl: failedLiveUrls[0] || incomingUrlsRaw[0] || 'https://learn.microsoft.com/en-us/troubleshoot/',
+                geminiApiKey: activePassKeys[0]?.value,
+                registry: loadAiModelRegistry()
+              });
+              if (grounded?.url) {
+                verifiedLiveUrls.push(grounded.url);
+              }
+            } catch {}
+          }
+
+          verifiedLiveAt = getKSTISOString();
+          if (verifiedLiveUrls.length > 0) {
+            resolvedNewUrls = verifiedLiveUrls;
+            resolvedNewBroken = [];
+            nextVerificationStatus = 'verified';
+          } else {
+            resolvedNewUrls = incomingUrlsRaw;
+            resolvedNewBroken = failedLiveUrls.length > 0 ? failedLiveUrls : incomingUrlsRaw.filter((u: any) => typeof u === 'string' && u.trim());
+          }
+        }
+
         localIssues.push({
           ...cleanIssue,
           id: issueId,
           sourceUrls: resolvedNewUrls,
-          brokenLinks: reconciledNewBroken,
-          hasBrokenLinks: reconciledNewBroken.length > 0,
+          brokenLinks: resolvedNewBroken,
+          hasBrokenLinks: resolvedNewBroken.length > 0,
+          ...(verifiedLiveAt ? { lastLinkCheckAt: verifiedLiveAt } : {}),
+          ...(nextVerificationStatus ? { verificationStatus: nextVerificationStatus } : {}),
           source: cleanIssue.source || "Automated AI Search (Autonomous Engine)",
           createdAt: cleanIssue.createdAt || getKSTISOString()
         });
@@ -1445,6 +1527,19 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
   if (addedCount > 0 || updatedCount > 0) {
     writeLocalCollection('issues', localIssues);
   }
+  try {
+    const feedPath = path.join(DATA_DIR, 'github-feed.json');
+    if (fs.existsSync(feedPath)) {
+      const parsedFeed = readJsonFileSafe<Record<string, any> | null>(feedPath, null);
+      if (parsedFeed && typeof parsedFeed === 'object' && parsedFeed.totalIssuesCount !== localIssues.length) {
+        writeJsonFileAtomic(feedPath, {
+          ...parsedFeed,
+          totalIssuesCount: localIssues.length,
+          updatedAt: new Date().toISOString()
+        });
+      }
+    }
+  } catch (_) {}
 
   // Merge last sync status into existing local system configuration object without overwriting saved keys/settings
   writeSystemConfigObject({

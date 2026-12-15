@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.17)
+# Patch Note - System Update (v3.123.18)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.17`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.18`.)
+
+---
+
+## [v3.123.18] - 2026-12-15 (KST)
+
+### 🔧 대량 자동 수집 파이프라인 정교화 · AI 거절 스텁(`제공 불가`) 차단 · 정규 코드 중복 방지 & 246건 전수 동기화 (`v3.123.18`)
+- **수집·검증·쿨다운·중복 방지 개선 (`src/App.tsx`, `server.ts`, `scripts/github-collector.ts`, `lib/link-repair-engine.ts`)**: `runBatchCollection`의 무료 AI 일시 쿨다운(`batchCooldownWaitsRef`)을 치명 오류 카운트와 분리해 조기 종료를 해소하고, 전체 11대 카테고리 프롬프트 확장·신규 수집 URL Strict `2xx`/Learn 그라운딩·`extractCanonicalErrorCodes` 정규 코드 중복 차단·`/windows/deployment/usmt` 오매칭 차단·`isInvalidOrRefusalIssue`(`제공 불가`/`prohibited`/`omitted`) 차단을 적용했습니다.
+- **더미 스텁 제거·Learn 문서 보강 & 246건 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `data/github-feed.json`, `docs/*`)**: 거절 더미 1건(`gh-0x00000133--...--prohibited--omitted-...`)을 제거하고 `0xC02625A0`·`0x88890019` 공식 Learn 문서를 보강해 `data/issues.json`·`knownIssues.ts`·`github-feed.json`(`246건`) 및 전 코드·12종 문서를 `v3.123.18`로 동기화했습니다.
 
 ---
 

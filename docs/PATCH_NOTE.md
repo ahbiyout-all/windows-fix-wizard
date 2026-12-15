@@ -1,6 +1,31 @@
-# Patch Note - System Update (v3.123.17)
+# Patch Note - System Update (v3.123.18)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.18] - 2026-12-15 (KST)
+
+### 🚀 Major New Features & Integrations
+- **대량 자동 수집 & GitHub 수집 파이프라인 전구간 정교화 (`src/App.tsx`, `server.ts`, `scripts/github-collector.ts`, `lib/link-repair-engine.ts`)**:
+  - **정규 오류 코드 추출·중복 방지(`extractCanonicalErrorCodes`)**: `0x00000133 (DPC_WATCHDOG_VIOLATION)`·`0x133`·`0x80073D02` 등 16진수/심볼/Win32 코드를 정규화해 `scripts/github-collector.ts`와 `saveIssuesToServer`(`skipDuplicates: true`) 양쪽에서 표현이 다른 중복 오류 코드 유입을 차단하고, 프롬프트 금지 목록에 전체 고유 코드(`allUniqueCodesDisplay`)를 전달하도록 개선했습니다.
+  - **신규 수집 이슈 저장 시 실시간 HTTP 2xx 검증 및 피드 동기화(`saveIssuesToServer`)**: 클라이언트 대량/단건 AI 수집(`POST /api/issues/sync`) 저장 경로에서 `25건` 이하 신규 이슈의 참고 URL을 `verifyUrlWithStatus(..., { strict2xx: true })`로 즉시 검증하고, 실패·오매칭 링크는 `discoverOfficialMicrosoftReplacement` Learn 그라운딩으로 자동 대체하며 `data/github-feed.json` `totalIssuesCount`를 항상 로컬 DB와 일치시켰습니다.
+  - **11대 전체 카테고리 스키마 개방 & 실시간 UI 갱신(`src/App.tsx`)**: 대량 수집 AI 프롬프트가 기존 6개에서 전체 11개 카테고리를 반환하도록 확장하고, `isAuto` 배치 수집 중에도 `skipDuplicates: true` 및 `fetchCategoryCounts(true)`/`fetchIssues(false, true)` 실시간 UI 갱신이 작동하도록 보완했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **AI 거절·금지 스텁 차단 확장 & USMT 오매칭 가드 (`lib/link-repair-engine.ts`, `src/App.tsx`, `scripts/github-collector.ts`)**:
+  - `isInvalidOrRefusalIssue`에 `제공 불가`, `금지 목록`, `--prohibited`, `--omitted`, `--unavailable`, `no valid item supplied` 패턴을 추가하고, 클라이언트 `extractValidIssuesFromAiText`에도 동일 1차 필터를 적용해 AI가 금지 코드를 거절 스텁으로 출력해 DB에 저장되는 결함을 원천 차단했습니다.
+  - `isOffTopicMicrosoftUrl`에 `/windows/deployment/usmt` 비관련 마이그레이션 문서 차단 규칙을 추가해 일반 Store/Update 오류 오연결을 방지했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **대량 자동 수집 무료 AI 쿨다운 조기 중단 수정 (`src/App.tsx`)**:
+  - `runBatchCollection`에서 `batchCooldownWaitsRef`를 분리해 Pollinations 등 무료 AI의 일시 속도 제한(`rateLimitWaitSec`) 대기가 연속 치명 오류(`batchConsecutiveErrorsRef >= 5`)로 합산되어 조기 종료되던 문제를 해결하고, 설정 시간 내 최대 25회(`180초` 상한) 적응형 대기 후 재개하도록 수정했습니다.
+- **오염 더미 스텁 제거·실제 HTTP 200 문서 보강 및 246건 전수 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `data/github-feed.json`)**:
+  - 원격/로컬 DB에 유입된 AI 거절 더미(`gh-0x00000133--dpc-watchdog-violation----prohibited--omitted-mxnd3qv0-1`, `"제공 불가"`) 1건을 제거하고, `0xC02625A0`·`0x88890019` 이슈에 HTTP 200 검증 완료된 공식 Microsoft Learn 가이드(`connecting-and-configuring-displays`, `recovering-from-an-invalid-device-error`)를 보강했으며, `data/issues.json` · `src/data/knownIssues.ts` · `data/github-feed.json` 전구간 `246건` 무결성을 일치시켰습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 모듈·AI 라우터·레지스트리·12종 운영 문서 `v3.123.18` 일괄 동기화 (`package.json`, `server.ts`, `src/App.tsx`, `QuickSystemScanUtility.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `data/ai-model-registry.json`, `README.md`, `docs/*`)**:
+  - 클라이언트·서버·AI 라우터·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-15 KST`)를 `v3.123.18`로 일괄 동기화했습니다.
 
 ---
 

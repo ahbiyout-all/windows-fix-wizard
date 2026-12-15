@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.17";
+const APP_VERSION = "3.123.18";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -2025,6 +2025,7 @@ export default function App() {
   const batchEndTimeRef = useRef(0);
   const batchTimerRef = useRef<number | null>(null);
   const batchConsecutiveErrorsRef = useRef(0);
+  const batchCooldownWaitsRef = useRef(0);
   const batchIntervalSecondsRef = useRef(60);
   const batchDurationMinutesRef = useRef(60);
   const batchItemCountRef = useRef(3);
@@ -8868,6 +8869,7 @@ export default function App() {
     batchDurationMinutesRef.current = safeDurationMin;
     batchItemCountRef.current = safeItemCount;
     batchConsecutiveErrorsRef.current = 0;
+    batchCooldownWaitsRef.current = 0;
 
     setIsBatchCollecting(true);
     isBatchCollectingRef.current = true;
@@ -8886,6 +8888,7 @@ export default function App() {
     setIsBatchCollecting(false);
     isBatchCollectingRef.current = false;
     batchConsecutiveErrorsRef.current = 0;
+    batchCooldownWaitsRef.current = 0;
     fetchCategoryCounts();
     fetchIssues(false);
   };
@@ -8917,8 +8920,6 @@ export default function App() {
       }
 
       if (result.error) {
-        batchConsecutiveErrorsRef.current += 1;
-
         if (result.isQuotaOrStandby) {
           const isTemporaryCooldown =
             typeof result.rateLimitWaitSec === 'number' &&
@@ -8928,14 +8929,18 @@ export default function App() {
             !result.error.includes('접근이 거부') &&
             !result.error.includes('Access Denied');
 
-          if (isTemporaryCooldown && batchConsecutiveErrorsRef.current < 5) {
-            const waitSec = Math.max(activeIntervalSec, Math.min((result.rateLimitWaitSec || 45) + 5, 120));
+          if (isTemporaryCooldown && batchCooldownWaitsRef.current < 25) {
+            batchCooldownWaitsRef.current += 1;
+            const waitSec = Math.max(
+              activeIntervalSec,
+              Math.min(180, (result.rateLimitWaitSec || 45) + 12)
+            );
             if (Date.now() + waitSec * 1000 >= batchEndTimeRef.current) {
               setBatchStatus(language === 'en' ? "Time limit reached." : "수집 시간 만료.");
               handleStopBatchCollection();
               return;
             }
-            setBatchStatus(language === 'en' ? `Rate cooldown: retrying in ${waitSec}s...` : `API 쿨다운 대기 (${waitSec}초 후 재시도)...`);
+            setBatchStatus(language === 'en' ? `Rate cooldown (${batchCooldownWaitsRef.current}): retrying in ${waitSec}s...` : `API 쿨다운 대기 ${batchCooldownWaitsRef.current}회 (${waitSec}초 후 재시도)...`);
             batchTimerRef.current = window.setTimeout(runBatchCollection, waitSec * 1000);
             return;
           }
@@ -8946,6 +8951,7 @@ export default function App() {
           return;
         }
 
+        batchConsecutiveErrorsRef.current += 1;
         if (batchConsecutiveErrorsRef.current >= 5) {
           setBatchStatus(language === 'en' ? "Paused after 5 consecutive errors." : "연속 5회 오류로 자동 수집이 중지되었습니다.");
           customAlert(language === 'en' ? `Batch collection stopped after 5 consecutive errors: ${result.error}` : `연속 5회 오류로 자동 수집을 중지했습니다: ${result.error}`);
@@ -8965,6 +8971,7 @@ export default function App() {
       }
 
       batchConsecutiveErrorsRef.current = 0;
+      batchCooldownWaitsRef.current = 0;
       batchCollectionCountRef.current += result.added;
       batchCollectionUpdatedCountRef.current += result.updated;
       setBatchCollectionCount(batchCollectionCountRef.current);
@@ -9058,6 +9065,9 @@ export default function App() {
         stagedIssuesRef.current,
         mergeIssuesDeduplicated(fullIssuesPoolRef.current, dbIssuesRef.current).merged
       ).merged;
+      const existingCodes = Array.from(
+        new Set(currentPool.map(i => String(i.code || '').trim()).filter(Boolean))
+      ).join(', ');
       const avoidList = currentPool
         .slice(0, 20)
         .map(i => i.code ? `${i.code} ${i.title_en || i.title}` : (i.title_en || i.title))
@@ -9066,20 +9076,23 @@ export default function App() {
       const prompt = `Search the web for details on ${effectiveCount} DIFFERENT troubleshooting guides for Windows error codes or issues.
         CRITICAL: Focus on category "${randomCategory}" and area "${randomFocus}". 
         
-        DO NOT generate any of the following issues as they already exist in my database:
+        DO NOT generate any error code already present in this list:
+        [${existingCodes}]
+        AND DO NOT duplicate these recent issues:
         [${avoidList}]
+        NEVER output a refusal or placeholder stub (such as "제공 불가", "Unavailable", "prohibited", or "omitted") if an error code is excluded; pick a completely different valid Windows error code instead.
 
         Do NOT generate generic errors like 'Update is slow'. Find unique, specific error codes or new trending issues (2024-2026).
         
         IMPORTANT LANGUAGE & JSON RULES:
         - Write "title", "symptoms", and "manualSteps" in natural Korean (한국어). Keep "title_en", "symptoms_en", "manualSteps_en" in English.
-        - "category" MUST be exactly one of: "업데이트", "네트워크", "시스템/블루스크린", "스토어/앱", "정품인증", "보안/백신".
+        - "category" MUST be exactly one of: "업데이트", "네트워크", "시스템/블루스크린", "스토어/앱", "정품인증", "보안/백신", "오디오/사운드", "디스플레이/그래픽", "하드웨어/드라이버", "성능/프리징", "파일 시스템/저장소".
         - Escape all backslashes in file paths, registry keys, and scripts (use double backslashes e.g. C:\\\\Windows\\\\System32 or HKLM:\\\\SOFTWARE).
         - Ensure double quotes within strings are properly escaped.
         - Return ONLY a raw JSON array of ${effectiveCount} objects without markdown decoration:
         [
           { 
-            "category": "업데이트"|"네트워크"|"시스템/블루스크린"|"스토어/앱"|"정품인증"|"보안/백신", 
+            "category": "업데이트"|"네트워크"|"시스템/블루스크린"|"스토어/앱"|"정품인증"|"보안/백신"|"오디오/사운드"|"디스플레이/그래픽"|"하드웨어/드라이버"|"성능/프리징"|"파일 시스템/저장소", 
             "code": "0x...", 
             "title": "Korean title", 
             "title_en": "English title", 
@@ -9168,7 +9181,20 @@ export default function App() {
               source: String(item.source || 'AI Auto-Search'),
             };
           })
-          .filter((item: any) => item.code.length > 0 && item.title.length > 0 && item.symptoms.length > 0);
+          .filter((item: any) => {
+            if (!item.code || !item.title || !item.symptoms) return false;
+            const tLow = item.title.toLowerCase();
+            const cLow = item.code.toLowerCase();
+            const sLow = item.symptoms.toLowerCase();
+            if (
+              ['제공 불가', '제공불가', 'unavailable', 'prohibited', 'omitted', 'excluded', 'n/a', 'none', 'placeholder'].includes(tLow) ||
+              /(?:prohibited|omitted|excluded|제공\s*불가|금지\s*목록)/i.test(cLow) ||
+              /금지\s*목록|제외\s*목록|제공할\s*수\s*없|explicitly prohibited|cannot be used|unable to fulfill/i.test(sLow)
+            ) {
+              return false;
+            }
+            return true;
+          });
       };
 
       let issuesData: any[] = [];
@@ -9245,7 +9271,7 @@ export default function App() {
         const syncResp = await fetch('/api/issues/sync', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...authHeaders },
-          body: JSON.stringify({ issues: issuesData, skipDuplicates: false })
+          body: JSON.stringify({ issues: issuesData, skipDuplicates: isAuto })
         });
         const syncData = await parseJsonResponse<any>(syncResp);
         if (!syncResp.ok || !syncData?.success) {
@@ -9293,6 +9319,10 @@ export default function App() {
             : `수집 완료: 새로 추가/갱신된 항목이 없습니다 (분석 ${issuesData.length}건, 중복·스킵 ${skippedCount + duplicateSkippedCount}건)`);
         }
       } else {
+        if (addedCount > 0 || updatedCount > 0) {
+          await fetchCategoryCounts(true);
+          await fetchIssues(false, true);
+        }
         await logAdminAction('verify', 'ai_search', language === 'en' ? `Bulk Auto-Collection finished: ${addedCount} added, ${updatedCount} updated` : `대량 자동 수집 완료: ${addedCount}개 추가됨, ${updatedCount}개 업데이트됨`, 'success', 'AI');
       }
       const now = new Date();
