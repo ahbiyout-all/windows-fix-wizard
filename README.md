@@ -1,6 +1,6 @@
 # 🛠️ Windows Fix Wizard (윈도우 문제 해결 마법사)
 
-[![Version](https://img.shields.io/badge/version-v3.123.18-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
+[![Version](https://img.shields.io/badge/version-v3.123.19-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](LICENSE)
 [![GitHub Pages Deploy](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml)
 [![GitOps Collector](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml)
@@ -22,21 +22,21 @@
 
 ### 1. 🎯 증상 선택형 4단계 진단 마법사 & 13종 AI 자동 발굴·교체 라우터 (`keyless-auto`)
 - 모든 방문자는 별도 회원가입 없이 가이드북·AI 오류 진단·PS 샌드박스·스크립트 검증기·나의 실험실(로컬 보관함)을 즉시 이용할 수 있으며, 오류 코드를 몰라도 **문제 영역 → 세부 증상·발생 시점 → PC 환경·자동 롤백 옵션 → 내장 DB 랭킹 처방 / AI 복합 진단**의 4단계 퍼널을 따라 맞춤형 해결책을 제시합니다.
-- `lib/ai-resilience-router.ts`가 6시간마다(`15 */6 * * *`) 공개 카탈로그·웹 검색으로 신규 무키 엔드포인트를 보안·한국어 JSON 검증 후 자동 활성화하며, 13종 AI 프로바이더(Pollinations · OVHcloud · Duck.ai · 자동발굴/커스텀 HTTPS 무키 게이트웨이 + Groq · Mistral · NVIDIA NIM · Cohere · OpenRouter `:free` · Cloudflare · Hugging Face · Cerebras · DeepInfra + Gemini 멀티키)를 순환·장애 격리(`429` 공용 쿨다운 포함) 및 우선순위 자동 교체합니다.
+- `lib/ai-resilience-router.ts`가 6시간마다(`15 */6 * * *`) 공개 카탈로그·웹 검색으로 신규 무키 엔드포인트를 보안·한국어 JSON 검증 후 자동 활성화(단일 실행 뮤텍스 및 최신 로테이션·벤치마크 병합 보호)하며, 13종 AI 프로바이더(Pollinations · OVHcloud · Duck.ai · 자동발굴/커스텀 HTTPS 무키 게이트웨이 + Groq · Mistral · NVIDIA NIM · Cohere · OpenRouter `:free` · Cloudflare · Hugging Face · Cerebras · DeepInfra + Gemini 멀티키)를 순환·장애 격리(`429` 공용 쿨다운 포함) 및 우선순위 자동 교체합니다.
 
 ### 2. 🛡️ 복구 스크립트 사전 안전 검증(Pre-Flight AST+린트) & 자동 롤백 포인트 래퍼
 - 스크립트 복사 또는 WebAssembly 샌드박스 모의 실행 전 **AST 보안 분석(`psVerifier`) + 17종 품질 린트(`psLinter`)** 사전 게이트를 실행합니다.
 - 자동 롤백 옵션을 켜면 `Checkpoint-Computer` 시스템 복원 지점 생성과 수정 대상 레지스트리 키 자동 백업(`reg.exe export` + `Restore_Registry.cmd`)을 스크립트 상단에 멱등하게 결합합니다.
 
 ### 3. 🔗 6시간 주기 무료 AI 우선 깨진 링크 자동 탐지 & 공식 Microsoft URL 자가 치유
-- 백엔드 6시간 크론(`30 */6 * * *`)과 워크벤치(`LinkRepairWorkbench`)가 깨진 참고 링크를 탐지해 무키·무료 AI 및 Gemini Search Grounding으로 공식 Microsoft 도메인(`learn.microsoft.com`, `support.microsoft.com`) + 리다이렉트 홉 SSRF 검증 + HTTP 200 실검증을 통과한 URL을 자동 교정 반영하고 GitHub까지 동기화합니다.
+- 백엔드 6시간 크론(`30 */6 * * *`)과 워크벤치(`LinkRepairWorkbench`)가 깨진 참고 링크를 탐지해 무키·무료 AI 및 Gemini Search Grounding으로 공식 Microsoft 도메인(`learn.microsoft.com`, `support.microsoft.com`) + 리다이렉트 홉 검증 + HTTP 200 실검증을 통과한 URL을 자동 교정 반영하고 GitHub까지 동기화합니다.
 
 ### 4. 🔄 실서비스 · GitHub · GitHub Pages 3각 실시간 관제 & Content Drift 감지
 - `.github/workflows/windows-fix-collector.yml`(매 3시간 `17 */3 * * *`, 회당 3건 목표 + 백엔드 30분 워치독)과 `deploy-pages.yml`이 **원시 바이트 기반 HMAC-SHA256(`x-winfix-signature-256`)** 서명으로 실서비스(`https://windows-fix-wizard.ai.studio`)에 `/api/github/sync` 및 `/api/github/webhook/heartbeat` 웹훅을 전송합니다.
-- 관리자 **3각 연동 실시간 모니터(`TriangleSyncMonitor`)**와 **Pages 실시간 배포 로그 모니터(`PagesDeploymentLogMonitor`)**가 로컬/실서비스 · GitHub 저장소 · GitHub Pages 3노드의 건수뿐 아니라 동일 건수 ID 집합 Content Drift까지 실시간 진단합니다.
+- 관리자 **3각 연동 실시간 모니터(`TriangleSyncMonitor`)**와 **Pages 실시간 배포 로그 모니터(`PagesDeploymentLogMonitor`)**가 로컬/실서비스 · GitHub 저장소 · GitHub Pages 3노드의 건수뿐 아니라 동일 건수 ID 집합 Content Drift 및 피드/DB 실시간 무결성까지 진단합니다.
 
 ### 5. 📦 Zero Cloud DB + Jamstack PWA + AES-256-GCM 비공개 금고
-- 외부 클라우드 DB 과금 없는 **로컬 파일 DB(`data/*.json`) + `src/data/knownIssues.ts` 자동 시드 동기화 + GitHub Pages 정적 PWA(`NetworkOnly`) + IndexedDB** 구조와 별도 비공개 저장소 AES-256-GCM 암호화 백업·긴급 키 순환·헬스체크 허브(`PrivateRepoOpsHub`)를 제공합니다.
+- 외부 클라우드 DB 과금 없는 **로컬 파일 DB(`data/*.json`) + `src/data/knownIssues.ts` 자동 시드 동기화 + GitHub Pages 정적 PWA(`NetworkOnly`) + IndexedDB** 구조와 별도 비공개 저장소 AES-256-GCM 암호화 백업·긴급 키 순환·실시간 자가성찰 감사를 제공합니다.
 
 ---
 

@@ -2,15 +2,9 @@
   "lastCollectedAt": "2026-12-14T14:17:43.975Z",
   "modelUsed": "Pollinations (openai-fast) [Keyless]",
   "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 247,
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 246,
   "newIssues": [
-    {
-      "id": "gh-0x00000133--dpc-watchdog-violation----prohibited--omitted-mxnd3qv0-1",
-      "code": "0x00000133 (DPC_WATCHDOG_VIOLATION) — prohibited; omitted",
-      "title": "제공 불가",
-      "category": "성능/프리징"
-    },
     {
       "id": "gh-0xc02625a0-mxnd4z5b-2",
       "code": "0xC02625A0",

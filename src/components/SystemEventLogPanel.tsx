@@ -122,6 +122,7 @@ export const SystemEventLogPanel: React.FC<SystemEventLogPanelProps> = ({
 
   const [logs, setLogs] = useState<SystemEventLog[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [fetchNotice, setFetchNotice] = useState<string | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<'All' | 'Info' | 'Warning' | 'Error'>('All');
   const [selectedChannel, setSelectedChannel] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -365,6 +366,7 @@ export const SystemEventLogPanel: React.FC<SystemEventLogPanelProps> = ({
 
   const fetchEventLogs = async () => {
     setIsLoading(true);
+    let notice: string | null = null;
     try {
       const authHeaders = getAdminAuthHeaders();
       if (authHeaders.Authorization) {
@@ -376,15 +378,31 @@ export const SystemEventLogPanel: React.FC<SystemEventLogPanelProps> = ({
           if (!isMountedRef.current) return;
           if (data.success && Array.isArray(data.logs) && data.logs.length > 0) {
             setLogs(data.logs);
+            setFetchNotice(null);
             setIsLoading(false);
             return;
           }
+          notice = isEn
+            ? 'No live server event entries returned — showing diagnostic reference samples.'
+            : '수신된 실시간 서버 이벤트 로그가 없어 표준 참조 샘플을 표시합니다.';
+        } else {
+          notice = isEn
+            ? `Failed to fetch live event logs (HTTP ${res.status}) — showing reference samples.`
+            : `실시간 이벤트 로그 조회 실패 (HTTP ${res.status}) — 관리자 세션 확인 전까지 참조 샘플을 표시합니다.`;
         }
+      } else {
+        notice = isEn
+          ? 'Admin session inactive — displaying offline reference event samples.'
+          : '관리자 인증 세션이 없어 오프라인 참조 이벤트 샘플을 표시합니다.';
       }
     } catch (e) {
       console.warn("Event logs API fetch fallback:", e);
+      notice = isEn
+        ? 'Network error loading event logs — showing offline reference samples.'
+        : '서버 연결 오류로 실시간 이벤트 로그를 불러오지 못해 참조 샘플을 표시합니다.';
     }
     if (!isMountedRef.current) return;
+    setFetchNotice(notice);
     setLogs(generateFallbackLogs());
     setIsLoading(false);
   };
@@ -700,6 +718,22 @@ export const SystemEventLogPanel: React.FC<SystemEventLogPanelProps> = ({
           </div>
         )}
       </div>
+
+      {fetchNotice && (
+        <div className="p-3 rounded-xl border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/70 dark:bg-amber-950/30 flex items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-200">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span>{fetchNotice}</span>
+          </div>
+          <button
+            type="button"
+            onClick={fetchEventLogs}
+            className="px-2.5 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-300/80 dark:bg-amber-900/60 dark:hover:bg-amber-800/70 font-semibold shrink-0 cursor-pointer"
+          >
+            {isEn ? 'Retry' : '다시 시도'}
+          </button>
+        </div>
+      )}
 
       {/* Severity Filter Tabs & Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

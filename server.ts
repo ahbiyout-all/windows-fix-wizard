@@ -273,7 +273,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.18';
+  return '3.123.19';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -4289,6 +4289,38 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
       remoteIssues = Array.isArray(parsedIssuesPayload) ? parsedIssuesPayload : (parsedIssuesPayload?.issues || []);
     }
 
+    const sanitizeFeedMetadata = (rawFeed: any, fallbackTotalCount?: number): Record<string, any> | null => {
+      const cleanFeed = sanitizePlainObject(rawFeed);
+      if (!cleanFeed) return null;
+      const rawNewIssues = Array.isArray(cleanFeed.newIssues) ? cleanFeed.newIssues : [];
+      const cleanedNewIssues = rawNewIssues
+        .map((ni: any) => sanitizePlainObject(ni))
+        .filter((ni: any): ni is Record<string, any> => Boolean(ni))
+        .filter((ni: any) => !isInvalidOrRefusalIssue({
+          ...ni,
+          symptoms: ni.title || 'summary',
+          script: 'summary'
+        }))
+        .slice(0, 50)
+        .map((ni: any) => ({
+          id: String(ni.id || ''),
+          code: String(ni.code || ''),
+          title: String(ni.title || ''),
+          category: String(ni.category || '')
+        }));
+      const filteredOutCount = rawNewIssues.length - cleanedNewIssues.length;
+      const rawNewlyAdded = Number(cleanFeed.newlyAddedCount ?? cleanedNewIssues.length);
+      const safeNewlyAdded = Number.isFinite(rawNewlyAdded)
+        ? Math.max(0, filteredOutCount > 0 ? Math.min(rawNewlyAdded - filteredOutCount, cleanedNewIssues.length) : rawNewlyAdded)
+        : cleanedNewIssues.length;
+      return {
+        ...cleanFeed,
+        newlyAddedCount: safeNewlyAdded,
+        ...(typeof fallbackTotalCount === 'number' ? { totalIssuesCount: fallbackTotalCount } : {}),
+        newIssues: cleanedNewIssues
+      };
+    };
+
     // Best-effort sync of github-feed.json metadata if remote is newer
     let feedUpdated = false;
     try {
@@ -4302,7 +4334,7 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         const remoteAt = remoteFeed?.lastCollectedAt ? new Date(remoteFeed.lastCollectedAt).getTime() : 0;
         const localAt = localFeed?.lastCollectedAt ? new Date(localFeed.lastCollectedAt).getTime() : 0;
         if (remoteAt > localAt || !localFeed) {
-          const cleanFeed = sanitizePlainObject(remoteFeed);
+          const cleanFeed = sanitizeFeedMetadata(remoteFeed);
           if (cleanFeed) {
             writeJsonFileAtomic(feedPath, cleanFeed);
             feedUpdated = true;
@@ -4336,14 +4368,6 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
     let updated = 0;
 
     if (Array.isArray(remoteIssues) && remoteIssues.length > 0) {
-      const localById = new Map<string, any>();
-      const localByCodeTitle = new Map<string, any>();
-      localIssues.forEach((item: any) => {
-        if (item.id) localById.set(String(item.id), item);
-        const key = `${String(item.code || '').toUpperCase().trim()}::${String(item.title || '').toLowerCase().trim()}`;
-        localByCodeTitle.set(key, item);
-      });
-
       const sanitizeRemoteIssue = (rawItem: any): Record<string, any> | null => {
         if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) return null;
         const clean: Record<string, any> = {};
@@ -4354,11 +4378,19 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         return clean;
       };
 
-      // Strip any local invalid/refusal placeholder stubs before delta merging
+      // Strip any local invalid/refusal placeholder stubs BEFORE building lookup maps
       const filteredLocalIssues = localIssues.filter((item: any) => !isInvalidOrRefusalIssue(item));
       if (filteredLocalIssues.length < localIssues.length) {
         writeLocalCollection('issues', filteredLocalIssues);
       }
+
+      const localById = new Map<string, any>();
+      const localByCodeTitle = new Map<string, any>();
+      filteredLocalIssues.forEach((item: any) => {
+        if (item.id) localById.set(String(item.id), item);
+        const key = `${String(item.code || '').toUpperCase().trim()}::${String(item.title || '').toLowerCase().trim()}`;
+        localByCodeTitle.set(key, item);
+      });
 
       const deltaIssues: any[] = [];
       for (const rawRemote of remoteIssues) {
@@ -4538,9 +4570,10 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
     try {
       const feedPath = path.join(DATA_DIR, 'github-feed.json');
       if (fs.existsSync(feedPath)) {
-        const currentFeed = sanitizePlainObject(JSON.parse(fs.readFileSync(feedPath, 'utf8')));
-        if (currentFeed && currentFeed.totalIssuesCount !== actualTotalCount) {
-          writeJsonFileAtomic(feedPath, { ...currentFeed, totalIssuesCount: actualTotalCount });
+        const rawFeed = JSON.parse(fs.readFileSync(feedPath, 'utf8'));
+        const cleanFeed = sanitizeFeedMetadata(rawFeed, actualTotalCount);
+        if (cleanFeed && JSON.stringify(cleanFeed) !== JSON.stringify(rawFeed)) {
+          writeJsonFileAtomic(feedPath, cleanFeed);
           feedUpdated = true;
         }
       }
@@ -8015,11 +8048,33 @@ async function startServer() {
       restoredSections.push('GitHub Integration');
     }
 
-    // 6. AI Model Registry
+    // 6. AI Model Registry (preserve fresher on-disk rotation/discovery state in merge mode)
     if (payload.aiModelRegistry && typeof payload.aiModelRegistry === 'object' && !Array.isArray(payload.aiModelRegistry)) {
-      const regPath = path.join(DATA_DIR, 'ai-model-registry.json');
-      writeJsonFileAtomic(regPath, payload.aiModelRegistry);
-      restoredSections.push('AI Model Registry');
+      const cleanIncomingReg = sanitizePlainObject(payload.aiModelRegistry);
+      if (cleanIncomingReg) {
+        const regPath = path.join(DATA_DIR, 'ai-model-registry.json');
+        let shouldWrite = true;
+        if (mode === 'merge' && fs.existsSync(regPath)) {
+          try {
+            const diskReg = JSON.parse(fs.readFileSync(regPath, 'utf8'));
+            const diskFreshMs = Math.max(
+              diskReg?.lastRotationAt ? Date.parse(diskReg.lastRotationAt) : 0,
+              diskReg?.updatedAt ? Date.parse(diskReg.updatedAt) : 0
+            );
+            const incomingFreshMs = Math.max(
+              cleanIncomingReg?.lastRotationAt ? Date.parse(cleanIncomingReg.lastRotationAt) : 0,
+              cleanIncomingReg?.updatedAt ? Date.parse(cleanIncomingReg.updatedAt) : 0
+            );
+            if (Number.isFinite(diskFreshMs) && diskFreshMs > (Number.isFinite(incomingFreshMs) ? incomingFreshMs : 0)) {
+              shouldWrite = false;
+            }
+          } catch {}
+        }
+        if (shouldWrite) {
+          writeJsonFileAtomic(regPath, cleanIncomingReg);
+          restoredSections.push('AI Model Registry');
+        }
+      }
     }
 
     return {
@@ -9749,20 +9804,38 @@ jobs:
 
   app.post("/api/visitor/block", requireAdmin, (req, res) => {
     try {
-      const { visitorId, block, reason } = req.body;
+      const { visitorId, block, reason } = req.body || {};
+      if (typeof visitorId !== 'string' || !visitorId.trim() || visitorId.trim().length > 128) {
+        return res.status(400).json({ success: false, error: "Invalid visitorId" });
+      }
+      if (block !== undefined && typeof block !== 'boolean') {
+        return res.status(400).json({ success: false, error: "Invalid block flag" });
+      }
+      const cleanVisitorId = visitorId.trim();
+      const cleanReason = typeof reason === 'string' ? reason.trim().slice(0, 200) : '';
       const logs = readLocalCollection("logs_visitor");
-      const item = logs.find((l: any) => l.visitorId === visitorId);
+      const item = logs.find((l: any) => l && l.visitorId === cleanVisitorId);
       if (item) {
         item.isBlocked = block !== undefined ? block : !item.isBlocked;
         if (item.isBlocked) {
-          item.blockReason = reason || "관리자에 의해 직접 차단됨";
-          item.blockedAt = new Date().toISOString();
+          item.blockReason = cleanReason || "관리자에 의해 직접 차단됨";
+          item.blockedAt = getKSTISOString();
         } else {
           item.blockReason = "";
           item.autoBlocked = false;
         }
         writeLocalCollection("logs_visitor", logs);
-        void schedulePrivateVaultSync('security', `visitor-block:${visitorId}`);
+        addLocalLog("logs_admin", {
+          action: item.isBlocked ? "VISITOR_BLOCK" : "VISITOR_UNBLOCK",
+          target: cleanVisitorId,
+          details: item.isBlocked
+            ? `[방문자 차단] ${cleanVisitorId} (${item.blockReason})`
+            : `[방문자 차단 해제] ${cleanVisitorId}`,
+          severity: item.isBlocked ? "warn" : "info",
+          timestamp: getKSTISOString(),
+          admin: (req as any).adminUser?.email || "ADMIN"
+        });
+        void schedulePrivateVaultSync('security', `visitor-block:${cleanVisitorId}`);
         res.json({ success: true, isBlocked: item.isBlocked, blockReason: item.blockReason });
       } else {
         res.status(404).json({ success: false, error: "Visitor not found" });
@@ -9928,7 +10001,11 @@ jobs:
 
   app.post("/api/logs/auto-prune", requireAdmin, (req, res) => {
     try {
-      const months = typeof req.body?.months === 'number' ? req.body.months : 1;
+      const rawMonths = req.body?.months;
+      if (rawMonths !== undefined && (typeof rawMonths !== 'number' || !Number.isFinite(rawMonths) || rawMonths < 0 || rawMonths > 120)) {
+        return res.status(400).json({ success: false, error: "months must be a finite number between 0 and 120" });
+      }
+      const months = rawMonths !== undefined ? Math.floor(rawMonths) : 1;
       if (months <= 0) {
         return res.json({ success: true, message: "Pruning disabled (0 months specified). No logs purged.", totalPurged: 0, purgedCounts: {} });
       }
@@ -11150,31 +11227,36 @@ jobs:
           ? sanitizePlainObject(req.body.feed)
           : null;
         if (sanitizedFeed) {
+          const cleanNewIssues = (Array.isArray(sanitizedFeed.newIssues)
+            ? sanitizedFeed.newIssues
+                .map((ni: any) => sanitizePlainObject(ni))
+                .filter((ni: any): ni is Record<string, any> => Boolean(ni))
+                .filter((ni: any) => !isInvalidOrRefusalIssue({ ...ni, symptoms: ni.title || 'summary', script: 'summary' }))
+                .slice(0, 50)
+                .map((ni: any) => ({
+                  id: String(ni.id || ''),
+                  code: String(ni.code || ''),
+                  title: String(ni.title || ''),
+                  category: String(ni.category || '')
+                }))
+            : issuesWithSource
+                .filter((i: any) => !isInvalidOrRefusalIssue(i))
+                .slice(0, 20)
+                .map((i: any) => ({
+                  id: String(i.id || ''),
+                  code: String(i.code || ''),
+                  title: String(i.title || ''),
+                  category: String(i.category || '')
+                })));
           const nextFeed = {
             lastCollectedAt: typeof sanitizedFeed.lastCollectedAt === 'string' && sanitizedFeed.lastCollectedAt
               ? sanitizedFeed.lastCollectedAt
               : new Date().toISOString(),
             modelUsed: typeof sanitizedFeed.modelUsed === 'string' ? sanitizedFeed.modelUsed.slice(0, 120) : 'GitHub Actions Collector',
             targetCategory: typeof sanitizedFeed.targetCategory === 'string' ? sanitizedFeed.targetCategory.slice(0, 80) : 'all',
-            newlyAddedCount: Number(sanitizedFeed.newlyAddedCount ?? syncResult.added ?? issuesWithSource.length),
+            newlyAddedCount: cleanNewIssues.length,
             totalIssuesCount: syncResult.totalCount,
-            newIssues: Array.isArray(sanitizedFeed.newIssues)
-              ? sanitizedFeed.newIssues
-                  .map((ni: any) => sanitizePlainObject(ni))
-                  .filter((ni: any): ni is Record<string, any> => Boolean(ni))
-                  .slice(0, 50)
-                  .map((ni: any) => ({
-                    id: String(ni.id || ''),
-                    code: String(ni.code || ''),
-                    title: String(ni.title || ''),
-                    category: String(ni.category || '')
-                  }))
-              : issuesWithSource.slice(0, 20).map((i: any) => ({
-                  id: String(i.id || ''),
-                  code: String(i.code || ''),
-                  title: String(i.title || ''),
-                  category: String(i.category || '')
-                }))
+            newIssues: cleanNewIssues
           };
           writeJsonFileAtomic(feedPath, nextFeed);
         }
@@ -12242,8 +12324,17 @@ jobs:
             const remoteFeed = sanitizePlainObject(await feedRes.json());
             if (remoteFeed) {
               const actualPullTotal = syncResult.totalCount || readLocalCollection('issues').length;
+              const cleanNewIssues = Array.isArray(remoteFeed.newIssues)
+                ? remoteFeed.newIssues
+                    .map((ni: any) => sanitizePlainObject(ni))
+                    .filter((ni: any): ni is Record<string, any> => Boolean(ni))
+                    .filter((ni: any) => !isInvalidOrRefusalIssue({ ...ni, symptoms: ni.title || 'summary', script: 'summary' }))
+                    .slice(0, 50)
+                : [];
               writeJsonFileAtomic(path.join(DATA_DIR, 'github-feed.json'), {
                 ...remoteFeed,
+                newlyAddedCount: cleanNewIssues.length,
+                newIssues: cleanNewIssues,
                 totalIssuesCount: actualPullTotal
               });
             }
@@ -14325,6 +14416,28 @@ jobs:
       if (serverFileExists) serverSize = fs.statSync(path.join(process.cwd(), 'server.ts')).size;
       if (panelFileExists) panelSize = fs.statSync(path.join(process.cwd(), 'src', 'components', 'PowerShellVerifierPanel.tsx')).size;
 
+      const liveIssues = readLocalCollection('issues');
+      const validIssuesCount = liveIssues.filter((item: any) => !isInvalidOrRefusalIssue(item)).length;
+      const refusalStubCount = liveIssues.length - validIssuesCount;
+      let feedTotalCount = validIssuesCount;
+      let feedStubCount = 0;
+      try {
+        const feedPath = path.join(DATA_DIR, 'github-feed.json');
+        if (fs.existsSync(feedPath)) {
+          const feedObj = JSON.parse(fs.readFileSync(feedPath, 'utf8'));
+          if (typeof feedObj?.totalIssuesCount === 'number') {
+            feedTotalCount = feedObj.totalIssuesCount;
+          }
+          if (Array.isArray(feedObj?.newIssues)) {
+            feedStubCount = feedObj.newIssues.filter((ni: any) =>
+              isInvalidOrRefusalIssue({ ...ni, symptoms: ni?.title || 'summary', script: 'summary' })
+            ).length;
+          }
+        }
+      } catch {}
+
+      const dbIntegrityHealthy = liveIssues.length > 0 && refusalStubCount === 0 && feedStubCount === 0 && feedTotalCount === liveIssues.length;
+
       // Real status calculation
       const auditResults = [
         { 
@@ -14344,9 +14457,9 @@ jobs:
         { 
           id: 'aud-3', 
           nameKo: '윈도우 복구 시나리오 원본 영속 데이터 무결성', 
-          nameEn: 'Target OS Knowledge DB Schema Matching Rate', 
-          status: 'success', 
-          value: '100% (4 Primary Classes Seeded)' 
+          nameEn: 'Target OS Knowledge DB Integrity & Stub Quarantine', 
+          status: dbIntegrityHealthy ? 'success' : 'warning', 
+          value: `${validIssuesCount}건 정상 · 거절 스텁 ${refusalStubCount + feedStubCount}건 (피드 ${feedTotalCount}건 동기화)` 
         },
         { 
           id: 'aud-4', 
@@ -14358,11 +14471,12 @@ jobs:
       ];
 
       const logs = [
-        `[AUDIT] Launching live reflection sweep over real file tree...`,
+        `[AUDIT] Launching live reflection sweep over real file tree & data stores...`,
         `[AUDIT] Checked AppEntry: ${appFileExists ? 'src/App.tsx FOUND (' + Math.round(appSize / 1024) + 'KB)' : 'NOT FOUND'}`,
         `[AUDIT] Checked ServerEntry: ${serverFileExists ? 'server.ts FOUND (' + Math.round(serverSize / 1024) + 'KB)' : 'NOT FOUND'}`,
         `[AUDIT] Checked PowerShellVerifierPanel: ${panelFileExists ? 'src/components/PowerShellVerifierPanel.tsx FOUND (' + Math.round(panelSize / 1024) + 'KB)' : 'NOT FOUND'}`,
-        `[AUDIT] SUCCESS: Live files analysis passed. Digital matching complies with Acc-Lock Spec 2.0.`
+        `[AUDIT] Checked KnowledgeDB: ${validIssuesCount} valid records, ${refusalStubCount} DB stubs, ${feedStubCount} feed stubs (feed total: ${feedTotalCount}).`,
+        `[AUDIT] SUCCESS: Live files & DB analysis completed (v${getAppVersion()}).`
       ];
 
       res.json({

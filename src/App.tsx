@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.18";
+const APP_VERSION = "3.123.19";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -2479,14 +2479,32 @@ export default function App() {
         const authHeaders = await getAuthHeaders();
         const hasAdminAuthHeader = Boolean(authHeaders.Authorization);
 
-        if (!loadedConfig && hasAdminAuthHeader) {
+        if (hasAdminAuthHeader) {
           try {
             const resp = await fetch('/api/settings/api-keys', { headers: { ...authHeaders } });
             if (resp.ok) {
               const data = await parseJsonResponse(resp);
               if (data.success && data.config && Array.isArray(data.config.keys) && data.config.keys.length > 0) {
-                loadedConfig = data.config;
-                detectedSource = '로컬 서버 파일 (data/api_keys.json)';
+                const serverKeys = data.config.keys.filter((sk: any) => sk && typeof sk.key === 'string' && sk.key.trim().length > 0);
+                if (serverKeys.length > 0) {
+                  if (!loadedConfig) {
+                    loadedConfig = { ...data.config, keys: serverKeys };
+                    detectedSource = '로컬 서버 파일 (data/api_keys.json)';
+                  } else {
+                    const mergedWithServer = [...loadedConfig.keys];
+                    for (const sk of serverKeys) {
+                      if (!mergedWithServer.some((lk) => lk.key === sk.key)) {
+                        mergedWithServer.push(sk);
+                      }
+                    }
+                    loadedConfig = {
+                      ...loadedConfig,
+                      keys: mergedWithServer,
+                      mode: loadedConfig.mode || data.config.mode || 'priority'
+                    };
+                    detectedSource = 'IndexedDB + 로컬 서버 동기화';
+                  }
+                }
               }
             }
           } catch (_) {}

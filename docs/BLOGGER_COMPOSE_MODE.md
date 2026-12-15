@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.18)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.19)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.18)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.19)
 
 ---
 
@@ -28,7 +28,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.123.18 최신 버전 주요 업데이트 안내
+### 🚀 이번 v3.123.19 최신 버전 주요 업데이트 안내
+- **관리자 콘솔 자아성찰 감사 · AI 레지스트리 동시성 보호 · 피드/입력/감사 실측 강화 & 관리자 UI 안정화 (v3.123.19)**: `POST /api/audit/self-reflection`의 고정 점검을 실시간 `issues.json`·`github-feed.json` 무결성 검증으로 전환하고, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존을 도입했으며, `sanitizeFeedMetadata` 피드 거절 스텁 차단(잔류 `"제공 불가"` 스텁 1건 제거, 246건 일치)·로컬 조회 맵 순서 교정·방문자 차단/자동 정리 입력 검증 및 Vault 정제·클라우드 API 키 서버/로컬 병합·5개 관리자 패널 타이머 정리와 할당량/이벤트 로그 재시도 UI를 반영했습니다.
 - **대량 자동 수집 파이프라인 정교화 · AI 거절 스텁(`제공 불가`) 차단 · 정규 코드 중복 방지 & 246건 전수 동기화 (v3.123.18)**: `runBatchCollection`의 무료 AI 일시 쿨다운(`batchCooldownWaitsRef`)을 치명 오류 카운트와 분리해 조기 중단을 해소하고, 전체 11대 카테고리 프롬프트 확장·신규 수집 URL Strict `2xx`/Learn 그라운딩·`extractCanonicalErrorCodes` 정규 코드 중복 차단·`/windows/deployment/usmt` 오매칭 차단·`isInvalidOrRefusalIssue`(`제공 불가`/`prohibited`/`omitted`) 스텁 차단을 적용했으며, 오염 스텁 1건 제거 및 `0xC02625A0`·`0x88890019` 공식 Learn 문서 보강으로 `data/issues.json`·`knownIssues.ts`·`github-feed.json`(`246건`) 전수 무결성을 달성했습니다.
 - **자아성찰 심층 감사 · 아웃바운드 URL/DNS 심층 방어 · `script_rating` 수명주기 통합 & 240건 전수 링크 정합화 (v3.123.17)**: 아웃바운드 URL·리다이렉트·DNS 검증(`isPrivateOrReservedIp`, `assertPublicHostnameResolves`, `redirect: 'manual'`, `isSafeGithubDownloadUrl`)과 `sanitizePlainValue` 재귀 정제를 도입해 사설망·IPv6 매핑·중첩 오염을 차단하고, `logs_script_rating` 5대 수명주기(정리/요약/감사/ZIP/복원) 통합·수동 푸시 `knownIssues.ts` 동기화·미인증 401 방지 및 `0x80073CF6`·`0x80073D05`·`0x800f0922` 3건 HTTP 200 교정(240건 전수 무결성)을 완료했습니다.
 - **24h 관리자 기록 점검 · AI 텔레메트리 경합 수정 · MS Learn 검색 정밀도 개선 & 24h 신규 링크 HTTP 200 정합화 (v3.123.16)**: `mergeTelemetryFromDisk`를 `saveAiModelRegistry` 기본 저장 경로에 통합해 모델 탐색 중 키리스 AI 사용량이 덮어씌워지던 경합을 해소하고, `searchMicrosoftLearnOfficialDocs` 심볼 쿼리·어간 매칭·개념 가이드 우선 순위와 `isOffTopicMicrosoftUrl` 비관련 서브시스템(`Windows Search`·`Sandbox`·`Teams`) 차단을 강화했으며, 최근 24시간 신규 이슈(`0x88890018`, `0x00000109`)의 403 링크를 HTTP 200 공식 Learn 문서로 교정했습니다.
@@ -49,7 +50,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.18 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.19 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -94,7 +95,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.18 (Official Stable Release)** |
+| **소프트웨어 버전** | **v3.123.19 (Official Stable Release)** |
 | **최신 업데이트 일자** | 2026년 12월 15일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
@@ -124,8 +125,9 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.18`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.19`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.123.19 (2026-12-15)**: 관리자 콘솔 자아성찰 감사 — `POST /api/audit/self-reflection` 실시간 DB·피드 무결성 검증 전환, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존, `sanitizeFeedMetadata` 피드 거절 스텁 차단(`github-feed.json` 잔류 `"제공 불가"` 스텁 제거, `246건` 일치), `localById`/`localByCodeTitle` 순서 교정, 방문자 차단·자동 정리 입력 검증·Vault 정제, 클라우드 API 키 서버/로컬 병합, 5개 관리자 패널 타이머 정리 및 할당량/이벤트 오류 재시도 UI 추가
 - **v3.123.18 (2026-12-15)**: 대량 자동 수집 파이프라인 정교화 — `runBatchCollection` 무료 AI 일시 쿨다운 분리(`batchCooldownWaitsRef`), 11대 카테고리 프롬프트 확장, 신규 수집 URL Strict `2xx` 검증·Learn 그라운딩 및 `github-feed.json` 동기화, `extractCanonicalErrorCodes` 정규 코드 중복 방지, `/windows/deployment/usmt` 오매칭 및 `isInvalidOrRefusalIssue`(`제공 불가`/`prohibited`/`omitted`) 스텁 차단, 거절 더미 제거 및 `0xC02625A0`·`0x88890019` Learn 문서 보강(246건 무결성)
 - **v3.123.17 (2026-12-14)**: 자아성찰 심층 감사 — 아웃바운드 URL·DNS·리다이렉트 방어(`isPrivateOrReservedIp`, `assertPublicHostnameResolves`, `isSafeGithubDownloadUrl`) 및 `sanitizePlainValue` 재귀 정제, `logs_script_rating` 수명주기 5대 경로 통합 및 수동 푸시 시드 동기화, 미인증 401 방지 및 `0x80073CF6`·`0x80073D05`·`0x800f0922` 240건 전수 HTTP 200 교정
 - **v3.123.16 (2026-12-14)**: 24h 관리자 기록 점검 — 비동기 `saveAiModelRegistry`/`discoverLiveModels` 텔레메트리 덮어쓰기 경합(`mergeTelemetryFromDisk`) 수정 및 `pollinations` 실적 정합화, `searchMicrosoftLearnOfficialDocs` 심볼 쿼리·어간 매칭·개념 가이드 우선 랭킹 및 `isOffTopicMicrosoftUrl` 서브시스템(`Windows Search`/`Sandbox`/`Teams`) 차단, `0x88890018`·`0x00000109` HTTP 200 공식 Learn 문서 교정

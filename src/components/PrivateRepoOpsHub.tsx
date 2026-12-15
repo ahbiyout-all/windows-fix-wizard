@@ -79,6 +79,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
   const isEn = language === 'en';
   const isMountedRef = useRef(true);
   const localSystemFileInputRef = useRef<HTMLInputElement | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [activeTab, setActiveTab] = useState<HubTab>('system');
   const [config, setConfig] = useState<ExtendedPrivateVaultConfig>({
@@ -226,6 +227,7 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
     }
     return () => {
       isMountedRef.current = false;
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       if (typeof window !== 'undefined') {
         window.removeEventListener('winfix-private-vault-updated', onExternalSync);
       }
@@ -685,7 +687,10 @@ export const PrivateRepoOpsHub: React.FC<PrivateRepoOpsHubProps> = ({ language }
     try {
       await navigator.clipboard.writeText(workflowYaml);
       setCopiedYaml(true);
-      setTimeout(() => setCopiedYaml(false), 1800);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        if (isMountedRef.current) setCopiedYaml(false);
+      }, 1800);
     } catch (_) {}
   };
 

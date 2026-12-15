@@ -204,6 +204,18 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string>('');
 
   const logViewerRef = useRef<HTMLDivElement | null>(null);
+  const isMountedRef = useRef(true);
+  const pollDelayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (pollDelayTimerRef.current) clearTimeout(pollDelayTimerRef.current);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const fetchRuns = useCallback(async (forceRefresh = false) => {
     setIsLoadingRuns(true);
@@ -532,8 +544,9 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
         });
       }
       onDeployTriggered?.();
-      setTimeout(() => {
-        void fetchRuns(true);
+      if (pollDelayTimerRef.current) clearTimeout(pollDelayTimerRef.current);
+      pollDelayTimerRef.current = setTimeout(() => {
+        if (isMountedRef.current) void fetchRuns(true);
       }, 3000);
     } catch (err: any) {
       setTriggerFeedback({
@@ -586,7 +599,10 @@ export const PagesDeploymentLogMonitor: React.FC<PagesDeploymentLogMonitorProps>
     try {
       await navigator.clipboard.writeText(content);
       setCopiedLog(true);
-      setTimeout(() => setCopiedLog(false), 1800);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        if (isMountedRef.current) setCopiedLog(false);
+      }, 1800);
     } catch (_) {}
   };
 

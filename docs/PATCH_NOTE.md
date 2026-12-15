@@ -1,6 +1,32 @@
-# Patch Note - System Update (v3.123.18)
+# Patch Note - System Update (v3.123.19)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.19] - 2026-12-15 (KST)
+
+### 🚀 Major New Features & Integrations
+- **자아성찰(Self-Reflection) 실측 무결성 감사 & AI 모델 레지스트리 동시성 보호 (`server.ts`, `lib/ai-resilience-router.ts`)**:
+  - `POST /api/audit/self-reflection`(`aud-3`)의 고정 문자열(`100% (4 Primary Classes Seeded)`)을 제거하고 `data/issues.json`과 `data/github-feed.json`을 실시간 검증(`validIssuesCount`, `refusalStubCount`, `feedStubCount`, `feedTotalCount`)해 실제 데이터 이상 여부를 즉시 탐지하도록 전환했습니다.
+  - `lib/ai-resilience-router.ts`에 `mergeNewerRegistryStateFromDisk`와 `activeDiscoverAndRotatePromise` 단일 실행 뮤텍스 및 `forceIfStaleHours` 최신성 게이트를 도입해 비동기 레지스트리 저장 중 더 최신인 로테이션·탐색·벤치마크(`lastBenchmarkedAt`) 상태가 역덮어쓰기되거나 서버 재시작 직후 중복 외부 탐색이 반복되는 현상을 방지했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **방문자 차단·로그 정리 입력 검증 · Vault 레지스트리 정제 & 피드 거절 스텁 차단 (`server.ts`, `data/github-feed.json`)**:
+  - `POST /api/visitor/block`에 `visitorId` 문자열(`1..128`), `block` 불리언, `reason` 길이 제한(`<= 200`), KST 타임스탬프 및 `VISITOR_BLOCK`/`VISITOR_UNBLOCK` 관리자 감사 로그 기록을 추가하고, `POST /api/logs/auto-prune`의 `months`(`0..120` 유한 정수) 검증 실패 시 `400` 응답을 반환하도록 보강했습니다.
+  - `applyRestoredSystemConfig`의 `aiModelRegistry` 복원에 `sanitizePlainObject` 입력 정제와 `merge` 모드 최신 타임스탬프(`lastRotationAt`/`updatedAt`) 보존 가드를 적용했습니다.
+  - `sanitizeFeedMetadata`를 신설해 `syncGithubDatasetIntoMainData`, `POST /api/github/sync`, `POST /api/github/pull-from-repo` 전 피드 저장 경로에서 `isInvalidOrRefusalIssue` 거절 스텁 유입을 차단하고, `data/github-feed.json` `newIssues`에 잔류하던 `"제공 불가"` 스텁 1건을 제거(`newlyAddedCount: 2`, 전체 `246건` 일치)했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **원격 병합 로컬 매핑 순서 오류 수정 · 클라우드 API 키 병합 복원 & 관리자 모달 타이머 누수 해소 (`server.ts`, `src/App.tsx`, `src/components/*`)**:
+  - `syncGithubDatasetIntoMainData`가 로컬 DB에서 거절 스텁(`filteredLocalIssues`)을 먼저 제거한 뒤 `localById` 및 `localByCodeTitle` 조회 맵을 생성하도록 순서를 교정해 제거된 스텁 참조 잔류를 차단했습니다.
+  - `src/App.tsx`의 `fetchCloudApiKeyConfig`가 IndexedDB 캐시 보유 여부와 관계없이 관리자 인증 세션 시 `/api/settings/api-keys`를 조회해 서버·로컬 키를 병합하도록 수정했습니다.
+  - `HiddenLogArchiveModal`(Escape·배경 닫기 포함), `PrivateRepoOpsHub`, `PagesDeploymentLogMonitor`, `PowerShellVerifierPanel`, `AdminBackupPolicyModal` 5개 관리자 패널에 `isMountedRef` 및 `clearTimeout` 언마운트 정리 가드를 적용했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **할당량·이벤트 로그 조회 오류 배너 및 재시도 UI 추가 & 전 모듈 `v3.123.19` 동기화 (`DailyQuotaUsageChart.tsx`, `SystemEventLogPanel.tsx`, `package.json`, `README.md`, `docs/*`)**:
+  - `DailyQuotaUsageChart.tsx`와 `SystemEventLogPanel.tsx`가 관리자 인증 누락 또는 API 응답 실패 시 무음 빈 화면 대신 명시적 경고 배너와 `다시 시도(Retry)` 버튼을 표시하도록 개선했습니다.
+  - 클라이언트·서버·AI 라우터·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-15 KST`)를 `v3.123.19`로 일괄 동기화했습니다.
 
 ---
 

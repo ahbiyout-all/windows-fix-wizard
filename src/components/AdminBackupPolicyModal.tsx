@@ -81,6 +81,7 @@ export const AdminBackupPolicyModal: React.FC<AdminBackupPolicyModalProps> = ({
 }) => {
   const isEn = language === 'en';
   const isMountedRef = useRef(true);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const [activeTab, setActiveTab] = useState<'retention' | 'emergency-key'>(initialTab);
   const [policy, setPolicy] = useState<BackupPolicyState>(DEFAULT_POLICY);
@@ -160,6 +161,8 @@ export const AdminBackupPolicyModal: React.FC<AdminBackupPolicyModalProps> = ({
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
+      timersRef.current.forEach((t) => clearTimeout(t));
+      timersRef.current = [];
     };
   }, []);
 
@@ -331,12 +334,17 @@ export const AdminBackupPolicyModal: React.FC<AdminBackupPolicyModalProps> = ({
     if (!recoveryBundle) return;
     const gen = recoveryBundle.keyGeneration;
     downloadEncryptedVaultFile(`winfix-admin-vault-gen${gen}.enc.json`, recoveryBundle.bundle.membersVault);
-    setTimeout(() => {
-      downloadEncryptedVaultFile(`winfix-system-vault-gen${gen}.enc.json`, recoveryBundle.bundle.systemVault);
+    const t1 = setTimeout(() => {
+      if (isMountedRef.current) {
+        downloadEncryptedVaultFile(`winfix-system-vault-gen${gen}.enc.json`, recoveryBundle.bundle.systemVault);
+      }
     }, 150);
-    setTimeout(() => {
-      downloadEncryptedVaultFile(`winfix-security-vault-gen${gen}.enc.json`, recoveryBundle.bundle.securityVault);
+    const t2 = setTimeout(() => {
+      if (isMountedRef.current) {
+        downloadEncryptedVaultFile(`winfix-security-vault-gen${gen}.enc.json`, recoveryBundle.bundle.securityVault);
+      }
     }, 300);
+    timersRef.current.push(t1, t2);
   };
 
   const handleEmergencyRotateKey = async (e: React.FormEvent) => {

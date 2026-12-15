@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { parseJsonResponse } from '../utils/safeFetch';
 import { getAdminAuthHeaders } from '../utils/adminAuth';
 import { 
@@ -38,12 +38,29 @@ export function PowerShellVerifierPanel({ scriptText, onScriptSigned, language }
   const [pasteError, setPasteError] = useState<string | null>(null);
   const [showManualPasteBox, setShowManualPasteBox] = useState(false);
   const [manualPasteDraft, setManualPasteDraft] = useState('');
+  const isMountedRef = useRef(true);
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    };
+  }, []);
+
+  const flashFlag = (setter: React.Dispatch<React.SetStateAction<boolean>>) => {
+    setter(true);
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = setTimeout(() => {
+      if (isMountedRef.current) setter(false);
+    }, 2000);
+  };
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(sandboxText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      flashFlag(setCopied);
     } catch (err) {
       console.warn("Navigator clipboard API failed, attempting fallback:", err);
       // Fallback: copy via standard input selection
@@ -56,8 +73,7 @@ export function PowerShellVerifierPanel({ scriptText, onScriptSigned, language }
       try {
         const success = document.execCommand("copy");
         if (success) {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2000);
+          flashFlag(setCopied);
         } else {
           throw new Error("execCommand failed");
         }
@@ -75,8 +91,7 @@ export function PowerShellVerifierPanel({ scriptText, onScriptSigned, language }
       if (text !== undefined && text !== null) {
         handleSandboxChange(text);
         setShowManualPasteBox(false);
-        setPasted(true);
-        setTimeout(() => setPasted(false), 2000);
+        flashFlag(setPasted);
       }
     } catch (err) {
       console.warn("Clipboard read blocked (normal iframe behavior):", err);
@@ -84,8 +99,7 @@ export function PowerShellVerifierPanel({ scriptText, onScriptSigned, language }
       if (typeof cached === 'string' && cached.trim().length > 0) {
         handleSandboxChange(cached);
         setShowManualPasteBox(false);
-        setPasted(true);
-        setTimeout(() => setPasted(false), 2000);
+        flashFlag(setPasted);
         return;
       }
       setManualPasteDraft('');
@@ -487,8 +501,7 @@ export function PowerShellVerifierPanel({ scriptText, onScriptSigned, language }
                         handleSandboxChange(manualPasteDraft);
                         setShowManualPasteBox(false);
                         setPasteError(null);
-                        setPasted(true);
-                        setTimeout(() => setPasted(false), 2000);
+                        flashFlag(setPasted);
                       }}
                       className="px-2.5 py-1 text-[11px] font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white cursor-pointer"
                     >

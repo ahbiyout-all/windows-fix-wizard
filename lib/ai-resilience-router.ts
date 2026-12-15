@@ -253,7 +253,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.123.18',
+  version: '3.123.19',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -985,7 +985,7 @@ export function loadAiModelRegistry(): AiModelRegistry {
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.123.18',
+        version: '3.123.19',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -1080,9 +1080,61 @@ export function mergeTelemetryFromDisk(registry: AiModelRegistry): void {
   } catch {}
 }
 
+function mergeNewerRegistryStateFromDisk(registry: AiModelRegistry): void {
+  try {
+    if (!fs.existsSync(REGISTRY_PATH)) return;
+    const raw = fs.readFileSync(REGISTRY_PATH, 'utf8');
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return;
+
+    const freshRotMs = parsed.lastRotationAt ? Date.parse(parsed.lastRotationAt) : 0;
+    const curRotMs = registry.lastRotationAt ? Date.parse(registry.lastRotationAt) : 0;
+    if (Number.isFinite(freshRotMs) && freshRotMs > (Number.isFinite(curRotMs) ? curRotMs : 0)) {
+      registry.lastRotationAt = parsed.lastRotationAt;
+      if (typeof parsed.nextRotationAt === 'string' || parsed.nextRotationAt === null) {
+        registry.nextRotationAt = parsed.nextRotationAt;
+      }
+      if (typeof parsed.activePrimaryProvider === 'string' || parsed.activePrimaryProvider === null) {
+        registry.activePrimaryProvider = parsed.activePrimaryProvider;
+      }
+      if (typeof parsed.activePrimaryModel === 'string' || parsed.activePrimaryModel === null) {
+        registry.activePrimaryModel = parsed.activePrimaryModel;
+      }
+      if (Array.isArray(parsed.rotationHistory) && parsed.rotationHistory.length > 0) {
+        registry.rotationHistory = parsed.rotationHistory.slice(0, 25);
+      }
+    }
+
+    const freshDiscMs = parsed.lastDiscoveryAt ? Date.parse(parsed.lastDiscoveryAt) : 0;
+    const curDiscMs = registry.lastDiscoveryAt ? Date.parse(registry.lastDiscoveryAt) : 0;
+    if (Number.isFinite(freshDiscMs) && freshDiscMs > (Number.isFinite(curDiscMs) ? curDiscMs : 0)) {
+      registry.lastDiscoveryAt = parsed.lastDiscoveryAt;
+      if (parsed.keylessDiscoverySummary && typeof parsed.keylessDiscoverySummary === 'object') {
+        registry.keylessDiscoverySummary = parsed.keylessDiscoverySummary;
+      }
+    }
+
+    if (parsed.modelBenchmarks && typeof parsed.modelBenchmarks === 'object') {
+      if (!registry.modelBenchmarks || typeof registry.modelBenchmarks !== 'object') {
+        registry.modelBenchmarks = {};
+      }
+      for (const [k, diskBench] of Object.entries(parsed.modelBenchmarks as Record<string, any>)) {
+        if (!diskBench || typeof diskBench !== 'object') continue;
+        const curBench = registry.modelBenchmarks[k];
+        const diskMs = diskBench.lastBenchmarkedAt ? Date.parse(diskBench.lastBenchmarkedAt) : 0;
+        const curMs = curBench?.lastBenchmarkedAt ? Date.parse(curBench.lastBenchmarkedAt) : 0;
+        if (!curBench || (Number.isFinite(diskMs) && diskMs > (Number.isFinite(curMs) ? curMs : 0))) {
+          registry.modelBenchmarks[k] = diskBench;
+        }
+      }
+    }
+  } catch {}
+}
+
 export function saveAiModelRegistry(
   registry: AiModelRegistry,
-  options?: { skipTelemetryMerge?: boolean }
+  options?: { skipTelemetryMerge?: boolean; skipRotationMerge?: boolean }
 ): void {
   try {
     if (!fs.existsSync(DATA_DIR)) {
@@ -1091,6 +1143,10 @@ export function saveAiModelRegistry(
     if (!options?.skipTelemetryMerge) {
       mergeTelemetryFromDisk(registry);
     }
+    if (!options?.skipRotationMerge) {
+      mergeNewerRegistryStateFromDisk(registry);
+    }
+    registry.version = '3.123.19';
     registry.updatedAt = new Date().toISOString();
     const serialized = JSON.stringify(registry, null, 2) + '\n';
     const tmpPath = `${REGISTRY_PATH}.tmp.${process.pid}.${Date.now()}`;
@@ -1445,7 +1501,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         const resp = await fetch(spec.modelsUrl, {
           redirect: 'manual',
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
         });
         if (resp.status >= 300 && resp.status < 400) {
           securityRejectedCount++;
@@ -1484,7 +1540,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
           const resp = await fetch(feed.url, {
             redirect: 'manual',
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -1921,7 +1977,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -1945,7 +2001,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -1976,7 +2032,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -2036,7 +2092,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -2060,7 +2116,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -2084,7 +2140,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -2112,7 +2168,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19'
           }
         });
         if (cohereResp.ok) {
@@ -2161,7 +2217,7 @@ export async function discoverLiveModels(options?: {
       const mResp = await fetch(candidateModelsUrl, {
         redirect: 'manual',
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.18' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.19' }
       });
       if (mResp.status >= 300 && mResp.status < 400) continue;
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
@@ -2817,7 +2873,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.18'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.19'
             },
             body: JSON.stringify({
               model,
@@ -2892,7 +2948,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.18'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.19'
             },
             body: JSON.stringify({
               model,
@@ -3129,7 +3185,7 @@ async function callSingleCustomKeylessEndpoint(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.18'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.19'
       },
       body: JSON.stringify({
         model,
@@ -3339,7 +3395,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.123.18'
+        'User-Agent': 'WindowsFixWizard-Probe/3.123.19'
       },
       body: JSON.stringify({
         model,
@@ -3535,11 +3591,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.18' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.19' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.18' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.19' },
           extraBody: { private: true }
         }
       };
@@ -4193,50 +4249,106 @@ export async function benchmarkAndRotateModels(options?: {
   };
 }
 
+type DiscoverAndRotateResult = {
+  discovery: Awaited<ReturnType<typeof discoverLiveModels>>;
+  rotation: Awaited<ReturnType<typeof benchmarkAndRotateModels>> | null;
+  skippedRotationReason?: string;
+};
+
+let activeDiscoverAndRotatePromise: Promise<DiscoverAndRotateResult> | null = null;
+
 export async function discoverAndRotateModels(options?: {
   geminiApiKey?: string;
   geminiApiKeys?: string[];
   trigger?: ModelRotationHistoryEntry['trigger'];
   rotate?: boolean;
   forceIfStaleHours?: number;
-}): Promise<{
-  discovery: Awaited<ReturnType<typeof discoverLiveModels>>;
-  rotation: Awaited<ReturnType<typeof benchmarkAndRotateModels>> | null;
-  skippedRotationReason?: string;
-}> {
-  const discovery = await discoverLiveModels({
-    geminiApiKey: options?.geminiApiKey,
-    geminiApiKeys: options?.geminiApiKeys,
-    verifyNewKeylessCandidates: true
-  });
-  const registry = discovery.registry;
-
-  if (options?.rotate === false || registry.autoRotateEnabled === false) {
-    return {
-      discovery,
-      rotation: null,
-      skippedRotationReason: options?.rotate === false ? 'Rotation disabled for this call' : 'Auto-rotation disabled in registry'
-    };
+}): Promise<DiscoverAndRotateResult> {
+  if (activeDiscoverAndRotatePromise) {
+    return activeDiscoverAndRotatePromise;
   }
 
-  if (options?.forceIfStaleHours && registry.lastRotationAt) {
-    const ageHours = (Date.now() - new Date(registry.lastRotationAt).getTime()) / (3600 * 1000);
-    if (Number.isFinite(ageHours) && ageHours < options.forceIfStaleHours) {
+  const run = async (): Promise<DiscoverAndRotateResult> => {
+    const preRegistry = loadAiModelRegistry();
+    if (options?.forceIfStaleHours && preRegistry.lastRotationAt && preRegistry.lastDiscoveryAt) {
+      const rotAgeHours = (Date.now() - Date.parse(preRegistry.lastRotationAt)) / (3600 * 1000);
+      const discAgeHours = (Date.now() - Date.parse(preRegistry.lastDiscoveryAt)) / (3600 * 1000);
+      const discoveryFreshWindowHours = Math.min(4, options.forceIfStaleHours);
+      if (
+        Number.isFinite(rotAgeHours) &&
+        rotAgeHours >= 0 &&
+        rotAgeHours < options.forceIfStaleHours &&
+        Number.isFinite(discAgeHours) &&
+        discAgeHours >= 0 &&
+        discAgeHours < discoveryFreshWindowHours
+      ) {
+        const cachedSummary = preRegistry.keylessDiscoverySummary;
+        return {
+          discovery: {
+            registry: preRegistry,
+            geminiDiscoveredCount: preRegistry.geminiModels?.length || 0,
+            openrouterDiscoveredCount: preRegistry.openrouterFreeModels?.length || 0,
+            pollinationsDiscoveredCount: preRegistry.pollinationsModels?.length || 0,
+            ovhDiscoveredCount: preRegistry.ovhModels?.length || 0,
+            duckaiDiscoveredCount: preRegistry.duckaiModels?.length || 0,
+            nvidiaDiscoveredCount: preRegistry.providerModels?.nvidia?.length || 0,
+            huggingfaceDiscoveredCount: preRegistry.providerModels?.huggingface?.length || 0,
+            cohereDiscoveredCount: preRegistry.providerModels?.cohere?.length || 0,
+            deepinfraDiscoveredCount: preRegistry.deepinfraModels?.length || 0,
+            customKeylessCount: preRegistry.customKeylessEndpoints?.length || 0,
+            catalogCandidatesFound: cachedSummary?.catalogCandidatesFound || 0,
+            webSearchCandidatesFound: cachedSummary?.webSearchCandidatesFound || 0,
+            autoActivatedCount: cachedSummary?.autoActivatedCount || 0,
+            securityRejectedCount: cachedSummary?.securityRejectedCount || 0,
+            invalidGeminiKeys: [],
+            geminiWorking: true,
+            errors: []
+          },
+          rotation: null,
+          skippedRotationReason: `Last rotation (${rotAgeHours.toFixed(1)}h ago) & discovery (${discAgeHours.toFixed(1)}h ago) are both fresh`
+        };
+      }
+    }
+
+    const discovery = await discoverLiveModels({
+      geminiApiKey: options?.geminiApiKey,
+      geminiApiKeys: options?.geminiApiKeys,
+      verifyNewKeylessCandidates: true
+    });
+    const registry = discovery.registry;
+
+    if (options?.rotate === false || registry.autoRotateEnabled === false) {
       return {
         discovery,
         rotation: null,
-        skippedRotationReason: `Last rotation was ${ageHours.toFixed(1)}h ago (< ${options.forceIfStaleHours}h threshold)`
+        skippedRotationReason: options?.rotate === false ? 'Rotation disabled for this call' : 'Auto-rotation disabled in registry'
       };
     }
-  }
 
-  const rotation = await benchmarkAndRotateModels({
-    trigger: options?.trigger || 'schedule-6h',
-    registry,
-    geminiUsable: discovery.geminiWorking
+    if (options?.forceIfStaleHours && registry.lastRotationAt) {
+      const ageHours = (Date.now() - new Date(registry.lastRotationAt).getTime()) / (3600 * 1000);
+      if (Number.isFinite(ageHours) && ageHours < options.forceIfStaleHours) {
+        return {
+          discovery,
+          rotation: null,
+          skippedRotationReason: `Last rotation was ${ageHours.toFixed(1)}h ago (< ${options.forceIfStaleHours}h threshold)`
+        };
+      }
+    }
+
+    const rotation = await benchmarkAndRotateModels({
+      trigger: options?.trigger || 'schedule-6h',
+      registry,
+      geminiUsable: discovery.geminiWorking
+    });
+
+    return { discovery, rotation };
+  };
+
+  activeDiscoverAndRotatePromise = run().finally(() => {
+    activeDiscoverAndRotatePromise = null;
   });
-
-  return { discovery, rotation };
+  return activeDiscoverAndRotatePromise;
 }
 
 type AiUsageListener = (info: { provider: string; modelUsed: string; wasFailover: boolean }) => void;

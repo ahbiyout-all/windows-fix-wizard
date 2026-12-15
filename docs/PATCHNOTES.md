@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.18)
+# Patch Note - System Update (v3.123.19)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.18`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.19`.)
+
+---
+
+## [v3.123.19] - 2026-12-15 (KST)
+
+### 🔧 관리자 콘솔 자아성찰 감사 · AI 레지스트리 동시성 보호 · 피드/입력/감사 실측 강화 & 관리자 UI 안정화 (`v3.123.19`)
+- **백엔드 감사·피드·입력·AI 레지스트리 동시성 하드닝 (`server.ts`, `lib/ai-resilience-router.ts`, `data/github-feed.json`)**: `POST /api/audit/self-reflection`(`aud-3`)의 고정 응답을 `data/issues.json`·`data/github-feed.json` 실시간 무결성 검증으로 교체하고, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존을 도입했습니다. 또한 `sanitizeFeedMetadata`로 모든 피드 저장 경로의 거절 스텁 유입을 차단(`data/github-feed.json` `"제공 불가"` 스텁 1건 제거, `newlyAddedCount: 2`, `246건` 일치)하고, `localById`/`localByCodeTitle` 생성 순서 교정, `POST /api/visitor/block`·`POST /api/logs/auto-prune` 입력 검증·감사 로그, `applyRestoredSystemConfig` 레지스트리 정제를 적용했습니다.
+- **클라우드 API 키 병합 · 관리자 패널 타이머 정리 & 오류 재시도 UI (`src/App.tsx`, `src/components/*`, `docs/*`)**: `fetchCloudApiKeyConfig`가 관리자 인증 시 IndexedDB와 서버 `/api/settings/api-keys` 키를 함께 병합하도록 수정하고, 5개 관리자 모달/패널(`HiddenLogArchiveModal`, `PrivateRepoOpsHub`, `PagesDeploymentLogMonitor`, `PowerShellVerifierPanel`, `AdminBackupPolicyModal`)의 언마운트 타이머 정리와 `DailyQuotaUsageChart`·`SystemEventLogPanel` 경고·재시도 배너를 추가했으며 전 코드·12종 문서를 `v3.123.19`로 동기화했습니다.
 
 ---
 

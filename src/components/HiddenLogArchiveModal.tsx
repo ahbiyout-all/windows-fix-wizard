@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Archive, 
   Trash2, 
@@ -43,16 +43,44 @@ export const HiddenLogArchiveModal: React.FC<HiddenLogArchiveModalProps> = ({
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [confirmClearAll, setConfirmClearAll] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const isMountedRef = useRef(true);
+  const statusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showTransientStatus = (msg: string, ms: number) => {
+    if (!isMountedRef.current) return;
+    setStatusMessage(msg);
+    if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    statusTimerRef.current = setTimeout(() => {
+      if (isMountedRef.current) setStatusMessage(null);
+    }, ms);
+  };
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   const loadArchives = async () => {
     setIsLoading(true);
     try {
       const list = await getHiddenArchiveList();
-      setArchives(list);
+      if (isMountedRef.current) setArchives(list);
     } catch (e) {
       console.warn('Failed to load hidden archives:', e);
     } finally {
-      setIsLoading(false);
+      if (isMountedRef.current) setIsLoading(false);
     }
   };
 
@@ -68,12 +96,11 @@ export const HiddenLogArchiveModal: React.FC<HiddenLogArchiveModalProps> = ({
     setDownloadingId(id);
     try {
       const ok = await downloadHiddenArchive(id);
-      if (ok) {
-        setStatusMessage(language === 'en' ? 'ZIP Archive downloaded successfully!' : 'ZIP 아카이브가 성공적으로 다운로드되었습니다!');
-        setTimeout(() => setStatusMessage(null), 3000);
+      if (ok && isMountedRef.current) {
+        showTransientStatus(language === 'en' ? 'ZIP Archive downloaded successfully!' : 'ZIP 아카이브가 성공적으로 다운로드되었습니다!', 3000);
       }
     } finally {
-      setDownloadingId(null);
+      if (isMountedRef.current) setDownloadingId(null);
     }
   };
 
@@ -83,10 +110,9 @@ export const HiddenLogArchiveModal: React.FC<HiddenLogArchiveModalProps> = ({
     try {
       await deleteHiddenArchive(id);
       await loadArchives();
-      setStatusMessage(language === 'en' ? 'Archive deleted.' : '아카이브가 삭제되었습니다.');
-      setTimeout(() => setStatusMessage(null), 2500);
+      showTransientStatus(language === 'en' ? 'Archive deleted.' : '아카이브가 삭제되었습니다.', 2500);
     } finally {
-      setDeletingId(null);
+      if (isMountedRef.current) setDeletingId(null);
     }
   };
 
@@ -97,10 +123,9 @@ export const HiddenLogArchiveModal: React.FC<HiddenLogArchiveModalProps> = ({
     try {
       await clearAllHiddenArchives();
       await loadArchives();
-      setStatusMessage(language === 'en' ? 'All hidden archives cleared.' : '모든 은닉 아카이브가 정리되었습니다.');
-      setTimeout(() => setStatusMessage(null), 2500);
+      showTransientStatus(language === 'en' ? 'All hidden archives cleared.' : '모든 은닉 아카이브가 정리되었습니다.', 2500);
     } finally {
-      setIsLoading(false);
+      if (isMountedRef.current) setIsLoading(false);
     }
   };
 
@@ -116,7 +141,12 @@ export const HiddenLogArchiveModal: React.FC<HiddenLogArchiveModalProps> = ({
   const totalSavedBytes = Math.max(0, totalOriginalBytes - totalCompressedBytes);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="relative w-full max-w-4xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-900/70">

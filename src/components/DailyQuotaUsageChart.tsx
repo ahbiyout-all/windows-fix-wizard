@@ -67,6 +67,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
   const [isLoading, setIsLoading] = useState(false);
   const [lastRefreshed, setLastRefreshed] = useState<string>('');
   const [dataSourceMode, setDataSourceMode] = useState<'live' | 'baseline'>('live');
+  const [fetchWarning, setFetchWarning] = useState<string | null>(null);
   const [chartType, setChartType] = useState<'composed' | 'bar' | 'area'>('composed');
   const [gitopsSchedule, setGitopsSchedule] = useState<{ enabled: boolean; scheduleCron: string; expectedDailySyncs: number }>({
     enabled: true,
@@ -205,6 +206,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
           });
           setRecords(normalized);
           setDataSourceMode('live');
+          setFetchWarning(null);
           const timeStr = new Date().toLocaleTimeString();
           setLastRefreshed(timeStr);
           const latestToday = normalized[normalized.length - 1];
@@ -217,12 +219,21 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
           return;
         }
       }
+      const statusDetail = !headers.Authorization
+        ? (language === 'en' ? 'Admin session required for live metrics' : '관리자 세션 미인증 상태로 실시간 통계 대신 추정 모델을 표시합니다')
+        : (language === 'en' ? `Live telemetry unavailable (HTTP ${res.status})` : `실시간 사용량 조회에 실패해 추정 모델을 표시합니다 (HTTP ${res.status})`);
+      setFetchWarning(statusDetail);
       const baseline = generateBaselineRecords(parseInt(timeRange, 10));
       setRecords(baseline);
       setDataSourceMode('baseline');
       setLastRefreshed(new Date().toLocaleTimeString());
     } catch (err) {
       console.warn('Loading client baseline for Jamstack & Gemini metrics:', err);
+      setFetchWarning(
+        language === 'en'
+          ? 'Network error fetching live quota telemetry; displaying baseline model.'
+          : '서버 연결 지연으로 실시간 할당량 통계를 불러오지 못해 기준치 추정 모델을 표시합니다.'
+      );
       const baseline = generateBaselineRecords(parseInt(timeRange, 10));
       setRecords(baseline);
       setDataSourceMode('baseline');
@@ -230,7 +241,7 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
     } finally {
       setIsLoading(false);
     }
-  }, [timeRange, generateBaselineRecords]);
+  }, [timeRange, generateBaselineRecords, language]);
 
   useEffect(() => {
     fetchDailyUsage();
@@ -475,6 +486,23 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
           })()}
         </div>
       </div>
+
+      {/* Fallback Warning Banner */}
+      {dataSourceMode === 'baseline' && fetchWarning && (
+        <div className="p-3.5 rounded-xl border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/70 dark:bg-amber-950/30 flex items-center justify-between gap-3 text-xs text-amber-900 dark:text-amber-200">
+          <div className="flex items-center gap-2">
+            <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span>{fetchWarning}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => fetchDailyUsage(true)}
+            className="px-2.5 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-300/80 dark:bg-amber-900/60 dark:hover:bg-amber-800/70 font-semibold shrink-0 cursor-pointer"
+          >
+            {language === 'en' ? 'Retry' : '다시 시도'}
+          </button>
+        </div>
+      )}
 
       {/* Quota Warning Banner */}
       {isApproachingQuota && (
