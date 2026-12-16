@@ -1,6 +1,29 @@
-# Patch Note - System Update (v3.123.20)
+# Patch Note - System Update (v3.123.21)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.21] - 2026-12-16 (KST)
+
+### 🚀 Major New Features & Integrations
+- **OpenCode Zen (`opencode`) 14번째 AI 프로바이더 연동 & `$0` 무료 모델 실시간 카탈로그 동기화 (`lib/ai-resilience-router.ts`, `server.ts`, `.env.example`)**:
+  - `discoverLiveModels()`에 `https://opencode.ai/zen/v1/models` 실시간 무키 카탈로그 동기화를 추가해 `cost.text.input.price === 0 && cost.text.output.price === 0` 및 `chat-completions` 텍스트 출력 조건을 만족하는 OpenCode 무료/스텔스 모델(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`)을 6시간마다 자동 수집·정렬합니다.
+  - `callExternalFreeProvider`, `probeExternalProvider`, `benchmarkAndRotateModels`, `callSecondaryFreeAiApi`, `quota-split` 화이트리스트 및 `/api/ai/rotate-models` 수동 승격에 `opencode`를 통합해 OpenCode Zen 무료 계정 키(`OPENCODE_API_KEY` / 관리자 키 패널 `opencodeApiKey`) 등록 시 즉시 다중 폴백·한국어 JSON 벤치마크에 참여합니다.
+
+### 🛡️ Security Hardening & Authentication
+- **OpenCode API 키 서버 전용 보관·마스킹 & 공용 익명 한도(`FreeUsageLimitError`) 명확 분리 (`server.ts`, `lib/ai-resilience-router.ts`)**:
+  - `SYSTEM_CONFIG_KEY_FIELDS` 및 `maskSystemConfigSecrets`에 `opencodeApiKey` / `hasOpencodeKey`를 편입해 브라우저 `localStorage` 노출 없이 서버 보안 설정에만 저장·마스킹 처리합니다.
+  - 공용 클라우드 IP에서의 무키 익명 OpenCode 엔드포인트 직접 호출 시 `HTTP 429 FreeUsageLimitError`가 반환됨을 사전 검증하고, 무키 폴백 풀 오염을 막기 위해 OpenCode Zen을 `free-account` 키형 프로바이더로 격리·운용하며(`429 FreeUsageLimitError` 한국어 안내 메시지 및 `400 Model is unavailable`/`404` 모델별 서킷 브레이커 적용) 키 없이 동작 가능한 `flint-v1.1`·`nemotron-3.5-lightning`은 기존 `Kilo Free Gateway` 키리스 풀로 안전하게 라우팅합니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **Reasoning 전용 응답 폴백 & 퇴역 스텔스 모델 자동 격리 (`lib/ai-resilience-router.ts`)**:
+  - `big-pickle` 등 추론 모델이 `message.content` 대신 `reasoning_content` / `reasoning` 필드에 응답을 반환할 경우에도 누락 없이 추출하도록 보강하고, OpenCode가 수시로 교체하는 만료/종료 모델의 `404` 및 `400 Model is unavailable` 응답 시 6시간 서킷 브레이커를 자동 작동해 연속 실패를 방지합니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **관리자 AI 탐색기·키 등록 패널 OpenCode Zen 추가 & 전 문서 `v3.123.21` 동기화 (`FreeAiExplorerAndKeyPanel.tsx`, `src/App.tsx`, `package.json`, `README.md`, `docs/*`)**:
+  - 관리자 `AI 라우터 · 키 관리` 탭과 `SecondaryFreeAiKeysPanel`에 OpenCode Zen `$0` 실시간 모델 칩, `opencode.ai/auth` 발급 링크, `Ping` / `한국어 JSON 검증` / 키 저장·삭제 UI를 추가하고 공용 IP 익명 429 정책 안내를 명시했습니다.
+  - 클라이언트·서버·AI 라우터·링크 검증 엔진·시스템 진단 유틸 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-16 KST`)를 `v3.123.21`로 일괄 동기화했습니다.
 
 ---
 

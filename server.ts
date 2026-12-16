@@ -273,7 +273,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.20';
+  return '3.123.21';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -296,7 +296,8 @@ function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> 
     hasCloudflareToken: Boolean(String(cfg.cloudflareApiToken || '').trim()),
     hasHuggingfaceKey: Boolean(String(cfg.huggingfaceApiKey || '').trim()),
     hasCerebrasKey: Boolean(String(cfg.cerebrasApiKey || '').trim()),
-    hasDeepinfraKey: Boolean(String(cfg.deepinfraApiKey || '').trim())
+    hasDeepinfraKey: Boolean(String(cfg.deepinfraApiKey || '').trim()),
+    hasOpencodeKey: Boolean(String(cfg.opencodeApiKey || '').trim())
   };
   for (const field of SYSTEM_CONFIG_KEY_FIELDS) {
     masked[field] = String(cfg[field] || '').trim() ? '••••••••' : '';
@@ -1788,7 +1789,7 @@ async function executeServerGeminiCall(
     !options.enableSearch &&
     (options.workloadType === 'classification' || options.workloadType === 'fast-diagnostic')
   ) {
-    const splitWhitelist = new Set<ProviderId>(['groq', 'mistral', 'nvidia', 'cohere', 'cloudflare', 'deepinfra']);
+    const splitWhitelist = new Set<ProviderId>(['groq', 'mistral', 'nvidia', 'cohere', 'cloudflare', 'deepinfra', 'opencode']);
     const splitProviders = (registry.providerOrder || []).filter(
       (p): p is Exclude<ProviderId, 'gemini'> => p !== 'gemini' && splitWhitelist.has(p)
     );
@@ -2116,7 +2117,8 @@ async function callSecondaryFreeAiApi(
       cloudflare: process.env.CLOUDFLARE_API_TOKEN || config.cloudflareApiToken || "",
       huggingface: customKeys?.huggingfaceKey || process.env.HF_TOKEN || process.env.HUGGINGFACE_API_KEY || config.huggingfaceApiKey || "",
       cerebras: process.env.CEREBRAS_API_KEY || config.cerebrasApiKey || "",
-      deepinfra: process.env.DEEPINFRA_API_KEY || config.deepinfraApiKey || ""
+      deepinfra: process.env.DEEPINFRA_API_KEY || config.deepinfraApiKey || "",
+      opencode: process.env.OPENCODE_API_KEY || config.opencodeApiKey || ""
     };
 
     const externalOrder = (registry.providerOrder || ['gemini', ...ALL_EXTERNAL_PROVIDER_IDS])
@@ -5868,7 +5870,7 @@ async function startServer() {
       await logSyncEvent({
         type: 'info',
         source: 'ai-model-discovery',
-        message: `AI 카탈로그·신규 무키 실시간 탐색 완료 (카탈로그 후보 ${discovery.catalogCandidatesFound} · 웹검색 ${discovery.webSearchCandidatesFound} · 신규활성 ${discovery.autoActivatedCount} · 보안차단 ${discovery.securityRejectedCount} · Gemini ${discovery.geminiDiscoveredCount} · OpenRouter :free ${discovery.openrouterDiscoveredCount} · OVH ${discovery.ovhDiscoveredCount} · Pollinations ${discovery.pollinationsDiscoveredCount})`
+        message: `AI 카탈로그·신규 무키 실시간 탐색 완료 (카탈로그 후보 ${discovery.catalogCandidatesFound} · 웹검색 ${discovery.webSearchCandidatesFound} · 신규활성 ${discovery.autoActivatedCount} · 보안차단 ${discovery.securityRejectedCount} · Gemini ${discovery.geminiDiscoveredCount} · OpenRouter :free ${discovery.openrouterDiscoveredCount} · OpenCode $0 ${discovery.opencodeDiscoveredCount} · OVH ${discovery.ovhDiscoveredCount} · Pollinations ${discovery.pollinationsDiscoveredCount})`
       });
       res.json({
         success: true,
@@ -5943,6 +5945,9 @@ async function startServer() {
         } else if (pid === 'deepinfra') {
           registry.deepinfraModels = moveModelFirst(registry.deepinfraModels);
           registry.providerModels.deepinfra = [...registry.deepinfraModels];
+        } else if (pid === 'opencode') {
+          registry.opencodeModels = moveModelFirst(registry.opencodeModels);
+          registry.providerModels.opencode = [...registry.opencodeModels];
         } else if (ALL_EXTERNAL_PROVIDER_IDS.includes(pid as Exclude<ProviderId, 'gemini'>)) {
           const k = pid as Exclude<ProviderId, 'gemini'>;
           registry.providerModels[k] = moveModelFirst(registry.providerModels[k]);

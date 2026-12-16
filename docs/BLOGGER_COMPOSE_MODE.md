@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.20)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.123.21)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.20)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.21)
 
 ---
 
@@ -28,7 +28,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.123.20 최신 버전 주요 업데이트 안내
+### 🚀 이번 v3.123.21 최신 버전 주요 업데이트 안내
+- **OpenCode Zen (`opencode.ai/zen/v1`) 14번째 AI 프로바이더 연동 · `$0` 무료 모델 6시간 실시간 자동 동기화 (v3.123.21)**: `discoverLiveModels()`에서 OpenCode Zen 공개 모델 목록을 6시간마다 자동 수집해 `$0` chat-completions 모델(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`)을 실시간 반영하고, 관리자 AI 탐색기·키 패널에서 `opencode.ai/auth` 무료 계정 키 등록·`Ping`·한국어 JSON 검증·주력 승격을 지원합니다. 공용 서버 IP의 익명 호출 제한(`HTTP 429 FreeUsageLimitError`)으로부터 무키 풀을 보호하기 위해 `free-account` 키형으로 분리하고 `reasoning_content` 추출 및 퇴역 모델 `400/404` 6시간 서킷 격리를 적용했으며, `flint-v1.1`·`nemotron-3.5-lightning`은 기존 `Kilo Free Gateway` 키리스 풀로 즉시 사용할 수 있습니다.
 - **대량 자동 수집 30분 0건 대기 루프 근본 수정 · 무키 AI 영구 잠금 해제 & 온디맨드 자동 복구 (v3.123.20)**: `Kilo Code` 등 커스텀 무키 게이트웨이의 영구 차단(`consecutiveFailures >= 3`)을 제거해 15분 `cooldownUntil`과 모델별 서킷 브레이커(`openrouter/free`, `nemotron-3.5-lightning:free` 시드 우선 배치 · 최대 6개 모델 순회 · 성공 시 영속 초기화)로 전환하고, `Pollinations` 400/404 오류 시 실시간 벤치마크 점수 즉시 강등(`score: 0`)·`callUnifiedKeylessPool` Pass 3 온디맨드 자동 복구·`executeServerGeminiCall`의 `KEYLESS_EXHAUSTED` vs 일시 429 분리 및 `runBatchCollection` 1회 1건 경량 수집·2~4회 쿨다운 제한·종료 상태 UI 유지를 구현했습니다.
 - **관리자 콘솔 자아성찰 감사 · AI 레지스트리 동시성 보호 · 피드/입력/감사 실측 강화 & 관리자 UI 안정화 (v3.123.19)**: `POST /api/audit/self-reflection`의 고정 점검을 실시간 `issues.json`·`github-feed.json` 무결성 검증으로 전환하고, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존을 도입했으며, `sanitizeFeedMetadata` 피드 거절 스텁 차단(잔류 `"제공 불가"` 스텁 1건 제거, 246건 일치)·로컬 조회 맵 순서 교정·방문자 차단/자동 정리 입력 검증 및 Vault 정제·클라우드 API 키 서버/로컬 병합·5개 관리자 패널 타이머 정리와 할당량/이벤트 로그 재시도 UI를 반영했습니다.
 - **대량 자동 수집 파이프라인 정교화 · AI 거절 스텁(`제공 불가`) 차단 · 정규 코드 중복 방지 & 246건 전수 동기화 (v3.123.18)**: `runBatchCollection`의 무료 AI 일시 쿨다운(`batchCooldownWaitsRef`)을 치명 오류 카운트와 분리해 조기 중단을 해소하고, 전체 11대 카테고리 프롬프트 확장·신규 수집 URL Strict `2xx`/Learn 그라운딩·`extractCanonicalErrorCodes` 정규 코드 중복 차단·`/windows/deployment/usmt` 오매칭 차단·`isInvalidOrRefusalIssue`(`제공 불가`/`prohibited`/`omitted`) 스텁 차단을 적용했으며, 오염 스텁 1건 제거 및 `0xC02625A0`·`0x88890019` 공식 Learn 문서 보강으로 `data/issues.json`·`knownIssues.ts`·`github-feed.json`(`246건`) 전수 무결성을 달성했습니다.
@@ -51,7 +52,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.20 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.21 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -96,11 +97,11 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.20 (Official Stable Release)** |
+| **소프트웨어 버전** | **v3.123.21 (Official Stable Release)** |
 | **최신 업데이트 일자** | 2026년 12월 16일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
-| **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
+| **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 14종 무료/무키 AI(OpenCode Zen $0 포함) 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
 | **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
 
 ---
@@ -126,8 +127,9 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.20`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.123.21`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.123.21 (2026-12-16)**: OpenCode Zen (`opencode.ai/zen/v1`) 14번째 AI 프로바이더 연동 · `$0` 무료 모델 실시간 카탈로그 6시간 자동 동기화(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`) · `OPENCODE_API_KEY` 관리자 키 패널/마스킹/Ping/한국어 JSON 검증·수동 승격, `reasoning_content` 응답 추출·퇴역 모델 `400/404` 6시간 서킷 격리 및 공용 IP `429 FreeUsageLimitError` 안내 반영
 - **v3.123.20 (2026-12-16)**: 대량 자동 수집 30분 0건 대기 루프 근본 수정 — `Kilo Code` 영구 차단 제거·15분 `cooldownUntil`·모델별 서킷 브레이커·시드 우선 모델(`openrouter/free`, `nemotron-3.5-lightning:free`) 배치·6개 후보 순회 및 성공 시 영속 초기화, `Pollinations` 400/404 실시간 벤치마크 강등(`score: 0`), `callUnifiedKeylessPool` Pass 3 온디맨드 복구, `executeServerGeminiCall` `KEYLESS_EXHAUSTED` vs 429 분리, `runBatchCollection` 1건 경량 수집·2~4회 쿨다운 상한 및 종료 상태 UI 유지 반영
 - **v3.123.19 (2026-12-15)**: 관리자 콘솔 자아성찰 감사 — `POST /api/audit/self-reflection` 실시간 DB·피드 무결성 검증 전환, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존, `sanitizeFeedMetadata` 피드 거절 스텁 차단(`github-feed.json` 잔류 `"제공 불가"` 스텁 제거, `246건` 일치), `localById`/`localByCodeTitle` 순서 교정, 방문자 차단·자동 정리 입력 검증·Vault 정제, 클라우드 API 키 서버/로컬 병합, 5개 관리자 패널 타이머 정리 및 할당량/이벤트 오류 재시도 UI 추가
 - **v3.123.18 (2026-12-15)**: 대량 자동 수집 파이프라인 정교화 — `runBatchCollection` 무료 AI 일시 쿨다운 분리(`batchCooldownWaitsRef`), 11대 카테고리 프롬프트 확장, 신규 수집 URL Strict `2xx` 검증·Learn 그라운딩 및 `github-feed.json` 동기화, `extractCanonicalErrorCodes` 정규 코드 중복 방지, `/windows/deployment/usmt` 오매칭 및 `isInvalidOrRefusalIssue`(`제공 불가`/`prohibited`/`omitted`) 스텁 차단, 거절 더미 제거 및 `0xC02625A0`·`0x88890019` Learn 문서 보강(246건 무결성)

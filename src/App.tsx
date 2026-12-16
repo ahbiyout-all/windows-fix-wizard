@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.20";
+const APP_VERSION = "3.123.21";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1413,6 +1413,7 @@ export default function App() {
     | 'huggingface'
     | 'cerebras'
     | 'deepinfra'
+    | 'opencode'
     | 'ovh'
     | 'pollinations'
     | 'duckai';
@@ -1518,6 +1519,7 @@ export default function App() {
       ovhModels?: string[];
       duckaiModels?: string[];
       deepinfraModels?: string[];
+      opencodeModels?: string[];
       providerModels: Record<Exclude<ResilienceProviderId, 'gemini'>, string[]>;
       modelBenchmarks?: Record<string, ResilienceBenchmarkRecord>;
       rotationHistory?: ResilienceRotationEntry[];
@@ -2533,7 +2535,8 @@ export default function App() {
                   hasCloudflareToken: Boolean(data.config.hasCloudflareToken),
                   hasHuggingfaceKey: Boolean(data.config.hasHuggingfaceKey),
                   hasCerebrasKey: Boolean(data.config.hasCerebrasKey),
-                  hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey)
+                  hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey),
+                  hasOpencodeKey: Boolean(data.config.hasOpencodeKey)
                 });
                 if (data.config.stagingAutomationConfig && typeof data.config.stagingAutomationConfig === 'object') {
                   const rawCfg = data.config.stagingAutomationConfig;
@@ -2929,7 +2932,8 @@ export default function App() {
           hasCloudflareToken: Boolean(data.config.hasCloudflareToken),
           hasHuggingfaceKey: Boolean(data.config.hasHuggingfaceKey),
           hasCerebrasKey: Boolean(data.config.hasCerebrasKey),
-          hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey)
+          hasDeepinfraKey: Boolean(data.config.hasDeepinfraKey),
+          hasOpencodeKey: Boolean(data.config.hasOpencodeKey)
         });
       }
       fetchResilienceStatus();
@@ -18654,7 +18658,9 @@ export default function App() {
                                     ? (resilienceStatus.registry.duckaiModels || resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3)
                                     : pid === 'deepinfra'
                                       ? (resilienceStatus.registry.deepinfraModels || resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3)
-                                      : (resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3);
+                                      : pid === 'opencode'
+                                        ? (resilienceStatus.registry.opencodeModels || resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3)
+                                        : (resilienceStatus.registry.providerModels?.[pid] || []).slice(0, 3);
                           return (
                             <div key={pid} className="p-3.5 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div className="flex items-start gap-3 min-w-0">
@@ -18738,11 +18744,12 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                       <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-2">
                         <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                          OpenRouter <code className="font-mono">:free</code> · NVIDIA NIM · DeepInfra 실시간 풀
+                          OpenRouter <code className="font-mono">:free</code> · OpenCode Zen <code className="font-mono">$0</code> · NVIDIA NIM · DeepInfra 실시간 풀
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {[
                             ...(resilienceStatus.registry.openrouterFreeModels || []).slice(0, 3),
+                            ...(resilienceStatus.registry.opencodeModels || resilienceStatus.registry.providerModels?.opencode || []).slice(0, 3),
                             ...(resilienceStatus.registry.providerModels?.nvidia || []).slice(0, 2),
                             ...(resilienceStatus.registry.deepinfraModels || resilienceStatus.registry.providerModels?.deepinfra || []).slice(0, 2)
                           ].map((slug) => (
@@ -18786,6 +18793,7 @@ export default function App() {
                     ovhModels={resilienceStatus?.registry?.ovhModels}
                     duckaiModels={resilienceStatus?.registry?.duckaiModels}
                     deepinfraModels={resilienceStatus?.registry?.deepinfraModels}
+                    opencodeModels={resilienceStatus?.registry?.opencodeModels}
                     testingProviderKey={testingChainProvider}
                     probeResult={chainTestResult}
                     onProbeProvider={(pid, mode) => handleTestProviderChain(pid, mode)}

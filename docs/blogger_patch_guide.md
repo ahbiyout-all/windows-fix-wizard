@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.20)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.21)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.20)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.21)
 
 ---
 
@@ -53,6 +53,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
+- **OpenCode Zen (`opencode.ai/zen/v1`) 14번째 AI 프로바이더 연동 · `$0` 무료 모델 6시간 실시간 자동 동기화 (v3.123.21)**: `discoverLiveModels()`에서 OpenCode Zen 공개 모델 목록을 6시간마다 자동 수집해 `$0` chat-completions 모델(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`)을 실시간 반영하고, 관리자 AI 탐색기·키 패널에서 `opencode.ai/auth` 무료 계정 키 등록·`Ping`·한국어 JSON 검증·주력 승격을 지원합니다. 공용 서버 IP의 익명 호출 제한(`HTTP 429 FreeUsageLimitError`)으로부터 무키 풀을 보호하기 위해 `free-account` 키형으로 분리하고 `reasoning_content` 추출 및 퇴역 모델 `400/404` 6시간 서킷 격리를 적용했으며, `flint-v1.1`·`nemotron-3.5-lightning`은 기존 `Kilo Free Gateway` 키리스 풀로 즉시 사용할 수 있습니다.
 - **대량 자동 수집 30분 0건 대기 루프 근본 수정 · 무키 AI 영구 잠금 해제 & 온디맨드 자동 복구 (v3.123.20)**: `Kilo Code` 등 커스텀 무키 게이트웨이의 영구 차단(`consecutiveFailures >= 3`)을 제거해 15분 `cooldownUntil`과 모델별 서킷 브레이커(`openrouter/free`, `nemotron-3.5-lightning:free` 시드 우선 배치 · 최대 6개 모델 순회 · 성공 시 영속 초기화)로 전환하고, `Pollinations` 400/404 오류 시 실시간 벤치마크 점수 즉시 강등(`score: 0`)·`callUnifiedKeylessPool` Pass 3 온디맨드 자동 복구·`executeServerGeminiCall`의 `KEYLESS_EXHAUSTED` vs 일시 429 분리 및 `runBatchCollection` 1회 1건 경량 수집·2~4회 쿨다운 제한·종료 상태 UI 유지를 구현했습니다.
 - **관리자 콘솔 자아성찰 감사 · AI 레지스트리 동시성 보호 · 피드/입력/감사 실측 강화 & 관리자 UI 안정화 (v3.123.19)**: `POST /api/audit/self-reflection`의 고정 점검을 실시간 `issues.json`·`github-feed.json` 무결성 검증으로 전환하고, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존을 도입했으며, `sanitizeFeedMetadata` 피드 거절 스텁 차단(잔류 `"제공 불가"` 스텁 1건 제거, 246건 일치)·로컬 조회 맵 순서 교정·방문자 차단/자동 정리 입력 검증 및 Vault 정제·클라우드 API 키 서버/로컬 병합·5개 관리자 패널 타이머 정리와 할당량/이벤트 로그 재시도 UI를 반영했습니다.
 - **대량 자동 수집 파이프라인 정교화 · AI 거절 스텁(`제공 불가`) 차단 · 정규 코드 중복 방지 & 246건 전수 동기화 (v3.123.18)**: `runBatchCollection`의 무료 AI 일시 쿨다운(`batchCooldownWaitsRef`)을 치명 오류 카운트와 분리해 조기 중단을 해소하고, 전체 11대 카테고리 프롬프트 확장·신규 수집 URL Strict `2xx`/Learn 그라운딩·`extractCanonicalErrorCodes` 정규 코드 중복 차단·`/windows/deployment/usmt` 오매칭 차단·`isInvalidOrRefusalIssue`(`제공 불가`/`prohibited`/`omitted`) 스텁 차단을 적용했으며, 오염 스텁 1건 제거 및 `0xC02625A0`·`0x88890019` 공식 Learn 문서 보강으로 `data/issues.json`·`knownIssues.ts`·`github-feed.json`(`246건`) 전수 무결성을 달성했습니다.
@@ -75,7 +76,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.20 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.21 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -114,11 +115,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.20** (Official Stable Release) |
+| **소프트웨어 버전** | **v3.123.21** (Official Stable Release) |
 | **최신 업데이트 일자** | 2026년 12월 16일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
 | **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
-| **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
+| **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 14종 무료/무키 AI(OpenCode Zen $0 포함) 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
 
 ---
 
@@ -142,6 +143,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.123.21 (2026-12-16)**: OpenCode Zen (`opencode.ai/zen/v1`) 14번째 AI 프로바이더 연동 · `$0` 무료 모델 실시간 카탈로그 6시간 자동 동기화(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`) · `OPENCODE_API_KEY` 관리자 키 패널/마스킹/Ping/한국어 JSON 검증·수동 승격, `reasoning_content` 응답 추출·퇴역 모델 `400/404` 6시간 서킷 격리 및 공용 IP `429 FreeUsageLimitError` 안내 반영
 - **v3.123.20 (2026-12-16)**: 대량 자동 수집 30분 0건 대기 루프 근본 수정 — `Kilo Code` 영구 차단 제거·15분 `cooldownUntil`·모델별 서킷 브레이커·시드 우선 모델(`openrouter/free`, `nemotron-3.5-lightning:free`) 배치·6개 후보 순회 및 성공 시 영속 초기화, `Pollinations` 400/404 실시간 벤치마크 강등(`score: 0`), `callUnifiedKeylessPool` Pass 3 온디맨드 복구, `executeServerGeminiCall` `KEYLESS_EXHAUSTED` vs 429 분리, `runBatchCollection` 1건 경량 수집·2~4회 쿨다운 상한 및 종료 상태 UI 유지 반영
 - **v3.123.19 (2026-12-15)**: 관리자 콘솔 자아성찰 감사 — `POST /api/audit/self-reflection` 실시간 DB·피드 무결성 검증 전환, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존, `sanitizeFeedMetadata` 피드 거절 스텁 차단(`github-feed.json` 잔류 `"제공 불가"` 스텁 제거, `246건` 일치), `localById`/`localByCodeTitle` 순서 교정, 방문자 차단·자동 정리 입력 검증·Vault 정제, 클라우드 API 키 서버/로컬 병합, 5개 관리자 패널 타이머 정리 및 할당량/이벤트 오류 재시도 UI 추가
 - **v3.123.18 (2026-12-15)**: 대량 자동 수집 파이프라인 정교화 — `runBatchCollection` 무료 AI 일시 쿨다운 분리(`batchCooldownWaitsRef`), 11대 카테고리 프롬프트 확장, 신규 수집 URL Strict `2xx` 검증·Learn 그라운딩 및 `github-feed.json` 동기화, `extractCanonicalErrorCodes` 정규 코드 중복 방지, `/windows/deployment/usmt` 오매칭 및 `isInvalidOrRefusalIssue`(`제공 불가`/`prohibited`/`omitted`) 스텁 차단, 거절 더미 제거 및 `0xC02625A0`·`0x88890019` Learn 문서 보강(246건 무결성)
@@ -213,7 +215,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.123.20
+      🚀 OFFICIAL SYSTEM RELEASE v3.123.21
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -262,10 +264,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.123.20 주요 업데이트 사항
+      🚀 최신 v3.123.21 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>🔌 OpenCode Zen (<code>opencode.ai/zen/v1</code>) 14번째 AI 프로바이더 연동 &amp; <code>$0</code> 무료 모델 6시간 실시간 자동 동기화 (v3.123.21)</b>: <code>discoverLiveModels()</code>에 OpenCode Zen 무키 카탈로그 동기화를 추가해 <code>deepseek-v4.1-flash-free</code>·<code>mimo-v2.6-flash-free</code>·<code>big-pickle</code>·<code>nemotron-3.5-lightning-free</code>·<code>flint-v1.1-free</code>·<code>hy4-flash-free</code>·<code>iceman-free</code>를 자동 수집하고, 관리자 AI 탐색기/키 패널에서 <code>opencode.ai/auth</code> 무료 계정 키 등록·<code>Ping</code>·한국어 JSON 검증·주력 승격을 지원합니다. 공용 IP 익명 호출 제한(<code>429 FreeUsageLimitError</code>)으로부터 무키 풀을 보호하며 <code>reasoning_content</code> 추출·<code>400/404</code> 6h 서킷 격리를 적용했고, <code>flint-v1.1</code>·<code>nemotron-3.5-lightning</code>은 기존 <code>Kilo Free Gateway</code> 키리스 풀로 즉시 사용할 수 있습니다.</li>
         <li><b>⚡ 대량 자동 수집 30분 0건 대기 루프 근본 수정 · 무키 AI 영구 잠금 해제 &amp; 온디맨드 자동 복구 (v3.123.20)</b>: <code>Kilo Code</code> 등 커스텀 무키 게이트웨이의 영구 차단(<code>consecutiveFailures &gt;= 3</code>)을 제거해 15분 <code>cooldownUntil</code>·모델별 서킷 브레이커·<code>openrouter/free</code> 및 <code>nemotron-3.5-lightning:free</code> 시드 우선 배치·최대 6개 모델 순회·성공 시 영속 초기화로 전환하고, <code>Pollinations</code> 400/404 실시간 벤치마크 강등(<code>score: 0</code>)·<code>callUnifiedKeylessPool</code> Pass 3 온디맨드 자동 복구·<code>executeServerGeminiCall</code> <code>KEYLESS_EXHAUSTED</code> 분리 및 <code>runBatchCollection</code> 1건 경량 수집·2~4회 쿨다운 상한·종료 상태 UI 유지를 구현했습니다.</li>
         <li><b>🔍 관리자 콘솔 자아성찰 감사 · AI 레지스트리 동시성 보호 · 피드/입력/감사 실측 강화 &amp; 관리자 UI 안정화 (v3.123.19)</b>: <code>POST /api/audit/self-reflection</code>의 고정 점검을 실시간 DB·피드 무결성 검증으로 전환하고, <code>discoverAndRotateModels</code> 단일 실행 뮤텍스·최신성 게이트 및 <code>mergeNewerRegistryStateFromDisk</code> 병합 보존을 도입했으며, <code>sanitizeFeedMetadata</code> 피드 거절 스텁 차단(잔류 스텁 제거, 246건 일치)·로컬 조회 맵 순서 교정·방문자 차단/자동 정리 입력 검증 및 Vault 정제·클라우드 API 키 서버/로컬 병합·5개 관리자 패널 타이머 정리와 할당량/이벤트 로그 재시도 UI를 반영했습니다.</li>
         <li><b>🤖 대량 자동 수집 파이프라인 정교화 · AI 거절 스텁 차단 · 정규 코드 중복 방지 &amp; 246건 동기화 (v3.123.18)</b>: <code>runBatchCollection</code>의 무료 AI 일시 쿨다운(<code>batchCooldownWaitsRef</code>)을 치명 오류와 분리해 조기 종료를 해소하고, 전체 11대 카테고리 프롬프트 확장·신규 수집 URL Strict <code>2xx</code>/Learn 그라운딩·<code>extractCanonicalErrorCodes</code> 정규 코드 중복 방지·<code>/windows/deployment/usmt</code> 오매칭 차단·<code>isInvalidOrRefusalIssue</code>(<code>제공 불가</code>/<code>prohibited</code>/<code>omitted</code>) 스텁 차단 및 <code>0xC02625A0</code>·<code>0x88890019</code> 공식 Learn 문서 보강으로 246건 무결성을 달성했습니다.</li>
@@ -300,7 +303,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.123.20)
+          https://windows-fix-wizard.ai.studio/ (v3.123.21)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -393,7 +396,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.20</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.21</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
@@ -409,7 +412,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">AI 진단 엔진</th>
-          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding · 멀티키 페일오버) + 13종 무료/무키 AI 및 하이브리드 자동 발굴 라우터</td>
+          <td style="padding: 12px 18px; color: #334155;">Google Gemini API (Search Grounding · 멀티키 페일오버) + 14종 무료/무키 AI(OpenCode Zen $0 포함) 및 하이브리드 자동 발굴 라우터</td>
         </tr>
         <tr>
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">데이터 및 보안 아키텍처</th>
@@ -467,6 +470,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.123.21 (2026-12-16)</b>: OpenCode Zen (<code>opencode.ai/zen/v1</code>) 14번째 AI 프로바이더 연동 · <code>$0</code> 무료 모델 실시간 카탈로그 6시간 자동 동기화(<code>deepseek-v4.1-flash-free</code>, <code>mimo-v2.6-flash-free</code>, <code>big-pickle</code>, <code>nemotron-3.5-lightning-free</code>, <code>flint-v1.1-free</code>, <code>hy4-flash-free</code>, <code>iceman-free</code>) · <code>OPENCODE_API_KEY</code> 관리자 키 패널/마스킹/Ping/한국어 JSON 검증·수동 승격, <code>reasoning_content</code> 응답 추출·퇴역 모델 <code>400/404</code> 6시간 서킷 격리 및 공용 IP <code>429 FreeUsageLimitError</code> 안내 반영</li>
         <li><b>v3.123.20 (2026-12-16)</b>: 대량 자동 수집 30분 0건 대기 루프 근본 수정 — <code>Kilo Code</code> 영구 차단 제거·15분 <code>cooldownUntil</code>·모델별 서킷 브레이커·시드 우선 모델(<code>openrouter/free</code>, <code>nemotron-3.5-lightning:free</code>) 배치·6개 후보 순회 및 성공 시 영속 초기화, <code>Pollinations</code> 400/404 실시간 벤치마크 강등(<code>score: 0</code>), <code>callUnifiedKeylessPool</code> Pass 3 온디맨드 복구, <code>executeServerGeminiCall</code> <code>KEYLESS_EXHAUSTED</code> vs 429 분리, <code>runBatchCollection</code> 1건 경량 수집·2~4회 쿨다운 상한 및 종료 상태 UI 유지 반영</li>
         <li><b>v3.123.19 (2026-12-15)</b>: 관리자 콘솔 자아성찰 감사 — <code>POST /api/audit/self-reflection</code> 실시간 DB·피드 무결성 검증 전환, <code>discoverAndRotateModels</code> 단일 실행 뮤텍스·최신성 게이트 및 <code>mergeNewerRegistryStateFromDisk</code> 병합 보존, <code>sanitizeFeedMetadata</code> 피드 거절 스텁 차단(잔류 스텁 제거, 246건 일치), <code>localById</code>/<code>localByCodeTitle</code> 순서 교정, 방문자 차단·자동 정리 입력 검증·Vault 정제, 클라우드 API 키 서버/로컬 병합, 5개 관리자 패널 타이머 정리 및 할당량/이벤트 오류 재시도 UI 추가</li>
         <li><b>v3.123.18 (2026-12-15)</b>: 대량 자동 수집 파이프라인 정교화 — <code>runBatchCollection</code> 무료 AI 일시 쿨다운 분리(<code>batchCooldownWaitsRef</code>), 11대 카테고리 프롬프트 확장, 신규 수집 URL Strict <code>2xx</code> 검증·Learn 그라운딩 및 <code>github-feed.json</code> 동기화, <code>extractCanonicalErrorCodes</code> 정규 코드 중복 방지, <code>/windows/deployment/usmt</code> 오매칭 및 <code>isInvalidOrRefusalIssue</code>(<code>제공 불가</code>/<code>prohibited</code>/<code>omitted</code>) 스텁 차단, 거절 더미 제거 및 <code>0xC02625A0</code>·<code>0x88890019</code> Learn 문서 보강(246건 무결성)</li>

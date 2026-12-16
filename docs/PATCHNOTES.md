@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.20)
+# Patch Note - System Update (v3.123.21)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.20`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.21`.)
+
+---
+
+## [v3.123.21] - 2026-12-16 (KST)
+
+### 🚀 OpenCode Zen (`opencode`) 14번째 AI 프로바이더 통합 · `$0` 실시간 무료 모델 동기화 & 서버 키 마스킹 (`v3.123.21`)
+- **OpenCode Zen `$0` 카탈로그 무키 동기화 & 다중 폴백 라우팅 (`lib/ai-resilience-router.ts`, `server.ts`, `.env.example`)**: `discoverLiveModels()`가 `https://opencode.ai/zen/v1/models`에서 `$0` `chat-completions` 텍스트 모델(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`)을 6시간마다 자동 수집·정렬하고, `callExternalFreeProvider`, `probeExternalProvider`, `benchmarkAndRotateModels`, `callSecondaryFreeAiApi`, `quota-split` 및 `/api/ai/rotate-models` 승격에 통합했습니다. 또한 공용 IP 익명 호출의 `429 FreeUsageLimitError` 우회를 위해 `OPENCODE_API_KEY`/`opencodeApiKey` 서버 전용 저장·마스킹(`hasOpencodeKey`), `reasoning_content` 폴백, `404`/`400 unavailable` 서킷 브레이커 격리를 구현했습니다.
+- **관리자 AI 탐색기/키 관리 UI 확장 & 전 문서 `v3.123.21` 동기화 (`FreeAiExplorerAndKeyPanel.tsx`, `src/App.tsx`, `docs/*`)**: 관리자 AI 탐색기 및 보조 키 관리 패널에 OpenCode Zen `$0` 실시간 풀, `opencode.ai/auth` 발급 안내, Ping/한국어 JSON 검증 UI를 추가하고 전 코드·12종 문서를 `v3.123.21`로 동기화했습니다.
 
 ---
 

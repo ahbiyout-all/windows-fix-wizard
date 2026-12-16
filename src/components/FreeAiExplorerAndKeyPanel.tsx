@@ -24,6 +24,7 @@ export type ExplorerProviderId =
   | 'huggingface'
   | 'cerebras'
   | 'deepinfra'
+  | 'opencode'
   | 'ovh'
   | 'pollinations'
   | 'duckai';
@@ -57,6 +58,7 @@ export interface ServerKeyPresence {
   hasHuggingfaceKey?: boolean;
   hasCerebrasKey?: boolean;
   hasDeepinfraKey?: boolean;
+  hasOpencodeKey?: boolean;
 }
 
 export interface ProbeTestResult {
@@ -85,6 +87,7 @@ interface FreeAiExplorerTabProps {
   ovhModels?: string[];
   duckaiModels?: string[];
   deepinfraModels?: string[];
+  opencodeModels?: string[];
   testingProviderKey: string | null;
   probeResult: ProbeTestResult | null;
   onProbeProvider: (provider: ExplorerProviderId, mode: 'ping' | 'korean-json') => void;
@@ -105,6 +108,7 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
   ovhModels,
   duckaiModels,
   deepinfraModels,
+  opencodeModels,
   testingProviderKey,
   probeResult,
   onProbeProvider,
@@ -148,7 +152,9 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
                 ? (duckaiModels || providerModels?.duckai || [])
                 : item.id === 'deepinfra'
                   ? (deepinfraModels || providerModels?.deepinfra || [])
-                  : (providerModels?.[item.id] || [])
+                  : item.id === 'opencode'
+                    ? (opencodeModels || providerModels?.opencode || [])
+                    : (providerModels?.[item.id] || [])
       ).join(' ').toLowerCase();
       return (
         item.name.toLowerCase().includes(q) ||
@@ -159,7 +165,7 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
         models.includes(q)
       );
     });
-  }, [sortedCatalog, tierFilter, koreanHighOnly, searchQuery, providerModels, openrouterFreeModels, pollinationsModels, ovhModels, duckaiModels, deepinfraModels]);
+  }, [sortedCatalog, tierFilter, koreanHighOnly, searchQuery, providerModels, openrouterFreeModels, pollinationsModels, ovhModels, duckaiModels, deepinfraModels, opencodeModels]);
 
   const counts = useMemo(() => {
     const activeNonRetired = sortedCatalog.filter((i) => i.status !== 'retired');
@@ -337,7 +343,9 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
                     ? (duckaiModels || providerModels?.duckai || [])
                     : item.id === 'deepinfra'
                       ? (deepinfraModels || providerModels?.deepinfra || [])
-                      : (providerModels?.[item.id] || []);
+                      : item.id === 'opencode'
+                        ? (opencodeModels || providerModels?.opencode || [])
+                        : (providerModels?.[item.id] || []);
 
             const isProbingPing = testingProviderKey === `${item.id}:ping`;
             const isProbingJson = testingProviderKey === `${item.id}:korean-json`;
@@ -477,7 +485,7 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
             <strong>최우선 추천 — 무가입·무키 3중 안전망 + 6시간 자동 벤치마크 교체 (Pollinations · OVHcloud · Duck.ai + 사용자 추가 엔드포인트)</strong>: 회원가입과 API 키가 전혀 없는 상태에서도 6시간마다 카탈로그를 자동 수집하고 한국어 Windows JSON 품질을 평가해 최고 점수 모델로 자동 교체합니다.
           </li>
           <li>
-            <strong>2026 무료 키·카탈로그 주의사항</strong>: DeepInfra 공개 모델 카탈로그(<code className="font-mono">v1/openai/models</code>)는 무키로 실시간 동기화되며, Duck.ai 익명 SSE는 공용 IP 부하 시 <code className="font-mono">418/429</code> 10분 쿨다운 서킷으로 자동 보호됩니다. Hugging Face Router는 무료 크레딧 소진 시 HTTP <code className="font-mono">402</code>를 반환합니다.
+            <strong>2026 무료 키·카탈로그 주의사항</strong>: OpenCode Zen(<code className="font-mono">opencode.ai/zen/v1/models</code>)과 DeepInfra(<code className="font-mono">v1/openai/models</code>) 카탈로그는 무키로 실시간 동기화되나, OpenCode 추론 엔드포인트는 공용 서버 IP 익명 호출 시 <code className="font-mono">FreeUsageLimitError (429)</code>가 반환되므로 무료 계정 키(<code className="font-mono">OPENCODE_API_KEY</code>) 등록이 필요합니다. (참고: <code className="font-mono">flint-v1.1</code>·<code className="font-mono">nemotron-3.5-lightning</code>은 Kilo 무키 풀을 통해 키 없이도 동작합니다.) Hugging Face Router는 무료 크레딧 소진 시 HTTP <code className="font-mono">402</code>를 반환합니다.
           </li>
           <li>
             <strong>보안 검증 원칙</strong>: GitHub Models는 2026년 엔드포인트 종료로 제거했으며, 운영자가 추가하는 외부 키리스 OpenAI 호환 엔드포인트는 공인 HTTPS URL(사설/로컬 IP SSRF 차단) 및 Outbound API 키 자동 마스킹 검사를 통과한 대상만 허용됩니다.
@@ -593,6 +601,17 @@ const PROVIDER_KEY_ROWS: ProviderKeyRowMeta[] = [
     freeTierSummary: '카드 인증 필요 · 30일 $5 프로모션 크레딧 · Qwen 3 / GPT-OSS',
     signupUrl: 'https://cloud.cerebras.ai/',
     cardRequired: true
+  },
+  {
+    id: 'opencode',
+    name: 'OpenCode Zen Free Gateway ($0 Pool)',
+    configField: 'opencodeApiKey',
+    presenceKey: 'hasOpencodeKey',
+    envName: 'OPENCODE_API_KEY',
+    placeholder: 'OpenCode API Key (opencode.ai/auth)...',
+    freeTierSummary: '카드 불필요 · $0 무료 모델(DeepSeek V4.1 · MiMo V2.6 · Big Pickle) · 익명 429 제한 우회용 무료 계정 키',
+    signupUrl: 'https://opencode.ai/auth',
+    cardRequired: false
   },
   {
     id: 'deepinfra',

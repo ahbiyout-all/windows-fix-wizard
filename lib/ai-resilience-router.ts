@@ -15,6 +15,7 @@ export type ProviderId =
   | 'huggingface'
   | 'cerebras'
   | 'deepinfra'
+  | 'opencode'
   | 'ovh'
   | 'pollinations'
   | 'duckai';
@@ -31,6 +32,7 @@ export const ALL_EXTERNAL_PROVIDER_IDS: Exclude<ProviderId, 'gemini'>[] = [
   'huggingface',
   'cerebras',
   'deepinfra',
+  'opencode',
   'ovh',
   'pollinations',
   'duckai'
@@ -46,7 +48,8 @@ export const SYSTEM_CONFIG_KEY_FIELDS = [
   'cloudflareApiToken',
   'huggingfaceApiKey',
   'cerebrasApiKey',
-  'deepinfraApiKey'
+  'deepinfraApiKey',
+  'opencodeApiKey'
 ] as const;
 
 export type RoutingPolicy = 'quota-split' | 'gemini-first' | 'keyless-auto';
@@ -154,6 +157,7 @@ export interface AiModelRegistry {
   ovhModels?: string[];
   duckaiModels?: string[];
   deepinfraModels?: string[];
+  opencodeModels?: string[];
   providerModels: Record<Exclude<ProviderId, 'gemini'>, string[]>;
   modelBenchmarks?: Record<string, ModelBenchmarkRecord>;
   rotationHistory?: ModelRotationHistoryEntry[];
@@ -254,7 +258,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.123.20',
+  version: '3.123.21',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -274,6 +278,7 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
     'openrouter',
     'cloudflare',
     'huggingface',
+    'opencode',
     'cerebras',
     'deepinfra',
     'pollinations',
@@ -311,6 +316,15 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
     'Qwen/Qwen2.5-72B-Instruct',
     'deepseek-ai/DeepSeek-V3'
   ],
+  opencodeModels: [
+    'deepseek-v4.1-flash-free',
+    'mimo-v2.6-flash-free',
+    'big-pickle',
+    'nemotron-3.5-lightning-free',
+    'flint-v1.1-free',
+    'hy4-flash-free',
+    'iceman-free'
+  ],
   providerModels: {
     groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b'],
     mistral: ['mistral-small-latest', 'open-mistral-nemo'],
@@ -340,6 +354,15 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
       'google/gemma-3-27b-it',
       'Qwen/Qwen2.5-72B-Instruct',
       'deepseek-ai/DeepSeek-V3'
+    ],
+    opencode: [
+      'deepseek-v4.1-flash-free',
+      'mimo-v2.6-flash-free',
+      'big-pickle',
+      'nemotron-3.5-lightning-free',
+      'flint-v1.1-free',
+      'hy4-flash-free',
+      'iceman-free'
     ],
     ovh: [
       'Meta-Llama-3_3-70B-Instruct',
@@ -391,6 +414,7 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
       huggingface: 0,
       cerebras: 0,
       deepinfra: 0,
+      opencode: 0,
       ovh: 0,
       pollinations: 0,
       duckai: 0,
@@ -588,6 +612,23 @@ export const PROVIDER_STRATEGY_CATALOG: ProviderStrategyInfo[] = [
     endpoint: 'https://router.huggingface.co/v1/chat/completions'
   },
   {
+    id: 'opencode',
+    name: 'OpenCode Zen Free Gateway (무료 계정 키 · $0 실시간 모델 풀)',
+    status: 'active',
+    signupRequired: 'free-account',
+    cardRequired: false,
+    authType: 'api-key',
+    koreanJsonRating: 'high',
+    signupUrl: 'https://opencode.ai/auth',
+    recommendedPriorityRank: 11,
+    envVars: ['OPENCODE_API_KEY'],
+    freeTierLimits: '카드 불필요 · $0 무료 모델(DeepSeek V4.1 Flash · MiMo-V2.6 · Big Pickle 등) 제공 · 익명 공용 IP 호출은 FreeUsageLimitError(429) 제한으로 무료 계정 키 필요',
+    strengths: 'OpenCode 앱의 최신 무료/스텔스 모델(big-pickle · deepseek-v4.1-flash-free · mimo-v2.6-flash-free · flint-v1.1-free)을 6시간마다 자동 동기화',
+    privacyNote: 'opencode.ai/zen/v1/models 카탈로그는 무키 동기화되며 추론에는 OPENCODE_API_KEY가 필요합니다 (flint·nemotron-lightning은 Kilo 무키 풀로도 즉시 동작)',
+    recommendedWorkload: '최신 무료 코딩/추론 오픈모델(DeepSeek V4.1 · Big Pickle · MiMo V2.6) 자동 순환 및 백업',
+    endpoint: 'https://opencode.ai/zen/v1/chat/completions'
+  },
+  {
     id: 'cerebras',
     name: 'Cerebras Inference (프로모션 크레딧 · 카드 필요)',
     status: 'trial',
@@ -596,7 +637,7 @@ export const PROVIDER_STRATEGY_CATALOG: ProviderStrategyInfo[] = [
     authType: 'api-key',
     koreanJsonRating: 'medium',
     signupUrl: 'https://cloud.cerebras.ai/',
-    recommendedPriorityRank: 11,
+    recommendedPriorityRank: 12,
     envVars: ['CEREBRAS_API_KEY'],
     freeTierLimits: '결제 카드 등록 필요 · 30일 $5 프로모션 크레딧 · ~5 RPM / 30K TPM',
     strengths: '웨이퍼 스케일 칩 기반 Qwen 3 및 GPT-OSS 120B 초고속 추론',
@@ -613,7 +654,7 @@ export const PROVIDER_STRATEGY_CATALOG: ProviderStrategyInfo[] = [
     authType: 'api-key',
     koreanJsonRating: 'high',
     signupUrl: 'https://deepinfra.com/dash/api_keys',
-    recommendedPriorityRank: 12,
+    recommendedPriorityRank: 13,
     envVars: ['DEEPINFRA_API_KEY'],
     freeTierLimits: '공개 모델 카탈로그 무키 조회 · 추론은 신규 가입 프로모션 크레딧 또는 키 필요',
     strengths: 'Llama 3.3 70B · DeepSeek V3 · Qwen2.5 72B 초고속 OpenAI 호환 엔드포인트',
@@ -854,6 +895,8 @@ export function resolveProviderCredentials(
       return { key: (validCustom || process.env.CEREBRAS_API_KEY || String(sysCfg.cerebrasApiKey || '')).trim() };
     case 'deepinfra':
       return { key: (validCustom || process.env.DEEPINFRA_API_KEY || String(sysCfg.deepinfraApiKey || '')).trim() };
+    case 'opencode':
+      return { key: (validCustom || process.env.OPENCODE_API_KEY || String(sysCfg.opencodeApiKey || '')).trim() };
     case 'cloudflare': {
       const overrideAcc = (override?.cloudflareAccountId || '').trim();
       const cleanAcc = overrideAcc && !overrideAcc.includes('••••') ? overrideAcc : '';
@@ -988,7 +1031,7 @@ export function loadAiModelRegistry(): AiModelRegistry {
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.123.20',
+        version: '3.123.21',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -1022,6 +1065,9 @@ export function loadAiModelRegistry(): AiModelRegistry {
         deepinfraModels: Array.isArray(parsed?.deepinfraModels) && parsed.deepinfraModels.length > 0
           ? parsed.deepinfraModels.filter((m: any): m is string => typeof m === 'string' && m.trim().length > 0)
           : DEFAULT_AI_MODEL_REGISTRY.deepinfraModels,
+        opencodeModels: Array.isArray(parsed?.opencodeModels) && parsed.opencodeModels.length > 0
+          ? parsed.opencodeModels.filter((m: any): m is string => typeof m === 'string' && m.trim().length > 0 && !isNonChatCatalogModel(m))
+          : DEFAULT_AI_MODEL_REGISTRY.opencodeModels,
         providerModels: mergedProviderModels,
         modelBenchmarks: parsed?.modelBenchmarks && typeof parsed.modelBenchmarks === 'object' ? parsed.modelBenchmarks : {},
         rotationHistory: Array.isArray(parsed?.rotationHistory) ? parsed.rotationHistory.slice(0, 25) : [],
@@ -1149,7 +1195,7 @@ export function saveAiModelRegistry(
     if (!options?.skipRotationMerge) {
       mergeNewerRegistryStateFromDisk(registry);
     }
-    registry.version = '3.123.20';
+    registry.version = '3.123.21';
     registry.updatedAt = new Date().toISOString();
     const serialized = JSON.stringify(registry, null, 2) + '\n';
     const tmpPath = `${REGISTRY_PATH}.tmp.${process.pid}.${Date.now()}`;
@@ -1516,7 +1562,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         const resp = await fetch(spec.modelsUrl, {
           redirect: 'manual',
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
         });
         if (resp.status >= 300 && resp.status < 400) {
           securityRejectedCount++;
@@ -1555,7 +1601,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
           const resp = await fetch(feed.url, {
             redirect: 'manual',
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -1886,6 +1932,7 @@ export async function discoverLiveModels(options?: {
   huggingfaceDiscoveredCount: number;
   cohereDiscoveredCount: number;
   deepinfraDiscoveredCount: number;
+  opencodeDiscoveredCount: number;
   customKeylessCount: number;
   catalogCandidatesFound: number;
   webSearchCandidatesFound: number;
@@ -1908,6 +1955,7 @@ export async function discoverLiveModels(options?: {
   let huggingfaceDiscoveredCount = 0;
   let cohereDiscoveredCount = 0;
   let deepinfraDiscoveredCount = 0;
+  let opencodeDiscoveredCount = 0;
   let customKeylessCount = 0;
   const nowIso = new Date().toISOString();
 
@@ -2024,7 +2072,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -2048,7 +2096,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -2079,7 +2127,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -2139,7 +2187,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -2163,7 +2211,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -2187,7 +2235,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -2209,13 +2257,47 @@ export async function discoverLiveModels(options?: {
       }
     })(),
     (async () => {
+      try {
+        const ocResp = await fetch('https://opencode.ai/zen/v1/models', {
+          signal: AbortSignal.timeout(8000),
+          headers: { 'User-Agent': 'opencode/2.0.0' }
+        });
+        if (ocResp.ok) {
+          const json: any = await ocResp.json();
+          const items: any[] = Array.isArray(json?.data) ? json.data : [];
+          const freeChatSlugs = items
+            .filter((item) => {
+              const id = String(item?.id || '').trim();
+              if (!id || isNonChatCatalogModel(id)) return false;
+              const inPrice = item?.cost?.text?.input?.price;
+              const outPrice = item?.cost?.text?.output?.price;
+              if (inPrice !== 0 || outPrice !== 0) return false;
+              if (item?.recommended_api && item.recommended_api !== 'chat-completions') return false;
+              if (Array.isArray(item?.modalities?.output) && !item.modalities.output.includes('text')) return false;
+              return true;
+            })
+            .map((item) => String(item.id).trim());
+          const uniqueSlugs = Array.from(new Set(freeChatSlugs));
+          if (uniqueSlugs.length > 0) {
+            const preferred = ['deepseek', 'mimo', 'big-pickle', 'nemotron', 'flint', 'hy4', 'iceman'];
+            const ranked = rankModelsByPreferredKeywords(uniqueSlugs, preferred, 12);
+            registry.opencodeModels = ranked;
+            registry.providerModels.opencode = ranked;
+            opencodeDiscoveredCount = uniqueSlugs.length;
+          }
+        }
+      } catch (err: any) {
+        errors.push(`OpenCode Zen $0 catalog sync: ${err?.message || err}`);
+      }
+    })(),
+    (async () => {
       if (!cohereCred) return;
       try {
         const cohereResp = await fetch('https://api.cohere.com/v1/models?endpoint=chat&page_size=50', {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21'
           }
         });
         if (cohereResp.ok) {
@@ -2264,7 +2346,7 @@ export async function discoverLiveModels(options?: {
       const mResp = await fetch(candidateModelsUrl, {
         redirect: 'manual',
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.20' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.21' }
       });
       if (mResp.status >= 300 && mResp.status < 400) continue;
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
@@ -2342,6 +2424,7 @@ export async function discoverLiveModels(options?: {
     huggingfaceDiscoveredCount,
     cohereDiscoveredCount,
     deepinfraDiscoveredCount,
+    opencodeDiscoveredCount,
     customKeylessCount,
     catalogCandidatesFound: dirDiscovery.candidates.length,
     webSearchCandidatesFound: webDiscovery.candidates.length,
@@ -2387,6 +2470,7 @@ export function getProviderServerReadiness(
   const huggingface = resolveProviderCredentials('huggingface');
   const cerebras = resolveProviderCredentials('cerebras');
   const deepinfra = resolveProviderCredentials('deepinfra');
+  const opencode = resolveProviderCredentials('opencode');
 
   return {
     gemini: { configured: hasGemini, envHint: 'GEMINI_API_KEY / GOOGLE_API_KEY' },
@@ -2402,6 +2486,7 @@ export function getProviderServerReadiness(
     huggingface: { configured: Boolean(huggingface.key), envHint: 'HF_TOKEN' },
     cerebras: { configured: Boolean(cerebras.key), envHint: 'CEREBRAS_API_KEY' },
     deepinfra: { configured: Boolean(deepinfra.key), envHint: 'DEEPINFRA_API_KEY (Catalog Keyless)' },
+    opencode: { configured: Boolean(opencode.key), envHint: 'OPENCODE_API_KEY ($0 Pool · opencode.ai/auth)' },
     ovh: {
       configured: registry.keylessFallbackEnabled !== false,
       envHint: 'No API Key Required (Anonymous ~1-2 RPM)',
@@ -2914,6 +2999,60 @@ export async function callExternalFreeProvider(
     }
   }
 
+  if (provider === 'opencode') {
+    if (!creds.key) return null;
+    const rawModels = registry.opencodeModels?.length
+      ? registry.opencodeModels
+      : (registry.providerModels.opencode || DEFAULT_AI_MODEL_REGISTRY.providerModels.opencode);
+    const models = prioritizePreferred(rawModels.filter((m) => !isProviderModelCircuitOpen(registry, 'opencode', m)));
+    for (const model of models.slice(0, 5)) {
+      try {
+        const resp = await fetch('https://opencode.ai/zen/v1/chat/completions', {
+          method: 'POST',
+          signal: AbortSignal.timeout(Math.max(timeoutMs, 22000)),
+          headers: {
+            Authorization: `Bearer ${creds.key}`,
+            'Content-Type': 'application/json',
+            'User-Agent': 'opencode/2.0.0'
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: promptText }],
+            temperature: 0.3,
+            max_tokens: options?.maxTokens || 2048
+          })
+        });
+        if (resp.ok) {
+          const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+          const rawBody = await resp.text();
+          let text = parseNonHtmlCompletionBody(rawBody, contentType);
+          if (!text.trim()) {
+            try {
+              const parsed: any = JSON.parse(rawBody);
+              const msg = parsed?.choices?.[0]?.message;
+              const reasoning = typeof msg?.reasoning_content === 'string'
+                ? msg.reasoning_content
+                : (typeof msg?.reasoning === 'string' ? msg.reasoning : '');
+              if (reasoning.trim()) text = reasoning;
+            } catch {}
+          }
+          if (text.trim()) {
+            return { text, modelUsed: `OpenCode Zen (${model})`, keyUsed: 'OPENCODE_API_KEY', provider: 'opencode' };
+          }
+        } else if (resp.status === 404) {
+          tripCircuitBreaker(registry, `opencode:${model}`, 'opencode', 404, `OpenCode Zen HTTP 404`);
+        } else if (resp.status === 400) {
+          const errBody = await resp.text().catch(() => '');
+          if (/unavailable|not found|retired/i.test(errBody)) {
+            tripCircuitBreaker(registry, `opencode:${model}`, 'opencode', 400, `OpenCode Zen model unavailable`);
+          }
+        } else if (resp.status === 401 || resp.status === 403 || resp.status === 402 || resp.status === 429) {
+          break;
+        }
+      } catch (_) {}
+    }
+  }
+
   if (provider === 'ovh') {
     if (!options?.bypassEnabledCheck && registry.keylessFallbackEnabled === false) {
       return null;
@@ -2941,7 +3080,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.20'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.21'
             },
             body: JSON.stringify({
               model,
@@ -3016,7 +3155,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.20'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.21'
             },
             body: JSON.stringify({
               model,
@@ -3270,7 +3409,7 @@ async function callSingleCustomKeylessEndpoint(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.20'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.21'
       },
       body: JSON.stringify({
         model,
@@ -3521,7 +3660,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.123.20'
+        'User-Agent': 'WindowsFixWizard-Probe/3.123.21'
       },
       body: JSON.stringify({
         model,
@@ -3622,7 +3761,9 @@ export async function probeExternalProvider(params: {
           ? (registry.duckaiModels?.length ? registry.duckaiModels : registry.providerModels.duckai)
           : provider === 'deepinfra'
             ? (registry.deepinfraModels?.length ? registry.deepinfraModels : registry.providerModels.deepinfra)
-            : (registry.providerModels?.[provider] || DEFAULT_AI_MODEL_REGISTRY.providerModels[provider]);
+            : provider === 'opencode'
+              ? (registry.opencodeModels?.length ? registry.opencodeModels : registry.providerModels.opencode)
+              : (registry.providerModels?.[provider] || DEFAULT_AI_MODEL_REGISTRY.providerModels[provider]);
   const primaryModel = (params.modelOverride || models[0] || DEFAULT_AI_MODEL_REGISTRY.providerModels[provider][0]).trim();
 
   const sanitizeForKeyless = isKeyless ? sanitizePromptForKeylessEndpoint(promptText) : promptText;
@@ -3715,13 +3856,17 @@ export async function probeExternalProvider(params: {
           url: 'https://api.deepinfra.com/v1/openai/chat/completions',
           headers: { Authorization: `Bearer ${creds.key}` }
         },
+        opencode: {
+          url: 'https://opencode.ai/zen/v1/chat/completions',
+          headers: { Authorization: `Bearer ${creds.key}`, 'User-Agent': 'opencode/2.0.0' }
+        },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.20' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.21' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.20' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.21' },
           extraBody: { private: true }
         }
       };
@@ -3832,13 +3977,16 @@ export async function probeExternalProvider(params: {
         pollinationsCooldownUntil = Date.now() + cooldownMs;
         pollinationsCooldownMessage = `Pollinations 공용 IP 한도 초과 (${humanWait || '일시 대기'})`;
       }
+      const isOpenCodeLimit = provider === 'opencode' && /FreeUsageLimitError/i.test(rawBody);
       return {
         isValid: false,
         provider,
         modelUsed: `${provider} (${primaryModel})`,
         latencyMs,
         httpStatus: 429,
-        reason: `호출 속도 제한 (HTTP 429${humanWait ? ` · ${humanWait}` : ''}): 공용 익명 한도 도달로 타 모델로 우회합니다.`
+        reason: isOpenCodeLimit
+          ? 'OpenCode Zen 무료 사용 한도 도달 (HTTP 429 FreeUsageLimitError · opencode.ai/auth 무료 계정 키 상태 확인 필요)'
+          : `호출 속도 제한 (HTTP 429${humanWait ? ` · ${humanWait}` : ''}): 공용 익명 한도 도달로 타 모델로 우회합니다.`
       };
     }
 
@@ -4220,7 +4368,7 @@ export async function benchmarkAndRotateModels(options?: {
   }
 
   // 2. Configured keyed free-tier providers (top 1 model each)
-  const keyedList: Exclude<ProviderId, 'gemini'>[] = ['groq', 'mistral', 'nvidia', 'cohere', 'openrouter', 'cloudflare', 'huggingface', 'cerebras', 'deepinfra'];
+  const keyedList: Exclude<ProviderId, 'gemini'>[] = ['groq', 'mistral', 'nvidia', 'cohere', 'openrouter', 'cloudflare', 'huggingface', 'opencode', 'cerebras', 'deepinfra'];
   for (const pid of keyedList) {
     if (!readiness[pid]?.configured) continue;
     if (pid === 'huggingface' && Date.now() < huggingface402Until) continue;
@@ -4228,7 +4376,9 @@ export async function benchmarkAndRotateModels(options?: {
       ? (registry.openrouterFreeModels?.[0] || registry.providerModels.openrouter[0])
       : pid === 'deepinfra'
         ? (registry.deepinfraModels?.[0] || registry.providerModels.deepinfra[0])
-        : registry.providerModels[pid]?.[0]);
+        : pid === 'opencode'
+          ? (registry.opencodeModels?.[0] || registry.providerModels.opencode[0])
+          : registry.providerModels[pid]?.[0]);
     if (!candidateModel || isCircuitOpen(registry, `${pid}:${candidateModel}`)) continue;
     probeJobs.push(async () => {
       const res = await probeExternalProvider({
@@ -4284,6 +4434,10 @@ export async function benchmarkAndRotateModels(options?: {
     registry.duckaiModels = sortProviderModelList('duckai', registry.duckaiModels);
     registry.providerModels.duckai = [...registry.duckaiModels];
   }
+  if (registry.opencodeModels?.length) {
+    registry.opencodeModels = sortProviderModelList('opencode', registry.opencodeModels);
+    registry.providerModels.opencode = [...registry.opencodeModels];
+  }
 
   // Sort custom & auto-discovered keyless endpoints by score desc / latency asc
   if (Array.isArray(registry.customKeylessEndpoints) && registry.customKeylessEndpoints.length > 1) {
@@ -4304,7 +4458,9 @@ export async function benchmarkAndRotateModels(options?: {
         ? (registry.ovhModels || registry.providerModels.ovh)
         : pid === 'duckai'
           ? (registry.duckaiModels || registry.providerModels.duckai)
-          : (registry.providerModels[pid as Exclude<ProviderId, 'gemini'>] || []);
+          : pid === 'opencode'
+            ? (registry.opencodeModels || registry.providerModels.opencode)
+            : (registry.providerModels[pid as Exclude<ProviderId, 'gemini'>] || []);
     const first = models[0] || '';
     const rec = registry.modelBenchmarks?.[`${pid}:${first}`];
     return {
@@ -4454,6 +4610,7 @@ export async function discoverAndRotateModels(options?: {
             huggingfaceDiscoveredCount: preRegistry.providerModels?.huggingface?.length || 0,
             cohereDiscoveredCount: preRegistry.providerModels?.cohere?.length || 0,
             deepinfraDiscoveredCount: preRegistry.deepinfraModels?.length || 0,
+            opencodeDiscoveredCount: preRegistry.opencodeModels?.length || 0,
             customKeylessCount: preRegistry.customKeylessEndpoints?.length || 0,
             catalogCandidatesFound: cachedSummary?.catalogCandidatesFound || 0,
             webSearchCandidatesFound: cachedSummary?.webSearchCandidatesFound || 0,
