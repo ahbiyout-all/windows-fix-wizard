@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.19)
+# Patch Note - System Update (v3.123.20)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.19`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.20`.)
+
+---
+
+## [v3.123.20] - 2026-12-16 (KST)
+
+### 🔧 대량 자동 수집 30분 0건 대기 루프 근본 수정 · 무키 AI 영구 잠금 해제 · 모델별 서킷 브레이커 & 온디맨드 자동 복구 (`v3.123.20`)
+- **무키 AI 라우터 & 백엔드 복원력 개선 (`lib/ai-resilience-router.ts`, `server.ts`)**: `Kilo Code` 영구 차단(`consecutiveFailures >= 3`)을 시간 제한 `cooldownUntil`(15분) 및 모델별 개별 서킷 브레이커·6개 후보 모델 순회·성공 시 영속 초기화로 전환하고, `discoverKeylessCandidatesFromPublicDirectories`가 `openrouter/free`·`nemotron-3.5-lightning:free` 등 시드 모델을 항상 우선 배치하도록 수정했습니다. 또한 `Pollinations` `400`/`404` 오류 시 즉시 벤치마크 점수를 강등(`0`)·격리하고, `callUnifiedKeylessPool` Pass 3 온디맨드 자동 복구 및 `executeServerGeminiCall`의 `KEYLESS_EXHAUSTED` vs 429 쿨다운 분리를 적용했습니다.
+- **대량 자동 수집 경량화 · 상태 영구 표시 & 전 문서 동기화 (`src/App.tsx`, `FreeAiExplorerAndKeyPanel.tsx`, `docs/*`)**: 무키 폴백 자동 수집 시 회당 1건·컴팩트 중복 코드 목록(최대 90개)으로 요청을 경량화하고 `runBatchCollection` 30분(25회) 무한 대기 루프를 최대 2~4회로 단축했으며, 수집 종료 후에도 건수와 사유(`batchStatus`)가 유지되도록 개선하고 전 코드·12종 문서를 `v3.123.20`으로 동기화했습니다.
 
 ---
 

@@ -273,7 +273,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.19';
+  return '3.123.20';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1769,7 +1769,7 @@ async function executeServerGeminiCall(
   ) {
     const unifiedPrimaryRes = await callUnifiedKeylessPool(externalPromptString, {
       registry,
-      timeoutMs: wantsJsonOutput ? 30000 : 22000,
+      timeoutMs: wantsJsonOutput ? 36000 : 22000,
       maxTokens: desiredMaxTokens
     });
     if (unifiedPrimaryRes && unifiedPrimaryRes.text) {
@@ -2047,8 +2047,9 @@ async function executeServerGeminiCall(
   if (latestRegistry.keylessFallbackEnabled !== false) {
     const unifiedFallbackRes = await callUnifiedKeylessPool(externalPromptString, {
       registry: latestRegistry,
-      timeoutMs: wantsJsonOutput ? 32000 : 24000,
-      maxTokens: desiredMaxTokens
+      timeoutMs: wantsJsonOutput ? 36000 : 24000,
+      maxTokens: desiredMaxTokens,
+      maxCooldownWaitMs: wantsJsonOutput && validKeys.length === 0 ? 15000 : 0
     });
     if (unifiedFallbackRes && unifiedFallbackRes.text) {
       const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(unifiedFallbackRes.text) : unifiedFallbackRes.text;
@@ -2067,7 +2068,17 @@ async function executeServerGeminiCall(
 
   if (validKeys.length === 0) {
     const info = getApiKeyInfo();
-    throw new Error(`Google AI API keys are unavailable or throttled (${info.placeholderReason || "Cooldown/Exhausted"}). Serving queries via local database & GitOps cache.`);
+    const throttledWaitSec = allKeys
+      .filter((k) => !k.isPlaceholder && (keyInvalidUntil.get(k.value) || 0) <= now)
+      .map((k) => Math.ceil(((keyThrottledUntil.get(k.name) || 0) - now) / 1000))
+      .filter((sec) => sec > 0);
+    if (throttledWaitSec.length > 0) {
+      const waitSec = Math.min(180, Math.max(15, Math.min(...throttledWaitSec)));
+      throw new Error(`Google AI API 키 일시 429 쿨다운 중입니다. 약 ${waitSec}초 후 다시 시도해 주세요.`);
+    }
+    throw new Error(
+      `KEYLESS_EXHAUSTED: Gemini API 키가 유효하지 않거나 미등록 상태(${info.placeholderReason || 'Unavailable'})이며 무료 키리스 AI 폴백 풀도 일시 응답 불가 상태입니다.`
+    );
   }
 
   if (lastError) {

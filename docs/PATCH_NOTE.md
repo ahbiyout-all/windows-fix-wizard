@@ -1,6 +1,30 @@
-# Patch Note - System Update (v3.123.19)
+# Patch Note - System Update (v3.123.20)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.20] - 2026-12-16 (KST)
+
+### 🚀 Major New Features & Integrations
+- **무키 AI 라우터 시드 모델 우선화 · 온디맨드 자동 복구(Pass 3) & 실시간 런타임 승격 (`lib/ai-resilience-router.ts`)**:
+  - `discoverKeylessCandidatesFromPublicDirectories`가 `Promise.all` 병합 시 커뮤니티 디렉터리 순서에 밀리지 않고 고속 검증 시드 모델(`Kilo Code`: `openrouter/free`, `nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `kilo-auto/free`; `LLM7`: `gemma4:31b`, `gpt-oss:20b`, `minimax-m2.7`)을 항상 우선 적용하도록 개선했습니다.
+  - `callUnifiedKeylessPool`에 3차 온디맨드 무키 자동 복구 패스(`lastOnDemandKeylessRecoveryAt`, 5분 쿨다운)와 `benchmarkAndRotateModels` 다중 후보(최대 3개 모델) 순차 프로빙·자동 승격을 도입했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **API 키 미등록/무효 상태 vs 일시 429 쿨다운 정밀 분리 & 깨진 알리아스 모델 차단 (`server.ts`, `lib/ai-resilience-router.ts`)**:
+  - `executeServerGeminiCall`이 유효 키 없음(`Invalid/Deactivated`/`Empty`)과 실제 일시 429 쿨다운을 구분해 허위 `"unavailable or throttled"` 대신 `KEYLESS_EXHAUSTED` 또는 실측 429 잔여 초를 반환하도록 강화했습니다.
+  - `extractFreeChatModelsFromOpenAiCatalog`에서 비정상 알리아스(`~*`, `scaledown/*`)를 필터링하고, `Pollinations` `400`/`401`/`403`/`404` 터미널 모델 오류 발생 시 즉시 6시간 서킷 브레이커와 `modelBenchmarks` 실시간 강등(`score: 0`)을 적용해 낡은 벤치마크 점수로 인한 반복 호출을 차단했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **대량 자동 수집 30분 0건 대기 루프 & Kilo/Pollinations 무응답 근본 원인 해결 (`lib/ai-resilience-router.ts`, `server.ts`, `src/App.tsx`)**:
+  - `Kilo Code`의 영구 차단(`consecutiveFailures >= 3`)을 제거하고 시간 제한 15분 엔드포인트 쿨다운(`cooldownUntil`), 모델별 개별 서킷 브레이커(`400/404` 6시간·`429` 15분·`504` 30분), 최대 6개 후보 모델 순회 및 성공 시 즉시 영속 초기화(`consecutiveFailures = 0` 저장)로 전환해 `openrouter/free`·`nemotron-3.5-lightning:free` 등이 `550b` 지연 때문에 함께 차단되던 결함을 수정했습니다.
+  - `runBatchCollection`의 25회(~30분) 무작정 재시도 루프를 `KEYLESS_EXHAUSTED` 시 최대 2회(일반 쿨다운 최대 4회)로 제한하고, 무키 폴백 모드 자동 수집 시 `effectiveCount`를 1회당 1건·컴팩트 중복 코드 목록(최대 90개)으로 경량화해 36초 타임아웃 내 JSON 생성 성공률을 높였습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **대량 수집 최종 결과/중지 사유 상시 표시 · AI 탐색기 배지 갱신 & 전 모듈 `v3.123.20` 동기화 (`src/App.tsx`, `FreeAiExplorerAndKeyPanel.tsx`, `package.json`, `README.md`, `docs/*`)**:
+  - 대량 수집 종료 후에도 신규·업데이트 건수와 종료 사유(`batchStatus`)가 화면에서 사라지지 않도록 UI를 개선하고, 무가입·무키 AI 카드 부제를 `Kilo · LLM7 · OVH · Pollinations`로 현행화했습니다.
+  - 클라이언트·서버·AI 라우터·링크 검증 엔진·모델 레지스트리 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-16 KST`)를 `v3.123.20`으로 일괄 동기화했습니다.
 
 ---
 

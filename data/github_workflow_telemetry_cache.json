@@ -3,21 +3,21 @@
     "payload": {
       "success": true,
       "run": {
-        "id": 49306991418,
+        "id": 49730855547,
         "name": "Windows Fix Autonomous Collector & GitOps Sync",
         "display_title": "Windows Fix Autonomous Collector & GitOps Sync",
-        "run_number": 142,
+        "run_number": 144,
         "event": "schedule",
         "status": "completed",
         "conclusion": "success",
         "workflow_id": 391474348,
         "path": ".github/workflows/windows-fix-collector.yml",
         "head_branch": "main",
-        "head_sha": "d7ad853f667c9c014e93ac5bcf487cc6949777b2",
-        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49306991418",
-        "created_at": "2026-12-14T14:17:27Z",
-        "updated_at": "2026-12-14T14:25:30Z",
-        "run_started_at": "2026-12-14T14:17:27Z",
+        "head_sha": "9b58df3d7c1843272ba73e04d07181add12db50f",
+        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49730855547",
+        "created_at": "2026-12-16T05:59:01Z",
+        "updated_at": "2026-12-16T06:04:22Z",
+        "run_started_at": "2026-12-16T05:59:01Z",
         "actor": {
           "login": "ahbiyout-all",
           "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
@@ -28,30 +28,30 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1797328976351
+    "cachedAt": 1797410876243
   },
   "wf-status:ahbiyout-all/windows-fix-wizard:deploy-pages.yml:auth": {
     "payload": {
       "success": true,
       "run": {
-        "id": 49506906972,
+        "id": 49731617237,
         "name": "Deploy Windows Fix Wizard to GitHub Pages",
-        "display_title": "chore(release): bump version to v3.123.19",
-        "run_number": 358,
-        "event": "push",
+        "display_title": "Deploy Windows Fix Wizard to GitHub Pages",
+        "run_number": 364,
+        "event": "workflow_dispatch",
         "status": "completed",
         "conclusion": "success",
         "workflow_id": 391474343,
         "path": ".github/workflows/deploy-pages.yml",
         "head_branch": "main",
-        "head_sha": "4da27046cbbb2501f9deb5e525cb670c92a857b0",
-        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49506906972",
-        "created_at": "2026-12-15T09:22:11Z",
-        "updated_at": "2026-12-15T09:23:15Z",
-        "run_started_at": "2026-12-15T09:22:11Z",
+        "head_sha": "aa70f5678dfcd8b0ef25e7bf4f5fba17ad470340",
+        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49731617237",
+        "created_at": "2026-12-16T06:04:17Z",
+        "updated_at": "2026-12-16T06:05:06Z",
+        "run_started_at": "2026-12-16T06:04:17Z",
         "actor": {
-          "login": "ahbiyout-all",
-          "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
+          "login": "github-actions[bot]",
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
         }
       },
       "rateLimited": false,
@@ -59,112 +59,112 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1797328977005
+    "cachedAt": 1797410876841
   },
   "wf-runs:ahbiyout-all/windows-fix-wizard:all:5:auth": {
     "payload": {
       "success": true,
       "runs": [
         {
-          "id": 49506906972,
-          "name": "Deploy Windows Fix Wizard to GitHub Pages",
-          "display_title": "chore(release): bump version to v3.123.19",
-          "run_number": 358,
-          "event": "push",
-          "status": "completed",
-          "conclusion": "success",
-          "workflow_id": 391474343,
-          "path": ".github/workflows/deploy-pages.yml",
-          "head_branch": "main",
-          "head_sha": "4da27046cbbb2501f9deb5e525cb670c92a857b0",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49506906972",
-          "created_at": "2026-12-15T09:22:11Z",
-          "updated_at": "2026-12-15T09:23:15Z",
-          "run_started_at": "2026-12-15T09:22:11Z",
-          "actor": {
-            "login": "ahbiyout-all",
-            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
-          }
-        },
-        {
-          "id": 49499702927,
-          "name": "Deploy Windows Fix Wizard to GitHub Pages",
-          "display_title": "chore(release): bump version to v3.123.18",
-          "run_number": 357,
-          "event": "push",
-          "status": "completed",
-          "conclusion": "success",
-          "workflow_id": 391474343,
-          "path": ".github/workflows/deploy-pages.yml",
-          "head_branch": "main",
-          "head_sha": "328a7c1ec6a2ce4e8e27bc1a9841a5cd8a6d1917",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49499702927",
-          "created_at": "2026-12-15T08:40:34Z",
-          "updated_at": "2026-12-15T08:41:30Z",
-          "run_started_at": "2026-12-15T08:40:34Z",
-          "actor": {
-            "login": "ahbiyout-all",
-            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
-          }
-        },
-        {
-          "id": 49308629769,
+          "id": 49731617237,
           "name": "Deploy Windows Fix Wizard to GitHub Pages",
           "display_title": "Deploy Windows Fix Wizard to GitHub Pages",
-          "run_number": 356,
+          "run_number": 364,
           "event": "workflow_dispatch",
           "status": "completed",
           "conclusion": "success",
           "workflow_id": 391474343,
           "path": ".github/workflows/deploy-pages.yml",
           "head_branch": "main",
-          "head_sha": "ac3bd24338577180902453dfa9b056696832af49",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49308629769",
-          "created_at": "2026-12-14T14:25:28Z",
-          "updated_at": "2026-12-14T14:26:12Z",
-          "run_started_at": "2026-12-14T14:25:28Z",
+          "head_sha": "aa70f5678dfcd8b0ef25e7bf4f5fba17ad470340",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49731617237",
+          "created_at": "2026-12-16T06:04:17Z",
+          "updated_at": "2026-12-16T06:05:06Z",
+          "run_started_at": "2026-12-16T06:04:17Z",
           "actor": {
             "login": "github-actions[bot]",
             "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
           }
         },
         {
-          "id": 49306991418,
+          "id": 49730855547,
           "name": "Windows Fix Autonomous Collector & GitOps Sync",
           "display_title": "Windows Fix Autonomous Collector & GitOps Sync",
-          "run_number": 142,
+          "run_number": 144,
           "event": "schedule",
           "status": "completed",
           "conclusion": "success",
           "workflow_id": 391474348,
           "path": ".github/workflows/windows-fix-collector.yml",
           "head_branch": "main",
-          "head_sha": "d7ad853f667c9c014e93ac5bcf487cc6949777b2",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49306991418",
-          "created_at": "2026-12-14T14:17:27Z",
-          "updated_at": "2026-12-14T14:25:30Z",
-          "run_started_at": "2026-12-14T14:17:27Z",
+          "head_sha": "9b58df3d7c1843272ba73e04d07181add12db50f",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49730855547",
+          "created_at": "2026-12-16T05:59:01Z",
+          "updated_at": "2026-12-16T06:04:22Z",
+          "run_started_at": "2026-12-16T05:59:01Z",
           "actor": {
             "login": "ahbiyout-all",
             "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
           }
         },
         {
-          "id": 49263111592,
+          "id": 49536667680,
           "name": "Deploy Windows Fix Wizard to GitHub Pages",
-          "display_title": "📊 [GitOps] Sync github-feed.json metadata (244 issues)",
-          "run_number": 355,
+          "display_title": "Deploy Windows Fix Wizard to GitHub Pages",
+          "run_number": 363,
+          "event": "workflow_dispatch",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_id": 391474343,
+          "path": ".github/workflows/deploy-pages.yml",
+          "head_branch": "main",
+          "head_sha": "9b58df3d7c1843272ba73e04d07181add12db50f",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49536667680",
+          "created_at": "2026-12-15T12:09:37Z",
+          "updated_at": "2026-12-15T12:10:28Z",
+          "run_started_at": "2026-12-15T12:09:37Z",
+          "actor": {
+            "login": "github-actions[bot]",
+            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
+          }
+        },
+        {
+          "id": 49535394850,
+          "name": "Windows Fix Autonomous Collector & GitOps Sync",
+          "display_title": "Windows Fix Autonomous Collector & GitOps Sync",
+          "run_number": 143,
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_id": 391474348,
+          "path": ".github/workflows/windows-fix-collector.yml",
+          "head_branch": "main",
+          "head_sha": "2e3b9604fe768c3c9569169f9c3cc9f9fdd79940",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49535394850",
+          "created_at": "2026-12-15T12:02:22Z",
+          "updated_at": "2026-12-15T12:09:41Z",
+          "run_started_at": "2026-12-15T12:02:22Z",
+          "actor": {
+            "login": "ahbiyout-all",
+            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
+          }
+        },
+        {
+          "id": 49520422542,
+          "name": "Deploy Windows Fix Wizard to GitHub Pages",
+          "display_title": "🔄 [GitOps] Sync src/data/knownIssues.ts bundle seed (246 issues)",
+          "run_number": 362,
           "event": "push",
           "status": "completed",
           "conclusion": "cancelled",
           "workflow_id": 391474343,
           "path": ".github/workflows/deploy-pages.yml",
           "head_branch": "main",
-          "head_sha": "d7ad853f667c9c014e93ac5bcf487cc6949777b2",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49263111592",
-          "created_at": "2026-12-14T10:16:09Z",
-          "updated_at": "2026-12-14T10:16:10Z",
-          "run_started_at": "2026-12-14T10:16:09Z",
+          "head_sha": "2e3b9604fe768c3c9569169f9c3cc9f9fdd79940",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/49520422542",
+          "created_at": "2026-12-15T10:37:01Z",
+          "updated_at": "2026-12-15T10:37:03Z",
+          "run_started_at": "2026-12-15T10:37:01Z",
           "actor": {
             "login": "ahbiyout-all",
             "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
@@ -176,6 +176,6 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1797328977681
+    "cachedAt": 1797410877459
   }
 }

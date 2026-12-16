@@ -201,7 +201,7 @@ export const FreeAiExplorerTab: React.FC<FreeAiExplorerTabProps> = ({
           <div className="mt-1 font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
             {counts.keyless}종
           </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">Pollinations · OVH · Duck.ai</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Kilo · LLM7 · OVH · Pollinations</div>
         </div>
 
         <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">

@@ -902,7 +902,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.19',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.20',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)

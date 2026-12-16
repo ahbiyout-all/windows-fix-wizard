@@ -679,7 +679,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.19";
+const APP_VERSION = "3.123.20";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -8939,6 +8939,11 @@ export default function App() {
 
       if (result.error) {
         if (result.isQuotaOrStandby) {
+          const isPermanentKeylessExhaustion =
+            result.error.includes('KEYLESS_EXHAUSTED') ||
+            result.error.includes('미등록') ||
+            result.error.includes('유효하지');
+          const maxCooldownRetries = isPermanentKeylessExhaustion ? 2 : 4;
           const isTemporaryCooldown =
             typeof result.rateLimitWaitSec === 'number' &&
             result.rateLimitWaitSec > 0 &&
@@ -8947,24 +8952,28 @@ export default function App() {
             !result.error.includes('접근이 거부') &&
             !result.error.includes('Access Denied');
 
-          if (isTemporaryCooldown && batchCooldownWaitsRef.current < 25) {
+          if (isTemporaryCooldown && batchCooldownWaitsRef.current < maxCooldownRetries) {
             batchCooldownWaitsRef.current += 1;
             const waitSec = Math.max(
-              activeIntervalSec,
-              Math.min(180, (result.rateLimitWaitSec || 45) + 12)
+              isPermanentKeylessExhaustion ? 20 : activeIntervalSec,
+              Math.min(180, (result.rateLimitWaitSec || 30) + 10)
             );
             if (Date.now() + waitSec * 1000 >= batchEndTimeRef.current) {
               setBatchStatus(language === 'en' ? "Time limit reached." : "수집 시간 만료.");
               handleStopBatchCollection();
               return;
             }
-            setBatchStatus(language === 'en' ? `Rate cooldown (${batchCooldownWaitsRef.current}): retrying in ${waitSec}s...` : `API 쿨다운 대기 ${batchCooldownWaitsRef.current}회 (${waitSec}초 후 재시도)...`);
+            setBatchStatus(language === 'en' ? `Rate cooldown (${batchCooldownWaitsRef.current}/${maxCooldownRetries}): retrying in ${waitSec}s...` : `API 쿨다운 대기 ${batchCooldownWaitsRef.current}/${maxCooldownRetries}회 (${waitSec}초 후 재시도)...`);
             batchTimerRef.current = window.setTimeout(runBatchCollection, waitSec * 1000);
             return;
           }
 
           console.info("Batch iteration standby/cooldown:", result.error);
-          setBatchStatus(language === 'en' ? "AI Standby (serving local DB)" : "AI 대기 상태 (로컬 DB 유지)");
+          setBatchStatus(
+            language === 'en'
+              ? `Stopped: ${result.error} (New: ${batchCollectionCountRef.current}, Updated: ${batchCollectionUpdatedCountRef.current})`
+              : `대기 종료: ${result.error} (신규 ${batchCollectionCountRef.current}건 · 업데이트 ${batchCollectionUpdatedCountRef.current}건)`
+          );
           handleStopBatchCollection();
           return;
         }
@@ -9075,26 +9084,37 @@ export default function App() {
       const randomFocus = focusAreas[Math.floor(Math.random() * focusAreas.length)];
 
       const safeRequestedCount = Math.max(1, Math.min(20, Math.round(Number(count) || 3)));
-      const effectiveCount = (apiKeyStatus && apiKeyStatus.status !== 'active')
-        ? Math.min(safeRequestedCount, 2)
+      const isKeylessFallbackMode = !apiKeyStatus || apiKeyStatus.status !== 'active';
+      const effectiveCount = isKeylessFallbackMode
+        ? Math.min(safeRequestedCount, isAuto ? 1 : 2)
         : safeRequestedCount;
 
       const currentPool = mergeIssuesDeduplicated(
         stagedIssuesRef.current,
         mergeIssuesDeduplicated(fullIssuesPoolRef.current, dbIssuesRef.current).merged
       ).merged;
-      const existingCodes = Array.from(
+      const uniqueCodes = Array.from(
         new Set(currentPool.map(i => String(i.code || '').trim()).filter(Boolean))
-      ).join(', ');
+      );
+      const compactCodesList = uniqueCodes.length > 90
+        ? [
+            ...uniqueCodes.slice(0, 60),
+            ...uniqueCodes.slice(60).sort(() => 0.5 - Math.random()).slice(0, 30)
+          ]
+        : uniqueCodes;
+      const existingCodes = compactCodesList.join(', ');
+      const existingCodesNote = uniqueCodes.length > 90
+        ? ` (showing ${compactCodesList.length} of ${uniqueCodes.length} existing codes; server deduplicates full DB)`
+        : '';
       const avoidList = currentPool
-        .slice(0, 20)
+        .slice(0, isKeylessFallbackMode ? 10 : 20)
         .map(i => i.code ? `${i.code} ${i.title_en || i.title}` : (i.title_en || i.title))
         .join(', ');
 
       const prompt = `Search the web for details on ${effectiveCount} DIFFERENT troubleshooting guides for Windows error codes or issues.
         CRITICAL: Focus on category "${randomCategory}" and area "${randomFocus}". 
         
-        DO NOT generate any error code already present in this list:
+        DO NOT generate any error code already present in this list${existingCodesNote}:
         [${existingCodes}]
         AND DO NOT duplicate these recent issues:
         [${avoidList}]
@@ -9242,6 +9262,7 @@ export default function App() {
           const isImmediateCooldown =
             msg.includes('FREE_LIMIT') ||
             msg.includes('간격 제한') ||
+            msg.includes('KEYLESS_EXHAUSTED') ||
             msg.includes('unavailable or throttled') ||
             msg.includes('대기 상태') ||
             msg.includes('standby mode') ||
@@ -9357,6 +9378,7 @@ export default function App() {
       const isStandbyOrQuota = errMessageStr.includes('Settings') || 
                                errMessageStr.includes('대기') || 
                                errMessageStr.includes('유효하지') ||
+                               errMessageStr.includes('KEYLESS_EXHAUSTED') ||
                                errMessageStr.includes('429') ||
                                errMessageStr.includes('Quota') ||
                                errMessageStr.includes('RESOURCE_EXHAUSTED') ||
@@ -9374,12 +9396,19 @@ export default function App() {
       }
 
       const waitMatch = errMessageStr.match(/(\d+)\s*(?:초|sec)/i);
+      const isExhaustedKeyless = errMessageStr.includes('KEYLESS_EXHAUSTED');
       const rateLimitWaitSec = waitMatch ? Math.max(10, Math.min(180, Number(waitMatch[1]))) : (
-        errMessageStr.includes('FREE_LIMIT') || errMessageStr.includes('간격 제한') || errMessageStr.includes('unavailable or throttled') ? 45 : undefined
+        errMessageStr.includes('FREE_LIMIT') || errMessageStr.includes('간격 제한') || errMessageStr.includes('unavailable or throttled')
+          ? 35
+          : (isExhaustedKeyless ? 25 : undefined)
       );
 
       let errorMsg = errMessageStr;
-      if (errMessageStr.includes('FREE_LIMIT') || errMessageStr.includes('간격 제한')) {
+      if (isExhaustedKeyless) {
+        errorMsg = language === 'en'
+          ? "KEYLESS_EXHAUSTED: No active Gemini API key and free keyless AI providers temporarily failed to respond."
+          : "KEYLESS_EXHAUSTED: 유효한 Gemini 키가 미등록 상태이며 무료 키리스 AI 풀도 일시 응답하지 않아 대기 종료합니다.";
+      } else if (errMessageStr.includes('FREE_LIMIT') || errMessageStr.includes('간격 제한')) {
         errorMsg = errMessageStr;
       } else if (errMessageStr.includes('429') || errMessageStr.includes('Quota') || errMessageStr.includes('RESOURCE_EXHAUSTED')) {
         errorMsg = language === 'en' ? "Gemini API Quota Exceeded. Please try again tomorrow or upgrade your plan." : "Gemini API 하루 사용량을 초과했습니다. 내일 다시 시도해주세요.";
@@ -9387,8 +9416,8 @@ export default function App() {
         errorMsg = language === 'en' ? "Gemini API Access Denied. Search grounding requires API Key billing." : "Gemini API 접근이 거부되었습니다. 결제가 필요한 기능일 수 있습니다.";
       } else if (isStandbyOrQuota) {
         errorMsg = language === 'en'
-          ? "AI collection is temporarily in cooldown/standby. Please wait ~45 seconds and retry."
-          : "Google API 키가 쿨다운 대기 중이며 무료 AI 폴백도 일시 혼잡 상태입니다. 약 45초 후 다시 시도해 주세요.";
+          ? "AI collection is temporarily in cooldown/standby. Please wait ~35 seconds and retry."
+          : "Google API 키가 쿨다운 대기 중이며 무료 AI 폴백도 일시 혼잡 상태입니다. 약 35초 후 다시 시도해 주세요.";
       }
       
       if (!isAuto) {
@@ -20039,16 +20068,18 @@ export default function App() {
                         : '화면 열람 중 즉시 반복 수집하는 수동 집중 모드입니다. (무인 정기 수집은 상단 깃허브 자동수집 사용)'}
                     </p>
                   </div>
-                  {isBatchCollecting && (
+                  {(isBatchCollecting || batchStatus || batchCollectionCount > 0 || batchCollectionUpdatedCount > 0) && (
                     <div className="flex flex-col items-end gap-1">
-                      <div className="flex items-center gap-2 px-4 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-bold animate-pulse border border-blue-200 dark:border-blue-800">
-                        <RefreshCw className="w-3 h-3 animate-spin" />
-                        {language === 'en' 
-                          ? (useStaging ? 'Collecting (Local)...' : 'Collecting (Sync)...') 
-                          : (useStaging ? '로컬 수집 중...' : '서버 동기화 중...')}
-                      </div>
+                      {isBatchCollecting && (
+                        <div className="flex items-center gap-2 px-4 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-bold animate-pulse border border-blue-200 dark:border-blue-800">
+                          <RefreshCw className="w-3 h-3 animate-spin" />
+                          {language === 'en' 
+                            ? (useStaging ? 'Collecting (Local)...' : 'Collecting (Sync)...') 
+                            : (useStaging ? '로컬 수집 중...' : '서버 동기화 중...')}
+                        </div>
+                      )}
                       <div className="flex flex-col items-end">
-                        <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                        <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
                           {useStaging ? (
                             language === 'en' ? `Staged: ${batchCollectionCount}` : `로컬 저장됨: ${batchCollectionCount}`
                           ) : (
@@ -20056,7 +20087,7 @@ export default function App() {
                           )}
                         </div>
                         {batchStatus && (
-                          <div className="text-[9px] font-bold text-blue-500 dark:text-blue-400 animate-pulse">
+                          <div className={`text-[10px] font-bold ${isBatchCollecting ? 'text-blue-500 dark:text-blue-400 animate-pulse' : 'text-amber-600 dark:text-amber-400'}`}>
                             {batchStatus}
                           </div>
                         )}

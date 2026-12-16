@@ -1,6 +1,6 @@
 # 🛠️ Windows Fix Wizard (윈도우 문제 해결 마법사)
 
-[![Version](https://img.shields.io/badge/version-v3.123.19-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
+[![Version](https://img.shields.io/badge/version-v3.123.20-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](LICENSE)
 [![GitHub Pages Deploy](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml)
 [![GitOps Collector](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml)
@@ -22,7 +22,7 @@
 
 ### 1. 🎯 증상 선택형 4단계 진단 마법사 & 13종 AI 자동 발굴·교체 라우터 (`keyless-auto`)
 - 모든 방문자는 별도 회원가입 없이 가이드북·AI 오류 진단·PS 샌드박스·스크립트 검증기·나의 실험실(로컬 보관함)을 즉시 이용할 수 있으며, 오류 코드를 몰라도 **문제 영역 → 세부 증상·발생 시점 → PC 환경·자동 롤백 옵션 → 내장 DB 랭킹 처방 / AI 복합 진단**의 4단계 퍼널을 따라 맞춤형 해결책을 제시합니다.
-- `lib/ai-resilience-router.ts`가 6시간마다(`15 */6 * * *`) 공개 카탈로그·웹 검색으로 신규 무키 엔드포인트를 보안·한국어 JSON 검증 후 자동 활성화(단일 실행 뮤텍스 및 최신 로테이션·벤치마크 병합 보호)하며, 13종 AI 프로바이더(Pollinations · OVHcloud · Duck.ai · 자동발굴/커스텀 HTTPS 무키 게이트웨이 + Groq · Mistral · NVIDIA NIM · Cohere · OpenRouter `:free` · Cloudflare · Hugging Face · Cerebras · DeepInfra + Gemini 멀티키)를 순환·장애 격리(`429` 공용 쿨다운 포함) 및 우선순위 자동 교체합니다.
+- `lib/ai-resilience-router.ts`가 6시간마다(`15 */6 * * *`) 공개 카탈로그·웹 검색으로 신규 무키 엔드포인트를 보안·한국어 JSON 검증 후 자동 활성화(시드 우선 병합, 모델별 서킷 브레이커, 시간 제한 쿨다운 `cooldownUntil`, 단일 실행 뮤텍스 및 온디맨드 자동 복구 패스)하며, 13종 AI 프로바이더(Kilo Code · LLM7 · Pollinations · OVHcloud · Duck.ai · 자동발굴/커스텀 HTTPS 무키 게이트웨이 + Groq · Mistral · NVIDIA NIM · Cohere · OpenRouter `:free` · Cloudflare · Hugging Face · Cerebras · DeepInfra + Gemini 멀티키)를 순환·장애 격리 및 우선순위 자동 교체합니다.
 
 ### 2. 🛡️ 복구 스크립트 사전 안전 검증(Pre-Flight AST+린트) & 자동 롤백 포인트 래퍼
 - 스크립트 복사 또는 WebAssembly 샌드박스 모의 실행 전 **AST 보안 분석(`psVerifier`) + 17종 품질 린트(`psLinter`)** 사전 게이트를 실행합니다.
