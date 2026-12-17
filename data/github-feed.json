@@ -1,29 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-17T10:39:31.962Z",
+  "lastCollectedAt": "2026-12-17T13:15:13.060Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "보안/백신",
+  "targetCategory": "오디오/사운드",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 274,
-  "source": "watchdog-catchup",
+  "totalIssuesCount": 277,
   "newIssues": [
     {
-      "id": "ai-cron-1797503961814-0",
-      "code": "0x0000001E",
-      "title": "Windows 10/11 KMODE_EXCEPTION_NOT_HANDLED(0x1E): 드라이버가 잘못된 커널 메모리를 참조할 때",
-      "category": "하드웨어/드라이버"
+      "id": "gh-0x88890006-mxrl3vd3-1",
+      "code": "0x88890006",
+      "title": "Windows 10/11 오디오 끝점 초기화 실패: AUDCLNT_E_NOT_INITIALIZED (0x88890006) — 오디오 엔진과 엔드포인트 간 초기화 불일치 진단 및 복구",
+      "category": "오디오/사운드"
     },
     {
-      "id": "ai-cron-1797503961815-1",
-      "code": "0x0000007F",
-      "title": "Windows 10/11 UNEXPECTED_KERNEL_MODE_TRAP(0x7F): CPU/드라이버 예외 처리 실패",
-      "category": "하드웨어/드라이버"
+      "id": "gh-0x88890007-mxrl3vkw-2",
+      "code": "0x88890007",
+      "title": "Windows 10/11 오디오 끝점 사용 불가: AUDCLNT_E_DEVICE_INVALIDATED (0x88890007) — 장치 재열거/출력 경로 변경 후 오디오 스트림 복구",
+      "category": "오디오/사운드"
     },
     {
-      "id": "ai-cron-1797503971931-0",
-      "code": "0x800706B7",
-      "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x800706B7: 보안 인텔리전스 다운로드/설치 차단",
-      "category": "보안/백신"
+      "id": "gh-0x88890005-mxrl3xvi-3",
+      "code": "0x88890005",
+      "title": "Windows 10/11 오디오 끝점 접근 거부/초기화 권한 문제: AUDCLNT_E_ACCESSDENIED (0x88890005) — 앱 권한·세션·독점 모드 충돌 진단 및 복구",
+      "category": "오디오/사운드"
     }
-  ],
-  "updatedAt": "2026-12-17T11:39:40.845Z"
+  ]
 }
