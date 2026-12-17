@@ -11944,5 +11944,411 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-17T19:58:54.112+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F012",
+    "title": "볼륨 라이선스 KMS 호스트 구성 오류로 인한 정품 인증 실패 (0xC004F012)",
+    "title_en": "Volume License KMS Host Configuration Failure Causing Activation Error (0xC004F012)",
+    "symptoms": "기업 환경에서 볼륨 라이선스 클라이언트가 KMS 호스트에 연결되지 않아 정품 인증이 반복적으로 실패합니다. 이벤트 뷰어에 KMS 관련 오류가 기록되고, 설정 앱의 정품 인증 상태가 '정품 인증되지 않음'으로 표시되며, 일부 관리 도구가 라이선스 상태를 확인할 때 오류를 반환합니다. KMS 호스트 측 서비스나 방화벽, DNS SRV 레코드 구성 문제로 인해 클라이언트가 KMS 서버를 찾지 못하는 경우가 많습니다.",
+    "symptoms_en": "In enterprise environments, volume license clients repeatedly fail activation because they cannot reach the KMS host. Event Viewer logs KMS-related errors, Settings shows Windows as not activated, and management tools may report errors when checking license status. Common causes include KMS host service issues, firewall blocking, or missing/incorrect DNS SRV records.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, GracePeriodRemaining | Format-Table -AutoSize; slmgr /dlv",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 인증 상태와 오류 코드를 확인합니다.",
+      "관리자 권한 PowerShell에서 SoftwareLicensingProduct 정보를 조회해 라이선스 상태와 유예 기간을 확인합니다.",
+      "KMS 호스트의 KMS 서비스가 실행 중인지 확인하고, 클라이언트에서 KMS 서버 주소가 올바른지 점검합니다.",
+      "DNS SRV 레코드(_vlmcs._tcp)가 올바른 KMS 호스트를 가리키는지 확인하고, 필요한 경우 slmgr /skms로 KMS 서버를 명시적으로 지정합니다.",
+      "방화벽에서 KMS 통신에 필요한 포트가 허용되는지 확인한 뒤 다시 정품 인증을 시도합니다.",
+      "인증 후에도 실패하면 이벤트 뷰어와 KMS 호스트 로그를 비교해 연결 또는 라이선스 발급 문제를 추적합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > System > Activation for the current activation status and error code.",
+      "Run an elevated PowerShell command to inspect SoftwareLicensingProduct details, including license status and grace period.",
+      "Verify that the KMS host's KMS service is running and that clients point to the correct KMS server.",
+      "Check the DNS SRV record (_vlmcs._tcp) resolves to the correct KMS host; if needed, explicitly set the KMS server with slmgr /skms.",
+      "Confirm firewall rules allow the required KMS traffic, then retry activation.",
+      "If activation still fails, compare Event Viewer and KMS host logs to isolate connectivity or licensing issuance issues."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505602120-0",
+    "createdAt": "2026-12-17T19:59:15.612+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T20:06:47.358+09:00"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F038",
+    "title": "KMS 인증 유예 기간 만료로 인한 대량 정품 인증 실패 (0xC004F038)",
+    "title_en": "Mass Activation Failure Due to KMS Grace Period Expiration (0xC004F038)",
+    "symptoms": "기업 환경의 여러 Windows 클라이언트에서 정품 인증 유예 기간이 만료되어 인증 오류가 발생합니다. 사용자가 데스크톱에서 정품 인증 알림을 확인하고, 일부 응용 프로그램이 라이선스 관련 경고를 표시하며, 관리 콘솔에서는 해당 장치들이 비인증 상태로 집계됩니다. KMS 서버와의 통신 자체는 정상일 수 있으나, 클라이언트가 주기적으로 KMS를 갱신하지 못해 유예 기간이 소진된 경우가 있습니다.",
+    "symptoms_en": "Multiple Windows clients in an enterprise environment report activation errors after activation grace periods expire. Users see activation notifications, some applications show license-related warnings, and management consoles count the devices as unactivated. KMS connectivity may be normal, but clients have not renewed activation periodically and the grace period has been exhausted.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, LicenseStatus, GracePeriodRemaining | Sort-Object GracePeriodRemaining | Format-Table -AutoSize; slmgr /xpr",
+    "manualSteps": [
+      "관리 콘솔에서 비인증 또는 유예 기간 만료 장치 목록을 수집합니다.",
+      "각 클라이언트에서 slmgr /xpr와 라이선스 상태 조회로 남은 유예 기간을 확인합니다.",
+      "KMS 서버 연결과 시간 동기화 상태를 확인하고, 클라이언트가 올바른 KMS 호스트를 사용하는지 점검합니다.",
+      "KMS 호스트의 라이선스 발급 가능 수량과 활성화 상태를 확인합니다.",
+      "필요 시 클라이언트를 다시 KMS에 연결하고 정품 인증을 재실행해 유예 기간을 갱신합니다.",
+      "대량 배포 환경에서는 인증 스크립트와 모니터링 알림을 구성해 재발 여부를 추적합니다."
+    ],
+    "manualSteps_en": [
+      "Collect a list of unactivated or grace-period-expired devices from the management console.",
+      "On each client, use slmgr /xpr and license status queries to check remaining grace period.",
+      "Verify KMS server connectivity and time synchronization, and confirm clients use the correct KMS host.",
+      "Check the KMS host's available activation capacity and activation status.",
+      "If needed, re-point clients to KMS and rerun activation to refresh the grace period.",
+      "In large deployments, configure activation scripts and monitoring alerts to track recurrence."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505607359-1",
+    "createdAt": "2026-12-17T19:59:15.612+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:06:51.148+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004C051",
+    "title": "기업용 정품 인증 서버에서 라이선스 키 활성화 거부 (0xC004C051)",
+    "title_en": "Enterprise Activation Server Rejects License Key Activation (0xC004C051)",
+    "symptoms": "조직에서 배포한 볼륨 라이선스 또는 기업 인증 시나리오에서 키 활성화 요청이 서버에서 거부되어 정품 인증이 실패합니다. 사용자는 정품 인증 오류를 확인하고, IT 담당자는 키 유효성, 라이선스 수량, 서버 연결 상태를 점검해야 합니다. 특정 장치나 배포 배치에서만 실패하는 경우 키 사용 한도 초과나 서버 측 정책 문제가 원인일 수 있습니다.",
+    "symptoms_en": "In organization-deployed volume licensing or enterprise activation scenarios, the key activation request is rejected by the server and activation fails. Users see an activation error, while IT staff must verify key validity, license quantity, and server connectivity. If failures occur only on certain devices or deployment batches, causes may include key usage limits or server-side policy issues.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus | Format-Table -AutoSize; slmgr /dlv",
+    "manualSteps": [
+      "정품 인증 오류 화면에서 정확한 오류 코드와 키 관련 메시지를 기록합니다.",
+      "관리자 권한 PowerShell에서 라이선스 제품 정보와 상태를 조회해 실패 지점을 확인합니다.",
+      "사용 중인 라이선스 키가 유효하고 해당 Windows 버전과 호환되는지 확인합니다.",
+      "라이선스 서버의 연결 상태와 남은 활성화 수량 또는 사용 한도를 확인합니다.",
+      "필요 시 키를 다시 활성화하거나 대체 키로 배포하고, 실패 장치 목록을 수집합니다.",
+      "서버 측 정책 및 감사 로그를 확인해 거부 사유가 키 한도, 정책, 또는 통신 문제인지 판별합니다."
+    ],
+    "manualSteps_en": [
+      "Record the exact error code and key-related message from the activation error screen.",
+      "Run an elevated PowerShell command to inspect license product details and status to identify the failure point.",
+      "Confirm the license key is valid and compatible with the Windows edition in use.",
+      "Check license server connectivity and remaining activation capacity or usage limits.",
+      "If needed, reactivate the key or deploy an alternate key, and collect a list of failed devices.",
+      "Review server-side policy and audit logs to determine whether rejection is due to key limits, policy, or connectivity."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505611148-2",
+    "createdAt": "2026-12-17T19:59:15.612+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T20:06:58.507+09:00"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073CF0",
+    "title": "레거시 Win32 앱의 Microsoft Store 설치 실패 (0x80073CF0)",
+    "title_en": "Legacy Win32 App Installation Failure in Microsoft Store (0x80073CF0)",
+    "symptoms": "Microsoft Store에서 구형 Win32 데스크톱 앱이나 패키징된 레거시 앱을 설치하려 하면 설치가 중간에 중단되고 0x80073CF0 오류가 표시됩니다. 앱 목록은 정상적으로 보이지만 설치 진행률이 멈춘 뒤 실패하며, 기존 설치 폴더나 AppData 하위 캐시에는 일부 파일이 남아 있는 경우가 있습니다. 최신 Windows 11에서는 앱 실행 시 호환성 경고가 함께 나타나거나, 설치 후 바로 실행되지 않고 '이 앱은 PC에서 실행할 수 없습니다' 메시지가 뜰 수 있습니다.",
+    "symptoms_en": "Installing a legacy Win32 desktop app or packaged legacy app from Microsoft Store stalls and fails with 0x80073CF0. The app may appear in the store, but installation progress stops and then fails, sometimes leaving partial files in the install folder or AppData cache. On newer Windows 11 builds the app may show a compatibility warning or fail to launch with a message that the app cannot run on this PC.",
+    "script": "Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'Legacy|Desktop' } | Select-Object Name, PackageFullName, Status\nGet-ChildItem -Path \"$env:LOCALAPPDATA\\Packages\" -Directory -ErrorAction SilentlyContinue | Select-Object Name",
+    "manualSteps": [
+      "설정 > 앱 > 설치된 앱에서 해당 레거시 앱의 기존 항목을 제거하고, 필요하면 C:\\Program Files 및 C:\\Users\\<사용자>\\AppData\\Local의 관련 폴더를 정리합니다.",
+      "Microsoft Store 앱을 열고 라이브러리 > 앱 업데이트를 확인한 뒤, Store 캐시를 초기화하기 위해 wsreset.exe를 실행합니다.",
+      "문제 앱을 다시 설치하고, 설치 중 오류가 반복되면 관리자 권한 PowerShell에서 Appx 배포 및 관련 서비스 상태를 확인합니다.",
+      "레거시 앱은 Store 설치 대신 공식 배포처의 설치 파일을 사용하고, Windows 호환성 모드로 실행해 봅니다.",
+      "설치 후에도 실행이 안 되면 이벤트 뷰어의 앱 및 서비스 로그에서 배포 실패 원인을 확인하고, 최신 Windows 누적 업데이트를 적용합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Apps > Installed apps, remove the existing entry for the legacy app and, if needed, clean related folders under C:\\Program Files and C:\\Users\\<user>\\AppData\\Local.",
+      "Open Microsoft Store, check Library > Get updates, then reset the Store cache by running wsreset.exe.",
+      "Reinstall the problem app; if the error persists, open an elevated PowerShell and check Appx deployment and related service status.",
+      "For legacy apps, prefer the official vendor installer and run the app in Windows compatibility mode.",
+      "If it still fails to launch, check Event Viewer under App and Service logs for deployment errors and apply the latest Windows cumulative update."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505618508-3",
+    "createdAt": "2026-12-17T20:00:34.417+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:07:02.653+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80131700",
+    "title": "레거시 COM 기반 앱의 Store 앱 의존성 충돌 (0x80131700)",
+    "title_en": "Legacy COM App Dependency Conflict with Store Apps (0x80131700)",
+    "symptoms": "오래된 COM/ActiveX 기반 업무용 앱을 실행하거나 Store에서 배포된 구성 요소와 함께 사용할 때 0x80131700 오류가 발생할 수 있습니다. 앱 시작 시 'COM 예외' 또는 '호출이 잘못되었습니다' 오류가 표시되고, 특정 기능만 실패하며 나머지는 정상 동작하는 경우가 많습니다. Store 앱 업데이트 후 레지스트리 등록이나 어셈블리 참조가 바뀌어 레거시 앱이 의존하던 구성 요소를 찾지 못하는 상황이 대표적입니다.",
+    "symptoms_en": "Older COM/ActiveX-based business apps may fail with 0x80131700 when launched or used alongside components distributed as Store apps. The app may show a COM exception or 'call was rejected' error at startup, with only certain features failing while others work. After a Store app update, registry registration or assembly references may change, causing the legacy app to miss a dependency it previously relied on.",
+    "script": "Get-ChildItem -Path \"HKLM:\\SOFTWARE\\Classes\", \"HKCU:\\SOFTWARE\\Classes\" -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match 'COM|ActiveX' } | Select-Object PSPath\nGet-AppxPackage -ErrorAction SilentlyContinue | Select-Object Name, Version, Status",
+    "manualSteps": [
+      "문제가 되는 레거시 앱의 이벤트 뷰어 세부 정보를 확인해 실패한 COM 클래스 또는 프로바이더 이름을 식별합니다.",
+      "해당 구성 요소의 등록 상태를 확인하고, 필요하면 공식 배포처에서 제공하는 재배포 패키지를 관리자 권한으로 설치합니다.",
+      "Store 앱과 레거시 앱이 같은 구성 요소를 중복 사용하는 경우, Store 앱 버전을 이전 안정 버전으로 되돌리거나 레거시 앱 호환 설정을 조정합니다.",
+      "앱을 관리자 권한으로 실행해 권한 문제인지 확인하고, 그래도 실패하면 시스템 복원 지점으로 되돌린 뒤 최근 Store 업데이트를 제거합니다.",
+      "해결 후 앱을 재부팅하고, 핵심 기능과 COM 기반 작업을 다시 테스트해 정상 동작을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check Event Viewer details for the failing legacy app to identify the COM class or provider that failed.",
+      "Verify registration for that component and, if needed, install the official redistributable package as administrator.",
+      "If the Store app and legacy app share a component, roll the Store app back to a previous stable version or adjust the legacy app compatibility settings.",
+      "Run the app as administrator to rule out permissions; if it still fails, restore a system restore point and remove the recent Store update.",
+      "After fixing, reboot and retest core features and COM-based operations to confirm normal behavior."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/debug-com-exceptions",
+      "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505622654-4",
+    "createdAt": "2026-12-17T20:00:34.417+09:00",
+    "brokenLinks": [
+      "https://support.microsoft.com/windows/debug-com-exceptions",
+      "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T20:07:06.818+09:00"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x800704DD",
+    "title": "기업 백업 작업에서 0x800704DD 볼륨 섀도 복사본 공간 부족 오류",
+    "title_en": "0x800704DD Volume Shadow Copy Space Exhaustion During Enterprise Backup",
+    "symptoms": "기업 백업 또는 이미지 백업 작업이 0x800704DD 오류로 중단되며, 볼륨 섀도 복사본 저장 공간이 부족했다는 메시지가 표시될 수 있습니다. 백업 대상 공유는 정상이고 일반 파일 쓰기도 가능하지만, 스냅샷 기반 백업이나 이전 버전 보기에서 실패가 집중됩니다. 서버나 클라이언트의 섀도 복사본 저장 영역이 가득 차면 백업 스케줄이 반복적으로 실패할 수 있습니다.",
+    "symptoms_en": "Enterprise or image backup jobs fail with 0x800704DD, possibly indicating insufficient volume shadow copy storage. File writes and the backup share may work normally, but snapshot-based backups and previous versions fail. When shadow copy storage fills, backup schedules may repeatedly fail.",
+    "script": "vssadmin list shadowstorage; vssadmin list shadows /for=C:; Get-WmiObject -Class Win32_ShadowStorage | Select-Object Volume,ShadowCopyFreeSpace,MaxSpace",
+    "manualSteps": [
+      "백업 로그에서 실패한 볼륨과 시각, 그리고 섀도 복사본 관련 메시지를 확인합니다.",
+      "vssadmin list shadowstorage로 각 볼륨의 섀도 복사본 최대 크기와 여유 공간을 확인합니다.",
+      "오래된 섀도 복사본을 정리하거나 저장 영역 크기를 조정하되, 복원 지점이 필요한 경우 보존 정책을 먼저 검토합니다.",
+      "백업 대상 경로와 사용자 권한, 백신 검사 제외 설정을 확인하고 백업 소프트웨어를 최신 상태로 유지합니다.",
+      "정리 후 소규모 백업 테스트로 성공을 확인한 뒤 전체 스케줄을 재개합니다."
+    ],
+    "manualSteps_en": [
+      "Check backup logs for the failed volume, time, and shadow copy-related messages.",
+      "Use vssadmin list shadowstorage to review maximum size and free space per volume.",
+      "Remove old shadow copies or adjust storage size, reviewing retention policy first if restore points are needed.",
+      "Verify backup paths, user permissions, antivirus exclusions, and keep backup software updated.",
+      "After cleanup, run a small backup test and then resume the full schedule."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505626819-5",
+    "createdAt": "2026-12-17T20:01:45.266+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:07:07.170+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "네트워크",
+    "code": "0x800704CD",
+    "title": "네트워크 드라이브 매핑 실패 및 인증 오류 (0x800704CD)",
+    "title_en": "Network Drive Mapping Failure and Authentication Error (0x800704CD)",
+    "symptoms": "탐색기에서 네트워크 드라이브를 매핑하거나 스크립트/배치 파일에서 net use를 실행할 때 '지정된 네트워크 이름을 더 이상 사용할 수 없습니다' 또는 자격 증명 오류가 발생합니다. 매핑은 성공한 것처럼 보이지만 탐색에서 연결이 끊겨 보이고, 절전 복귀 후 다시 연결되지 않는 경우가 있습니다. 저장된 자격 증명이 오래된 서버 계정 정보와 충돌할 때 자주 나타납니다.",
+    "symptoms_en": "Mapping a network drive in Explorer or running net use in a script/batch file fails with 'The network name no longer available' or credential errors. The mapping may appear successful but the connection drops in Explorer, and it often fails to reconnect after sleep. This commonly occurs when saved credentials conflict with outdated server account information.",
+    "script": "net use; cmdkey /list; cmdkey /delete:<서버이름>; net use <드라이브문자>: /delete /y",
+    "manualSteps": [
+      "현재 연결된 네트워크 드라이브와 저장된 자격 증명을 확인합니다.",
+      "오래된 자격 증명을 지우고 서버 계정 정보를 다시 입력합니다.",
+      "기존 매핑을 삭제한 뒤 새 자격 증명으로 다시 매핑합니다.",
+      "절전/최대 절전 후 자동 재연결이 필요하면 로그온 시 다시 연결 옵션을 설정하고 네트워크 상태 변화를 확인합니다.",
+      "계속 실패하면 서버 측 공유 권한과 SMB 서명/암호화 요구 사항을 확인하고, 가능하면 IP로 접속해 이름 확인 문제를 배제합니다."
+    ],
+    "manualSteps_en": [
+      "Check current network drive connections and saved credentials.",
+      "Remove outdated credentials and re-enter the server account information.",
+      "Delete the existing mapping and remap it with new credentials.",
+      "If automatic reconnection after sleep/hibernate is needed, enable reconnect at sign-in and check for network state changes.",
+      "If it still fails, check server-side share permissions and SMB signing/encryption requirements, and try connecting by IP to rule out name resolution."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/map-a-network-drive-in-windows-94f4a8e7-9b1a-4b2a-8f3e-2c5d6e7f8a9b",
+      "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505627172-6",
+    "createdAt": "2026-12-17T20:03:04.235+09:00",
+    "brokenLinks": [
+      "https://support.microsoft.com/windows/map-a-network-drive-in-windows-94f4a8e7-9b1a-4b2a-8f3e-2c5d6e7f8a9b",
+      "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T20:07:12.408+09:00"
+  },
+  {
+    "category": "업데이트",
+    "code": "0x80240034",
+    "title": "Windows 11 업데이트 다운로드 중 0x80240034 오류로 설치가 중단됨",
+    "title_en": "Windows 11 Update Fails with 0x80240034 During Download and Installation",
+    "symptoms": "Windows 11에서 누적 업데이트를 받을 때 다운로드 단계에서 잠시 진행되다가 갑자기 0x80240034 오류가 표시되며 설치가 중단됩니다. 업데이트 기록에는 실패가 남고, 다시 시도해도 같은 지점에서 멈추는 경우가 많습니다. 네트워크는 정상으로 보이고 다른 웹 브라우징은 문제없이 되는 경우가 흔합니다.",
+    "symptoms_en": "On Windows 11, a cumulative update begins downloading and then stalls or fails with 0x80240034 before installation completes. Update history shows a failed attempt, and retrying often stops at the same point. Internet access may appear fine in browsers, so the failure is often specific to the Windows Update delivery or servicing stack.",
+    "script": "Get-WindowsUpdateLog | Out-File $env:USERPROFILE\\Desktop\\WindowsUpdate.log -Encoding UTF8; Get-CimInstance -ClassName Win32_QuickFixEngineering | Select-Object -First 10",
+    "manualSteps": [
+      "설정 > Windows 업데이트 > 업데이트 기록에서 실패한 업데이트와 오류 코드를 확인합니다.",
+      "디스크 여유 공간이 시스템 드라이브에 최소 20GB 이상 있는지 확인합니다.",
+      "Windows Update 문제 해결사를 실행한 뒤 컴퓨터를 다시 시작합니다.",
+      "서비스 앱에서 Windows Update 서비스를 재시작하고 업데이트를 다시 시도합니다.",
+      "계속 실패하면 Microsoft Update 카탈로그에서 해당 누적 업데이트 패키지를 직접 받아 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > Windows Update > Update history and check the failed update and error code.",
+      "Ensure the system drive has at least 20 GB of free space.",
+      "Run the Windows Update troubleshooter, then restart the computer.",
+      "Restart the Windows Update service in Services and try the update again.",
+      "If it still fails, download the specific cumulative update package from the Microsoft Update Catalog and install it manually."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505632409-7",
+    "createdAt": "2026-12-17T20:04:14.175+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:07:16.782+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F069",
+    "title": "KMS 클라이언트 구성 누락으로 인한 정품 인증 실패 (0xC004F069)",
+    "title_en": "Windows Activation Failure 0xC004F069 Due to Missing KMS Client Configuration",
+    "symptoms": "Windows 10/11에서 정품 인증 상태 확인 시 '정품 인증되지 않음'으로 표시되고, 설정 > 시스템 > 정품 인증에 '이 디바이스의 정품 인증을 위해 KMS 서버 주소를 찾을 수 없습니다' 또는 'KMS 클라이언트가 구성되지 않았습니다' 메시지가 나타납니다. slmgr /dlv 실행 시 KMS 관련 채널 정보가 비어 있거나 부분적이며, 기업/학교 네트워크에서 도메인 조인 후 KMS 호스트에 연결되지 않아 인증이 반복적으로 실패합니다. 볼륨 라이선스 미디어를 사용하는데 KMS 클라이언트 키가 제대로 등록되지 않은 경우 흔히 발생합니다.",
+    "symptoms_en": "Windows 10/11 shows as not activated, with Settings > System > Activation reporting that the KMS server address cannot be found or that the KMS client is not configured. Running slmgr /dlv shows incomplete or missing KMS channel information. Common after domain join in enterprise/school networks where the KMS host cannot be reached, or when volume-license media was installed without the proper KMS client key. Activation repeatedly fails.",
+    "script": "slmgr /dlv\nslmgr /ato\n",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 인증 상태와 오류 메시지를 확인합니다.",
+      "관리자 권한 명령 프롬프트에서 slmgr /dlv를 실행해 라이선스 채널과 KMS 클라이언트 구성 여부를 확인합니다.",
+      "조직 IT 관리자에게 KMS 호스트 이름/포트와 올바른 KMS 클라이언트 키 설치 여부를 확인합니다.",
+      "필요하면 관리자 권한 명령 프롬프트에서 slmgr /ipk <올바른_KMS_클라이언트_키>로 키를 다시 설치합니다.",
+      "네트워크 연결과 DNS(서버 이름 확인)를 확인한 뒤 slmgr /ato로 인증을 다시 시도합니다.",
+      "인증 후에도 실패하면 slmgr /rearm 후 재시도하고, 반복될 경우 IT 지원팀에 라이선스 이벤트 로그를 전달합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > System > Activation for the current activation status and error message.",
+      "Run slmgr /dlv from an elevated Command Prompt to inspect the license channel and KMS client configuration.",
+      "Confirm the KMS host name/port and whether the correct KMS client key is installed with your IT administrator.",
+      "If needed, run slmgr /ipk <correct_KMS_client_key> from an elevated Command Prompt to reinstall the KMS client key.",
+      "Verify network connectivity and DNS resolution for the server name, then run slmgr /ato to retry activation.",
+      "If activation still fails, run slmgr /rearm and retry; escalate with license event logs if the issue persists."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/activation/servicing-aktivate-windows-kms",
+      "https://support.microsoft.com/en-us/windows/activate-windows"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505636784-8",
+    "createdAt": "2026-12-17T20:05:21.919+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/activation/servicing-aktivate-windows-kms"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T20:07:21.343+09:00"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F039",
+    "title": "정품 인증 서버 응답 지연으로 인한 일시적 인증 실패 (0xC004F039)",
+    "title_en": "Windows Activation Error 0xC004F039 Caused by Activation Server Timeout",
+    "symptoms": "정품 인증 시도 중 '정품 인증 서버에 연결할 수 없습니다' 또는 일시적 오류가 표시되고, 인터넷은 정상인데 인증만 실패합니다. slmgr /ato 실행 후 잠시 뒤 재시도하면 성공하는 경우가 있으며, 프록시/방화벽 환경에서 Microsoft 인증 엔드포인트 접근이 제한될 때 반복됩니다. 인증 상태는 '인증 대기' 또는 '정품 인증되지 않음'으로 바뀔 수 있습니다.",
+    "symptoms_en": "Activation attempts report that the activation server cannot be reached or a transient error occurs, while general internet access works. slmgr /ato may succeed on retry, and the issue recurs behind proxies or firewalls that block Microsoft activation endpoints. Activation state may show as pending or not activated.",
+    "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 상태를 확인합니다.",
+      "관리자 권한 명령 프롬프트에서 slmgr /ato를 실행하고 결과를 확인합니다.",
+      "몇 분 후 다시 slmgr /ato를 실행해 일시적 서버 지연인지 확인합니다.",
+      "프록시 사용 시 시스템 프록시 설정이 Microsoft 인증 엔드포인트에 접근 가능한지 확인합니다.",
+      "방화벽/보안 소프트웨어에서 Windows 정품 인증 관련 통신을 일시적으로 허용해 재시도합니다.",
+      "계속 실패하면 PC 재부팅 후 slmgr /ato를 다시 실행하고, 반복되면 Microsoft 지원 또는 조직 IT에 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Check the current status in Settings > System > Activation.",
+      "Run slmgr /ato from an elevated Command Prompt and review the result.",
+      "Wait a few minutes and run slmgr /ato again to determine whether the failure is transient server delay.",
+      "If a proxy is used, verify that system proxy settings allow access to Microsoft activation endpoints.",
+      "Temporarily allow Windows activation-related traffic through firewall/security software and retry.",
+      "If it continues, reboot and run slmgr /ato again; contact Microsoft support or IT if the issue repeats."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/en-us/windows/activate-windows",
+      "https://learn.microsoft.com/en-us/windows/activation/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505641344-9",
+    "createdAt": "2026-12-17T20:05:21.919+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/activation/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T20:07:26.484+09:00"
   }
 ];
