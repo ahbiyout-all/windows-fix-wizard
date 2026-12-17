@@ -3,7 +3,7 @@
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "보안/백신",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 268,
+  "totalIssuesCount": 274,
   "source": "watchdog-catchup",
   "newIssues": [
     {
@@ -25,5 +25,5 @@
       "category": "보안/백신"
     }
   ],
-  "updatedAt": "2026-12-17T11:07:26.510Z"
+  "updatedAt": "2026-12-17T11:39:40.845Z"
 }
