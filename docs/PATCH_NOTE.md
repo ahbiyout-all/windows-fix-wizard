@@ -1,6 +1,56 @@
-# Patch Note - System Update (v3.123.21)
+# Patch Note - System Update (v3.123.23)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.123.23] - 2026-12-17 (KST)
+
+### 🚀 Major New Features & Integrations
+- **대량 데이터 수집 전 AI 한도 소진 시 안전 저장·동기화 종료 & 동적 복구 시각 기반 자동 재개(Auto-Resume) 스케줄링 (`lib/ai-resilience-router.ts`, `server.ts`, `src/App.tsx`)**:
+  - `computeKeylessRecoveryWindow()` 및 `GET /api/ai/recovery-window` 엔드포인트(`requireAdmin`)를 신설해 Gemini 유효/스로틀(`keyThrottledUntil`, `keyDailyExhaustedUntil`)·무효 키, 유료 키 기반 무료 풀(`Hugging Face` 402 등), 무키 내장 풀(`OVH`·`Pollinations`·`Duck.ai`), 커스텀 게이트웨이 `cooldownUntil` 및 서킷 브레이커 만료 시각을 종합 계산해 **최단 복구 시각(`earliestRecoveryAt`, `waitSeconds`, `scope: 'temporary-cooldown' | 'daily-reset'`)**을 산출합니다.
+  - 일일 할당량(RPD) 소진 시 Pacific 자정(`getNextPacificMidnightResetMs`) / UTC 자정(`getNextUtcMidnightResetMs`) + 5분 안전 여유를, 일시 속도 제한(`429`/`Retry-After`) 시 최단 쿨다운 해제 + 15초 여유를 자동 구분해 불필요한 헛돌기나 과잉 대기를 방지합니다.
+  - 대량 수집 루프(`runBatchCollection`)가 전 AI 한도 소진·연속 오류 상한에 도달하면 `handleQuotaExhaustionAutoStopAndSchedule()`를 통해 로컬 대기열(`stagedIssues`) 및 보류 중인 GitHub 커밋(`pendingGitOpsCommit`)을 `auto-stop` 모드로 안전 플러시·동기화한 뒤 중지하고, 남은 수집 목표 시간(`remainingDurationMs`)·간격·누적 건수·예정 재개 시각을 `localStorage`(`winfix_batch_resume_checkpoint`)에 체크포인트로 보존합니다.
+
+### 🛡️ Security Hardening & Authentication
+- **복구 시각 API 키리스/시크릿 비노출 격리 & 로컬 체크포인트 엄격 범위 검증 (`server.ts`, `src/App.tsx`)**:
+  - `GET /api/ai/recovery-window`를 `requireAdmin` 인증 경계로 보호하고, API 키 원문·토큰·내부 엔드포인트 URL을 일절 노출하지 않은 채 공급자 상태와 남은 복구 초 메타데이터만 반환합니다.
+  - `parseSanitizedBatchCheckpoint()`로 `localStorage` 체크포인트 복원 시 수집 간격(`10~3600s`), 잔여 시간(`1~1440m`), 회당 건수(`1~20`), 누적 건수 및 예약 상한(`pausedAt + 48h`)을 클램핑하고, 연속 무성과 자동 재개 횟수를 최대 `6회`로 제한(`manual_review` 안전 전환)해 무한 루프를 차단합니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **대량 수집 정지 중 백그라운드 동기화 경합 방지 & 탭 복귀(`visibilitychange`) 타이머 보정 (`src/App.tsx`)**:
+  - `handleQuotaExhaustionAutoStopAndSchedule()`가 실행 중이던 `syncStagedLockRef`가 해제될 때까지 안전 대기(최대 `12s`)한 후 잔여 대기열·GitOps 커밋을 멱등 플러시하고, `auto-stop` 트리거 시 블로킹 알림창(`customAlert`) 없이 요약 결과를 반환하도록 `handleSyncStagedIssues` 및 `retryPendingGitOpsCommit`을 확장했습니다.
+  - 브라우저 백그라운드 절전으로 `setTimeout`이 지연되더라도 `visibilitychange` 이벤트와 1초 카운트다운 감시가 재개 예정 시각 경과 여부를 즉시 검증해 정확히 이어받기를 수행합니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **관리자 대량 데이터 수집 예약 카운트다운 카드·활동 로그 연동 & 전 문서 `v3.123.23` 동기화 (`src/App.tsx`, `README.md`, `docs/*`)**:
+  - 관리자 `대량 데이터 수집 모드` 패널에 중지 사유, 자동 저장·동기화 요약, `tabular-nums` 실시간 카운트다운(`HH:MM:SS 남음`), 잔여 목표 시간·재개 시도 회차(`N/6회`) 및 **`지금 즉시 재개`** / **`예약 취소`** 단일 행 제어 버튼을 추가하고 관리자 활동 로그(`batch_auto_pause`, `batch_auto_resume`, `batch_schedule_cancel`)에 기록합니다.
+  - 클라이언트·서버·AI 라우터·링크 검증 엔진·시스템 진단 유틸 및 `README.md`·`/docs/` 11종 문서를 `v3.123.23`으로 일괄 동기화했습니다.
+
+---
+
+## [v3.123.22] - 2026-12-17 (KST)
+
+### 🚀 Major New Features & Integrations
+- **Pollinations 모델 알리아스 동기화 · Kilo 고속 `-free` 모델 확장 & OVH/Kilo 비대화형 모델 정리 (`lib/ai-resilience-router.ts`)**:
+  - `discoverLiveModels()`가 `text.pollinations.ai/models`의 `aliases` 배열(`gpt-oss-20b`, `ovh-reasoning`, `gpt-oss`, `mistral`)을 함께 추출하고 깨진 기본 모델(`openai-fast`, `openai`) 대신 정상 작동 알리아스 우선순위로 정렬하도록 개선했습니다.
+  - `extractFreeChatModelsFromOpenAiCatalog()`가 `:free`뿐 아니라 `-free` 접미사(`upstage/solar-mini-4-5-free`) 및 `$0` 가격 모델을 허용하고, `isNonChatCatalogModel()`에서 TTS·가드(`Guard`)·요약 전용(`summarise`)·강제 도구 호출(`toolcall`)·`lyria` 모델을 자동 제외해 무키 탐색 성공률을 높였습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **무키 보안 차단(`보안차단`) vs 인증 실패(`401/403`) 분리 & 퇴역 익명 LLM7 시드 정리 (`lib/ai-resilience-router.ts`, `server.ts`)**:
+  - 익명 호출 시 `HTTP 401 missing_api_key`를 반환하도록 정책이 변경된 `LLM7 Public API`를 무키 자동 시드(`seedSpecs`)에서 제거하고, 엔드포인트 프로브가 `401/403` 수신 시 불필요한 모델 순회를 즉시 중단하도록 보강했습니다.
+  - `verifyAndAutoActivateKeylessCandidates`에서 SSRF/리다이렉트/HTML 응답 등 실제 보안 차단(`securityRejectedCount`)과 일반 가용성 실패를 분리 집계해 `보안차단 1` 오탐을 해소하고, `saveAiModelRegistry` 수동 승격·서킷 초기화 시 디스크 병합 역덮어쓰기를 방지(`skipCircuitMerge: true`)했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **부팅 스케줄러 경합 · 레지스트리 상태 불일치 & 30분 워치독 332초 행/중복 생성 루프 해결 (`lib/ai-resilience-router.ts`, `server.ts`)**:
+  - 부팅 직후 `collector` 워치독(`75s`)과 `discoverAndRotateModels`(`85s`) 충돌 및 `mergeNewerRegistryStateFromDisk()` 병합 경합으로 `topKeylessKey`가 깨진 `pollinations:openai-fast`로 되돌아가고 `quarantinedCount`가 `0`으로 표기되던 결함을 수정해 `quarantinedCount`를 저장 시점마다 실시간 재산정합니다.
+  - `runAiSyncInternal()`에서 동일 패스 내 `callUnifiedKeylessPool` 이중 호출 제거, AI 요청 타임아웃/쿨다운 대기 상한(`26s` / `12s`) 적용, 연속 2회 빈 응답 시 조기 종료, `generateSyncPrompt` 전체 고유 오류 코드(최대 280개) 전달, 대소문자 무관 피드 코드 매칭, `Duplicate Filter Hold` 사유 분리 및 워치독 `lastAddedCount` 선제 초기화(`0`)를 적용했습니다.
+  - `callSingleCustomKeylessEndpoint()`가 개별 모델 5xx/타임아웃(`custom:<epId>:<model>`)을 게이트웨이 전체 장애(`ep.consecutiveFailures`)로 전파하지 않도록 격리하고, Pollinations `402 FREE_LIMIT`을 순차 2모델 프로브 및 일시 쿨다운으로 처리했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **관리자 UI 무키 엔드포인트 표기 현행화 & 전 문서 `v3.123.22` 동기화 (`src/App.tsx`, `FreeAiExplorerAndKeyPanel.tsx`, `QuickSystemScanUtility.tsx`, `package.json`, `README.md`, `docs/*`)**:
+  - 관리자 `AI 라우터 · 키 관리` 헤더 및 `FreeAiExplorerAndKeyPanel` 부제에서 퇴역 익명 `LLM7` 표기를 `Kilo · OVH · Pollinations` 실동작 엔드포인트 기준으로 현행화했습니다.
+  - 클라이언트·서버·AI 라우터·링크 검증 엔진·시스템 진단 유틸 및 `README.md`·`/docs/` 11종 운영 문서 버전과 릴리즈 일자(`2026-12-17 KST`)를 `v3.123.22`로 일괄 동기화했습니다.
 
 ---
 

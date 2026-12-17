@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.123.21)
+# Patch Note - System Update (v3.123.23)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.21`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.23`.)
+
+---
+
+## [v3.123.23] - 2026-12-17 (KST)
+
+### 🚀 대량 데이터 수집 전 AI 한도 소진 안전 저장·동기화 종료 & 동적 복구 시각 기반 자동 재개(Auto-Resume) 스케줄링 (`v3.123.23`)
+- **서버 AI 최단 복구 시각 산출 API & 일일 RPD / 일시 429 분리 추적 (`lib/ai-resilience-router.ts`, `server.ts`)**: `computeKeylessRecoveryWindow()`와 `GET /api/ai/recovery-window`(`requireAdmin`)를 신설해 Gemini 유효/일일(`keyDailyExhaustedUntil`, PT/UTC 자정 + 5분)/스로틀(`keyThrottledUntil`) 키, 유료 키 기반 무료 풀(`Hugging Face` 402), 무키 내장 풀(`OVH`·`Pollinations`·`Duck.ai`), 커스텀 게이트웨이 `cooldownUntil` 및 서킷 만료 시각을 종합해 `earliestRecoveryAt`과 `scope`(`temporary-cooldown` | `daily-reset`)를 계산합니다.
+- **한도 소진 전 대기열·GitOps 안전 플러시 · `localStorage` 체크포인트 & 관리자 카운트다운/재개 UI (`src/App.tsx`, `docs/*`)**: `runBatchCollection` 한도 소진 시 `handleQuotaExhaustionAutoStopAndSchedule()`가 로컬 대기열(`stagedIssues`) 및 보류 중인 GitHub 커밋(`pendingGitOpsCommit`)을 `auto-stop` 무음 동기화로 안전 저장한 뒤 중지하고, 남은 목표 시간·간격·누적 건수·예약 시각을 `winfix_batch_resume_checkpoint`에 클램핑 저장해 실시간 카운트다운·`visibilitychange` 복원·`지금 즉시 재개` / `예약 취소` 제어(최대 `6회` 연속 재개 상한) 및 관리자 활동 로그 기록을 제공하며 전 코드·12종 문서를 `v3.123.23`으로 동기화했습니다.
+
+---
+
+## [v3.123.22] - 2026-12-17 (KST)
+
+### 🔧 24h 관리자 기록 점검 · AI 레지스트리 경합/서킷 오표기 · 워치독 332초 행 & Pollinations/Kilo 라우터 안정화 (`v3.123.22`)
+- **AI 탐색/레지스트리 동시성 · 무키 폴백 및 보안 오탐 수정 (`lib/ai-resilience-router.ts`)**: `discoverLiveModels()`가 `text.pollinations.ai/models` `aliases`(`gpt-oss-20b`, `ovh-reasoning` 등)를 추출해 깨진 `openai-fast` 대신 정상 모델을 우선 배치하고, 익명 `401 missing_api_key`로 전환된 `LLM7` 시드 제거 및 `securityRejectedCount` 분리(`보안차단 1` 오탐 해소), `saveAiModelRegistry`의 `quarantinedCount` 실시간 재계산·`topKeylessKey` 최신 로테이션 보존·수동 승격/초기화 `skipCircuitMerge` 적용, `-free` 모델(`upstage/solar-mini-4-5-free`) 허용 및 `summarise`/`toolcall`/`lyria` 필터링, 커스텀 게이트웨이 모델별 서킷 격리, Pollinations `402` 일시 쿨다운 분리를 완료했습니다.
+- **30분 워치독 332초 행·중복 생성 해결 & 전 문서 `v3.123.22` 동기화 (`server.ts`, `src/App.tsx`, `FreeAiExplorerAndKeyPanel.tsx`, `docs/*`)**: 부팅 스케줄러 시차 분리(`65s`/`120s`) 및 `isDiscoverAndRotateInFlight` 대기로 레지스트리 경합을 차단하고, `runAiSyncInternal` 이중 키리스 호출 제거·타임아웃 상한(`26s`/`12s`)·빈 패스 2회 조기 중단·전체 고유 오류 코드(최대 280개) 프롬프트 주입·`Duplicate Filter Hold` 사유 분리·워치독 `lastAddedCount: 0` 선제 초기화를 적용했으며, 전 코드·12종 문서를 `v3.123.22`로 동기화했습니다.
 
 ---
 

@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.21)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.123.23)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.21)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.123.23)
 
 ---
 
@@ -53,6 +53,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
+- **대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 · 최단 복구 시각 자동 예약 & 체크포인트 이어받기 (v3.123.23)**: 장시간 대량 수집 중 모든 AI 프로바이더의 일일 한도(RPD)·분당 쿨다운이 소진되면 `handleQuotaExhaustionAutoStopAndSchedule`가 기존 `stagedIssues`와 `pendingGitOpsCommit`을 무경고(`auto-stop`) 방식으로 안전 저장·GitOps 동기화한 뒤 수집을 중지합니다. 동시에 서버 `GET /api/ai/recovery-window`가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 가장 빠른 복구 시각을 보안 마스킹 없이 산출해 `localStorage`(`winfix_batch_resume_checkpoint`)에 체크포인트를 보존하며, `HH:MM:SS` 실시간 카운트다운, `visibilitychange`/타이머 자동 이어받기(최대 6회), `지금 즉시 재개`·`예약 취소` 제어 및 관리자 감사 로그 기록을 제공합니다.
+- **24h 관리자 기록 점검 · AI 레지스트리 경합/서킷 오표기 해소 · 30분 워치독 332초 행/중복 생성 해결 & Pollinations/Kilo 라우터 안정화 (v3.123.22)**: `discoverLiveModels()`가 Pollinations 모델 `aliases`(`gpt-oss-20b`, `ovh-reasoning`, `gpt-oss`, `mistral`)를 추출해 깨진 `openai-fast` 대신 정상 작동 모델을 우선 배치하고, 익명 `401 missing_api_key`로 전환된 `LLM7` 시드 제거 및 `securityRejectedCount` 분리(`보안차단 1` 오탐 해소)·`-free` 고속 모델(`upstage/solar-mini-4-5-free`) 허용·비대화형(`summarise`/`toolcall`/`lyria`) 제외·커스텀 게이트웨이 모델별 서킷 격리·Pollinations `402` 일시 쿨다운 분리를 적용했습니다. 또한 부팅 스케줄러 시차 분리(`65s`/`120s`), `quarantinedCount` 저장 시 실시간 재계산, `runAiSyncInternal` 이중 키리스 호출 제거·280개 고유 오류 코드 프롬프트 확장·빈 패스 2회 조기 중단 및 `Duplicate Filter Hold` 분리를 반영했습니다.
 - **OpenCode Zen (`opencode.ai/zen/v1`) 14번째 AI 프로바이더 연동 · `$0` 무료 모델 6시간 실시간 자동 동기화 (v3.123.21)**: `discoverLiveModels()`에서 OpenCode Zen 공개 모델 목록을 6시간마다 자동 수집해 `$0` chat-completions 모델(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`)을 실시간 반영하고, 관리자 AI 탐색기·키 패널에서 `opencode.ai/auth` 무료 계정 키 등록·`Ping`·한국어 JSON 검증·주력 승격을 지원합니다. 공용 서버 IP의 익명 호출 제한(`HTTP 429 FreeUsageLimitError`)으로부터 무키 풀을 보호하기 위해 `free-account` 키형으로 분리하고 `reasoning_content` 추출 및 퇴역 모델 `400/404` 6시간 서킷 격리를 적용했으며, `flint-v1.1`·`nemotron-3.5-lightning`은 기존 `Kilo Free Gateway` 키리스 풀로 즉시 사용할 수 있습니다.
 - **대량 자동 수집 30분 0건 대기 루프 근본 수정 · 무키 AI 영구 잠금 해제 & 온디맨드 자동 복구 (v3.123.20)**: `Kilo Code` 등 커스텀 무키 게이트웨이의 영구 차단(`consecutiveFailures >= 3`)을 제거해 15분 `cooldownUntil`과 모델별 서킷 브레이커(`openrouter/free`, `nemotron-3.5-lightning:free` 시드 우선 배치 · 최대 6개 모델 순회 · 성공 시 영속 초기화)로 전환하고, `Pollinations` 400/404 오류 시 실시간 벤치마크 점수 즉시 강등(`score: 0`)·`callUnifiedKeylessPool` Pass 3 온디맨드 자동 복구·`executeServerGeminiCall`의 `KEYLESS_EXHAUSTED` vs 일시 429 분리 및 `runBatchCollection` 1회 1건 경량 수집·2~4회 쿨다운 제한·종료 상태 UI 유지를 구현했습니다.
 - **관리자 콘솔 자아성찰 감사 · AI 레지스트리 동시성 보호 · 피드/입력/감사 실측 강화 & 관리자 UI 안정화 (v3.123.19)**: `POST /api/audit/self-reflection`의 고정 점검을 실시간 `issues.json`·`github-feed.json` 무결성 검증으로 전환하고, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존을 도입했으며, `sanitizeFeedMetadata` 피드 거절 스텁 차단(잔류 `"제공 불가"` 스텁 1건 제거, 246건 일치)·로컬 조회 맵 순서 교정·방문자 차단/자동 정리 입력 검증 및 Vault 정제·클라우드 API 키 서버/로컬 병합·5개 관리자 패널 타이머 정리와 할당량/이벤트 로그 재시도 UI를 반영했습니다.
@@ -76,7 +78,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.123.21 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.123.23 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -115,8 +117,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.123.21** (Official Stable Release) |
-| **최신 업데이트 일자** | 2026년 12월 16일 (KST) |
+| **소프트웨어 버전** | **v3.123.23** (Official Stable Release) |
+| **최신 업데이트 일자** | 2026년 12월 17일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
 | **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 14종 무료/무키 AI(OpenCode Zen $0 포함) 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
@@ -143,6 +145,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.123.23 (2026-12-17)**: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — `stagedIssues`·`pendingGitOpsCommit` 무경고(`auto-stop`) 안전 저장/GitOps 동기화 후 자동 중지, `GET /api/ai/recovery-window` 최단 한도 리셋·쿨다운 해제 시각 계산 및 `localStorage` 체크포인트(`winfix_batch_resume_checkpoint`) 영속화, `HH:MM:SS` 실시간 카운트다운·`visibilitychange`/타이머 자동 이어받기(최대 6회)·`지금 즉시 재개`/`예약 취소` 제어 및 관리자 로그 기록 구현
+- **v3.123.22 (2026-12-17)**: 24h 관리자 기록 점검 — Pollinations `aliases`(`gpt-oss-20b` 등) 우선 정렬·익명 `401` LLM7 시드 제거 및 `securityRejectedCount` 분리(`보안차단` 오탐 해소)·`-free` 고속 모델 허용 및 `summarise`/`toolcall`/`lyria` 제외·`quarantinedCount` 실시간 재계산 및 `skipCircuitMerge` 수동 초기화·커스텀 게이트웨이 모델별 서킷 격리·부팅 스케줄러 시차 분리(`65s`/`120s`) 및 워치독 332초 행/중복 생성 방지(`280개` 고유 코드 프롬프트·이중 키리스 호출 제거·`Duplicate Filter Hold` 분리) 완료
 - **v3.123.21 (2026-12-16)**: OpenCode Zen (`opencode.ai/zen/v1`) 14번째 AI 프로바이더 연동 · `$0` 무료 모델 실시간 카탈로그 6시간 자동 동기화(`deepseek-v4.1-flash-free`, `mimo-v2.6-flash-free`, `big-pickle`, `nemotron-3.5-lightning-free`, `flint-v1.1-free`, `hy4-flash-free`, `iceman-free`) · `OPENCODE_API_KEY` 관리자 키 패널/마스킹/Ping/한국어 JSON 검증·수동 승격, `reasoning_content` 응답 추출·퇴역 모델 `400/404` 6시간 서킷 격리 및 공용 IP `429 FreeUsageLimitError` 안내 반영
 - **v3.123.20 (2026-12-16)**: 대량 자동 수집 30분 0건 대기 루프 근본 수정 — `Kilo Code` 영구 차단 제거·15분 `cooldownUntil`·모델별 서킷 브레이커·시드 우선 모델(`openrouter/free`, `nemotron-3.5-lightning:free`) 배치·6개 후보 순회 및 성공 시 영속 초기화, `Pollinations` 400/404 실시간 벤치마크 강등(`score: 0`), `callUnifiedKeylessPool` Pass 3 온디맨드 복구, `executeServerGeminiCall` `KEYLESS_EXHAUSTED` vs 429 분리, `runBatchCollection` 1건 경량 수집·2~4회 쿨다운 상한 및 종료 상태 UI 유지 반영
 - **v3.123.19 (2026-12-15)**: 관리자 콘솔 자아성찰 감사 — `POST /api/audit/self-reflection` 실시간 DB·피드 무결성 검증 전환, `discoverAndRotateModels` 단일 실행 뮤텍스·최신성 게이트 및 `mergeNewerRegistryStateFromDisk` 병합 보존, `sanitizeFeedMetadata` 피드 거절 스텁 차단(`github-feed.json` 잔류 `"제공 불가"` 스텁 제거, `246건` 일치), `localById`/`localByCodeTitle` 순서 교정, 방문자 차단·자동 정리 입력 검증·Vault 정제, 클라우드 API 키 서버/로컬 병합, 5개 관리자 패널 타이머 정리 및 할당량/이벤트 오류 재시도 UI 추가
@@ -215,7 +219,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.123.21
+      🚀 OFFICIAL SYSTEM RELEASE v3.123.23
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -264,10 +268,12 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.123.21 주요 업데이트 사항
+      🚀 최신 v3.123.23 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>⏱️ 대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 &amp; 체크포인트 예약 이어받기 (v3.123.23)</b>: 장시간 대량 수집 중 모든 AI 한도·쿨다운이 소진되면 <code>handleQuotaExhaustionAutoStopAndSchedule</code>이 기존 <code>stagedIssues</code>와 <code>pendingGitOpsCommit</code>을 무경고(<code>auto-stop</code>) 방식으로 안전 저장·GitOps 동기화한 뒤 중지합니다. 서버 <code>GET /api/ai/recovery-window</code>가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 최단 복구 시각을 산출해 <code>localStorage</code>(<code>winfix_batch_resume_checkpoint</code>)에 체크포인트를 보존하고, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어·관리자 로그 기록을 제공합니다.</li>
+        <li><b>🧭 24h 관리자 기록 점검 · AI 레지스트리 경합/서킷 오표기 해소 &amp; 30분 워치독 안정화 (v3.123.22)</b>: <code>discoverLiveModels()</code>가 Pollinations <code>aliases</code>(<code>gpt-oss-20b</code>, <code>ovh-reasoning</code> 등)를 추출해 깨진 <code>openai-fast</code> 대신 정상 모델을 우선 배치하고, 익명 <code>401</code> LLM7 시드 제거·<code>securityRejectedCount</code> 분리(<code>보안차단</code> 오탐 해소)·<code>-free</code> 고속 모델 허용·<code>summarise</code>/<code>toolcall</code>/<code>lyria</code> 제외·커스텀 게이트웨이 모델별 서킷 격리 및 <code>quarantinedCount</code> 실시간 재산정을 적용했습니다. 또한 부팅 스케줄러 시차 분리(<code>65s</code>/<code>120s</code>) 및 <code>runAiSyncInternal</code> 이중 키리스 호출 제거·<code>280개</code> 고유 코드 프롬프트 확장·빈 패스 2회 조기 중단·<code>Duplicate Filter Hold</code> 분리를 반영했습니다.</li>
         <li><b>🔌 OpenCode Zen (<code>opencode.ai/zen/v1</code>) 14번째 AI 프로바이더 연동 &amp; <code>$0</code> 무료 모델 6시간 실시간 자동 동기화 (v3.123.21)</b>: <code>discoverLiveModels()</code>에 OpenCode Zen 무키 카탈로그 동기화를 추가해 <code>deepseek-v4.1-flash-free</code>·<code>mimo-v2.6-flash-free</code>·<code>big-pickle</code>·<code>nemotron-3.5-lightning-free</code>·<code>flint-v1.1-free</code>·<code>hy4-flash-free</code>·<code>iceman-free</code>를 자동 수집하고, 관리자 AI 탐색기/키 패널에서 <code>opencode.ai/auth</code> 무료 계정 키 등록·<code>Ping</code>·한국어 JSON 검증·주력 승격을 지원합니다. 공용 IP 익명 호출 제한(<code>429 FreeUsageLimitError</code>)으로부터 무키 풀을 보호하며 <code>reasoning_content</code> 추출·<code>400/404</code> 6h 서킷 격리를 적용했고, <code>flint-v1.1</code>·<code>nemotron-3.5-lightning</code>은 기존 <code>Kilo Free Gateway</code> 키리스 풀로 즉시 사용할 수 있습니다.</li>
         <li><b>⚡ 대량 자동 수집 30분 0건 대기 루프 근본 수정 · 무키 AI 영구 잠금 해제 &amp; 온디맨드 자동 복구 (v3.123.20)</b>: <code>Kilo Code</code> 등 커스텀 무키 게이트웨이의 영구 차단(<code>consecutiveFailures &gt;= 3</code>)을 제거해 15분 <code>cooldownUntil</code>·모델별 서킷 브레이커·<code>openrouter/free</code> 및 <code>nemotron-3.5-lightning:free</code> 시드 우선 배치·최대 6개 모델 순회·성공 시 영속 초기화로 전환하고, <code>Pollinations</code> 400/404 실시간 벤치마크 강등(<code>score: 0</code>)·<code>callUnifiedKeylessPool</code> Pass 3 온디맨드 자동 복구·<code>executeServerGeminiCall</code> <code>KEYLESS_EXHAUSTED</code> 분리 및 <code>runBatchCollection</code> 1건 경량 수집·2~4회 쿨다운 상한·종료 상태 UI 유지를 구현했습니다.</li>
         <li><b>🔍 관리자 콘솔 자아성찰 감사 · AI 레지스트리 동시성 보호 · 피드/입력/감사 실측 강화 &amp; 관리자 UI 안정화 (v3.123.19)</b>: <code>POST /api/audit/self-reflection</code>의 고정 점검을 실시간 DB·피드 무결성 검증으로 전환하고, <code>discoverAndRotateModels</code> 단일 실행 뮤텍스·최신성 게이트 및 <code>mergeNewerRegistryStateFromDisk</code> 병합 보존을 도입했으며, <code>sanitizeFeedMetadata</code> 피드 거절 스텁 차단(잔류 스텁 제거, 246건 일치)·로컬 조회 맵 순서 교정·방문자 차단/자동 정리 입력 검증 및 Vault 정제·클라우드 API 키 서버/로컬 병합·5개 관리자 패널 타이머 정리와 할당량/이벤트 로그 재시도 UI를 반영했습니다.</li>
@@ -303,7 +309,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.123.21)
+          https://windows-fix-wizard.ai.studio/ (v3.123.23)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -396,11 +402,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.21</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.23</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 16일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 17일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -470,6 +476,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.123.23 (2026-12-17)</b>: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — <code>stagedIssues</code>·<code>pendingGitOpsCommit</code> 무경고(<code>auto-stop</code>) 안전 저장/GitOps 동기화 후 자동 중지, <code>GET /api/ai/recovery-window</code> 최단 한도 리셋·쿨다운 해제 시각 계산 및 <code>localStorage</code> 체크포인트(<code>winfix_batch_resume_checkpoint</code>) 영속화, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어 및 관리자 로그 기록 구현</li>
+        <li><b>v3.123.22 (2026-12-17)</b>: 24h 관리자 기록 점검 — Pollinations <code>aliases</code>(<code>gpt-oss-20b</code> 등) 우선 정렬·익명 <code>401</code> LLM7 시드 제거 및 <code>securityRejectedCount</code> 분리(<code>보안차단</code> 오탐 해소)·<code>-free</code> 고속 모델 허용 및 <code>summarise</code>/<code>toolcall</code>/<code>lyria</code> 제외·<code>quarantinedCount</code> 실시간 재계산 및 <code>skipCircuitMerge</code> 수동 초기화·커스텀 게이트웨이 모델별 서킷 격리·부팅 스케줄러 시차 분리(<code>65s</code>/<code>120s</code>) 및 워치독 332초 행/중복 생성 방지(<code>280개</code> 고유 코드 프롬프트·이중 키리스 호출 제거·<code>Duplicate Filter Hold</code> 분리) 완료</li>
         <li><b>v3.123.21 (2026-12-16)</b>: OpenCode Zen (<code>opencode.ai/zen/v1</code>) 14번째 AI 프로바이더 연동 · <code>$0</code> 무료 모델 실시간 카탈로그 6시간 자동 동기화(<code>deepseek-v4.1-flash-free</code>, <code>mimo-v2.6-flash-free</code>, <code>big-pickle</code>, <code>nemotron-3.5-lightning-free</code>, <code>flint-v1.1-free</code>, <code>hy4-flash-free</code>, <code>iceman-free</code>) · <code>OPENCODE_API_KEY</code> 관리자 키 패널/마스킹/Ping/한국어 JSON 검증·수동 승격, <code>reasoning_content</code> 응답 추출·퇴역 모델 <code>400/404</code> 6시간 서킷 격리 및 공용 IP <code>429 FreeUsageLimitError</code> 안내 반영</li>
         <li><b>v3.123.20 (2026-12-16)</b>: 대량 자동 수집 30분 0건 대기 루프 근본 수정 — <code>Kilo Code</code> 영구 차단 제거·15분 <code>cooldownUntil</code>·모델별 서킷 브레이커·시드 우선 모델(<code>openrouter/free</code>, <code>nemotron-3.5-lightning:free</code>) 배치·6개 후보 순회 및 성공 시 영속 초기화, <code>Pollinations</code> 400/404 실시간 벤치마크 강등(<code>score: 0</code>), <code>callUnifiedKeylessPool</code> Pass 3 온디맨드 복구, <code>executeServerGeminiCall</code> <code>KEYLESS_EXHAUSTED</code> vs 429 분리, <code>runBatchCollection</code> 1건 경량 수집·2~4회 쿨다운 상한 및 종료 상태 UI 유지 반영</li>
         <li><b>v3.123.19 (2026-12-15)</b>: 관리자 콘솔 자아성찰 감사 — <code>POST /api/audit/self-reflection</code> 실시간 DB·피드 무결성 검증 전환, <code>discoverAndRotateModels</code> 단일 실행 뮤텍스·최신성 게이트 및 <code>mergeNewerRegistryStateFromDisk</code> 병합 보존, <code>sanitizeFeedMetadata</code> 피드 거절 스텁 차단(잔류 스텁 제거, 246건 일치), <code>localById</code>/<code>localByCodeTitle</code> 순서 교정, 방문자 차단·자동 정리 입력 검증·Vault 정제, 클라우드 API 키 서버/로컬 병합, 5개 관리자 패널 타이머 정리 및 할당량/이벤트 오류 재시도 UI 추가</li>

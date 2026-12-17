@@ -567,10 +567,12 @@ interface StagingAutomationConfig {
   triggerPagesDeploy: boolean;
 }
 
+type StagingSyncTriggerType = 'threshold' | 'interval' | 'manual' | 'retry' | 'auto-stop';
+
 interface StagingSyncHistoryItem {
   id: string;
   syncedAt: string;
-  triggerType: 'threshold' | 'interval' | 'manual' | 'retry';
+  triggerType: StagingSyncTriggerType;
   mergedCount: number;
   duplicateSkippedCount: number;
   failedCount: number;
@@ -579,6 +581,84 @@ interface StagingSyncHistoryItem {
   commitUrl?: string;
   error?: string;
 }
+
+type BatchRecoveryScope = 'temporary-cooldown' | 'daily-reset';
+type BatchExhaustionReasonCode = 'daily_quota' | 'cooldown_exhausted' | 'keyless_exhausted' | 'consecutive_errors';
+
+interface BatchResumeCheckpoint {
+  version: 1;
+  status: 'scheduled_resume' | 'manual_review';
+  pausedAt: number;
+  resumeAt: number;
+  reasonCode: BatchExhaustionReasonCode;
+  reasonMessage: string;
+  recoveryScope: BatchRecoveryScope;
+  intervalSec: number;
+  totalDurationMin: number;
+  remainingDurationMs: number;
+  itemsPerBatch: number;
+  addedCount: number;
+  updatedCount: number;
+  flushedStagedCount: number;
+  syncSummary: string;
+  autoResumeCount: number;
+  maxAutoResumes: number;
+}
+
+const BATCH_RESUME_CHECKPOINT_KEY = 'winfix_batch_resume_checkpoint';
+
+const parseSanitizedBatchCheckpoint = (raw: string | null): BatchResumeCheckpoint | null => {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    if (parsed.status !== 'scheduled_resume' && parsed.status !== 'manual_review') return null;
+    const pausedAt = Number(parsed.pausedAt);
+    const resumeAtRaw = Number(parsed.resumeAt);
+    if (!Number.isFinite(pausedAt) || !Number.isFinite(resumeAtRaw)) return null;
+    const clampedResumeAt = Math.min(resumeAtRaw, pausedAt + 48 * 3600 * 1000);
+    const intervalSec = Math.max(10, Math.min(3600, Math.round(Number(parsed.intervalSec) || 60)));
+    const totalDurationMin = Math.max(1, Math.min(1440, Math.round(Number(parsed.totalDurationMin) || 60)));
+    const remainingDurationMs = Math.max(60 * 1000, Math.min(1440 * 60 * 1000, Math.round(Number(parsed.remainingDurationMs) || totalDurationMin * 60 * 1000)));
+    const itemsPerBatch = Math.max(1, Math.min(20, Math.round(Number(parsed.itemsPerBatch) || 3)));
+    const addedCount = Math.max(0, Math.min(100000, Math.round(Number(parsed.addedCount) || 0)));
+    const updatedCount = Math.max(0, Math.min(100000, Math.round(Number(parsed.updatedCount) || 0)));
+    const flushedStagedCount = Math.max(0, Math.min(100000, Math.round(Number(parsed.flushedStagedCount) || 0)));
+    const autoResumeCount = Math.max(0, Math.min(20, Math.round(Number(parsed.autoResumeCount) || 0)));
+    const maxAutoResumes = Math.max(1, Math.min(10, Math.round(Number(parsed.maxAutoResumes) || 6)));
+    const reasonCode: BatchExhaustionReasonCode =
+      parsed.reasonCode === 'daily_quota' ||
+      parsed.reasonCode === 'cooldown_exhausted' ||
+      parsed.reasonCode === 'keyless_exhausted' ||
+      parsed.reasonCode === 'consecutive_errors'
+        ? parsed.reasonCode
+        : 'cooldown_exhausted';
+    const recoveryScope: BatchRecoveryScope =
+      parsed.recoveryScope === 'daily-reset' ? 'daily-reset' : 'temporary-cooldown';
+
+    return {
+      version: 1,
+      status: parsed.status,
+      pausedAt,
+      resumeAt: clampedResumeAt,
+      reasonCode,
+      reasonMessage: String(parsed.reasonMessage || '').slice(0, 280),
+      recoveryScope,
+      intervalSec,
+      totalDurationMin,
+      remainingDurationMs,
+      itemsPerBatch,
+      addedCount,
+      updatedCount,
+      flushedStagedCount,
+      syncSummary: String(parsed.syncSummary || '').slice(0, 280),
+      autoResumeCount,
+      maxAutoResumes
+    };
+  } catch {
+    return null;
+  }
+};
 
 const DEFAULT_STAGING_AUTOMATION: StagingAutomationConfig = {
   enabled: true,
@@ -679,7 +759,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.21";
+const APP_VERSION = "3.123.23";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -2016,9 +2096,28 @@ export default function App() {
   const [batchCollectionCount, setBatchCollectionCount] = useState(0);
   const [batchCollectionUpdatedCount, setBatchCollectionUpdatedCount] = useState(0);
   const [batchStatus, setBatchStatus] = useState<string>('');
+  const [isFlushingBeforeStop, setIsFlushingBeforeStop] = useState(false);
+  const [batchResumeCheckpoint, setBatchResumeCheckpoint] = useState<BatchResumeCheckpoint | null>(() => {
+    try {
+      return parseSanitizedBatchCheckpoint(localStorage.getItem(BATCH_RESUME_CHECKPOINT_KEY));
+    } catch {
+      return null;
+    }
+  });
+  const [batchResumeSecondsLeft, setBatchResumeSecondsLeft] = useState<number>(() => {
+    try {
+      const cp = parseSanitizedBatchCheckpoint(localStorage.getItem(BATCH_RESUME_CHECKPOINT_KEY));
+      return cp ? Math.max(0, Math.ceil((cp.resumeAt - Date.now()) / 1000)) : 0;
+    } catch {
+      return 0;
+    }
+  });
   const isBatchCollectingRef = useRef(false);
   const batchCollectionCountRef = useRef(0);
   const batchCollectionUpdatedCountRef = useRef(0);
+  const isHandlingBatchExhaustionRef = useRef(false);
+  const isResumingBatchCheckpointRef = useRef(false);
+  const activeBatchAutoResumeCountRef = useRef(0);
   
   // Custom batch settings
   const [batchIntervalSeconds, setBatchIntervalSeconds] = useState(60);
@@ -2328,7 +2427,14 @@ export default function App() {
   const fullIssuesPoolRef = useRef<KnownIssue[]>(fullIssuesPool);
   const hasLiveFullPoolRef = useRef<boolean>(hasLiveFullPool);
   const pendingGitOpsRef = useRef<boolean>(pendingGitOpsCommit);
-  const handleSyncStagedIssuesRef = useRef<(triggerType?: 'threshold' | 'interval' | 'manual' | 'retry') => Promise<void>>(async () => {});
+  const handleSyncStagedIssuesRef = useRef<(triggerType?: StagingSyncTriggerType) => Promise<{
+    flushedCount: number;
+    mergedCount: number;
+    remainingStaged: number;
+    githubCommitted: boolean;
+    githubPending: boolean;
+    summaryText: string;
+  } | void>>(async () => {});
   const handleTriggerAiSearchRef = useRef<(isAuto?: boolean, count?: number) => Promise<{
     added: number;
     updated: number;
@@ -8876,44 +8982,344 @@ export default function App() {
     };
   }, []);
 
-  const handleStartBatchCollection = async () => {
+  const persistBatchResumeCheckpoint = useCallback((cp: BatchResumeCheckpoint | null) => {
+    setBatchResumeCheckpoint(cp);
+    setBatchResumeSecondsLeft(cp ? Math.max(0, Math.ceil((cp.resumeAt - Date.now()) / 1000)) : 0);
+    try {
+      if (cp) {
+        localStorage.setItem(BATCH_RESUME_CHECKPOINT_KEY, JSON.stringify(cp));
+      } else {
+        localStorage.removeItem(BATCH_RESUME_CHECKPOINT_KEY);
+      }
+    } catch (_) {}
+  }, []);
+
+  const formatCountdownHms = (totalSeconds: number): string => {
+    const s = Math.max(0, Math.floor(totalSeconds));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    return [hrs, mins, secs].map((v) => String(v).padStart(2, '0')).join(':');
+  };
+
+  const handleStartBatchCollection = async (resumeOptions?: {
+    remainingDurationMs?: number;
+    intervalSec?: number;
+    itemsPerBatch?: number;
+    addedCount?: number;
+    updatedCount?: number;
+    autoResumeCount?: number;
+    isAutoResume?: boolean;
+  } | any) => {
     if (isBatchCollecting || isBatchCollectingRef.current) return;
     clearBatchTimer();
 
-    const safeIntervalSec = Math.max(10, Math.min(3600, Math.round(Number(batchIntervalSeconds) || 60)));
+    const isResumePayload = Boolean(
+      resumeOptions &&
+      typeof resumeOptions === 'object' &&
+      !('nativeEvent' in resumeOptions) &&
+      typeof resumeOptions.remainingDurationMs === 'number'
+    );
+
+    const safeIntervalSec = Math.max(10, Math.min(3600, Math.round(Number(isResumePayload ? resumeOptions.intervalSec : batchIntervalSeconds) || 60)));
     const safeDurationMin = Math.max(1, Math.min(1440, Math.round(Number(batchDurationMinutes) || 60)));
-    const safeItemCount = Math.max(1, Math.min(20, Math.round(Number(batchItemCount) || 3)));
+    const safeItemCount = Math.max(1, Math.min(20, Math.round(Number(isResumePayload ? resumeOptions.itemsPerBatch : batchItemCount) || 3)));
+    const targetDurationMs = isResumePayload
+      ? Math.max(60 * 1000, Math.min(1440 * 60 * 1000, Math.round(resumeOptions.remainingDurationMs)))
+      : safeDurationMin * 60 * 1000;
 
     setBatchIntervalSeconds(safeIntervalSec);
-    setBatchDurationMinutes(safeDurationMin);
+    if (!isResumePayload) {
+      setBatchDurationMinutes(safeDurationMin);
+    }
     setBatchItemCount(safeItemCount);
     batchIntervalSecondsRef.current = safeIntervalSec;
-    batchDurationMinutesRef.current = safeDurationMin;
+    batchDurationMinutesRef.current = isResumePayload
+      ? Math.max(1, Math.ceil(targetDurationMs / 60000))
+      : safeDurationMin;
     batchItemCountRef.current = safeItemCount;
     batchConsecutiveErrorsRef.current = 0;
     batchCooldownWaitsRef.current = 0;
 
+    const initialAdded = isResumePayload ? Math.max(0, Math.round(Number(resumeOptions.addedCount) || 0)) : 0;
+    const initialUpdated = isResumePayload ? Math.max(0, Math.round(Number(resumeOptions.updatedCount) || 0)) : 0;
+    activeBatchAutoResumeCountRef.current = isResumePayload ? Math.max(0, Math.round(Number(resumeOptions.autoResumeCount) || 0)) : 0;
+
+    persistBatchResumeCheckpoint(null);
+    setIsFlushingBeforeStop(false);
+
     setIsBatchCollecting(true);
     isBatchCollectingRef.current = true;
-    setBatchCollectionCount(0);
-    setBatchCollectionUpdatedCount(0);
-    batchCollectionCountRef.current = 0;
-    batchCollectionUpdatedCountRef.current = 0;
-    batchEndTimeRef.current = Date.now() + (safeDurationMin * 60 * 1000);
-    setBatchStatus(language === 'en' ? "Initializing..." : "초기화 중...");
+    setBatchCollectionCount(initialAdded);
+    setBatchCollectionUpdatedCount(initialUpdated);
+    batchCollectionCountRef.current = initialAdded;
+    batchCollectionUpdatedCountRef.current = initialUpdated;
+    batchEndTimeRef.current = Date.now() + targetDurationMs;
+    setBatchStatus(
+      isResumePayload
+        ? (language === 'en' ? 'Resuming scheduled collection...' : '예약된 대량 자동 수집 이어받기 시작 중...')
+        : (language === 'en' ? 'Initializing...' : '초기화 중...')
+    );
+
+    if (isResumePayload) {
+      await logAdminAction(
+        'system',
+        'batch_auto_resume',
+        language === 'en'
+          ? `${resumeOptions.isAutoResume ? 'Auto-resumed' : 'Manually resumed'} bulk collection (remaining ${Math.ceil(targetDurationMs / 60000)}m · interval ${safeIntervalSec}s · carried New ${initialAdded}/Updated ${initialUpdated})`
+          : `${resumeOptions.isAutoResume ? '예약 시각 도달 자동 재개' : '관리자 즉시 이어받기 재개'} (남은 목표 ${Math.ceil(targetDurationMs / 60000)}분 · 간격 ${safeIntervalSec}초 · 누적 신규 ${initialAdded}건 / 업데이트 ${initialUpdated}건)`,
+        'info',
+        'AI'
+      );
+    }
 
     runBatchCollection();
   };
 
-  const handleStopBatchCollection = () => {
+  const handleStopBatchCollection = (preserveCheckpoint = false) => {
     clearBatchTimer();
     setIsBatchCollecting(false);
     isBatchCollectingRef.current = false;
     batchConsecutiveErrorsRef.current = 0;
     batchCooldownWaitsRef.current = 0;
+    if (!preserveCheckpoint) {
+      activeBatchAutoResumeCountRef.current = 0;
+      persistBatchResumeCheckpoint(null);
+    }
     fetchCategoryCounts();
     fetchIssues(false);
   };
+
+  const handleCancelBatchSchedule = async () => {
+    const existing = batchResumeCheckpoint;
+    activeBatchAutoResumeCountRef.current = 0;
+    persistBatchResumeCheckpoint(null);
+    setBatchStatus(language === 'en' ? 'Scheduled auto-resume cancelled.' : '예약된 다음 수집 일정이 취소되었습니다.');
+    if (existing) {
+      await logAdminAction(
+        'system',
+        'batch_schedule_cancel',
+        language === 'en'
+          ? `Cancelled scheduled bulk collection resume (was queued for ${new Date(existing.resumeAt).toLocaleString()}).`
+          : `예약된 대량 자동 수집 일정 취소 (예정 시각: ${new Date(existing.resumeAt).toLocaleString('ko-KR')}).`,
+        'info',
+        'AI'
+      );
+    }
+  };
+
+  const handleResumeBatchFromCheckpoint = async (checkpointOverride?: BatchResumeCheckpoint, isAutoResume = false) => {
+    const target = checkpointOverride || batchResumeCheckpoint;
+    if (!target || isBatchCollectingRef.current || isResumingBatchCheckpointRef.current || isHandlingBatchExhaustionRef.current) {
+      return;
+    }
+    isResumingBatchCheckpointRef.current = true;
+    try {
+      await handleStartBatchCollection({
+        remainingDurationMs: target.remainingDurationMs,
+        intervalSec: target.intervalSec,
+        itemsPerBatch: target.itemsPerBatch,
+        addedCount: target.addedCount,
+        updatedCount: target.updatedCount,
+        autoResumeCount: target.autoResumeCount,
+        isAutoResume
+      });
+    } finally {
+      isResumingBatchCheckpointRef.current = false;
+    }
+  };
+
+  const handleQuotaExhaustionAutoStopAndSchedule = async (params: {
+    reasonCode: BatchExhaustionReasonCode;
+    rawError: string;
+  }) => {
+    if (isHandlingBatchExhaustionRef.current) return;
+    isHandlingBatchExhaustionRef.current = true;
+
+    const totalConfiguredMs = Math.max(1, batchDurationMinutesRef.current || 60) * 60 * 1000;
+    const rawRemainingMs = Math.max(0, batchEndTimeRef.current - Date.now());
+    const remainingDurationMs = Math.max(
+      Math.min(totalConfiguredMs, 5 * 60 * 1000),
+      Math.min(totalConfiguredMs, rawRemainingMs > 60 * 1000 ? rawRemainingMs : totalConfiguredMs)
+    );
+    const snapshotAdded = batchCollectionCountRef.current;
+    const snapshotUpdated = batchCollectionUpdatedCountRef.current;
+    const snapshotInterval = Math.max(10, Math.min(3600, batchIntervalSecondsRef.current || 60));
+    const snapshotBatchSize = Math.max(1, Math.min(20, batchItemCountRef.current || 3));
+
+    clearBatchTimer();
+    setIsBatchCollecting(false);
+    isBatchCollectingRef.current = false;
+    batchConsecutiveErrorsRef.current = 0;
+    batchCooldownWaitsRef.current = 0;
+    setIsFlushingBeforeStop(true);
+    setBatchStatus(
+      language === 'en'
+        ? 'AI limits exhausted — saving & syncing collected data safely before pausing...'
+        : '모든 AI 한도 소진 감지 — 수집·대기 데이터 저장 및 동기화 마무리 중...'
+    );
+
+    let flushedStagedCount = 0;
+    let syncSummary = '';
+
+    try {
+      // Wait cleanly if another staging sync is mid-flight
+      const waitLockStart = Date.now();
+      while (syncStagedLockRef.current && Date.now() - waitLockStart < 12000) {
+        await new Promise((r) => setTimeout(r, 250));
+      }
+
+      const queuedBeforeFlush = stagedIssuesRef.current.length;
+      if (queuedBeforeFlush > 0 || pendingGitOpsRef.current) {
+        const flushResult = await handleSyncStagedIssuesRef.current('auto-stop');
+        if (flushResult && typeof flushResult === 'object') {
+          flushedStagedCount = flushResult.flushedCount || 0;
+          syncSummary = flushResult.summaryText || '';
+        } else {
+          flushedStagedCount = Math.max(0, queuedBeforeFlush - stagedIssuesRef.current.length);
+          syncSummary = language === 'en'
+            ? `Flushed ${flushedStagedCount} staged item(s).`
+            : `대기열 ${flushedStagedCount}건 서버 저장·동기화 완료`;
+        }
+      } else {
+        syncSummary = language === 'en'
+          ? `Collected items (${snapshotAdded} new, ${snapshotUpdated} updated) already saved to DB.`
+          : useStagingRef.current
+            ? '로컬 대기열에 미저장 잔여 데이터 없음'
+            : `수집분(신규 ${snapshotAdded}건 · 업데이트 ${snapshotUpdated}건) 서버 DB 즉시 반영 완료`;
+      }
+
+      // Query server AI recovery window (falls back safely if static/offline)
+      const now = Date.now();
+      let resumeAt = now + (params.reasonCode === 'daily_quota' ? 6 * 3600 * 1000 : 15 * 60 * 1000);
+      let recoveryScope: BatchRecoveryScope = params.reasonCode === 'daily_quota' ? 'daily-reset' : 'temporary-cooldown';
+      let recoveryReasonText = params.rawError;
+
+      if (!IS_GITHUB_PAGES) {
+        try {
+          const authHeaders = await getAuthHeaders();
+          const hintParam = params.reasonCode === 'daily_quota'
+            ? 'daily'
+            : params.reasonCode === 'keyless_exhausted'
+              ? 'keyless_exhausted'
+              : 'cooldown';
+          const resp = await fetch(`/api/ai/recovery-window?hint=${encodeURIComponent(hintParam)}`, {
+            headers: { ...authHeaders },
+            signal: AbortSignal.timeout(8000)
+          });
+          if (resp.ok) {
+            const winData = await parseJsonResponse<any>(resp);
+            if (winData?.success && Number.isFinite(Number(winData.earliestRecoveryAt)) && Number(winData.earliestRecoveryAt) > Date.now() + 10000) {
+              resumeAt = Number(winData.earliestRecoveryAt);
+              recoveryScope = winData.scope === 'daily-reset' ? 'daily-reset' : 'temporary-cooldown';
+              if (winData.reason) {
+                recoveryReasonText = `${params.rawError} · ${winData.reason}`;
+              }
+            }
+          }
+        } catch (_) {}
+      } else if (params.reasonCode === 'daily_quota') {
+        const d = new Date(now);
+        resumeAt = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 0, 5, 0);
+      }
+
+      const maxAutoResumes = 6;
+      const nextAutoResumeCount = activeBatchAutoResumeCountRef.current + 1;
+      activeBatchAutoResumeCountRef.current = nextAutoResumeCount;
+      const exceedsAutoLimit = nextAutoResumeCount > maxAutoResumes;
+
+      const checkpoint: BatchResumeCheckpoint = {
+        version: 1,
+        status: exceedsAutoLimit ? 'manual_review' : 'scheduled_resume',
+        pausedAt: now,
+        resumeAt,
+        reasonCode: params.reasonCode,
+        reasonMessage: recoveryReasonText.slice(0, 280),
+        recoveryScope,
+        intervalSec: snapshotInterval,
+        totalDurationMin: Math.max(1, Math.round(totalConfiguredMs / 60000)),
+        remainingDurationMs,
+        itemsPerBatch: snapshotBatchSize,
+        addedCount: snapshotAdded,
+        updatedCount: snapshotUpdated,
+        flushedStagedCount,
+        syncSummary: syncSummary.slice(0, 280),
+        autoResumeCount: nextAutoResumeCount,
+        maxAutoResumes
+      };
+
+      persistBatchResumeCheckpoint(checkpoint);
+
+      const resumeTimeStr = new Date(resumeAt).toLocaleString(language === 'en' ? 'en-US' : 'ko-KR', {
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+
+      setBatchStatus(
+        exceedsAutoLimit
+          ? (language === 'en'
+              ? `Saved & stopped after ${maxAutoResumes} auto-resume cycles — manual review needed.`
+              : `연속 ${maxAutoResumes}회 자동 재개 후에도 한도가 회복되지 않아 수동 확인 대기 상태로 안전 종료되었습니다.`)
+          : (language === 'en'
+              ? `Saved & paused due to AI quota limit. Next auto-resume scheduled at ${resumeTimeStr}.`
+              : `데이터 저장·동기화 후 안전 중지 완료 · 다음 자동 재개 예정: ${resumeTimeStr}`)
+      );
+
+      await logAdminAction(
+        'system',
+        'batch_auto_pause',
+        language === 'en'
+          ? `Bulk collection auto-paused (${params.reasonCode}): ${syncSummary}. ${exceedsAutoLimit ? 'Manual resume required.' : `Auto-resume #${nextAutoResumeCount}/${maxAutoResumes} scheduled at ${resumeTimeStr} (${recoveryScope}).`}`
+          : `대량 수집 한도 소진 자동 중지 (${params.reasonCode}): ${syncSummary} · ${exceedsAutoLimit ? `연속 ${maxAutoResumes}회 초과로 수동 재개 전환` : `다음 자동 재개 예약(${nextAutoResumeCount}/${maxAutoResumes}회): ${resumeTimeStr} [${recoveryScope === 'daily-reset' ? '일일 리셋 기준' : '쿨다운 해제 기준'}]`}`,
+        exceedsAutoLimit ? 'error' : 'warning',
+        'AI'
+      );
+
+      fetchCategoryCounts();
+      fetchIssues(false);
+    } finally {
+      setIsFlushingBeforeStop(false);
+      isHandlingBatchExhaustionRef.current = false;
+    }
+  };
+
+  useEffect(() => {
+    if (!isAdmin || !batchResumeCheckpoint || batchResumeCheckpoint.status !== 'scheduled_resume' || isBatchCollecting) {
+      return;
+    }
+
+    const updateCountdownAndCheck = () => {
+      const diffMs = batchResumeCheckpoint.resumeAt - Date.now();
+      const secs = Math.max(0, Math.ceil(diffMs / 1000));
+      setBatchResumeSecondsLeft(secs);
+      if (diffMs <= 0 && !document.hidden) {
+        void handleResumeBatchFromCheckpoint(batchResumeCheckpoint, true);
+      }
+    };
+
+    updateCountdownAndCheck();
+    const tickTimer = window.setInterval(updateCountdownAndCheck, 1000);
+    const msLeft = Math.max(250, batchResumeCheckpoint.resumeAt - Date.now());
+    const wakeupTimer = window.setTimeout(() => {
+      void handleResumeBatchFromCheckpoint(batchResumeCheckpoint, true);
+    }, Math.min(msLeft, 2_147_000_000));
+
+    const handleVisibility = () => {
+      if (!document.hidden && Date.now() >= batchResumeCheckpoint.resumeAt) {
+        void handleResumeBatchFromCheckpoint(batchResumeCheckpoint, true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      window.clearInterval(tickTimer);
+      window.clearTimeout(wakeupTimer);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [isAdmin, batchResumeCheckpoint, isBatchCollecting]);
 
   const runBatchCollection = async () => {
     clearBatchTimer();
@@ -8921,8 +9327,11 @@ export default function App() {
 
     if (Date.now() >= batchEndTimeRef.current) {
       setBatchStatus(language === 'en' ? "Time limit reached." : "수집 시간 만료.");
+      if (stagedIssuesRef.current.length > 0 || pendingGitOpsRef.current) {
+        await handleSyncStagedIssuesRef.current('auto-stop');
+      }
       customAlert(language === 'en' ? "Batch collection time limit reached." : "설정된 수집 시간이 만료되어 자동 수집을 종료합니다.");
-      handleStopBatchCollection();
+      handleStopBatchCollection(false);
       return;
     }
 
@@ -8947,14 +9356,16 @@ export default function App() {
             result.error.includes('KEYLESS_EXHAUSTED') ||
             result.error.includes('미등록') ||
             result.error.includes('유효하지');
+          const isDailyQuotaLimit =
+            result.error.includes('하루 사용량') ||
+            result.error.includes('Quota Exceeded') ||
+            result.error.includes('접근이 거부') ||
+            result.error.includes('Access Denied');
           const maxCooldownRetries = isPermanentKeylessExhaustion ? 2 : 4;
           const isTemporaryCooldown =
             typeof result.rateLimitWaitSec === 'number' &&
             result.rateLimitWaitSec > 0 &&
-            !result.error.includes('하루 사용량') &&
-            !result.error.includes('Quota Exceeded') &&
-            !result.error.includes('접근이 거부') &&
-            !result.error.includes('Access Denied');
+            !isDailyQuotaLimit;
 
           if (isTemporaryCooldown && batchCooldownWaitsRef.current < maxCooldownRetries) {
             batchCooldownWaitsRef.current += 1;
@@ -8963,8 +9374,11 @@ export default function App() {
               Math.min(180, (result.rateLimitWaitSec || 30) + 10)
             );
             if (Date.now() + waitSec * 1000 >= batchEndTimeRef.current) {
+              if (stagedIssuesRef.current.length > 0 || pendingGitOpsRef.current) {
+                await handleSyncStagedIssuesRef.current('auto-stop');
+              }
               setBatchStatus(language === 'en' ? "Time limit reached." : "수집 시간 만료.");
-              handleStopBatchCollection();
+              handleStopBatchCollection(false);
               return;
             }
             setBatchStatus(language === 'en' ? `Rate cooldown (${batchCooldownWaitsRef.current}/${maxCooldownRetries}): retrying in ${waitSec}s...` : `API 쿨다운 대기 ${batchCooldownWaitsRef.current}/${maxCooldownRetries}회 (${waitSec}초 후 재시도)...`);
@@ -8973,27 +9387,33 @@ export default function App() {
           }
 
           console.info("Batch iteration standby/cooldown:", result.error);
-          setBatchStatus(
-            language === 'en'
-              ? `Stopped: ${result.error} (New: ${batchCollectionCountRef.current}, Updated: ${batchCollectionUpdatedCountRef.current})`
-              : `대기 종료: ${result.error} (신규 ${batchCollectionCountRef.current}건 · 업데이트 ${batchCollectionUpdatedCountRef.current}건)`
-          );
-          handleStopBatchCollection();
+          await handleQuotaExhaustionAutoStopAndSchedule({
+            reasonCode: isDailyQuotaLimit
+              ? 'daily_quota'
+              : isPermanentKeylessExhaustion
+                ? 'keyless_exhausted'
+                : 'cooldown_exhausted',
+            rawError: result.error
+          });
           return;
         }
 
         batchConsecutiveErrorsRef.current += 1;
         if (batchConsecutiveErrorsRef.current >= 5) {
-          setBatchStatus(language === 'en' ? "Paused after 5 consecutive errors." : "연속 5회 오류로 자동 수집이 중지되었습니다.");
-          customAlert(language === 'en' ? `Batch collection stopped after 5 consecutive errors: ${result.error}` : `연속 5회 오류로 자동 수집을 중지했습니다: ${result.error}`);
-          handleStopBatchCollection();
+          await handleQuotaExhaustionAutoStopAndSchedule({
+            reasonCode: 'consecutive_errors',
+            rawError: result.error
+          });
           return;
         }
 
         const backoffSec = activeIntervalSec + 30;
         if (Date.now() + backoffSec * 1000 >= batchEndTimeRef.current) {
+          if (stagedIssuesRef.current.length > 0 || pendingGitOpsRef.current) {
+            await handleSyncStagedIssuesRef.current('auto-stop');
+          }
           setBatchStatus(language === 'en' ? "Time limit reached." : "수집 시간 만료.");
-          handleStopBatchCollection();
+          handleStopBatchCollection(false);
           return;
         }
         setBatchStatus(language === 'en' ? `Error occurred, retrying in ${backoffSec}s...` : `일시 오류로 ${backoffSec}초 후 재시도...`);
@@ -9003,6 +9423,7 @@ export default function App() {
 
       batchConsecutiveErrorsRef.current = 0;
       batchCooldownWaitsRef.current = 0;
+      activeBatchAutoResumeCountRef.current = 0;
       batchCollectionCountRef.current += result.added;
       batchCollectionUpdatedCountRef.current += result.updated;
       setBatchCollectionCount(batchCollectionCountRef.current);
@@ -9011,8 +9432,11 @@ export default function App() {
       if (isBatchCollectingRef.current) {
         if (Date.now() + activeIntervalSec * 1000 >= batchEndTimeRef.current) {
           setBatchStatus(language === 'en' ? "Time limit reached." : "수집 시간 만료.");
+          if (stagedIssuesRef.current.length > 0 || pendingGitOpsRef.current) {
+            await handleSyncStagedIssuesRef.current('auto-stop');
+          }
           customAlert(language === 'en' ? "Batch collection time limit reached." : "설정된 수집 시간이 만료되어 자동 수집을 종료합니다.");
-          handleStopBatchCollection();
+          handleStopBatchCollection(false);
           return;
         }
         setBatchStatus(language === 'en' ? `Waiting ${activeIntervalSec}s...` : `${activeIntervalSec}초 대기 중...`);
@@ -9033,8 +9457,11 @@ export default function App() {
 
       if (isQuotaOrStandby || batchConsecutiveErrorsRef.current >= 5) {
         console.info("Batch iteration standby/cooldown:", msg);
-        setBatchStatus(language === 'en' ? "AI Standby (serving local DB)" : "AI 대기 상태 (로컬 DB 유지)");
-        handleStopBatchCollection();
+        const isDailyQuotaLimit = msg.includes('하루 사용량') || msg.includes('Quota Exceeded') || msg.includes('Daily');
+        await handleQuotaExhaustionAutoStopAndSchedule({
+          reasonCode: isDailyQuotaLimit ? 'daily_quota' : (isQuotaOrStandby ? 'cooldown_exhausted' : 'consecutive_errors'),
+          rawError: msg || 'AI Standby'
+        });
       } else {
         console.warn("Batch iteration paused:", msg);
         const backoffSec = activeIntervalSec + 30;
@@ -9623,9 +10050,25 @@ export default function App() {
   };
 
   const retryPendingGitOpsCommit = async (
-    triggerType: 'threshold' | 'interval' | 'manual' | 'retry' = 'retry'
-  ) => {
-    if (syncStagedLockRef.current || isSyncingStaged) return;
+    triggerType: StagingSyncTriggerType = 'retry'
+  ): Promise<{
+    flushedCount: number;
+    mergedCount: number;
+    remainingStaged: number;
+    githubCommitted: boolean;
+    githubPending: boolean;
+    summaryText: string;
+  }> => {
+    if (syncStagedLockRef.current || isSyncingStaged) {
+      return {
+        flushedCount: 0,
+        mergedCount: 0,
+        remainingStaged: stagedIssuesRef.current.length,
+        githubCommitted: false,
+        githubPending: pendingGitOpsRef.current,
+        summaryText: language === 'en' ? 'Sync already in progress.' : '기존 동기화 작업이 진행 중입니다.'
+      };
+    }
     syncStagedLockRef.current = true;
     setIsSyncingStaged(true);
     try {
@@ -9663,6 +10106,14 @@ export default function App() {
         if (triggerType === 'manual' || triggerType === 'retry') {
           customAlert(noticeMsg);
         }
+        return {
+          flushedCount,
+          mergedCount: 0,
+          remainingStaged: 0,
+          githubCommitted: true,
+          githubPending: false,
+          summaryText: noticeMsg
+        };
       } else {
         autoSyncCooldownUntilRef.current = Date.now() + 2 * 60 * 1000;
         const errMsg = commitRes.error || (language === 'en' ? 'GitHub commit failed' : 'GitHub 커밋 실패');
@@ -9670,6 +10121,14 @@ export default function App() {
         if (triggerType === 'manual' || triggerType === 'retry') {
           customAlert(errMsg);
         }
+        return {
+          flushedCount: 0,
+          mergedCount: 0,
+          remainingStaged: 0,
+          githubCommitted: false,
+          githubPending: true,
+          summaryText: errMsg
+        };
       }
     } finally {
       setIsSyncingStaged(false);
@@ -9678,14 +10137,37 @@ export default function App() {
   };
 
   const handleSyncStagedIssues = async (
-    triggerType: 'threshold' | 'interval' | 'manual' | 'retry' = 'manual'
-  ) => {
-    if (syncStagedLockRef.current || isSyncingStaged) return;
+    triggerType: StagingSyncTriggerType = 'manual'
+  ): Promise<{
+    flushedCount: number;
+    mergedCount: number;
+    remainingStaged: number;
+    githubCommitted: boolean;
+    githubPending: boolean;
+    summaryText: string;
+  }> => {
+    if (syncStagedLockRef.current || isSyncingStaged) {
+      return {
+        flushedCount: 0,
+        mergedCount: 0,
+        remainingStaged: stagedIssuesRef.current.length,
+        githubCommitted: false,
+        githubPending: pendingGitOpsRef.current,
+        summaryText: language === 'en' ? 'Sync already running.' : '동기화가 이미 실행 중입니다.'
+      };
+    }
     if (stagedIssues.length === 0) {
       if (pendingGitOpsCommit) {
-        await retryPendingGitOpsCommit(triggerType === 'manual' ? 'retry' : triggerType);
+        return await retryPendingGitOpsCommit(triggerType === 'manual' ? 'retry' : triggerType);
       }
-      return;
+      return {
+        flushedCount: 0,
+        mergedCount: 0,
+        remainingStaged: 0,
+        githubCommitted: false,
+        githubPending: false,
+        summaryText: language === 'en' ? 'No pending items in staging queue.' : '대기열에 남아 있는 미저장 데이터가 없습니다.'
+      };
     }
 
     syncStagedLockRef.current = true;
@@ -9888,6 +10370,7 @@ export default function App() {
       const triggerLabelKo =
         triggerType === 'threshold' ? '수량 도달 자동' :
         triggerType === 'interval' ? '주기 자동' :
+        triggerType === 'auto-stop' ? '한도소진 안전종료' :
         triggerType === 'retry' ? '자동 재시도' : '수동';
       const statusType: 'success' | 'warning' | 'error' =
         failedItems.length > 0 && totalMerged === 0
@@ -9904,6 +10387,14 @@ export default function App() {
       if (triggerType === 'manual') {
         customAlert(summaryMsg);
       }
+      return {
+        flushedCount: Math.max(0, queueSnapshot.length - failedItems.length),
+        mergedCount: totalMerged,
+        remainingStaged: failedItems.length,
+        githubCommitted,
+        githubPending: Boolean(githubError),
+        summaryText: summaryMsg
+      };
     } finally {
       setIsSyncingStaged(false);
       syncStagedLockRef.current = false;
@@ -18426,7 +18917,7 @@ export default function App() {
                               백엔드 스케줄러(매 6시간)와 GitHub Actions가 공개 무키 AI 디렉터리 및 웹 검색(Grounding)으로 신규 무료 게이트웨이를 탐색하고 보안(공인 HTTPS·비HTML)·한국어 JSON 검증을 통과한 모델만 통합 랭킹 풀에 자동 승격하며, 장애 모델은 즉시 격리합니다. 전송 전 API 키 문자열은 자동 마스킹됩니다.
                             </p>
                             <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-                              Endpoints: Pollinations (text + gen) + OVH Kepler + LLM7 + Auto Web/Catalog + Custom HTTPS · Keyless Calls: {keylessCount} (Custom/Auto: {customKeylessCalls})
+                              Endpoints: Kilo + Pollinations + OVH Kepler + Auto Web/Catalog + Custom HTTPS · Keyless Calls: {keylessCount} (Custom/Auto: {customKeylessCalls})
                             </div>
                           </div>
 
@@ -20030,7 +20521,7 @@ export default function App() {
 
               {/* Compact Collapsible Bulk Collection & Local Staging Queue */}
               {(() => {
-                const isStagingVisible = stagingSectionExpanded || isBatchCollecting || useStaging || stagedIssues.length > 0 || pendingGitOpsCommit;
+                const isStagingVisible = stagingSectionExpanded || isBatchCollecting || isFlushingBeforeStop || Boolean(batchResumeCheckpoint) || useStaging || stagedIssues.length > 0 || pendingGitOpsCommit;
                 return (
                   <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
                     <button
@@ -20047,6 +20538,9 @@ export default function App() {
                             <span>{language === 'en' ? 'Bulk Collection & Staging Queue Pipeline' : '대량 수집 · 로컬 대기열 GitOps 파이프라인'}</span>
                             <span className="font-mono text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
                               {stagedIssues.length}/{stagingAutomation.threshold}{language === 'en' ? ' queued' : '건 대기'} · {useStaging ? (language === 'en' ? 'Staging ON' : '대기열 활성') : (language === 'en' ? 'Standby' : '대기')}
+                              {batchResumeCheckpoint?.status === 'scheduled_resume' && !isBatchCollecting
+                                ? ` · ${language === 'en' ? 'Resume in' : '자동 재개'} ${formatCountdownHms(batchResumeSecondsLeft)}`
+                                : ''}
                             </span>
                           </div>
                           <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -20076,18 +20570,20 @@ export default function App() {
                         : '화면 열람 중 즉시 반복 수집하는 수동 집중 모드입니다. (무인 정기 수집은 상단 깃허브 자동수집 사용)'}
                     </p>
                   </div>
-                  {(isBatchCollecting || batchStatus || batchCollectionCount > 0 || batchCollectionUpdatedCount > 0) && (
+                  {(isBatchCollecting || isFlushingBeforeStop || batchStatus || batchCollectionCount > 0 || batchCollectionUpdatedCount > 0) && (
                     <div className="flex flex-col items-end gap-1">
-                      {isBatchCollecting && (
-                        <div className="flex items-center gap-2 px-4 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-bold animate-pulse border border-blue-200 dark:border-blue-800">
+                      {(isBatchCollecting || isFlushingBeforeStop) && (
+                        <div className="flex items-center gap-2 px-3 py-1 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 rounded-lg text-xs font-bold border border-blue-200 dark:border-blue-800 whitespace-nowrap">
                           <RefreshCw className="w-3 h-3 animate-spin" />
-                          {language === 'en' 
-                            ? (useStaging ? 'Collecting (Local)...' : 'Collecting (Sync)...') 
-                            : (useStaging ? '로컬 수집 중...' : '서버 동기화 중...')}
+                          {isFlushingBeforeStop
+                            ? (language === 'en' ? 'Saving & Syncing Before Stop...' : '안전 종료 저장·동기화 중...')
+                            : (language === 'en'
+                                ? (useStaging ? 'Collecting (Local)...' : 'Collecting (Sync)...')
+                                : (useStaging ? '로컬 수집 중...' : '서버 동기화 중...'))}
                         </div>
                       )}
                       <div className="flex flex-col items-end">
-                        <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
+                        <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums font-mono">
                           {useStaging ? (
                             language === 'en' ? `Staged: ${batchCollectionCount}` : `로컬 저장됨: ${batchCollectionCount}`
                           ) : (
@@ -20095,7 +20591,7 @@ export default function App() {
                           )}
                         </div>
                         {batchStatus && (
-                          <div className={`text-[10px] font-bold ${isBatchCollecting ? 'text-blue-500 dark:text-blue-400 animate-pulse' : 'text-amber-600 dark:text-amber-400'}`}>
+                          <div className={`text-[11px] font-semibold ${isBatchCollecting || isFlushingBeforeStop ? 'text-blue-600 dark:text-blue-400' : 'text-amber-600 dark:text-amber-400'}`}>
                             {batchStatus}
                           </div>
                         )}
@@ -20103,6 +20599,76 @@ export default function App() {
                     </div>
                   )}
                 </div>
+
+                {!isBatchCollecting && batchResumeCheckpoint && (
+                  <div className="mb-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        {batchResumeCheckpoint.status === 'manual_review' ? (
+                          <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                        ) : batchResumeCheckpoint.recoveryScope === 'daily-reset' ? (
+                          <Calendar className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                        ) : (
+                          <Clock className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                        )}
+                        <span className={`text-sm font-bold ${
+                          batchResumeCheckpoint.status === 'manual_review'
+                            ? 'text-rose-700 dark:text-rose-300'
+                            : batchResumeCheckpoint.recoveryScope === 'daily-reset'
+                              ? 'text-amber-700 dark:text-amber-300'
+                              : 'text-blue-700 dark:text-blue-300'
+                        }`}>
+                          {batchResumeCheckpoint.status === 'manual_review'
+                            ? (language === 'en' ? 'Auto-Resume Cap Reached — Manual Review Required' : '연속 자동 재개 상한 도달 — 수동 확인 필요')
+                            : batchResumeCheckpoint.recoveryScope === 'daily-reset'
+                              ? (language === 'en' ? 'Daily Quota Reset · Next Collection Scheduled' : '일일 한도 리셋 대기 · 다음 수집 자동 예약됨')
+                              : (language === 'en' ? 'Cooldown Recovery · Next Collection Scheduled' : '쿨다운 해제 대기 · 다음 수집 자동 예약됨')}
+                        </span>
+                      </div>
+                      {batchResumeCheckpoint.status === 'scheduled_resume' && (
+                        <div className="font-mono text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100 shrink-0">
+                          {batchResumeSecondsLeft > 0
+                            ? `${formatCountdownHms(batchResumeSecondsLeft)} ${language === 'en' ? 'remaining' : '남음'}`
+                            : (language === 'en' ? 'Ready to resume...' : '자동 재개 준비 중...')}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                      <p className="font-medium text-slate-800 dark:text-slate-200 break-words">
+                        {batchResumeCheckpoint.syncSummary}
+                      </p>
+                      <p className="text-slate-500 dark:text-slate-400 break-words">
+                        {language === 'en' ? 'Reason: ' : '중단 사유: '}
+                        {batchResumeCheckpoint.reasonMessage}
+                      </p>
+                      <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                        {language === 'en'
+                          ? `Resume at ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('en-US')} · Remaining budget ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}m · Every ${batchResumeCheckpoint.intervalSec}s (${batchResumeCheckpoint.itemsPerBatch}/batch) · Carried +${batchResumeCheckpoint.addedCount}/~${batchResumeCheckpoint.updatedCount} · Attempt ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}`
+                          : `예정 시각 ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('ko-KR')} · 잔여 목표 ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}분 · 간격 ${batchResumeCheckpoint.intervalSec}초 (${batchResumeCheckpoint.itemsPerBatch}건/회) · 누적 신규 ${batchResumeCheckpoint.addedCount}건 / 업데이트 ${batchResumeCheckpoint.updatedCount}건 · 자동재개 ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}회`}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+                      <button
+                        type="button"
+                        onClick={handleCancelBatchSchedule}
+                        className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                        {language === 'en' ? 'Cancel Schedule' : '예약 취소'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleResumeBatchFromCheckpoint(batchResumeCheckpoint, false)}
+                        className="px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-xs font-bold flex items-center gap-1.5 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <Play className="w-3.5 h-3.5" />
+                        {language === 'en' ? 'Resume Now' : '지금 즉시 재개'}
+                      </button>
+                    </div>
+                  </div>
+                )}
                 
                 {!isBatchCollecting && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
@@ -20163,16 +20729,19 @@ export default function App() {
                 <div className="flex gap-3">
                   {!isBatchCollecting ? (
                     <button
-                      onClick={handleStartBatchCollection}
-                      className="flex-1 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99]"
+                      type="button"
+                      disabled={isFlushingBeforeStop}
+                      onClick={() => void handleStartBatchCollection()}
+                      className="flex-1 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold rounded-xl hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99] whitespace-nowrap cursor-pointer"
                     >
                       <Download className="w-5 h-5" />
                       {language === 'en' ? 'Start Continuous Auto-Collection' : '연속 자동 수집 시작'}
                     </button>
                   ) : (
                     <button
-                      onClick={handleStopBatchCollection}
-                      className="flex-1 py-4 bg-red-500 text-white font-bold rounded-xl hover:bg-red-600 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99]"
+                      type="button"
+                      onClick={() => handleStopBatchCollection(false)}
+                      className="flex-1 py-4 bg-red-500 text-white font-bold rounded-xl hover:bg-red-600 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99] whitespace-nowrap cursor-pointer"
                     >
                       <XCircle className="w-5 h-5" />
                       {language === 'en' ? 'Stop Continuous Auto-Collection' : '연속 자동 수집 중지'}

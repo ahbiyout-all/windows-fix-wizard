@@ -21,11 +21,13 @@ import {
   pruneExpiredCircuitBreakers,
   discoverLiveModels,
   discoverAndRotateModels,
+  isDiscoverAndRotateInFlight,
   benchmarkAndRotateModels,
   scoreKoreanJsonBenchmark,
   callExternalFreeProvider,
   callUnifiedKeylessPool,
   getRankedKeylessPool,
+  computeKeylessRecoveryWindow,
   probeExternalProvider,
   probeCustomKeylessEndpoint,
   isSafePublicHttpsUrl,
@@ -46,7 +48,8 @@ import {
   SYSTEM_CONFIG_KEY_FIELDS,
   type ProviderId,
   type WorkloadType,
-  type CustomKeylessEndpoint
+  type CustomKeylessEndpoint,
+  type AiProviderRecoveryItem
 } from "./lib/ai-resilience-router";
 import {
   verifyUrlWithStatus,
@@ -116,8 +119,67 @@ const sanitizePlainObject = (item: any): Record<string, any> | null => {
 // Global inline cache and throttling configurations to self-heal and avoid 429 quota exhaustion
 const verifiedModelsCache = new Map<string, { model: string; timestamp: number }>();
 const keyThrottledUntil = new Map<string, number>();
+const keyDailyExhaustedUntil = new Map<string, number>();
 const searchGroundingThrottledKeys = new Map<string, number>();
 let isSyncInProgress = false;
+
+function getNextPacificMidnightResetMs(now = Date.now()): number {
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  });
+  const getPtDateStr = (ms: number) => {
+    const parts = formatter.formatToParts(new Date(ms));
+    const map: Record<string, string> = {};
+    for (const p of parts) map[p.type] = p.value;
+    return {
+      dateStr: `${map.year}-${map.month}-${map.day}`,
+      hour: Number(map.hour === '24' ? '0' : map.hour),
+      minute: Number(map.minute)
+    };
+  };
+  const startDate = getPtDateStr(now).dateStr;
+  // Advance in 10-minute increments up to 26 hours until local Pacific date rolls over, plus 5m buffer
+  for (let offsetMin = 10; offsetMin <= 26 * 60; offsetMin += 10) {
+    const candidate = now + offsetMin * 60 * 1000;
+    const pt = getPtDateStr(candidate);
+    if (pt.dateStr !== startDate && pt.hour === 0) {
+      return candidate + 5 * 60 * 1000;
+    }
+  }
+  return now + 24 * 60 * 60 * 1000;
+}
+
+function getNextUtcMidnightResetMs(now = Date.now()): number {
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 0, 5, 0);
+}
+
+function markGeminiKeyRateLimited(keyName: string, err: any, now = Date.now()) {
+  const raw = getCleanErrorMessage(err);
+  const isDailyRpd = /per.?day|requestsperday|\brpd\b|daily|free_tier_requests.*day|하루\s*사용량|quota\s*exceeded.*day/i.test(raw);
+  if (isDailyRpd) {
+    const resetAt = getNextPacificMidnightResetMs(now);
+    keyDailyExhaustedUntil.set(keyName, resetAt);
+    keyThrottledUntil.set(keyName, resetAt);
+    return;
+  }
+  const retryMatch = raw.match(/retry\s*(?:in|after)\s*(\d+(?:\.\d+)?)\s*(s|sec|seconds?|m|min)/i);
+  let cooldownMs = 15 * 60 * 1000;
+  if (retryMatch) {
+    const val = parseFloat(retryMatch[1]);
+    const unit = retryMatch[2].toLowerCase();
+    if (Number.isFinite(val) && val > 0) {
+      cooldownMs = Math.max(60 * 1000, Math.min(30 * 60 * 1000, Math.ceil(val * (unit.startsWith('m') ? 60000 : 1000))));
+    }
+  }
+  keyThrottledUntil.set(keyName, now + cooldownMs);
+}
 
 // Alert Core Sentinel Variables
 let consecutiveFailures = 0;
@@ -273,7 +335,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.21';
+  return '3.123.23';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1903,7 +1965,7 @@ async function executeServerGeminiCall(
                 break;
               }
               if (firstClass.type === 'QUOTA_EXHAUSTED_429') {
-                keyThrottledUntil.set(k.name, now + 15 * 60 * 1000);
+                markGeminiKeyRateLimited(k.name, firstTryErr, now);
                 lastError = firstTryErr;
                 break;
               }
@@ -1990,7 +2052,7 @@ async function executeServerGeminiCall(
             break;
           }
           if (classified.type === 'QUOTA_EXHAUSTED_429') {
-            keyThrottledUntil.set(k.name, now + 15 * 60 * 1000);
+            markGeminiKeyRateLimited(k.name, err, now);
             break;
           }
           transientErrorsOnKey++;
@@ -2466,6 +2528,8 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   const addedSummaryItems: Array<{ id: string; code: string; title: string; category: string }> = [];
   let totalAdded = 0;
   let totalUpdated = 0;
+  let duplicateFilteredCount = 0;
+  let consecutiveEmptyAiPasses = 0;
   let lastModelUsed = '';
   let lastCategoryUsed = primaryCategory;
   let lastFailureReason = '';
@@ -2481,17 +2545,22 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
       .filter((i: any) => i?.category === categoryName)
       .map((i: any) => String(i.code || '').trim())
       .filter(Boolean);
-    const recentCodes = localIssues
-      .slice(-70)
+    const allDbCodes = localIssues
       .map((i: any) => String(i.code || '').trim())
       .filter(Boolean);
-    const avoidCodesStr = Array.from(new Set([...existingCodesInCat, ...recentCodes, ...rejectedCodesThisRun])).join(', ');
-    const recentTitlesStr = localIssues
+    const avoidCodesStr = Array.from(new Set([...existingCodesInCat, ...rejectedCodesThisRun, ...allDbCodes]))
+      .slice(0, 280)
+      .join(', ');
+    const catTitles = localIssues
       .filter((i: any) => i?.category === categoryName)
       .slice(-20)
       .map((i: any) => i.title)
-      .filter(Boolean)
-      .join(', ');
+      .filter(Boolean);
+    const globalRecentTitles = localIssues
+      .slice(-20)
+      .map((i: any) => i.title)
+      .filter(Boolean);
+    const recentTitlesStr = Array.from(new Set([...catTitles, ...globalRecentTitles])).join(', ');
 
     return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
 Category focus: "${categoryName}".
@@ -2499,7 +2568,7 @@ Target OS focus: ${JSON.stringify(targetWindowsVersions)}.
 CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Pass #${passNum}):
 - Return a JSON array containing EXACTLY ${requestedCount} distinct items (length === ${requestedCount}).
 - NEVER generate ANY of these already-registered error codes: [${avoidCodesStr}].
-- Do NOT repeat or paraphrase existing titles: [${recentTitlesStr.substring(0, 800)}].
+- Do NOT repeat or paraphrase existing titles: [${recentTitlesStr.substring(0, 1200)}].
 
 Requirements for each item:
 1. Specific Windows error code (e.g. 0x80070490, 0x8024001e, DRIVER_POWER_STATE_FAILURE, 0x88890008).
@@ -2562,8 +2631,8 @@ IMPORTANT JSON FORMATTING RULES:
       const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
         registry: latestRegistry,
         maxTokens: 2800,
-        timeoutMs: 36000,
-        maxCooldownWaitMs: 35000,
+        timeoutMs: 26000,
+        maxCooldownWaitMs: 12000,
         preferAlternateAfter: lastWinningKeylessSourceKey
       });
       if (unifiedRes?.text) {
@@ -2648,7 +2717,7 @@ IMPORTANT JSON FORMATTING RULES:
             onlyInvalidKeyErrors = false;
             if (classified.type === 'QUOTA_EXHAUSTED_429') {
               recordApiKeyUsageMetric(k.name, 'throttled');
-              keyThrottledUntil.set(k.name, Date.now() + 15 * 60 * 1000);
+              markGeminiKeyRateLimited(k.name, genErr, Date.now());
               break;
             }
             recordApiKeyUsageMetric(k.name, 'failure');
@@ -2664,19 +2733,16 @@ IMPORTANT JSON FORMATTING RULES:
       }
     }
 
-    // 3. Keyed external free-tier + Keyless fallback (always reachable; allows paced retry if Step 1 hit burst cooldown)
+    // 3. Keyed external free-tier + Keyless fallback (avoid duplicate keyless exhaustion in same pass if Step 1 already ran keyless pool)
     if (!rawText) {
       let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 2800 });
-      if (!secResult && latestRegistry.keylessFallbackEnabled !== false) {
-        if (preferKeylessFirst) {
-          await new Promise((r) => setTimeout(r, 2500));
-        }
+      if (!secResult && !preferKeylessFirst && latestRegistry.keylessFallbackEnabled !== false) {
         lastKeySourceAttempted = 'KEYLESS_NO_AUTH';
         const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
           registry: latestRegistry,
           maxTokens: 2800,
-          timeoutMs: 36000,
-          maxCooldownWaitMs: 35000,
+          timeoutMs: 26000,
+          maxCooldownWaitMs: 12000,
           preferAlternateAfter: lastWinningKeylessSourceKey
         });
         if (unifiedRes) {
@@ -2701,7 +2767,18 @@ IMPORTANT JSON FORMATTING RULES:
       }
     }
 
-    if (!rawText.trim()) continue;
+    if (!rawText.trim()) {
+      consecutiveEmptyAiPasses++;
+      if (!lastFailureReason && lastKeylessFailureReason) {
+        lastFailureReason = lastKeylessFailureReason;
+      }
+      if (consecutiveEmptyAiPasses >= 2) {
+        console.warn(`[Engine Sync] Stopping early after ${consecutiveEmptyAiPasses} empty AI passes to avoid extended timeout stalls.`);
+        break;
+      }
+      continue;
+    }
+    consecutiveEmptyAiPasses = 0;
 
     let parsedItems: any[] = [];
     try {
@@ -2821,8 +2898,11 @@ IMPORTANT JSON FORMATTING RULES:
       lastCategoryUsed = categoryName;
       localIssues = readLocalCollection('issues');
       for (const acc of acceptedPass) {
+        const accCodeLower = String(acc.code || '').toLowerCase().trim();
         const savedMatch = localIssues.find(
-          (i: any) => i.code === acc.code && i.title === acc.title
+          (i: any) =>
+            String(i.code || '').toLowerCase().trim() === accCodeLower &&
+            String(i.title || '').toLowerCase().trim() === String(acc.title || '').toLowerCase().trim()
         );
         addedSummaryItems.push({
           id: savedMatch?.id || `ai-cron-${Date.now()}`,
@@ -2832,6 +2912,7 @@ IMPORTANT JSON FORMATTING RULES:
         });
       }
     } else {
+      duplicateFilteredCount += parsedItems.length;
       lastFailureReason = `${modelUsed || providerUsed || 'AI'} 후보 ${parsedItems.length}건 중복·유효성 필터로 보류`;
     }
   }
@@ -2870,12 +2951,16 @@ IMPORTANT JSON FORMATTING RULES:
   }
 
   console.log(`[Engine Sync] Synchronization standby: ${lastFailureReason || 'All models busy or duplicate candidates only'}`);
+  const isDuplicateOnlyHold = duplicateFilteredCount > 0 && /후보 \d+건 중복/.test(lastFailureReason);
   return {
     success: false,
-    throttled: true,
-    standby: true,
+    throttled: !isDuplicateOnlyHold,
+    standby: !isDuplicateOnlyHold,
+    duplicateHold: isDuplicateOnlyHold,
     keySourceUsed: lastKeySourceAttempted || validKeys[0]?.name || 'KEYLESS_NO_AUTH',
-    message: `API Standby (${lastFailureReason.substring(0, 100) || 'Temporary server load or awaiting candidates'})`
+    message: isDuplicateOnlyHold
+      ? `Duplicate Filter Hold (${lastFailureReason.substring(0, 100)})`
+      : `API Standby (${lastFailureReason.substring(0, 100) || 'Temporary server load or awaiting candidates'})`
   };
 }
 
@@ -4027,7 +4112,7 @@ const runScheduledModelDiscovery = async (forceRotate = false) => {
 };
 setTimeout(() => {
   void runScheduledModelDiscovery(false);
-}, 85000);
+}, 65000);
 cron.schedule("15 */6 * * *", () => {
   void runScheduledModelDiscovery(true);
 });
@@ -4105,6 +4190,13 @@ function getIntervalHoursFromCronExpr(cronExpr: string): number {
 
 async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
   if (isCadenceWatchdogRunning || isSyncInProgress) return;
+  if (isDiscoverAndRotateInFlight()) {
+    // Wait briefly so boot/6h model discovery & benchmark never collide with collector watchdog
+    for (let w = 0; w < 6 && isDiscoverAndRotateInFlight(); w++) {
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    if (isDiscoverAndRotateInFlight() || isCadenceWatchdogRunning || isSyncInProgress) return;
+  }
   isCadenceWatchdogRunning = true;
   try {
     const optPath = path.join(DATA_DIR, 'github-collector-options.json');
@@ -4177,9 +4269,9 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
 
     const deficit = targetBatchSize - collectedInWindow;
     const modeLabel = collectedInWindow === 0 ? 'watchdog-catchup' : 'watchdog-topup';
-    // Persist cooldown timestamp BEFORE executing runAiSync so restarts/crashes won't re-trigger immediately
+    // Persist cooldown timestamp & reset lastAddedCount BEFORE executing runAiSync so stale counts never linger
     lastWatchdogCatchupAt = nowMs;
-    persistWatchdogState({ lastCatchupAt: nowMs, lastReason: reason, lastMode: modeLabel });
+    persistWatchdogState({ lastCatchupAt: nowMs, lastReason: reason, lastMode: modeLabel, lastAddedCount: 0 });
 
     await logSyncEvent({
       type: 'info',
@@ -4218,7 +4310,7 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
 
 setTimeout(() => {
   void runCollectorCadenceWatchdog('boot');
-}, 75000);
+}, 120000);
 cron.schedule('10,40 * * * *', () => {
   void runCollectorCadenceWatchdog('cron-30m');
 });
@@ -5813,6 +5905,147 @@ async function startServer() {
     };
   };
 
+  const computeGlobalAiRecoveryWindow = (exhaustionHint?: string) => {
+    const now = Date.now();
+    const registry = loadAiModelRegistry();
+    pruneExpiredCircuitBreakers(registry);
+
+    const allKeys = getAllAvailableKeys();
+    const providers: AiProviderRecoveryItem[] = [];
+    let readyGeminiCount = 0;
+    const tempRecoveryTimes: number[] = [];
+    const dailyRecoveryTimes: number[] = [];
+
+    for (const k of allKeys) {
+      if (k.isPlaceholder) {
+        const invalidUntil = keyInvalidUntil.get(k.value) || 0;
+        if (invalidUntil > now) {
+          providers.push({
+            id: `gemini:${k.name}`,
+            label: `Gemini (${k.name})`,
+            kind: 'gemini',
+            status: 'cooldown',
+            remainingSec: Math.max(1, Math.ceil((invalidUntil - now) / 1000)),
+            recoveryAt: invalidUntil,
+            reason: 'Invalid key quarantine cooldown'
+          });
+          tempRecoveryTimes.push(invalidUntil);
+        }
+        continue;
+      }
+
+      const dailyUntil = keyDailyExhaustedUntil.get(k.name) || 0;
+      const throttledUntil = keyThrottledUntil.get(k.name) || 0;
+      if (dailyUntil > now) {
+        providers.push({
+          id: `gemini:${k.name}`,
+          label: `Gemini (${k.name})`,
+          kind: 'gemini',
+          status: 'daily-reset',
+          remainingSec: Math.max(1, Math.ceil((dailyUntil - now) / 1000)),
+          recoveryAt: dailyUntil,
+          reason: 'Gemini 일일 할당량(RPD) 소진 · 자정(PT) 리셋 대기'
+        });
+        dailyRecoveryTimes.push(dailyUntil);
+      } else if (throttledUntil > now) {
+        providers.push({
+          id: `gemini:${k.name}`,
+          label: `Gemini (${k.name})`,
+          kind: 'gemini',
+          status: 'cooldown',
+          remainingSec: Math.max(1, Math.ceil((throttledUntil - now) / 1000)),
+          recoveryAt: throttledUntil,
+          reason: 'Gemini 429 일시 속도 제한 쿨다운'
+        });
+        tempRecoveryTimes.push(throttledUntil);
+      } else {
+        readyGeminiCount++;
+        providers.push({
+          id: `gemini:${k.name}`,
+          label: `Gemini (${k.name})`,
+          kind: 'gemini',
+          status: 'ready',
+          remainingSec: 0,
+          recoveryAt: null
+        });
+      }
+    }
+
+    const keyless = computeKeylessRecoveryWindow(registry);
+    for (const p of keyless.providers) {
+      providers.push(p);
+      if (p.recoveryAt && p.recoveryAt > now) {
+        tempRecoveryTimes.push(p.recoveryAt);
+      }
+    }
+
+    const hintLower = String(exhaustionHint || '').toLowerCase();
+    const hintIsDaily = hintLower.includes('daily') || hintLower.includes('하루') || hintLower.includes('quota_exceeded');
+    const hintIsExhausted = hintLower.length > 0;
+
+    const validTemp = tempRecoveryTimes.filter((ts) => Number.isFinite(ts) && ts > now);
+    const validDaily = dailyRecoveryTimes.filter((ts) => Number.isFinite(ts) && ts > now);
+
+    let earliestRecoveryAt: number;
+    let scope: 'temporary-cooldown' | 'daily-reset';
+    let reason: string;
+
+    if (validTemp.length > 0 && (!hintIsDaily || keyless.readyProvidersCount === 0)) {
+      earliestRecoveryAt = Math.min(...validTemp) + 15 * 1000;
+      const waitHrs = (earliestRecoveryAt - now) / 3600000;
+      scope = waitHrs >= 3 ? 'daily-reset' : 'temporary-cooldown';
+      reason = scope === 'daily-reset'
+        ? '장기 할당량 쿨다운 해제 시각 기준 자동 예약'
+        : '일시 쿨다운/서킷 브레이커 해제 시각 기준 자동 예약';
+    } else if (validDaily.length > 0 || hintIsDaily) {
+      const nextPt = getNextPacificMidnightResetMs(now);
+      const nextUtc = getNextUtcMidnightResetMs(now);
+      earliestRecoveryAt = validDaily.length > 0
+        ? Math.min(...validDaily)
+        : Math.min(nextPt, nextUtc);
+      scope = 'daily-reset';
+      reason = '일일 API 할당량 리셋 시각(UTC/PT 자정 + 5분 안전 여유) 기준 자동 예약';
+    } else if (hintIsExhausted) {
+      // Conservative 15m recovery cooldown when external/keyless pools failed transiently without explicit Retry-After header
+      earliestRecoveryAt = now + 15 * 60 * 1000;
+      scope = 'temporary-cooldown';
+      reason = '전 AI 풀 일시 응답 불가 — 안전 쿨다운(15분) 후 자동 재개 예약';
+    } else {
+      earliestRecoveryAt = now + 60 * 1000;
+      scope = 'temporary-cooldown';
+      reason = '현재 가용 AI 공급자 확인됨';
+    }
+
+    const waitSeconds = Math.max(15, Math.ceil((earliestRecoveryAt - now) / 1000));
+    return {
+      hasHealthyNow: readyGeminiCount > 0 || keyless.readyProvidersCount > 0,
+      readyGeminiCount,
+      readyExternalOrKeylessCount: keyless.readyProvidersCount,
+      earliestRecoveryAt,
+      earliestRecoveryIso: new Date(earliestRecoveryAt).toISOString(),
+      waitSeconds,
+      scope,
+      reason,
+      nextDailyResetAt: Math.min(getNextPacificMidnightResetMs(now), getNextUtcMidnightResetMs(now)),
+      nextPacificResetAt: getNextPacificMidnightResetMs(now),
+      nextUtcResetAt: getNextUtcMidnightResetMs(now),
+      providers
+    };
+  };
+
+  app.get("/api/ai/recovery-window", requireAdmin, (req, res) => {
+    try {
+      const hint = typeof req.query?.hint === 'string' ? req.query.hint : undefined;
+      const summary = computeGlobalAiRecoveryWindow(hint);
+      res.json({
+        success: true,
+        ...summary
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err?.message || 'Failed to compute recovery window' });
+    }
+  });
+
   app.get("/api/ai/resilience-status", requireAdmin, (req, res) => {
     try {
       const registry = loadAiModelRegistry();
@@ -5995,7 +6228,7 @@ async function startServer() {
           ...(registry.rotationHistory || [])
         ].slice(0, 25);
 
-        saveAiModelRegistry(registry);
+        saveAiModelRegistry(registry, { skipCircuitMerge: true });
         await logSyncEvent({
           type: 'info',
           source: 'ai-auto-rotation',
@@ -6255,7 +6488,7 @@ async function startServer() {
           ep.lastError = undefined;
         }
       }
-      saveAiModelRegistry(registry);
+      saveAiModelRegistry(registry, { skipCircuitMerge: true });
       res.json({ success: true, registry });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -10879,6 +11112,7 @@ jobs:
     lastSyncErrorTime = 0;
     keyInvalidUntil.clear();
     keyThrottledUntil.clear();
+    keyDailyExhaustedUntil.clear();
     
     runAiSync(); // Trigger async
     res.json({ success: true, message: "Engine sync triggered." });

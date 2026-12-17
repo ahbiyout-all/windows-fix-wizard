@@ -1,6 +1,6 @@
-# 🛠️ Windows Fix Wizard - GitHub Repository Documentation (v3.123.21)
+# 🛠️ Windows Fix Wizard - GitHub Repository Documentation (v3.123.23)
 
-[![Version](https://img.shields.io/badge/version-v3.123.21-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
+[![Version](https://img.shields.io/badge/version-v3.123.23-blue.svg?style=flat-square)](https://github.com/AhBiYout-all/windows-fix-wizard/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](../LICENSE)
 [![GitHub Pages Deploy](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/deploy-pages.yml)
 [![GitOps Collector](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml/badge.svg)](https://github.com/AhBiYout-all/windows-fix-wizard/actions/workflows/windows-fix-collector.yml)
@@ -21,7 +21,7 @@
 ## 🌟 핵심 기술 스택 및 아키텍처
 1. **Frontend**: React 19, Vite, Tailwind CSS v4, Workbox PWA (`NetworkOnly` 정적 JSON), 무로그인 즉시 이용 체계(익명 `winfix_client_voter_id` 추천 · `LocalStorage`+`IndexedDB` `나의 실험실`), 2탭 관리자 전용 인증(`관리자 이메일 로그인` / `관리자 비상 인증`), 5대 관리자 콘솔 서브탭(`이슈 DB · 백업 · 관리자` 포함), 4단계 증상 선택형 진단 마법사(`SymptomDiagnosticWizard`), Pre-Flight AST·린트 및 자동 롤백 컴파일러(`src/utils/psRollback.ts`), PowerShell 샌드박스·실행 기록 사이드바, 실시간 `PagesDeploymentLogMonitor`
 2. **Backend**: Express (TypeScript/Node.js), esbuild, Nodemailer, `DATA_DIR` 일관 스토리지, Zero Cloud DB (`data/*.json` `220+` 이슈 원자적 로컬 저장 + `src/data/knownIssues.ts` 자동 시드 동기화 + Git Trees API 단일 원자 커밋), `ensureDailyQuotaStatsUpToToday` 실측 일일 할당량 자동 보정, 6시간 주기(`30 */6 * * *`) Microsoft Learn 검색 + 무료 AI 우선 깨진 참고 링크 자동 교정 엔진(`lib/link-repair-engine.ts` · 6홉 리다이렉트 & `isGenericMicrosoftLandingUrl`/`isOffTopicMicrosoftUrl` 오매칭 차단 + `brokenLinks` 실시간 정합화)
-3. **AI Engine**: 14종 AI 프로바이더 + 하이브리드 무가입·무키 자동 발굴/자동 교체 라우터(`lib/ai-resilience-router.ts`: Gemini 멀티키 페일오버 + Groq · Mistral · NVIDIA · Cohere · OpenRouter `:free` · OpenCode Zen `$0` · Cloudflare · HF · Cerebras · DeepInfra · Pollinations · OVHcloud · Duck.ai + `Kilo Code`/`LLM7`/공개 디렉터리/웹 검색 시드 우선 발굴 `custom:*` 키리스) · 6시간 주기(`15 */6 * * *`) 한국어 JSON 벤치마크 자동 순환 · 모델별 서킷 브레이커 · 시간 제한 쿨다운(`cooldownUntil`) 및 온디맨드 3차 자가 복구 · 진단 응답 정규화(`normalizeDiagnosticJsonResponse`) · `isInvalidOrRefusalIssue` 거절 스텁 차단
+3. **AI Engine**: 14종 AI 프로바이더 + 하이브리드 무가입·무키 자동 발굴/자동 교체 라우터(`lib/ai-resilience-router.ts`: Gemini 멀티키 페일오버 + Groq · Mistral · NVIDIA · Cohere · OpenRouter `:free` · OpenCode Zen `$0` · Cloudflare · HF · Cerebras · DeepInfra · Pollinations 알리아스 연동 · OVHcloud · Duck.ai + `Kilo Code` `-free`/`:free`·공개 디렉터리/웹 검색 시드 우선 발굴 `custom:*` 키리스) · 6시간 주기(`15 */6 * * *`) 한국어 JSON 벤치마크 자동 순환 · 모델별 서킷 브레이커 실시간 카운트 · 시간 제한 쿨다운(`cooldownUntil`) 및 온디맨드 3차 자가 복구 · 진단 응답 정규화(`normalizeDiagnosticJsonResponse`) · `isInvalidOrRefusalIssue` 거절 스텁 차단
 4. **Data Persistence & 3각 자동 연동**:
    - **Jamstack Static CDN & PWA**: `data/issues.json`, `data/github-feed.json`, `data/ai-model-registry.json`, `data/github-collector-options.json`을 GitHub Pages 정적 빌드에 포함해 0원 서빙
    - **Browser Storage**: High-Capacity IndexedDB (`src/utils/idbStorage.ts`) 기반 고속 인메모리 검색 및 사용자 지정 저장소·브랜치 병합
