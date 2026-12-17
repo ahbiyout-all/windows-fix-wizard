@@ -11868,5 +11868,81 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-17T19:52:20.451+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x800706B5",
+    "title": "Windows Defender 정의 업데이트 실패 및 레거시 호환 문제로 인한 보안 기능 중단",
+    "title_en": "Windows Defender Definition Update Failure Due to Legacy Compatibility Issues",
+    "symptoms": "Windows 보안의 바이러스 및 위협 방지에서 정의 업데이트 시 0x800706B5 오류가 반복되며, 오래된 서드파티 백신이나 구형 보안 도구가 함께 설치된 경우 실시간 보호가 비활성화되거나 정의 파일이 갱신되지 않습니다. 작업 관리자에서 보안 관련 서비스가 간헐적으로 중지되고, 보호 기능이 '사용 안 함'으로 표시되는 경우가 있습니다.",
+    "symptoms_en": "Windows Security repeatedly fails to update virus definitions with 0x800706B5, especially when older third-party antivirus or legacy security tools are installed. Real-time protection may be disabled or definition files may not refresh, and security-related services can intermittently stop.",
+    "script": "Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureVersion, AntivirusSignatureLastUpdated; Get-Service WinDefend, WdNisSvc, MpSvc | Select-Object Name, Status, StartType",
+    "manualSteps": [
+      "Windows 보안 > 바이러스 및 위협 방지 > 보호 업데이트에서 정의 업데이트 상태를 확인합니다.",
+      "설정 > 앱 > 설치된 앱에서 구형 서드파티 보안 프로그램을 제거하고 재부팅합니다.",
+      "관리자 권한 PowerShell에서 Get-MpComputerStatus로 실시간 보호 및 정의 버전을 확인합니다.",
+      "Windows 보안 > 설정 > 바이러스 및 위협 방지 설정 > 고급 설정에서 레거시 호환 관련 옵션이 있으면 최신 Windows 버전과 호환되는 구성으로 조정합니다.",
+      "문제 지속 시 Microsoft Update 카탈로그에서 최신 Windows 보안 플랫폼 업데이트를 설치하고 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Check Windows Security > Virus & threat protection > Protection updates for definition update status.",
+      "Remove older third-party security software from Settings > Apps > Installed apps and reboot.",
+      "Run an elevated PowerShell and check real-time protection and definition version with Get-MpComputerStatus.",
+      "In Windows Security > Settings > Virus & threat protection settings > Advanced settings, adjust legacy compatibility-related options if present to match the current Windows version.",
+      "If the issue persists, install the latest Windows security platform update from the Microsoft Update Catalog and reboot."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505125313-0",
+    "createdAt": "2026-12-17T19:58:07.286+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:58:50.079+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x8007064A",
+    "title": "구형 드라이버와 최신 Windows 간 호환 문제로 인한 장치 설치 실패",
+    "title_en": "Device Installation Failure Due to Legacy Driver Compatibility with Modern Windows",
+    "symptoms": "새 또는 구형 하드웨어를 연결하면 장치 관리자에 오류 표시가 생기고, 드라이버 설치 시 0x8007064A 오류가 나타날 수 있습니다. 특히 오래된 USB, 프린터, 스캐너 또는 산업용 장치 드라이버가 최신 Windows의 보안 및 드라이버 서명 요구 사항과 충돌하여 설치가 중단되거나 장치가 인식되지 않을 수 있습니다.",
+    "symptoms_en": "Connecting older or new hardware may show an error in Device Manager and trigger 0x8007064A during driver installation. Legacy USB, printer, scanner, or industrial device drivers may conflict with modern Windows security and driver signing requirements, causing installation to stop or the device to be unrecognized.",
+    "script": "Get-PnpDevice | Where-Object { $_.Status -ne 'OK' } | Select-Object FriendlyName, InstanceId, Status, Problem; pnputil /enum-drivers",
+    "manualSteps": [
+      "장치 관리자에서 문제가 있는 장치의 속성 > 일반 및 드라이버 탭에서 오류 코드와 드라이버 상태를 확인합니다.",
+      "제조사 공식 사이트에서 Windows 11 또는 최신 Windows 10용 호환 드라이버를 받아 설치합니다.",
+      "구형 드라이버를 제거해야 하는 경우 장치 관리자에서 장치를 제거한 후 하드웨어를 다시 연결합니다.",
+      "관리자 권한 PowerShell에서 Get-PnpDevice와 pnputil /enum-drivers로 드라이버 패키지 및 장치 상태를 확인합니다.",
+      "서명되지 않은 구형 드라이버가 필요한 경우 조직의 보안 정책에 따라 제한적으로 테스트하고, 가능하면 최신 호환 드라이버로 대체합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check the device's General and Driver tabs for the error code and driver status.",
+      "Download and install compatible drivers for Windows 11 or the latest Windows 10 from the manufacturer's official site.",
+      "If needed, remove the device in Device Manager to uninstall the old driver, then reconnect the hardware.",
+      "Run Get-PnpDevice and pnputil /enum-drivers from an elevated PowerShell to check device and driver package status.",
+      "If an unsigned legacy driver is required, test only under organizational security policy and prefer a modern compatible driver when possible."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797505130081-1",
+    "createdAt": "2026-12-17T19:58:07.286+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:58:54.112+09:00",
+    "verificationStatus": "verified"
   }
 ];
