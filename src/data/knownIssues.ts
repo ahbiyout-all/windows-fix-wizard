@@ -12350,5 +12350,234 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "hasBrokenLinks": true,
     "lastLinkCheckAt": "2026-12-17T20:07:26.484+09:00"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x1000007E",
+    "title": "레거시 드라이버와 최신 Windows 간 호환성 문제로 인한 시스템 오류(0x1000007E)",
+    "title_en": "Legacy Driver Compatibility with Modern Windows Causing SYSTEM_THREAD_EXCEPTION_NOT_HANDLED (0x1000007E)",
+    "symptoms": "구형 하드웨어나 오래된 드라이버(예: 오래된 사운드 카드, 프린터, 구형 네트워크 어댑터, 레거시 저장장치 컨트롤러)를 최신 Windows 10/11에 연결하면 부팅 직후 또는 특정 장치 사용 시 블루스크린과 함께 0x1000007E 오류가 발생할 수 있습니다. 증상은 시스템 멈춤, 예기치 않은 재부팅, 특정 장치 인식 실패, 이벤트 뷰어에 드라이버 관련 오류 기록, 게임이나 구형 애플리케이션 실행 시 갑작스러운 종료 등으로 나타납니다. 특히 레거시 소프트웨어와 구형 주변기기를 함께 사용할 때 간헐적으로 발생하여 원인 파악이 어려울 수 있습니다.",
+    "symptoms_en": "Connecting older hardware or outdated drivers (such as legacy sound cards, printers, old network adapters, or legacy storage controllers) to modern Windows 10/11 can trigger a blue screen with 0x1000007E during boot or when a specific device is used. Symptoms include system hangs, unexpected reboots, failure to recognize certain devices, driver-related errors in Event Viewer, and sudden shutdowns when running games or legacy applications. The issue may be intermittent when legacy software and older peripherals are used together, making diagnosis difficult.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001,1000,4101,4102} -MaxEvents 50 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그를 열어 0x1000007E 발생 시각과 관련된 드라이버 또는 장치 이름을 확인합니다.",
+      "문제가 되는 레거시 장치의 제조사 웹사이트에서 최신 Windows 10/11 호환 드라이버가 있는지 확인하고, 있으면 설치합니다.",
+      "최신 드라이버가 없으면 해당 장치를 사용하지 않을 때는 장치 관리자에서 사용 안 함으로 설정하거나, 가능하면 최신 하드웨어로 교체합니다.",
+      "드라이버 롤백이 가능한 경우 장치 관리자에서 이전 드라이버 버전으로 되돌립니다.",
+      "호환성 문제를 줄이기 위해 Windows 업데이트를 적용하고, 필요 시 시스템 복원 지점으로 되돌립니다.",
+      "구형 장치를 계속 사용해야 한다면 레거시 지원 모드나 호환 모드에서 애플리케이션을 실행하고, 안정적인지 모니터링합니다."
+    ],
+    "manualSteps_en": [
+      "Open Event Viewer and check the System log around the time of the 0x1000007E error to identify the driver or device involved.",
+      "Check the manufacturer's website for the legacy device for a Windows 10/11-compatible driver and install it if available.",
+      "If no updated driver exists, disable the device in Device Manager when it is not needed, or consider replacing it with modern hardware.",
+      "If a driver rollback is available, revert to the previous driver version in Device Manager.",
+      "Apply Windows updates and, if needed, restore to a system restore point to reduce compatibility issues.",
+      "If the legacy device must remain in use, run applications in compatibility mode and monitor stability."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797507563494-0",
+    "createdAt": "2026-12-17T20:10:07.278+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:39:23.908+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x800706FD",
+    "title": "Microsoft Store 앱 설치 중 성능 저하 및 프리징 (0x800706FD)",
+    "title_en": "Performance Degradation and Freezing During Microsoft Store App Installation (0x800706FD)",
+    "symptoms": "Microsoft Store에서 앱을 설치하거나 업데이트할 때 다운로드 단계가 비정상적으로 느려지고, 설치 관리자 창이 몇 분간 응답하지 않는 현상이 발생합니다. 작업 관리자에서는 AppInstaller 또는 WSAppInstall 관련 프로세스의 CPU와 디스크 사용률이 일시적으로 치솟았다가 다시 떨어지며, 시스템 전체가 잠깐 멈추는 듯한 체감을 줍니다. 설치 완료 후에도 앱이 첫 실행 시 로딩이 길고 창 전환이 둔해질 수 있습니다.",
+    "symptoms_en": "When installing or updating an app from the Microsoft Store, the download phase becomes unusually slow and the installer window appears unresponsive for several minutes. Task Manager shows temporary spikes in CPU and disk usage for AppInstaller or WSAppInstall-related processes, followed by a brief system-wide stall. After installation, the app may still take a long time to launch and window switching can feel sluggish.",
+    "script": "Get-AppxPackage -AllUsers | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, Status, InstallLocation\nGet-AppxPackage -AllUsers | ForEach-Object { if ($_.Status -ne 'Ok') { Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction Continue } }",
+    "manualSteps": [
+      "설정 > 시스템 > 저장소에서 임시 파일과 다운로드 폴더의 Store 관련 캐시를 정리한 뒤, 디스크 여유 공간이 충분한지 확인합니다.",
+      "관리자 권한 PowerShell에서 AppX Deployment Service 관련 서비스를 재시작하고, 문제가 되는 앱만 다시 설치를 시도합니다.",
+      "설치 중에는 다른 대용량 다운로드나 백그라운드 인덱싱을 잠시 중단하고, 프리징이 반복되면 설치를 재시작하기 전에 현재 설치 상태를 확인합니다.",
+      "계속 실패하면 앱을 제거한 뒤 Store에서 다시 설치하고, 첫 실행 시 초기 캐시 생성이 끝날 때까지 기다립니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Storage, clear temporary files and Store-related cache in the Downloads folder, and confirm there is enough free disk space.",
+      "In an elevated PowerShell, restart the AppX Deployment Service-related services and retry installing only the affected app.",
+      "Pause other large downloads or background indexing during installation; if freezing repeats, check the current installation state before restarting the install.",
+      "If it continues, uninstall the app, reinstall it from the Store, and wait for initial cache creation on first launch."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
+      "https://learn.microsoft.com/en-us/windows/release-health/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797507563909-1",
+    "createdAt": "2026-12-17T20:11:21.751+09:00",
+    "brokenLinks": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
+      "https://learn.microsoft.com/en-us/windows/release-health/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T20:39:35.653+09:00"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073D98",
+    "title": "Store 앱 배포/실행 중 패키지 서명 검증 실패와 앱 멈춤 (0x80073D98)",
+    "title_en": "Store App Deployment/Launch Failure Due to Package Signature Validation Error (0x80073D98)",
+    "symptoms": "Microsoft Store에서 배포된 앱이나 사이드로드된 앱 패키지가 설치 또는 첫 실행 단계에서 중단되며, 앱이 시작되자마자 창이 닫히거나 응답 없이 멈출 수 있습니다. 이벤트 뷰어에는 앱 패키지 배포 또는 서명 검증 관련 경고가 남을 수 있고, 같은 앱이 다른 사용자 계정에서는 정상 실행되는 경우도 있습니다. 시스템 성능 저하는 뚜렷하지 않을 수 있지만 앱 전환 시 짧은 프리징이 발생할 수 있습니다.",
+    "symptoms_en": "Apps distributed through the Microsoft Store or sideloaded package may stop during installation or first launch, closing immediately or becoming unresponsive. Event Viewer may show warnings related to app package deployment or signature validation, and the same app may run correctly under another user account. System performance may not be clearly affected, but brief freezes can occur when switching to the app.",
+    "script": "Get-AppxPackage -All | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status\nGet-AppxPackage -All | ForEach-Object { if ($_.Status -ne 'Ok') { Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction Continue } }",
+    "manualSteps": [
+      "설정 > 앱 > 설치된 앱에서 문제가 되는 앱을 제거했다가 Store 또는 신뢰할 수 있는 원본에서 다시 설치합니다.",
+      "이벤트 뷰어에서 애플리케이션 및 Microsoft-Windows-AppXDeployment 관련 로그를 확인해 서명 또는 패키지 손상 단서를 찾습니다.",
+      "사이드로드한 경우 신뢰할 수 있는 출처의 패키지인지 확인하고, 실행 정책 및 앱 설치 허용 설정이 현재 사용자 또는 시스템 설정과 맞는지 점검합니다.",
+      "재설치 후에도 실행이 멈추면 새 사용자 계정에서 테스트하여 프로필 손상 여부를 구분하고, 필요하면 시스템 파일 및 앱 패키지 재등록을 진행합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Apps > Installed apps, remove the affected app and reinstall it from the Store or a trusted source.",
+      "Check Application and Microsoft-Windows-AppXDeployment logs in Event Viewer for signature or package corruption clues.",
+      "For sideloading, verify the package comes from a trusted source and check that app installation and execution policy settings match the current user or system configuration.",
+      "If launch still fails after reinstall, test in a new user account to rule out profile corruption, then run system file and app package re-registration steps if needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/how-to-troubleshoot-app-package-signature-errors"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797507575653-2",
+    "createdAt": "2026-12-17T20:11:21.751+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:39:37.112+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x80070670",
+    "title": "Windows Update 구성 중 성능 저하 및 프리징 (0x80070670)",
+    "title_en": "Windows Update Configuration Hangs and Freezes with Performance Degradation (0x80070670)",
+    "symptoms": "Windows Update가 '업데이트 구성 중' 단계에서 수십 분 이상 멈춤. CPU 사용률이 100%에 근접하거나 디스크 활동이 간헐적으로 치솟았다가 다시 0으로 떨어지며, 탐색기와 입력 반응이 눈에 띄게 느려짐. 재부팅 후 일부 업데이트가 '설치 실패'로 남고, 같은 오류가 반복될 수 있음. 시스템 복원 지점은 정상이나 업데이트 서비스 재시작 후에도 증상이 지속되는 경우가 있음.",
+    "symptoms_en": "Windows Update stalls at 'Working on updates' or 'Configuring updates' for tens of minutes. CPU usage approaches 100% or disk activity spikes intermittently before dropping to zero, and Explorer or input response becomes noticeably sluggish. After reboot, some updates remain marked as failed and the same error may recur. System Restore points are intact, but symptoms can persist even after restarting update services.",
+    "script": "Get-Service wuauserv, bits, msiserver | Select Name,Status,StartType\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Services' -ErrorAction SilentlyContinue\nGet-WinEvent -LogName 'System' -MaxEvents 200 | Where-Object { $_.ProviderName -match 'WindowsUpdateClient|Service Control Manager' } | Select TimeCreated,Id,LevelDisplayName,Message | Format-List",
+    "manualSteps": [
+      "먼저 전원 연결과 안정적인 네트워크를 확인한 뒤, 설정 > Windows 업데이트 > 업데이트 기록에서 실패한 업데이트의 정확한 KB 번호와 오류 코드를 기록합니다.",
+      "서비스(services.msc)에서 Windows Update, Background Intelligent Transfer Service, Windows Installer를 순서대로 중지한 뒤 C:\\Windows\\SoftwareDistribution 폴더를 SoftwareDistribution_old로 이름 변경합니다.",
+      "같은 순서로 서비스를 자동 시작으로 다시 시작하고, Windows Update 문제 해결사를 실행한 후 수동 업데이트를 다시 시도합니다.",
+      "프리징이 지속되면 안전 모드에서 업데이트를 시도하거나, 디스크 여유 공간(시스템 드라이브 최소 15~20GB)과 RAM/가상 메모리 설정을 확인합니다.",
+      "반복되면 최신 누적 업데이트와 드라이버(특히 저장 장치 및 칩셋)를 적용하고, 이벤트 뷰어의 System 및 WindowsUpdateClient 로그를 수집해 지원팀에 전달합니다."
+    ],
+    "manualSteps_en": [
+      "Confirm power and a stable network connection, then open Settings > Windows Update > Update history and record the exact KB number and error code for the failed update.",
+      "In services.msc, stop Windows Update, Background Intelligent Transfer Service, and Windows Installer in order, then rename C:\\Windows\\SoftwareDistribution to SoftwareDistribution_old.",
+      "Restart those services as Automatic, run the Windows Update troubleshooter, and try a manual update again.",
+      "If freezing persists, try the update in Safe Mode and check free disk space (at least 15-20GB on the system drive) plus RAM/pagefile settings.",
+      "If it repeats, install the latest cumulative update and drivers (especially storage and chipset), then collect System and WindowsUpdateClient event logs for support."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/deployment/update/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797507577114-3",
+    "createdAt": "2026-12-17T20:13:04.050+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:39:37.439+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x80070429",
+    "title": "백그라운드 앱 및 시작 프로그램 충돌로 인한 시스템 프리징과 성능 저하 (0x80070429)",
+    "title_en": "System Freezing and Performance Degradation Caused by Background App and Startup Program Conflicts (0x80070429)",
+    "symptoms": "특정 시점(부팅 직후, 앱 전환 시, 백업/인덱싱 작업 중)에 화면이 수 초에서 수 분간 멈추거나 입력 지연이 급격히 심해짐. 작업 관리자에서 여러 백그라운드 프로세스의 CPU/디스크 사용률이 동시에 치솟고, 일부 앱은 '응답 없음' 상태가 됨. 안전 모드에서는 증상이 줄어들지만 정상 부팅에서는 재발하며, 최근 설치한 앱이나 드라이버 업데이트와 시간적으로 연관되는 경우가 있음.",
+    "symptoms_en": "The screen freezes for seconds to minutes or input latency spikes sharply at specific times (right after boot, when switching apps, or during backup/indexing). Task Manager shows multiple background processes with simultaneous high CPU/disk usage, and some apps become 'Not Responding'. Symptoms lessen in Safe Mode but return on normal boot, often correlating with a recently installed app or driver update.",
+    "script": "Get-CimInstance Win32_StartupCommand | Select Name,Command,Location,User | Format-Table -AutoSize\nGet-Process | Sort-Object CPU -Descending | Select -First 15 Name,Id,CPU,WorkingSet,PagedMemorySize | Format-Table -AutoSize\nGet-Service | Where-Object { $_.Status -eq 'Running' -and $_.StartType -ne 'Disabled' } | Select Name,DisplayName,Status | Sort Name | Format-Table -AutoSize",
+    "manualSteps": [
+      "작업 관리자 > 시작 앱에서 최근 설치한 앱과 불필요한 시작 프로그램을 사용 안 함으로 설정하고, 재부팅 후 증상이 줄어드는지 확인합니다.",
+      "설정 > 개인 정보 및 보안 > 백그라운드 앱에서 불필요한 앱의 백그라운드 활동을 제한하고, 인덱싱/백업/동기화 작업이 겹치는 시간대를 피합니다.",
+      "이벤트 뷰어 > Windows 로그 > 시스템에서 프리징 시점의 오류/경고(특히 Application, Service Control Manager, Disk)를 확인하고, 신뢰할 수 없는 최근 설치 항목을 제거합니다.",
+      "클린 부팅으로 타사 서비스 영향을 배제한 뒤, 문제가 사라지면 서비스를 절반씩 다시 켜서 원인을 좁힙니다.",
+      "해결 후 최신 누적 업데이트와 그래픽/저장 장치/칩셋 드라이버를 적용하고, 메모리 진단 및 디스크 상태(건강/오류)를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In Task Manager > Startup apps, disable recently installed and unnecessary startup programs, reboot, and check whether symptoms decrease.",
+      "In Settings > Privacy & security > Background apps, limit background activity for unnecessary apps and avoid overlapping indexing/backup/sync windows.",
+      "In Event Viewer > Windows Logs > System, check errors/warnings around the freeze (Application, Service Control Manager, Disk) and remove untrusted recent installs.",
+      "Use a clean boot to rule out third-party services; once symptoms disappear, re-enable services in halves to isolate the cause.",
+      "After fixing, apply the latest cumulative update and graphics/storage/chipset drivers, and run memory diagnostics and disk health/error checks."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/security/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797507577440-4",
+    "createdAt": "2026-12-17T20:13:04.050+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:39:38.171+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x80070780",
+    "title": "네트워크 드라이브 접근 시 시스템 프리징과 성능 저하 (0x80070780)",
+    "title_en": "System Freezing and Performance Degradation When Accessing Network Drives (0x80070780)",
+    "symptoms": "탐색기에서 네트워크 드라이브나 공유 폴더를 열거나 파일을 복사할 때 응답이 멈추며, 작업 표시줄/데스크톱이 일시적으로 얼어붙는 느낌이 듦. 해당 공유에 접근이 실패하면 '현재 위치를 사용할 수 없습니다' 또는 경로 오류가 표시되고, 재시도 시 간헐적으로 성공하기도 함. 서버 측 지연이나 인증 문제가 있을 때 증상이 심해지며, 로컬 드라이브는 정상인 경우가 많음.",
+    "symptoms_en": "Opening a network drive or shared folder in Explorer or copying files causes unresponsiveness, with the taskbar/desktop appearing temporarily frozen. If access to the share fails, 'You can't currently access this location' or a path error appears, and retries may intermittently succeed. Symptoms worsen with server-side latency or authentication issues, while local drives often remain normal.",
+    "script": "Get-SmbConnection | Select ServerName,ShareName,Dialect,NumOpens,SecondsSinceLastActivity | Format-Table -AutoSize\nGet-SmbMapping | Select LocalPath,RemotePath,Status,DisconnectedTime | Format-Table -AutoSize\nGet-ChildItem -LiteralPath '\\\\server\\share' -ErrorAction Stop | Select -First 10 FullName,Length,LastWriteTime | Format-Table -AutoSize",
+    "manualSteps": [
+      "네트워크 드라이브 연결을 해제하고 다시 연결하며, 자격 증명을 다시 입력해 인증 문제를 배제합니다.",
+      "공유 서버와의 네트워크 지연/패킷 손실을 확인하고(핑/트레이스트), VPN이나 프록시를 사용 중이면 잠시 해제해 비교합니다.",
+      "탐색기 > 옵션 > 보기에서 '폴더 창 항상 표시' 등 불필요한 네트워크 탐색 옵션을 줄이고, 오프라인 파일/동기화 클라이언트 충돌을 확인합니다.",
+      "SMB 클라이언트/서버 관련 서비스와 네트워크 어댑터 드라이버를 최신 상태로 유지하고, 가능하면 다른 스위치/케이블 또는 유선 연결로 테스트합니다.",
+      "반복되면 서버 공유 권한과 SMB 서명/암호화 설정을 점검하고, 이벤트 뷰어의 System 및 SMB 관련 로그와 네트워크 추적을 수집해 관리자에게 전달합니다."
+    ],
+    "manualSteps_en": [
+      "Disconnect and reconnect the network drive, re-entering credentials to rule out authentication issues.",
+      "Check network latency/packet loss to the share server (ping/tracert) and temporarily disable VPN or proxy to compare.",
+      "In Explorer > Options > View, reduce unnecessary network browsing options and check conflicts with Offline Files/sync clients.",
+      "Keep SMB client/server-related services and network adapter drivers current, and test with another switch/cable or a wired connection if possible.",
+      "If it persists, review share permissions and SMB signing/encryption settings, and collect System/SMB-related event logs and network traces for the administrator."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/answers/questions/2836117/0x80070780"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797507578171-5",
+    "createdAt": "2026-12-17T20:13:04.050+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T20:39:40.824+09:00",
+    "verificationStatus": "verified"
   }
 ];
