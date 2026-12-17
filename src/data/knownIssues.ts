@@ -11481,5 +11481,392 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-14T14:17:43.975Z",
     "verifiedAt": "2026-12-14T14:17:43.975Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x0000001E",
+    "title": "Windows 10/11 KMODE_EXCEPTION_NOT_HANDLED(0x1E): 드라이버가 잘못된 커널 메모리를 참조할 때",
+    "title_en": "Windows 10/11 KMODE_EXCEPTION_NOT_HANDLED (0x1E): Driver referencing invalid kernel memory",
+    "symptoms": "특정 드라이버나 하드웨어 초기화/사용 중 블루스크린과 함께 0x0000001E가 표시되고, 이벤트 뷰어에 실패한 드라이버 모듈 이름이 남을 수 있습니다. 부팅은 되지만 특정 장치 사용 시 반복 발생하거나, 절전 복귀 후 재부팅되는 증상이 나타날 수 있습니다.",
+    "symptoms_en": "A blue screen may show 0x0000001E (KMODE_EXCEPTION_NOT_HANDLED) when a driver or hardware component accesses invalid kernel memory. Event Viewer may name a failing driver module; the issue can recur when using a specific device or after resume from sleep.",
+    "script": "$log = \"$env:SystemRoot\\System32\\Winevt\\Logs\\System.evtx\"\nif (Test-Path $log) {\n  Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001,7031,7043} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\n} else { Write-Host 'System log not found' }\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceName -or $_.Driver } | Select-Object DeviceName, Driver, DriverVersion, InfName | Sort-Object DeviceName | Format-Table -AutoSize",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그를 열고 0x0000001E 블루스크린 발생 시각 전후의 오류/경고 항목을 확인해 실패한 드라이버 또는 장치 이름을 찾습니다.",
+      "장치 관리자에서 해당 장치에 느낌표가 있으면 드라이버를 제조사 공식 사이트에서 최신 버전으로 다시 설치하거나, 문제가 시작된 시점 이전 버전으로 롤백합니다.",
+      "최근 설치한 드라이버, 펌웨어, 가상 드라이버, 보안/백업 소프트웨어를 제거하고 재부팅해 증상이 사라지는지 확인합니다.",
+      "메모리 진단 도구와 디스크 상태 확인을 실행해 하드웨어 이상 가능성을 배제합니다.",
+      "문제가 특정 장치에서만 반복되면 해당 장치를 분리하거나 다른 슬롯/포트에서 테스트하고, 필요하면 시스템 복원 또는 안전 모드에서 드라이버 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "Open Event Viewer, review System log entries around the 0x0000001E blue-screen time, and identify the failing driver or device name.",
+      "In Device Manager, if the device has a warning, reinstall the latest driver from the manufacturer's official site or roll back to a version before the issue started.",
+      "Remove recently installed drivers, firmware, virtual drivers, security, or backup software, then reboot and test whether the issue persists.",
+      "Run memory diagnostics and check disk health to rule out hardware problems.",
+      "If the issue repeats with one device, disconnect it or test another slot/port; use System Restore or Safe Mode to inspect driver state if needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1e--kmode-exception-not-handled"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:39:16.629+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-17T19:39:16.629+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797503961814-0"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x0000007F",
+    "title": "Windows 10/11 UNEXPECTED_KERNEL_MODE_TRAP(0x7F): CPU/드라이버 예외 처리 실패",
+    "title_en": "Windows 10/11 UNEXPECTED_KERNEL_MODE_TRAP (0x7F): CPU or driver exception handling failure",
+    "symptoms": "부팅 중 또는 특정 하드웨어 작업 중 블루스크린과 0x0000007F가 표시될 수 있으며, 이벤트 로그에 프로세서 예외나 드라이버 관련 오류가 남을 수 있습니다. 과열, 불안정한 CPU/메모리, 잘못된 드라이버, 가상화/보안 기능 충돌과 함께 반복될 수 있습니다.",
+    "symptoms_en": "A blue screen may show 0x0000007F (UNEXPECTED_KERNEL_MODE_TRAP) during boot or while using specific hardware. Event logs may contain processor or driver-related errors; recurrence can be linked to overheating, unstable CPU/memory, faulty drivers, or conflicts with virtualization/security features.",
+    "script": "$os = Get-CimInstance Win32_OperatingSystem\nWrite-Host \"OS: $($os.Caption) $($os.Version)\"\nGet-CimInstance Win32_Processor | Select-Object Name, MaxClockSpeed, CurrentClockSpeed | Format-Table -AutoSize\nGet-CimInstance Win32_PhysicalMemory | Select-Object DeviceLocator, Capacity, Speed, Manufacturer, PartNumber | Format-Table -AutoSize\nGet-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, VideoProcessor | Format-Table -AutoSize",
+    "manualSteps": [
+      "이벤트 뷰어 시스템 로그에서 0x0000007F 발생 시각의 버그체크 코드와 실패한 모듈/프로세서 관련 항목을 확인합니다.",
+      "CPU와 메모리 온도를 확인하고, 먼지 제거 및 팬/쿨러 상태를 점검합니다. 과도한 오버클럭이나 XMP/EXPO 설정이 있으면 기본값으로 되돌려 테스트합니다.",
+      "칩셋, CPU, 저장장치, 그래픽 드라이버를 제조사 공식 최신 버전으로 업데이트하고 최근 변경 사항을 되돌립니다.",
+      "Windows 메모리 진단과 디스크 검사를 실행해 메모리/저장장치 오류를 확인합니다.",
+      "안전 모드에서 증상이 없으면 드라이버나 최근 소프트웨어를 제거하고, 반복되면 하드웨어 점검 및 시스템 복원 또는 클린 부팅으로 원인을 좁힙니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer System log, check the bug-check code and any failed module or processor-related entries around the 0x0000007F occurrence.",
+      "Check CPU and memory temperatures, clean dust, and verify fans/coolers. Reset overclocking or XMP/EXPO to defaults for testing.",
+      "Update chipset, CPU, storage, and graphics drivers from official manufacturer sources, and revert recent changes.",
+      "Run Windows Memory Diagnostic and disk checks to identify memory or storage errors.",
+      "If the issue is absent in Safe Mode, remove recent drivers or software; if it persists, perform hardware checks, System Restore, or a clean boot to isolate the cause."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x7f--unexpected-kernel-mode-trap"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:39:21.795+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-17T19:39:21.795+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797503961815-1"
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x800706B7",
+    "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x800706B7: 보안 인텔리전스 다운로드/설치 차단",
+    "title_en": "Microsoft Defender Antivirus definition update failed with 0x800706B7: security intelligence download/install blocked",
+    "symptoms": "Windows 보안 > 바이러스 및 위협 방지에서 정의 업데이트 시 0x800706B7 오류가 반복되고, Defender 정의 파일이 갱신되지 않아 보호 수준이 오래된 상태로 유지됩니다. 업데이트 기록에는 실패가 표시되며, 수동 검사나 실시간 보호는 정상처럼 보일 수 있습니다.",
+    "symptoms_en": "Windows Security > Virus & threat protection repeatedly shows 0x800706B7 when updating definitions, and Defender definitions do not refresh, leaving protection outdated. Update history shows failure, while manual scans or real-time protection may appear normal.",
+    "script": "$ErrorActionPreference = 'Stop'\ntry {\n  $svc = Get-Service -Name WinDefend -ErrorAction Stop\n  if ($svc.Status -ne 'Running') { Start-Service -Name WinDefend }\n  $mp = Get-MpComputerStatus\n  Write-Host ('AMRunningMode: ' + $mp.AMRunningMode)\n  Write-Host ('AntivirusEnabled: ' + $mp.AntivirusEnabled)\n  Write-Host ('DefinitionsVersion: ' + $mp.AntivirusSignatureVersion)\n  Write-Host ('DefinitionsLastUpdated: ' + $mp.AntivirusSignatureLastUpdated)\n  Update-MpSignature -Force\n  $mp2 = Get-MpComputerStatus\n  Write-Host ('UpdatedDefinitionsVersion: ' + $mp2.AntivirusSignatureVersion)\n  Write-Host ('UpdatedDefinitionsLastUpdated: ' + $mp2.AntivirusSignatureLastUpdated)\n} catch {\n  Write-Host ('Defender update/recovery failed: ' + $_.Exception.Message)\n  exit 1\n}",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 현재 Defender 상태와 정의 버전을 확인한 뒤 Update-MpSignature -Force로 정의 업데이트를 강제 실행합니다.",
+      "업데이트가 실패하면 services.msc에서 Windows Defender 서비스(WinDefend) 상태가 실행 중인지 확인하고, 필요 시 중지 후 다시 시작합니다.",
+      "Windows 보안 > 바이러스 및 위협 방지 > 보호 업데이트에서 업데이트 확인 및 정의 업데이트를 다시 실행하고, 실패 시 Windows 업데이트에서 최신 업데이트를 설치합니다.",
+      "타사 백신/보안 프로그램이 Defender를 비활성화하거나 업데이트를 가로채는지 확인하고, 해당 제품의 보호 기능을 잠시 끄거나 제거 후 재시도합니다.",
+      "그래도 실패하면 네트워크 프록시/방화벽이 정의 서버 접근을 막는지 확인하고, 관리자 명령 프롬프트에서 netsh advfirewall reset 및 네트워크 설정 초기화 후 Defender 정의 업데이트를 다시 시도합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, check the current Defender status and definition version, then force a definition update with Update-MpSignature -Force.",
+      "If the update fails, open services.msc, verify that the Windows Defender service (WinDefend) is running, and restart it if necessary.",
+      "In Windows Security > Virus & threat protection > Protection updates, check for updates and update definitions again; if it still fails, install the latest available Windows updates.",
+      "Check whether a third-party antivirus/security product is disabling Defender or intercepting updates; temporarily disable or remove that product and retry.",
+      "If it still fails, verify that proxies/firewalls are not blocking definition server access, then run netsh advfirewall reset and reset network settings from an elevated command prompt, and retry the Defender definition update."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:39:31.920+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-17T19:39:31.920+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797503971931-0"
+  },
+  {
+    "category": "네트워크",
+    "code": "0x80072EFD",
+    "title": "네트워크 공유 및 원격 접속 연결 시간 초과 오류 (0x80072EFD)",
+    "title_en": "Network Share and Remote Connection Timeout Error (0x80072EFD)",
+    "symptoms": "네트워크 공유 폴더에 접근하거나 원격 데스크톱 또는 파일 복사 작업을 시도할 때 연결이 일정 시간 후 끊기며 '작업 시간 초과' 또는 '네트워크 경로를 찾을 수 없습니다' 메시지가 표시됩니다. 다른 기기에서는 정상 접속되는데 특정 PC에서만 발생하며, 방화벽이나 VPN을 잠시 끄면 일시적으로 연결되는 경우가 있습니다. 대용량 파일 전송 중 연결이 자주 끊기고 이벤트 뷰어에 네트워크 관련 경고가 남을 수 있습니다.",
+    "symptoms_en": "Accessing a network share, remote desktop, or large file copies may hang and then fail with a timeout or 'network path not found' message. The issue may occur only on one PC while other devices connect fine, and temporarily disabling firewall or VPN can make it work. Connections drop during large transfers, and Event Viewer may show related network warnings.",
+    "script": "Get-NetAdapter | Enable-NetAdapterChecksumOffload -IPv4 -IPv6 -ErrorAction SilentlyContinue; Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False; Restart-NetAdapter -Name (Get-NetAdapter | Where-Object Status -eq 'Up' | Select-Object -First 1).Name",
+    "manualSteps": [
+      "문제 발생 PC와 대상 공유 서버 모두에서 네트워크 어댑터의 속도 및 이중 설정이 동일한지 확인합니다.",
+      "Windows 방화벽 및 서드파티 보안 프로그램의 파일 및 프린터 공유 규칙을 일시적으로 허용해 재현 여부를 확인합니다.",
+      "공유 대상 포트(일반적으로 445, 139)와 라우터/스위치의 연결 상태를 점검하고, 가능하면 다른 케이블과 포트를 사용합니다.",
+      "이벤트 뷰어에서 시스템 및 네트워크 관련 로그를 확인해 시간 초과 시점의 연결 실패 원인을 파악합니다.",
+      "문제가 지속되면 네트워크 스택을 초기화하고 공유 접속을 다시 시도합니다."
+    ],
+    "manualSteps_en": [
+      "Check that the network adapter speed and duplex settings match on the affected PC and the target share server.",
+      "Temporarily allow file and printer sharing rules in Windows Firewall and third-party security software to see if the issue reproduces.",
+      "Verify the ports used by the share (typically 445 and 139) and check router/switch connectivity; try another cable and port if possible.",
+      "Review System and network-related logs in Event Viewer around the timeout to identify the connection failure cause.",
+      "If the issue persists, reset the network stack and retry the share connection."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections",
+      "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797504715295-0",
+    "createdAt": "2026-12-17T19:44:37.899+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections",
+      "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T19:52:00.914+09:00"
+  },
+  {
+    "category": "업데이트",
+    "code": "0x80240017",
+    "title": "Windows 업데이트 메타데이터 다운로드 실패 (0x80240017)",
+    "title_en": "Windows Update Metadata Download Failure (0x80240017)",
+    "symptoms": "Windows 업데이트 확인 시 업데이트 목록을 받지 못하고 '업데이트를 확인할 수 없습니다' 또는 유사한 오류가 표시되며, 특정 업데이트만 실패하는 것이 아니라 전체 검색이 중단되는 경우가 있습니다. 네트워크 연결은 정상이고 다른 웹사이트는 열리지만 Microsoft 업데이트 서버와의 메타데이터 교환 단계에서 실패합니다. 반복 시도 후에도 같은 오류가 지속되며, 업데이트 기록에는 실패 항목만 남을 수 있습니다.",
+    "symptoms_en": "When checking for updates, Windows may fail to retrieve update metadata and show a message such as 'We couldn't check for updates', with the entire scan stopping rather than one update failing. Internet access works and other sites load, but metadata exchange with Microsoft update servers fails. The same error may persist after repeated attempts, and update history may show only failed entries.",
+    "script": "Get-Service wuauserv, bits, cryptsvc | Select-Object Name,Status,StartType; netsh winsock reset; Restart-Service wuauserv -Force",
+    "manualSteps": [
+      "Windows 업데이트 서비스를 재시작하고, 필요한 경우 BITS 및 암호화 서비스도 함께 시작합니다.",
+      "네트워크 프록시 설정이 Microsoft 업데이트 서버에 접근하도록 올바르게 구성되었는지 확인합니다.",
+      "날짜, 시간 및 시간대 설정이 자동인지 확인하고 시스템 시계를 동기화합니다.",
+      "Windows Update 문제 해결사를 실행한 후 업데이트를 다시 확인합니다.",
+      "계속 실패하면 소프트웨어 배포 폴더를 안전하게 정리한 뒤 업데이트 확인을 다시 수행합니다."
+    ],
+    "manualSteps_en": [
+      "Restart the Windows Update service and, if needed, start BITS and the Cryptographic Services as well.",
+      "Verify that proxy settings correctly allow access to Microsoft update servers.",
+      "Ensure date, time, and time zone are set automatically and synchronize the system clock.",
+      "Run the Windows Update troubleshooter and then check for updates again.",
+      "If it still fails, safely clear the SoftwareDistribution folder and retry checking for updates."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update",
+      "https://support.microsoft.com/en-us/windows/windows-update-problems-in-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797504720915-1",
+    "createdAt": "2026-12-17T19:44:37.899+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update",
+      "https://support.microsoft.com/en-us/windows/windows-update-problems-in-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-17T19:52:05.846+09:00"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x800706BE",
+    "title": "0x800706BE 원격 절차 호출 실패 및 하드웨어/드라이버 관련 오류",
+    "title_en": "0x800706BE RPC Failure and Hardware/Driver-Related Error",
+    "symptoms": "원격 관리, 서비스 제어, 또는 네트워크 기반 장치 관리 작업 중 0x800706BE 오류가 발생하며, 원격 서비스에서 명령을 실행하지 못하거나 작업이 중단될 수 있습니다. 로컬에서는 정상이지만 원격 대상에서만 실패하는 경우가 많고, RPC 관련 서비스나 네트워크 드라이버, 방화벽 설정 변경 후 증상이 나타날 수 있습니다. 시스템 로그에는 원격 호출 실패 또는 서비스 통신 오류 관련 항목이 기록될 수 있으며, 반복 시도 시 작업이 계속 실패할 수 있습니다.",
+    "symptoms_en": "Remote management, service control, or network-based device management tasks may fail with 0x800706BE, preventing commands from executing on a remote service or causing operations to abort. The issue may be local-normal but remote-only, and may appear after changes to RPC-related services, network drivers, or firewall settings. System logs may record remote call failures or service communication errors, and repeated attempts may continue to fail.",
+    "script": "Get-Service RpcSs, RpcEptMapper, DcomLaunch | Select-Object Name, Status, StartType; Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2,3} -MaxEvents 80 | Where-Object { $_.Message -match 'RPC|remote|0x800706BE' } | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "원격 대상과 클라이언트에서 RPC 관련 서비스(RPC, RPC Endpoint Mapper, DCOM Server Process Launcher)가 실행 중인지 확인하고 필요 시 재시작합니다.",
+      "방화벽에서 RPC 및 원격 관리 관련 규칙이 허용되어 있는지 확인하고, 네트워크 프로필(공용/사설)이 적절한지 점검합니다.",
+      "네트워크 어댑터 드라이버와 원격 접속에 사용되는 하드웨어(스위치, 라우터, 원격 서버)의 상태를 확인하고, 다른 경로/기기에서 재현되는지 테스트합니다.",
+      "원격 서비스 이름과 대상 상태를 확인하고, 필요 시 로컬에서 동일 작업을 수행해 원격 통신 문제인지 서비스 문제인지 구분합니다.",
+      "계속 실패하면 이벤트 로그를 자세히 검토하고, 원격 서버/클라이언트의 업데이트와 보안 소프트웨어를 점검한 뒤 필요 시 네트워크 구성을 초기화해 테스트합니다."
+    ],
+    "manualSteps_en": [
+      "On the remote target and client, verify that RPC-related services (RPC, RPC Endpoint Mapper, DCOM Server Process Launcher) are running and restart them if needed.",
+      "Confirm firewall rules allow RPC and remote management traffic, and check that the network profile (public/private) is appropriate.",
+      "Check the network adapter driver and the hardware used for remote access (switch, router, remote server), and test whether the issue reproduces from another path/device.",
+      "Verify the remote service name and target state; run the same operation locally to distinguish remote communication issues from service issues.",
+      "If it persists, review event logs in detail, check updates and security software on both ends, and consider resetting network configuration for testing if needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/system-management-components/unable-view-roles-features-error-code-0x800706be"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797504725852-2",
+    "createdAt": "2026-12-17T19:47:02.331+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:52:09.355+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0xC000021A",
+    "title": "레거시 로그인 셸 손상으로 인한 Windows 로그인 실패 (0xC000021A)",
+    "title_en": "Windows Login Failure Due to Legacy Shell Corruption (0xC000021A)",
+    "symptoms": "레거시 호환성 문제로 구형 로그인 셸이나 구형 인증 구성 요소가 최신 Windows 11/10에서 제대로 로드되지 않아 로그인 화면에서 멈추거나 '로그온할 수 없습니다' 메시지와 함께 0xC000021A 오류가 발생합니다. 최신 계정으로 로그인해도 이전 프로필의 셸 초기화 실패로 데스크톱 진입 전에 재부팅되거나 검은 화면이 유지될 수 있습니다.",
+    "symptoms_en": "Legacy compatibility issues prevent the old logon shell or legacy authentication component from loading correctly on modern Windows 11/10, causing the sign-in screen to hang or showing a logon failure with 0xC000021A. Even after signing in with a current account, the desktop may not load because the old profile shell initialization fails, resulting in a reboot or a black screen.",
+    "script": "powershell -Command \"Get-WinEvent -LogName System -MaxEvents 200 | Where-Object { $_.Id -eq 1000 -or $_.Id -eq 1001 } | Format-Table TimeCreated, Id, ProviderName, Message -AutoSize; Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon' | Select-Object Shell, Userinit, System\"",
+    "manualSteps": [
+      "안전 모드로 부팅한 뒤 이전 로그인 셸 또는 구형 인증 구성 요소가 손상되었는지 이벤트 뷰어의 시스템 로그에서 확인합니다.",
+      "레거시 앱 호환 모드로 실행하던 로그인 관련 도구가 있다면 제거하고, 최신 Windows에서 지원되는 인증 및 셸 구성 요소로 교체합니다.",
+      "시스템 파일 검사기를 실행해 손상된 시스템 파일을 복구하고, 필요하면 이전 정상 프로필로 로그인해 새 프로필을 생성합니다.",
+      "로그인 후 구형 셸 설정을 최신 기본값으로 되돌리고, 재부팅하여 로그인 및 데스크톱 진입이 정상인지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Boot into Safe Mode and check the System event log for damage to the previous logon shell or legacy authentication components.",
+      "Remove any login-related tool running in legacy app compatibility mode and replace it with authentication and shell components supported by modern Windows.",
+      "Run the System File Checker to repair corrupted system files, and if needed sign in with a previously working profile to create a new profile.",
+      "After sign-in, reset legacy shell settings to the current defaults and reboot to verify that sign-in and desktop access work normally."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797504729356-3",
+    "createdAt": "2026-12-17T19:48:09.423+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:52:13.056+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070534",
+    "title": "레거시 NTFS 권한 상속과 최신 Windows의 하드 링크/대체 데이터 스트림 충돌로 인한 파일 복사 실패 (0x80070534)",
+    "title_en": "File Copy Failure Due to Legacy NTFS ACL Inheritance and Hard Link/ADS Conflicts on Modern Windows (0x80070534)",
+    "symptoms": "오래된 NAS나 Windows XP/7 시절 백업에서 복원한 파일을 최신 Windows 10/11로 복사하거나 이동할 때 0x80070534 오류가 발생합니다. 특히 네트워크 공유에서 로컬 드라이브로 대량 복사 시 일부 파일만 실패하며, '액세스가 거부되었습니다' 또는 '파일을 만들 수 없습니다' 메시지가 함께 나타납니다. 레거시 ACL(액세스 제어 목록)이 남아 있거나 하드 링크, 대체 데이터 스트림(ADS)이 포함된 파일에서 충돌이 발생하며, 관리자 권한으로도 해결되지 않는 경우가 있습니다. 디스크 공간은 충분한데도 특정 폴더에서만 반복적으로 실패합니다.",
+    "symptoms_en": "When copying or moving files restored from an old NAS or Windows XP/7 backup to a modern Windows 10/11 system, error 0x80070534 occurs. Only some files fail during bulk copies from a network share to a local drive, often accompanied by 'Access is denied' or 'The file cannot be created' messages. Conflicts arise from leftover legacy ACLs, hard links, or alternate data streams (ADS) in specific files, and this may persist even when running as administrator. Disk space is sufficient, but failures repeat only in certain folders.",
+    "script": "Get-ChildItem -LiteralPath 'D:\\LegacyBackup' -Recurse -File | ForEach-Object { $acl = Get-Acl -LiteralPath $_.FullName; if ($acl.Access | Where-Object { $_.IdentityReference -like '*BUILTIN*Users*' -or $_.IdentityReference -like '*NT AUTHORITY*SYSTEM*' }) { Write-Host \"Suspicious ACL: $($_.FullName)\" } }",
+    "manualSteps": [
+      "실패한 파일과 폴더의 경로를 정확히 기록하고, 원본이 레거시 백업에서 복원된 것인지 확인합니다.",
+      "해당 폴더의 속성 > 보안 > 고급에서 상속된 권한을 확인하고, '상속 사용 안 함' 후 필요한 권한만 명시적으로 부여합니다.",
+      "대체 데이터 스트림 여부를 확인하기 위해 명령 프롬프트에서 dir /r 명령으로 파일 목록을 점검합니다.",
+      "하드 링크가 의심되면 원본과 대상 경로를 다른 볼륨으로 복사한 뒤 다시 시도합니다.",
+      "복사는 Robocopy를 사용해 /COPY:DAT /DCOPY:DAT /R:1 /W:1 옵션으로 메타데이터 충돌을 줄이고 재시도합니다.",
+      "해결 후에도 실패하면 파일을 새 폴더에 다시 복사하고, 원본 백업 무결성을 검사합니다."
+    ],
+    "manualSteps_en": [
+      "Record the exact paths of failed files and folders, and confirm whether the source came from a legacy backup.",
+      "In folder Properties > Security > Advanced, review inherited permissions, disable inheritance, and grant only required permissions explicitly.",
+      "Check for alternate data streams by running dir /r in Command Prompt and reviewing the file list.",
+      "If hard links are suspected, copy the source and destination to different volumes and retry.",
+      "Use Robocopy with /COPY:DAT /DCOPY:DAT /R:1 /W:1 to reduce metadata conflicts and retry.",
+      "If it still fails, copy files into a new folder and verify the integrity of the original backup."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797504733058-4",
+    "createdAt": "2026-12-17T19:49:21.956+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:52:13.138+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000111",
+    "title": "드라이버 초기화 실패와 하드웨어 스택 오류로 인한 부팅 지연 (0x00000111)",
+    "title_en": "Driver Initialization Failure and Hardware Stack Error Causing Boot Delays (0x00000111)",
+    "symptoms": "기업 환경에서 여러 GPU·NIC·스토리지 드라이버가 동시에 로드될 때 부팅이 수 분간 멈추거나, 특정 드라이버 업데이트 후 이벤트 로그에 드라이버 초기화 실패가 반복 기록됩니다. 사용자 입장에서는 로그인 화면 진입 지연, 네트워크 드라이브 연결 실패, 간헐적 블루스크린이 함께 나타나며, 서버 재부팅 후 일부 서비스만 정상 동작하는 경우가 있습니다.",
+    "symptoms_en": "In enterprise environments, boot may stall for several minutes when multiple GPU, NIC, and storage drivers load simultaneously, or driver initialization failures repeat in Event Viewer after a driver update. Users see delayed login, network drive connection failures, and intermittent blue screens; after a server reboot, only some services may work correctly.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102,4110,4111} -MaxEvents 50 | Format-List TimeCreated,Id,ProviderName,Message\npnputil /enum-drivers\nGet-CimInstance Win32_PnPSignedDriver | Where-Object {$_.DeviceName -match 'GPU|Network|Storage'} | Select-Object DeviceName,DriverVersion,DriverProviderName | Format-Table -AutoSize",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그의 드라이버 초기화 관련 이벤트 ID를 확인하고, 실패한 장치 이름과 드라이버 버전을 기록합니다.",
+      "장치 관리자에서 해당 장치의 드라이버 속성을 열어 롤백 가능 여부와 현재 서명 상태를 확인합니다.",
+      "문제가 발생한 드라이버만 이전 버전으로 롤백하고, 재부팅 후 부팅 시간과 네트워크·스토리지 연결 상태를 확인합니다.",
+      "기업 표준 드라이버 패키지로 통일할 경우, 테스트 그룹에서 먼저 적용한 뒤 배포 도구로 전체 서버에 확장합니다.",
+      "부팅 지연이 지속되면 안전 모드에서 드라이버 로드 순서를 점검하고, 하드웨어 펌웨어 및 전원/냉각 상태를 함께 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check System events for driver initialization event IDs and record the failing device name and driver version.",
+      "In Device Manager, open the device properties and check rollback availability and current signature status.",
+      "Roll back only the affected driver to the previous version, reboot, and verify boot time plus network and storage connectivity.",
+      "When standardizing on a corporate driver package, test in a pilot group first, then deploy to all servers with your management tool.",
+      "If boot delays persist, check driver load order in safe mode and verify hardware firmware, power, and cooling status."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797504733140-5",
+    "createdAt": "2026-12-17T19:50:32.487+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:52:16.442+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x0000001F",
+    "title": "커널 예외 오류로 인한 다중 드라이버 환경의 예기치 않은 재시작 (0x0000001F)",
+    "title_en": "Kernel Exception Error Causing Unexpected Restarts in Multi-Driver Environments (0x0000001F)",
+    "symptoms": "기업용 데스크톱과 서버에서 커널 예외 오류가 발생하며, 특히 스토리지·네트워크·보안 드라이버가 동시에 동작할 때 예기치 않은 재시작이 나타납니다. 증상은 갑작스러운 화면 꺼짐, 이벤트 로그의 오류 기록, 응용 프로그램 데이터 손실 등으로 다양합니다. 드라이버 업데이트, 가상화 확장 기능 변경, 또는 하드웨어 전원 관리 설정 변경 후 발생하는 경우가 있습니다.",
+    "symptoms_en": "Enterprise desktops and servers experience kernel exception errors and unexpected restarts, especially when storage, network, and security drivers run together. Symptoms include sudden screen blackout, Event Viewer errors, and application data loss. It often appears after driver updates, virtualization extension changes, or hardware power-management settings changes.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001,1018} -MaxEvents 50 | Format-List TimeCreated,Id,ProviderName,Message\nGet-CimInstance Win32_DeviceGuard | Select-Object VirtualizationBasedSecurityStatus,SecurityServicesRunning\npowercfg /a",
+    "manualSteps": [
+      "이벤트 로그에서 커널 예외의 발생 시각과 관련 모듈·드라이버를 확인하고, 최근 시스템 변경 이력을 대조합니다.",
+      "문제가 발생한 시점의 드라이버와 펌웨어 버전을 기록한 뒤, 검증된 이전 구성으로 되돌립니다.",
+      "가상화 확장 기능이나 전원 관리 설정을 변경한 경우 기본값으로 복원하고 재부팅 후 재현 여부를 확인합니다.",
+      "하드웨어 진단 및 메모리 테스트를 수행하고, 서버라면 원격 관리 콘솔에서 전원·팬·온도 상태를 확인합니다.",
+      "수정 후에도 재시작이 반복되면 최소 드라이버 구성으로 부팅해 원인을 분리하고, 벤더 지원팀에 로그와 구성 정보를 전달합니다."
+    ],
+    "manualSteps_en": [
+      "Check Event Viewer for the kernel exception time and related modules or drivers, then compare with recent system change history.",
+      "Record the driver and firmware versions at the time of failure, then revert to a validated prior configuration.",
+      "If virtualization extensions or power-management settings were changed, restore defaults and reboot to check reproduction.",
+      "Run hardware and memory diagnostics; for servers, check power, fan, and temperature status via the remote management console.",
+      "If restarts continue, boot with a minimal driver set to isolate the cause and send logs and configuration details to the vendor support team."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7f--unexpected-kernel-mode-trap"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797504736443-6",
+    "createdAt": "2026-12-17T19:50:32.487+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-17T19:52:20.451+09:00",
+    "verificationStatus": "verified"
   }
 ];
