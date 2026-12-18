@@ -13090,5 +13090,85 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-18T15:44:49.243+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073CF7",
+    "title": "Microsoft Store 앱 설치 실패 (0x80073CF7) - 앱 패키지 등록/배포 오류",
+    "title_en": "Microsoft Store app installation failure (0x80073CF7) - app package registration/deployment error",
+    "symptoms": "Microsoft Store에서 앱을 설치하거나 업데이트할 때 0x80073CF7 오류가 발생하며 설치가 중단됩니다. 앱 목록에는 설치 중으로 표시되다가 사라지거나, 설치 후 앱이 실행되지 않고 '앱을 열 수 없습니다' 메시지가 나타날 수 있습니다. Store 캐시나 앱 패키지 등록 상태가 손상되었을 때 자주 발생하며, 다른 앱 설치는 정상인데 특정 앱에서만 실패하는 경우도 있습니다.",
+    "symptoms_en": "Installing or updating an app from Microsoft Store fails with 0x80073CF7 and the installation stops. The app may remain stuck as installing and then disappear from the list, or the app may launch only to show an 'app can't be opened' message. This often occurs when the Store cache or app package registration state is corrupted, and it may affect only a specific app while other installs succeed.",
+    "script": "Get-AppxPackage -AllUsers | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status\n\nGet-AppxPackage -AllUsers | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction Continue }",
+    "manualSteps": [
+      "설정 > 시스템 > 문제 해결 > 기타 문제 해결사에서 'Windows 스토어 앱' 문제 해결사를 실행해 자동 복구를 시도합니다.",
+      "PowerShell을 관리자 권한으로 열고 Store 캐시를 초기화한 뒤 앱을 다시 설치합니다: wsreset.exe 실행 후 Store를 다시 엽니다.",
+      "관리자 PowerShell에서 앱 등록 상태를 확인하고, 실패한 앱의 패키지 등록 명령을 다시 실행합니다. 패키지 전체 이름은 Get-AppxPackage *앱이름* 으로 확인합니다.",
+      "디스크 여유 공간을 확인하고, C: 드라이브의 Windows SoftwareDistribution 및 Store 관련 임시 폴더를 정리한 뒤 재부팅합니다.",
+      "그래도 실패하면 앱을 제거하고 다른 출처(예: 공식 개발자 사이트)에서 설치 가능한 앱인지 확인한 후, Store 앱 업데이트와 .NET 및 Visual C++ 런타임 구성 요소를 최신 상태로 유지합니다."
+    ],
+    "manualSteps_en": [
+      "Run the Windows Store Apps troubleshooter under Settings > System > Troubleshoot > Other troubleshooters and attempt automatic repair.",
+      "Open an elevated PowerShell prompt, reset the Store cache with wsreset.exe, then reopen the Store and retry the installation.",
+      "In an elevated PowerShell, check app registration status and re-register the failed app package. Get the full package name with Get-AppxPackage *appname*.",
+      "Check free disk space, clear Windows SoftwareDistribution and Store-related temporary folders on C:, then restart.",
+      "If it still fails, remove and reinstall the app, verify whether the app is available from another official source, and keep Store apps, .NET, and Visual C++ runtimes up to date."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797576876834-0",
+    "createdAt": "2026-12-18T15:50:19.861+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:54:41.041+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073CF4",
+    "title": "Microsoft Store 앱 배포/실행 실패 (0x80073CF4) - 앱 패키지 서명 또는 배포 경로 손상",
+    "title_en": "Microsoft Store app deployment/launch failure (0x80073CF4) - corrupted app package signature or deployment path",
+    "symptoms": "Microsoft Store에서 앱을 설치하거나 이미 설치된 앱을 실행할 때 0x80073CF4 오류가 발생합니다. 앱은 설치 목록에 남아 있지만 실행 시 즉시 종료되거나 '앱을 시작할 수 없습니다' 메시지가 표시됩니다. Store의 업데이트/라이브러리 탭에서 해당 앱 항목이 회색으로 표시되거나 재설치 버튼이 비활성화될 수 있습니다. 경우에 따라 앱 캐시나 임시 배포 폴더에 손상된 패키지 참조가 남아 다른 앱 실행에도 영향을 줄 수 있습니다.",
+    "symptoms_en": "Installing an app from Microsoft Store or launching an already installed app fails with 0x80073CF4. The app may remain in the installed apps list but exits immediately or shows an 'app cannot be started' message. The app entry in Store updates/library may appear grayed out or the reinstall button may be disabled. In some cases, a corrupted package reference in the app cache or temporary deployment folder can affect launching other apps as well.",
+    "script": "Get-AppxPackage | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status\nGet-AppxPackage * | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction Continue }",
+    "manualSteps": [
+      "설정 > 앱 > 설치된 앱에서 문제가 되는 앱을 찾아 제거했다가 Microsoft Store에서 다시 설치합니다.",
+      "PowerShell을 관리자 권한으로 열고 Get-AppxPackage로 해당 앱의 Status가 Ok인지 확인합니다.",
+      "Store 앱 캐시를 초기화하기 위해 실행(Win+R)에서 wsreset.exe를 실행하고 잠시 기다린 뒤 Store를 다시 엽니다.",
+      "문제 앱의 패키지 등록 상태를 확인하려면 관리자 PowerShell에서 Get-AppxPackage *앱이름* | Select-Object Name, PackageFullName, Status를 실행합니다.",
+      "상태가 Ok가 아니면 해당 앱의 설치 경로를 확인한 뒤 Add-AppxPackage -Register로 매니페스트를 다시 등록합니다. 경로는 실제 설치 위치에 맞게 수정해야 합니다.",
+      "재부팅 후 앱을 실행하고, 여전히 실패하면 Windows 업데이트와 Store 관련 구성 요소를 최신 상태로 만든 뒤 다시 시도합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Apps > Installed apps, find the affected app, uninstall it, then reinstall it from Microsoft Store.",
+      "Open PowerShell as administrator and check the app's Status with Get-AppxPackage.",
+      "Reset the Store cache by running wsreset.exe from Run (Win+R), wait, then reopen Store.",
+      "Check the package registration status for the affected app in an administrator PowerShell using Get-AppxPackage *appname* | Select-Object Name, PackageFullName, Status.",
+      "If the status is not Ok, locate the app's installation path and re-register its manifest with Add-AppxPackage -Register. Adjust the path to match the actual installation location.",
+      "Reboot and launch the app. If it still fails, update Windows and Store components, then try again."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/store-app-install-errors",
+      "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797576881044-1",
+    "createdAt": "2026-12-18T15:53:31.538+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-18T15:54:47.862+09:00"
   }
 ];
