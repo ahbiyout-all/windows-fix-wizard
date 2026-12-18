@@ -1,5 +1,27 @@
 [
   {
+    "id": "lrp-1797587089466-6rt2",
+    "issueId": "ai-cron-1797505611148-2",
+    "issueCode": "0xC004C051",
+    "issueTitle": "기업용 정품 인증 서버에서 라이선스 키 활성화 거부 (0xC004C051)",
+    "originalUrl": "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows/deployment/deploy-enterprise-licenses",
+    "proposedTitle": "Deploy Windows Enterprise licenses",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "기업용 정품 인증 및 볼륨 라이선스 배포와 관련된 공식 Microsoft Learn 문서로, 0xC004C051 라이선스 활성화 거부 문제 점검에 참고할 수 있습니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "github-actions",
+    "githubSynced": true,
+    "checkedAt": "2026-12-18T18:44:24.693+09:00",
+    "resolvedAt": "2026-12-18T18:44:24.693+09:00"
+  },
+  {
     "id": "lrp-1797513481393-lbag",
     "issueId": "gh-0x800f0922-mwcskvaj",
     "issueCode": "0x800f0922",

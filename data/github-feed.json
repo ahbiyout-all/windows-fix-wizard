@@ -1,17 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-18T06:06:20.820Z",
+  "lastCollectedAt": "2026-12-18T09:43:08.447Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "보안/백신",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 290,
+  "totalIssuesCount": 291,
   "newIssues": [
     {
-      "id": "ai-cron-1797573966318-0",
-      "code": "0x8007067A",
-      "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x8007067A: 보안 인텔리전스 다운로드/설치 차단",
-      "category": "보안/백신"
+      "id": "gh-0x00000077-mxsswwmf-1",
+      "code": "0x00000077",
+      "title": "Windows 10/11 0x00000077(KERNEL_STACK_INPAGE_ERROR): 스토리지/파일시스템 드라이버와 메모리 페이지 읽기 실패",
+      "category": "하드웨어/드라이버"
     }
-  ],
-  "source": "watchdog-catchup",
-  "updatedAt": "2026-12-18T07:09:12.651Z"
+  ]
 }

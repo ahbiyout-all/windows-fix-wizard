@@ -7087,7 +7087,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7613,7 +7613,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7662,7 +7662,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7905,7 +7905,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8051,7 +8051,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8245,7 +8245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8405,7 +8405,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796289315440-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "스토어/앱",
@@ -8519,7 +8519,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796545786173-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "성능/프리징",
@@ -8889,7 +8889,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
@@ -8941,7 +8941,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0xc00d36fa-mxf1kn8z-1",
@@ -8990,7 +8990,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2",
@@ -9038,7 +9038,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x80070020-mxe76gtm-1",
@@ -9086,7 +9086,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
@@ -9135,7 +9135,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
@@ -9185,7 +9185,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
@@ -9285,7 +9285,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "id": "gh-0x8889000d-mxdblk59-3",
@@ -11635,7 +11635,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "업데이트",
@@ -11675,7 +11675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11986,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "정품인증",
@@ -12053,7 +12053,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Review server-side policy and audit logs to determine whether rejection is due to key limits, policy, or connectivity."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
+      "https://learn.microsoft.com/en-us/windows/deployment/deploy-enterprise-licenses",
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "isLatest": true,
@@ -12065,11 +12065,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797505611148-2",
     "createdAt": "2026-12-17T19:59:15.612+09:00",
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00",
+    "updatedAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12148,7 +12148,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -12227,7 +12227,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "업데이트",
@@ -12308,7 +12308,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "정품인증",
@@ -12351,7 +12351,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12430,7 +12430,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12774,7 +12774,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00",
     "createdAt": "2026-12-18T15:03:42.743+09:00"
   },
   {
@@ -12856,7 +12856,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13166,10 +13166,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797576881044-1",
     "createdAt": "2026-12-18T15:53:31.538+09:00",
     "brokenLinks": [
+      "https://support.microsoft.com/windows/store-app-install-errors",
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:54:47.862+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13208,10 +13209,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797577476979-0",
     "createdAt": "2026-12-18T16:03:37.815+09:00",
     "brokenLinks": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T16:04:44.196+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13250,9 +13252,60 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797577749020-0",
     "createdAt": "2026-12-18T16:08:01.227+09:00",
     "brokenLinks": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T16:09:12.617+09:00"
+    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+  },
+  {
+    "id": "gh-0x00000077-mxsswwmf-1",
+    "category": "하드웨어/드라이버",
+    "code": "0x00000077",
+    "title": "Windows 10/11 0x00000077(KERNEL_STACK_INPAGE_ERROR): 스토리지/파일시스템 드라이버와 메모리 페이지 읽기 실패",
+    "title_en": "Windows 10/11 0x00000077 KERNEL_STACK_INPAGE_ERROR: storage/filesystem driver and memory page read failure",
+    "symptoms": "부팅 또는 파일/프로그램 접근 중 디스크에서 페이지를 읽지 못해 0x77(KERNEL_STACK_INPAGE_ERROR)가 발생할 수 있습니다. 특정 드라이브/파티션, 불량 섹터, 케이블/컨트롤러, 또는 손상된 파일시스템/드라이버와 관련되며, 반복 재부팅이나 읽기 전용 모드 진입이 나타날 수 있습니다.",
+    "symptoms_en": "During boot or when accessing files/programs, the system may fail with 0x77 (KERNEL_STACK_INPAGE_ERROR) because a page cannot be read from disk. It is associated with a specific drive/partition, bad sectors, cable/controller problems, or a corrupted filesystem/driver, and may cause repeated reboots or read-only mode.",
+    "script": "chkdsk C: /scan\nGet-Volume | Select-Object DriveLetter, FileSystemType, HealthStatus, SizeRemaining\nGet-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus\nGet-StorageReliabilityCounter | Select-Object DeviceId, Temperature, ReadErrorsUncorrected, WriteErrorsUncorrected\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth",
+    "manualSteps": [
+      "문제 드라이브와 파일시스템을 확인하고, 관리자 명령 프롬프트에서 chkdsk C: /scan으로 온라인 무결성 검사를 실행합니다.",
+      "디스크 건강 상태(Get-PhysicalDisk, Get-StorageReliabilityCounter)와 SMART/오류 카운터를 확인하여 하드웨어 이상 여부를 판단합니다.",
+      "저장장치 케이블/포트를 교체하거나 다른 컨트롤러/슬롯에서 테스트하고, 가능하면 중요 데이터를 백업합니다.",
+      "시스템 파일 검사(sfc /scannow)와 DISM 복원 실행 후 재부팅하여 동일 오류가 반복되는지 확인합니다.",
+      "반복되면 복구 환경에서 chkdsk /f 또는 /r, 시스템 복원, 또는 드라이브 교체/포맷 전 데이터 백업을 검토합니다."
+    ],
+    "manualSteps_en": [
+      "Identify the affected drive/filesystem and run an online integrity check with chkdsk C: /scan from an elevated command prompt.",
+      "Check disk health (Get-PhysicalDisk, Get-StorageReliabilityCounter) and SMART/error counters to assess hardware issues.",
+      "Replace or reseat the storage cable/port or test another controller/slot; back up important data if possible.",
+      "Run sfc /scannow and DISM restore, then reboot and retest for the same error.",
+      "If it recurs, use recovery environment chkdsk /f or /r, System Restore, or plan drive replacement/format only after backing up data."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T09:43:08.447Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x77 KERNEL_STACK_INPAGE_ERROR",
+      "디스크 페이지 읽기 실패",
+      "chkdsk 스토리지 드라이버 오류",
+      "Windows 11 커널 스택 인페이지 오류",
+      "kernel stack inpage error Windows"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-18T09:43:08.447Z",
+    "updatedAt": "2026-12-18T09:43:08.447Z",
+    "verifiedAt": "2026-12-18T09:43:08.447Z",
+    "verificationStatus": "verified"
   }
 ];
