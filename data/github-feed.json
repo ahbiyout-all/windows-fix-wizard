@@ -1,22 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-18T18:13:08.819Z",
+  "lastCollectedAt": "2026-12-18T19:11:18.719Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "네트워크",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 296,
-  "source": "watchdog-catchup",
+  "targetCategory": "디스플레이/그래픽",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 297,
+  "source": "watchdog-topup",
   "newIssues": [
     {
-      "id": "ai-cron-1797617570818-0",
-      "code": "0x80070671",
-      "title": "Windows 10/11 원격 데스크톱 네트워크 오류 0x80070671 해결 방법",
-      "category": "네트워크"
-    },
-    {
-      "id": "ai-cron-1797617570820-1",
-      "code": "0x800706DD",
-      "title": "Windows 10/11 네트워크 드라이브 매핑 실패 오류 0x800706DD 해결 방법",
-      "category": "네트워크"
+      "id": "ai-cron-1797621064020-0",
+      "code": "0x8024002E",
+      "title": "Windows 11/10 그래픽 드라이버 업데이트 중 WU_E_SERVICE_NOT_ACTIVE(0x8024002E) 발생: Windows Update 서비스 중지 상태 진단 및 복구",
+      "category": "디스플레이/그래픽"
     }
   ],
   "updatedAt": "2026-12-18T15:05:34.622Z"
