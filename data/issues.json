@@ -13210,5 +13210,47 @@
     ],
     "hasBrokenLinks": true,
     "lastLinkCheckAt": "2026-12-18T16:04:44.196+09:00"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073D5C",
+    "title": "Microsoft Store 앱 다운로드 실패 (0x80073D5C) - 패키지 콘텐츠 캐시 손상 및 AppX 배포 서비스 충돌",
+    "title_en": "Microsoft Store App Download Failure (0x80073D5C) - Corrupted Package Content Cache and AppX Deployment Service Conflict",
+    "symptoms": "Microsoft Store에서 앱을 설치하거나 업데이트할 때 진행이 잠시 되다가 갑자기 0x80073D5C 오류가 발생하며 설치가 중단됩니다. Store 앱 자체는 열리지만 '다운로드' 단계에서 멈추고, 설정 > 앱 > 설치된 앱에서는 해당 앱이 '준비되지 않음' 또는 '설치 실패'로 표시됩니다. 일부 앱은 이전 버전이 실행되지만 새 버전은 시작되지 않으며, %LOCALAPPDATA%\\Packages 아래의 임시 캐시 폴더에 임시 파일이 남아 있는 경우가 있습니다. Windows 업데이트나 다른 앱 설치는 정상일 수 있어 Store 앱 설치에만 국한되는 특징이 있습니다.",
+    "symptoms_en": "When installing or updating an app in Microsoft Store, progress stalls briefly and then fails with 0x80073D5C, aborting the installation. The Store app still opens, but the app stops at the 'Download' stage, and Settings > Apps > Installed apps shows the app as 'not ready' or 'installation failed'. Some apps may still run their previous version while the new version will not start, and temporary files may remain under the %LOCALAPPDATA%\\Packages cache folder. Windows Update or other app installs may work normally, making the issue specific to Store app installation.",
+    "script": "Get-AppxPackage | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status\nGet-AppxPackage -AllUsers | Where-Object { $_.InstallLocation -like '*WindowsApps*' } | Select-Object Name, Status",
+    "manualSteps": [
+      "설정 > 시스템 > 문제 해결 > 기타 문제 해결사에서 'Windows 스토어 앱' 문제 해결사를 실행한 뒤 다시 시도합니다.",
+      "PowerShell을 관리자 권한으로 열고 Get-AppxPackage | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status 를 실행해 비정상 패키지 상태를 확인합니다.",
+      "Store 앱에서 설정 > 앱 > 설치된 앱 > 해당 앱 > 고급 옵션 > 초기화 또는 복구 를 선택한 뒤 다시 설치를 시도합니다.",
+      "서비스(services.msc)에서 'Application Deployment (AppXSvc)'와 'Windows Store Install Service (Winstore)'가 자동 시작으로 실행 중인지 확인하고, 중지된 경우 시작한 뒤 Store 캐시를 초기화합니다.",
+      "임시 캐시 정리를 위해 %LOCALAPPDATA%\\Packages 폴더의 해당 앱 하위 임시 폴더를 백업 후 삭제하고, 디스크 여유 공간이 최소 10GB 이상인지 확인합니다.",
+      "그래도 실패하면 설정 > 앱 > 설치된 앱에서 해당 앱을 제거한 뒤 Store에서 다시 설치하고, 필요 시 Windows 업데이트로 시스템 구성 요소를 최신 상태로 유지합니다."
+    ],
+    "manualSteps_en": [
+      "Run the Windows Store Apps troubleshooter under Settings > System > Troubleshoot > Other troubleshooters, then retry the installation.",
+      "Open PowerShell as administrator and run Get-AppxPackage | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status to check for non-OK package states.",
+      "In the Store app, go to Settings > Apps > Installed apps > select the app > Advanced options > Repair or Reset, then try installing again.",
+      "Open services.msc and verify that Application Deployment (AppXSvc) and Windows Store Install Service (Winstore) are set to automatic and running; if stopped, start them and reset the Store cache.",
+      "Back up and delete temporary folders for the app under %LOCALAPPDATA%\\Packages, and ensure at least 10 GB of free disk space is available.",
+      "If the issue persists, uninstall the app from Settings > Apps > Installed apps, reinstall it from the Store, and update Windows components if needed."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
+      "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797577749020-0",
+    "createdAt": "2026-12-18T16:08:01.227+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-18T16:09:12.617+09:00"
   }
 ]
