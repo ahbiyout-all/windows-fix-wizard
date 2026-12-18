@@ -13168,5 +13168,47 @@
     ],
     "hasBrokenLinks": true,
     "lastLinkCheckAt": "2026-12-18T15:54:47.862+09:00"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073CFB",
+    "title": "레거시 Win32 앱 Microsoft Store 설치 실패 (0x80073CFB) - 최신 Windows의 앱 호환성 및 패키지 서명 충돌",
+    "title_en": "Legacy Win32 App Microsoft Store Installation Failure (0x80073CFB) - App Compatibility and Package Signature Conflicts on Modern Windows",
+    "symptoms": "Microsoft Store에서 오래된 Win32 또는 레거시 데스크톱 앱을 설치하거나 업데이트할 때 0x80073CFB 오류가 발생하며 설치가 중간에 중단됩니다. 앱 설치 진행률이 특정 단계에서 멈추고, 이벤트 뷰어에 앱 배포 또는 패키지 등록 관련 오류가 기록됩니다. 기존 앱 데이터가 남아 있거나 이전 버전의 앱 캐시가 존재할 경우 같은 오류가 반복될 수 있으며, 일부 앱은 설치 후에도 실행되지 않거나 호환 모드에서 비정상 종료될 수 있습니다.",
+    "symptoms_en": "Installing or updating an older Win32 or legacy desktop app from the Microsoft Store fails with 0x80073CFB and the installation stops partway through. The progress bar stalls at a specific stage, and Event Viewer may record app deployment or package registration errors. The error can repeat when leftover app data or an older app cache exists, and some installed apps may fail to launch or exit abnormally in compatibility mode.",
+    "script": "Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'Legacy|Desktop' } | Select-Object Name, Version, Status\nGet-AppxPackageError -All | Select-Object -First 20\nGet-WinEvent -LogName 'Microsoft-Windows-AppXDeploymentServer/Operational' -MaxEvents 30 | Select-Object TimeCreated, Id, LevelDisplayName, Message",
+    "manualSteps": [
+      "설정 > 앱 > 설치된 앱에서 문제가 되는 레거시 앱을 찾아 제거하고, 남은 앱 데이터 폴더가 있으면 백업 후 정리합니다.",
+      "Windows 업데이트에서 최신 누적 업데이트와 서비스 스택 업데이트를 설치한 뒤 재부팅합니다.",
+      "PowerShell을 관리자 권한으로 열고 Get-AppxPackage 및 Get-AppxPackageError로 실패한 패키지 정보를 확인합니다.",
+      "wsreset.exe를 실행해 Store 캐시를 초기화하고, Microsoft Store 앱에서 해당 앱을 다시 설치합니다.",
+      "앱이 오래된 Win32 형식이면 Store 설치 대신 공식 배포처의 설치 파일을 사용하고, 필요 시 호환 모드 및 관리자 권한으로 실행합니다.",
+      "이벤트 뷰어의 AppX 배포 및 애플리케이션 로그에서 서명, 경로, 권한 관련 오류를 확인한 뒤 해당 항목을 기준으로 추가 조치를 진행합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Apps > Installed apps, find the problematic legacy app, uninstall it, and back up or clean any remaining app data folders.",
+      "Install the latest cumulative update and servicing stack update from Windows Update, then restart.",
+      "Open PowerShell as an administrator and use Get-AppxPackage and Get-AppxPackageError to inspect the failed package information.",
+      "Run wsreset.exe to reset the Store cache, then try installing the app again from the Microsoft Store.",
+      "If the app is an older Win32 package, use the installer from the official vendor instead, and run it in compatibility mode or as administrator if needed.",
+      "Check the AppX deployment and application logs in Event Viewer for signature, path, or permission errors, and proceed based on those specific entries."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
+      "https://learn.microsoft.com/windows/release-health/windows-release-health"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797577476979-0",
+    "createdAt": "2026-12-18T16:03:37.815+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/windows/release-health/windows-release-health"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-18T16:04:44.196+09:00"
   }
 ]
