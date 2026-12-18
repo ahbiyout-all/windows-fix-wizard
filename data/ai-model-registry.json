@@ -1,6 +1,6 @@
 {
   "version": "3.123.23",
-  "updatedAt": "2026-12-18T17:47:00.868Z",
+  "updatedAt": "2026-12-18T22:08:29.478Z",
   "lastDiscoveryAt": "2026-12-18T17:46:58.594Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
@@ -957,8 +957,8 @@
       "origin": "auto-catalog",
       "discoverySource": "catalog:kilo-gateway",
       "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-18T17:47:00.867Z",
-      "lastLatencyMs": 1100,
+      "lastVerifiedAt": "2026-12-18T22:08:29.476Z",
+      "lastLatencyMs": 981,
       "lastScore": 100,
       "lastAutoPromotedAt": "2026-12-16T08:45:26.472Z",
       "modelsUrl": "https://api.kilo.ai/api/gateway/models"
@@ -970,7 +970,7 @@
     "webSearchCandidatesFound": 0,
     "securityRejectedCount": 0,
     "autoActivatedCount": 0,
-    "quarantinedCount": 3,
+    "quarantinedCount": 6,
     "topKeylessKey": "custom:ckep-auto-mxoh5q0m-d4hl:upstage/solar-mini-4-5-free",
     "sourcesChecked": [
       "catalog:kilo-gateway",
@@ -1009,18 +1009,45 @@
       "trippedAt": "2026-12-18T17:47:00.709Z",
       "expiresAt": "2026-12-18T23:47:00.709Z",
       "failureCount": 1
+    },
+    "pollinations:openai": {
+      "modelId": "pollinations:openai",
+      "provider": "pollinations",
+      "statusCode": 400,
+      "reason": "Pollinations HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o",
+      "trippedAt": "2026-12-18T22:06:04.248Z",
+      "expiresAt": "2026-12-19T04:06:04.248Z",
+      "failureCount": 1
+    },
+    "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free": {
+      "modelId": "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free",
+      "provider": "custom:ckep-auto-mxoh5q0m-d4hl",
+      "statusCode": 504,
+      "reason": "Kilo Free Gateway 타임아웃 격리",
+      "trippedAt": "2026-12-18T22:07:01.278Z",
+      "expiresAt": "2026-12-18T22:37:01.278Z",
+      "failureCount": 1
+    },
+    "custom:ckep-auto-mxoh5q0m-d4hl:recursive/flint-v1.1:free": {
+      "modelId": "custom:ckep-auto-mxoh5q0m-d4hl:recursive/flint-v1.1:free",
+      "provider": "custom:ckep-auto-mxoh5q0m-d4hl",
+      "statusCode": 504,
+      "reason": "Kilo Free Gateway 타임아웃 격리",
+      "trippedAt": "2026-12-18T22:07:37.308Z",
+      "expiresAt": "2026-12-18T22:37:37.308Z",
+      "failureCount": 1
     }
   },
   "telemetry": {
-    "totalRequests": 80,
+    "totalRequests": 88,
     "geminiRequests": 3,
-    "freeProviderRequests": 77,
-    "keylessRequests": 77,
+    "freeProviderRequests": 85,
+    "keylessRequests": 85,
     "failoverSaves": 25,
-    "circuitTrips404": 66,
+    "circuitTrips404": 69,
     "lastProviderUsed": "custom",
-    "lastModelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
-    "lastUpdatedAt": "2026-12-18T17:46:58.098Z",
+    "lastModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "lastUpdatedAt": "2026-12-18T22:08:29.477Z",
     "perProviderUsage": {
       "gemini": 3,
       "groq": 0,
@@ -1036,7 +1063,7 @@
       "ovh": 1,
       "pollinations": 14,
       "duckai": 0,
-      "custom": 62
+      "custom": 70
     }
   }
 }

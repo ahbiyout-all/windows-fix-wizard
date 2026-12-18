@@ -1,5 +1,27 @@
 [
   {
+    "id": "lrp-1797631701186-p0v8",
+    "issueId": "ai-cron-1797504715295-0",
+    "issueCode": "0x80072EFD",
+    "issueTitle": "네트워크 공유 및 원격 접속 연결 시간 초과 오류 (0x80072EFD)",
+    "originalUrl": "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/",
+    "proposedTitle": "Windows Firewall overview",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Windows 방화벽 설정 및 네트워크 연결 관련 공식 문서로, 방화벽으로 인한 연결 차단 및 시간 초과 문제 확인에 활용할 수 있습니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "github-actions",
+    "githubSynced": true,
+    "checkedAt": "2026-12-19T07:08:04.520+09:00",
+    "resolvedAt": "2026-12-19T07:08:04.520+09:00"
+  },
+  {
     "id": "lrp-1797616018584-h1g5",
     "issueId": "ai-cron-1797505622654-4",
     "issueCode": "0x80131700",
