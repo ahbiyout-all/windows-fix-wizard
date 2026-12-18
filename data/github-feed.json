@@ -1,16 +1,22 @@
 {
-  "lastCollectedAt": "2026-12-18T10:12:35.719Z",
+  "lastCollectedAt": "2026-12-18T18:13:08.819Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 294,
-  "source": "watchdog-topup",
+  "targetCategory": "네트워크",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 296,
+  "source": "watchdog-catchup",
   "newIssues": [
     {
-      "id": "ai-cron-1797588686819-0",
-      "code": "0x887A0004",
-      "title": "Windows 11/10 그래픽 드라이버 업데이트 후 DXGI_ERROR_DEVICE_HUNG(0x887A0004) 발생: GPU 응답 정지 진단 및 복구",
-      "category": "디스플레이/그래픽"
+      "id": "ai-cron-1797617570818-0",
+      "code": "0x80070671",
+      "title": "Windows 10/11 원격 데스크톱 네트워크 오류 0x80070671 해결 방법",
+      "category": "네트워크"
+    },
+    {
+      "id": "ai-cron-1797617570820-1",
+      "code": "0x800706DD",
+      "title": "Windows 10/11 네트워크 드라이브 매핑 실패 오류 0x800706DD 해결 방법",
+      "category": "네트워크"
     }
   ],
   "updatedAt": "2026-12-18T15:05:34.622Z"
