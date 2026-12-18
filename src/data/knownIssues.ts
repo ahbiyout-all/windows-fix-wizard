@@ -12896,5 +12896,43 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-18T15:14:51.877+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x8007065A",
+    "title": "Windows Defender 실시간 보호 및 앱 배포 차단으로 인한 스토어 앱 실행 오류 (0x8007065A)",
+    "title_en": "Windows Defender Real-Time Protection Blocking Store App Launch and Deployment (0x8007065A)",
+    "symptoms": "Microsoft Store에서 앱을 설치하거나 실행하려 할 때 0x8007065A 오류가 발생하며, Defender의 실시간 보호 또는 제어된 폴더 액세스 기능이 앱 배포 패키지나 실행 파일을 차단하는 증상이 나타납니다. 설치 중에는 '앱을 시작할 수 없습니다' 또는 '액세스가 거부되었습니다' 메시지가 표시되고, 이벤트 뷰어에는 Defender가 특정 파일이나 프로세스를 차단했다는 기록이 남을 수 있습니다. 보안 정책을 관리하는 기업 환경에서는 그룹 정책으로 인해 앱 실행이 계속 막힐 수 있습니다.",
+    "symptoms_en": "Installing or launching an app from the Microsoft Store fails with 0x8007065A, and Windows Defender real-time protection or Controlled Folder Access blocks the deployment package or executable. Installation may show 'The app cannot be started' or 'Access is denied', and Event Viewer may record Defender blocking a file or process. In managed enterprise environments, group policy can continue to block app launch.",
+    "script": "Get-MpComputerStatus | Select-Object AMRunningMode, RealTimeProtectionEnabled, AntivirusEnabled\nGet-MpPreference | Select-Object EnableControlledFolderAccess, ExclusionPath, ExclusionProcess\nGet-MpThreatDetection | Select-Object -First 10",
+    "manualSteps": [
+      "설정 > 개인 정보 및 보안 > Windows 보안 > 바이러스 및 위협 방지 > 설정 관리로 이동해 실시간 보호 상태를 확인합니다.",
+      "이벤트 뷰어에서 응용 프로그램 및 서비스 로그 > Microsoft > Windows > Windows Defender > Operational을 열어 차단된 앱과 경로를 확인합니다.",
+      "신뢰하는 앱 설치 경로가 있다면 Windows 보안의 제외 항목에 해당 폴더나 프로세스를 추가하고 다시 설치를 시도합니다.",
+      "제어된 폴더 액세스가 켜져 있으면 신뢰할 수 있는 앱의 액세스를 허용하거나, 조직 정책인 경우 관리자에게 예외 적용을 요청합니다.",
+      "문제가 지속되면 Defender 정의를 업데이트하고 앱을 다시 설치한 뒤, 정책 변경 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > Privacy & security > Windows Security > Virus & threat protection > Manage settings and check real-time protection status.",
+      "Open Event Viewer and check Applications and Services Logs > Microsoft > Windows > Windows Defender > Operational for the blocked app and path.",
+      "If the trusted app installation path is known, add that folder or process to Windows Security exclusions and retry installation.",
+      "If Controlled Folder Access is enabled, allow the trusted app or, for organizational policy, request an exception from the administrator.",
+      "If the issue persists, update Defender definitions, reinstall the app, and verify policy changes."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797574797033-0",
+    "createdAt": "2026-12-18T15:17:46.566+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:20:02.170+09:00",
+    "verificationStatus": "verified"
   }
 ];
