@@ -1,16 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-18T19:11:18.719Z",
+  "lastCollectedAt": "2026-12-18T21:41:32.681Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
+  "targetCategory": "하드웨어/드라이버",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 297,
+  "totalIssuesCount": 298,
   "source": "watchdog-topup",
   "newIssues": [
     {
-      "id": "ai-cron-1797621064020-0",
-      "code": "0x8024002E",
-      "title": "Windows 11/10 그래픽 드라이버 업데이트 중 WU_E_SERVICE_NOT_ACTIVE(0x8024002E) 발생: Windows Update 서비스 중지 상태 진단 및 복구",
-      "category": "디스플레이/그래픽"
+      "id": "ai-cron-1797630069980-0",
+      "code": "0x0000001D",
+      "title": "Windows 10/11 0x0000001D(INTERRUPT_EXCEPTION_NOT_HANDLED): 하드웨어 인터럽트 처리 드라이버 충돌",
+      "category": "하드웨어/드라이버"
     }
   ],
   "updatedAt": "2026-12-18T15:05:34.622Z"
