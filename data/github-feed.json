@@ -1,15 +1,17 @@
 {
-  "lastCollectedAt": "2026-12-18T09:43:08.447Z",
+  "lastCollectedAt": "2026-12-18T10:12:35.719Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "보안/백신",
+  "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 291,
+  "totalIssuesCount": 293,
+  "source": "watchdog-topup",
   "newIssues": [
     {
-      "id": "gh-0x00000077-mxsswwmf-1",
-      "code": "0x00000077",
-      "title": "Windows 10/11 0x00000077(KERNEL_STACK_INPAGE_ERROR): 스토리지/파일시스템 드라이버와 메모리 페이지 읽기 실패",
-      "category": "하드웨어/드라이버"
+      "id": "ai-cron-1797588686819-0",
+      "code": "0x887A0004",
+      "title": "Windows 11/10 그래픽 드라이버 업데이트 후 DXGI_ERROR_DEVICE_HUNG(0x887A0004) 발생: GPU 응답 정지 진단 및 복구",
+      "category": "디스플레이/그래픽"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-18T12:05:29.547Z"
 }
