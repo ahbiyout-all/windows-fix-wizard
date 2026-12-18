@@ -12934,5 +12934,43 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-18T15:20:02.170+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073D06",
+    "title": "Microsoft Store 앱 설치 실패: 기업 환경에서 앱 패키지 서명/신뢰 체인 검증 오류 (0x80073D06)",
+    "title_en": "Microsoft Store app installation failure: app package signature/trust chain validation error in enterprise environments (0x80073D06)",
+    "symptoms": "Microsoft Store 또는 기업 배포 도구(SCCM/Intune 등)를 통해 앱을 설치하려 할 때 0x80073D06 오류가 발생하며 설치가 중단됩니다. 앱 다운로드 자체는 일부 진행된 것처럼 보일 수 있지만, 최종 패키지 검증 단계에서 실패합니다. 기업 환경에서 그룹 정책, 프록시, TLS 검사, 루트 인증서 배포, AppLocker/WDAC, 또는 Store 앱 허용 목록 설정이 개입된 경우 특히 발생하기 쉽습니다. 이벤트 뷰어에 AppX Deployment Service 또는 Windows Installer 관련 오류가 남을 수 있고, 사용자 계정에는 앱이 표시되지 않거나 설치 후 실행이 차단될 수 있습니다.",
+    "symptoms_en": "Installing an app from the Microsoft Store or an enterprise deployment tool (such as SCCM or Intune) fails with 0x80073D06 and the installation stops. Download may appear to start or partially complete, but final package validation fails. This is more likely in enterprise environments where Group Policy, proxies, TLS inspection, root certificate deployment, AppLocker/WDAC, or Store app allowlists are involved. Event Viewer may show AppX Deployment Service or Windows Installer errors, and the app may not appear for the user or may be blocked after installation.",
+    "script": "Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'YourAppName' } | Select-Object Name, Version, Status, InstallLocation\nGet-AppxPackageError -LogFile $env:LOCALAPPDATA\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\log.txt -ErrorAction SilentlyContinue\nGet-WinEvent -LogName 'Microsoft-Windows-AppXDeploymentServer/Operational' -MaxEvents 50 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, LevelDisplayName, Message",
+    "manualSteps": [
+      "기업 정책 및 프록시/TLS 검사 설정을 확인합니다. Microsoft Store 및 앱 배포에 필요한 엔드포인트가 허용되어 있는지, TLS 검사가 패키지 서명 검증을 방해하지 않는지 IT 담당자와 확인합니다.",
+      "신뢰할 수 있는 루트 및 중간 인증서가 최신으로 배포되어 있는지 확인하고, 필요한 경우 기업 인증서 저장소에 올바른 신뢰 체인이 구성되어 있는지 점검합니다.",
+      "문제 사용자/디바이스에서 Microsoft Store 앱을 제거하고, 회사 포털 또는 승인된 배포 도구를 통해 다시 배포합니다. 로컬 캐시가 의심되면 Store 앱 재설정을 시도합니다.",
+      "AppLocker/WDAC 및 앱 허용 목록 정책이 해당 앱과 필수 종속 구성 요소를 허용하는지 확인합니다. 정책 적용 후 재부팅하고 다시 설치를 시도합니다.",
+      "이벤트 뷰어의 AppX Deployment Server 및 Windows Installer 로그에서 실패한 패키지, 서명/신뢰 오류, 경로 또는 권한 문제를 확인한 뒤 IT 지원팀에 로그와 함께 보고합니다."
+    ],
+    "manualSteps_en": [
+      "Check enterprise policy and proxy/TLS inspection settings. Confirm with IT that endpoints required by the Microsoft Store and app deployment are allowed and that TLS inspection is not interfering with package signature validation.",
+      "Verify that trusted root and intermediate certificates are up to date and that the correct trust chain is configured in the enterprise certificate store if required.",
+      "Remove the problematic Microsoft Store app for the affected user/device, then redeploy it through the company portal or approved deployment tool. If local cache is suspected, try resetting the Store app.",
+      "Confirm that AppLocker/WDAC and app allowlist policies permit the app and required dependent components. Reboot after policy changes and retry installation.",
+      "Check the AppX Deployment Server and Windows Installer logs in Event Viewer for the failed package, signature/trust errors, or path/permission issues, then report them to IT support with the logs."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797575383946-0",
+    "createdAt": "2026-12-18T15:27:34.262+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:29:46.937+09:00",
+    "verificationStatus": "verified"
   }
 ];
