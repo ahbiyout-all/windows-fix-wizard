@@ -13009,5 +13009,84 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-18T15:39:28.020+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x0000007A",
+    "title": "KERNEL_STACK_INPAGE_ERROR 블루스크린과 레지스트리 서비스 키 손상",
+    "title_en": "KERNEL_STACK_INPAGE_ERROR BSOD Caused by Corrupted Registry Service Keys",
+    "symptoms": "부팅 직후 또는 시스템 업데이트·드라이버 설치 중 무작위로 블루스크린이 발생하며 오류 코드는 0x0000007A(KERNEL_STACK_INPAGE_ERROR)로 표시됩니다. 이벤트 뷰어에 디스크 읽기 오류, 레지스트리 하이브 로드 실패, 또는 'A device error occurred' 관련 기록이 남을 수 있습니다. 특정 프로그램 실행 시 시스템이 잠시 멈추거나 재부팅되며, 안전 모드에서는 증상이 덜 나타나는 경우도 있습니다.",
+    "symptoms_en": "Random blue screens occur during boot, system updates, or driver installation, showing 0x0000007A (KERNEL_STACK_INPAGE_ERROR). Event Viewer may contain disk read errors, registry hive load failures, or 'A device error occurred' entries. The system may hang or reboot when launching certain programs, and symptoms may be less frequent in Safe Mode.",
+    "script": "powershell -Command \"Get-WinEvent -FilterHashtable @{LogName='System'; Id=7,51,55,153} -MaxEvents 30 | Format-List TimeCreated,Id,ProviderName,Message\"",
+    "manualSteps": [
+      "먼저 중요한 데이터를 백업하고, 가능하면 안전 모드로 부팅해 증상이 재현되는지 확인합니다.",
+      "이벤트 뷰어에서 시스템 로그의 디스크 오류, 레지스트리 관련 경고, 부팅 실패 기록을 확인해 원인 드라이브나 서비스를 좁힙니다.",
+      "관리자 권한 PowerShell에서 chkdsk C: /f /r를 실행해 디스크 파일 시스템과 불량 섹터를 점검합니다. 재부팅이 필요할 수 있습니다.",
+      "sfc /scannow와 DISM /Online /Cleanup-Image /RestoreHealth를 순서대로 실행해 시스템 파일과 구성 요소를 복구합니다.",
+      "레지스트리 하이브 손상이 의심되면 시스템 복원 지점을 사용하거나, 복구 환경에서 레지스트리 백업을 만든 뒤 문제 있는 서비스 키를 복원합니다. 직접 편집 전 반드시 전체 레지스트리 백업을 생성합니다.",
+      "최근 설치한 드라이버나 업데이트를 제거하고, 저장장치 펌웨어와 케이블 연결을 점검한 뒤 다시 부팅해 재발 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Back up important data first, then boot into Safe Mode if possible and check whether the issue reproduces.",
+      "Open Event Viewer and review System logs for disk errors, registry-related warnings, and boot failures to narrow down the affected drive or service.",
+      "Run chkdsk C: /f /r from an elevated PowerShell to check the file system and bad sectors; a restart may be required.",
+      "Run sfc /scannow and then DISM /Online /Cleanup-Image /RestoreHealth to repair system files and components.",
+      "If registry hive corruption is suspected, use a System Restore point or, from recovery environment, back up the registry and restore the affected service key after creating a full registry backup. Edit the registry only after backing it up.",
+      "Remove recently installed drivers or updates, check storage firmware and cable connections, then reboot and verify whether the issue returns."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/win32/sysinfo/",
+      "https://www.microsoft.com/en-us/wdsi/Error/404?aspxerrorpath=/en-us/wdsi/support"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797576282106-0",
+    "createdAt": "2026-12-18T15:40:34.653+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:44:48.949+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "업데이트",
+    "code": "0x8007064B",
+    "title": "Windows 업데이트 설치 실패 (0x8007064B) - 레지스트리 서비스 등록 및 권한 손상",
+    "title_en": "Windows Update Installation Failure (0x8007064B) - Corrupted Registry Service Registration and Permissions",
+    "symptoms": "Windows 업데이트 확인 또는 설치 단계에서 0x8007064B 오류가 발생하며 업데이트가 진행되지 않습니다. 업데이트 기록에는 설치가 실패한 항목으로 표시되고, 서비스 콘솔에서 Windows Update 관련 서비스의 시작 유형이나 등록 정보가 비정상적으로 보일 수 있습니다. 일부 시스템에서는 업데이트 후 재부팅이 반복되거나 설치 관리자가 중간에 멈추는 증상이 나타납니다. 사용자 계정 로그인은 정상이지만 업데이트 구성 요소 레지스트리 키의 권한이나 서비스 등록이 손상되어 설치 파이프라인이 실패하는 경우가 있습니다.",
+    "symptoms_en": "Windows Update fails during check or installation with error 0x8007064B, and updates do not proceed. The update history may show the update as failed, and the Services console may show abnormal startup type or registration for Windows Update-related services. On some systems, updates may repeatedly trigger a reboot or the installer may stall midway. Sign-in to the user account works normally, but damaged permissions or service registration in update-component registry keys can cause the installation pipeline to fail.",
+    "script": "Get-Service -Name *wu* | Select-Object Name,Status,StartType\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Services' -ErrorAction SilentlyContinue\n",
+    "manualSteps": [
+      "관리자 권한으로 PowerShell을 열고 현재 Windows Update 관련 서비스 상태와 시작 유형을 확인합니다.",
+      "설정에서 Windows 업데이트 기록을 열어 0x8007064B가 발생한 정확한 업데이트와 실패 단계를 확인합니다.",
+      "Windows 업데이트 문제 해결사를 실행한 후, 필요하면 소프트웨어 배포 폴더를 안전하게 초기화하고 Windows Update 서비스를 재시작합니다.",
+      "레지스트리 편집기에서 Windows 업데이트 관련 서비스 등록 키의 권한과 소유권을 확인한 뒤, 시스템 기본 권한으로 복원합니다. 변경 전 반드시 레지스트리를 백업합니다.",
+      "업데이트를 다시 시도하고, 실패하면 최신 누적 업데이트와 서비스 스택 업데이트를 설치한 후 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Open PowerShell as an administrator and check the status and startup type of Windows Update-related services.",
+      "In Settings, open Windows Update history to identify the exact update and failure stage associated with 0x8007064B.",
+      "Run the Windows Update troubleshooter, then safely reset the SoftwareDistribution folder if needed and restart the Windows Update service.",
+      "In Registry Editor, check permissions and ownership on Windows Update service registration keys and restore default system permissions. Back up the registry before making changes.",
+      "Retry the update; if it still fails, install the latest cumulative update and servicing stack update, then reboot."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/deployment/update/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797576288954-1",
+    "createdAt": "2026-12-18T15:43:46.823+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:44:49.243+09:00",
+    "verificationStatus": "verified"
   }
 ]
