@@ -1,27 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-17T13:15:13.060Z",
+  "lastCollectedAt": "2026-12-18T00:51:18.539Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 3,
+  "targetCategory": "보안/백신",
+  "newlyAddedCount": 1,
   "totalIssuesCount": 277,
   "newIssues": [
     {
-      "id": "gh-0x88890006-mxrl3vd3-1",
-      "code": "0x88890006",
-      "title": "Windows 10/11 오디오 끝점 초기화 실패: AUDCLNT_E_NOT_INITIALIZED (0x88890006) — 오디오 엔진과 엔드포인트 간 초기화 불일치 진단 및 복구",
-      "category": "오디오/사운드"
-    },
-    {
-      "id": "gh-0x88890007-mxrl3vkw-2",
-      "code": "0x88890007",
-      "title": "Windows 10/11 오디오 끝점 사용 불가: AUDCLNT_E_DEVICE_INVALIDATED (0x88890007) — 장치 재열거/출력 경로 변경 후 오디오 스트림 복구",
-      "category": "오디오/사운드"
-    },
-    {
-      "id": "gh-0x88890005-mxrl3xvi-3",
-      "code": "0x88890005",
-      "title": "Windows 10/11 오디오 끝점 접근 거부/초기화 권한 문제: AUDCLNT_E_ACCESSDENIED (0x88890005) — 앱 권한·세션·독점 모드 충돌 진단 및 복구",
-      "category": "오디오/사운드"
+      "id": "ai-cron-1797554986537-0",
+      "code": "0x8007042D",
+      "title": "Windows 보안 및 Microsoft Defender 서비스 시작 실패: 종속 서비스 또는 그룹이 시작될 수 없습니다 (0x8007042D)",
+      "category": "보안/백신"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }
