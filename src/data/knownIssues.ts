@@ -12813,5 +12813,88 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-18T15:06:04.419+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797573966318-0"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x8007001E",
+    "title": "레거시 앱 호환성 문제로 인한 성능 저하 및 프리징 (0x8007001E)",
+    "title_en": "Legacy App Compatibility Issues Causing Performance Degradation and Freezing (0x8007001E)",
+    "symptoms": "Windows 10/11에서 오래된 레거시 애플리케이션(예: 구형 회계 프로그램, 산업용 제어 소프트웨어, 오래된 설치 관리자)을 실행할 때 시스템 전체 성능이 급격히 저하되고 화면 멈춤 또는 프리징이 발생합니다. 작업 관리자에서 해당 프로세스의 CPU/디스크 사용률이 비정상적으로 높거나, 응답 없음 상태가 반복되며, 이벤트 뷰어에 애플리케이션 오류 또는 호환성 관련 경고가 기록됩니다. 네트워크 드라이브나 구형 하드웨어 드라이버와 결합된 경우 지연이 더 심해질 수 있습니다.",
+    "symptoms_en": "On Windows 10/11, running older legacy applications (e.g., legacy accounting software, industrial control software, or old installers) can cause a sudden system-wide performance drop, screen freezes, or hangs. Task Manager may show abnormally high CPU/disk usage for the process, the app may repeatedly report not responding, and Event Viewer may log application or compatibility warnings. Delays can worsen when combined with network drives or older hardware drivers.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='Application'; Level=1,2,3} -MaxEvents 100 | Where-Object { $_.Message -match 'legacy|compat|0x8007001E' } | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "문제가 발생하는 레거시 앱을 확인하고, 해당 앱의 버전과 사용 중인 Windows 버전을 기록합니다.",
+      "호환성 문제 해결사를 실행합니다: 설정 > 시스템 > 문제 해결 > 기타 문제 해결사 > 프로그램 호환성 > 실행.",
+      "앱 실행 파일 속성 > 호환성 탭에서 '호환 모드에서 이 프로그램 실행'을 선택하고 이전 Windows 버전(예: Windows 7)을 지정한 후 '전체 화면 최적화 사용 안 함'도 함께 시도합니다.",
+      "앱을 관리자 권한으로 실행하고, 가능하면 최신 버전 또는 벤더가 제공하는 Windows 11용 업데이트/패치가 있는지 확인합니다.",
+      "이벤트 뷰어에서 애플리케이션 및 시스템 로그를 확인해 오류 시각과 관련 드라이버/서비스를 파악하고, 필요 시 해당 레거시 앱을 사용하는 동안 성능 모니터로 CPU, 디스크, 메모리 사용량을 기록합니다.",
+      "문제가 지속되면 앱을 가상 머신 또는 호환성 전용 Windows 환경에서 실행하고, 시스템 복원 지점으로 롤백하거나 최근 업데이트/드라이버 변경을 되돌립니다."
+    ],
+    "manualSteps_en": [
+      "Identify the legacy application that triggers the issue and record its version along with the Windows version in use.",
+      "Run the Program Compatibility Troubleshooter: Settings > System > Troubleshoot > Other troubleshooters > Program Compatibility > Run.",
+      "In the app executable Properties > Compatibility tab, enable 'Run this program in compatibility mode for' and select an older Windows version (e.g., Windows 7), then also try disabling fullscreen optimizations.",
+      "Run the app as administrator and check whether the vendor provides a Windows 11-compatible update or patch.",
+      "Use Event Viewer to check Application and System logs around the failure times and identify related drivers or services; if needed, use Performance Monitor to track CPU, disk, and memory usage while the legacy app is running.",
+      "If the issue persists, run the app in a virtual machine or a dedicated compatibility Windows environment, and consider rolling back with a system restore point or reverting recent updates/driver changes."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/program-compatibility-troubleshooter",
+      "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797574474404-0",
+    "createdAt": "2026-12-18T15:11:13.403+09:00",
+    "brokenLinks": [
+      "https://support.microsoft.com/windows/program-compatibility-troubleshooter",
+      "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-18T15:14:47.455+09:00"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x000001A",
+    "title": "MEMORY_MANAGEMENT 블루스크린(0x000001A) — 희귀 메모리 관리 손상 원인 추적",
+    "title_en": "MEMORY_MANAGEMENT Blue Screen (0x000001A): Rare Memory Corruption Troubleshooting",
+    "symptoms": "부팅 직후나 유휴 상태에서 예고 없이 0x000001A 블루스크린이 발생하며, 'MEMORY_MANAGEMENT' 문구가 표시됩니다. 특정 프로그램 실행, 대용량 파일 복사, 절전 복귀 후 재발하는 경우가 많고, 이벤트 뷰어에는 WHEA나 디스크 오류 없이 메모리 관련 경고만 남기도 합니다. 반복되면 시스템 파일이 손상된 것처럼 앱 오류가 동반될 수 있습니다.",
+    "symptoms_en": "The PC unexpectedly bluescreens with 0x000001A and the message MEMORY_MANAGEMENT, often during boot, idle, large file copies, or after resume from sleep. Recurrence may correlate with specific apps or memory-heavy workloads, and Event Viewer may show only memory-related warnings without clear WHEA or disk errors. Repeated crashes can cause secondary application errors that look like corrupted system files.",
+    "script": "powershell -Command \"Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2,3; StartTime=(Get-Date).AddDays(-7)} | Where-Object {$_.ProviderName -match 'BugCheck|Kernel-PnP|Memory'} | Select-Object -First 50 TimeCreated, Id, ProviderName, Message | Format-List; Get-CimInstance Win32_OperatingSystem | Select-Object LastBootUpTime, TotalVisibleMemorySize, FreePhysicalMemory; Get-CimInstance Win32_PnPSignedDriver | Where-Object {$_.DeviceName -match 'GPU|Storage|Network'} | Select-Object DeviceName, DriverVersion, DriverDate | Format-Table -AutoSize\"",
+    "manualSteps": [
+      "먼저 안전 모드로 부팅해 동일한 증상이 재현되는지 확인합니다. 안전 모드에서 발생하지 않으면 서드파티 드라이버나 시작 프로그램 충돌 가능성을 우선 점검합니다.",
+      "이벤트 뷰어에서 Windows 로그 > 시스템을 열고 버그 검사(버그체크) 기록과 최근 메모리 관련 경고를 확인한 뒤, 발생 시각과 실행한 작업을 메모합니다.",
+      "Windows 메모리 진단 도구를 실행하거나 MemTest86으로 최소 2회 이상 메모리 테스트를 수행해 불량 메모리 여부를 확인합니다. 테스트 중 오류가 나오면 RAM 슬롯/모듈을 하나씩 교체해 원인을 좁힙니다.",
+      "시스템 파일과 디스크 무결성을 점검합니다. 관리자 권한 명령 프롬프트에서 sfc /scannow 실행 후 DISM /Online /Cleanup-Image /RestoreHealth를 순서대로 실행합니다.",
+      "최근 설치한 드라이버, 가상 메모리 도구, 오버클럭/엑스퍼트 튜닝 설정을 되돌리고, BIOS/UEFI와 칩셋·스토리지·GPU 드라이버를 제조사 최신 안정 버전으로 업데이트합니다.",
+      "위 조치 후에도 반복되면 메모리 진단 결과와 드라이버 롤백 이력을 바탕으로 하드웨어 점검을 요청하고, 가능하면 기본 BIOS 설정으로 복원해 테스트합니다."
+    ],
+    "manualSteps_en": [
+      "Boot into Safe Mode and check whether the same symptom reproduces. If it does not occur in Safe Mode, prioritize third-party drivers and startup conflicts.",
+      "Open Event Viewer > Windows Logs > System, review BugCheck records and recent memory-related warnings, and note the timestamps and actions being performed when each crash occurs.",
+      "Run the Windows Memory Diagnostic or MemTest86 for at least two full passes. If errors appear, test RAM modules one at a time or in different slots to isolate the fault.",
+      "Check system file and disk integrity: run sfc /scannow from an elevated Command Prompt, then run DISM /Online /Cleanup-Image /RestoreHealth.",
+      "Roll back recent drivers, overclocking or tuning tools, and memory optimization utilities; update BIOS/UEFI and chipset, storage, and GPU drivers to stable vendor-provided versions.",
+      "If crashes persist, use the memory test results and driver rollback history to request hardware diagnostics, and test with BIOS/UEFI defaults restored."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1a--memory-management"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797574487459-1",
+    "createdAt": "2026-12-18T15:14:32.818+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:14:51.877+09:00",
+    "verificationStatus": "verified"
   }
 ];
