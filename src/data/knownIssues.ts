@@ -7613,7 +7613,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7662,7 +7662,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7712,7 +7712,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0xc0210000-mx11oty6",
@@ -7760,7 +7760,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x88890008-mx1heokz",
@@ -7808,7 +7808,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0xc004f050-mx2540aa-1",
@@ -7905,7 +7905,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8051,7 +8051,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8146,7 +8146,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x8007045d-mx6xrva7-1",
@@ -8195,7 +8195,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x0000007e--system-thread-exception-not-handled--mx6xt7p0-2",
@@ -8245,7 +8245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8331,7 +8331,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "updatedAt": "2026-12-13T08:34:22.658Z",
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -8368,7 +8368,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "updatedAt": "2026-12-13T08:34:22.658Z",
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -8405,7 +8405,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796289315440-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "스토어/앱",
@@ -8443,7 +8443,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "updatedAt": "2026-12-13T08:34:22.658Z",
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "스토어/앱",
@@ -8482,7 +8482,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "updatedAt": "2026-12-13T08:34:22.658Z",
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "성능/프리징",
@@ -8519,7 +8519,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796545786173-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "성능/프리징",
@@ -8557,7 +8557,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "updatedAt": "2026-12-13T08:34:22.658Z",
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -8646,7 +8646,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x8007007e-mxb358k5-1",
@@ -8695,7 +8695,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x80070055-mxb35nh4-2",
@@ -8790,7 +8790,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x8007001f-0x20006-mxbj8pj5-1",
@@ -8839,7 +8839,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "id": "gh-0x80070017-mxbjaogl-2",
@@ -11631,11 +11631,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797504715295-0",
     "createdAt": "2026-12-17T19:44:37.899+09:00",
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections",
-      "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "업데이트",
@@ -11675,7 +11674,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -11985,7 +11984,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "정품인증",
@@ -12068,7 +12067,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12147,7 +12146,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -12226,7 +12225,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "업데이트",
@@ -12307,7 +12306,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "정품인증",
@@ -12350,7 +12349,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12429,7 +12428,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
   },
   {
     "category": "스토어/앱",
