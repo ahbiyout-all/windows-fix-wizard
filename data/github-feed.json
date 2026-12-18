@@ -3,7 +3,7 @@
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 293,
+  "totalIssuesCount": 294,
   "source": "watchdog-topup",
   "newIssues": [
     {
@@ -13,5 +13,5 @@
       "category": "디스플레이/그래픽"
     }
   ],
-  "updatedAt": "2026-12-18T12:05:29.547Z"
+  "updatedAt": "2026-12-18T15:05:34.622Z"
 }
