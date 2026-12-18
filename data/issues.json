@@ -7085,7 +7085,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7611,7 +7611,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7660,7 +7660,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7903,7 +7903,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8049,7 +8049,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8243,7 +8243,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8403,7 +8403,7 @@
     "id": "ai-cron-1796289315440-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "스토어/앱",
@@ -8517,7 +8517,7 @@
     "id": "ai-cron-1796545786173-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "성능/프리징",
@@ -8887,7 +8887,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
@@ -9084,7 +9084,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
@@ -9133,7 +9133,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
@@ -9183,7 +9183,7 @@
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
@@ -11633,7 +11633,7 @@
       "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "업데이트",
@@ -11673,7 +11673,7 @@
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00",
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11984,7 +11984,7 @@
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "정품인증",
@@ -12051,8 +12051,7 @@
       "Review server-side policy and audit logs to determine whether rejection is due to key limits, policy, or connectivity."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/deployment/deploy-enterprise-licenses",
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+      "https://learn.microsoft.com/en-us/windows/deployment/deploy-enterprise-licenses"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -12062,10 +12061,8 @@
     "source": "AI Auto-Search",
     "id": "ai-cron-1797505611148-2",
     "createdAt": "2026-12-17T19:59:15.612+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
-    ],
-    "hasBrokenLinks": true,
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00",
     "updatedAt": "2026-12-18T18:44:24.693+09:00"
   },
@@ -12146,7 +12143,7 @@
       "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -12225,7 +12222,7 @@
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "업데이트",
@@ -12306,7 +12303,7 @@
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "정품인증",
@@ -12349,7 +12346,7 @@
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12428,7 +12425,7 @@
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12772,7 +12769,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00",
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
     "createdAt": "2026-12-18T15:03:42.743+09:00"
   },
   {
@@ -12854,7 +12851,7 @@
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13164,11 +13161,10 @@
     "id": "ai-cron-1797576881044-1",
     "createdAt": "2026-12-18T15:53:31.538+09:00",
     "brokenLinks": [
-      "https://support.microsoft.com/windows/store-app-install-errors",
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:54:47.862+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13207,11 +13203,10 @@
     "id": "ai-cron-1797577476979-0",
     "createdAt": "2026-12-18T16:03:37.815+09:00",
     "brokenLinks": [
-      "https://support.microsoft.com/windows/store-app-install-issues",
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T16:04:44.196+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13250,11 +13245,10 @@
     "id": "ai-cron-1797577749020-0",
     "createdAt": "2026-12-18T16:08:01.227+09:00",
     "brokenLinks": [
-      "https://support.microsoft.com/windows/store-app-install-issues",
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T18:44:24.693+09:00"
+    "lastLinkCheckAt": "2026-12-18T16:09:12.617+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13304,6 +13298,82 @@
     "createdAt": "2026-12-18T09:43:08.447Z",
     "updatedAt": "2026-12-18T09:43:08.447Z",
     "verifiedAt": "2026-12-18T09:43:08.447Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0004",
+    "title": "Windows 11/10 그래픽 드라이버 업데이트 후 DXGI_ERROR_DEVICE_HUNG(0x887A0004) 발생: GPU 응답 정지 진단 및 복구",
+    "title_en": "Windows 11/10 DXGI_ERROR_DEVICE_HUNG (0x887A0004) After Graphics Driver Update: GPU Hang Diagnosis and Recovery",
+    "symptoms": "그래픽 드라이버를 최신 버전으로 업데이트한 뒤 게임이나 그래픽 앱에서 화면이 몇 초간 멈추거나 검은 화면으로 바뀌고, 작업 관리자에는 GPU 사용률이 비정상적으로 높게 표시되며 이벤트 뷰어에 디스플레이 드라이버 응답 중지 관련 기록이 남는 증상입니다. 재현 시 응용 프로그램이 강제 종료되거나 복구 창이 나타날 수 있습니다.",
+    "symptoms_en": "After updating the graphics driver to a newer version, the screen freezes for several seconds or turns black in games or graphics apps, Task Manager shows abnormally high GPU usage, and Event Viewer may log display driver response-stop entries. The app may be force-closed or a recovery dialog may appear.",
+    "script": "$ErrorActionPreference = 'Stop'\n$log = Join-Path $env:TEMP 'dxgi_hang_diagnosis.txt'\n'=== DXGI_ERROR_DEVICE_HUNG (0x887A0004) DIAGNOSIS ===' | Out-File -FilePath $log -Encoding utf8\n'--- GPU driver version ---' | Out-File -FilePath $log -Append -Encoding utf8\nGet-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, DriverDate, Status | Format-List | Out-File -FilePath $log -Append -Encoding utf8\n'--- Display adapter resources ---' | Out-File -FilePath $log -Append -Encoding utf8\nGet-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, VideoProcessor, CurrentHorizontalResolution, CurrentVerticalResolution | Format-List | Out-File -FilePath $log -Append -Encoding utf8\n'--- Recent display/driver related events ---' | Out-File -FilePath $log -Append -Encoding utf8\nGet-WinEvent -FilterHashtable @{LogName='System'; StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Display|nvlddmkm|amdkmdag|igfx|dxgi|dwm' } | Select-Object -First 40 TimeCreated, Id, LevelDisplayName, ProviderName, Message | Format-List | Out-File -FilePath $log -Append -Encoding utf8\n'--- DirectX diagnostic summary ---' | Out-File -FilePath $log -Append -Encoding utf8\nif (Test-Path 'C:\\Windows\\System32\\dxdiag.exe') { & 'C:\\Windows\\System32\\dxdiag.exe' /t $log | Out-Null }\n'--- Non-destructive recommendations ---' | Out-File -FilePath $log -Append -Encoding utf8\n'1) Roll back or reinstall the graphics driver using the OEM/Intel/NVIDIA/AMD installer.' | Out-File -FilePath $log -Append -Encoding utf8\n'2) Disable overclocking/undervolting and test with integrated graphics if available.' | Out-File -FilePath $log -Append -Encoding utf8\n'3) Check for Windows updates and chipset/driver updates from the PC manufacturer.' | Out-File -FilePath $log -Append -Encoding utf8\nWrite-Output \"Diagnosis written to $log\"",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그를 열고 디스플레이 드라이버, GPU, DWM 관련 최근 오류를 확인하여 0x887A0004 또는 드라이버 응답 중지 기록이 있는지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 설치 프로그램으로 이전 버전으로 롤백하거나, 클린 재설치(가능하면 DDU 사용 후 최신 안정 버전 설치)를 진행합니다.",
+      "오버클럭/언더볼트 설정을 기본값으로 되돌리고, 외부 모니터와 케이블을 교체해 보며 내장 그래픽이 있는 경우 내장 그래픽으로 테스트합니다.",
+      "Windows 업데이트와 PC 제조사의 칩셋/보드 드라이버 업데이트를 확인한 뒤 재부팅하여 증상이 반복되는지 확인합니다.",
+      "반복되면 메모리 진단, 전원/냉각 상태 점검 및 GPU 하드웨어 이상 여부를 제조사 지원 절차에 따라 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Open Event Viewer, check the System log for recent display driver, GPU, or DWM errors, and look for 0x887A0004 or driver response-stop entries.",
+      "Roll back the graphics driver to the previous version using the official OEM/Intel/NVIDIA/AMD installer, or perform a clean reinstall (use DDU if appropriate) and install a known stable driver.",
+      "Reset overclocking/undervolting to defaults, try a different external monitor and cable, and test with integrated graphics if available.",
+      "Check Windows Update and the PC manufacturer's chipset/motherboard driver updates, then reboot and see whether the issue recurs.",
+      "If it persists, run memory diagnostics, check power and cooling, and follow the GPU manufacturer's hardware diagnostic/support procedure."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/4222979/dxgi-error-device-hung-error"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T19:11:25.073+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-18T19:11:25.073+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797588686819-0"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x0000010F",
+    "title": "레거시 드라이버 로드 실패로 인한 시스템 오류 - IRP_MJ_... 처리 중 커널 오류 (0x0000010F)",
+    "title_en": "System error caused by legacy driver load failure during IRP handling (0x0000010F)",
+    "symptoms": "부팅 중이거나 레거시 드라이버, 구형 주변기기, 호환 모드 소프트웨어를 사용할 때 0x0000010F 관련 시스템 오류가 발생할 수 있습니다. 시스템이 갑자기 멈추거나 블루스크린이 나타나고, 특정 장치나 구형 소프트웨어를 실행한 뒤 재현되는 경우가 있습니다. 드라이버가 최신 Windows의 보안 및 메모리 관리 요구 사항과 맞지 않으면 로드나 IRP 처리 과정에서 실패할 수 있습니다.",
+    "symptoms_en": "A 0x0000010F-related system error may occur during boot or when using legacy drivers, older peripherals, or compatibility-mode software. The system may hang or blue-screen, often reproducing after launching a specific device or legacy application. If a driver does not meet modern Windows security and memory-management requirements, it can fail during load or IRP handling.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001,41,7031,7034} -MaxEvents 50 | Select-Object TimeCreated, Id, ProviderName, Message\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceName -match 'legacy|unknown|unknown device' } | Select-Object DeviceName, DriverVersion, DriverProviderName",
+    "manualSteps": [
+      "이벤트 뷰어의 시스템 로그에서 0x0000010F 관련 오류와 실패한 드라이버 또는 장치 이름을 확인합니다.",
+      "문제가 된 장치나 드라이버를 최신 버전으로 업데이트하거나, 제조사 제공 Windows 11 호환 드라이버로 교체합니다.",
+      "구형 주변기기나 레거시 소프트웨어를 잠시 분리하거나 비활성화해 오류 재현 여부를 확인합니다.",
+      "안정 모드에서 문제가 사라지는지 확인하고, 필요하면 드라이버 롤백 또는 시스템 복원을 수행합니다.",
+      "재부팅 후 장치 관리자와 이벤트 로그를 다시 확인해 레거시 드라이버 관련 오류가 해결되었는지 검증합니다."
+    ],
+    "manualSteps_en": [
+      "Check Event Viewer's System log for 0x0000010F-related errors and identify the failed driver or device.",
+      "Update the affected device or driver to the latest version, or install a manufacturer-provided Windows 11-compatible driver.",
+      "Temporarily disconnect or disable the older peripheral or legacy software to see whether the error reproduces.",
+      "Check whether the issue disappears in Safe Mode, and if needed roll back the driver or use System Restore.",
+      "Restart and recheck Device Manager and Event Viewer to confirm the legacy driver issue is resolved."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797595529132-0",
+    "createdAt": "2026-12-18T21:04:42.754+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T21:05:29.518+09:00",
     "verificationStatus": "verified"
   }
 ]
