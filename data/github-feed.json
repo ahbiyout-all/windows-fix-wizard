@@ -1,14 +1,14 @@
 {
-  "lastCollectedAt": "2026-12-18T00:51:18.539Z",
+  "lastCollectedAt": "2026-12-18T06:06:20.820Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "보안/백신",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 277,
+  "totalIssuesCount": 279,
   "newIssues": [
     {
-      "id": "ai-cron-1797554986537-0",
-      "code": "0x8007042D",
-      "title": "Windows 보안 및 Microsoft Defender 서비스 시작 실패: 종속 서비스 또는 그룹이 시작될 수 없습니다 (0x8007042D)",
+      "id": "ai-cron-1797573966318-0",
+      "code": "0x8007067A",
+      "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x8007067A: 보안 인텔리전스 다운로드/설치 차단",
       "category": "보안/백신"
     }
   ],

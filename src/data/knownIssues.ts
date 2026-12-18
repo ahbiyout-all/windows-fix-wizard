@@ -1258,7 +1258,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800705b4-mvn314hk",
@@ -1306,7 +1306,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x80070424-mvng1fes",
@@ -1355,7 +1355,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800704ec-mvng1fes",
@@ -1403,7 +1403,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x8007003b-mvnst7a5",
@@ -1451,7 +1451,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x80072ee2-mvnst7a5",
@@ -1500,7 +1500,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0xc004f213-mvoisoi0",
@@ -1548,7 +1548,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800f0831-mvovr02w",
@@ -1596,7 +1596,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x80070005-mvovr02w",
@@ -1645,7 +1645,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800f0988-mvpkxzqy",
@@ -1694,7 +1694,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x80073b01-mvq5gacc",
@@ -1744,7 +1744,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x80240022-mvq5gacc",
@@ -1843,7 +1843,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800f081f-mvqm68dt",
@@ -1894,7 +1894,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x80070035-mvqyr8s5",
@@ -1943,7 +1943,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800704cf-mvqyr8s5",
@@ -1993,7 +1993,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0xc004c003-mvr80dj1",
@@ -2188,7 +2188,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0xc004c003-mvs2qtti",
@@ -2236,7 +2236,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0xc004f074-mvs2qtti",
@@ -2284,7 +2284,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800704cf-mvso9nsn",
@@ -2333,7 +2333,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T21:30:02.460+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x800704b3-mvso9nsn",
@@ -2382,7 +2382,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x80070643-mvt1tu6r",
@@ -2432,7 +2432,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "id": "gh-0x8050800c-mvt1tu6s",
@@ -2482,7 +2482,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070643-mvtijrx4",
@@ -2529,7 +2529,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf3-mvtijrx4",
@@ -2577,7 +2577,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
@@ -2626,7 +2626,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-video-scheduler-internal-error--0x00000119--mvu47y43",
@@ -2676,7 +2676,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-code-10--status-device-power-failure--mvuh9k8w",
@@ -2821,7 +2821,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007042c-mvvw3ejs",
@@ -2871,7 +2871,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80508002-mvvw3ejs",
@@ -4941,7 +4941,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000f4--critical-object-termination--mw5kbi0m",
@@ -4990,7 +4990,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d05-mw5xbeoj",
@@ -5085,7 +5085,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mw6du650",
@@ -5180,7 +5180,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800704cf-mw6x1z5b",
@@ -5280,7 +5280,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073d02-mw7cfs5c",
@@ -6220,7 +6220,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-17T22:17:52.647+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80073cf9-mwe67gvt",
@@ -6361,7 +6361,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070002-mwej41k4",
@@ -6457,7 +6457,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007010b-mwf1lla5",
@@ -6648,7 +6648,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-code-43-mwfy4w3n",
@@ -6746,7 +6746,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mwgeylt1",
@@ -6987,7 +6987,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x000000d1--driver-irql-not-less-or-equal--mwies6lo",
@@ -7037,7 +7037,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x0000009f--driver-power-state-failure--mwies6lp",
@@ -7087,7 +7087,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T04:50:31.587+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7613,7 +7613,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7662,7 +7662,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7905,7 +7905,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8051,7 +8051,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8245,7 +8245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8405,7 +8405,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796289315440-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "스토어/앱",
@@ -8519,7 +8519,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796545786173-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "성능/프리징",
@@ -11631,10 +11631,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797504715295-0",
     "createdAt": "2026-12-17T19:44:37.899+09:00",
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections",
+      "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "업데이트",
@@ -11660,7 +11661,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update",
-      "https://support.microsoft.com/en-us/windows/windows-update-problems-in-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -11674,7 +11675,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00",
+    "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -11984,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "정품인증",
@@ -12067,7 +12069,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12146,7 +12148,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -12225,7 +12227,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "업데이트",
@@ -12306,7 +12308,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "정품인증",
@@ -12349,7 +12351,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12428,7 +12430,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:42:18.232+09:00"
+    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12729,5 +12731,87 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-17T13:15:13.060Z",
     "verifiedAt": "2026-12-17T13:15:13.060Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80131500",
+    "title": "Store 앱 업데이트 중 인증/라이선스 확인 실패 (0x80131500)",
+    "title_en": "Store app update fails during license or authentication check (0x80131500)",
+    "symptoms": "Microsoft Store에서 이미 설치된 앱의 업데이트를 진행할 때 다운로드가 거의 끝난 뒤 오류가 발생하며 업데이트가 취소됩니다. '앱을 업데이트할 수 없습니다' 또는 '라이선스 확인에 실패했습니다' 같은 메시지가 표시되고, 앱은 이전 버전으로 계속 실행됩니다. Store 앱 자체는 열리지만 내 라이브러리에서 업데이트 버튼이 비활성화되거나 실패할 수 있습니다. 계정 전환, Store 캐시 초기화, 시간 설정 변경을 시도해도 해결되지 않으면 앱 라이선스 토큰과 사용자 프로필 간 불일치가 원인일 수 있습니다.",
+    "symptoms_en": "Updating an already installed app in Microsoft Store fails near the end of the download and the update is canceled. Messages such as 'We couldn't update the app' or 'License check failed' may appear, while the app continues running the previous version. The Store may still open, but the update button in Library is disabled or fails. If account switching, Store cache reset, and time settings do not help, the cause may be a mismatch between the app license token and the user profile.",
+    "script": "Get-AppxPackage | Where-Object { $_.Name -match '<앱이름>' } | Select-Object Name, PackageFullName, Version, Status\nGet-AppxPackage | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction Continue }",
+    "manualSteps": [
+      "Store에 로그인한 계정이 앱을 구매한 계정과 일치하는지 확인하고, 필요하면 로그아웃 후 다시 로그인합니다.",
+      "설정 > 시간 및 언어 > 날짜 및 시간에서 자동 시간 설정과 자동 시간대 설정이 켜져 있는지 확인합니다.",
+      "실행(Win+R)에 wsreset.exe를 입력해 Store 캐시를 초기화하고 Store를 다시 엽니다.",
+      "관리자 권한 PowerShell에서 문제 앱의 패키지 상태를 확인하고, 필요 시 해당 패키지를 다시 등록합니다.",
+      "설정 > 앱 > 설치된 앱에서 해당 앱의 이전 버전을 제거한 뒤 Store에서 최신 버전을 다시 설치합니다.",
+      "회사 또는 학교 계정으로 로그인한 경우 조직 정책 때문에 업데이트가 차단될 수 있으므로 관리자에게 라이선스 및 앱 배포 정책을 확인합니다.",
+      "재부팅 후 Store > 라이브러리 > 업데이트 받기에서 다시 업데이트를 시도합니다."
+    ],
+    "manualSteps_en": [
+      "Confirm that the account signed into the Store matches the account that purchased the app, and sign out and back in if needed.",
+      "Enable automatic time and automatic time zone settings under Settings > Time & language > Date & time.",
+      "Reset the Store cache by running wsreset.exe from Run (Win+R) and reopen the Store.",
+      "Check the package status of the affected app in an elevated PowerShell and re-register the package if required.",
+      "Remove the previous version of the app under Settings > Apps > Installed apps, then install the latest version from the Store.",
+      "If signed in with a work or school account, check with the administrator whether organizational policy is blocking updates or app deployment.",
+      "Restart and try updating again from Store > Library > Get updates."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/microsoft-store-error-codes",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797573818757-0",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-18T15:03:42.743+09:00",
+    "createdAt": "2026-12-18T15:03:42.743+09:00"
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x8007067A",
+    "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x8007067A: 보안 인텔리전스 다운로드/설치 차단",
+    "title_en": "Microsoft Defender Antivirus definition update fails with 0x8007067A: security intelligence download/install blocked",
+    "symptoms": "Windows 보안 > 바이러스 및 위협 방지에서 정의 업데이트 시 0x8007067A 오류가 반복되고, Defender 정의 파일이 갱신되지 않아 보호 수준이 오래된 상태로 유지됩니다. 업데이트 서비스나 네트워크 프록시/보안 소프트웨어 간섭으로 다운로드가 중단되는 경우가 있습니다.",
+    "symptoms_en": "Windows Security > Virus & threat protection shows repeated 0x8007067A errors when updating definitions, and Defender signatures remain outdated. The update may be interrupted by service, proxy, or third-party security software interference.",
+    "script": "$ErrorActionPreference = 'Stop'\ntry {\n  $svc = Get-Service -Name 'WinDefend' -ErrorAction SilentlyContinue\n  if ($svc) { Start-Service -Name 'WinDefend' }\n  $mp = Get-MpComputerStatus\n  Write-Host \"AMRunningMode: $($mp.AMRunningMode)\"\n  Write-Host \"AntivirusSignatureVersion: $($mp.AntivirusSignatureVersion)\"\n  Write-Host \"AntivirusSignatureLastUpdated: $($mp.AntivirusSignatureLastUpdated)\"\n  $result = Update-MpSignature -Force\n  Write-Host \"Update-MpSignature result: $result\"\n} catch {\n  Write-Host \"Error: $($_.Exception.Message)\"\n  exit 1\n}",
+    "manualSteps": [
+      "Windows 보안 > 바이러스 및 위협 방지 > 보호 업데이트에서 정의 업데이트 상태를 확인하고, 0x8007067A가 반복되는지 기록합니다.",
+      "관리자 권한 PowerShell에서 WinDefend 서비스 상태를 확인하고, 중지된 경우 시작한 뒤 Update-MpSignature -Force로 정의를 다시 업데이트합니다.",
+      "프록시/방화벽 또는 타사 백신/보안 프로그램이 Microsoft Defender 정의 업데이트 트래픽을 차단하지 않는지 확인하고, 필요하면 일시적으로 비활성화한 뒤 재시도합니다.",
+      "업데이트가 계속 실패하면 Windows 업데이트 문제 해결사를 실행하고, Defender 플랫폼/정의 관련 서비스 재시작 후 다시 업데이트를 시도합니다.",
+      "정의가 정상 갱신되면 보호 상태와 마지막 업데이트 시간을 확인하고, 재발 시 네트워크 관리자 또는 Microsoft 지원에 오류 코드와 함께 문의합니다."
+    ],
+    "manualSteps_en": [
+      "In Windows Security > Virus & threat protection > Protection updates, check the definition update status and record whether 0x8007067A repeats.",
+      "In an elevated PowerShell, check the WinDefend service status, start it if stopped, then run Update-MpSignature -Force to refresh definitions.",
+      "Check whether a proxy, firewall, or third-party antivirus/security product is blocking Microsoft Defender definition update traffic; temporarily disable it if needed and retry.",
+      "If updates keep failing, run the Windows Update troubleshooter, restart Defender-related services, and try updating again.",
+      "After definitions update successfully, verify protection status and last update time; if it recurs, contact network administrators or Microsoft support with the error code."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:06:04.419+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-18T15:06:04.419+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797573966318-0"
   }
 ];
