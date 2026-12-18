@@ -7087,7 +7087,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7613,7 +7613,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7662,7 +7662,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7905,7 +7905,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8051,7 +8051,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8245,7 +8245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8405,7 +8405,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796289315440-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "스토어/앱",
@@ -8519,7 +8519,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796545786173-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "성능/프리징",
@@ -8889,7 +8889,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
@@ -9086,7 +9086,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
@@ -9135,7 +9135,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
@@ -9185,7 +9185,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
@@ -9336,7 +9336,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -9412,7 +9412,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796635008862-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9450,7 +9450,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796635009162-1",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9489,7 +9489,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "updatedAt": "2026-12-13T08:34:22.658Z",
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-driver-power-state-failure--0x0000009f--mxcixzgj-1",
@@ -9537,7 +9537,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x8889000f-mxcj1xje-2",
@@ -11635,7 +11635,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "업데이트",
@@ -11675,7 +11675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11986,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "정품인증",
@@ -12145,7 +12145,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -12224,7 +12224,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "업데이트",
@@ -12305,7 +12305,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "정품인증",
@@ -12348,7 +12348,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12427,7 +12427,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12771,7 +12771,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00",
     "createdAt": "2026-12-18T15:03:42.743+09:00"
   },
   {
@@ -12853,7 +12853,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13163,10 +13163,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797576881044-1",
     "createdAt": "2026-12-18T15:53:31.538+09:00",
     "brokenLinks": [
+      "https://support.microsoft.com/windows/store-app-install-errors",
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:54:47.862+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13205,10 +13206,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797577476979-0",
     "createdAt": "2026-12-18T16:03:37.815+09:00",
     "brokenLinks": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T16:04:44.196+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13247,10 +13249,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797577749020-0",
     "createdAt": "2026-12-18T16:08:01.227+09:00",
     "brokenLinks": [
+      "https://support.microsoft.com/windows/store-app-install-issues",
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T16:09:12.617+09:00"
+    "lastLinkCheckAt": "2026-12-18T21:30:37.618+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13377,5 +13380,45 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-18T21:05:29.518+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004FC03",
+    "title": "레거시 KMS/볼륨 라이선스 구성으로 인한 Windows 정품 인증 실패 (0xC004FC03)",
+    "title_en": "Windows Activation Failure Caused by Legacy KMS or Volume License Configuration (0xC004FC03)",
+    "symptoms": "Windows가 정품 인증되지 않았다는 알림과 함께 0xC004FC03 오류가 표시됩니다. 오래된 KMS 서버 주소나 이전 볼륨 라이선스 구성이 남아 있는 환경에서 업그레이드나 기능 업데이트 후 인증이 실패할 수 있습니다. 설정에서 인증 상태는 '인증되지 않음'으로 보이지만 네트워크 연결은 정상이고, 다른 PC에서는 같은 제품 키로 인증이 되는 경우도 있습니다.",
+    "symptoms_en": "Windows shows an activation notification with error 0xC004FC03 and remains unactivated. Systems with an old KMS server address or leftover volume license configuration may fail activation after an upgrade or feature update. Activation status in Settings may read as not activated while network connectivity is normal, and the same product key may activate successfully on another PC.",
+    "script": "slmgr /dlv\nslmgr /dli\nslmgr /xpr",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 인증 상태와 오류 메시지를 확인합니다.",
+      "관리자 권한 명령 프롬프트에서 slmgr /dlv와 slmgr /dli를 실행해 KMS/볼륨 라이선스 관련 기존 구성을 확인합니다.",
+      "조직 또는 관리자가 제공한 최신 KMS 서버 또는 라이선스 정보로 구성을 갱신한 뒤 slmgr /ato로 수동 인증을 시도합니다.",
+      "레거시 KMS 호스트가 남아 있다면 관리자 또는 라이선스 제공자의 안내에 따라 기존 등록 정보를 정리하고 올바른 서버로 다시 지정합니다.",
+      "인증 후에도 문제가 지속되면 Windows 업데이트와 정품 인증 문제 해결사를 실행하고, 필요하면 Microsoft 지원에 라이선스 정보를 확인해 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > System > Activation for the current activation status and error message.",
+      "Run slmgr /dlv and slmgr /dli in an elevated Command Prompt to review existing KMS or volume license configuration.",
+      "Update the configuration with the current KMS server or license information provided by your organization or administrator, then try manual activation with slmgr /ato.",
+      "If a legacy KMS host remains, clear or update the existing registration with guidance from your administrator or license provider and point Windows to the correct server.",
+      "If activation still fails, run Windows updates and the activation troubleshooter, then contact Microsoft support with license details if needed."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/activate-windows",
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797606329130-0",
+    "createdAt": "2026-12-19T00:04:35.741+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-19T00:05:34.596+09:00"
   }
 ];
