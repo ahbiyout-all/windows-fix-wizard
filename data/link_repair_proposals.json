@@ -1,5 +1,27 @@
 [
   {
+    "id": "lrp-1797616018584-h1g5",
+    "issueId": "ai-cron-1797505622654-4",
+    "issueCode": "0x80131700",
+    "issueTitle": "레거시 COM 기반 앱의 Store 앱 의존성 충돌 (0x80131700)",
+    "originalUrl": "https://support.microsoft.com/windows/debug-com-exceptions",
+    "originalHttpStatus": 400,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows/win32/com/structure-of-com-error-codes",
+    "proposedTitle": "Microsoft Official Documentation",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "무료 AI (custom) + HTTP 200 검증 통과",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "github-actions",
+    "githubSynced": true,
+    "checkedAt": "2026-12-19T02:46:19.783+09:00",
+    "resolvedAt": "2026-12-19T02:46:19.783+09:00"
+  },
+  {
     "id": "lrp-1797587089466-6rt2",
     "issueId": "ai-cron-1797505611148-2",
     "issueCode": "0xC004C051",
