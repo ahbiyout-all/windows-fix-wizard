@@ -2482,7 +2482,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x80070643-mvtijrx4",
@@ -2529,7 +2529,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x80073cf3-mvtijrx4",
@@ -2577,7 +2577,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mvu47y43",
@@ -2626,7 +2626,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-video-scheduler-internal-error--0x00000119--mvu47y43",
@@ -2676,7 +2676,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-code-10--status-device-power-failure--mvuh9k8w",
@@ -2821,7 +2821,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x8007042c-mvvw3ejs",
@@ -2871,7 +2871,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x80508002-mvvw3ejs",
@@ -4941,7 +4941,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x000000f4--critical-object-termination--mw5kbi0m",
@@ -4990,7 +4990,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x80073d05-mw5xbeoj",
@@ -5085,7 +5085,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x800704cf-mw6du650",
@@ -5180,7 +5180,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x800704cf-mw6x1z5b",
@@ -5280,7 +5280,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x80073d02-mw7cfs5c",
@@ -6220,7 +6220,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x80073cf9-mwe67gvt",
@@ -6361,7 +6361,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x80070002-mwej41k4",
@@ -6457,7 +6457,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x8007010b-mwf1lla5",
@@ -6648,7 +6648,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-code-43-mwfy4w3n",
@@ -6746,7 +6746,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mwgeylt1",
@@ -6987,7 +6987,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x000000d1--driver-irql-not-less-or-equal--mwies6lo",
@@ -7037,7 +7037,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "id": "gh-0x0000009f--driver-power-state-failure--mwies6lp",
@@ -11635,7 +11635,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-network-connections-windows-11-9c02d5f1-1d7b-9b0b-6b0b-1b1b1b1b1b1b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "업데이트",
@@ -11675,7 +11675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00",
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11986,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "정품인증",
@@ -12069,7 +12069,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12148,7 +12148,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/dotnet/framework/deployment/debugging-com-interop-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -12227,7 +12227,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "업데이트",
@@ -12308,7 +12308,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "정품인증",
@@ -12351,7 +12351,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12430,7 +12430,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T09:46:37.039+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12770,10 +12770,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797573818757-0",
     "brokenLinks": [
+      "https://support.microsoft.com/windows/microsoft-store-error-codes",
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:03:42.743+09:00",
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00",
     "createdAt": "2026-12-18T15:03:42.743+09:00"
   },
   {
@@ -12855,7 +12856,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-18T15:14:47.455+09:00"
+    "lastLinkCheckAt": "2026-12-18T15:30:28.022+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -12971,6 +12972,44 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-18T15:29:46.937+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "업데이트",
+    "code": "0x8024402C",
+    "title": "Windows Update 연결 실패(0x8024402C) 및 업데이트 서비스 응답 없음",
+    "title_en": "Windows Update Connection Failure (0x8024402C) and Update Service Not Responding",
+    "symptoms": "Windows 업데이트 확인 또는 다운로드 단계에서 0x8024402C 오류가 발생하며 업데이트가 진행되지 않습니다. 설정 앱의 업데이트 화면에 오류 코드가 표시되고, Windows Update 서비스가 중지되었거나 응답하지 않는 것처럼 보일 수 있습니다. 네트워크 연결은 정상으로 보이지만 업데이트 서버와의 인증/연결 단계에서 실패하며, 일부 경우 업데이트 기록에는 실패 항목만 남고 재시도해도 동일한 코드가 반복됩니다.",
+    "symptoms_en": "Windows Update fails during check or download with error 0x8024402C, and updates do not proceed. The Settings app may show the error code, and the Windows Update service may appear stopped or unresponsive. Connectivity seems fine, but the update server authentication/connection step fails; repeated retries often produce the same code, and the update history may only show a failed entry.",
+    "script": "Get-Service -Name wuauserv, bits, cryptsvc, msiserver | Select-Object Name, Status, StartType\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Services' -ErrorAction SilentlyContinue\n",
+    "manualSteps": [
+      "설정 > Windows 업데이트 > 업데이트 기록에서 0x8024402C가 발생한 시점과 실패한 작업을 확인합니다.",
+      "Windows Update 서비스, BITS, 암호 보호 서비스, Windows Installer 서비스가 실행 중인지 확인하고, 중지되어 있으면 시작 유형을 '수동' 또는 '자동'으로 설정한 뒤 서비스를 재시작합니다.",
+      "인터넷 연결이 정상인지 확인하고, VPN·프록시·보안 프로그램이 업데이트 서버 연결을 차단하지 않는지 잠시 해제하여 재시도합니다.",
+      "관리자 권한 PowerShell에서 Windows Update 관련 구성 요소를 재초기화한 후 다시 업데이트를 확인합니다.",
+      "문제가 계속되면 Microsoft Update 카탈로그에서 해당 누적 업데이트를 직접 설치하거나, 시스템 파일 검사 및 디스크 오류 검사를 실행합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > Windows Update > Update history and check the failed update and the time 0x8024402C occurred.",
+      "Check whether the Windows Update, BITS, Cryptographic Services, and Windows Installer services are running; if stopped, set their startup type to Manual or Automatic and restart them.",
+      "Verify internet connectivity, then temporarily disable VPN, proxy, or security software that might block update server connections and retry.",
+      "Run an elevated PowerShell command to reinitialize Windows Update components, then check for updates again.",
+      "If the issue persists, install the relevant cumulative update directly from the Microsoft Update Catalog, or run system file and disk integrity checks."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/deployment/update/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797575966106-0",
+    "createdAt": "2026-12-18T15:37:11.175+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-18T15:39:28.020+09:00",
     "verificationStatus": "verified"
   }
 ];
