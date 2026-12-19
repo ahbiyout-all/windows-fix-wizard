@@ -14240,5 +14240,45 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T15:18:33.392+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0xC000012F",
+    "title": "하드웨어 오류 0xC000012F: 드라이버 또는 펌웨어 손상으로 인한 부팅/장치 인식 실패",
+    "title_en": "Hardware error 0xC000012F: Driver or firmware corruption causing boot/device recognition failure",
+    "symptoms": "Windows 10/11에서 특정 하드웨어(그래픽, 네트워크, 저장장치, USB 컨트롤러 등)를 연결하거나 드라이버를 업데이트한 뒤 부팅이 멈추거나 장치 관리자에서 해당 장치가 오류 상태로 표시됩니다. 이벤트 뷰어에 0xC000012F 관련 오류가 기록되고, 장치 재검색이나 절전 복귀 후 증상이 반복될 수 있습니다. 경우에 따라 드라이버 서명/호환성 문제로 설치가 중단되거나, 하드웨어 진단에서 펌웨어 또는 컨트롤러 오류가 보고되기도 합니다.",
+    "symptoms_en": "On Windows 10/11, after connecting certain hardware (graphics, network, storage, USB controller) or updating a driver, boot may hang or the device may show an error state in Device Manager. Event Viewer may log errors related to 0xC000012F, and the issue may recur after device rescan or sleep/resume. In some cases driver installation stops due to signature/compatibility issues, or hardware diagnostics report firmware or controller errors.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=0xC000012F} -MaxEvents 10 | Format-List TimeCreated,ProviderName,Id,Message",
+    "manualSteps": [
+      "장치 관리자를 열어 문제가 있는 장치의 상태 코드와 오류 메시지를 확인합니다.",
+      "해당 장치의 드라이버를 제조사 공식 사이트에서 최신 버전으로 다시 설치하고, 가능하면 이전 버전으로 롤백합니다.",
+      "BIOS/UEFI와 칩셋/스토리지/네트워크 펌웨어를 제조사 지원 페이지에서 최신 버전으로 업데이트합니다.",
+      "안전 모드에서 부팅해 문제가 재현되는지 확인하고, 재현되면 최근 설치한 드라이버나 하드웨어를 제거합니다.",
+      "이벤트 뷰어의 시스템 로그에서 0xC000012F 관련 항목과 함께 하드웨어 진단 결과를 확인합니다.",
+      "문제가 지속되면 하드웨어 연결/슬롯을 변경하고, 가능하면 다른 케이블/포트로 테스트해 장치 자체 문제인지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Open Device Manager and check the status code and error message for the problematic device.",
+      "Reinstall the latest driver from the manufacturer's official site for that device, or roll back to a previous version if needed.",
+      "Update BIOS/UEFI and chipset/storage/network firmware to the latest version from the manufacturer's support page.",
+      "Boot in Safe Mode to see whether the issue reproduces; if it does, remove recently installed drivers or hardware.",
+      "Check Event Viewer's System log for 0xC000012F-related entries along with hardware diagnostic results.",
+      "If the issue persists, change hardware connections/slots and test with another cable/port to determine whether the device itself is faulty."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/answers/questions/3288807/windows-0xc000012f"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797662608795-0",
+    "createdAt": "2026-12-19T15:39:29.791+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T15:43:32.615+09:00",
+    "verificationStatus": "verified"
   }
 ];
