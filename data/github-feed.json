@@ -1,16 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-19T02:10:47.189Z",
+  "lastCollectedAt": "2026-12-19T03:10:41.553Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "하드웨어/드라이버",
+  "targetCategory": "보안/백신",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 302,
+  "totalIssuesCount": 303,
   "newIssues": [
     {
-      "id": "ai-cron-1797646238144-0",
-      "code": "0x0000001B",
-      "title": "Windows 10/11 0x0000001B(SPECIAL_POOL_DETECTED): 드라이버가 특수 풀 경계를 침범할 때",
-      "category": "하드웨어/드라이버"
+      "id": "ai-cron-1797649841507-0",
+      "code": "0x800706B3",
+      "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x800706B3: 보안 인텔리전스 다운로드/설치 차단",
+      "category": "보안/백신"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }

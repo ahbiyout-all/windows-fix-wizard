@@ -13743,5 +13743,43 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-19T11:10:38.129+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797646238144-0"
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x800706B3",
+    "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x800706B3: 보안 인텔리전스 다운로드/설치 차단",
+    "title_en": "Microsoft Defender Antivirus Definition Update Failure 0x800706B3: Security Intelligence Download/Installation Blocked",
+    "symptoms": "Windows 보안 > 바이러스 및 위협 방지 > 정의 업데이트에서 '정의 업데이트 실패'가 반복되고, MpCmdRun.exe -SignatureUpdate 실행 시 0x800706B3 오류가 발생합니다. Defender 실시간 보호는 켜져 있지만 새 정의가 적용되지 않아 위협 탐지율이 떨어지고, Windows 보안 센터에 정의 업데이트 오류 코드가 표시될 수 있습니다.",
+    "symptoms_en": "Windows Security > Virus & threat protection > Updates shows repeated 'definition update failed' errors, and running MpCmdRun.exe -SignatureUpdate returns 0x800706B3. Real-time protection remains enabled but new definitions are not applied, reducing threat detection, and the Windows Security app may display a definition update error.",
+    "script": "$ErrorActionPreference = 'Stop'\ntry {\n  $svc = Get-Service -Name WinDefend -ErrorAction Stop\n  if ($svc.Status -ne 'Running') { Start-Service -Name WinDefend }\n  $sig = Join-Path $env:ProgramFiles 'Windows Defender\\MpCmdRun.exe'\n  if (-not (Test-Path $sig)) { throw 'MpCmdRun.exe not found' }\n  & $sig -SignatureUpdate -MMPC\n  Write-Output 'Defender signature update command completed.'\n} catch {\n  Write-Error ('Defender signature update failed: ' + $_.Exception.Message)\n}",
+    "manualSteps": [
+      "Windows 보안 > 바이러스 및 위협 방지 > 보호 업데이트에서 '업데이트 확인'을 실행하고, 인터넷 연결과 시간/날짜 설정이 올바른지 확인합니다.",
+      "관리자 권한 PowerShell에서 서비스 상태를 확인한 뒤 WinDefend 서비스가 중지되어 있으면 시작하고, 필요 시 netsh advfirewall set allprofiles state on으로 방화벽 기본 상태를 확인합니다.",
+      "관리자 권한 명령 프롬프트에서 MpCmdRun.exe -SignatureUpdate -MMPC를 실행해 정의 업데이트를 직접 시도하고, 실패 시 %ProgramFiles%\\Windows Defender\\MpCmdRun.exe 경로를 확인합니다.",
+      "Windows 보안 앱의 '보호 업데이트' 문제 해결 또는 설정 > 시스템 > 문제 해결 > 기타 문제 해결사에서 Windows 보안 항목을 실행한 뒤 PC를 재부팅합니다.",
+      "정의 업데이트가 성공하면 Windows 보안 > 바이러스 및 위협 방지에서 최신 정의 버전과 업데이트 시간을 확인하고, 반복 실패 시 Microsoft 지원 문서의 Defender 업데이트 문제 해결 절차를 따릅니다."
+    ],
+    "manualSteps_en": [
+      "In Windows Security > Virus & threat protection > Protection updates, run 'Check for updates' and verify internet connectivity and correct date/time settings.",
+      "In an elevated PowerShell, check the WinDefend service status and start it if stopped; optionally run netsh advfirewall set allprofiles state on to confirm basic firewall state.",
+      "In an elevated Command Prompt, run MpCmdRun.exe -SignatureUpdate -MMPC to attempt a definition update directly, and verify the path %ProgramFiles%\\Windows Defender\\MpCmdRun.exe if it fails.",
+      "Run the Windows Security troubleshooter via Settings > System > Troubleshoot > Other troubleshooters, then restart the PC.",
+      "After a successful update, check the latest definition version and update time in Windows Security > Virus & threat protection; if failures recur, follow Microsoft's Defender update troubleshooting guidance."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T12:10:41.487+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-19T12:10:41.487+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797649841507-0"
   }
 ];
