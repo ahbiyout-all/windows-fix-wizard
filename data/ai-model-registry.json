@@ -1,6 +1,6 @@
 {
   "version": "3.123.23",
-  "updatedAt": "2026-12-19T19:11:45.293Z",
+  "updatedAt": "2026-12-19T23:56:09.321Z",
   "lastDiscoveryAt": "2026-12-19T19:11:43.147Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
@@ -965,8 +965,8 @@
       "origin": "auto-catalog",
       "discoverySource": "catalog:kilo-gateway",
       "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-19T19:11:45.118Z",
-      "lastLatencyMs": 728,
+      "lastVerifiedAt": "2026-12-19T23:56:09.319Z",
+      "lastLatencyMs": 846,
       "lastScore": 100,
       "lastAutoPromotedAt": "2026-12-16T08:45:26.472Z",
       "modelsUrl": "https://api.kilo.ai/api/gateway/models"
@@ -978,7 +978,7 @@
     "webSearchCandidatesFound": 0,
     "securityRejectedCount": 0,
     "autoActivatedCount": 0,
-    "quarantinedCount": 3,
+    "quarantinedCount": 4,
     "topKeylessKey": "custom:ckep-auto-mxoh5q0m-d4hl:upstage/solar-mini-4-5-free",
     "sourcesChecked": [
       "catalog:kilo-gateway",
@@ -1017,18 +1017,27 @@
       "trippedAt": "2026-12-19T19:11:45.291Z",
       "expiresAt": "2026-12-20T01:11:45.291Z",
       "failureCount": 1
+    },
+    "pollinations:openai": {
+      "modelId": "pollinations:openai",
+      "provider": "pollinations",
+      "statusCode": 400,
+      "reason": "Pollinations HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name o",
+      "trippedAt": "2026-12-19T23:55:02.121Z",
+      "expiresAt": "2026-12-20T05:55:02.121Z",
+      "failureCount": 1
     }
   },
   "telemetry": {
-    "totalRequests": 109,
+    "totalRequests": 115,
     "geminiRequests": 3,
-    "freeProviderRequests": 106,
-    "keylessRequests": 106,
+    "freeProviderRequests": 112,
+    "keylessRequests": 112,
     "failoverSaves": 25,
-    "circuitTrips404": 80,
+    "circuitTrips404": 81,
     "lastProviderUsed": "custom",
     "lastModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-    "lastUpdatedAt": "2026-12-19T19:11:42.982Z",
+    "lastUpdatedAt": "2026-12-19T23:56:09.320Z",
     "perProviderUsage": {
       "gemini": 3,
       "groq": 0,
@@ -1044,7 +1053,7 @@
       "ovh": 1,
       "pollinations": 14,
       "duckai": 0,
-      "custom": 91
+      "custom": 97
     }
   }
 }

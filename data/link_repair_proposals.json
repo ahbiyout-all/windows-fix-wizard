@@ -1,5 +1,27 @@
 [
   {
+    "id": "lrp-1797724561699-hkar",
+    "issueId": "ai-cron-1797505602120-0",
+    "issueCode": "0xC004F012",
+    "issueTitle": "볼륨 라이선스 KMS 호스트 구성 오류로 인한 정품 인증 실패 (0xC004F012)",
+    "originalUrl": "https://learn.microsoft.com/en-us/windows/servicing-activation/activate-windows",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
+    "proposedTitle": "Microsoft Official Documentation",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "무료 AI (custom) + HTTP 200 검증 통과",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "github-actions",
+    "githubSynced": true,
+    "checkedAt": "2026-12-20T08:55:34.236+09:00",
+    "resolvedAt": "2026-12-20T08:55:34.236+09:00"
+  },
+  {
     "id": "lrp-1797682934422-ueiv",
     "issueId": "ai-cron-1797505627172-6",
     "issueCode": "0x800704CD",
