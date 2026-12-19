@@ -3,7 +3,7 @@
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "오디오/사운드",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 314,
+  "totalIssuesCount": 315,
   "newIssues": [
     {
       "id": "gh-0x8889001a-mxtz0jwn-1",
@@ -24,5 +24,5 @@
       "category": "오디오/사운드"
     }
   ],
-  "updatedAt": "2026-12-19T06:18:33.430Z"
+  "updatedAt": "2026-12-19T06:43:32.635Z"
 }
