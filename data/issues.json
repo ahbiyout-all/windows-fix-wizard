@@ -14316,5 +14316,45 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T16:13:33.414+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073D34",
+    "title": "Microsoft Store 앱 다운로드 중 0x80073D34 오류 해결",
+    "title_en": "Fix Microsoft Store App Download Error 0x80073D34",
+    "symptoms": "Microsoft Store에서 앱을 다운로드하거나 설치하려 할 때 진행이 잠시 되다가 갑자기 0x80073D34 오류가 표시되며 설치가 중단됩니다. Store 앱 내 다운로드 목록에는 실패한 항목이 남고, 이미 설치된 앱은 정상 실행되지만 새 앱이나 업데이트는 계속 실패합니다. 경우에 따라 Store 캐시나 임시 다운로드 폴더가 손상되었거나, 백그라운드 업데이트 서비스와 네트워크 연결이 충돌하면서 같은 오류가 반복될 수 있습니다.",
+    "symptoms_en": "When downloading or installing an app from Microsoft Store, the download stalls briefly and then fails with 0x80073D34. The failed item remains in the Store download list, while already installed apps still run normally. New app installs and updates keep failing. This can occur when the Store cache or temporary download folder is corrupted, or when background update services and network connectivity conflict, causing the same error to repeat.",
+    "script": "Get-AppxPackage -AllUsers | Where-Object { $_.Name -like '*Store*' } | ForEach-Object { Reset-AppxPackage -Package $_.PackageFullName -PackageTypeFilter None }",
+    "manualSteps": [
+      "Microsoft Store 앱을 열고 설정에서 자동 업데이트와 앱 다운로드가 동시에 실행되지 않도록 잠시 끕니다.",
+      "Windows 키 + R을 눌러 wsreset.exe를 입력하고 Enter를 눌러 Store 캐시를 초기화합니다.",
+      "설정 > 시스템 > 문제 해결 > 기타 문제 해결사에서 Windows Store 앱을 선택한 뒤 실행을 클릭합니다.",
+      "관리자 권한으로 PowerShell을 열고 네트워크 상태를 확인한 다음, 임시 다운로드 폴더를 정리합니다: Remove-Item -Recurse -Force \"$env:LOCALAPPDATA\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\download\"",
+      "PC를 재부팅한 후 Microsoft Store에서 실패한 앱을 다시 다운로드하거나 업데이트하여 0x80073D34가 반복되는지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Open Microsoft Store and temporarily turn off automatic updates and app downloads so they do not run at the same time.",
+      "Press Windows key + R, type wsreset.exe, and press Enter to reset the Store cache.",
+      "Go to Settings > System > Troubleshoot > Other troubleshooters, select the Windows Store app, and click Run.",
+      "Open PowerShell as an administrator, check network connectivity, and clear the temporary download folder: Remove-Item -Recurse -Force \"$env:LOCALAPPDATA\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalState\\download\"",
+      "Restart the PC, then retry downloading or updating the failed app in Microsoft Store to see whether 0x80073D34 repeats."
+    ],
+    "sourceUrls": [
+      "https://support.microsoft.com/windows/store-app-install-errors",
+      "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797664708829-0",
+    "createdAt": "2026-12-19T16:18:18.340+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-19T16:18:35.570+09:00"
   }
 ]
