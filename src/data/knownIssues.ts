@@ -14280,5 +14280,43 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T15:43:32.615+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "스토어/앱",
+    "code": "0x80073D0A",
+    "title": "Microsoft Store 앱 다운로드 중 0x80073D0A 오류 및 설치 중단",
+    "title_en": "Microsoft Store App Download Failure with 0x80073D0A Error",
+    "symptoms": "Microsoft Store에서 앱을 다운로드하거나 설치할 때 진행이 잠시 되다가 갑자기 멈추고 0x80073D0A 오류가 표시됩니다. Store 앱 페이지에는 다운로드 중 표시가 계속 남거나, 설치 후 앱이 실행되지 않을 수 있습니다. 다른 앱에서는 문제가 없고 특정 앱에서만 발생하는 경우가 있으며, Windows Update나 네트워크 연결 자체는 정상으로 보일 수 있습니다.",
+    "symptoms_en": "When downloading or installing an app from Microsoft Store, the download stalls and then fails with 0x80073D0A. The Store page may remain stuck on a downloading state, or the app may fail to launch after installation. Other apps may work normally and the issue may affect only a specific app, while Windows Update and network connectivity appear fine.",
+    "script": "Get-AppxPackage | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, Status, InstallLocation\nReset-AppxPackage -All -Confirm:$false",
+    "manualSteps": [
+      "Microsoft Store 앱을 열고 해당 앱 상세 페이지에서 다시 다운로드를 시도한 뒤, 잠시 기다렸다가 설치 상태를 확인합니다.",
+      "설정 > 앱 > 설치된 앱에서 문제가 된 앱을 제거하고, Microsoft Store에서 다시 설치합니다.",
+      "PowerShell을 관리자 권한으로 열고 Get-AppxPackage로 문제가 된 앱의 상태를 확인한 뒤, 필요 시 Reset-AppxPackage -All -Confirm:$false를 실행하여 앱 패키지 상태를 초기화합니다.",
+      "네트워크를 유선 또는 다른 네트워크로 바꾸어 다시 시도하고, VPN이나 프록시가 켜져 있으면 잠시 끕니다.",
+      "재시도 후에도 오류가 지속되면 Windows 업데이트를 확인하고, Store 앱 관련 문제 해결사를 실행한 뒤 PC를 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Open Microsoft Store, retry the download from the app's detail page, wait briefly, and check the installation status.",
+      "Remove the affected app under Settings > Apps > Installed apps, then reinstall it from Microsoft Store.",
+      "Open PowerShell as administrator, check the affected app's status with Get-AppxPackage, and if needed run Reset-AppxPackage -All -Confirm:$false to reset app package state.",
+      "Try again on a wired or different network, and temporarily disable VPN or proxy settings if they are enabled.",
+      "If the error persists, check Windows Update, run the Store apps troubleshooter, and restart the PC."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/troubleshooting-microsoft-store-apps-download-failure"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797664408782-0",
+    "createdAt": "2026-12-19T16:10:49.266+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T16:13:33.414+09:00",
+    "verificationStatus": "verified"
   }
 ];
