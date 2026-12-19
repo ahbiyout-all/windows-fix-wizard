@@ -13707,6 +13707,82 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified"
   },
   {
+    "category": "보안/백신",
+    "code": "0x800706B3",
+    "title": "Windows Defender 실시간 보호 서비스 시작 실패: 0x800706B3 (서비스 시작 오류)",
+    "title_en": "Windows Defender Real-Time Protection Service Fails to Start with 0x800706B3",
+    "symptoms": "Windows 보안에서 실시간 보호 또는 바이러스 및 위협 방지가 '사용 안 함'으로 표시되거나 서비스가 시작되지 않습니다. 이벤트 뷰어에 서비스 시작 실패(오류 1053 또는 관련 오류)가 기록되고, 정의 업데이트는 정상인데도 보호 기능이 비활성 상태로 남습니다.",
+    "symptoms_en": "Windows Security shows real-time protection or virus & threat protection as off/disabled, or the Defender service fails to start. Event Viewer records a service start failure (often error 1053 or related), and protection remains disabled even though definition updates succeed.",
+    "script": "$ErrorActionPreference='Stop'\n$svc='WinDefend'\ntry { Get-Service $svc | Select-Object Name,Status,StartType } catch { Write-Host 'Defender service not found' }\ntry { Set-Service -Name $svc -StartupType Automatic } catch { Write-Host \"Set-Service failed: $($_.Exception.Message)\" }\ntry { Start-Service -Name $svc; Start-Sleep -Seconds 3; Get-Service $svc | Select-Object Name,Status } catch { Write-Host \"Start-Service failed: $($_.Exception.Message)\" }\ntry { & \"$env:SystemRoot\\System32\\MpCmdRun.exe\" -SignatureUpdate } catch { Write-Host \"Signature update failed: $($_.Exception.Message)\" }\ntry { Get-MpComputerStatus | Select-Object AMServiceEnabled,RealTimeProtectionEnabled,AntivirusEnabled,AntivirusSignatureVersion } catch { Write-Host 'Get-MpComputerStatus failed' }",
+    "manualSteps": [
+      "관리자 권한 PowerShell 또는 명령 프롬프트를 엽니다.",
+      "WinDefend 서비스 상태를 확인하고, 중지되어 있으면 시작 유형을 자동으로 변경한 뒤 서비스를 시작합니다.",
+      "MpCmdRun.exe로 정의 업데이트를 실행하고 Windows 보안에서 실시간 보호 상태를 다시 확인합니다.",
+      "이벤트 뷰어의 시스템 및 응용 프로그램 로그에서 서비스 시작 실패 원인을 확인하고, 타사 백신/보안 도구가 Defender를 비활성화하고 있는지 확인합니다.",
+      "문제가 지속되면 Windows 보안의 보호 기능 초기화 또는 시스템 파일 검사(sfc /scannow, DISM /Online /Cleanup-Image /RestoreHealth)를 실행한 후 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Open an elevated PowerShell or Command Prompt.",
+      "Check the WinDefend service status, set its startup type to Automatic if needed, and start the service.",
+      "Run a definition update with MpCmdRun.exe and recheck real-time protection status in Windows Security.",
+      "Check Event Viewer System and Application logs for the service start failure, and verify whether a third-party antivirus/security tool is disabling Defender.",
+      "If the issue persists, reset Windows Security protection features or run system file checks (sfc /scannow, DISM /Online /Cleanup-Image /RestoreHealth), then reboot."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/configure-real-time-protection-microsoft-defender-antivirus"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T10:12:07.623+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-19T10:12:07.623+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797642738096-0"
+  },
+  {
+    "category": "보안/백신",
+    "code": "0x800706DF",
+    "title": "Microsoft Defender 플랫폼 업데이트 실패: 0x800706DF (보안 인텔리전스/플랫폼 설치 오류)",
+    "title_en": "Microsoft Defender Platform Update Fails with 0x800706DF",
+    "symptoms": "Windows 보안 또는 Defender 정의/플랫폼 업데이트 시 0x800706DF 오류가 표시되고, 보안 인텔리전스 버전이 갱신되지 않습니다. 실시간 보호는 켜져 있으나 플랫폼 구성 요소가 오래된 상태로 남거나 업데이트 작업이 반복적으로 실패합니다.",
+    "symptoms_en": "Windows Security or Defender definition/platform update reports 0x800706DF, and security intelligence versions do not update. Real-time protection may remain on but the platform component stays outdated or update tasks repeatedly fail.",
+    "script": "$ErrorActionPreference='Stop'\ntry { & \"$env:SystemRoot\\System32\\MpCmdRun.exe\" -SignatureUpdate } catch { Write-Host \"Signature update failed: $($_.Exception.Message)\" }\ntry { & \"$env:SystemRoot\\System32\\MpCmdRun.exe\" -GetFiles } catch { Write-Host \"GetFiles failed: $($_.Exception.Message)\" }\ntry { Get-MpComputerStatus | Select-Object AMProductVersion,AntivirusSignatureVersion,AMEngineVersion,RealTimeProtectionEnabled,AntivirusEnabled } catch { Write-Host 'Get-MpComputerStatus failed' }\ntry { Get-Service WinDefend,WinDefendWdsvc | Select-Object Name,Status,StartType } catch { Write-Host 'Service query failed' }",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 MpCmdRun.exe로 정의 및 플랫폼 파일 업데이트를 시도합니다.",
+      "Windows 보안의 바이러스 및 위협 방지에서 업데이트 상태를 확인하고 보안 인텔리전스 버전이 갱신되었는지 확인합니다.",
+      "타사 백신/보안 프로그램을 일시적으로 제거하거나 비활성화한 뒤 Defender 업데이트 상태를 다시 확인합니다.",
+      "Windows Update 및 Microsoft Defender 업데이트 관련 서비스가 정상인지 확인하고, 필요 시 Windows Update 문제 해결사를 실행합니다.",
+      "재부팅 후 Windows 보안에서 보호 상태와 정의 버전을 다시 확인하고, 반복 실패 시 Defender 플랫폼 구성 요소 복구 또는 시스템 파일 검사를 수행합니다."
+    ],
+    "manualSteps_en": [
+      "Run MpCmdRun.exe from an elevated PowerShell to attempt definition and platform file updates.",
+      "Check update status in Windows Security under Virus & threat protection and confirm the security intelligence version has updated.",
+      "Temporarily uninstall or disable third-party antivirus/security software, then recheck Defender update status.",
+      "Verify Windows Update and Microsoft Defender update-related services are healthy, and run the Windows Update troubleshooter if needed.",
+      "Reboot and recheck protection status and definition version in Windows Security; if failures repeat, repair Defender platform components or run system file checks."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T10:12:15.494+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-19T10:12:15.494+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797642738796-1"
+  },
+  {
     "category": "하드웨어/드라이버",
     "code": "0x0000001B",
     "title": "Windows 10/11 0x0000001B(SPECIAL_POOL_DETECTED): 드라이버가 특수 풀 경계를 침범할 때",
@@ -13781,5 +13857,81 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-19T12:10:41.487+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797649841507-0"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0xC0000005",
+    "title": "0xC0000005 액세스 위반 블루스크린 및 앱 충돌",
+    "title_en": "0xC0000005 ACCESS_VIOLATION Blue Screen / App Crash",
+    "symptoms": "0xC0000005 액세스 위반 오류가 발생하며 블루스크린이 뜨거나 특정 프로그램이 즉시 종료될 수 있습니다. 드라이버, 게임, 그래픽 도구, 또는 시스템 유틸리티 실행 중 메모리에 잘못된 접근이 발생해 화면이 멈추거나 재부팅될 수 있고, 이벤트 뷰어에 액세스 위반 관련 오류가 기록될 수 있습니다.",
+    "symptoms_en": "The system may encounter 0xC0000005 ACCESS_VIOLATION, causing a blue screen or immediate termination of a specific program. It can happen while running drivers, games, graphics tools, or system utilities due to invalid memory access, leading to freezes or restarts; Event Viewer may contain access violation related errors.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2,3} -MaxEvents 100 | Where-Object {$_.Message -match '0xC0000005|ACCESS_VIOLATION'} | Format-List TimeCreated,Id,ProviderName,Message",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 및 응용 프로그램 로그를 확인해 문제가 발생한 드라이버나 프로세스를 식별합니다.",
+      "문제가 발생한 직후 설치한 드라이버와 업데이트를 제거하고 이전 버전으로 되돌립니다.",
+      "그래픽·칩셋·스토리지 드라이버를 제조사 공식 최신 또는 안정 버전으로 다시 설치합니다.",
+      "메모리 진단 도구와 디스크 상태 검사를 실행해 하드웨어 이상 여부를 확인합니다.",
+      "안전 모드에서 증상이 사라지면 드라이버나 서드파티 소프트웨어를 중심으로 원인을 좁혀 해결합니다."
+    ],
+    "manualSteps_en": [
+      "Check System and Application logs in Event Viewer to identify the driver or process involved.",
+      "Uninstall or roll back drivers and updates installed immediately before the issue occurred.",
+      "Reinstall graphics, chipset, or storage drivers from the manufacturer using the latest stable version.",
+      "Run memory diagnostics and disk health checks to rule out hardware problems.",
+      "If the symptom disappears in Safe Mode, focus on drivers or third-party software to isolate and resolve the cause."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/security/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797656254768-0",
+    "createdAt": "2026-12-19T12:04:35.213+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T13:57:35.344+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0xC0000225",
+    "title": "0xC0000225 부팅 구성 데이터 손상 블루스크린",
+    "title_en": "0xC0000225 Boot Configuration Data Corrupt Blue Screen",
+    "symptoms": "Windows 시작 중 0xC0000225 블루스크린이 표시되며 부팅 파일이 손상되었거나 부팅 구성 데이터를 읽을 수 없다는 메시지가 나타날 수 있습니다. 업데이트 설치, 부팅 관리자 변경, 디스크 오류, 또는 잘못된 부팅 설정 후 자동 복구가 반복되고 정상 부팅이 실패할 수 있습니다.",
+    "symptoms_en": "A 0xC0000225 blue screen may appear during Windows startup, indicating boot files are corrupted or boot configuration data cannot be read. It can follow updates, boot manager changes, disk errors, or incorrect boot settings, causing repeated Automatic Repair and failure to boot normally.",
+    "script": "bcdedit /enum firmware\nbootrec /fixmbr\nbootrec /fixboot\nbootrec /rebuildbcd",
+    "manualSteps": [
+      "Windows 설치 미디어 또는 복구 드라이브에서 고급 옵션으로 들어가 명령 프롬프트를 엽니다.",
+      "diskpart와 list volume으로 시스템 및 부팅 파티션을 확인한 뒤 필요한 부팅 파일을 복구합니다.",
+      "bootrec /fixmbr, bootrec /fixboot, bootrec /rebuildbcd 명령을 순서대로 실행합니다.",
+      "bcdedit /enum firmware로 부팅 항목을 확인하고 잘못된 항목이 있으면 복구 후 재부팅합니다.",
+      "디스크 오류와 파티션 상태를 점검하고, 반복되면 시스템 복원 또는 인플레이스 복구를 검토합니다."
+    ],
+    "manualSteps_en": [
+      "Boot from Windows installation media or a recovery drive and open Command Prompt from Advanced options.",
+      "Use diskpart and list volume to identify the system and boot partitions, then repair required boot files.",
+      "Run bootrec /fixmbr, bootrec /fixboot, and bootrec /rebuildbcd in order.",
+      "Check boot entries with bcdedit /enum firmware and correct invalid entries before restarting.",
+      "Check disk errors and partition health; if the issue persists, consider System Restore or an in-place repair."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/answers/questions/2758589/windows-windows-10-0xc0000225-0xc0000098"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797656255345-1",
+    "createdAt": "2026-12-19T12:04:35.213+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T13:57:40.043+09:00",
+    "verificationStatus": "verified"
   }
 ];
