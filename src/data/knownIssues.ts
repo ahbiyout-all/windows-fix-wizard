@@ -13933,5 +13933,48 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T13:57:40.043+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x80070672",
+    "title": "Windows Store 앱 설치/실행 실패 (0x80070672) - 드라이버 서명 및 패키지 등록 충돌",
+    "title_en": "Windows Store app deployment/launch failure (0x80070672) - driver signature and package registration conflict",
+    "symptoms": "Microsoft Store에서 앱을 설치하거나 이미 설치된 앱을 실행할 때 0x80070672 오류가 발생하며 설치가 중단되거나 앱이 즉시 종료됩니다. 장치 관리자에서 특정 하드웨어 드라이버가 서명되지 않았거나 서명 검증에 실패한 것으로 표시되고, AppX 배포 서비스(DISM/TrustedInstaller) 작업 로그에 패키지 등록 실패 항목이 남습니다. 안전 모드에서는 앱이 정상 실행되지만 일반 부팅에서는 실패하는 경우가 있으며, 시스템 복원 지점 생성 후 롤백해도 증상이 반복될 수 있습니다.",
+    "symptoms_en": "Installing or launching a Microsoft Store app fails with 0x80070672, the install stalls, or the app exits immediately. Device Manager shows a hardware driver with an invalid or unverified signature, and AppX deployment/TrustedInstaller logs record package registration failures. The app may run in safe mode but fail during normal boot, and rolling back to a system restore point may not resolve it.",
+    "script": "Get-WindowsPackage -Online | Where-Object { $_.PackageName -like '*Driver*' } | Select-Object PackageName, PackageState, ReleaseType; Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status; Get-CimInstance -ClassName Win32_PnPSignedDriver | Where-Object { $_.Signer -notmatch 'Microsoft|Windows' } | Select-Object DeviceName, DriverVersion, Signer",
+    "manualSteps": [
+      "설정 > 계정 > 학교 또는 직장에서 액세스 또는 회사 포털에서 관리 중인 디바이스인지 확인하고, 조직 정책에서 드라이버 서명 및 앱 배포를 제한하는지 확인합니다.",
+      "관리자 권한 PowerShell에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행한 뒤 sfc /scannow를 실행하고 재부팅합니다.",
+      "장치 관리자에서 서명 문제가 보고된 드라이버를 찾아 제조사 공식 사이트의 최신 서명된 드라이버로 교체하고, 가능하면 이전 버전으로 롤백합니다.",
+      "문제 앱을 제거했다가 다시 설치하고, 설치 중에는 다른 Store 앱 업데이트와 백그라운드 설치 작업을 모두 중지합니다.",
+      "이벤트 뷰어 > 응용 프로그램 및 서비스 로그 > Microsoft > Windows > AppXDeployment-Server에서 실패한 패키지 이름과 오류 상세를 확인한 뒤, 해당 패키지의 등록만 다시 시도합니다.",
+      "그래도 실패하면 새 로컬 관리자 계정을 만들어 그 계정에서 앱 설치를 테스트하여 사용자 프로필 손상인지 시스템 전체 문제인지 구분합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > Accounts > Access work or school or Company Portal to see whether the device is managed and whether organization policy restricts driver signing or app deployment.",
+      "Run DISM /Online /Cleanup-Image /RestoreHealth and then sfc /scannow in an elevated PowerShell, then reboot.",
+      "In Device Manager, locate the driver with a signature issue and install the latest signed driver from the manufacturer, or roll back to the previous version if available.",
+      "Uninstall and reinstall the affected app, and pause other Store app updates and background installation tasks while installing.",
+      "Check Event Viewer > Applications and Services Logs > Microsoft > Windows > AppXDeployment-Server for the failed package name and error details, then retry registration for that package only.",
+      "If the issue persists, create a new local administrator account and test app installation there to determine whether the problem is profile-specific or system-wide."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/appx-deployment-errors",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797656854984-0",
+    "createdAt": "2026-12-19T14:06:19.148+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/appx-deployment-errors",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-19T14:07:40.288+09:00"
   }
 ];
