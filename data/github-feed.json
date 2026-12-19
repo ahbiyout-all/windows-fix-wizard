@@ -2,7 +2,7 @@
   "lastCollectedAt": "2026-12-19T12:19:54.351Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "보안/백신",
-  "newlyAddedCount": 2,
+  "newlyAddedCount": 3,
   "totalIssuesCount": 322,
   "newIssues": [
     {
@@ -16,6 +16,13 @@
       "code": "0x8024401C",
       "title": "Windows 업데이트 다운로드 중 0x8024401C(WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT) 오류 — 업데이트 서버 응답 지연으로 다운로드 중단",
       "category": "업데이트"
+    },
+    {
+      "id": "ai-cron-1797505627172-6",
+      "code": "0x800704CD",
+      "title": "네트워크 드라이브 매핑 실패 및 인증 오류 (0x800704CD)",
+      "category": "네트워크"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-19T12:30:49.854Z"
 }

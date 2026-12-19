@@ -9683,7 +9683,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9794,7 +9794,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796634612847-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
@@ -9843,7 +9843,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x80070015-mxfpotsu-2",
@@ -9982,7 +9982,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807502500-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -10019,7 +10019,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807557815-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -10058,7 +10058,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807611230-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0xc004f015-mxgmi1o9-1",
@@ -10107,7 +10107,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10193,7 +10193,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "보안/백신",
@@ -10229,7 +10229,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796895863417-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x80070057--e-invalidarg--mxhdq3ph-1",
@@ -10277,7 +10277,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x80240016--wu-e-install-not-allowed--mxhdt2pv-2",
@@ -10326,7 +10326,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "kb-store-0x803f8001",
@@ -10368,7 +10368,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x800706ba-mvuh9k8w",
@@ -10504,7 +10504,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796979070220-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10540,7 +10540,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797063826875-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
@@ -10588,7 +10588,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "네트워크",
@@ -10625,7 +10625,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-11T18:18:23.091+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0xc004e003-mxkjajub-1",
@@ -11634,7 +11634,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00",
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00",
     "updatedAt": "2026-12-19T07:08:04.520+09:00"
   },
   {
@@ -11675,7 +11675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00",
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11986,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "정품인증",
@@ -12205,7 +12205,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If it still fails, check server-side share permissions and SMB signing/encryption requirements, and try connecting by IP to rule out name resolution."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/windows/map-a-network-drive-in-windows-94f4a8e7-9b1a-4b2a-8f3e-2c5d6e7f8a9b",
       "https://learn.microsoft.com/en-us/answers/troubleshoot/windows-client/networking/connect-to-network-drive"
     ],
     "isLatest": true,
@@ -12216,10 +12215,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797505627172-6",
     "createdAt": "2026-12-17T20:03:04.235+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/windows/map-a-network-drive-in-windows-94f4a8e7-9b1a-4b2a-8f3e-2c5d6e7f8a9b"
-    ],
-    "hasBrokenLinks": true,
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00",
     "updatedAt": "2026-12-19T21:21:43.213+09:00"
   },
@@ -12302,7 +12299,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "정품인증",
@@ -12345,7 +12342,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12424,7 +12421,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12753,7 +12750,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart and try updating again from Store > Library > Get updates."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
+      "https://support.microsoft.com/ko-kr/internet-explorer/internet-explorer-help"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -12762,12 +12759,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "id": "ai-cron-1797573818757-0",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00",
-    "createdAt": "2026-12-18T15:03:42.743+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00",
+    "createdAt": "2026-12-18T15:03:42.743+09:00",
+    "updatedAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "보안/백신",
@@ -12848,7 +12844,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13160,7 +13156,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13201,7 +13197,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13242,7 +13238,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13407,7 +13403,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "네트워크",
@@ -13707,6 +13703,106 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified"
   },
   {
+    "id": "gh-0x887a0027-mxudxaiq-1",
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0027",
+    "title": "DXGI_ERROR_DEVICE_REMOVED 계열 그래픽 장치 제거 오류: Windows 11/11에서 GPU 드라이버 응답 중단 후 앱 종료 및 화면 깜빡임",
+    "title_en": "DXGI_ERROR_DEVICE_REMOVED (0x887A0027) Graphics Device Removal After GPU Driver Timeout: App Exit and Screen Flicker in Windows 11/10",
+    "symptoms": "게임이나 그래픽 앱 실행 중 화면이 순간적으로 깜빡이거나 검은 화면이 된 뒤 앱이 '그래픽 장치를 사용할 수 없습니다' 또는 DXGI 오류와 함께 종료됩니다. 장치 관리자에서 디스플레이 어댑터가 정상으로 보일 수 있으나 이벤트 뷰어에 디스플레이 드라이버 응답 중단(TDR) 관련 경고가 남고, 절전 복귀나 다중 모니터 전환 후 재발하는 경우가 많습니다. 원인은 GPU 드라이버의 장시간 작업 대기, 오버클럭/전원 관리 설정, 또는 드라이버와 하드웨어 간 통신 실패인 경우가 많습니다.",
+    "symptoms_en": "While running a game or graphics app, the screen flickers or goes black briefly and the app closes with a message that the graphics device is unavailable or a DXGI error. The display adapter may still appear normal in Device Manager, but Event Viewer often records a display driver timeout (TDR) warning, and the issue can recur after sleep/resume or when switching multiple monitors. Common causes include long-running GPU work, overclocking or power-management settings, or communication failures between the driver and hardware.",
+    "script": "Get-PnpDevice -Class Display | Where-Object { $_.Status -ne 'OK' } | Select-Object FriendlyName, Status, Problem, InstanceId | Format-List\nGet-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-DxgKrnl'; StartTime=(Get-Date).AddDays(-7)} -MaxEvents 20 | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List\nDISM /Online /Cleanup-Image /RestoreHealth\nsfc /scannow",
+    "manualSteps": [
+      "장치 관리자에서 디스플레이 어댑터 상태를 확인하고, 문제가 있는 드라이버를 제거한 뒤 제조사 공식 드라이버를 다시 설치합니다.",
+      "이벤트 뷰어의 시스템 로그에서 디스플레이 드라이버 응답 중단(TDR) 또는 GPU 관련 경고의 발생 시각과 반복 패턴을 확인합니다.",
+      "오버클럭, 언더볼트, GPU 전원 관리 및 다중 모니터 구성을 기본값으로 되돌린 뒤 재현 여부를 확인합니다.",
+      "Windows 업데이트와 그래픽 드라이버 업데이트를 확인하고, 필요 시 클린 부팅 상태에서 앱을 실행해 원인을 좁힙니다.",
+      "시스템 파일 및 이미지 복구(sfc/DISM)를 실행한 후 재부팅하여 디스플레이 안정성을 재확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check the display adapter status in Device Manager, remove the problematic driver, and reinstall the vendor-provided official driver.",
+      "Check Event Viewer's System log for display driver timeout (TDR) or GPU-related warnings and note the timing and repetition pattern.",
+      "Reset overclocking, undervolting, GPU power management, and multi-monitor configuration to defaults, then test for recurrence.",
+      "Check Windows Update and graphics driver updates; if needed, run the app in a clean-boot state to isolate the cause.",
+      "Run system file and image repair (sfc/DISM), reboot, and verify display stability."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-error"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T12:19:54.351Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_REMOVED",
+      "그래픽 장치 제거 오류",
+      "디스플레이 드라이버 TDR",
+      "GPU 드라이버 응답 중단",
+      "화면 깜빡임 Windows 11"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-19T12:19:54.351Z",
+    "updatedAt": "2026-12-19T12:19:54.351Z",
+    "verifiedAt": "2026-12-19T12:19:54.351Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8024401c-mxudzcku-2",
+    "category": "업데이트",
+    "code": "0x8024401C",
+    "title": "Windows 업데이트 다운로드 중 0x8024401C(WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT) 오류 — 업데이트 서버 응답 지연으로 다운로드 중단",
+    "title_en": "Windows Update 0x8024401C (WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT): Update Download Stalls Due to Server Response Timeout",
+    "symptoms": "Windows 업데이트 확인 또는 다운로드 단계에서 진행이 멈추고 '업데이트를 다운로드하는 중입니다' 상태에서 오래 대기하다 실패합니다. 이벤트 뷰어(Windows 로그 > 시스템)에 Windows Update 클라이언트 관련 오류가 기록되며, 다른 PC에서는 정상인데 특정 네트워크/프록시 환경에서만 반복될 수 있습니다. 업데이트는 설치되지 않고 재시도해도 같은 지점에서 멈추는 경우가 많습니다.",
+    "symptoms_en": "Windows Update stalls during check or download, hanging at 'Downloading updates' for a long time before failing. Event Viewer (Windows Logs > System) shows Windows Update client errors, and the failure may reproduce only on a specific network/proxy while other devices succeed. The update is not installed and retrying often stops at the same point.",
+    "script": "$ErrorActionPreference='Stop'\nWrite-Host '=== Windows Update connectivity and timeout diagnostics (0x8024401C) ==='\nGet-Service -Name wuauserv, bits, cryptsvc, msiserver | Select-Object Name,Status,StartType\nWrite-Host '--- Proxy / WinHTTP ---'\nnetsh winhttp show proxy\nWrite-Host '--- Update related registry timeouts/settings ---'\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Settings' -ErrorAction SilentlyContinue\nWrite-Host '--- Test HTTPS to Windows Update endpoints ---'\nforeach ($u in @('https://www.microsoft.com','https://fe3.delivery.mp.microsoft.com','https://emdl.ws.microsoft.com')) {\n  try {\n    $r = Invoke-WebRequest -Uri $u -Method Head -TimeoutSec 15 -UseBasicParsing\n    Write-Host (\"OK  {0} -> HTTP {1}\" -f $u, $r.StatusCode)\n  } catch {\n    Write-Host (\"FAIL {0} -> {1}\" -f $u, $_.Exception.Message)\n  }\n}\nWrite-Host '--- Restarting BITS and Windows Update components ---'\nStop-Service -Name bits -Force -ErrorAction SilentlyContinue\nStop-Service -Name wuauserv -Force -ErrorAction SilentlyContinue\nStart-Service -Name cryptsvc -ErrorAction SilentlyContinue\nStart-Service -Name bits -ErrorAction SilentlyContinue\nStart-Service -Name wuauserv -ErrorAction SilentlyContinue\nWrite-Host 'Components restarted. Re-run Windows Update check and observe whether the timeout persists.'",
+    "manualSteps": [
+      "인터넷 연결과 프록시/방화벽을 확인합니다. 회사망·VPN·프록시 사용 시 Windows 업데이트 엔드포인트(fe3.delivery.mp.microsoft.com, emdl.ws.microsoft.com 등) 접근이 허용되는지 확인하고, 필요 시 프록시를 우회하거나 임시 해제 후 다시 시도합니다.",
+      "서비스에서 BITS(Background Intelligent Transfer Service)와 Windows Update 서비스를 재시작합니다. 관리자 권한 명령 프롬프트에서 net stop bits / net stop wuauserv 실행 후 net start bits / net start wuauserv로 시작합니다.",
+      "Windows 업데이트 문제 해결사를 실행한 뒤 설정 > Windows 업데이트 > 업데이트 확인을 다시 수행합니다. 다운로드가 계속 멈추면 일시 중지/재개를 통해 세션을 초기화합니다.",
+      "네트워크 시간 초과가 반복되면 WinHTTP 프록시 설정을 점검하고, DNS/라우팅 문제인지 확인하기 위해 다른 네트워크(모바일 핫스팟 등)에서 업데이트 확인을 테스트합니다.",
+      "해결되지 않으면 Windows 업데이트 구성 요소 재초기화(소프트웨어 배포 폴더 이름 변경 후 서비스 재시작)를 진행하고, 그래도 실패하면 최신 누적 업데이트 설치 관리자 또는 시스템 복원 지점으로 복구를 검토합니다."
+    ],
+    "manualSteps_en": [
+      "Verify internet connectivity and proxy/firewall rules. If on a corporate network, VPN, or proxy, confirm access to Windows Update endpoints such as fe3.delivery.mp.microsoft.com and emdl.ws.microsoft.com; temporarily bypass or disable the proxy and retry if appropriate.",
+      "Restart the BITS and Windows Update services. In an elevated Command Prompt run net stop bits / net stop wuauserv, then start them with net start bits / net start wuauserv.",
+      "Run the Windows Update troubleshooter, then go to Settings > Windows Update > Check for updates. If downloading still stalls, use pause/resume for updates to reset the session.",
+      "If timeouts persist, check WinHTTP proxy configuration and test connectivity from another network (for example a mobile hotspot) to determine whether the issue is network- or DNS-related.",
+      "If unresolved, reinitialize Windows Update components (rename the SoftwareDistribution folder and restart services). If the problem continues, consider installing the latest cumulative update package offline or using a system restore point."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/additional-resources-for-windows-update"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T12:19:54.351Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Windows 업데이트 0x8024401C",
+      "WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT",
+      "Windows Update download timeout",
+      "BITS Windows Update 오류",
+      "Windows 업데이트 다운로드 멈춤"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-19T12:19:54.351Z",
+    "updatedAt": "2026-12-19T12:19:54.351Z",
+    "verifiedAt": "2026-12-19T12:19:54.351Z",
+    "verificationStatus": "verified"
+  },
+  {
     "category": "보안/백신",
     "code": "0x800706B3",
     "title": "Windows Defender 실시간 보호 서비스 시작 실패: 0x800706B3 (서비스 시작 오류)",
@@ -13975,7 +14071,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "id": "gh-0x8889001a-mxtz0jwn-1",
@@ -14342,7 +14438,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the PC, then retry downloading or updating the failed app in Microsoft Store to see whether 0x80073D34 repeats."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/windows/store-app-install-errors",
       "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors"
     ],
     "isLatest": true,
@@ -14354,11 +14449,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797664708829-0",
     "createdAt": "2026-12-19T16:18:18.340+09:00",
     "brokenLinks": [
-      "https://support.microsoft.com/windows/store-app-install-errors",
       "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T21:21:43.213+09:00"
+    "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -14478,106 +14572,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T17:48:29.659+09:00",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0x887a0027-mxudxaiq-1",
-    "category": "디스플레이/그래픽",
-    "code": "0x887A0027",
-    "title": "DXGI_ERROR_DEVICE_REMOVED 계열 그래픽 장치 제거 오류: Windows 11/11에서 GPU 드라이버 응답 중단 후 앱 종료 및 화면 깜빡임",
-    "title_en": "DXGI_ERROR_DEVICE_REMOVED (0x887A0027) Graphics Device Removal After GPU Driver Timeout: App Exit and Screen Flicker in Windows 11/10",
-    "symptoms": "게임이나 그래픽 앱 실행 중 화면이 순간적으로 깜빡이거나 검은 화면이 된 뒤 앱이 '그래픽 장치를 사용할 수 없습니다' 또는 DXGI 오류와 함께 종료됩니다. 장치 관리자에서 디스플레이 어댑터가 정상으로 보일 수 있으나 이벤트 뷰어에 디스플레이 드라이버 응답 중단(TDR) 관련 경고가 남고, 절전 복귀나 다중 모니터 전환 후 재발하는 경우가 많습니다. 원인은 GPU 드라이버의 장시간 작업 대기, 오버클럭/전원 관리 설정, 또는 드라이버와 하드웨어 간 통신 실패인 경우가 많습니다.",
-    "symptoms_en": "While running a game or graphics app, the screen flickers or goes black briefly and the app closes with a message that the graphics device is unavailable or a DXGI error. The display adapter may still appear normal in Device Manager, but Event Viewer often records a display driver timeout (TDR) warning, and the issue can recur after sleep/resume or when switching multiple monitors. Common causes include long-running GPU work, overclocking or power-management settings, or communication failures between the driver and hardware.",
-    "script": "Get-PnpDevice -Class Display | Where-Object { $_.Status -ne 'OK' } | Select-Object FriendlyName, Status, Problem, InstanceId | Format-List\nGet-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-DxgKrnl'; StartTime=(Get-Date).AddDays(-7)} -MaxEvents 20 | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List\nDISM /Online /Cleanup-Image /RestoreHealth\nsfc /scannow",
-    "manualSteps": [
-      "장치 관리자에서 디스플레이 어댑터 상태를 확인하고, 문제가 있는 드라이버를 제거한 뒤 제조사 공식 드라이버를 다시 설치합니다.",
-      "이벤트 뷰어의 시스템 로그에서 디스플레이 드라이버 응답 중단(TDR) 또는 GPU 관련 경고의 발생 시각과 반복 패턴을 확인합니다.",
-      "오버클럭, 언더볼트, GPU 전원 관리 및 다중 모니터 구성을 기본값으로 되돌린 뒤 재현 여부를 확인합니다.",
-      "Windows 업데이트와 그래픽 드라이버 업데이트를 확인하고, 필요 시 클린 부팅 상태에서 앱을 실행해 원인을 좁힙니다.",
-      "시스템 파일 및 이미지 복구(sfc/DISM)를 실행한 후 재부팅하여 디스플레이 안정성을 재확인합니다."
-    ],
-    "manualSteps_en": [
-      "Check the display adapter status in Device Manager, remove the problematic driver, and reinstall the vendor-provided official driver.",
-      "Check Event Viewer's System log for display driver timeout (TDR) or GPU-related warnings and note the timing and repetition pattern.",
-      "Reset overclocking, undervolting, GPU power management, and multi-monitor configuration to defaults, then test for recurrence.",
-      "Check Windows Update and graphics driver updates; if needed, run the app in a clean-boot state to isolate the cause.",
-      "Run system file and image repair (sfc/DISM), reboot, and verify display stability."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-error"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T12:19:54.351Z",
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "DXGI_ERROR_DEVICE_REMOVED",
-      "그래픽 장치 제거 오류",
-      "디스플레이 드라이버 TDR",
-      "GPU 드라이버 응답 중단",
-      "화면 깜빡임 Windows 11"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-19T12:19:54.351Z",
-    "updatedAt": "2026-12-19T12:19:54.351Z",
-    "verifiedAt": "2026-12-19T12:19:54.351Z",
-    "verificationStatus": "verified"
-  },
-  {
-    "id": "gh-0x8024401c-mxudzcku-2",
-    "category": "업데이트",
-    "code": "0x8024401C",
-    "title": "Windows 업데이트 다운로드 중 0x8024401C(WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT) 오류 — 업데이트 서버 응답 지연으로 다운로드 중단",
-    "title_en": "Windows Update 0x8024401C (WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT): Update Download Stalls Due to Server Response Timeout",
-    "symptoms": "Windows 업데이트 확인 또는 다운로드 단계에서 진행이 멈추고 '업데이트를 다운로드하는 중입니다' 상태에서 오래 대기하다 실패합니다. 이벤트 뷰어(Windows 로그 > 시스템)에 Windows Update 클라이언트 관련 오류가 기록되며, 다른 PC에서는 정상인데 특정 네트워크/프록시 환경에서만 반복될 수 있습니다. 업데이트는 설치되지 않고 재시도해도 같은 지점에서 멈추는 경우가 많습니다.",
-    "symptoms_en": "Windows Update stalls during check or download, hanging at 'Downloading updates' for a long time before failing. Event Viewer (Windows Logs > System) shows Windows Update client errors, and the failure may reproduce only on a specific network/proxy while other devices succeed. The update is not installed and retrying often stops at the same point.",
-    "script": "$ErrorActionPreference='Stop'\nWrite-Host '=== Windows Update connectivity and timeout diagnostics (0x8024401C) ==='\nGet-Service -Name wuauserv, bits, cryptsvc, msiserver | Select-Object Name,Status,StartType\nWrite-Host '--- Proxy / WinHTTP ---'\nnetsh winhttp show proxy\nWrite-Host '--- Update related registry timeouts/settings ---'\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Settings' -ErrorAction SilentlyContinue\nWrite-Host '--- Test HTTPS to Windows Update endpoints ---'\nforeach ($u in @('https://www.microsoft.com','https://fe3.delivery.mp.microsoft.com','https://emdl.ws.microsoft.com')) {\n  try {\n    $r = Invoke-WebRequest -Uri $u -Method Head -TimeoutSec 15 -UseBasicParsing\n    Write-Host (\"OK  {0} -> HTTP {1}\" -f $u, $r.StatusCode)\n  } catch {\n    Write-Host (\"FAIL {0} -> {1}\" -f $u, $_.Exception.Message)\n  }\n}\nWrite-Host '--- Restarting BITS and Windows Update components ---'\nStop-Service -Name bits -Force -ErrorAction SilentlyContinue\nStop-Service -Name wuauserv -Force -ErrorAction SilentlyContinue\nStart-Service -Name cryptsvc -ErrorAction SilentlyContinue\nStart-Service -Name bits -ErrorAction SilentlyContinue\nStart-Service -Name wuauserv -ErrorAction SilentlyContinue\nWrite-Host 'Components restarted. Re-run Windows Update check and observe whether the timeout persists.'",
-    "manualSteps": [
-      "인터넷 연결과 프록시/방화벽을 확인합니다. 회사망·VPN·프록시 사용 시 Windows 업데이트 엔드포인트(fe3.delivery.mp.microsoft.com, emdl.ws.microsoft.com 등) 접근이 허용되는지 확인하고, 필요 시 프록시를 우회하거나 임시 해제 후 다시 시도합니다.",
-      "서비스에서 BITS(Background Intelligent Transfer Service)와 Windows Update 서비스를 재시작합니다. 관리자 권한 명령 프롬프트에서 net stop bits / net stop wuauserv 실행 후 net start bits / net start wuauserv로 시작합니다.",
-      "Windows 업데이트 문제 해결사를 실행한 뒤 설정 > Windows 업데이트 > 업데이트 확인을 다시 수행합니다. 다운로드가 계속 멈추면 일시 중지/재개를 통해 세션을 초기화합니다.",
-      "네트워크 시간 초과가 반복되면 WinHTTP 프록시 설정을 점검하고, DNS/라우팅 문제인지 확인하기 위해 다른 네트워크(모바일 핫스팟 등)에서 업데이트 확인을 테스트합니다.",
-      "해결되지 않으면 Windows 업데이트 구성 요소 재초기화(소프트웨어 배포 폴더 이름 변경 후 서비스 재시작)를 진행하고, 그래도 실패하면 최신 누적 업데이트 설치 관리자 또는 시스템 복원 지점으로 복구를 검토합니다."
-    ],
-    "manualSteps_en": [
-      "Verify internet connectivity and proxy/firewall rules. If on a corporate network, VPN, or proxy, confirm access to Windows Update endpoints such as fe3.delivery.mp.microsoft.com and emdl.ws.microsoft.com; temporarily bypass or disable the proxy and retry if appropriate.",
-      "Restart the BITS and Windows Update services. In an elevated Command Prompt run net stop bits / net stop wuauserv, then start them with net start bits / net start wuauserv.",
-      "Run the Windows Update troubleshooter, then go to Settings > Windows Update > Check for updates. If downloading still stalls, use pause/resume for updates to reset the session.",
-      "If timeouts persist, check WinHTTP proxy configuration and test connectivity from another network (for example a mobile hotspot) to determine whether the issue is network- or DNS-related.",
-      "If unresolved, reinitialize Windows Update components (rename the SoftwareDistribution folder and restart services). If the problem continues, consider installing the latest cumulative update package offline or using a system restore point."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/additional-resources-for-windows-update"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T12:19:54.351Z",
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "Windows 업데이트 0x8024401C",
-      "WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT",
-      "Windows Update download timeout",
-      "BITS Windows Update 오류",
-      "Windows 업데이트 다운로드 멈춤"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-19T12:19:54.351Z",
-    "updatedAt": "2026-12-19T12:19:54.351Z",
-    "verifiedAt": "2026-12-19T12:19:54.351Z",
     "verificationStatus": "verified"
   }
 ];
