@@ -14356,5 +14356,43 @@
     ],
     "hasBrokenLinks": true,
     "lastLinkCheckAt": "2026-12-19T16:18:35.570+09:00"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000110",
+    "title": "하드웨어 예약 메모리 부족으로 인한 드라이버 초기화 실패 (0x00000110)",
+    "title_en": "Driver initialization failure due to insufficient reserved hardware memory (0x00000110)",
+    "symptoms": "부팅 직후 또는 드라이버 업데이트/재설치 후 화면이 검게 변하거나 '드라이버가 응답을 중지했습니다' 메시지가 반복됩니다. 장치 관리자에서 그래픽 또는 네트워크 어댑터에 느낌표가 표시되고, 이벤트 뷰어에 하드웨어 예약 리소스 부족과 관련된 오류가 남습니다. 일부 시스템에서는 절전 모드 복귀 후 화면 출력이 복구되지 않아 재부팅이 필요합니다.",
+    "symptoms_en": "After boot or a driver update/reinstall, the screen may go black or a 'driver stopped responding' message repeats. Device Manager shows a warning on the graphics or network adapter, and Event Viewer logs a hardware reserved-resource error. On some systems, display output does not return after sleep and a reboot is required.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-Kernel-PnP'; Level=2} -MaxEvents 20 | Select-Object TimeCreated, Id, Message | Format-List",
+    "manualSteps": [
+      "장치 관리자에서 문제가 있는 어댑터를 찾아 드라이버를 이전 버전으로 롤백하거나 제조사 공식 드라이버로 다시 설치합니다.",
+      "BIOS/UEFI에서 내장 그래픽과 외장 그래픽 설정, 메모리 예약 관련 옵션이 기본값인지 확인합니다.",
+      "안전 모드에서 부팅해 문제가 재현되는지 확인하고, 재현되지 않으면 최근 설치한 드라이버나 하드웨어 변경을 제거합니다.",
+      "이벤트 뷰어의 시스템 로그에서 0x00000110 관련 항목을 확인해 어떤 장치와 리소스 충돌이 있는지 파악합니다.",
+      "RAM과 저장장치를 재장착하고, 가능하면 다른 슬롯/포트로 변경해 하드웨어 접촉 문제를 배제합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, find the affected adapter, roll back the driver to a previous version, or reinstall the official driver from the manufacturer.",
+      "Check BIOS/UEFI settings for integrated/external graphics configuration and memory-reservation options, ensuring they are at defaults.",
+      "Boot into safe mode to see whether the issue persists; if not, remove recent driver or hardware changes.",
+      "Review System log events related to 0x00000110 to identify which device or resource is conflicting.",
+      "Reseat RAM and storage, and try different slots or ports if possible to rule out hardware contact issues."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x13d--critical-initialization-failure"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797668608977-0",
+    "createdAt": "2026-12-19T17:20:06.923+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T17:23:33.098+09:00",
+    "verificationStatus": "verified"
   }
 ]
