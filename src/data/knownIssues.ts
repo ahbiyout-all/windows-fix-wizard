@@ -14164,5 +14164,43 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T14:28:32.012+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F014",
+    "title": "Windows 정품 인증 실패: 라이선스 서버 통신 차단 (0xC004F014)",
+    "title_en": "Windows Activation Failure Due to License Server Communication Block (0xC004F014)",
+    "symptoms": "Windows 정품 인증 상태에서 '정품 인증' 설정으로 이동하면 '오류 코드 0xC004F014'가 표시되며, 정품 인증 서버가 응답하지 않거나 라이선스 서버에 연결할 수 없다는 메시지가 나타납니다. 네트워크 자체는 정상이고 다른 웹사이트는 열리지만, 정품 인증만 실패하는 경우가 많습니다. 기업/학교 네트워크, 프록시, 방화벽, 또는 서드파티 보안 프로그램이 아웃바운드 인증 트래픽을 차단하면 발생할 수 있으며, 하드웨어 변경 후 또는 장기간 오프라인 사용 후 재인증 시 나타날 수 있습니다.",
+    "symptoms_en": "When opening Settings > System > Activation, Windows reports error 0xC004F014 and states that it cannot contact the activation/license server. Internet access and general browsing may work normally, but activation specifically fails. This can occur on corporate or school networks, behind proxies or firewalls, or when third-party security software blocks outbound activation traffic. It may also appear after hardware changes or a long period offline when reactivation is required.",
+    "script": "Get-Service | Where-Object { $_.Name -match 'spp|LicenseManager|WinDefend' } | Select-Object Name,Status,StartType; Test-NetConnection activation.sls.microsoft.com -Port 443; netsh winhttp show proxy",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 오류 코드와 상태를 확인하고, '문제 해결'을 실행합니다.",
+      "인터넷 연결이 정상인지 확인하되, 다른 사이트 접속이 가능해도 정품 인증 서버(activation.sls.microsoft.com:443) 연결이 막혔을 수 있으므로 방화벽/프록시에서 해당 트래픽이 허용되는지 확인합니다.",
+      "회사 또는 학교 네트워크라면 IT 담당자에게 라이선스 서버 접속 허용 및 프록시 설정을 문의합니다. 개인 네트워크라면 VPN과 프록시를 잠시 끄고 재시도합니다.",
+      "관리자 권한 PowerShell에서 소프트웨어 보호 서비스 상태를 확인하고, 필요 시 서비스를 재시작한 뒤 정품 인증을 다시 시도합니다.",
+      "정품 인증 문제 해결 후에도 실패하면 Microsoft 지원 계정에 연결된 디지털 라이선스인지 확인하고, 필요 시 정품 인증 전화 안내를 통해 수동 인증을 진행합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > System > Activation for the exact error and status, then run the activation troubleshooter.",
+      "Verify general internet access, but also confirm that activation traffic to activation.sls.microsoft.com:443 is allowed through firewall or proxy settings.",
+      "On a corporate or school network, ask IT to allow license server access and configure proxy settings. On a personal network, temporarily disable VPN and proxy, then retry.",
+      "In an elevated PowerShell, check the Software Protection service status and restart it if needed, then try activation again.",
+      "If the troubleshooter fails, confirm whether a digital license is linked to your Microsoft account and, if necessary, use phone activation guidance."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797659608986-0",
+    "createdAt": "2026-12-19T14:49:31.590+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T14:53:32.287+09:00",
+    "verificationStatus": "verified"
   }
 ];
