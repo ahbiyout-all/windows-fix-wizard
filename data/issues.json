@@ -14200,5 +14200,43 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T14:53:32.287+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x1000007F",
+    "title": "인텔 그래픽 드라이버 업데이트 후 발생하는 0x1000007F 블루스크린 및 화면 깜빡임",
+    "title_en": "0x1000007F Blue Screen and Screen Flicker After Intel Graphics Driver Update",
+    "symptoms": "Windows 11에서 인텔 내장 그래픽 드라이버를 최신 버전으로 업데이트한 직후 부팅 또는 절전 복귀 시 0x1000007F(KERNEL_STACK_BUFFER_OVERRUN_ON_NONPAGED_AREA) 블루스크린이 반복 발생합니다. 증상이 나타나기 전 몇 초간 화면이 깜빡이거나 색이 반전되고, 게임이나 영상 재생 중 프레임 드랍과 함께 드라이버 응답 중단 메시지가 표시될 수 있습니다. 안전 모드에서는 정상 부팅되지만 일반 모드에서만 문제가 재현되며, 이벤트 뷰어에 디스플레이 드라이버 관련 오류와 함께 커널 전원 관리 오류가 기록됩니다.",
+    "symptoms_en": "After updating to the latest Intel integrated graphics driver on Windows 11, users repeatedly encounter a 0x1000007F (KERNEL_STACK_BUFFER_OVERRUN_ON_NONPAGED_AREA) blue screen during boot or after resuming from sleep. Just before the crash, the screen may flicker or invert colors for a few seconds, and games or video playback may show frame drops along with a driver response timeout message. The issue reproduces only in normal mode, while safe mode boots normally; Event Viewer logs display driver errors together with kernel power management errors.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102,1001} -MaxEvents 50 | Format-List TimeCreated, Id, ProviderName, Message",
+    "manualSteps": [
+      "현재 그래픽 드라이버 버전을 확인한 뒤 장치 관리자에서 인텔 그래픽 어댑터를 찾아 드라이버 속성을 엽니다.",
+      "문제 발생 직전 설치한 드라이버를 제거하고, 제조사 공식 사이트의 이전 안정 버전(예: DCH 드라이버)으로 롤백합니다.",
+      "롤백이 어려우면 안전 모드로 부팅해 디스플레이 드라이버를 이전 버전으로 재설치하고, Windows 업데이트의 선택적 드라이버 업데이트는 잠시 비활성화합니다.",
+      "전원 관리에서 '절전 모드 해제 시 그래픽 가속 유지' 관련 옵션을 확인하고, 노트북이면 전원 연결 상태에서 재현 테스트를 진행합니다.",
+      "수정 후에도 증상이 남으면 시스템 복원 지점으로 되돌리고, 하드웨어 가속을 일시적으로 끄거나 해상도/주사율을 낮춰 재현 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check the current graphics driver version, then open Device Manager, locate the Intel graphics adapter, and open driver properties.",
+      "Remove the driver installed immediately before the issue began and roll back to the previous stable version from the manufacturer's official site (for example, a DCH driver).",
+      "If rollback is difficult, boot into safe mode, reinstall the previous display driver, and temporarily disable optional driver updates via Windows Update.",
+      "Check power management options related to keeping graphics acceleration enabled during sleep, and test reproduction on a laptop while connected to power.",
+      "If the issue persists, restore to a system restore point and temporarily disable hardware acceleration or lower resolution/refresh rate to confirm reproduction."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1000007f--unexpected-kernel-mode-trap-m"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797661108832-0",
+    "createdAt": "2026-12-19T15:16:43.639+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T15:18:33.392+09:00",
+    "verificationStatus": "verified"
   }
 ]
