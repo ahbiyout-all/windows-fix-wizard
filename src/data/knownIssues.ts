@@ -5083,11 +5083,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-11-07T04:48:55.315Z",
     "verifiedAt": "2026-11-07T04:48:55.315Z",
     "verificationStatus": "verified",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-resources"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x800704cf-mw6du650",
@@ -6989,7 +6987,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x000000d1--driver-irql-not-less-or-equal--mwies6lo",
@@ -7039,7 +7037,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x0000009f--driver-power-state-failure--mwies6lp",
@@ -7089,7 +7087,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x8007000e-mwnz4n1u",
@@ -7615,7 +7613,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x800706d9-mx02y4q6",
@@ -7664,7 +7662,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0xc00d36b4-mx0onppj",
@@ -7907,7 +7905,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x887a0005--dxgi-error-device-removed--mx3btjlk-1",
@@ -8053,7 +8051,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x80070070-mx5iy68u-2",
@@ -8247,7 +8245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0xc0000374--status-heap-corruption--mx6xv769-3",
@@ -8407,7 +8405,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796289315440-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "스토어/앱",
@@ -8521,7 +8519,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796545786173-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "성능/프리징",
@@ -8891,7 +8889,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3",
@@ -9088,7 +9086,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x000000ef--critical-process-died--mxe7ahm3-2",
@@ -9137,7 +9135,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x8007001f-0x3000d-mxe7etz0-3",
@@ -9187,7 +9185,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x00000116--video-tdr-failure--mxdbjzd1-1",
@@ -9414,7 +9412,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796635008862-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9452,7 +9450,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796635009162-1",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -11636,7 +11634,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00",
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
     "updatedAt": "2026-12-19T07:08:04.520+09:00"
   },
   {
@@ -11677,7 +11675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00",
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11988,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "정품인증",
@@ -12223,7 +12221,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "업데이트",
@@ -12304,7 +12302,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "정품인증",
@@ -12347,7 +12345,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12426,7 +12424,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12768,7 +12766,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00",
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
     "createdAt": "2026-12-18T15:03:42.743+09:00"
   },
   {
@@ -12850,7 +12848,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13162,7 +13160,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13203,7 +13201,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13244,7 +13242,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13409,7 +13407,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T07:08:04.520+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "네트워크",
@@ -13707,5 +13705,43 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-18T22:04:46.185Z",
     "verifiedAt": "2026-12-18T22:04:46.185Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x0000001B",
+    "title": "Windows 10/11 0x0000001B(SPECIAL_POOL_DETECTED): 드라이버가 특수 풀 경계를 침범할 때",
+    "title_en": "Windows 10/11 0x0000001B (SPECIAL_POOL_DETECTED): Driver Violates Special Pool Bounds",
+    "symptoms": "특정 드라이버나 하드웨어 구성 후 무작위로 블루스크린이 발생하며 0x0000001B 오류가 표시됩니다. 게임, 대용량 파일 복사, 절전 복귀 등 부하가 걸릴 때 재현되는 경우가 많고, 이벤트 뷰어에 해당 드라이버 관련 오류나 버그체크 정보가 남을 수 있습니다.",
+    "symptoms_en": "Random blue screens with stop code 0x0000001B (SPECIAL_POOL_DETECTED), often after installing a driver or under load such as gaming, large file copies, or resume from sleep. Event Viewer may contain driver-related bugcheck details.",
+    "script": "$log = \"$env:SystemRoot\\System32\\Winevt\\Logs\\System.evtx\"\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=1001,1018} -MaxEvents 50 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match '0x0000001B|SPECIAL_POOL_DETECTED' } | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nWrite-Output \"Check the reported module/address in the bugcheck and update or roll back the matching driver.\"",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그의 버그체크(1001) 및 드라이버 관련 이벤트를 확인해 문제가 발생한 모듈과 하드웨어 구성 요소를 파악합니다.",
+      "문제 발생 직전에 설치한 드라이버, 칩셋/스토리지/네트워크 드라이버, 가상화·보안 소프트웨어 구성 요소를 확인하고 제조사 최신 드라이버로 업데이트하거나 이전 버전으로 롤백합니다.",
+      "메모리 진단 도구와 디스크 상태 점검을 실행해 하드웨어 자체 문제 가능성을 배제합니다.",
+      "문제가 반복되면 클린 부팅으로 서드파티 드라이버·시작 프로그램을 줄여 원인을 좁히고, 필요 시 시스템 복원 또는 안전 모드에서 재현 여부를 확인합니다.",
+      "수정 후 최소 24~48시간 또는 여러 부하 테스트를 통해 재발 여부를 관찰하고, 재발하면 드라이버 제거·롤백 및 하드웨어 점검을 진행합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer, check System log bugcheck (1001) and driver-related events to identify the reported module and hardware component.",
+      "Update or roll back the driver installed just before the issue, plus chipset, storage, network, and virtualization/security software components as applicable.",
+      "Run memory diagnostics and disk health checks to rule out underlying hardware problems.",
+      "If the issue persists, use a clean boot to narrow down third-party drivers and startup items, and test in safe mode or with a system restore point.",
+      "Observe for at least 24-48 hours or repeated load tests; if it recurs, remove/roll back the driver and perform hardware checks."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc1--special-pool-detected-memory-corruption"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T11:10:38.129+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-19T11:10:38.129+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797646238144-0"
   }
 ];

@@ -1,27 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-18T22:04:46.185Z",
+  "lastCollectedAt": "2026-12-19T02:10:47.189Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 301,
+  "targetCategory": "하드웨어/드라이버",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 302,
   "newIssues": [
     {
-      "id": "gh-0x80070700-mxtjdnzd-1",
-      "code": "0x80070700",
-      "title": "Windows 10/11 저장 공간 부족 및 볼륨 여유 공간 오류로 인한 파일 작업 실패(0x80070700) 진단 및 공간 확보",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "gh-0x0000001a-mxtjff62-2",
-      "code": "0x0000001A",
-      "title": "Windows 10/11 메모리 관리 오류 0x0000001A(MEMORY_MANAGEMENT) 블루스크린과 간헐적 프리징 진단",
-      "category": "성능/프리징"
-    },
-    {
-      "id": "gh-audclnt-e-unsupported-format-mxtjhoqx-3",
-      "code": "AUDCLNT_E_UNSUPPORTED_FORMAT",
-      "title": "Windows 10/11 오디오 끝점 형식 미지원 오류 (AUDCLNT_E_UNSUPPORTED_FORMAT): 앱·샘플레이트·채널 구성 불일치 진단 및 복구",
-      "category": "오디오/사운드"
+      "id": "ai-cron-1797646238144-0",
+      "code": "0x0000001B",
+      "title": "Windows 10/11 0x0000001B(SPECIAL_POOL_DETECTED): 드라이버가 특수 풀 경계를 침범할 때",
+      "category": "하드웨어/드라이버"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }
