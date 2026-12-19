@@ -9683,7 +9683,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9794,7 +9794,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796634612847-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
@@ -9843,7 +9843,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070015-mxfpotsu-2",
@@ -9982,7 +9982,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807502500-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "오디오/사운드",
@@ -10019,7 +10019,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807557815-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "시스템/블루스크린",
@@ -10058,7 +10058,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807611230-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004f015-mxgmi1o9-1",
@@ -10107,7 +10107,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10193,7 +10193,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "보안/백신",
@@ -10229,7 +10229,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796895863417-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80070057--e-invalidarg--mxhdq3ph-1",
@@ -10277,7 +10277,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x80240016--wu-e-install-not-allowed--mxhdt2pv-2",
@@ -10326,7 +10326,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "kb-store-0x803f8001",
@@ -10368,7 +10368,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x800706ba-mvuh9k8w",
@@ -10504,7 +10504,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796979070220-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10540,7 +10540,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797063826875-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
@@ -10588,7 +10588,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "category": "네트워크",
@@ -10625,7 +10625,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-11T18:18:23.091+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "gh-0xc004e003-mxkjajub-1",
@@ -11634,7 +11634,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00",
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
     "updatedAt": "2026-12-19T07:08:04.520+09:00"
   },
   {
@@ -11675,7 +11675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00",
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11986,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "정품인증",
@@ -12221,7 +12221,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "업데이트",
@@ -12302,7 +12302,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "정품인증",
@@ -12345,7 +12345,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12424,7 +12424,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12766,7 +12766,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00",
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
     "createdAt": "2026-12-18T15:03:42.743+09:00"
   },
   {
@@ -12848,7 +12848,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13160,7 +13160,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13201,7 +13201,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13242,7 +13242,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13407,7 +13407,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
   },
   {
     "category": "네트워크",
@@ -13975,7 +13975,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:07:40.288+09:00"
   },
   {
     "id": "gh-0x8889001a-mxtz0jwn-1",
@@ -14125,6 +14125,44 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-19T05:20:33.957Z",
     "updatedAt": "2026-12-19T05:20:33.957Z",
     "verifiedAt": "2026-12-19T05:20:33.957Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x0000011B",
+    "title": "드라이버 응답 지연으로 인한 시스템 멈춤 (0x0000011B)",
+    "title_en": "System hang caused by driver timeout (0x0000011B)",
+    "symptoms": "특정 하드웨어(주로 USB 컨트롤러, 네트워크 어댑터, 스토리지 드라이버)를 사용할 때 시스템이 수 초에서 수 분간 완전히 멈추거나 응답하지 않습니다. 화면은 그대로 유지되지만 마우스·키보드 입력이 먹통이 되고, 이후 자동 재부팅되거나 블루스크린 없이 강제 종료되기도 합니다. 이벤트 뷰어에는 드라이버 타임아웃 또는 WHEA 관련 경고가 남고, 재현성이 특정 장치 연결/사용 시점과 일치합니다.",
+    "symptoms_en": "When using specific hardware (often USB controllers, network adapters, or storage drivers), the system freezes or becomes unresponsive for seconds to minutes. The screen stays static but mouse and keyboard input stop working, and the machine may later reboot or power off without a blue screen. Event Viewer may show driver timeout or WHEA-related warnings, and the issue correlates with connecting or using a particular device.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,6008,219,411} -MaxEvents 50 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "문제가 발생하는 장치를 특정하기 위해 USB, 네트워크, 저장장치를 하나씩 분리하며 재현 여부를 확인합니다.",
+      "장치 관리자에서 해당 드라이버를 최신 제조사 버전으로 업데이트하거나, 문제가 시작된 시점 이전의 이전 버전으로 롤백합니다.",
+      "전원 관리에서 해당 장치의 '전원 절약을 위해 이 장치를 끌 수 있음' 옵션을 해제하고, USB 선택적 일시 중단 기능도 끕니다.",
+      "BIOS/UEFI와 칩셋 드라이버를 업데이트한 뒤, 불필요한 외부 장치를 모두 제거하고 최소 구성에서 재현 테스트를 합니다.",
+      "이벤트 뷰어의 시스템 로그에서 타임아웃 발생 시각과 장치 이름을 기록해 추가 진단 자료로 사용합니다."
+    ],
+    "manualSteps_en": [
+      "Identify the problematic device by disconnecting USB, network, and storage devices one at a time and retesting.",
+      "Update the affected driver to the latest vendor version, or roll back to an earlier version from before the issue started.",
+      "In Power Management, clear 'Allow the computer to turn off this device to save power' for the device and disable USB selective suspend.",
+      "Update BIOS/UEFI and chipset drivers, then remove unnecessary external devices and test in a minimal configuration.",
+      "Record the timestamps and device names from System Event Viewer driver-timeout events as diagnostic data."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x101---clock-watchdog-timeout"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797658108855-0",
+    "createdAt": "2026-12-19T14:27:48.008+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T14:28:32.012+09:00",
     "verificationStatus": "verified"
   }
 ];
