@@ -1,28 +1,21 @@
 {
-  "lastCollectedAt": "2026-12-19T05:20:33.957Z",
+  "lastCollectedAt": "2026-12-19T12:19:54.351Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 320,
+  "targetCategory": "보안/백신",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 322,
   "newIssues": [
     {
-      "id": "gh-0x8889001a-mxtz0jwn-1",
-      "code": "0x8889001A",
-      "title": "Windows 10/11 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889001A) — 오디오 엔진과 엔드포인트 간 생성/초기화 불일치 진단 및 복구",
-      "category": "오디오/사운드"
+      "id": "gh-0x887a0027-mxudxaiq-1",
+      "code": "0x887A0027",
+      "title": "DXGI_ERROR_DEVICE_REMOVED 계열 그래픽 장치 제거 오류: Windows 11/11에서 GPU 드라이버 응답 중단 후 앱 종료 및 화면 깜빡임",
+      "category": "디스플레이/그래픽"
     },
     {
-      "id": "gh-0x88890020-mxtz0k6w-2",
-      "code": "0x88890020",
-      "title": "Windows 10/11 오디오 스트림 형식/샘플레이트 협상 실패: AUDCLNT_E_INVALID_ARGUMENT (0x88890020) — 앱·드라이버 간 오디오 포맷 불일치 진단 및 복구",
-      "category": "오디오/사운드"
-    },
-    {
-      "id": "gh-0x88890030-mxtz0m6r-3",
-      "code": "0x88890030",
-      "title": "Windows 10/11 Bluetooth 오디오 연결 후 소리 없음: Bluetooth 오디오 끝점/드라이버 초기화 실패 (0x88890030) — 페어링 유지 및 오디오 스택 복구 진단",
-      "category": "오디오/사운드"
+      "id": "gh-0x8024401c-mxudzcku-2",
+      "code": "0x8024401C",
+      "title": "Windows 업데이트 다운로드 중 0x8024401C(WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT) 오류 — 업데이트 서버 응답 지연으로 다운로드 중단",
+      "category": "업데이트"
     }
-  ],
-  "updatedAt": "2026-12-19T08:48:29.687Z"
+  ]
 }

@@ -1,5 +1,27 @@
 [
   {
+    "id": "lrp-1797682934422-ueiv",
+    "issueId": "ai-cron-1797505627172-6",
+    "issueCode": "0x800704CD",
+    "issueTitle": "네트워크 드라이브 매핑 실패 및 인증 오류 (0x800704CD)",
+    "originalUrl": "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/answers/troubleshoot/windows-client/networking/connect-to-network-drive",
+    "proposedTitle": "Connect to a network drive or mapped network drive",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "네트워크 드라이브 연결 및 매핑 문제 해결을 위한 공식 Microsoft Learn 안내입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "github-actions",
+    "githubSynced": true,
+    "checkedAt": "2026-12-19T21:21:43.213+09:00",
+    "resolvedAt": "2026-12-19T21:21:43.213+09:00"
+  },
+  {
     "id": "lrp-1797631701186-p0v8",
     "issueId": "ai-cron-1797504715295-0",
     "issueCode": "0x80072EFD",
