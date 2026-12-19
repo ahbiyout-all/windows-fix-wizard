@@ -14436,5 +14436,45 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T17:43:34.157+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "업데이트",
+    "code": "0x8007060A",
+    "title": "Windows 업데이트 설치 실패 (0x8007060A) — 그룹 정책으로 제한된 엔터프라이즈 환경의 서비스 주체/토큰 갱신 문제",
+    "title_en": "Windows Update Installation Failure (0x8007060A) — Service Principal/Token Renewal Issue in Group Policy-Restricted Enterprise Environments",
+    "symptoms": "도메인 조인 PC에서 Windows Update 또는 Microsoft Store 앱 업데이트가 반복적으로 실패하며 오류 코드 0x8007060A가 표시됩니다. 이벤트 뷰어에 Windows Update 클라이언트 또는 BITS 관련 오류가 기록되고, 사내 프록시/인증서 검사 환경에서 인증 갱신이 실패하는 것처럼 보입니다. 수동 업데이트는 되지만 자동 업데이트 스케줄만 실패하는 경우가 있으며, 여러 사용자가 동시에 같은 증상을 겪을 수 있습니다.",
+    "symptoms_en": "On domain-joined PCs, Windows Update or Microsoft Store app updates repeatedly fail with error 0x8007060A. Event Viewer shows Windows Update client or BITS-related errors, and in environments with corporate proxies or certificate inspection, authentication renewal appears to fail. Manual updates may succeed while automatic update schedules fail, and multiple users may experience the same symptom simultaneously.",
+    "script": "Get-WinEvent -LogName 'Microsoft-Windows-WindowsUpdateClient/Operational' -MaxEvents 100 | Where-Object { $_.Message -match '0x8007060A' } | Select-Object -First 20 TimeCreated, Id, LevelDisplayName, Message | Format-List\nGet-Service BITS, wuauserv, cryptsvc | Select-Object Name, Status, StartType\n",
+    "manualSteps": [
+      "이벤트 뷰어에서 Microsoft-Windows-WindowsUpdateClient/Operational 로그를 열어 0x8007060A 발생 시각과 관련 서비스, 프록시/인증 실패 단서를 확인합니다.",
+      "BITS, Windows Update, Cryptographic Services 서비스가 자동/실행 상태인지 확인하고, 필요하면 관리자 권한 PowerShell에서 서비스를 재시작합니다.",
+      "사내 프록시 및 인증서 검사 환경이라면 프록시 예외 목록과 루트 인증서 갱신 상태를 IT 담당자와 확인합니다.",
+      "그룹 정책 또는 Intune에서 Windows Update 관련 정책(자동 업데이트, WSUS/업데이트 서버, 인증 제한)이 최신인지 확인하고 잘못된 정책을 임시 해제해 재현 여부를 비교합니다.",
+      "문제가 특정 사용자/컴퓨터에만 나타나면 해당 계정의 자격 증명 캐시를 정리하고, 도메인 계정 로그온 후 다시 업데이트를 시도합니다.",
+      "해결 후 업데이트 이력에서 성공 여부를 확인하고, 반복되면 업데이트 클라이언트 재설치 또는 인플레이스 업그레이드 절차를 IT 표준 절차에 따라 검토합니다."
+    ],
+    "manualSteps_en": [
+      "Open Event Viewer and check the Microsoft-Windows-WindowsUpdateClient/Operational log for the 0x8007060A timestamp, related services, and proxy/authentication failure clues.",
+      "Verify that BITS, Windows Update, and Cryptographic Services are set to automatic and running; if needed, restart them from an elevated PowerShell prompt.",
+      "In a corporate proxy or TLS-inspection environment, work with IT to confirm proxy exceptions and root certificate renewal status.",
+      "Check Group Policy or Intune Windows Update policies (automatic updates, WSUS/update server, authentication restrictions) and temporarily disable an incorrect policy to compare behavior.",
+      "If the issue affects only a specific user or computer, clear the account credential cache and retry updates after signing in with the domain account.",
+      "After remediation, confirm success in update history; if it recurs, follow IT standard procedures for updating the update client or performing an in-place upgrade."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/deployment/update/"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797670109059-0",
+    "createdAt": "2026-12-19T17:47:44.486+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T17:48:29.659+09:00",
+    "verificationStatus": "verified"
   }
 ]
