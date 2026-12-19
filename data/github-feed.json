@@ -1,17 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-19T03:10:41.553Z",
+  "lastCollectedAt": "2026-12-19T05:20:33.957Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "보안/백신",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 308,
+  "targetCategory": "오디오/사운드",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 311,
   "newIssues": [
     {
-      "id": "ai-cron-1797649841507-0",
-      "code": "0x800706B3",
-      "title": "Microsoft Defender 바이러스 백신 정의 업데이트 실패 0x800706B3: 보안 인텔리전스 다운로드/설치 차단",
-      "category": "보안/백신"
+      "id": "gh-0x8889001a-mxtz0jwn-1",
+      "code": "0x8889001A",
+      "title": "Windows 10/11 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889001A) — 오디오 엔진과 엔드포인트 간 생성/초기화 불일치 진단 및 복구",
+      "category": "오디오/사운드"
+    },
+    {
+      "id": "gh-0x88890020-mxtz0k6w-2",
+      "code": "0x88890020",
+      "title": "Windows 10/11 오디오 스트림 형식/샘플레이트 협상 실패: AUDCLNT_E_INVALID_ARGUMENT (0x88890020) — 앱·드라이버 간 오디오 포맷 불일치 진단 및 복구",
+      "category": "오디오/사운드"
+    },
+    {
+      "id": "gh-0x88890030-mxtz0m6r-3",
+      "code": "0x88890030",
+      "title": "Windows 10/11 Bluetooth 오디오 연결 후 소리 없음: Bluetooth 오디오 끝점/드라이버 초기화 실패 (0x88890030) — 페어링 유지 및 오디오 스택 복구 진단",
+      "category": "오디오/사운드"
     }
-  ],
-  "source": "watchdog-topup",
-  "updatedAt": "2026-12-19T05:07:40.325Z"
+  ]
 }

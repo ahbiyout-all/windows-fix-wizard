@@ -9683,7 +9683,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -9794,7 +9794,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796634612847-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0x133--dpc-watchdog-violation--mxfpncsg-1",
@@ -9843,7 +9843,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0x80070015-mxfpotsu-2",
@@ -9982,7 +9982,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807502500-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -10019,7 +10019,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807557815-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -10058,7 +10058,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796807611230-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0xc004f015-mxgmi1o9-1",
@@ -10107,7 +10107,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10193,7 +10193,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "보안/백신",
@@ -10229,7 +10229,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796895863417-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0x80070057--e-invalidarg--mxhdq3ph-1",
@@ -10277,7 +10277,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0x80240016--wu-e-install-not-allowed--mxhdt2pv-2",
@@ -10326,7 +10326,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "kb-store-0x803f8001",
@@ -10368,7 +10368,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-03T07:45:54.488Z",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0x800706ba-mvuh9k8w",
@@ -10504,7 +10504,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1796979070220-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "파일 시스템/저장소",
@@ -10540,7 +10540,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1797063826875-0",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0x0000003b--system-service-exception--mxjmsn36-1",
@@ -10588,7 +10588,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "네트워크",
@@ -10625,7 +10625,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-11T18:18:23.091+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T08:34:22.658Z"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0xc004e003-mxkjajub-1",
@@ -11634,7 +11634,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00",
     "updatedAt": "2026-12-19T07:08:04.520+09:00"
   },
   {
@@ -11675,7 +11675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/troubleshoot-windows-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00",
     "updatedAt": "2026-12-18T09:46:37.039+09:00"
   },
   {
@@ -11986,7 +11986,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "정품인증",
@@ -12221,7 +12221,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/troubleshoot/windows-client/networking/map-network-drive-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "업데이트",
@@ -12302,7 +12302,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "정품인증",
@@ -12345,7 +12345,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12424,7 +12424,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12766,7 +12766,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/apps/app-install-error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00",
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00",
     "createdAt": "2026-12-18T15:03:42.743+09:00"
   },
   {
@@ -12848,7 +12848,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13160,7 +13160,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13201,7 +13201,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13242,7 +13242,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13407,7 +13407,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T09:01:10.346+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
   },
   {
     "category": "네트워크",
@@ -13975,6 +13975,156 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-19T14:07:40.288+09:00"
+    "lastLinkCheckAt": "2026-12-19T14:22:44.237+09:00"
+  },
+  {
+    "id": "gh-0x8889001a-mxtz0jwn-1",
+    "category": "오디오/사운드",
+    "code": "0x8889001A",
+    "title": "Windows 10/11 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889001A) — 오디오 엔진과 엔드포인트 간 생성/초기화 불일치 진단 및 복구",
+    "title_en": "Windows 10/11 Audio Endpoint Initialization Failure: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889001A) — Diagnosing and Repairing Audio Engine/Endpoint Creation Mismatch",
+    "symptoms": "오디오 장치가 목록에 보이지만 재생/녹음 시 '오디오 장치를 사용할 수 없습니다' 또는 끝점 생성 실패 메시지가 나타납니다. 특정 앱(브라우저, 회의 앱)에서만 소리가 안 나고 다른 앱은 정상일 수 있으며, 장치 제거 후 재연결해도 끝점이 초기화되지 않거나 오디오 서비스가 재시작되어야 복구되는 경우가 있습니다. Windows 업데이트 후 또는 오디오 드라이버 재설치 후 발생할 수 있습니다.",
+    "symptoms_en": "Audio devices appear in the list, but playback or recording fails with 'audio device unavailable' or endpoint creation errors. Some apps (browsers, meeting apps) produce no sound while others work; reconnecting the device or restarting the audio service may temporarily restore audio. Can occur after Windows updates or audio driver reinstallation.",
+    "script": "$ErrorActionPreference='Stop'\nWrite-Host '=== Audio endpoint/device diagnostic (0x8889001A) ==='\nGet-Service -Name Audiosrv, AudioEndpointBuilder | Select-Object Name,Status,StartType\nGet-PnpDevice -Class AudioEndpoint, Media, MTP | Where-Object {$_.Status -ne 'OK'} | Format-Table Status,Class,FriendlyName,InstanceId -AutoSize\nGet-CimInstance -Namespace root/wmi -ClassName MdmAudioDevice -ErrorAction SilentlyContinue | Select-Object InstanceId,Name,Status,Manufacturer -ErrorAction SilentlyContinue\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | Select-Object PSChildName\nWrite-Host 'If devices are not OK, run: pnputil /scan-devices and re-enable the audio device in Device Manager.'",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력/입력 장치를 확인하고, 문제가 있는 장치를 사용 안 함으로 설정한 뒤 다시 사용 함으로 전환하여 끝점을 재초기화합니다.",
+      "장치 관리자에서 오디오 입력/출력 및 사운드, 비디오 및 게임 컨트롤러의 문제 장치를 제거(드라이버 삭제 체크 포함)한 후 하드웨어 변경 검색을 실행하고 제조사 드라이버를 재설치합니다.",
+      "관리자 권한 PowerShell에서 오디오 관련 서비스(Audiosrv, AudioEndpointBuilder)를 재시작하고, 필요 시 pnputil /scan-devices로 장치 재열거를 수행합니다.",
+      "Windows 업데이트 및 오디오 드라이버 업데이트를 확인하고, 최근 업데이트/드라이버가 원인이면 이전 버전으로 롤백합니다.",
+      "재생/녹음 테스트(소리 설정 테스트, 녹음기)로 끝점 생성과 스트림 초기화가 정상인지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, check output/input devices; disable the problematic device, then re-enable it to reinitialize the endpoint.",
+      "In Device Manager, remove problematic devices under Audio inputs and outputs / Sound, video and game controllers (with driver delete if offered), then scan for hardware changes and reinstall the manufacturer driver.",
+      "In an elevated PowerShell, restart the Audiosrv and AudioEndpointBuilder services and run pnputil /scan-devices to force device re-enumeration if needed.",
+      "Check Windows and audio driver updates; roll back the recent driver/update if it correlates with the failure.",
+      "Run playback and recording tests (Sound test, Voice Recorder) to verify endpoint creation and stream initialization."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T05:20:33.957Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 끝점 초기화 실패",
+      "AUDCLNT_E_ENDPOINT_CREATE_FAILED",
+      "오디오 장치 인식 안 됨",
+      "audio endpoint create failed",
+      "Windows audio device not working"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-19T05:20:33.957Z",
+    "updatedAt": "2026-12-19T05:20:33.957Z",
+    "verifiedAt": "2026-12-19T05:20:33.957Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890020-mxtz0k6w-2",
+    "category": "오디오/사운드",
+    "code": "0x88890020",
+    "title": "Windows 10/11 오디오 스트림 형식/샘플레이트 협상 실패: AUDCLNT_E_INVALID_ARGUMENT (0x88890020) — 앱·드라이버 간 오디오 포맷 불일치 진단 및 복구",
+    "title_en": "Windows 10/11 Audio Stream Format/Sample Rate Negotiation Failure: AUDCLNT_E_INVALID_ARGUMENT (0x88890020) — Diagnosing and Repairing App/Driver Audio Format Mismatch",
+    "symptoms": "특정 앱에서만 소리가 나지 않거나 '지원되지 않는 오디오 형식' 오류가 발생하며, 다른 앱은 정상입니다. 샘플레이트(44.1/48kHz), 채널 수, 비트 심도 설정이 장치와 앱 간에 불일치할 때 발생할 수 있고, 독점 모드/공유 모드 전환이나 USB 오디오/DAC 연결 후 증상이 나타나는 경우가 있습니다.",
+    "symptoms_en": "Only specific apps fail with no sound or an 'unsupported audio format' error while others work. May occur when sample rate (44.1/48 kHz), channel count, or bit depth mismatches between app and device, or after switching exclusive/shared mode or connecting a USB audio/DAC.",
+    "script": "$ErrorActionPreference='Continue'\nWrite-Host '=== Audio format/device capability diagnostic (0x88890020) ==='\nGet-PnpDevice -Class AudioEndpoint | Select-Object Status,FriendlyName,InstanceId -AutoSize\nGet-CimInstance -Namespace root/wmi -ClassName MdmAudioDevice -ErrorAction SilentlyContinue | Select-Object InstanceId,Name,Status\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\*' -ErrorAction SilentlyContinue | Select-Object PSChildName\nWrite-Host 'Check Sound settings > device properties > Advanced for supported sample rates/bit depth; test with a different app and shared mode.'",
+    "manualSteps": [
+      "설정 > 시스템 > 소리 > 장치 속성 > 고급에서 기본 출력/입력 장치의 샘플레이트와 비트 심도를 낮추고(예: 16비트, 44.1kHz 또는 48kHz) 테스트합니다.",
+      "문제 앱의 오디오 설정을 공유 모드로 변경하거나 독점 모드/배타 모드 옵션을 해제하여 형식 협상 충돌을 피합니다.",
+      "USB 오디오/DAC 사용 시 다른 포트/케이블로 테스트하고, 가능하면 장치 제조사의 드라이버 및 포맷 지원 범위를 확인합니다.",
+      "오디오 서비스를 재시작하고 장치를 제거/재추가한 뒤, 앱과 Windows를 재부팅하여 형식 협상이 다시 이루어지는지 확인합니다.",
+      "여러 앱에서 동시에 테스트하여 특정 앱 문제인지 장치/드라이버 문제인지 구분합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound > device properties > Advanced, lower the default output/input sample rate and bit depth (e.g., 16-bit, 44.1 kHz or 48 kHz) and test.",
+      "Change the problematic app to shared mode or disable exclusive mode options to avoid format negotiation conflicts.",
+      "For USB audio/DAC, test another port/cable and check the device manufacturer's supported formats and driver.",
+      "Restart the audio service, remove/re-add the device, and reboot to see whether format negotiation succeeds.",
+      "Test multiple apps to determine whether the issue is app-specific or device/driver-specific."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/audclnt-streamflags-xxx-constants"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T05:20:33.957Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 형식 불일치",
+      "AUDCLNT_E_INVALID_ARGUMENT",
+      "오디오 샘플레이트 오류",
+      "audio format mismatch",
+      "Windows audio sample rate error"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-19T05:20:33.957Z",
+    "updatedAt": "2026-12-19T05:20:33.957Z",
+    "verifiedAt": "2026-12-19T05:20:33.957Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890030-mxtz0m6r-3",
+    "category": "오디오/사운드",
+    "code": "0x88890030",
+    "title": "Windows 10/11 Bluetooth 오디오 연결 후 소리 없음: Bluetooth 오디오 끝점/드라이버 초기화 실패 (0x88890030) — 페어링 유지 및 오디오 스택 복구 진단",
+    "title_en": "Windows 10/11 No Sound After Bluetooth Audio Connection: Bluetooth Audio Endpoint/Driver Initialization Failure (0x88890030) — Pairing and Audio Stack Recovery",
+    "symptoms": "Bluetooth 헤드셋/스피커가 연결되고 장치 목록에 표시되지만 소리가 나지 않거나, 연결 후 오디오 장치가 사라졌다가 다시 나타납니다. Bluetooth 지원 서비스나 오디오 엔드포인트가 비정상 상태일 수 있으며, 다른 Bluetooth 기기는 정상인데 오디오 기기만 문제가 되는 경우가 있습니다. 절전/재연결 후 반복될 수 있습니다.",
+    "symptoms_en": "Bluetooth headset/speaker connects and appears in device lists but produces no sound, or the audio device disappears and reappears after connection. Bluetooth support services or audio endpoints may be unhealthy; other Bluetooth devices work while only audio devices fail. May recur after sleep/reconnection.",
+    "script": "$ErrorActionPreference='Continue'\nWrite-Host '=== Bluetooth audio stack diagnostic (0x88890030) ==='\nGet-Service -Name bthserv, AudioSrv, AudioEndpointBuilder | Select-Object Name,Status,StartType\nGet-PnpDevice -Class Bluetooth, AudioEndpoint | Where-Object {$_.Status -ne 'OK'} | Format-Table Status,Class,FriendlyName,InstanceId -AutoSize\nGet-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\BTHPORT\\Parameters\\Devices' -ErrorAction SilentlyContinue | Select-Object PSChildName\nWrite-Host 'Try: pnputil /scan-devices; restart Bluetooth and audio services; remove/re-pair the audio device.'",
+    "manualSteps": [
+      "설정 > Bluetooth 및 장치에서 오디오 기기를 제거(장치 삭제)한 후 다시 페어링하고, 재생 장치를 해당 Bluetooth 기기로 선택합니다.",
+      "서비스에서 Bluetooth 지원 서비스(bthserv), 오디오 서비스(Audiosrv), 오디오 엔드포인트 빌더(AudioEndpointBuilder)를 재시작합니다.",
+      "장치 관리자에서 Bluetooth 어댑터와 오디오 장치를 문제 있으면 제거 후 하드웨어 변경 검색을 실행하고, 필요 시 Bluetooth 드라이버를 재설치합니다.",
+      "Windows 업데이트와 Bluetooth/오디오 드라이버 업데이트를 확인하고, 최근 드라이버가 원인이면 롤백합니다.",
+      "다른 Bluetooth 기기로 테스트하여 시스템 전반 문제인지 특정 오디오 기기 문제인지 구분하고, 재부팅 후 재생 테스트를 수행합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Bluetooth & devices, remove the audio device, re-pair it, and select it as the playback device.",
+      "Restart the Bluetooth Support Service (bthserv), Audiosrv, and AudioEndpointBuilder services.",
+      "In Device Manager, remove the Bluetooth adapter and audio device if problematic, scan for hardware changes, and reinstall Bluetooth drivers if needed.",
+      "Check Windows and Bluetooth/audio driver updates; roll back recent drivers if they correlate with the failure.",
+      "Test with another Bluetooth device to distinguish system-wide vs. device-specific issues, then reboot and run playback tests."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/bluetooth/bluetooth-classic-audio"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T05:20:33.957Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "블루투스 오디오 소리 안 남",
+      "블루투스 오디오 장치 인식",
+      "Bluetooth audio no sound",
+      "Bluetooth audio endpoint",
+      "Windows Bluetooth headset troubleshooting"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-19T05:20:33.957Z",
+    "updatedAt": "2026-12-19T05:20:33.957Z",
+    "verifiedAt": "2026-12-19T05:20:33.957Z",
+    "verificationStatus": "verified"
   }
 ];
