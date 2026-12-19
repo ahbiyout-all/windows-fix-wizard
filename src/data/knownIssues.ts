@@ -14396,5 +14396,47 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T17:23:33.098+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x000000ED",
+    "title": "UNMOUNTABLE_BOOT_VOLUME 블루스크린과 레지스트리 부팅 구성 손상",
+    "title_en": "UNMOUNTABLE_BOOT_VOLUME Blue Screen with Registry Boot Configuration Damage",
+    "symptoms": "부팅 중 또는 Windows 업데이트/복구 작업 후 UNMOUNTABLE_BOOT_VOLUME 블루스크린이 반복 발생합니다. 디스크는 정상으로 보이지만 부팅 볼륨을 마운트할 수 없다는 오류가 표시되며, 안전 모드나 복구 환경 진입이 간헐적으로 실패할 수 있습니다. 시스템 복원 지점이나 부팅 구성 데이터(BCD) 관련 항목이 손상된 경우 레지스트리 하이브 로드 실패로 이어질 수 있습니다.",
+    "symptoms_en": "UNMOUNTABLE_BOOT_VOLUME blue screens recur during boot or after Windows updates/repair operations. The disk appears healthy, but Windows reports it cannot mount the boot volume, and safe mode or recovery environment entry may intermittently fail. Damaged system restore points or boot configuration data (BCD) entries can lead to registry hive load failures.",
+    "script": "bcdedit /enum all\nchkdsk C: /f\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth",
+    "manualSteps": [
+      "Windows 복구 환경(WinRE)으로 진입한 뒤 명령 프롬프트를 엽니다.",
+      "diskpart로 볼륨과 드라이브 문자를 확인하고, 부팅 볼륨이 어느 문자인지 파악합니다.",
+      "chkdsk C: /f를 실행해 파일 시스템 오류를 검사하고 복구합니다.",
+      "bcdedit /enum all로 부팅 구성 항목을 확인하고, 필요 시 복구 환경의 bcdboot 명령으로 부팅 파일을 재생성합니다.",
+      "sfc /scannow와 DISM /Online /Cleanup-Image /RestoreHealth를 실행해 시스템 파일과 구성 요소를 복구합니다.",
+      "레지스트리 하이브 손상이 의심되면 복구 환경에서 시스템 복원 또는 레지스트리 백업을 확인한 뒤 부팅 구성을 다시 검증합니다.",
+      "복구 후 정상 부팅에서 이벤트 뷰어의 시스템 로그와 디스크 상태를 재확인합니다."
+    ],
+    "manualSteps_en": [
+      "Enter the Windows Recovery Environment (WinRE) and open Command Prompt.",
+      "Use diskpart to identify volumes and drive letters, and determine which letter is the boot volume.",
+      "Run chkdsk C: /f to scan and repair file system errors.",
+      "Run bcdedit /enum all to inspect boot configuration entries, and if needed use bcdboot from the recovery environment to rebuild boot files.",
+      "Run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth to repair system files and components.",
+      "If registry hive corruption is suspected, check system restore or registry backups in the recovery environment, then revalidate boot configuration.",
+      "After recovery, recheck the System event log and disk status in normal boot."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xed--unmountable-boot-volume"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1797669808815-0",
+    "createdAt": "2026-12-19T17:41:05.952+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-19T17:43:34.157+09:00",
+    "verificationStatus": "verified"
   }
 ];
