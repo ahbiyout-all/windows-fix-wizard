@@ -759,7 +759,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.123.23";
+const APP_VERSION = "3.124.0";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -9501,8 +9501,16 @@ export default function App() {
       
       const ai = getAiClient();
       
-      const promptCategories = ['Windows Update', 'Network & Internet', 'Blue Screen of Death (BSOD)', 'Microsoft Store & Apps', 'Activation & Licensing', 'Security & Windows Defender', 'Hardware & Drivers', 'File System & Storage', 'User Accounts & Login', 'Performance & Freezing'];
-      const randomCategory = promptCategories[Math.floor(Math.random() * promptCategories.length)];
+      const canonicalCategories = [
+        '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증',
+        '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
+      ];
+      const deficitSubTopics: Record<string, string> = {
+        '파일 시스템/저장소': 'NTFS/ReFS corruption, VSS shadow copy, BitLocker/TPM, NVMe/Storage Spaces, chkdsk',
+        '성능/프리징': 'DPC latency, handle/memory leaks, CPU throttling, Standby Memory, WMI/Explorer hangs',
+        '하드웨어/드라이버': 'PnP driver failure, Kernel-Power 41, Thunderbolt/USB4, ACPI/PCIe power states',
+        '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen'
+      };
       const focusAreas = [
         'rare and obscure error codes', 
         'recently trending issues in Windows 11', 
@@ -9524,6 +9532,36 @@ export default function App() {
         stagedIssuesRef.current,
         mergeIssuesDeduplicated(fullIssuesPoolRef.current, dbIssuesRef.current).merged
       ).merged;
+      // Deficit-squared weighted category picker so underrepresented categories fill faster
+      const poolCatCounts = new Map<string, number>();
+      for (const cat of canonicalCategories) poolCatCounts.set(cat, 0);
+      for (const item of currentPool) {
+        if (item?.category && poolCatCounts.has(item.category)) {
+          poolCatCounts.set(item.category, (poolCatCounts.get(item.category) || 0) + 1);
+        }
+      }
+      const sortedPoolCats = [...canonicalCategories].sort((a, b) => (poolCatCounts.get(a) || 0) - (poolCatCounts.get(b) || 0));
+      const maxPoolCatCount = Math.max(1, ...sortedPoolCats.map((c) => poolCatCounts.get(c) || 0));
+      const avgPoolCatCount = currentPool.length / canonicalCategories.length;
+      const weightedTopCats = sortedPoolCats.slice(0, 4).map((cat) => {
+        const deficit = Math.max(0.5, maxPoolCatCount - (poolCatCounts.get(cat) || 0) + 1);
+        return { cat, weight: deficit * deficit };
+      });
+      const totalCatWeight = weightedTopCats.reduce((acc, w) => acc + w.weight, 0);
+      let catRoll = Math.random() * totalCatWeight;
+      let randomCategory = weightedTopCats[0]?.cat || canonicalCategories[0];
+      for (const w of weightedTopCats) {
+        catRoll -= w.weight;
+        if (catRoll <= 0) {
+          randomCategory = w.cat;
+          break;
+        }
+      }
+      const pickedCatCount = poolCatCounts.get(randomCategory) || 0;
+      const deficitPromptNote =
+        pickedCatCount < avgPoolCatCount - 0.5 && deficitSubTopics[randomCategory]
+          ? `\n        PRIORITY DEFICIT SUB-TOPICS (${pickedCatCount} existing vs avg ${avgPoolCatCount.toFixed(1)}): ${deficitSubTopics[randomCategory]}.`
+          : '';
       const uniqueCodes = Array.from(
         new Set(currentPool.map(i => String(i.code || '').trim()).filter(Boolean))
       );
@@ -9543,7 +9581,7 @@ export default function App() {
         .join(', ');
 
       const prompt = `Search the web for details on ${effectiveCount} DIFFERENT troubleshooting guides for Windows error codes or issues.
-        CRITICAL: Focus on category "${randomCategory}" and area "${randomFocus}". 
+        CRITICAL: Focus on category "${randomCategory}" and area "${randomFocus}".${deficitPromptNote}
         
         DO NOT generate any error code already present in this list${existingCodesNote}:
         [${existingCodes}]
@@ -9556,12 +9594,13 @@ export default function App() {
         IMPORTANT LANGUAGE & JSON RULES:
         - Write "title", "symptoms", and "manualSteps" in natural Korean (한국어). Keep "title_en", "symptoms_en", "manualSteps_en" in English.
         - "category" MUST be exactly one of: "업데이트", "네트워크", "시스템/블루스크린", "스토어/앱", "정품인증", "보안/백신", "오디오/사운드", "디스플레이/그래픽", "하드웨어/드라이버", "성능/프리징", "파일 시스템/저장소".
+        - Include 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on learn.microsoft.com or support.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
         - Escape all backslashes in file paths, registry keys, and scripts (use double backslashes e.g. C:\\\\Windows\\\\System32 or HKLM:\\\\SOFTWARE).
         - Ensure double quotes within strings are properly escaped.
         - Return ONLY a raw JSON array of ${effectiveCount} objects without markdown decoration:
         [
           { 
-            "category": "업데이트"|"네트워크"|"시스템/블루스크린"|"스토어/앱"|"정품인증"|"보안/백신"|"오디오/사운드"|"디스플레이/그래픽"|"하드웨어/드라이버"|"성능/프리징"|"파일 시스템/저장소", 
+            "category": "${randomCategory}", 
             "code": "0x...", 
             "title": "Korean title", 
             "title_en": "English title", 
@@ -9570,7 +9609,7 @@ export default function App() {
             "script": "PowerShell fix", 
             "manualSteps": ["Korean steps"], 
             "manualSteps_en": ["English steps"], 
-            "sourceUrls": ["https://..."], 
+            "sourceUrls": ["https://learn.microsoft.com/en-us/..."], 
             "isLatest": true, 
             "windowsVersions": ["Windows 11", "Windows 10"] 
           }
@@ -14603,75 +14642,130 @@ export default function App() {
             />
 
             {/* Guidebook Search Bar */}
-            <div className="flex gap-2 mb-6">
+            <div className="flex gap-2 mb-3 sm:mb-5">
               <div className="relative flex-grow min-w-0">
                 <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                  <Search className="w-5 h-5 text-slate-400" />
+                  <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
                 </div>
                 <input
-                  type="text"
+                  type="search"
+                  enterKeyHint="search"
                   value={guidebookQuery}
                   onChange={(e) => setGuidebookQuery(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && fetchIssues(false)}
-                  className="min-h-[44px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-3 shadow-sm placeholder-slate-400 dark:placeholder-slate-500"
-                  placeholder={language === 'en' ? "Search by error code, symptoms, or title..." : "오류 코드, 증상 또는 제목으로 검색..."}
+                  className="min-h-[44px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full pl-9 sm:pl-10 pr-10 p-3 shadow-sm placeholder-slate-400 dark:placeholder-slate-500"
+                  placeholder={language === 'en' ? "Error code, symptom, or keyword..." : "오류 코드, 증상, 키워드 검색..."}
                 />
+                {guidebookQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGuidebookQuery('');
+                      setTimeout(() => fetchIssues(false), 0);
+                    }}
+                    aria-label={language === 'en' ? 'Clear search' : '검색어 지우기'}
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
               <button
                 onClick={() => fetchIssues(false)}
-                className="min-h-[44px] min-w-[44px] px-4 sm:px-5 py-2.5 sm:py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap shrink-0"
+                className="min-h-[44px] min-w-[44px] px-3.5 sm:px-5 py-2.5 sm:py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Search className="w-4 h-4" />
-                <span className="hidden sm:inline">검색</span>
+                <span className="hidden sm:inline">{language === 'en' ? 'Search' : '검색'}</span>
               </button>
               
               <button
                 onClick={() => fetchIssues(false, true)}
                 title={language === 'en' ? "Force Refresh Cache" : "데이터 수동 갱신 (캐시 무시)"}
-                className="min-h-[44px] min-w-[44px] p-2.5 sm:p-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-500 hover:text-blue-600 hover:border-blue-300 dark:hover:border-blue-700 rounded-xl transition-all shadow-sm flex items-center justify-center shrink-0"
+                className="min-h-[44px] min-w-[44px] p-2.5 sm:p-3 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-500 hover:text-blue-600 hover:border-blue-300 dark:hover:border-blue-700 rounded-xl transition-all shadow-sm flex items-center justify-center shrink-0 cursor-pointer"
               >
-                <RefreshCw className={`w-5 h-5 ${(loadingDb || loadingMore) ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-4 h-4 sm:w-5 sm:h-5 ${(loadingDb || loadingMore) ? 'animate-spin' : ''}`} />
               </button>
             </div>
 
-            {/* Category Filter */}
-            <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4">
-              {categories.map(category => (
+            {/* Category Filter (Horizontal Snap-Scroll on Mobile, Wrapped Grid on Desktop) */}
+            <div className="mb-3 sm:mb-4">
+              <div className="flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1.5 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {categories.map(category => (
                   <button
                     key={category}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`min-h-[44px] sm:min-h-0 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap transition-colors ${
+                    type="button"
+                    onClick={(e) => {
+                      setSelectedCategory(category);
+                      e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }}
+                    className={`min-h-[40px] sm:min-h-0 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 shrink-0 snap-start whitespace-nowrap transition-colors border cursor-pointer ${
                       selectedCategory === category
-                        ? 'bg-slate-800 dark:bg-slate-700 text-white'
-                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100'
+                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     {getCategoryIcon(category)}
-                    <span>{category}</span> {categoryCounts[category] !== undefined ? <span className="opacity-70 text-[11px]">({categoryCounts[category]})</span> : ''}
+                    <span>{category}</span>
+                    {categoryCounts[category] !== undefined && (
+                      <span className="font-mono tabular-nums opacity-70 text-[11px]">{categoryCounts[category]}</span>
+                    )}
                   </button>
                 ))}
+              </div>
             </div>
 
-            {/* Version Filter */}
-            <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 items-center">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1.5 mr-1 sm:mr-2 shrink-0 whitespace-nowrap">
+            {/* Version Filter (Compact Single Row on Mobile) */}
+            <div className="flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4 items-center overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 -mx-1 px-1 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1 mr-1 shrink-0 whitespace-nowrap">
                 <Monitor className="w-3.5 h-3.5" />
-                Windows 버전:
+                OS:
               </span>
               {['전체', 'Windows 11', 'Windows 10', 'Windows 8.1', 'Windows 7'].map(v => (
                 <button
                   key={v}
+                  type="button"
                   onClick={() => setSelectedVersionFilter(v)}
-                  className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
+                  className={`min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 whitespace-nowrap transition-colors border cursor-pointer ${
                     selectedVersionFilter === v
-                      ? 'bg-blue-600 text-white shadow-md ring-2 ring-blue-500/20'
-                      : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                      ? 'bg-blue-600 text-white border-blue-600'
+                      : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
                   {v}
                 </button>
               ))}
             </div>
+
+            {/* Active Filter Summary & Quick Reset */}
+            {(Boolean(guidebookQuery.trim()) || selectedCategory !== '전체' || selectedVersionFilter !== '전체' || selectedHardwareFilter !== 'all') && (
+              <div className="flex items-center justify-between gap-2 mb-4 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs">
+                <div className="text-slate-600 dark:text-slate-300 truncate">
+                  {language === 'en' ? 'Active filters: ' : '적용 중: '}
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    {[
+                      selectedCategory !== '전체' ? selectedCategory : null,
+                      selectedVersionFilter !== '전체' ? selectedVersionFilter : null,
+                      selectedHardwareFilter !== 'all' ? selectedHardwareFilter : null,
+                      guidebookQuery.trim() ? `"${guidebookQuery.trim()}"` : null
+                    ].filter(Boolean).join(' · ')}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGuidebookQuery('');
+                    setSelectedCategory('전체');
+                    setSelectedVersionFilter('전체');
+                    setSelectedHardwareFilter('all');
+                    setTimeout(() => fetchIssues(false), 0);
+                  }}
+                  className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  {language === 'en' ? 'Reset all' : '필터 초기화'}
+                </button>
+              </div>
+            )}
 
             {/* Hardware Component Filter Bar */}
             <div className="bg-slate-50 dark:bg-slate-900/60 p-3 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 mb-6">
@@ -20557,6 +20651,65 @@ export default function App() {
                     </button>
                     {isStagingVisible && (
                       <div className="p-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+              {(() => {
+                const deficitPool = [
+                  '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증',
+                  '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
+                ]
+                  .map((cat) => ({ cat, count: categoryCounts[cat] ?? 0 }))
+                  .sort((a, b) => a.count - b.count);
+                const topDeficits = deficitPool.slice(0, 2);
+                const totalIssuesDisplay = categoryCounts['전체'] || fullIssuesPool.length || dbIssues.length || 0;
+                const activeBrokenCount = (fullIssuesPool.length > 0 ? fullIssuesPool : dbIssues).filter(
+                  (it: any) => Boolean(it?.hasBrokenLinks) && Array.isArray(it?.brokenLinks) && it.brokenLinks.length > 0
+                ).length;
+                const quarantinedModelsCount = resilienceStatus?.registry?.keylessDiscoverySummary?.quarantinedCount ?? 0;
+                return (
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        {language === 'en' ? 'Total DB' : '전체 DB'}
+                      </div>
+                      <div className="text-sm font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-0.5">
+                        {totalIssuesDisplay}{language === 'en' ? ' items' : '건'}
+                      </div>
+                    </div>
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        {language === 'en' ? 'Priority Deficit' : '가중 수집 우선'}
+                      </div>
+                      <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate mt-1 tabular-nums">
+                        {topDeficits.map((d) => `${d.cat}(${d.count})`).join(' · ')}
+                      </div>
+                    </div>
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        {language === 'en' ? 'Queue / GitOps' : '대기열 · 동기화'}
+                      </div>
+                      <div className="text-xs font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100 mt-1">
+                        {stagedIssues.length}/{stagingAutomation.threshold}{language === 'en' ? ' queued' : '건'} ·{' '}
+                        <span className={pendingGitOpsCommit ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}>
+                          {pendingGitOpsCommit ? (language === 'en' ? 'Pending Push' : '푸시 대기') : (language === 'en' ? 'Synced' : '동기화됨')}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        {language === 'en' ? 'Link / AI Health' : '링크 · AI 품질'}
+                      </div>
+                      <div className="text-xs font-bold font-mono tabular-nums mt-1">
+                        <span className={activeBrokenCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}>
+                          {language === 'en' ? `Broken ${activeBrokenCount}` : `깨진링크 ${activeBrokenCount}`}
+                        </span>
+                        <span className="text-slate-400 mx-1">·</span>
+                        <span className="text-slate-700 dark:text-slate-300">
+                          {language === 'en' ? `Quarantined ${quarantinedModelsCount}` : `격리 ${quarantinedModelsCount}`}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
               <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
                   <div className="text-center sm:text-left">

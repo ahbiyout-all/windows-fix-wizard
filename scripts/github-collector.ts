@@ -30,11 +30,14 @@ import {
   discoverOfficialMicrosoftReplacement,
   extractCanonicalErrorCodes,
   hasMalformedSupportMicrosoftUrl,
+  hasInvalidMicrosoftLearnPattern,
+  isBlockedLinkSourceUrl,
   isGenericMicrosoftLandingUrl,
   isInvalidOrRefusalIssue,
   isOfficialMicrosoftDomain,
   isOffTopicMicrosoftUrl,
   readLinkAutoRepairConfig,
+  recordLinkSourceFailures,
   runAutonomousLinkRepairCycle,
   verifyUrlWithStatus,
   writeLinkAutoRepairConfig,
@@ -228,6 +231,10 @@ async function runCollector() {
   const sortedByCoverage = [...activePool].sort(
     (a, b) => (categoryCounts.get(a) || 0) - (categoryCounts.get(b) || 0)
   );
+  const avgCoverage =
+    activePool.length > 0
+      ? activePool.reduce((sum, cat) => sum + (categoryCounts.get(cat) || 0), 0) / activePool.length
+      : 0;
   let targetCategory = '';
   const isPinnedCategory = Boolean((envTopic && envTopic !== 'all' && CATEGORIES.includes(envTopic)) || (collectorOpts.topicMode === 'fixed' && collectorOpts.fixedTopic && collectorOpts.fixedTopic !== 'all' && CATEGORIES.includes(collectorOpts.fixedTopic)));
   if (envTopic && envTopic !== 'all' && CATEGORIES.includes(envTopic)) {
@@ -238,9 +245,23 @@ async function runCollector() {
     const hourSlot = new Date().getUTCHours();
     targetCategory = activePool[hourSlot % activePool.length];
   } else {
-    // Pick among the 4 least-populated categories so underrepresented areas get filled cleanly
-    const candidateSubset = sortedByCoverage.slice(0, Math.min(4, sortedByCoverage.length));
-    targetCategory = candidateSubset[Math.floor(Math.random() * candidateSubset.length)];
+    // Deficit-squared weighted selection so thin categories (e.g. 파일 시스템/저장소, 성능/프리징) get strongly prioritized
+    const maxCount = Math.max(1, ...sortedByCoverage.map((c) => categoryCounts.get(c) || 0));
+    const weighted = sortedByCoverage.slice(0, Math.min(5, sortedByCoverage.length)).map((cat) => {
+      const cnt = categoryCounts.get(cat) || 0;
+      const deficit = Math.max(0.5, maxCount - cnt + 1);
+      return { cat, weight: deficit * deficit };
+    });
+    const totalWeight = weighted.reduce((acc, w) => acc + w.weight, 0);
+    let r = Math.random() * totalWeight;
+    targetCategory = weighted[0]?.cat || sortedByCoverage[0];
+    for (const w of weighted) {
+      r -= w.weight;
+      if (r <= 0) {
+        targetCategory = w.cat;
+        break;
+      }
+    }
   }
 
   console.log(`🎯 Primary Target Category: [${targetCategory}] (Existing: ${categoryCounts.get(targetCategory) || 0}, Mode: ${collectorOpts.topicMode || 'all'})`);
@@ -330,9 +351,22 @@ function generateDefaultPowerShellScript(code: string = '', category: string = '
         ...newIssues.map((i) => i.code)
       ])
     ).join(', ');
+    const catExistingCount = categoryCounts.get(categoryForAttempt) || 0;
+    const catDeficitHint =
+      catExistingCount < avgCoverage - 1
+        ? `\nPRIORITY DEFICIT FOCUS: "${categoryForAttempt}" is underrepresented (${catExistingCount} vs avg ${avgCoverage.toFixed(1)}). Prioritize concrete sub-topics such as ${
+            categoryForAttempt === '파일 시스템/저장소'
+              ? 'NTFS/ReFS, VSS shadow copy, BitLocker/TPM, NVMe/Storage Spaces, chkdsk'
+              : categoryForAttempt === '성능/프리징'
+                ? 'DPC latency, handle/memory leaks, CPU throttling, Standby Memory, WMI/Explorer hangs'
+                : categoryForAttempt === '하드웨어/드라이버'
+                  ? 'PnP drivers, Kernel-Power 41, USB4/Thunderbolt, ACPI/PCIe power states'
+                  : 'specific non-generic Windows 11/10 error codes'
+          }.`
+        : '';
     return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
 Category focus: "${categoryForAttempt}".
-Target OS focus: ${JSON.stringify(targetWindowsVersions)}.
+Target OS focus: ${JSON.stringify(targetWindowsVersions)}.${catDeficitHint}
 CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Attempt #${attemptNum}):
 - You MUST return a JSON array of EXACTLY ${requestedCount} distinct items (array length === ${requestedCount}). Do NOT return only 1 item when ${requestedCount} are requested!
 - NEVER generate ANY of these already-registered error codes: [${conciseCodesList}].
@@ -347,7 +381,7 @@ Requirements for each item:
 3. English title and English symptoms.
 4. A MANDATORY, working, non-destructive PowerShell repair or diagnostic script specifically tailored for this error (e.g. sfc /scannow, DISM, Get-AppxPackage, netsh, Get-PnpDevice, etc.). Do NOT leave script empty or null!
 5. 3-5 structured step-by-step recovery instructions in Korean (manualSteps) and English (manualSteps_en).
-6. 1-2 legitimate Microsoft URLs (support.microsoft.com, learn.microsoft.com).
+6. 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on support.microsoft.com or learn.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
 7. Applicable Windows versions (${JSON.stringify(targetWindowsVersions)}).
 8. 4-6 search keywords in Korean & English.
 
@@ -656,10 +690,13 @@ JSON Schema:
         (u) =>
           isOfficialMicrosoftDomain(u) &&
           !hasMalformedSupportMicrosoftUrl(u) &&
+          !hasInvalidMicrosoftLearnPattern(u) &&
           !isGenericMicrosoftLandingUrl(u) &&
+          !isBlockedLinkSourceUrl(u, dataDir) &&
           !isOffTopicMicrosoftUrl(u, { code, title, title_en: resolvedTitleEn, category: resolvedCategory })
       );
       const verifiedUrls: string[] = [];
+      const failedCollectorUrls: Array<{ url: string; reason: string }> = [];
       for (const candU of rawUrls.slice(0, 3)) {
         try {
           const chk = await verifyUrlWithStatus(candU, { strict2xx: true, allowSupportWafSoftPass: false });
@@ -671,13 +708,22 @@ JSON Schema:
             chk.status < 300 &&
             isOfficialMicrosoftDomain(finalU) &&
             !hasMalformedSupportMicrosoftUrl(finalU) &&
+            !hasInvalidMicrosoftLearnPattern(finalU) &&
             !isGenericMicrosoftLandingUrl(finalU) &&
+            !isBlockedLinkSourceUrl(finalU, dataDir) &&
             !isOffTopicMicrosoftUrl(finalU, { code, title, title_en: resolvedTitleEn, category: resolvedCategory }) &&
             !verifiedUrls.includes(finalU)
           ) {
             verifiedUrls.push(finalU);
+          } else {
+            failedCollectorUrls.push({ url: candU, reason: !chk.reachable ? `collector-http-${chk.status || 'fail'}` : 'collector-invalid-pattern' });
           }
-        } catch {}
+        } catch {
+          failedCollectorUrls.push({ url: candU, reason: 'collector-fetch-error' });
+        }
+      }
+      if (failedCollectorUrls.length > 0) {
+        recordLinkSourceFailures(failedCollectorUrls, dataDir, 2);
       }
       if (verifiedUrls.length === 0) {
         try {

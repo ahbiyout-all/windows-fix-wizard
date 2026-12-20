@@ -60,6 +60,10 @@ import {
   isGenericMicrosoftLandingUrl,
   isOffTopicMicrosoftUrl,
   hasMalformedSupportMicrosoftUrl,
+  hasInvalidMicrosoftLearnPattern,
+  isBlockedLinkSourceUrl,
+  readBlockedLinkSources,
+  recordLinkSourceFailures,
   sanitizeAndDeduplicateLinkProposals,
   discoverOfficialMicrosoftReplacement,
   readLinkRepairProposals as readLinkRepairProposalsEngine,
@@ -335,7 +339,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.123.23';
+  return '3.124.0';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -2512,6 +2516,30 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   const sortedCategories = [...categoryPool].sort(
     (a, b) => (categoryCounts.get(a) || 0) - (categoryCounts.get(b) || 0)
   );
+  const avgCategoryCount =
+    categoryPool.length > 0
+      ? categoryPool.reduce((sum, cat) => sum + (categoryCounts.get(cat) || 0), 0) / categoryPool.length
+      : 0;
+  const deficitSubTopics: Record<string, string> = {
+    '파일 시스템/저장소': 'NTFS/ReFS corruption, VSS shadow copy errors, BitLocker recovery/TPM lock, NVMe/Storage Spaces I/O, chkdsk/diskpart codes',
+    '성능/프리징': 'DPC latency spikes, handle/memory leaks, CPU throttling, Standby Memory exhaustion, WMI/Explorer shell freeze, SysMain/Search indexing lag',
+    '하드웨어/드라이버': 'PnP driver failure, Kernel-Power 41, Thunderbolt/USB4 dock dropouts, ACPI/PCIe power states, WHQL signature mismatch',
+    '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen, multi-monitor refresh mismatch'
+  };
+  // Build deficit-weighted pass queue so severely underrepresented categories get prioritized first
+  const buildDeficitWeightedCategories = (count: number): string[] => {
+    const queue: string[] = [];
+    const workingCounts = new Map(categoryCounts);
+    for (let i = 0; i < count; i++) {
+      const ranked = [...categoryPool].sort(
+        (a, b) => (workingCounts.get(a) || 0) - (workingCounts.get(b) || 0)
+      );
+      const picked = ranked[0] || categoryPool[0];
+      queue.push(picked);
+      workingCounts.set(picked, (workingCounts.get(picked) || 0) + 1);
+    }
+    return queue;
+  };
   const isPinnedCategory = collectorOpts.topicMode === 'fixed' && collectorOpts.fixedTopic && collectorOpts.fixedTopic !== 'all' && allCategories.includes(collectorOpts.fixedTopic);
   const primaryCategory = isPinnedCategory
     ? collectorOpts.fixedTopic
@@ -2522,7 +2550,9 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   const maxPasses = Math.max(5, Math.min(8, targetBatchSize + 3));
   const passCategories = isPinnedCategory
     ? Array.from({ length: maxPasses }, () => primaryCategory)
-    : Array.from({ length: maxPasses }, (_, idx) => sortedCategories[idx % sortedCategories.length] || primaryCategory);
+    : (collectorOpts.topicMode === 'rotate'
+      ? Array.from({ length: maxPasses }, (_, idx) => sortedCategories[idx % sortedCategories.length] || primaryCategory)
+      : buildDeficitWeightedCategories(maxPasses));
 
   const rejectedCodesThisRun: string[] = [];
   const addedSummaryItems: Array<{ id: string; code: string; title: string; category: string }> = [];
@@ -2561,10 +2591,15 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
       .map((i: any) => i.title)
       .filter(Boolean);
     const recentTitlesStr = Array.from(new Set([...catTitles, ...globalRecentTitles])).join(', ');
+    const catCount = categoryCounts.get(categoryName) || 0;
+    const deficit = Math.max(0, Math.round(avgCategoryCount - catCount));
+    const subTopicHint = deficitSubTopics[categoryName]
+      ? `\nPRIORITY DEFICIT SUB-TOPICS for "${categoryName}" (${catCount} existing vs avg ${avgCategoryCount.toFixed(1)}, deficit ~${deficit}): focus on ${deficitSubTopics[categoryName]}.`
+      : '';
 
     return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
 Category focus: "${categoryName}".
-Target OS focus: ${JSON.stringify(targetWindowsVersions)}.
+Target OS focus: ${JSON.stringify(targetWindowsVersions)}.${subTopicHint}
 CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Pass #${passNum}):
 - Return a JSON array containing EXACTLY ${requestedCount} distinct items (length === ${requestedCount}).
 - NEVER generate ANY of these already-registered error codes: [${avoidCodesStr}].
@@ -2575,7 +2610,7 @@ Requirements for each item:
 2. Clear Korean title and symptoms, plus English title_en and symptoms_en.
 3. Working non-destructive PowerShell recovery script (script).
 4. 3-5 step-by-step recovery instructions in Korean (manualSteps) and English (manualSteps_en).
-5. 1-2 legitimate Microsoft URLs (support.microsoft.com or learn.microsoft.com).
+5. 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on support.microsoft.com or learn.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
 6. Applicable Windows versions (${JSON.stringify(targetWindowsVersions)}).
 
 IMPORTANT JSON FORMATTING RULES:
@@ -2826,11 +2861,14 @@ IMPORTANT JSON FORMATTING RULES:
             u &&
             isOfficialMicrosoftDomain(u) &&
             !hasMalformedSupportMicrosoftUrl(u) &&
+            !hasInvalidMicrosoftLearnPattern(u) &&
             !isGenericMicrosoftLandingUrl(u) &&
+            !isBlockedLinkSourceUrl(u, DATA_DIR) &&
             !isOffTopicMicrosoftUrl(u, item)
         );
       const verifiedUrls: string[] = [];
       const brokenUrls: string[] = [];
+      const sourceFailures: Array<{ url: string; reason: string }> = [];
       for (const u of candidateUrls.slice(0, 3)) {
         try {
           const chk = await verifyUrlWithStatus(u, { strict2xx: true, allowSupportWafSoftPass: false });
@@ -2842,7 +2880,9 @@ IMPORTANT JSON FORMATTING RULES:
             chk.status < 300 &&
             isOfficialMicrosoftDomain(finalU) &&
             !hasMalformedSupportMicrosoftUrl(finalU) &&
+            !hasInvalidMicrosoftLearnPattern(finalU) &&
             !isGenericMicrosoftLandingUrl(finalU) &&
+            !isBlockedLinkSourceUrl(finalU, DATA_DIR) &&
             !isOffTopicMicrosoftUrl(finalU, item)
           ) {
             if (!verifiedUrls.includes(finalU)) {
@@ -2850,10 +2890,15 @@ IMPORTANT JSON FORMATTING RULES:
             }
           } else {
             brokenUrls.push(u);
+            sourceFailures.push({ url: u, reason: !chk.reachable ? `sync-http-${chk.status || 'fail'}` : 'sync-invalid-pattern' });
           }
         } catch {
           brokenUrls.push(u);
+          sourceFailures.push({ url: u, reason: 'sync-fetch-error' });
         }
+      }
+      if (sourceFailures.length > 0) {
+        recordLinkSourceFailures(sourceFailures, DATA_DIR, 2);
       }
       if (verifiedUrls.length === 0) {
         try {
@@ -12042,6 +12087,7 @@ jobs:
       const freeAiCount = proposals.filter((p: any) => p.aiTier === 'keyless' || p.aiTier === 'free-key').length;
       const geminiFallbackCount = proposals.filter((p: any) => p.aiTier === 'gemini-search').length;
 
+      const blockedSources = readBlockedLinkSources(DATA_DIR).filter((entry) => entry.blocked);
       res.json({
         success: true,
         summary: {
@@ -12053,9 +12099,11 @@ jobs:
           approvedProposalsCount,
           autoAppliedCount,
           freeAiCount,
-          geminiFallbackCount
+          geminiFallbackCount,
+          blockedSourcesCount: blockedSources.length
         },
         autoRepairConfig,
+        blockedSources,
         brokenIssues,
         proposals
       });

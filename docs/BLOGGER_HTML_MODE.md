@@ -1,4 +1,4 @@
-# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.123.23)
+# 💻 구글 블로거 [HTML 편집 모드] 전용 포스팅 문서 (v3.124.0)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[HTML 편집 모드 (`<>`)]** 에디터에 그대로 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있는 반응형 인라인 HTML 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -9,7 +9,7 @@
 
 ```html
 <!-- ========================================================================== -->
-<!-- 🛠️ Windows Fix Wizard v3.123.23 Official Google Blogger Template -->
+<!-- 🛠️ Windows Fix Wizard v3.124.0 Official Google Blogger Template -->
 <!-- 순서: 1.제목 - 2.본문 - 3.업데이트 - 4.앱 그림 - 5.다운로드 - 6.버전정보 - 7.시스템 요구 사항 - 8.제작자 및 공식 채널 안내 - 9.전체 업데이트 - 10.추천 태그 -->
 <!-- ========================================================================== -->
 
@@ -18,7 +18,7 @@
   <!-- [1. 제목 (Title Header Card)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.123.23
+      🚀 OFFICIAL SYSTEM RELEASE v3.124.0
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -67,10 +67,11 @@
   <!-- [3. 업데이트 (Latest Updates)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.123.23 주요 업데이트 사항
+      🚀 최신 v3.124.0 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>🧭 부족 카테고리 가중 우선 수집 · 반복 깨진 링크 출처 차단 · AI 풀 재정렬 &amp; 관리자/모바일 UX 개선 (v3.124.0)</b>: <code>파일 시스템/저장소</code>·<code>성능/프리징</code> 등 부족 카테고리와 하위 주제를 부족도 제곱 가중치로 우선 수집하고 <code>ko-kr</code>/<code>en-us</code> 로케일 규칙 및 <code>protectedBroadPrefixes</code> 안전 가드를 적용한 <code>data/blocked_link_sources.json</code>(8건 차단)을 도입했습니다. <code>pruneAndRebalanceRegistryModels()</code>로 격리 무키 모델 4종·고아 벤치마크 2건을 정리해 검증 모델 순으로 재정렬하고, 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(<code>X</code>)·단일 행 가로 스냅 스크롤 필터·<code>필터 초기화</code> 버튼을 추가했습니다.</li>
         <li><b>⏱️ 대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 &amp; 체크포인트 예약 이어받기 (v3.123.23)</b>: 장시간 대량 수집 중 모든 AI 한도·쿨다운이 소진되면 <code>handleQuotaExhaustionAutoStopAndSchedule</code>이 기존 <code>stagedIssues</code>와 <code>pendingGitOpsCommit</code>을 무경고(<code>auto-stop</code>) 방식으로 안전 저장·GitOps 동기화한 뒤 중지합니다. 서버 <code>GET /api/ai/recovery-window</code>가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 최단 복구 시각을 산출해 <code>localStorage</code>(<code>winfix_batch_resume_checkpoint</code>)에 체크포인트를 보존하고, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어·관리자 로그 기록을 제공합니다.</li>
         <li><b>🧭 24h 관리자 기록 점검 · AI 레지스트리 경합/서킷 오표기 해소 &amp; 30분 워치독 안정화 (v3.123.22)</b>: <code>discoverLiveModels()</code>가 Pollinations <code>aliases</code>(<code>gpt-oss-20b</code>, <code>ovh-reasoning</code> 등)를 추출해 깨진 <code>openai-fast</code> 대신 정상 모델을 우선 배치하고, 익명 <code>401</code> LLM7 시드 제거·<code>securityRejectedCount</code> 분리(<code>보안차단</code> 오탐 해소)·<code>-free</code> 고속 모델 허용·<code>summarise</code>/<code>toolcall</code>/<code>lyria</code> 제외·커스텀 게이트웨이 모델별 서킷 격리 및 <code>quarantinedCount</code> 실시간 재산정을 적용했습니다. 또한 부팅 스케줄러 시차 분리(<code>65s</code>/<code>120s</code>) 및 <code>runAiSyncInternal</code> 이중 키리스 호출 제거·<code>280개</code> 고유 코드 프롬프트 확장·빈 패스 2회 조기 중단·<code>Duplicate Filter Hold</code> 분리를 반영했습니다.</li>
         <li><b>🔌 OpenCode Zen (<code>opencode.ai/zen/v1</code>) 14번째 AI 프로바이더 연동 &amp; <code>$0</code> 무료 모델 6시간 실시간 자동 동기화 (v3.123.21)</b>: <code>discoverLiveModels()</code>에 OpenCode Zen 무키 카탈로그 동기화를 추가해 <code>deepseek-v4.1-flash-free</code>·<code>mimo-v2.6-flash-free</code>·<code>big-pickle</code>·<code>nemotron-3.5-lightning-free</code>·<code>flint-v1.1-free</code>·<code>hy4-flash-free</code>·<code>iceman-free</code>를 자동 수집하고, 관리자 AI 탐색기/키 패널에서 <code>opencode.ai/auth</code> 무료 계정 키 등록·<code>Ping</code>·한국어 JSON 검증·주력 승격을 지원합니다. 공용 IP 익명 호출 제한(<code>429 FreeUsageLimitError</code>)으로부터 무키 풀을 보호하며 <code>reasoning_content</code> 추출·<code>400/404</code> 6h 서킷 격리를 적용했고, <code>flint-v1.1</code>·<code>nemotron-3.5-lightning</code>은 기존 <code>Kilo Free Gateway</code> 키리스 풀로 즉시 사용할 수 있습니다.</li>
@@ -110,7 +111,7 @@
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.123.23)
+          https://windows-fix-wizard.ai.studio/ (v3.124.0)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -208,11 +209,11 @@
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.123.23</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.124.0</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 17일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 20일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -282,6 +283,7 @@
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.124.0 (2026-12-20)</b>: 부족 카테고리 가중 우선 수집(<code>파일 시스템/저장소</code>·<code>성능/프리징</code>), 반복 깨진 링크 출처 차단 레지스트리(<code>data/blocked_link_sources.json</code>, 8건 차단) 및 정상 문서 접두사 보호, 격리 무키 AI 모델 4종 정리·재정렬(<code>pruneAndRebalanceRegistryModels</code>), 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(<code>X</code>)·단일 행 가로 스냅 스크롤 필터·<code>필터 초기화</code> 개선</li>
         <li><b>v3.123.23 (2026-12-17)</b>: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — <code>stagedIssues</code>·<code>pendingGitOpsCommit</code> 무경고(<code>auto-stop</code>) 안전 저장/GitOps 동기화 후 자동 중지, <code>GET /api/ai/recovery-window</code> 최단 한도 리셋·쿨다운 해제 시각 계산 및 <code>localStorage</code> 체크포인트(<code>winfix_batch_resume_checkpoint</code>) 영속화, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어 및 관리자 로그 기록 구현</li>
         <li><b>v3.123.22 (2026-12-17)</b>: 24h 관리자 기록 점검 — Pollinations <code>aliases</code>(<code>gpt-oss-20b</code> 등) 우선 정렬·익명 <code>401</code> LLM7 시드 제거 및 <code>securityRejectedCount</code> 분리(<code>보안차단</code> 오탐 해소)·<code>-free</code> 고속 모델 허용 및 <code>summarise</code>/<code>toolcall</code>/<code>lyria</code> 제외·<code>quarantinedCount</code> 실시간 재계산 및 <code>skipCircuitMerge</code> 수동 초기화·커스텀 게이트웨이 모델별 서킷 격리·부팅 스케줄러 시차 분리(<code>65s</code>/<code>120s</code>) 및 워치독 332초 행/중복 생성 방지(<code>280개</code> 고유 코드 프롬프트·이중 키리스 호출 제거·<code>Duplicate Filter Hold</code> 분리) 완료</li>
         <li><b>v3.123.21 (2026-12-16)</b>: OpenCode Zen (<code>opencode.ai/zen/v1</code>) 14번째 AI 프로바이더 연동 · <code>$0</code> 무료 모델 실시간 카탈로그 6시간 자동 동기화(<code>deepseek-v4.1-flash-free</code>, <code>mimo-v2.6-flash-free</code>, <code>big-pickle</code>, <code>nemotron-3.5-lightning-free</code>, <code>flint-v1.1-free</code>, <code>hy4-flash-free</code>, <code>iceman-free</code>) · <code>OPENCODE_API_KEY</code> 관리자 키 패널/마스킹/Ping/한국어 JSON 검증·수동 승격, <code>reasoning_content</code> 응답 추출·퇴역 모델 <code>400/404</code> 6시간 서킷 격리 및 공용 IP <code>429 FreeUsageLimitError</code> 안내 반영</li>

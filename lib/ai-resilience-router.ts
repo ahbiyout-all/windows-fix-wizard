@@ -258,7 +258,7 @@ export const DEFAULT_GEMINI_MODELS: DiscoveredGeminiModel[] = [
 ];
 
 export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
-  version: '3.123.23',
+  version: '3.124.0',
   updatedAt: new Date().toISOString(),
   lastDiscoveryAt: null,
   routingPolicy: 'quota-split',
@@ -293,19 +293,18 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
     'qwen/qwen-2.5-72b-instruct:free'
   ],
   pollinationsModels: [
-    'gpt-oss-20b',
-    'ovh-reasoning',
     'gpt-oss',
     'mistral'
   ],
   ovhModels: [
-    'Meta-Llama-3_3-70B-Instruct',
-    'Mistral-Small-3.2-24B-Instruct-2506',
+    'qwen3.6-35b-a3b',
+    'Qwen3.5-9B',
     'Qwen3.8-27B',
-    'gemma-4-26b-a4b'
+    'Mistral-Small-3.2-24B-Instruct-2506',
+    'gemma-4-26b-a4b',
+    'Meta-Llama-3_3-70B-Instruct'
   ],
   duckaiModels: [
-    'gpt-4o-mini',
     'meta-llama/Llama-3.3-70B-Instruct-Turbo',
     'mistralai/Mistral-Small-24B-Instruct-2501',
     'claude-3-haiku-20240307',
@@ -366,14 +365,15 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
       'iceman-free'
     ],
     ovh: [
-      'Meta-Llama-3_3-70B-Instruct',
-      'Mistral-Small-3.2-24B-Instruct-2506',
+      'qwen3.6-35b-a3b',
+      'Qwen3.5-9B',
       'Qwen3.8-27B',
-      'gemma-4-26b-a4b'
+      'Mistral-Small-3.2-24B-Instruct-2506',
+      'gemma-4-26b-a4b',
+      'Meta-Llama-3_3-70B-Instruct'
     ],
-    pollinations: ['gpt-oss-20b', 'ovh-reasoning', 'gpt-oss', 'mistral'],
+    pollinations: ['gpt-oss', 'mistral'],
     duckai: [
-      'gpt-4o-mini',
       'meta-llama/Llama-3.3-70B-Instruct-Turbo',
       'mistralai/Mistral-Small-24B-Instruct-2501',
       'claude-3-haiku-20240307',
@@ -1032,7 +1032,7 @@ export function loadAiModelRegistry(): AiModelRegistry {
       const merged: AiModelRegistry = {
         ...DEFAULT_AI_MODEL_REGISTRY,
         ...parsed,
-        version: '3.123.23',
+        version: '3.124.0',
         routingPolicy: policy,
         keylessFallbackEnabled: typeof parsed?.keylessFallbackEnabled === 'boolean'
           ? parsed.keylessFallbackEnabled
@@ -1230,7 +1230,7 @@ export function saveAiModelRegistry(
     if (registry.keylessDiscoverySummary) {
       registry.keylessDiscoverySummary.quarantinedCount = Object.keys(registry.circuitBreakers || {}).length;
     }
-    registry.version = '3.123.23';
+    registry.version = '3.124.0';
     registry.updatedAt = new Date().toISOString();
     const serialized = JSON.stringify(registry, null, 2) + '\n';
     const tmpPath = `${REGISTRY_PATH}.tmp.${process.pid}.${Date.now()}`;
@@ -1609,7 +1609,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         const resp = await fetch(spec.modelsUrl, {
           redirect: 'manual',
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
         });
         if (resp.status >= 300 && resp.status < 400) {
           securityRejectedCount++;
@@ -1648,7 +1648,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
           const resp = await fetch(feed.url, {
             redirect: 'manual',
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -2132,7 +2132,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -2156,7 +2156,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -2184,15 +2184,18 @@ export async function discoverLiveModels(options?: {
           }
           const uniqueNames = Array.from(new Set(collectedNames.filter((n) => n.length > 0 && n.length <= 64)));
           if (uniqueNames.length > 0) {
-            const preferredKeywords = ['gpt-oss-20b', 'ovh-reasoning', 'gpt-oss', 'mistral', 'llama', 'qwen', 'deepseek'];
-            const healthyNames = uniqueNames.filter((m) => !isCircuitOpen(registry, `pollinations:${m}`));
-            const openCircuitNames = uniqueNames.filter((m) => isCircuitOpen(registry, `pollinations:${m}`));
+            const preferredKeywords = ['gpt-oss', 'mistral', 'llama', 'qwen', 'deepseek'];
+            const healthyNames = uniqueNames.filter(
+              (m) =>
+                !isCircuitOpen(registry, `pollinations:${m}`) &&
+                registry.modelBenchmarks?.[`pollinations:${m}`]?.status !== 'quarantined'
+            );
             const rankedHealthy = rankModelsByPreferredKeywords(healthyNames, preferredKeywords, 8, true);
-            const rankedBroken = rankModelsByPreferredKeywords(openCircuitNames, preferredKeywords, 4, true);
-            const combined = [...rankedHealthy, ...rankedBroken].slice(0, 8);
-            registry.pollinationsModels = combined;
-            registry.providerModels.pollinations = combined;
-            pollinationsDiscoveredCount = uniqueNames.length;
+            if (rankedHealthy.length > 0) {
+              registry.pollinationsModels = rankedHealthy;
+              registry.providerModels.pollinations = rankedHealthy;
+            }
+            pollinationsDiscoveredCount = rankedHealthy.length;
           }
         }
       } catch (err: any) {
@@ -2203,7 +2206,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -2263,7 +2266,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -2287,7 +2290,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -2311,7 +2314,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -2373,7 +2376,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0'
           }
         });
         if (cohereResp.ok) {
@@ -2422,7 +2425,7 @@ export async function discoverLiveModels(options?: {
       const mResp = await fetch(candidateModelsUrl, {
         redirect: 'manual',
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.123.23' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.124.0' }
       });
       if (mResp.status >= 300 && mResp.status < 400) continue;
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
@@ -3158,7 +3161,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.23'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.124.0'
             },
             body: JSON.stringify({
               model,
@@ -3233,7 +3236,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.23'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.124.0'
             },
             body: JSON.stringify({
               model,
@@ -3487,7 +3490,7 @@ async function callSingleCustomKeylessEndpoint(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.123.23'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.124.0'
       },
       body: JSON.stringify({
         model,
@@ -3729,7 +3732,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.123.23'
+        'User-Agent': 'WindowsFixWizard-Probe/3.124.0'
       },
       body: JSON.stringify({
         model,
@@ -3931,11 +3934,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.23' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.124.0' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.123.23' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.124.0' },
           extraBody: { private: true }
         }
       };
@@ -4867,6 +4870,11 @@ export async function benchmarkAndRotateModels(options?: {
   };
   registry.rotationHistory = [entry, ...(registry.rotationHistory || [])].slice(0, 25);
 
+  const pruneSummary = pruneAndRebalanceRegistryModels(registry);
+  if (registry.keylessDiscoverySummary) {
+    registry.keylessDiscoverySummary.quarantinedCount = pruneSummary.quarantinedRemaining;
+  }
+
   // Merge latest on-disk telemetry so concurrent recordRegistryUsage increments during async probes are never lost
   mergeTelemetryFromDisk(registry);
 
@@ -5029,3 +5037,131 @@ export function recordRegistryUsage(provider: ProviderId | 'custom' | string, mo
     }
   } catch (_) {}
 }
+
+export function pruneAndRebalanceRegistryModels(registry: AiModelRegistry): {
+  prunedModels: string[];
+  prunedOrphanBenchmarks: string[];
+  quarantinedRemaining: number;
+} {
+  const prunedModels: string[] = [];
+  const prunedOrphanBenchmarks: string[] = [];
+  const benchmarks = registry.modelBenchmarks || {};
+  const activeCustomIds = new Set(
+    (registry.customKeylessEndpoints || [])
+      .filter((ep) => ep && typeof ep.id === 'string')
+      .map((ep) => ep.id)
+  );
+
+  // 1. Remove orphaned benchmarks belonging to deleted custom endpoints
+  for (const [bKey] of Object.entries(benchmarks)) {
+    if (bKey.startsWith('custom:')) {
+      const parts = bKey.split(':');
+      const epId = parts[1];
+      if (epId && !activeCustomIds.has(epId)) {
+        delete benchmarks[bKey];
+        prunedOrphanBenchmarks.push(bKey);
+      }
+    }
+  }
+
+  // 2. Score helper so verified working models lead every provider list
+  const getHealthRank = (provider: string, modelId: string): number => {
+    const rec = benchmarks[`${provider}:${modelId}`];
+    if (!rec) return 20; // unbenchmarked neutral
+    if (rec.status === 'verified') return 300 + Number(rec.koreanJsonScore || 0) + Math.min(20, Number(rec.successes || 0));
+    if (rec.status === 'warning') return 50 + Number(rec.koreanJsonScore || 0) - Math.min(30, Number(rec.consecutiveFailures || 0) * 5);
+    return -1000; // quarantined
+  };
+
+  const pruneAndSortProvider = (provider: Exclude<ProviderId, 'gemini'>, list: string[] | undefined): string[] => {
+    const source = Array.isArray(list) ? list : [];
+    const unique = Array.from(new Set(source.map((m) => String(m || '').trim()).filter(Boolean)));
+    const healthy = unique.filter((m) => {
+      const rec = benchmarks[`${provider}:${m}`];
+      if (rec?.status === 'quarantined') {
+        prunedModels.push(`${provider}:${m}`);
+        return false;
+      }
+      return true;
+    });
+    const base = healthy.length > 0 ? healthy : unique;
+    return [...base].sort((a, b) => getHealthRank(provider, b) - getHealthRank(provider, a));
+  };
+
+  if (registry.providerModels) {
+    for (const pid of ALL_EXTERNAL_PROVIDER_IDS) {
+      if (Array.isArray(registry.providerModels[pid])) {
+        registry.providerModels[pid] = pruneAndSortProvider(pid, registry.providerModels[pid]);
+      }
+    }
+  }
+  registry.pollinationsModels = pruneAndSortProvider('pollinations', registry.pollinationsModels);
+  registry.ovhModels = pruneAndSortProvider('ovh', registry.ovhModels);
+  registry.duckaiModels = pruneAndSortProvider('duckai', registry.duckaiModels);
+  registry.openrouterFreeModels = pruneAndSortProvider('openrouter', registry.openrouterFreeModels);
+  registry.deepinfraModels = pruneAndSortProvider('deepinfra', registry.deepinfraModels);
+  registry.opencodeModels = pruneAndSortProvider('opencode', registry.opencodeModels);
+
+  // Sync mirrored providerModels lists
+  if (registry.providerModels) {
+    if (registry.pollinationsModels.length > 0) registry.providerModels.pollinations = [...registry.pollinationsModels];
+    if (registry.ovhModels.length > 0) registry.providerModels.ovh = [...registry.ovhModels];
+    if (registry.duckaiModels.length > 0) registry.providerModels.duckai = [...registry.duckaiModels];
+  }
+
+  // 3. Prune quarantined models & reorder custom endpoint model lists by benchmark health
+  for (const ep of registry.customKeylessEndpoints || []) {
+    if (!ep || !Array.isArray(ep.discoveredModels) || ep.discoveredModels.length === 0) continue;
+    const epKey = `custom:${ep.id}`;
+    const filtered = ep.discoveredModels.filter((m) => {
+      const rec = benchmarks[`${epKey}:${m}`];
+      if (rec?.status === 'quarantined') {
+        prunedModels.push(`${epKey}:${m}`);
+        return false;
+      }
+      return true;
+    });
+    const sorted = (filtered.length > 0 ? filtered : ep.discoveredModels)
+      .slice()
+      .sort((a, b) => getHealthRank(epKey, b) - getHealthRank(epKey, a));
+    ep.discoveredModels = sorted;
+    if (sorted[0] && ep.defaultModel !== sorted[0]) {
+      const topRec = benchmarks[`${epKey}:${sorted[0]}`];
+      if (topRec?.status === 'verified') {
+        ep.defaultModel = sorted[0];
+      }
+    }
+  }
+
+  // 4. Recompute accurate quarantined count from active benchmarks + open circuits
+  const now = Date.now();
+  const activeCircuitCount = Object.values(registry.circuitBreakers || {}).filter((cb) => {
+    const expMs = cb?.expiresAt ? Date.parse(cb.expiresAt) : 0;
+    return Number.isFinite(expMs) && expMs > now;
+  }).length;
+  const quarantinedBenchCount = Object.values(benchmarks).filter((b) => b?.status === 'quarantined').length;
+  const quarantinedRemaining = Math.max(activeCircuitCount, quarantinedBenchCount);
+
+  if (registry.keylessDiscoverySummary) {
+    registry.keylessDiscoverySummary.quarantinedCount = quarantinedRemaining;
+    const curTop = registry.keylessDiscoverySummary.topKeylessKey;
+    if (curTop && (benchmarks[curTop]?.status === 'quarantined' || prunedOrphanBenchmarks.includes(curTop))) {
+      registry.keylessDiscoverySummary.topKeylessKey = null;
+    }
+    if (!registry.keylessDiscoverySummary.topKeylessKey) {
+      const bestVerified = Object.entries(benchmarks)
+        .filter(([, rec]) => rec && rec.isKeyless && rec.status === 'verified')
+        .sort((a, b) => (b[1].koreanJsonScore || 0) - (a[1].koreanJsonScore || 0))[0];
+      if (bestVerified) {
+        registry.keylessDiscoverySummary.topKeylessKey = bestVerified[0];
+      }
+    }
+  }
+
+  return {
+    prunedModels,
+    prunedOrphanBenchmarks,
+    quarantinedRemaining
+  };
+}
+

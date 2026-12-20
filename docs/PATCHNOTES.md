@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.123.23)
+# Patch Note - System Update (v3.124.0)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.123.23`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.124.0`.)
+
+---
+
+## [v3.124.0] - 2026-12-20 (KST)
+
+### 🚀 부족 카테고리 가중 수집 · 반복 깨진 링크 출처 차단 · AI 풀 재정렬 & 관리자/모바일 UX 개선 (`v3.124.0`)
+- **부족 카테고리 가중 수집 & 반복 깨진 링크 출처 차단 (`server.ts`, `scripts/github-collector.ts`, `lib/link-repair-engine.ts`, `data/blocked_link_sources.json`)**: `파일 시스템/저장소`·`성능/프리징` 등 부족 카테고리와 하위 주제를 부족도 제곱 가중치로 우선 수집하고, `ko-kr`/`en-us` 로케일 URL 규칙 및 `protectedBroadPrefixes` 안전 가드 기반 `data/blocked_link_sources.json`(8건 차단)을 도입했습니다. `GET /api/admin/links/proposals`에 `blockedSourcesCount` 및 `blockedSources`를 추가했습니다.
+- **격리 무키 AI 모델 정리·재정렬 & 관리자/모바일 UI 고도화 (`lib/ai-resilience-router.ts`, `data/ai-model-registry.json`, `src/App.tsx`, `docs/*`)**: `pruneAndRebalanceRegistryModels()`로 격리 모델 4종과 고아 벤치마크 2건을 정리하고 실사용 검증 모델 순으로 재정렬했습니다. 관리자 4-메트릭 요약 스트립과 모바일 검색 지우기(`X`)·단일 행 가로 스냅 스크롤 필터·`필터 초기화` 버튼을 추가하고 전 코드·문서를 `v3.124.0`으로 동기화했습니다.
 
 ---
 

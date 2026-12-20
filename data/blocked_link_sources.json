@@ -1,0 +1,114 @@
+[
+  {
+    "pattern": "learn.microsoft.com/windows/activation",
+    "failCount": 2,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows/activation/",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "support.microsoft.com/windows/activate-windows",
+    "failCount": 2,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://support.microsoft.com/en-us/windows/activate-windows",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "support.microsoft.com (no-locale)/windows/store-app-install-issues",
+    "failCount": 1,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://support.microsoft.com/windows/store-app-install-issues",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/windows/release-health",
+    "failCount": 1,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows/release-health/",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "support.microsoft.com (no-locale)/windows/program-compatibility-troubleshooter",
+    "failCount": 1,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://support.microsoft.com/windows/program-compatibility-troubleshooter",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "support.microsoft.com (no-locale)/windows/use-the-program-compatibility-troubleshooter",
+    "failCount": 1,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com (no-locale)/windows/release-health",
+    "failCount": 1,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/windows/release-health/windows-release-health",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/windows/develop",
+    "failCount": 1,
+    "blocked": true,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/windows/uwp",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/windows-server/administration",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/appx-deployment-errors",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/appx-deployment-errors",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements",
+    "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors",
+    "reason": "seed-audit-broken-link"
+  }
+]

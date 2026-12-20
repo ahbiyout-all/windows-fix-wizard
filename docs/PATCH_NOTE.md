@@ -1,6 +1,35 @@
-# Patch Note - System Update (v3.123.23)
+# Patch Note - System Update (v3.124.0)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.124.0] - 2026-12-20 (KST)
+
+### 🚀 Major New Features & Integrations
+- **부족 카테고리 가중 우선 수집 체계 적용 (`server.ts`, `scripts/github-collector.ts`, `src/App.tsx`)**:
+  - 서버 자동 동기화(`buildDeficitWeightedCategories`), GitHub 자율 수집기(`scripts/github-collector.ts`), 클라이언트 대량 데이터 수집(`handleTriggerAiSearch`) 전반에 **부족도 제곱(deficit-squared) 가중 선택**을 적용해 `파일 시스템/저장소`(16건)·`성능/프리징`(20건) 등 상대적으로 얇은 카테고리와 세부 하위 주제(`deficitSubTopics`)를 우선 보강하도록 개선했습니다.
+  - 모든 수집 프롬프트에 로케일 포함 공식 Microsoft URL 작성 규칙(`ko-kr` / `en-us`)을 명시해 깨진 링크 유입을 사전 억제합니다.
+- **반복 깨진 링크 출처 차단 레지스트리 신설 (`lib/link-repair-engine.ts`, `server.ts`, `scripts/github-collector.ts`, `data/blocked_link_sources.json`)**:
+  - `BlockedLinkSourceEntry`, `readBlockedLinkSources`, `writeBlockedLinkSources`, `recordLinkSourceFailures`, `isBlockedLinkSourceUrl`을 추가하고 `data/blocked_link_sources.json`에 반복 실패 출처 패턴(현재 8건 차단)을 기록·필터링합니다.
+  - `GET /api/admin/links/proposals` 응답에 `summary.blockedSourcesCount` 및 `blockedSources` 목록을 추가해 관리자 화면에서 차단 현황을 투명하게 확인할 수 있습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **광범위 정상 문서 접두사 오차단 방지 & 잘못된 Learn/Support 경로 패턴 차단 강화 (`lib/link-repair-engine.ts`)**:
+  - `protectedBroadPrefixes` 안전 가드를 적용해 `learn.microsoft.com/troubleshoot/windows-client`, `windows-server`, `windows/win32`, `windows-hardware/drivers`, `windows/apps` 등 정상 대형 문서 경로가 일괄 차단되지 않도록 보호하고 정확한 불량 하위 슬러그만 격리합니다.
+  - `hasMalformedSupportMicrosoftUrl()` 로케일 누락 `/windows/...` 차단 규칙, `hasInvalidMicrosoftLearnPattern()`(오타/조작 슬러그 차단), `isGenericMicrosoftLandingUrl()`(`/windows/activation`, `/windows/develop` 추가)을 강화해 허위·만료 공식 링크 생성을 차단했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **격리 무키 AI 모델 자동 정리 및 실사용 검증 모델 재정렬 (`lib/ai-resilience-router.ts`, `data/ai-model-registry.json`)**:
+  - `pruneAndRebalanceRegistryModels()`를 신설해 격리(`quarantined`)된 무키 모델 4종(`pollinations:ovh-reasoning`, `pollinations:gpt-oss-20b`, `pollinations:openai-fast`, `duckai:gpt-4o-mini`)과 고아 벤치마크 기록 2건을 활성 풀에서 정리하고, 벤치마크 건강도(`verified` > 미검증 > `warning`) 기준으로 `ovhModels`·`pollinationsModels`·`duckaiModels` 및 `providerModels`를 자동 재정렬했습니다.
+  - `discoverLiveModels()` Pollinations 탐색 경로에서 격리·오픈 서킷 모델을 활성 목록 뒤에 재삽입하던 회귀 동작을 제거하고, `benchmarkAndRotateModels()` 종료 시 자동 정리·재균형화를 실행하도록 연결했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **관리자 대량 수집·동기화 4대 상태 요약 바 간소화 (`src/App.tsx`)**:
+  - 관리자 `Bulk Collection & Staging Queue Pipeline` 내부에 **총 DB 건수 · 우선 보강 부족 카테고리(상위 2개) · 대기열/GitOps 상태 · 링크/AI 건전성(`깨진링크 · 격리 모델`)** 4-메트릭 요약 스트립을 도입해 운영 현황을 한눈에 파악하도록 개선했습니다.
+- **모바일 검색·카테고리/OS 필터 탐색 동선 개선 (`src/App.tsx`)**:
+  - 가이드북 검색 입력창에 `type="search"`, `enterKeyHint="search"`, 인라인 지우기(`X`) 버튼을 추가하고, 모바일에서 카테고리·OS 필터를 단일 행 가로 스냅 스크롤(`snap-x`) 레일로 정비했으며, 활성 필터 요약 줄과 원탭 **`필터 초기화`** 버튼을 추가했습니다.
+- **전 코드·문서 `v3.124.0` 동기화**: 클라이언트·서버·AI 라우터·링크 검증 엔진·시스템 진단 유틸·`package.json`·`data/ai-model-registry.json` 및 `README.md`·`/docs/` 문서를 `v3.124.0`(`2026-12-20 KST`)으로 일괄 동기화했습니다.
 
 ---
 

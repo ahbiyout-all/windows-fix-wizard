@@ -1,4 +1,4 @@
-# Windows Fix Wizard - System Architecture Overview (v3.123.23)
+# Windows Fix Wizard - System Architecture Overview (v3.124.0)
 
 This document describes the architecture, Zero Cloud DB persistence, admin-only authentication boundaries with zero-login public diagnostics, 3-way GitOps synchronization (`https://windows-fix-wizard.ai.studio` ↔ GitHub Repository ↔ GitHub Pages), 14-provider + hybrid keyless auto-discovery AI resilience routing (including OpenCode Zen `$0`), Pre-Flight PowerShell safety/rollback compilation, 6-hour autonomous Microsoft link repair, and security hardening implemented in Windows Fix Wizard.
 

@@ -217,10 +217,189 @@ export function hasMalformedSupportMicrosoftUrl(rawUrl: string): boolean {
       return true;
     }
 
+    // 5. Support article missing locale AND missing GUID/help ID (common AI hallucination pattern)
+    const hasLocalePrefix = /^\/[a-z]{2}-[a-z]{2}\//.test(lowerPath);
+    if (!hasLocalePrefix && /^\/windows\//.test(lowerPath)) {
+      return true;
+    }
+
     return false;
   } catch {
     return true;
   }
+}
+
+export function hasInvalidMicrosoftLearnPattern(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    const host = u.hostname.toLowerCase();
+    if (host !== 'learn.microsoft.com' && !host.endsWith('.learn.microsoft.com')) {
+      return false;
+    }
+    const lowerPath = u.pathname.replace(/\/+$/, '').toLowerCase();
+    const hasLocalePrefix = /^\/[a-z]{2}-[a-z]{2}\//.test(lowerPath);
+    // AI-hallucinated Learn URLs frequently drop the required /en-us/ or /ko-kr/ locale segment
+    if (!hasLocalePrefix && /^\/(?:windows|troubleshoot|windows-server|windows-hardware|defender)\//.test(lowerPath)) {
+      return true;
+    }
+    // Known repeated typo/fabricated slug patterns observed in autonomous collections
+    if (/servicing-aktivate|\/windows\/develop\/app-installer\/troubleshoot/.test(lowerPath)) {
+      return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+export interface BlockedLinkSourceEntry {
+  pattern: string;
+  failCount: number;
+  blocked: boolean;
+  lastFailedAt: string;
+  sampleUrl: string;
+  reason: string;
+}
+
+export function getBlockedLinkSourcesPath(dataDir: string = resolveDefaultDataDir()): string {
+  return path.join(dataDir, 'blocked_link_sources.json');
+}
+
+export function getUrlSourcePatternKey(rawUrl: string): string | null {
+  try {
+    const u = new URL(rawUrl.trim());
+    const host = u.hostname.toLowerCase();
+    const rawSegs = u.pathname.toLowerCase().split('/').filter(Boolean);
+    // Keep missing-locale Learn/Support paths distinctly identifiable
+    const hasLocale = rawSegs.length > 0 && /^[a-z]{2}-[a-z]{2}$/.test(rawSegs[0]);
+    const segs = hasLocale ? rawSegs.slice(1) : rawSegs;
+    const prefix = segs.slice(0, 2).join('/');
+    if (!host) return null;
+    if (!hasLocale && (host === 'learn.microsoft.com' || host === 'support.microsoft.com')) {
+      return `${host} (no-locale)/${prefix || ''}`.replace(/\/$/, '');
+    }
+    return `${host}/${prefix || ''}`.replace(/\/$/, '');
+  } catch {
+    return null;
+  }
+}
+
+export function readBlockedLinkSources(dataDir: string = resolveDefaultDataDir()): BlockedLinkSourceEntry[] {
+  const filePath = getBlockedLinkSourcesPath(dataDir);
+  try {
+    if (!fs.existsSync(filePath)) return [];
+    const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(
+      (item): item is BlockedLinkSourceEntry =>
+        Boolean(item && typeof item === 'object' && typeof item.pattern === 'string' && typeof item.failCount === 'number')
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function writeBlockedLinkSources(
+  entries: BlockedLinkSourceEntry[],
+  dataDir: string = resolveDefaultDataDir()
+): void {
+  const filePath = getBlockedLinkSourcesPath(dataDir);
+  try {
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+    const sorted = [...entries]
+      .sort((a, b) => Number(b.blocked) - Number(a.blocked) || b.failCount - a.failCount)
+      .slice(0, 120);
+    fs.writeFileSync(filePath, JSON.stringify(sorted, null, 2), 'utf8');
+  } catch {
+    // Non-fatal persistence guard
+  }
+}
+
+export function recordLinkSourceFailures(
+  failures: Array<{ url: string; reason?: string }>,
+  dataDir: string = resolveDefaultDataDir(),
+  blockThreshold: number = 2
+): BlockedLinkSourceEntry[] {
+  const current = readBlockedLinkSources(dataDir);
+  const byPattern = new Map<string, BlockedLinkSourceEntry>();
+  for (const entry of current) {
+    byPattern.set(entry.pattern, { ...entry });
+  }
+  const nowIso = getKSTISOStringEngine();
+  // Safe official prefixes that hold thousands of valid pages must never be globally blocked by prefix alone
+  const protectedBroadPrefixes = new Set([
+    'learn.microsoft.com/troubleshoot/windows-client',
+    'learn.microsoft.com/troubleshoot/windows-server',
+    'learn.microsoft.com/windows/win32',
+    'learn.microsoft.com/windows-hardware/drivers',
+    'learn.microsoft.com/windows/apps',
+    'support.microsoft.com/topic',
+    'support.microsoft.com/windows/experience',
+    'support.microsoft.com/windows/deployment',
+    'support.microsoft.com/windows/hardware',
+    'support.microsoft.com/windows/security'
+  ]);
+
+  let dirty = false;
+  for (const f of failures) {
+    if (!f?.url) continue;
+    const pattern = getUrlSourcePatternKey(f.url);
+    if (!pattern) continue;
+    const isMalformedExact =
+      hasMalformedSupportMicrosoftUrl(f.url) ||
+      hasInvalidMicrosoftLearnPattern(f.url) ||
+      isGenericMicrosoftLandingUrl(f.url);
+    // For broad official docs prefixes, only store exact URL path if malformed; otherwise skip global prefix block
+    const effectivePattern = protectedBroadPrefixes.has(pattern)
+      ? (() => {
+          try {
+            const u = new URL(f.url);
+            return `${u.hostname.toLowerCase()}${u.pathname.toLowerCase().replace(/\/+$/, '')}`;
+          } catch {
+            return pattern;
+          }
+        })()
+      : pattern;
+
+    const existing = byPattern.get(effectivePattern);
+    const nextFailCount = (existing?.failCount || 0) + 1;
+    const shouldBlock = isMalformedExact || nextFailCount >= blockThreshold;
+    byPattern.set(effectivePattern, {
+      pattern: effectivePattern,
+      failCount: Math.min(999, nextFailCount),
+      blocked: Boolean(existing?.blocked || shouldBlock),
+      lastFailedAt: nowIso,
+      sampleUrl: f.url.slice(0, 240),
+      reason: f.reason || (isMalformedExact ? 'malformed-or-generic-pattern' : 'repeated-link-failure')
+    });
+    dirty = true;
+  }
+
+  const nextList = Array.from(byPattern.values());
+  if (dirty) {
+    writeBlockedLinkSources(nextList, dataDir);
+  }
+  return nextList;
+}
+
+export function isBlockedLinkSourceUrl(rawUrl: string, dataDir: string = resolveDefaultDataDir()): boolean {
+  if (!rawUrl || typeof rawUrl !== 'string') return true;
+  if (hasMalformedSupportMicrosoftUrl(rawUrl) || hasInvalidMicrosoftLearnPattern(rawUrl) || isGenericMicrosoftLandingUrl(rawUrl)) {
+    return true;
+  }
+  const blockedList = readBlockedLinkSources(dataDir).filter((e) => e.blocked);
+  if (blockedList.length === 0) return false;
+  const pattern = getUrlSourcePatternKey(rawUrl);
+  let exactPath = '';
+  try {
+    const u = new URL(rawUrl.trim());
+    exactPath = `${u.hostname.toLowerCase()}${u.pathname.toLowerCase().replace(/\/+$/, '')}`;
+  } catch {
+    return true;
+  }
+  return blockedList.some((entry) => entry.pattern === exactPath || (pattern !== null && entry.pattern === pattern));
 }
 
 export async function fetchWithValidatedRedirects(
@@ -676,6 +855,8 @@ export function isGenericMicrosoftLandingUrl(rawUrl: string): boolean {
       '/windows/resources',
       '/windows/deployment',
       '/windows/release-health',
+      '/windows/activation',
+      '/windows/develop',
       '/windows/experience',
       '/windows-update',
       '/docs',
@@ -902,7 +1083,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.123.23',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.124.0',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)
@@ -1236,6 +1417,8 @@ export async function runAutonomousLinkRepairCycle(options: {
   let changedIssues = false;
   let scannedIssuesCount = options.skipScan ? Math.max(0, Number(options.scannedCountHint || 0)) : 0;
 
+  const failedSourceRecords: Array<{ url: string; reason: string }> = [];
+
   // Phase A: Rotating scan of stale / previously-flagged issues (unless skipped)
   if (!options.skipScan) {
     const scanTargets = workingIssues
@@ -1263,10 +1446,12 @@ export async function runAutonomousLinkRepairCycle(options: {
           for (const url of urls) {
             if (
               hasMalformedSupportMicrosoftUrl(url) ||
+              hasInvalidMicrosoftLearnPattern(url) ||
               isGenericMicrosoftLandingUrl(url) ||
               isOffTopicMicrosoftUrl(url, item)
             ) {
               brokenLinks.push(url);
+              failedSourceRecords.push({ url, reason: 'invalid-or-generic-source-pattern' });
               continue;
             }
             const check = await verifyUrlWithStatus(url);
@@ -1274,10 +1459,15 @@ export async function runAutonomousLinkRepairCycle(options: {
             if (
               !check.reachable ||
               hasMalformedSupportMicrosoftUrl(targetCheckUrl) ||
+              hasInvalidMicrosoftLearnPattern(targetCheckUrl) ||
               isGenericMicrosoftLandingUrl(targetCheckUrl) ||
               isOffTopicMicrosoftUrl(targetCheckUrl, item)
             ) {
               brokenLinks.push(url);
+              failedSourceRecords.push({
+                url,
+                reason: !check.reachable ? `http-${check.status || 'unreachable'}` : 'redirect-invalid-pattern'
+              });
             }
           }
           const idx = issueIndexById.get(String(item.id));
@@ -1479,6 +1669,10 @@ export async function runAutonomousLinkRepairCycle(options: {
       };
       changedIssues = true;
     }
+  }
+
+  if (failedSourceRecords.length > 0) {
+    recordLinkSourceFailures(failedSourceRecords, dataDir, 2);
   }
 
   const mergedProposals = sanitizeAndDeduplicateLinkProposals([...newlyCreated, ...existingProposals]);
