@@ -3116,7 +3116,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:21:36.848Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0xc004f213-mvww0sue",
@@ -3512,7 +3512,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:21:36.848Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0xc004c003-mvyrrrow",
@@ -3608,7 +3608,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzdns80",
@@ -3658,7 +3658,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:21:36.848Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x800f081f-mvzdns80",
@@ -3757,7 +3757,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:21:36.848Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x800f0922-mvzyhifp",
@@ -3857,7 +3857,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x80073cf9-mw0qmi1q",
@@ -3906,7 +3906,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x00000124--whea-uncorrectable-error--mw1af634",
@@ -3955,7 +3955,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x00000050--page-fault-in-nonpaged-area--mw1af634",
@@ -4153,7 +4153,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0xc004f074-mw26cauc",
@@ -4201,7 +4201,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-critical-process-died--0x000000ef--mw2qj4dl",
@@ -4299,7 +4299,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw33jiv7",
@@ -4348,7 +4348,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-code-43--graphics-device-error--mw33jiv7",
@@ -4448,7 +4448,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x800f081f-mw3m9k8k",
@@ -4596,7 +4596,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x80070490-mw4iyvuy",
@@ -4646,7 +4646,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x80246007-mw4iyvuz",
@@ -4697,7 +4697,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x00000139-mw4uenly",
@@ -4745,7 +4745,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x0000007b-mw4uenly",
@@ -4794,7 +4794,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x8007001f-mw5160ms",
@@ -5037,7 +5037,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x8007000b-mw5xbeoj",
@@ -5425,7 +5425,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x803fa067-mw7txn5j",
@@ -5579,7 +5579,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-code-10--audio-controller--mw8s8p1d",
@@ -5630,7 +5630,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x803f8001-mw9eppew",
@@ -5825,7 +5825,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:21:36.848Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x800704cf-mwc27fme",
@@ -5876,7 +5876,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x80072ee7-mwc27fme",
@@ -7856,7 +7856,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0xc004f06c-mx2ixtqm-1",
@@ -8002,7 +8002,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x000000c2--bad-pool-caller--mx5ixx3k-1",
@@ -8098,7 +8098,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x8024001e-mx5iy68u-3",
@@ -9633,7 +9633,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "id": "gh-0x80070006-mxc5bp14-1",
@@ -10468,7 +10468,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -10919,7 +10919,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "updatedAt": "2026-12-13T09:18:12.026Z",
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-21T04:23:46.690+09:00"
   },
   {
     "category": "성능/프리징",
@@ -14635,5 +14635,53 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1797748839276-0",
     "lastLinkCheckAt": "2026-12-20T15:40:45.680+09:00"
+  },
+  {
+    "id": "gh-0x80073712-mxw8i138-1",
+    "category": "업데이트",
+    "code": "0x80073712",
+    "title": "Windows 업데이트 구성 요소 저장소 손상 0x80073712 — 업데이트 설치 중 파일/구성 요소 오류",
+    "title_en": "Windows Update component store corruption with 0x80073712 — file/component error during update installation",
+    "symptoms": "Windows 10/11에서 업데이트 설치 또는 복구 중 0x80073712가 표시되며, 업데이트 구성 요소 저장소나 서비스 스택에서 필요한 파일을 찾지 못해 설치가 실패합니다. 시스템 파일 손상, 이전 업데이트 실패, 디스크 오류 또는 부적절한 종료 후 발생할 수 있고, 업데이트 확인/설치 단계에서 반복적으로 중단됩니다.",
+    "symptoms_en": "On Windows 10/11, update installation or repair fails with 0x80073712 because the Windows Update component store or servicing stack cannot find required files. It can follow system file corruption, a previous failed update, disk errors, or an improper shutdown, and update check/installation repeatedly stops.",
+    "script": "$ErrorActionPreference='Stop'\nWrite-Host 'Running DISM component store health check...'\nDISM /Online /Cleanup-Image /CheckHealth\nWrite-Host 'Running DISM component store scan...'\nDISM /Online /Cleanup-Image /ScanHealth\nWrite-Host 'Repairing Windows Update components...'\nDISM /Online /Cleanup-Image /RestoreHealth\nWrite-Host 'Checking system files...'\nsfc /scannow\nWrite-Host 'Update component repair checks completed.'",
+    "manualSteps": [
+      "관리자 명령 프롬프트 또는 PowerShell에서 DISM /Online /Cleanup-Image /CheckHealth와 /ScanHealth를 실행해 구성 요소 저장소 손상 여부를 확인합니다.",
+      "DISM /Online /Cleanup-Image /RestoreHealth로 구성 요소 저장소를 복구하고, 완료 후 sfc /scannow를 실행해 시스템 파일을 검사합니다.",
+      "복구 작업이 끝나면 재부팅한 뒤 설정 > Windows 업데이트에서 업데이트 확인을 다시 실행하고, 실패한 업데이트를 다시 설치합니다.",
+      "계속 실패하면 디스크 건강 상태와 최근 업데이트/드라이버 이력을 확인하고, 필요 시 시스템 복원 또는 안전한 복구 절차를 검토합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated command prompt or PowerShell, run DISM /Online /Cleanup-Image /CheckHealth and /ScanHealth to check component store corruption.",
+      "Run DISM /Online /Cleanup-Image /RestoreHealth to repair the component store, then run sfc /scannow to check system files.",
+      "After repair, reboot, check for updates in Settings > Windows Update, and reinstall the failed update.",
+      "If it still fails, check disk health and recent update/driver history, and consider system restore or a safe recovery procedure if needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T19:22:23.208Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Windows 업데이트 0x80073712",
+      "구성 요소 저장소 손상",
+      "DISM RestoreHealth",
+      "sfc scannow 업데이트 오류",
+      "Windows 업데이트 파일 손상"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-20T19:22:23.208Z",
+    "updatedAt": "2026-12-20T19:22:23.208Z",
+    "verifiedAt": "2026-12-20T19:22:23.208Z",
+    "verificationStatus": "verified"
   }
 ];

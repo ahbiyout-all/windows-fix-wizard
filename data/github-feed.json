@@ -1,16 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-20T06:40:49.198Z",
+  "lastCollectedAt": "2026-12-20T19:22:23.208Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "성능/프리징",
+  "targetCategory": "업데이트",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 324,
+  "totalIssuesCount": 325,
   "newIssues": [
     {
-      "id": "ai-cron-1797748839276-0",
-      "code": "0x000000C4 (SPECTRE_MISCONDITION)",
-      "title": "Windows 10/11에서 CPU 마이크로코드/스펙터 완화 설정으로 인한 DPC 지연 폭증과 시스템 프리징 진단",
-      "category": "성능/프리징"
+      "id": "gh-0x80073712-mxw8i138-1",
+      "code": "0x80073712",
+      "title": "Windows 업데이트 구성 요소 저장소 손상 0x80073712 — 업데이트 설치 중 파일/구성 요소 오류",
+      "category": "업데이트"
     }
-  ],
-  "source": "watchdog-topup"
+  ]
 }
