@@ -1,28 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-19T12:19:54.351Z",
+  "lastCollectedAt": "2026-12-20T05:10:42.449Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "보안/백신",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 322,
+  "targetCategory": "업데이트",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 323,
   "newIssues": [
     {
-      "id": "gh-0x887a0027-mxudxaiq-1",
-      "code": "0x887A0027",
-      "title": "DXGI_ERROR_DEVICE_REMOVED 계열 그래픽 장치 제거 오류: Windows 11/11에서 GPU 드라이버 응답 중단 후 앱 종료 및 화면 깜빡임",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "gh-0x8024401c-mxudzcku-2",
-      "code": "0x8024401C",
-      "title": "Windows 업데이트 다운로드 중 0x8024401C(WU_E_PT_HTTP_STATUS_REQUEST_TIMEOUT) 오류 — 업데이트 서버 응답 지연으로 다운로드 중단",
-      "category": "업데이트"
-    },
-    {
-      "id": "ai-cron-1797505627172-6",
-      "code": "0x800704CD",
-      "title": "네트워크 드라이브 매핑 실패 및 인증 오류 (0x800704CD)",
-      "category": "네트워크"
+      "id": "gh-0x80070721-mxve2bwt-1",
+      "code": "0x80070721",
+      "title": "파일 시스템/저장소 잠금 및 사용 중 오류: 다른 프로세스가 파일을 사용 중이므로 작업을 완료할 수 없음",
+      "category": "파일 시스템/저장소"
     }
-  ],
-  "updatedAt": "2026-12-19T12:30:49.854Z"
+  ]
 }

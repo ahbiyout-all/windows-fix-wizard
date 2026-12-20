@@ -2969,7 +2969,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80073cf6-mvwc4jht",
@@ -3067,7 +3067,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-error-809-mvwn3lmr",
@@ -3164,7 +3164,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0xc004c008-mvww0sue",
@@ -3214,7 +3214,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x00000139-mvxc9125",
@@ -3263,7 +3263,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x000000e6-mvxc9125",
@@ -3312,7 +3312,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x800704cf-mvxtobzs",
@@ -3363,7 +3363,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80072ee7-mvxtobzs",
@@ -3414,7 +3414,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-code-43-mvycy9iz",
@@ -3463,7 +3463,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x0000003b-mvycy9iz",
@@ -3560,7 +3560,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T09:18:12.026Z"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x803fa067-mvyrrrow",
@@ -4499,7 +4499,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-13T17:56:04.682+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80073d05-mw461p9y",
@@ -5133,7 +5133,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:57:03.782+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80244010-mw6du651",
@@ -5230,7 +5230,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:57:13.082+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80072efe-mw6x1z5b",
@@ -5328,7 +5328,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:57:12.581+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80073d05-mw7cfs5c",
@@ -5728,7 +5728,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:58:21.583+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-video-tdr-failure--0x00000116--mw9zxtkw",
@@ -5926,7 +5926,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:58:34.281+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80070103-mwc5zvb2",
@@ -5974,7 +5974,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:58:35.482+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-dwm-exe-crash-mwc5zvb2",
@@ -6021,7 +6021,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-13T17:58:35.481+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x80070643-mwcskvaj",
@@ -11634,7 +11634,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00",
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00",
     "updatedAt": "2026-12-19T07:08:04.520+09:00"
   },
   {
@@ -11983,7 +11983,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00",
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00",
     "updatedAt": "2026-12-20T08:55:34.236+09:00"
   },
   {
@@ -12297,7 +12297,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "정품인증",
@@ -12340,7 +12340,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/activation/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12419,7 +12419,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12842,7 +12842,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13154,7 +13154,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13195,7 +13195,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/windows/release-health/windows-release-health"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13236,7 +13236,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13401,7 +13401,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "네트워크",
@@ -14069,7 +14069,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "id": "gh-0x8889001a-mxtz0jwn-1",
@@ -14450,7 +14450,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T08:55:34.236+09:00"
+    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -14570,6 +14570,54 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T17:48:29.659+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x80070721-mxve2bwt-1",
+    "category": "파일 시스템/저장소",
+    "code": "0x80070721",
+    "title": "파일 시스템/저장소 잠금 및 사용 중 오류: 다른 프로세스가 파일을 사용 중이므로 작업을 완료할 수 없음",
+    "title_en": "File System/Storage Lock Error: The process cannot access the file because it is being used by another process",
+    "symptoms": "파일 삭제, 이름 변경, 이동 또는 복사 중 '다른 프로세스가 파일을 사용 중이므로 프로세스에서 파일에 액세스할 수 없습니다' 오류가 발생합니다. 탐색기, 인덱싱, 백업, 백신 검사 또는 열린 응용 프로그램이 파일 핸들을 잡고 있을 때 자주 나타나며, 작업 관리자에서 관련 프로세스를 종료해도 즉시 해제되지 않을 수 있습니다.",
+    "symptoms_en": "Deleting, renaming, moving, or copying a file fails with 'The process cannot access the file because it is being used by another process'. It often occurs when Explorer, search indexing, backup, antivirus scanning, or an open application holds a file handle, and the lock may not release immediately after ending a related process.",
+    "script": "Get-Process | Where-Object { $_.Name -match 'explorer|SearchIndexer|MsMpEng|svchost' } | Select-Object Id, ProcessName, Path\nGet-SmbOpenFile | Select-Object ClientComputerName, Path, SessionId\nopenfiles /query\nGet-ChildItem -LiteralPath 'C:\\Users' -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 20 FullName",
+    "manualSteps": [
+      "파일을 사용 중인 응용 프로그램을 모두 닫고, 탐색기에서 해당 폴더를 연 창을 닫습니다.",
+      "관리자 권한 PowerShell에서 Get-SmbOpenFile과 openfiles /query로 네트워크 또는 로컬 파일 핸들을 확인합니다.",
+      "필요하면 SearchIndexer 및 백신 검사 관련 서비스를 잠시 중지해 잠금을 해제한 뒤 작업을 재시도합니다.",
+      "작업이 성공하면 서비스를 원래 상태로 되돌리고, 반복되면 파일 시스템 오류나 저장 장치 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "Close all applications using the file and close any Explorer window showing the folder.",
+      "In an elevated PowerShell, check file handles with Get-SmbOpenFile and openfiles /query.",
+      "If needed, temporarily pause SearchIndexer and antivirus scan-related services to release the lock, then retry the operation.",
+      "Restore the services once the operation succeeds; if it recurs, check for file system errors or storage device issues."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/openfiles"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T05:10:42.449Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "파일 사용 중 오류",
+      "다른 프로세스가 파일을 사용 중",
+      "파일 잠금 해제",
+      "Get-SmbOpenFile",
+      "file in use lock Windows"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-20T05:10:42.449Z",
+    "updatedAt": "2026-12-20T05:10:42.449Z",
+    "verifiedAt": "2026-12-20T05:10:42.449Z",
     "verificationStatus": "verified"
   }
 ];
