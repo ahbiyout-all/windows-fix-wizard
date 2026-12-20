@@ -1,15 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-20T05:10:42.449Z",
+  "lastCollectedAt": "2026-12-20T06:40:49.198Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "업데이트",
+  "targetCategory": "성능/프리징",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 323,
+  "totalIssuesCount": 324,
   "newIssues": [
     {
-      "id": "gh-0x80070721-mxve2bwt-1",
-      "code": "0x80070721",
-      "title": "파일 시스템/저장소 잠금 및 사용 중 오류: 다른 프로세스가 파일을 사용 중이므로 작업을 완료할 수 없음",
-      "category": "파일 시스템/저장소"
+      "id": "ai-cron-1797748839276-0",
+      "code": "0x000000C4 (SPECTRE_MISCONDITION)",
+      "title": "Windows 10/11에서 CPU 마이크로코드/스펙터 완화 설정으로 인한 DPC 지연 폭증과 시스템 프리징 진단",
+      "category": "성능/프리징"
     }
-  ]
+  ],
+  "source": "watchdog-topup"
 }

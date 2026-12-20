@@ -14619,5 +14619,40 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-20T05:10:42.449Z",
     "verifiedAt": "2026-12-20T05:10:42.449Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x000000C4 (SPECTRE_MISCONDITION)",
+    "title": "Windows 10/11에서 CPU 마이크로코드/스펙터 완화 설정으로 인한 DPC 지연 폭증과 시스템 프리징 진단",
+    "title_en": "Diagnosing DPC Latency Spikes and System Freezing Caused by CPU Microcode/Spectre Mitigation on Windows 10/11",
+    "symptoms": "특정 CPU 부하 상황에서 DPC/ISR 지연이 수백 마이크로초에서 수 밀리초까지 튀어 마우스 커서가 끊기고, 창 전환·파일 탐색·영상 재생이 순간적으로 멈추는 현상. 작업 관리자 성능 탭의 '높은 지연 시간'과 리소스 모니터의 디스크/응답 시간 급증이 동반되며, 이벤트 뷰어에 드라이버 관련 경고가 남을 수 있음. 메모리 누수나 디스크 100% 없이도 발생해 기존 오류 코드와 구분됨.",
+    "script": "$ErrorActionPreference = 'Stop'\nWrite-Host 'DPC/ISR 지연 및 CPU 완화 설정 점검 스크립트 (읽기 위주)'\nWrite-Host '--- 1. 시스템 정보 ---'\nGet-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber, LastBootUpTime\nWrite-Host '--- 2. CPU 정보 ---'\nGet-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed\nWrite-Host '--- 3. 현재 드라이버 지연 시간 측정 (약 10초) ---'\ntry {\n  $p = Get-Process -Id $PID -ErrorAction SilentlyContinue\n  $samples = 12\n  $results = for ($i=0; $i -lt $samples; $i++) {\n    $dpc = (Get-Counter -Counter '\\Processor(_Total)\\% DPC Time', '\\Processor(_Total)\\% Interrupt Time' -SampleInterval 1 -MaxSamples 1).CounterSamples | Select-Object -ExpandProperty CookedValue\n    [PSCustomObject]@{ Sample = $i+1; DpcPercent = [math]::Round($dpc[0],2); InterruptPercent = [math]::Round($dpc[1],2) }\n    Start-Sleep -Milliseconds 800\n  }\n  $results | Format-Table -AutoSize\n  $maxDpc = ($results.DpcPercent | Measure-Object -Maximum).Maximum\n  Write-Host ('최대 DPC 사용률: ' + $maxDpc + '%')\n  if ($maxDpc -gt 25) { Write-Host '경고: DPC 사용률이 높습니다. 드라이버/전원 관리 설정을 점검하세요.' }\n  else { Write-Host '현재 측정 구간에서는 DPC 사용률이 비교적 정상 범위입니다.' }\n} catch { Write-Host ('지연 측정 실패: ' + $_.Exception.Message) }\nWrite-Host '--- 4. 전원 계획 및 프로세서 성능 상태 ---'\npowercfg /getactivescheme\npowercfg /q SCHEME_CURRENT SUB_PROCESSOR\nWrite-Host '--- 5. 메모리 압박/스탠바이 확인 ---'\nGet-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory\nGet-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name, Id, @{n='WorkingSetMB';e={[math]::Round($_.WorkingSet64/1MB,1)}}\nWrite-Host '--- 6. 시스템 파일 무결성 확인 (관리자 권한 권장) ---'\nif (Get-Command sfc -ErrorAction SilentlyContinue) { sfc /verifyonly } else { Write-Host 'sfc를 찾을 수 없습니다.' }\nWrite-Host '주의: 이 스크립트는 설정을 변경하지 않습니다. 변경 전 복원 지점을 만드세요.'",
+    "manualSteps": [
+      "작업 관리자 > 성능 탭에서 '높은 지연 시간' 또는 리소스 모니터의 응답 시간 급증을 확인하고, 문제 발생 시각과 함께 이벤트 뷰어(시스템/드라이버 로그)를 기록합니다.",
+      "전원 및 성능 설정을 확인합니다. 전원 계획을 '균형 조정' 또는 '고성능'으로 두고, 프로세서 성능 상태 조정/최소 프로세서 상태 값을 과도하게 낮춘 설정이 없는지 확인합니다.",
+      "장치 관리자에서 문제가 의심되는 드라이버(특히 네트워크, 스토리지, USB, 그래픽)의 제조사 최신 드라이버로 업데이트하고, 최근 설치한 드라이버/업데이트는 롤백합니다.",
+      "BIOS/UEFI와 CPU 마이크로코드 업데이트를 제조사 공식 사이트에서 확인하고, 필요 시 벤더 지침에 따라 마이크로코드/완화 설정을 조정합니다. 임의 레지스트리 변경으로 완화를 끄지 마세요.",
+      "변경 전 시스템 복원 지점을 만들고, sfc /scannow 및 DISM /Online /Cleanup-Image /RestoreHealth를 실행한 뒤 재부팅하여 지연 시간이 개선되는지 재측정합니다."
+    ],
+    "manualSteps_en": [
+      "In Task Manager > Performance, check for 'high latency' or use Resource Monitor to observe response-time spikes; record the time and check Event Viewer (System and driver logs) around the occurrence.",
+      "Check power and performance settings: set the power plan to Balanced or High performance, and verify that processor performance state/minimum processor state settings are not set excessively low.",
+      "In Device Manager, update suspected drivers (network, storage, USB, graphics) to the manufacturer's latest version, and roll back recently installed drivers/updates if the freezing began afterward.",
+      "Check BIOS/UEFI and CPU microcode updates from the motherboard/CPU vendor's official site; if needed, adjust microcode/mitigation settings per vendor guidance. Do not disable mitigations via arbitrary registry edits.",
+      "Create a system restore point before changes, then run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth, reboot, and re-measure latency to confirm improvement."
+    ],
+    "sourceUrls": [],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-20T15:40:39.258+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1797748839276-0",
+    "lastLinkCheckAt": "2026-12-20T15:40:45.680+09:00"
   }
 ];
