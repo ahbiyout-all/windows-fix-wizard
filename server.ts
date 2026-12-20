@@ -64,6 +64,7 @@ import {
   isBlockedLinkSourceUrl,
   readBlockedLinkSources,
   recordLinkSourceFailures,
+  updateBlockedLinkSource,
   sanitizeAndDeduplicateLinkProposals,
   discoverOfficialMicrosoftReplacement,
   readLinkRepairProposals as readLinkRepairProposalsEngine,
@@ -339,7 +340,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.124.0';
+  return '3.124.2';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -12060,12 +12061,50 @@ jobs:
       const autoRepairConfig = readLinkAutoRepairConfig(DATA_DIR);
       const issuesWithLinks = issues.filter((i: any) => Array.isArray(i?.sourceUrls) && i.sourceUrls.length > 0);
       const checkedIssues = issuesWithLinks.filter((i: any) => Boolean(i.lastLinkCheckAt));
+      const remainingUncheckedCount = issuesWithLinks.filter((i: any) => !i.lastLinkCheckAt).length;
+      const nowMs = Date.now();
+      const cooldownEntries = Object.entries(autoRepairConfig.failedUrlCooldowns || {})
+        .filter(([, untilIso]) => {
+          const ts = Date.parse(String(untilIso || ''));
+          return Number.isFinite(ts) && ts > nowMs;
+        })
+        .map(([url, until]) => ({ url, until: String(until) }))
+        .sort((a, b) => Date.parse(a.until) - Date.parse(b.until));
+      const cooldownUrlMap = new Map(cooldownEntries.map((c) => [c.url, c.until]));
+
+      const allTrackedSources = readBlockedLinkSources(DATA_DIR)
+        .slice()
+        .sort((a, b) => {
+          if (Boolean(a.blocked) !== Boolean(b.blocked)) return a.blocked ? -1 : 1;
+          return (b.failCount || 0) - (a.failCount || 0);
+        });
+      const blockedSourcesOnly = allTrackedSources.filter((entry) => entry.blocked);
+
       const brokenIssues = issuesWithLinks
         .map((i: any) => {
           const srcSet = new Set(Array.isArray(i.sourceUrls) ? i.sourceUrls : []);
           const activeBroken = Array.isArray(i.brokenLinks)
             ? i.brokenLinks.filter((u: string) => srcSet.has(u))
             : [];
+          const brokenDetails = activeBroken.map((u: string) => {
+            let reasonCode: 'malformed' | 'generic' | 'off-topic' | 'blocked-source' | 'cooldown' | 'unreachable' = 'unreachable';
+            if (hasMalformedSupportMicrosoftUrl(u) || hasInvalidMicrosoftLearnPattern(u)) {
+              reasonCode = 'malformed';
+            } else if (isGenericMicrosoftLandingUrl(u)) {
+              reasonCode = 'generic';
+            } else if (isOffTopicMicrosoftUrl(u, i)) {
+              reasonCode = 'off-topic';
+            } else if (isBlockedLinkSourceUrl(u, DATA_DIR)) {
+              reasonCode = 'blocked-source';
+            } else if (cooldownUrlMap.has(u)) {
+              reasonCode = 'cooldown';
+            }
+            return {
+              url: u,
+              reasonCode,
+              cooldownUntil: cooldownUrlMap.get(u) || null
+            };
+          });
           return {
             id: i.id,
             code: i.code,
@@ -12073,6 +12112,7 @@ jobs:
             category: i.category,
             sourceUrls: i.sourceUrls,
             brokenLinks: activeBroken,
+            brokenDetails,
             hasActiveBroken: Boolean(i.hasBrokenLinks) && activeBroken.length > 0,
             lastLinkCheckAt: i.lastLinkCheckAt || null
           };
@@ -12083,27 +12123,32 @@ jobs:
       const brokenUrlsCount = brokenIssues.reduce((acc: number, item: any) => acc + (item.brokenLinks?.length || 0), 0);
       const pendingProposalsCount = proposals.filter((p: any) => p.status === 'pending').length;
       const approvedProposalsCount = proposals.filter((p: any) => p.status === 'approved').length;
+      const rejectedProposalsCount = proposals.filter((p: any) => p.status === 'rejected').length;
       const autoAppliedCount = proposals.filter((p: any) => Boolean(p.autoApplied) && p.status === 'approved').length;
       const freeAiCount = proposals.filter((p: any) => p.aiTier === 'keyless' || p.aiTier === 'free-key').length;
       const geminiFallbackCount = proposals.filter((p: any) => p.aiTier === 'gemini-search').length;
 
-      const blockedSources = readBlockedLinkSources(DATA_DIR).filter((entry) => entry.blocked);
       res.json({
         success: true,
         summary: {
           totalIssuesWithLinks: issuesWithLinks.length,
           checkedIssuesCount: checkedIssues.length,
+          remainingUncheckedCount,
           brokenIssuesCount: brokenIssues.length,
           brokenUrlsCount,
           pendingProposalsCount,
           approvedProposalsCount,
+          rejectedProposalsCount,
           autoAppliedCount,
           freeAiCount,
           geminiFallbackCount,
-          blockedSourcesCount: blockedSources.length
+          blockedSourcesCount: blockedSourcesOnly.length,
+          trackedSourcesCount: allTrackedSources.length,
+          activeCooldownsCount: cooldownEntries.length
         },
         autoRepairConfig,
-        blockedSources,
+        blockedSources: allTrackedSources,
+        cooldownEntries,
         brokenIssues,
         proposals
       });
@@ -12175,6 +12220,7 @@ jobs:
       let checkedIssuesCount = 0;
       let brokenIssuesFound = 0;
       let brokenUrlsFound = 0;
+      const failedSourceRecords: Array<{ url: string; reason: string }> = [];
 
       // Polite concurrency of 2 + 250ms pacing to prevent Akamai edge 429 throttling
       for (let i = 0; i < targets.length; i += 2) {
@@ -12187,11 +12233,14 @@ jobs:
           for (const url of urls) {
             if (
               hasMalformedSupportMicrosoftUrl(url) ||
+              hasInvalidMicrosoftLearnPattern(url) ||
               isGenericMicrosoftLandingUrl(url) ||
-              isOffTopicMicrosoftUrl(url, item)
+              isOffTopicMicrosoftUrl(url, item) ||
+              isBlockedLinkSourceUrl(url, DATA_DIR)
             ) {
               brokenLinks.push(url);
               brokenUrlsFound++;
+              failedSourceRecords.push({ url, reason: 'manual-scan-invalid-or-blocked' });
               continue;
             }
             const check = await verifyUrlWithStatus(url);
@@ -12199,11 +12248,16 @@ jobs:
             if (
               !check.reachable ||
               hasMalformedSupportMicrosoftUrl(resolvedUrl) ||
+              hasInvalidMicrosoftLearnPattern(resolvedUrl) ||
               isGenericMicrosoftLandingUrl(resolvedUrl) ||
               isOffTopicMicrosoftUrl(resolvedUrl, item)
             ) {
               brokenLinks.push(url);
               brokenUrlsFound++;
+              failedSourceRecords.push({
+                url,
+                reason: !check.reachable ? `manual-scan-http-${check.status || 'unreachable'}` : 'manual-scan-redirect-invalid'
+              });
             }
           }
           const idx = issueIndexById.get(String(item.id));
@@ -12222,6 +12276,10 @@ jobs:
         }
       }
 
+      if (failedSourceRecords.length > 0) {
+        recordLinkSourceFailures(failedSourceRecords, DATA_DIR, 2);
+      }
+
       const remainingUncheckedCount = issues.filter(
         (issue: any) =>
           !isInvalidOrRefusalIssue(issue) &&
@@ -12234,7 +12292,7 @@ jobs:
       addLocalLog("logs_admin", {
         action: 'link_scan',
         target: 'issues_source_urls',
-        details: `수동 링크 스캔 완료: 문서 ${checkedIssuesCount}건 점검, 깨진 문서 ${brokenIssuesFound}건 (URL ${brokenUrlsFound}건)`,
+        details: `수동 링크 스캔 완료: 문서 ${checkedIssuesCount}건 점검, 깨진 문서 ${brokenIssuesFound}건 (URL ${brokenUrlsFound}건, 미점검 ${remainingUncheckedCount}건)`,
         severity: brokenIssuesFound > 0 ? 'warning' : 'info',
         timestamp: nowIso,
         admin: 'ADMIN'
@@ -12436,6 +12494,132 @@ jobs:
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message || "Failed to apply link repair" });
+    }
+  });
+
+  app.post("/api/admin/links/blocked-sources", requireAdmin, (req, res) => {
+    try {
+      const pattern = typeof req.body?.pattern === 'string' ? req.body.pattern.trim() : '';
+      const actionRaw = typeof req.body?.action === 'string' ? req.body.action.trim() : 'unblock';
+      if (!pattern) {
+        return res.status(400).json({ success: false, error: "대상 출처 패턴이 비어 있습니다." });
+      }
+      if (actionRaw !== 'unblock' && actionRaw !== 'block' && actionRaw !== 'delete') {
+        return res.status(400).json({ success: false, error: "유효하지 않은 작업 유형입니다." });
+      }
+      const next = updateBlockedLinkSource(pattern, actionRaw, DATA_DIR)
+        .slice()
+        .sort((a, b) => {
+          if (Boolean(a.blocked) !== Boolean(b.blocked)) return a.blocked ? -1 : 1;
+          return (b.failCount || 0) - (a.failCount || 0);
+        });
+      addLocalLog("logs_admin", {
+        action: 'link_blocked_source_update',
+        target: pattern,
+        details: `깨진 링크 출처 패턴 ${actionRaw === 'unblock' ? '차단 해제' : actionRaw === 'block' ? '차단 등록' : '기록 삭제'}: ${pattern}`,
+        severity: 'info',
+        timestamp: getKSTISOString(),
+        admin: 'ADMIN'
+      });
+      res.json({
+        success: true,
+        blockedSources: next,
+        blockedSourcesCount: next.filter((e) => e.blocked).length
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message || "Failed to update blocked link source" });
+    }
+  });
+
+  app.post("/api/admin/links/clear-cooldowns", requireAdmin, (req, res) => {
+    try {
+      const targetUrl = typeof req.body?.url === 'string' ? req.body.url.trim() : '';
+      const cfg = readLinkAutoRepairConfig(DATA_DIR);
+      const current = { ...(cfg.failedUrlCooldowns || {}) };
+      let clearedCount = 0;
+      if (targetUrl) {
+        if (current[targetUrl]) {
+          delete current[targetUrl];
+          clearedCount = 1;
+        }
+      } else {
+        clearedCount = Object.keys(current).length;
+        for (const k of Object.keys(current)) delete current[k];
+      }
+      const nextCfg = writeLinkAutoRepairConfig({ ...cfg, failedUrlCooldowns: current }, DATA_DIR);
+      addLocalLog("logs_admin", {
+        action: 'link_cooldown_clear',
+        target: targetUrl || 'all_failed_url_cooldowns',
+        details: `링크 교정 24시간 재시도 대기 해제: ${clearedCount}건`,
+        severity: 'info',
+        timestamp: getKSTISOString(),
+        admin: 'ADMIN'
+      });
+      res.json({ success: true, clearedCount, autoRepairConfig: nextCfg });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message || "Failed to clear link cooldowns" });
+    }
+  });
+
+  app.post("/api/admin/links/verify-url", requireAdmin, async (req, res) => {
+    try {
+      const rawUrl = typeof req.body?.url === 'string' ? req.body.url.trim() : '';
+      if (!rawUrl || !isSafeExternalHttpUrl(rawUrl)) {
+        return res.status(400).json({ success: false, error: "유효한 http/https URL을 입력하세요." });
+      }
+      if (!isOfficialMicrosoftDomain(rawUrl)) {
+        return res.json({
+          success: true,
+          valid: false,
+          status: null,
+          reason: "공식 Microsoft 도메인(learn.microsoft.com / support.microsoft.com 등)만 허용됩니다."
+        });
+      }
+      if (hasMalformedSupportMicrosoftUrl(rawUrl) || hasInvalidMicrosoftLearnPattern(rawUrl)) {
+        return res.json({
+          success: true,
+          valid: false,
+          status: null,
+          reason: "로케일 누락 또는 잘못된 Microsoft 문서 경로 패턴입니다."
+        });
+      }
+      if (isGenericMicrosoftLandingUrl(rawUrl)) {
+        return res.json({
+          success: true,
+          valid: false,
+          status: null,
+          reason: "포괄적 루트/랜딩 페이지 대신 구체적인 기술 문서를 입력하세요."
+        });
+      }
+      const check = await verifyUrlWithStatus(rawUrl, { strict2xx: true });
+      const finalUrl = (check.finalUrl || rawUrl).trim();
+      if (!check.reachable) {
+        return res.json({
+          success: true,
+          valid: false,
+          status: check.status,
+          finalUrl,
+          reason: `연결 실패 (HTTP ${check.status || '응답 없음'})`
+        });
+      }
+      if (hasMalformedSupportMicrosoftUrl(finalUrl) || hasInvalidMicrosoftLearnPattern(finalUrl) || isGenericMicrosoftLandingUrl(finalUrl)) {
+        return res.json({
+          success: true,
+          valid: false,
+          status: check.status,
+          finalUrl,
+          reason: "리다이렉트 도착지가 포괄 랜딩 페이지 또는 잘못된 경로입니다."
+        });
+      }
+      res.json({
+        success: true,
+        valid: true,
+        status: check.status || 200,
+        finalUrl,
+        reason: `HTTP ${check.status || 200} 검증 통과`
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message || "URL verification failed" });
     }
   });
 

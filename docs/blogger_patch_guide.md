@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.124.0)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.124.2)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.124.0)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.124.2)
 
 ---
 
@@ -53,6 +53,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
+- **깨진 참고 링크 워크벤치 동작 고도화 & 단일 계층 플랫 UI 개선 (v3.124.2)**: 자가 복구 판정·수동 스캔에 잘못된 Learn 경로 및 차단 출처 패턴 검사를 통합하고, `blocked-sources`·`clear-cooldowns`·실시간 `verify-url` 관리자 API를 추가했습니다. 중첩 박스를 제거한 4-메트릭 진행률/비중 요약, `차단 출처` 관리 탭 포함 5탭 구성, 검색·엔진 필터·`20건씩` 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사 및 자연어 상태 표기를 적용했습니다.
 - **부족 카테고리 가중 우선 수집 · 반복 깨진 링크 출처 차단 · 격리 AI 모델 정리 & 관리자/모바일 UX 고도화 (v3.124.0)**: `파일 시스템/저장소`·`성능/프리징` 등 부족 카테고리와 하위 주제를 부족도 제곱 가중치로 우선 수집하고 `ko-kr`/`en-us` 로케일 URL 규칙과 `protectedBroadPrefixes` 안전 가드를 적용한 `data/blocked_link_sources.json`(8건 차단)을 도입했습니다. `pruneAndRebalanceRegistryModels()`로 격리된 무키 모델 4종과 고아 벤치마크 2건을 정리해 실사용 검증 모델 순으로 재정렬하고, 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(`X`)·단일 행 가로 스냅 스크롤 필터·`필터 초기화` 버튼을 추가했습니다.
 - **대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 · 최단 복구 시각 자동 예약 & 체크포인트 이어받기 (v3.123.23)**: 장시간 대량 수집 중 모든 AI 프로바이더의 일일 한도(RPD)·분당 쿨다운이 소진되면 `handleQuotaExhaustionAutoStopAndSchedule`가 기존 `stagedIssues`와 `pendingGitOpsCommit`을 무경고(`auto-stop`) 방식으로 안전 저장·GitOps 동기화한 뒤 수집을 중지합니다. 동시에 서버 `GET /api/ai/recovery-window`가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 가장 빠른 복구 시각을 보안 마스킹 없이 산출해 `localStorage`(`winfix_batch_resume_checkpoint`)에 체크포인트를 보존하며, `HH:MM:SS` 실시간 카운트다운, `visibilitychange`/타이머 자동 이어받기(최대 6회), `지금 즉시 재개`·`예약 취소` 제어 및 관리자 감사 로그 기록을 제공합니다.
 - **24h 관리자 기록 점검 · AI 레지스트리 경합/서킷 오표기 해소 · 30분 워치독 332초 행/중복 생성 해결 & Pollinations/Kilo 라우터 안정화 (v3.123.22)**: `discoverLiveModels()`가 Pollinations 모델 `aliases`(`gpt-oss-20b`, `ovh-reasoning`, `gpt-oss`, `mistral`)를 추출해 깨진 `openai-fast` 대신 정상 작동 모델을 우선 배치하고, 익명 `401 missing_api_key`로 전환된 `LLM7` 시드 제거 및 `securityRejectedCount` 분리(`보안차단 1` 오탐 해소)·`-free` 고속 모델(`upstage/solar-mini-4-5-free`) 허용·비대화형(`summarise`/`toolcall`/`lyria`) 제외·커스텀 게이트웨이 모델별 서킷 격리·Pollinations `402` 일시 쿨다운 분리를 적용했습니다. 또한 부팅 스케줄러 시차 분리(`65s`/`120s`), `quarantinedCount` 저장 시 실시간 재계산, `runAiSyncInternal` 이중 키리스 호출 제거·280개 고유 오류 코드 프롬프트 확장·빈 패스 2회 조기 중단 및 `Duplicate Filter Hold` 분리를 반영했습니다.
@@ -79,7 +80,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.124.0 [Online] │
+│  🛠️ Windows Fix Wizard                                  v3.124.2 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -118,7 +119,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.124.0** (Official Stable Release) |
+| **소프트웨어 버전** | **v3.124.2** (Official Stable Release) |
 | **최신 업데이트 일자** | 2026년 12월 20일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
 | **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
@@ -146,6 +147,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.124.2 (2026-12-20)**: 깨진 참고 링크 워크벤치 동작 고도화(`blocked-sources`·`clear-cooldowns`·실시간 `verify-url` API, 자가 복구/수동 스캔 차단 패턴 통합, URL별 실패 원인 분류) 및 단일 계층 플랫 UI(5탭, 검색·엔진 필터, 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사, 자연어 상태 표기) 개선
 - **v3.124.0 (2026-12-20)**: 부족 카테고리 가중 우선 수집(`파일 시스템/저장소`·`성능/프리징`), 반복 깨진 링크 출처 차단 레지스트리(`data/blocked_link_sources.json`, 8건 차단) 및 정상 문서 접두사 보호, 격리 무키 AI 모델 4종 정리·재정렬(`pruneAndRebalanceRegistryModels`), 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(`X`)·단일 행 가로 스냅 스크롤 필터·`필터 초기화` 개선
 - **v3.123.23 (2026-12-17)**: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — `stagedIssues`·`pendingGitOpsCommit` 무경고(`auto-stop`) 안전 저장/GitOps 동기화 후 자동 중지, `GET /api/ai/recovery-window` 최단 한도 리셋·쿨다운 해제 시각 계산 및 `localStorage` 체크포인트(`winfix_batch_resume_checkpoint`) 영속화, `HH:MM:SS` 실시간 카운트다운·`visibilitychange`/타이머 자동 이어받기(최대 6회)·`지금 즉시 재개`/`예약 취소` 제어 및 관리자 로그 기록 구현
 - **v3.123.22 (2026-12-17)**: 24h 관리자 기록 점검 — Pollinations `aliases`(`gpt-oss-20b` 등) 우선 정렬·익명 `401` LLM7 시드 제거 및 `securityRejectedCount` 분리(`보안차단` 오탐 해소)·`-free` 고속 모델 허용 및 `summarise`/`toolcall`/`lyria` 제외·`quarantinedCount` 실시간 재계산 및 `skipCircuitMerge` 수동 초기화·커스텀 게이트웨이 모델별 서킷 격리·부팅 스케줄러 시차 분리(`65s`/`120s`) 및 워치독 332초 행/중복 생성 방지(`280개` 고유 코드 프롬프트·이중 키리스 호출 제거·`Duplicate Filter Hold` 분리) 완료
@@ -221,7 +223,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.124.0
+      🚀 OFFICIAL SYSTEM RELEASE v3.124.2
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -270,10 +272,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.124.0 주요 업데이트 사항
+      🚀 최신 v3.124.2 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>🔗 깨진 참고 링크 워크벤치 동작 고도화 &amp; 단일 계층 플랫 UI 개선 (v3.124.2)</b>: 자가 복구 판정·수동 스캔에 잘못된 Learn 경로 및 차단 출처 패턴 검사를 통합하고, <code>blocked-sources</code>·<code>clear-cooldowns</code>·실시간 <code>verify-url</code> 관리자 API를 추가했습니다. 중첩 박스를 제거한 4-메트릭 진행률/비중 요약, <code>차단 출처</code> 관리 탭 포함 5탭 구성, 검색·엔진 필터·<code>20건씩</code> 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사 및 자연어 상태 표기를 적용했습니다.</li>
         <li><b>🧭 부족 카테고리 가중 우선 수집 · 반복 깨진 링크 출처 차단 · AI 풀 재정렬 &amp; 관리자/모바일 UX 개선 (v3.124.0)</b>: <code>파일 시스템/저장소</code>·<code>성능/프리징</code> 등 부족 카테고리와 하위 주제를 부족도 제곱 가중치로 우선 수집하고 <code>ko-kr</code>/<code>en-us</code> 로케일 규칙 및 <code>protectedBroadPrefixes</code> 안전 가드를 적용한 <code>data/blocked_link_sources.json</code>(8건 차단)을 도입했습니다. <code>pruneAndRebalanceRegistryModels()</code>로 격리 무키 모델 4종·고아 벤치마크 2건을 정리해 검증 모델 순으로 재정렬하고, 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(<code>X</code>)·단일 행 가로 스냅 스크롤 필터·<code>필터 초기화</code> 버튼을 추가했습니다.</li>
         <li><b>⏱️ 대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 &amp; 체크포인트 예약 이어받기 (v3.123.23)</b>: 장시간 대량 수집 중 모든 AI 한도·쿨다운이 소진되면 <code>handleQuotaExhaustionAutoStopAndSchedule</code>이 기존 <code>stagedIssues</code>와 <code>pendingGitOpsCommit</code>을 무경고(<code>auto-stop</code>) 방식으로 안전 저장·GitOps 동기화한 뒤 중지합니다. 서버 <code>GET /api/ai/recovery-window</code>가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 최단 복구 시각을 산출해 <code>localStorage</code>(<code>winfix_batch_resume_checkpoint</code>)에 체크포인트를 보존하고, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어·관리자 로그 기록을 제공합니다.</li>
         <li><b>🧭 24h 관리자 기록 점검 · AI 레지스트리 경합/서킷 오표기 해소 &amp; 30분 워치독 안정화 (v3.123.22)</b>: <code>discoverLiveModels()</code>가 Pollinations <code>aliases</code>(<code>gpt-oss-20b</code>, <code>ovh-reasoning</code> 등)를 추출해 깨진 <code>openai-fast</code> 대신 정상 모델을 우선 배치하고, 익명 <code>401</code> LLM7 시드 제거·<code>securityRejectedCount</code> 분리(<code>보안차단</code> 오탐 해소)·<code>-free</code> 고속 모델 허용·<code>summarise</code>/<code>toolcall</code>/<code>lyria</code> 제외·커스텀 게이트웨이 모델별 서킷 격리 및 <code>quarantinedCount</code> 실시간 재산정을 적용했습니다. 또한 부팅 스케줄러 시차 분리(<code>65s</code>/<code>120s</code>) 및 <code>runAiSyncInternal</code> 이중 키리스 호출 제거·<code>280개</code> 고유 코드 프롬프트 확장·빈 패스 2회 조기 중단·<code>Duplicate Filter Hold</code> 분리를 반영했습니다.</li>
@@ -312,7 +315,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.124.0)
+          https://windows-fix-wizard.ai.studio/ (v3.124.2)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -405,7 +408,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.124.0</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.124.2</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
@@ -479,6 +482,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.124.2 (2026-12-20)</b>: 깨진 참고 링크 워크벤치 동작 고도화(<code>blocked-sources</code>·<code>clear-cooldowns</code>·실시간 <code>verify-url</code> API, 자가 복구/수동 스캔 차단 패턴 통합, URL별 실패 원인 분류) 및 단일 계층 플랫 UI(5탭, 검색·엔진 필터, 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사, 자연어 상태 표기) 개선</li>
         <li><b>v3.124.0 (2026-12-20)</b>: 부족 카테고리 가중 우선 수집(<code>파일 시스템/저장소</code>·<code>성능/프리징</code>), 반복 깨진 링크 출처 차단 레지스트리(<code>data/blocked_link_sources.json</code>, 8건 차단) 및 정상 문서 접두사 보호, 격리 무키 AI 모델 4종 정리·재정렬(<code>pruneAndRebalanceRegistryModels</code>), 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(<code>X</code>)·단일 행 가로 스냅 스크롤 필터·<code>필터 초기화</code> 개선</li>
         <li><b>v3.123.23 (2026-12-17)</b>: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — <code>stagedIssues</code>·<code>pendingGitOpsCommit</code> 무경고(<code>auto-stop</code>) 안전 저장/GitOps 동기화 후 자동 중지, <code>GET /api/ai/recovery-window</code> 최단 한도 리셋·쿨다운 해제 시각 계산 및 <code>localStorage</code> 체크포인트(<code>winfix_batch_resume_checkpoint</code>) 영속화, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어 및 관리자 로그 기록 구현</li>
         <li><b>v3.123.22 (2026-12-17)</b>: 24h 관리자 기록 점검 — Pollinations <code>aliases</code>(<code>gpt-oss-20b</code> 등) 우선 정렬·익명 <code>401</code> LLM7 시드 제거 및 <code>securityRejectedCount</code> 분리(<code>보안차단</code> 오탐 해소)·<code>-free</code> 고속 모델 허용 및 <code>summarise</code>/<code>toolcall</code>/<code>lyria</code> 제외·<code>quarantinedCount</code> 실시간 재계산 및 <code>skipCircuitMerge</code> 수동 초기화·커스텀 게이트웨이 모델별 서킷 격리·부팅 스케줄러 시차 분리(<code>65s</code>/<code>120s</code>) 및 워치독 332초 행/중복 생성 방지(<code>280개</code> 고유 코드 프롬프트·이중 키리스 호출 제거·<code>Duplicate Filter Hold</code> 분리) 완료</li>

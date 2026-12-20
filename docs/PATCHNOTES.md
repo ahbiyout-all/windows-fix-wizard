@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.124.0)
+# Patch Note - System Update (v3.124.2)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.124.0`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.124.2`.)
+
+---
+
+## [v3.124.2] - 2026-12-20 (KST)
+
+### 🔧 깨진 링크 공식 Microsoft URL 탐색 엔진 개선 & 17건 HTTP 200 전수 자동 교정 (`v3.124.2`)
+- **탐색·매칭·검증 엔진 수정 (`lib/link-repair-engine.ts`)**: `searchMicrosoftLearnOfficialDocs`에 오류 코드·슬러그·힌트·영문 핵심어 분리 검색(`scope=Windows`, `$top=10`)과 양방향 어간 매칭·본문 스코어링을 도입하고, `hasMalformedSupportMicrosoftUrl`의 최신 `/windows/activation/...` 경로 허용 및 `09d8fb64` 오탐 해제, `verifyCandidateList`의 비-Q&A 공식 문서 우선·`existingSourceUrls` 중복 회피·Gemini Search Grounding 리다이렉트 추적, `Tier 3b` 주제별 공식 카탈로그 HTTP 200 검증 폴백 및 `isOffTopicMicrosoftUrl` 이종 오류 코드/포털 방어를 추가했습니다.
+- **실데이터 12건(17개 URL) 교정 반영 및 버전 동기화 (`data/issues.json`, `src/data/knownIssues.ts`, `data/link_repair_proposals.json`, `docs/*`)**: `0x80072EFD` · `0xC004F012` · `0xC004F069` · `0xC004F039` 등 24시간 대기에 걸렸던 깨진 참고 링크 17건을 전부 HTTP 200 공식 Microsoft Learn 문서로 교정하고, 전 코드·문서를 `v3.124.2`로 동기화했습니다.
+
+---
+
+## [v3.124.1] - 2026-12-20 (KST)
+
+### 🔧 깨진 참고 링크 워크벤치 동작 고도화 & 단일 계층 UI/표현 개선 (`v3.124.1`)
+- **동작 개선 (`lib/link-repair-engine.ts`, `server.ts`)**: `runAutonomousLinkRepairCycle` 자가 복구 판정과 `POST /api/admin/links/scan`에 `hasInvalidMicrosoftLearnPattern`·`isBlockedLinkSourceUrl` 검사와 실패 기록(`recordLinkSourceFailures`)을 통합하고, `requireAdmin` 보호 신규 API(`blocked-sources`, `clear-cooldowns`, `verify-url`) 및 `GET /api/admin/links/proposals` 원인 분류(`brokenDetails.reasonCode`)·쿨다운·미점검 잔여 집계를 추가했습니다.
+- **UI/UX 개선 (`src/components/LinkRepairWorkbench.tsx`, `docs/*`)**: 중첩 컬러 카드를 제거한 헤어라인 플랫 레이아웃, 4-메트릭 진행률/비중 요약, `차단 출처` 관리 탭 포함 5탭 구성, 실시간 검색·엔진 필터·`20건씩` 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사·실시간 URL 검증 및 자연어 상태 표기를 적용하고 전 코드·문서를 `v3.124.1`으로 동기화했습니다.
 
 ---
 

@@ -1,6 +1,54 @@
-# Patch Note - System Update (v3.124.0)
+# Patch Note - System Update (v3.124.2)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.124.2] - 2026-12-20 (KST)
+
+### 🚀 Major New Features & Integrations
+- **공식 Microsoft URL 자동 교정 탐색 엔진 고도화 (`lib/link-repair-engine.ts`)**:
+  - `searchMicrosoftLearnOfficialDocs()`에 오류 코드 단독 쿼리, 깨진 URL 슬러그 핵심어(`slmgr`, `network share connections` 등), 주제 힌트, 핵심 영문 키워드 분리 검색 및 `scope=Windows`·`$top=10` 확장을 적용했습니다.
+  - LLM·Learn 검색 후보가 모두 404일 때도 주제별 공식 Microsoft Learn / Support 정규 문서 카탈로그(`getCuratedMicrosoftFallbackCandidates()`)를 Strict HTTP 200 라이브 검증 후 폴백으로 제안하는 `Tier 3b` 경로를 추가했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **잘못된 경로/오프토픽/이종 오류 코드 방어 강화 (`lib/link-repair-engine.ts`)**:
+  - `isOffTopicMicrosoftUrl()`에 비-Windows 포털 경로(`microsoft-365-apps`, `cpp`, `fabric`, `partner-center`, `clarity`, `credentials`, `training`, `devops`) 및 무관한 원격 데스크톱(`/windows-server/remote/`)·타 오류 코드 슬러그(`0x...` 불일치) 차단 규칙을 추가했습니다.
+  - `recordLinkSourceFailures()`가 포괄 랜딩 URL(`/windows/activation/`, `/windows/release-health/`)로 인해 정상 하위 문서 접두사 전체를 오차단하지 않도록 `protectedBroadPrefixes` 및 정확 경로 격리를 보강했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **6종+ 깨진 링크 24시간 재시도 대기 루프(`0x80072EFD`, `0xC004F012`, `0xC004F069`, `0xC004F039` 등 12건 17개 URL) 전수 교정 해결 (`lib/link-repair-engine.ts`, `data/issues.json`, `src/data/knownIssues.ts`, `data/link_repair_proposals.json`)**:
+  - `hasMalformedSupportMicrosoftUrl()`의 최신 Microsoft Support 분류 경로 허용 목록(`/windows/activation/...` 등) 누락과 실제 유효 GUID(`09d8fb64`) 오탐 차단을 수정하고, `sanitizeAndDeduplicateLinkProposals()`의 `learn`→`support` 크로스 호스트 일괄 삭제를 제거했습니다.
+  - `verifyCandidateList()`가 Gemini Search Grounding의 `vertexaisearch.cloud.google.com/grounding-api-redirect/...` 리다이렉트 목적지를 먼저 추적해 공식 도메인/HTTP 200 검증을 수행하고, 기존 `sourceUrls` 중복 회피 및 Q&A 포럼(`/answers/questions/`)보다 공식 문서를 우선 선택하도록 개선해 잔여 깨진 링크 12건(17개 URL)을 전부 HTTP 200 공식 문서로 자동 교정했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **양방향 어간 매칭(`stemWord`) & 설명 본문(`cleanDesc`) 스코어링 보강 (`lib/link-repair-engine.ts`)**:
+  - `packaging`↔`package`, `activation`↔`activate`, `connections`↔`connection` 등 양방향 어간 매칭과 본문 토큰 보조 가산점을 적용해 정상 공식 문서 누락률을 해소하고 전 코드·문서 버전을 `v3.124.2`로 동기화했습니다.
+
+---
+
+## [v3.124.1] - 2026-12-20 (KST)
+
+### 🚀 Major New Features & Integrations
+- **깨진 참고 링크 워크벤치 차단 출처 · 쿨다운 제어 & 실시간 URL 사전 검증 API 신설 (`server.ts`, `lib/link-repair-engine.ts`, `src/components/LinkRepairWorkbench.tsx`)**:
+  - `POST /api/admin/links/blocked-sources`(`unblock` / `block` / `delete`), `POST /api/admin/links/clear-cooldowns`(개별/전체 24시간 재시도 대기 해제), `POST /api/admin/links/verify-url`(승인 전 공식 Microsoft 도메인·Strict HTTP 200·잘못된/포괄 경로 실시간 검증) 엔드포인트와 `updateBlockedLinkSource()` 헬퍼를 추가했습니다.
+  - `GET /api/admin/links/proposals`에 미점검 잔여 건수(`remainingUncheckedCount`), 활성 쿨다운 목록(`cooldownEntries`), 전체 추적 출처(`trackedSourcesCount`) 및 URL별 실패 원인 분류(`brokenDetails.reasonCode`: `malformed` / `generic` / `off-topic` / `blocked-source` / `cooldown` / `unreachable`)를 포함하도록 확장했습니다.
+- **워크벤치 5탭 통합 · 실시간 검색/엔진 필터 & 배치 정책 인라인 편집 (`src/components/LinkRepairWorkbench.tsx`)**:
+  - `깨진 링크` · `승인 대기` · `교정 이력` · `차단 출처` · `전체` 5대 탭(초기 로드 시 승인 대기→깨진 링크→교정 이력 순 자동 포커스), 실시간 검색어(`코드·제목·URL`) 및 AI 엔진 필터(`전체` / `무료·무키 AI` / `Gemini 폴백` / `관리자 수동`), `20건씩` 페이지네이션, 자동 교정 주기·회당 점검 문서·최대 교정 수 인라인 편집 및 실행 직후 건너뜀(`skipped`) 사유 펼침 보기를 추가했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **자가 복구 오판 차단 & 수동 스캔 차단 패턴 동기화 (`lib/link-repair-engine.ts`, `server.ts`)**:
+  - `runAutonomousLinkRepairCycle()`의 자가 복구 판정(`origUrlBad` / `isTrulyHealthy`)과 `POST /api/admin/links/scan`에 `hasInvalidMicrosoftLearnPattern()` 및 `isBlockedLinkSourceUrl()` 검사를 추가해 로케일 누락·오타·차단 출처 URL이 리다이렉트 200으로 오복구되는 경로를 막고, 수동 스캔 실패 패턴도 `recordLinkSourceFailures()`에 일관 반영합니다.
+  - 신규 관리 API 3종(`/blocked-sources`, `/clear-cooldowns`, `/verify-url`)을 모두 `requireAdmin` 인증 경계와 입력 검증으로 보호하고 관리자 활동 로그(`logs_admin`)에 기록합니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **개별 이슈 교정 스피너 범위 분리 & 원격 건너뜀/쿨다운 가시성 개선 (`src/components/LinkRepairWorkbench.tsx`)**:
+  - 단일 이슈 교정 실행 시 해당 이슈 버튼만 로딩 상태를 표시하도록 `repairingIssueId`를 분리하고, 기존 깨진 URL에 걸린 24시간 재시도 대기 해제 시각 및 `0건 반영` 시 구체적 실패 사유를 화면에서 즉시 확인할 수 있게 개선했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **단일 계층(Single-Elevation) 플랫 레이아웃 & 자연어 상태 표기 개선 (`src/components/LinkRepairWorkbench.tsx`)**:
+  - 중첩된 컬러 박스 카드 구조를 제거하고 헤어라인 구분선 기반 4-메트릭 요약 스트립(점검 진행률 바 · 깨진 링크 · 무료 AI 비중 · 차단 출처/승인 대기), 평면 좌우 Before→After 비교 행, `tabular-nums` 숫자 정렬, 원클릭 복사·문서 열기 링크를 적용했습니다.
+  - `[BROKEN]` / `AUTO-APPLIED` / `Check` 등 기계적 영문 대문자 토큰을 `잘못된 경로` / `자동 반영` / `문서 열기` 등 일관된 한·영 자연어 레이블로 정비하고, 전 코드·문서 버전을 `v3.124.1`로 동기화했습니다.
 
 ---
 

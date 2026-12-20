@@ -1,6 +1,6 @@
 [
   {
-    "pattern": "learn.microsoft.com/windows/activation",
+    "pattern": "learn.microsoft.com/en-us/windows/activation",
     "failCount": 2,
     "blocked": true,
     "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
@@ -24,7 +24,7 @@
     "reason": "seed-audit-broken-link"
   },
   {
-    "pattern": "learn.microsoft.com/windows/release-health",
+    "pattern": "learn.microsoft.com/en-us/windows/release-health",
     "failCount": 1,
     "blocked": true,
     "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
@@ -110,5 +110,21 @@
     "lastFailedAt": "2026-12-20T14:44:50.574+09:00",
     "sampleUrl": "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors",
     "reason": "seed-audit-broken-link"
+  },
+  {
+    "pattern": "learn.microsoft.com/en-us/windows-hardware/drivers/kernel/using-dpc-and-isr-to-serve-hardware-events",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T15:40:34.539+09:00",
+    "sampleUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/using-dpc-and-isr-to-serve-hardware-events",
+    "reason": "sync-http-404"
+  },
+  {
+    "pattern": "support.microsoft.com/topic/fix-performance-problems-in-windows-10-47172f4a-9c1b-4b1b-8b1e-9b1b8b1b8b1e",
+    "failCount": 1,
+    "blocked": false,
+    "lastFailedAt": "2026-12-20T15:40:34.539+09:00",
+    "sampleUrl": "https://support.microsoft.com/en-us/topic/fix-performance-problems-in-windows-10-47172f4a-9c1b-4b1b-8b1e-9b1b8b1b8b1e",
+    "reason": "sync-http-404"
   }
 ]

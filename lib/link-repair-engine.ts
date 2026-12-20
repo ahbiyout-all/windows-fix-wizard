@@ -180,7 +180,11 @@ export function hasMalformedSupportMicrosoftUrl(rawUrl: string): boolean {
     }
 
     // 2b. Microsoft Support modern structured taxonomy paths (return HTTP 200 without GUIDs)
-    if (/^\/windows\/(?:experience|deployment|hardware|security)\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(noLocale)) {
+    if (
+      /^\/windows\/(?:activation|apps|deployment|devices|experience|files-folders|gaming|hardware|networking|privacy|recovery|security|storage|troubleshooting|update|updates)\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(
+        noLocale
+      )
+    ) {
       return false;
     }
 
@@ -194,7 +198,7 @@ export function hasMalformedSupportMicrosoftUrl(rawUrl: string): boolean {
       }
       // Reject obvious sequential-hex AI hallucinated UUIDs and near-clone mutations of canonical Support GUIDs
       if (
-        /(?:1a2b3c4d|3a1b2c4d|1e2f3a4b5c6d|1d2e3f4a5b6c|1a2b3c4d5e6f|6e2d4c3a1b2c|1c9e0f2b4d3e|5d9a1b2c3d4e|2f3d4e5f6a7b|01234567|12345678|abcdef01|fedcba98|893f1d5e|795e5682|19bc41eb|2f7a1e3b|5c4e2b4d|6e5b1c3e|5c8d6e4b|4f2e1a3d|7b6d8d1e|9a0d5b5f|9426eef8|1fa90056|8610eb3f|c470661a|a33a5b0b|19544158|f0e54451|10b4104d|3d29aeb1|09096754|5c62b728|15642510|09cd354a|12a84e62|09d05e45|5c62bfe8|2365b210c4d9|a4342371b010|37d6dae777a2|e2b2fb98|09d90571|79aa868f|7302370e|166580f4|4718100b|08da0ce5|79452b48|126a875d|4b4574d1|c39005d4|b3b3ef5b|6e0da656|5c622672|927978e8|671752b5|6a78-3370b1fd0259|2d767185|5c62726c|88167f65|6dda-92e5d041fe09|7f0ba4a8|1b771343|ec62f46c|70362f6d|4b55700f|93ed1bcf|ef3800e0|1748541c|09d8fb64|3ac80b08)/.test(
+        /(?:1a2b3c4d|3a1b2c4d|1e2f3a4b5c6d|1d2e3f4a5b6c|1a2b3c4d5e6f|6e2d4c3a1b2c|1c9e0f2b4d3e|5d9a1b2c3d4e|2f3d4e5f6a7b|01234567|12345678|abcdef01|fedcba98|893f1d5e|795e5682|19bc41eb|2f7a1e3b|5c4e2b4d|6e5b1c3e|5c8d6e4b|4f2e1a3d|7b6d8d1e|9a0d5b5f|9426eef8|1fa90056|8610eb3f|c470661a|a33a5b0b|19544158|f0e54451|10b4104d|3d29aeb1|09096754|5c62b728|15642510|09cd354a|12a84e62|09d05e45|5c62bfe8|2365b210c4d9|a4342371b010|37d6dae777a2|e2b2fb98|09d90571|79aa868f|7302370e|166580f4|4718100b|08da0ce5|79452b48|126a875d|4b4574d1|c39005d4|b3b3ef5b|6e0da656|5c622672|927978e8|671752b5|6a78-3370b1fd0259|2d767185|5c62726c|88167f65|6dda-92e5d041fe09|7f0ba4a8|1b771343|ec62f46c|70362f6d|4b55700f|93ed1bcf|ef3800e0|1748541c|3ac80b08)/.test(
           candidateId
         )
       ) {
@@ -333,9 +337,13 @@ export function recordLinkSourceFailures(
     'learn.microsoft.com/troubleshoot/windows-client',
     'learn.microsoft.com/troubleshoot/windows-server',
     'learn.microsoft.com/windows/win32',
+    'learn.microsoft.com/windows/msix',
+    'learn.microsoft.com/windows/release-health',
+    'learn.microsoft.com/windows/activation',
     'learn.microsoft.com/windows-hardware/drivers',
     'learn.microsoft.com/windows/apps',
     'support.microsoft.com/topic',
+    'support.microsoft.com/windows/activation',
     'support.microsoft.com/windows/experience',
     'support.microsoft.com/windows/deployment',
     'support.microsoft.com/windows/hardware',
@@ -351,17 +359,18 @@ export function recordLinkSourceFailures(
       hasMalformedSupportMicrosoftUrl(f.url) ||
       hasInvalidMicrosoftLearnPattern(f.url) ||
       isGenericMicrosoftLandingUrl(f.url);
-    // For broad official docs prefixes, only store exact URL path if malformed; otherwise skip global prefix block
-    const effectivePattern = protectedBroadPrefixes.has(pattern)
-      ? (() => {
-          try {
-            const u = new URL(f.url);
-            return `${u.hostname.toLowerCase()}${u.pathname.toLowerCase().replace(/\/+$/, '')}`;
-          } catch {
-            return pattern;
-          }
-        })()
-      : pattern;
+    // For broad official docs prefixes or generic landing URLs, only store exact URL path; never block an entire healthy docs prefix
+    const effectivePattern =
+      protectedBroadPrefixes.has(pattern) || isGenericMicrosoftLandingUrl(f.url)
+        ? (() => {
+            try {
+              const u = new URL(f.url);
+              return `${u.hostname.toLowerCase()}${u.pathname.toLowerCase().replace(/\/+$/, '')}`;
+            } catch {
+              return pattern;
+            }
+          })()
+        : pattern;
 
     const existing = byPattern.get(effectivePattern);
     const nextFailCount = (existing?.failCount || 0) + 1;
@@ -400,6 +409,45 @@ export function isBlockedLinkSourceUrl(rawUrl: string, dataDir: string = resolve
     return true;
   }
   return blockedList.some((entry) => entry.pattern === exactPath || (pattern !== null && entry.pattern === pattern));
+}
+
+export function updateBlockedLinkSource(
+  pattern: string,
+  action: 'unblock' | 'block' | 'delete',
+  dataDir: string = resolveDefaultDataDir()
+): BlockedLinkSourceEntry[] {
+  const normalized = String(pattern || '').trim();
+  if (!normalized) {
+    return readBlockedLinkSources(dataDir);
+  }
+  const current = readBlockedLinkSources(dataDir);
+  let next: BlockedLinkSourceEntry[];
+  if (action === 'delete') {
+    next = current.filter((e) => e.pattern !== normalized);
+  } else {
+    let found = false;
+    next = current.map((e) => {
+      if (e.pattern !== normalized) return e;
+      found = true;
+      return {
+        ...e,
+        blocked: action === 'block',
+        ...(action === 'unblock' ? { reason: 'manual-unblock' } : { reason: 'manual-block' })
+      };
+    });
+    if (!found && action === 'block') {
+      next.push({
+        pattern: normalized,
+        failCount: 1,
+        blocked: true,
+        lastFailedAt: getKSTISOStringEngine(),
+        sampleUrl: normalized.startsWith('http') ? normalized : `https://${normalized.replace(/\s*\(no-locale\)/g, '')}`,
+        reason: 'manual-block'
+      });
+    }
+  }
+  writeBlockedLinkSources(next, dataDir);
+  return next;
 }
 
 export async function fetchWithValidatedRedirects(
@@ -609,13 +657,6 @@ export function sanitizeAndDeduplicateLinkProposals(
       if (!isSafeExternalHttpUrl(propUrl) || !isOfficialMicrosoftDomain(propUrl)) return false;
       if (hasMalformedSupportMicrosoftUrl(propUrl)) return false;
       if (isGenericMicrosoftLandingUrl(propUrl)) return false;
-      try {
-        const origHost = origUrl ? new URL(origUrl).hostname.toLowerCase() : '';
-        const propHost = new URL(propUrl).hostname.toLowerCase();
-        if (origHost === 'learn.microsoft.com' && propHost === 'support.microsoft.com') {
-          return false;
-        }
-      } catch {}
       if (
         isOffTopicMicrosoftUrl(propUrl, {
           code: p.issueCode,
@@ -794,26 +835,51 @@ async function verifyCandidateList(
     title?: string;
     title_en?: string;
     category?: string;
+  },
+  options?: {
+    existingSourceUrls?: string[];
+    allowVertexGroundingRedirect?: boolean;
+    allowQna?: boolean;
   }
 ): Promise<DiscoveredMicrosoftUrlResult | null> {
   const brokenNorm = brokenUrl.trim().replace(/\/+$/, '').toLowerCase();
-  for (const cand of candidates.slice(0, 8)) {
+  const allowQna = options?.allowQna !== false;
+  const existingOtherNorms = new Set(
+    (Array.isArray(options?.existingSourceUrls) ? options.existingSourceUrls : [])
+      .map((u) => String(u || '').trim().replace(/\/+$/, '').toLowerCase())
+      .filter((u) => Boolean(u) && u !== brokenNorm)
+  );
+  let duplicateFallbackResult: DiscoveredMicrosoftUrlResult | null = null;
+  let qnaFallbackResult: DiscoveredMicrosoftUrlResult | null = null;
+
+  for (const cand of candidates.slice(0, 10)) {
     if (!cand?.url) continue;
     const rawCand = cand.url.trim();
-    if (
-      !isSafeExternalHttpUrl(rawCand) ||
-      !isOfficialMicrosoftDomain(rawCand) ||
-      hasMalformedSupportMicrosoftUrl(rawCand) ||
-      isGenericMicrosoftLandingUrl(rawCand) ||
-      isOffTopicMicrosoftUrl(rawCand, issue)
-    ) {
-      continue;
+    if (!isSafeExternalHttpUrl(rawCand)) continue;
+
+    const isVertexGrounding =
+      Boolean(options?.allowVertexGroundingRedirect) &&
+      /^https:\/\/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect\//i.test(rawCand);
+
+    if (!isVertexGrounding) {
+      if (
+        !isOfficialMicrosoftDomain(rawCand) ||
+        hasMalformedSupportMicrosoftUrl(rawCand) ||
+        isGenericMicrosoftLandingUrl(rawCand) ||
+        isOffTopicMicrosoftUrl(rawCand, issue)
+      ) {
+        continue;
+      }
+      if (!allowQna && /\/answers\/(?:questions|comments)\//i.test(rawCand)) {
+        continue;
+      }
     }
 
     // Strict HTTP 2xx only for replacement candidates (never soft-pass 429 or WAF 403 as a repaired link)
     const check = await verifyUrlWithStatus(rawCand, { strict2xx: true, allowSupportWafSoftPass: false });
     const resolvedUrl = (check.finalUrl || rawCand).trim();
     const resolvedNorm = resolvedUrl.replace(/\/+$/, '').toLowerCase();
+    const isQnaResolved = /\/answers\/(?:questions|comments)\//i.test(resolvedNorm);
     if (
       check.reachable &&
       check.status !== null &&
@@ -823,10 +889,12 @@ async function verifyCandidateList(
       isSafeExternalHttpUrl(resolvedUrl) &&
       isOfficialMicrosoftDomain(resolvedUrl) &&
       !hasMalformedSupportMicrosoftUrl(resolvedUrl) &&
+      !hasInvalidMicrosoftLearnPattern(resolvedUrl) &&
       !isGenericMicrosoftLandingUrl(resolvedUrl) &&
-      !isOffTopicMicrosoftUrl(resolvedUrl, issue)
+      !isOffTopicMicrosoftUrl(resolvedUrl, issue) &&
+      (allowQna || !isQnaResolved)
     ) {
-      return {
+      const candidateResult: DiscoveredMicrosoftUrlResult = {
         url: resolvedUrl,
         title: String(cand.title || 'Microsoft Official Support').slice(0, 140),
         status: check.status,
@@ -838,9 +906,21 @@ async function verifyCandidateList(
         aiModelUsed: modelLabel,
         aiTier: tier
       };
+      if (!existingOtherNorms.has(resolvedNorm)) {
+        if (!isQnaResolved) {
+          return candidateResult;
+        }
+        if (!qnaFallbackResult) {
+          qnaFallbackResult = candidateResult;
+        }
+        continue;
+      }
+      if (!duplicateFallbackResult) {
+        duplicateFallbackResult = candidateResult;
+      }
     }
   }
-  return null;
+  return qnaFallbackResult || duplicateFallbackResult;
 }
 
 export function isGenericMicrosoftLandingUrl(rawUrl: string): boolean {
@@ -859,12 +939,17 @@ export function isGenericMicrosoftLandingUrl(rawUrl: string): boolean {
       '/windows/develop',
       '/windows/experience',
       '/windows-update',
+      '/windows-hardware',
+      '/windows-hardware/drivers',
+      '/windows-server',
       '/docs',
       '/search',
       '/troubleshoot',
       '/troubleshoot/windows',
       '/troubleshoot/windows-client',
+      '/troubleshoot/windows-client/welcome-windows-client',
       '/troubleshoot/windows-server',
+      '/sysinternals',
       '/support',
       '/support/windows',
       '/help',
@@ -897,14 +982,15 @@ export function isOffTopicMicrosoftUrl(
     // Block non-Windows enterprise product troubleshooting paths (SQL, Azure, Exchange, M365, Intune, Defender O365, Purview, Sentinel, etc.)
     const nonWindowsRules: Array<{ pathRe: RegExp; allowIfRe: RegExp }> = [
       { pathRe: /^\/(?:troubleshoot\/)?sql(?:\/|$)/, allowIfRe: /\bsql\b|database engine/ },
-      { pathRe: /^\/(?:troubleshoot\/)?azure(?:\/|$)/, allowIfRe: /\bazure\b/ },
+      { pathRe: /^\/(?:troubleshoot\/)?azure(?:-monitor)?(?:\/|$)/, allowIfRe: /\bazure\b/ },
       { pathRe: /^\/(?:troubleshoot\/)?exchange(?:\/|$)/, allowIfRe: /\bexchange\b/ },
       { pathRe: /^\/(?:troubleshoot\/)?dynamics/, allowIfRe: /\bdynamics\b/ },
-      { pathRe: /^\/(?:troubleshoot\/)?power-(?:bi|apps|automate)(?:\/|$)/, allowIfRe: /power\s?(?:bi|apps|automate)/ },
-      { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|m365|sharepoint|teams|microsoftteams|onedrive|office)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:power-(?:bi|apps|automate)|power-platform)(?:\/|$)/, allowIfRe: /power\s?(?:bi|apps|automate|platform)/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|microsoft-365-apps|m365|sharepoint|teams|microsoftteams|onedrive|office)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:defender-office-365|microsoft-defender-office-365|purview|sentinel|windows-365)(?:\/|$)/, allowIfRe: /office\s?365|exchange|purview|sentinel|windows\s?365|cloud\s?pc/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:intune|mem|configmgr)(?:\/|$)/, allowIfRe: /\bintune\b|\bsccm\b|configmgr/ },
-      { pathRe: /^\/(?:troubleshoot\/)?(?:developer\/)?(?:dotnet|visualstudio|vs|copilot|developer)(?:\/|$)/, allowIfRe: /\.net|dotnet|visual studio|copilot/ }
+      { pathRe: /^\/(?:troubleshoot\/)?(?:developer\/)?(?:dotnet|cpp|visualstudio|vs|copilot|developer)(?:\/|$)/, allowIfRe: /\.net|dotnet|c\+\+|visual studio|copilot/ },
+      { pathRe: /^\/(?:fabric|partner-center|clarity|credentials|training|devops)(?:\/|$)/, allowIfRe: /fabric|partner|clarity|credential|devops/ }
     ];
     for (const rule of nonWindowsRules) {
       if (rule.pathRe.test(noLocale) && !rule.allowIfRe.test(contextText)) {
@@ -940,6 +1026,19 @@ export function isOffTopicMicrosoftUrl(
       }
       if (/\/windows\/deployment\/usmt(?:\/|$)/i.test(noLocale) && !/\busmt\b|user state migration|scanstate|loadstate/i.test(contextText)) {
         return true;
+      }
+      if (
+        /\/windows-server\/remote\/|remote-desktop/i.test(noLocale) &&
+        !/remote\s*desktop|\brdp\b|\brdweb\b|terminal\s*services|원격\s*데스크톱|원격\s*접속|0x80072efd/i.test(contextText)
+      ) {
+        return true;
+      }
+      const pathHexMatch = noLocale.match(/\b0x[0-9a-f]{4,8}\b/i);
+      if (pathHexMatch && issue?.code && /0x[0-9a-f]{4,8}/i.test(issue.code)) {
+        const pathHex = pathHexMatch[0].toLowerCase();
+        if (!contextText.includes(pathHex)) {
+          return true;
+        }
       }
       const hasSpecificAdvisoryFragment = /^#\d+msgdesc$/i.test(u.hash || '');
       if (
@@ -998,47 +1097,37 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
     urlSlugTokens = decodeURIComponent(lastSeg)
       .replace(/-[0-9a-f]{8}-[0-9a-f-]{10,}$/i, '')
       .replace(/[-_]+/g, ' ')
+      .replace(/\b(?:windows|troubleshoot|troubleshooting|en|us|ko|kr|overview|resources|index)\b/gi, ' ')
+      .replace(/\baktivate\b/gi, 'activate')
+      .replace(/\s+/g, ' ')
       .trim();
   } catch {}
 
+  const semanticBlob = `${issue.category || ''} ${titleEn} ${titleKo} ${rawCode} ${urlSlugTokens}`.toLowerCase();
   const categoryHintMap: Array<{ re: RegExp; hint: string }> = [
-    { re: /정품인증|activation|slmgr|product\s?key|0xc004/i, hint: 'windows activation error codes' },
-    { re: /네트워크|network|dns|tcp|winsock|smb|shared|0x800704cf|0x80070035/i, hint: 'windows networking troubleshoot' },
-    { re: /업데이트|update|wuauserv|bits|0x8024|0x800f0/i, hint: 'windows update troubleshoot' },
-    { re: /스토어|store|appx|0x80073/i, hint: 'microsoft store appx troubleshoot' },
-    { re: /보안|백신|defender|smartscreen|tpm|bitlocker/i, hint: 'microsoft defender windows security' },
-    { re: /오디오|사운드|audio|sound|wasapi/i, hint: 'windows audio sound troubleshoot' },
-    { re: /디스플레이|그래픽|display|graphics|dxgi|wddm/i, hint: 'windows display graphics driver' },
-    { re: /블루스크린|bsod|bugcheck|kernel|system/i, hint: 'windows bug check stop error' },
-    { re: /저장소|디스크|파일|ntfs|storage|disk|vss/i, hint: 'windows storage ntfs disk' }
+    { re: /slmgr|kms|0xc004f012|0xc004f069|0xc004fc03/, hint: 'slmgr kms activation error codes' },
+    { re: /정품인증|정품\s*인증|activation|product\s?key|0xc004/, hint: 'troubleshoot activation error codes' },
+    { re: /network\s*share|공유|smb|0x80072efd|0x80070035|원격\s*접속/, hint: 'network share smb troubleshoot' },
+    { re: /네트워크|network|dns|tcp|winsock|0x800704cf/, hint: 'windows networking troubleshoot' },
+    { re: /app-?installer|msix|appx|0x80073cf|0x80073d|스토어|microsoft\s*store/, hint: 'appx app-installer troubleshooting' },
+    { re: /업데이트|update|wuauserv|bits|0x8024|0x800f0/, hint: 'windows update troubleshoot' },
+    { re: /compatib|호환성|프리징|freez|성능|0x8007001e|0x800706fd/, hint: 'windows freeze troubleshooting' },
+    { re: /driver.*sign|서명|0x80070672/, hint: 'driver signing requirements' },
+    { re: /보안|백신|defender|smartscreen|tpm|bitlocker/, hint: 'microsoft defender windows security' },
+    { re: /오디오|사운드|audio|sound|wasapi/, hint: 'windows audio sound troubleshoot' },
+    { re: /디스플레이|그래픽|display|graphics|dxgi|wddm/, hint: 'windows display graphics driver' },
+    { re: /블루스크린|bsod|bugcheck|kernel|system/, hint: 'windows bug check stop error' },
+    { re: /저장소|디스크|파일|ntfs|storage|disk|vss/, hint: 'windows storage ntfs disk' }
   ];
-  const matchedHint = categoryHintMap.find((m) => m.re.test(`${issue.category || ''} ${titleEn} ${rawCode}`))?.hint || '';
+  const matchedHints = categoryHintMap.filter((m) => m.re.test(semanticBlob)).map((m) => m.hint);
+  const matchedHint = matchedHints[0] || '';
 
   const cleanedTitleEnForQuery = titleEn
     .replace(/\bWindows\s*(?:10|11)(?:\s*(?:\/|and)\s*(?:10|11))?\b/gi, '')
+    .replace(/\b0x[0-9a-f]+\b/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
   const symbolIdent = `${rawCode} ${titleEn}`.match(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){1,}\b/)?.[0] || '';
-
-  const queries: Array<{ q: string; locale: string }> = [];
-  if (hasSpecificCode) {
-    queries.push({ q: `windows ${rawCode} ${matchedHint}`.trim(), locale: 'en-us' });
-    if (symbolIdent && symbolIdent.toLowerCase() !== rawCode.toLowerCase()) {
-      queries.push({ q: `${symbolIdent} ${rawCode}`.trim(), locale: 'en-us' });
-    }
-    queries.push({ q: `windows ${rawCode}`, locale: 'ko-kr' });
-  }
-  const combinedEn = [hasSpecificCode ? rawCode : '', cleanedTitleEnForQuery || urlSlugTokens || matchedHint]
-    .filter(Boolean)
-    .join(' ')
-    .trim()
-    .slice(0, 90);
-  if (combinedEn && (!hasSpecificCode || combinedEn !== rawCode)) {
-    queries.push({ q: combinedEn, locale: 'en-us' });
-  }
-  if (!hasSpecificCode && titleKo) {
-    queries.push({ q: titleKo.slice(0, 80), locale: 'ko-kr' });
-  }
 
   const normalizedCodeLower = rawCode.toLowerCase();
   const shortHexCode = normalizedCodeLower.replace(/^0x0+/, '0x');
@@ -1048,9 +1137,10 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
     'failed', 'failure', 'unable', 'cannot', 'fix', 'fixes', 'fixed',
     'resolve', 'resolving', 'troubleshoot', 'troubleshooting', 'microsoft',
     'client', 'server', 'using', 'guide', 'support', 'help', 'learn',
-    'articles', 'documentation', 'overview', 'resources'
+    'articles', 'documentation', 'overview', 'resources', 'caused', 'causing',
+    'modern', 'legacy', 'during', 'missing', 'corrupted', 'conflict', 'conflicts'
   ]);
-  const rawTokenSource = `${titleEn} ${urlSlugTokens}`.trim() || matchedHint;
+  const rawTokenSource = `${cleanedTitleEnForQuery} ${urlSlugTokens} ${matchedHints.join(' ')}`.trim();
   const techTokens = Array.from(
     new Set(
       rawTokenSource
@@ -1058,18 +1148,68 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
         .split(/[^a-z0-9]+/)
         .filter((t) => t.length >= 4 && !genericStopwords.has(t))
     )
-  ).slice(0, 12);
+  ).slice(0, 14);
+
+  const queries: Array<{ q: string; locale: string; scope?: string }> = [];
+  const pushedQ = new Set<string>();
+  const addQuery = (q: string, locale: string, scope?: string) => {
+    const cleanQ = q.replace(/\s+/g, ' ').trim().slice(0, 90);
+    if (!cleanQ) return;
+    const key = `${locale}|${scope || ''}|${cleanQ.toLowerCase()}`;
+    if (pushedQ.has(key)) return;
+    pushedQ.add(key);
+    queries.push({ q: cleanQ, locale, scope });
+  };
+
+  if (hasSpecificCode) {
+    // 1. Clean exact error code search (finds official docs & Q&A mentioning the exact hex/stop code)
+    addQuery(rawCode, 'en-us', 'Windows');
+    if (symbolIdent && symbolIdent.toLowerCase() !== normalizedCodeLower) {
+      addQuery(`${symbolIdent} ${rawCode}`, 'en-us', 'Windows');
+    }
+  }
+  // 2. Clean broken-URL slug query (e.g., "slmgr", "network share connections", "app installer")
+  if (urlSlugTokens && urlSlugTokens.length >= 4) {
+    addQuery(urlSlugTokens, 'en-us', 'Windows');
+  }
+  // 3. Clean domain hint query (without cramming hex code so curated docs appear in top results)
+  if (matchedHint) {
+    addQuery(matchedHint, 'en-us', 'Windows');
+  }
+  // 4. Concise core English keywords (top 4 non-stopword tokens without noisy error code/filler)
+  if (techTokens.length >= 2) {
+    addQuery(techTokens.slice(0, 4).join(' '), 'en-us', 'Windows');
+  } else if (cleanedTitleEnForQuery) {
+    addQuery(cleanedTitleEnForQuery, 'en-us', 'Windows');
+  }
+  // 5. Korean fallback
+  if (hasSpecificCode) {
+    addQuery(`windows ${rawCode}`, 'ko-kr');
+  } else if (titleKo) {
+    addQuery(titleKo.slice(0, 80), 'ko-kr');
+  }
+
+  const stemWord = (w: string): string => {
+    let s = w.toLowerCase();
+    if (s.length >= 8) {
+      s = s.replace(/(?:ational|ization|ibility|fulness|lessness|troubles|troubleshoot)$/i, '') || s;
+    }
+    if (s.length >= 6) {
+      s = s.replace(/(?:ation|ities|ments|ings|ness|ers|ing|ies|ied|ed|es|s)$/i, '') || s;
+    }
+    return s;
+  };
 
   const matchTokenWithStem = (target: string, tok: string): boolean => {
     if (target.includes(tok)) return true;
-    if (tok.endsWith('ated') && tok.length >= 9) {
-      return target.includes(tok.slice(0, -4));
-    }
-    if (tok.endsWith('ed') && tok.length >= 6) {
-      return target.includes(tok.slice(0, -2));
-    }
-    if (tok.endsWith('ing') && tok.length >= 7) {
-      return target.includes(tok.slice(0, -3));
+    const tokStem = stemWord(tok);
+    if (tokStem.length >= 4 && target.includes(tokStem)) return true;
+    if (tok.length >= 6) {
+      const prefix = tok.slice(0, Math.min(6, tok.length - 1));
+      const words = target.split(/[^a-z0-9]+/);
+      if (words.some((w) => w.length >= 5 && (w.startsWith(prefix) || prefix.startsWith(stemWord(w))))) {
+        return true;
+      }
     }
     return false;
   };
@@ -1078,12 +1218,13 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
   const seen = new Set<string>();
   const brokenNorm = brokenUrl.trim().replace(/\/+$/, '').toLowerCase();
 
-  for (const { q, locale } of queries.slice(0, 4)) {
+  for (const { q, locale, scope } of queries.slice(0, 6)) {
     try {
-      const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}&$top=6`;
+      const scopeParam = scope ? `&scope=${encodeURIComponent(scope)}` : '';
+      const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}${scopeParam}&$top=10`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.124.0',
+          'User-Agent': 'WindowsFixWizard-LinkRepair/3.124.2',
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)
@@ -1111,7 +1252,10 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
         const hay = `${lastSlug} ${cleanTitle.toLowerCase()}`;
         const primaryHay = `${norm} ${cleanTitle.toLowerCase()}`;
         const isQnaForum = /\/answers\/(questions|comments)\//.test(norm);
-        const isCuratedDoc = /\/(troubleshoot|windows-client|windows-hardware|defender-endpoint|windows\/win32|windows\/deployment|support)\//.test(norm);
+        const isCuratedDoc =
+          /\/(troubleshoot\/windows-|windows-client|windows-server\/get-started|windows-server\/storage|windows-hardware\/drivers|defender-endpoint|windows\/win32\/appxpkg|windows\/msix|windows\/deployment|windows\/release-health|support\/)/.test(
+            norm
+          );
         const isApiMethodRef = /\/windows\/win32\/api\/[^/]+\/nf-/.test(norm);
         let score = 0;
         const primaryCodeMatched =
@@ -1126,36 +1270,39 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
         if (primaryCodeMatched) {
           score += 100;
         } else if (descCodeMatched) {
-          score += 55;
+          score += 60;
         }
         let tokenMatches = 0;
+        let descTokenMatches = 0;
         for (const tok of techTokens) {
           if (matchTokenWithStem(hay, tok)) {
-            score += 15;
+            score += 16;
             tokenMatches++;
+          } else if (cleanDesc && matchTokenWithStem(cleanDesc, tok)) {
+            score += 6;
+            descTokenMatches++;
           }
         }
-        if (hitIdx <= 1 && (primaryCodeMatched || tokenMatches >= 2)) {
-          score += 20;
+        if (hitIdx <= 2 && (primaryCodeMatched || tokenMatches >= 2)) {
+          score += 18;
         }
-        // Only grant /troubleshoot/ bonus when the article already matches the error code or at least 2 specific topic tokens
-        if ((codeMatched || tokenMatches >= 2) && /\/(troubleshoot|debugger|bug-check|support)\/|error-|resolve-|recovering-from-/.test(norm)) {
+        if ((codeMatched || tokenMatches >= 1) && /\/(troubleshoot|debugger|bug-check|support)\/|error-|resolve-|recovering-from-/.test(norm)) {
           score += 35;
         }
-        if (isCuratedDoc && (codeMatched || tokenMatches >= 2)) {
-          score += 25;
+        if (isCuratedDoc && (codeMatched || tokenMatches >= 1 || descTokenMatches >= 2)) {
+          score += 30;
         }
         if (isApiMethodRef) {
-          score -= 25;
+          score -= 35;
         }
         if (/\/windows-client\//.test(norm)) {
           score += 10;
-        } else if (/\/windows-server\//.test(norm) && !/windows\s*server/i.test(`${titleEn} ${titleKo}`)) {
-          score -= 10;
+        } else if (/\/windows-server\//.test(norm) && !/windows\s*server/i.test(`${titleEn} ${titleKo}`) && !/activation|kms|slmgr|smb/.test(norm)) {
+          score -= 8;
         }
         if (isQnaForum) {
           // Strongly deprioritize Q&A forum threads behind curated official documentation
-          score -= 45;
+          score -= 55;
         }
         if (/\/resources\/?$|overview\/?$/i.test(norm)) {
           score -= 40;
@@ -1163,8 +1310,13 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
         if (locale === 'ko-kr' && score > 0 && !isQnaForum) {
           score += 5;
         }
-        // Enforce minimum semantic relevance threshold so unrelated articles or low-signal Q&A threads are skipped
-        if ((primaryCodeMatched && score >= 55) || (descCodeMatched && !isApiMethodRef && score >= 55) || (tokenMatches >= 2 && score >= 50)) {
+        // Accept high-confidence code matches, curated official docs with topic overlap, or Q&A only when exact error code matches strongly
+        const passes =
+          (primaryCodeMatched && score >= 45) ||
+          (descCodeMatched && !isApiMethodRef && score >= 45) ||
+          (isCuratedDoc && !isQnaForum && !isApiMethodRef && (tokenMatches >= 1 || descTokenMatches >= 2) && score >= 45) ||
+          (!isQnaForum && tokenMatches >= 2 && score >= 50);
+        if (passes) {
           scoredResults.push({
             url: hitUrl,
             title: cleanTitle || 'Microsoft Learn Official Documentation',
@@ -1178,7 +1330,175 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
     }
   }
   scoredResults.sort((a, b) => b.score - a.score);
-  return scoredResults.slice(0, 8).map(({ score: _score, ...rest }) => rest);
+  return scoredResults.slice(0, 10).map(({ score: _score, ...rest }) => rest);
+}
+
+/**
+ * Curated canonical official Microsoft Learn / Support candidates by Windows error topic.
+ * Always passes through live strict HTTP 200 verification before any candidate can be accepted.
+ */
+function getCuratedMicrosoftFallbackCandidates(
+  issue: {
+    code?: string;
+    title?: string;
+    title_en?: string;
+    category?: string;
+    symptoms?: string;
+  },
+  brokenUrl: string
+): Array<{ url: string; title: string; reason: string }> {
+  const blob = `${issue.code || ''} ${issue.title || ''} ${issue.title_en || ''} ${issue.category || ''} ${issue.symptoms || ''} ${brokenUrl}`.toLowerCase();
+  const list: Array<{ url: string; title: string; reason: string }> = [];
+
+  if (/slmgr|kms|0xc004f012|0xc004f069|0xc004fc03|volume\s*licens/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-server/get-started/activation-slmgr-vbs-options',
+        title: 'Slmgr.vbs Options for Obtaining Volume Activation Information',
+        reason: '볼륨 라이선스 및 slmgr.vbs 정품 인증 명령 공식 Microsoft Learn 가이드'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes',
+        title: 'Troubleshoot Windows activation error codes',
+        reason: 'Windows KMS/볼륨 정품 인증 오류 코드 공식 Microsoft Learn 문제 해결 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys',
+        title: 'Key Management Services (KMS) client activation and product keys',
+        reason: 'KMS 클라이언트 제품 키 및 활성화 구성 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/deployment/volume-activation/activate-using-key-management-service-vamt',
+        title: 'Activate using Key Management Service',
+        reason: 'KMS 볼륨 정품 인증 구성 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://support.microsoft.com/en-us/windows/activation/get-help-with-windows-activation-errors',
+        title: 'Get help with Windows activation errors',
+        reason: 'Windows 정품 인증 오류 공식 Microsoft 지원 가이드'
+      }
+    );
+  } else if (/정품\s*인증|정품인증|activation|0xc004/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes',
+        title: 'Troubleshoot Windows activation error codes',
+        reason: 'Windows 정품 인증 오류 코드 공식 Microsoft Learn 문제 해결 문서'
+      },
+      {
+        url: 'https://support.microsoft.com/en-us/windows/activation/get-help-with-windows-activation-errors',
+        title: 'Get help with Windows activation errors',
+        reason: 'Windows 정품 인증 오류 공식 Microsoft 지원 가이드'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-server/get-started/kms-activation-planning',
+        title: 'Key Management Services (KMS) activation planning',
+        reason: 'KMS 정품 인증 서버/클라이언트 구성 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-server/get-started/activation-slmgr-vbs-options',
+        title: 'Slmgr.vbs Options for Obtaining Volume Activation Information',
+        reason: 'slmgr.vbs 정품 인증 진단 옵션 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  if (/network\s*share|네트워크\s*공유|공유\s*폴더|smb|0x80072efd|0x80070035|원격\s*접속|remote\s*connection/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer',
+        title: "Can't access shared folders from File Explorer - Windows Client",
+        reason: 'Windows 네트워크 공유 폴더 연결 실패 공식 Microsoft Learn 문제 해결 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3',
+        title: 'Detect, enable, and disable SMBv1, SMBv2, and SMBv3 in Windows',
+        reason: 'Windows SMB 네트워크 공유 연결 진단 및 구성 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/remote-desktop-cannot-connect-remote-computer',
+        title: "Remote Desktop Can't Connect to the Remote Computer",
+        reason: '원격 연결 실패 및 네트워크 시간 초과 진단 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  if (/app-?installer|msix|appx|microsoft\s*store|스토어|0x80073cf|0x80073d|0x800706fd/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues',
+        title: 'Troubleshoot installation issues with the App Installer file',
+        reason: 'App Installer / MSIX 앱 패키지 설치 오류 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting',
+        title: 'Troubleshooting packaging, deployment, and query of Windows apps',
+        reason: 'AppX / Microsoft Store 앱 패키지 배포 오류 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/microsoft-store-apps-fail-to-start',
+        title: 'Microsoft Store Apps fail to start if default registry or file permissions modified',
+        reason: 'Microsoft Store 앱 실행 및 패키지 등록 문제 해결 공식 문서'
+      }
+    );
+  }
+
+  if (/compatib|호환성|troubleshooter|프리징|freez|성능|0x8007001e|0x800706fd/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting',
+        title: 'Windows-based computer freeze troubleshooting',
+        reason: 'Windows 성능 저하 및 프리징 원인 진단 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-troubleshooters/active-and-retired-troubleshooters-windows-10',
+        title: 'Active and retired troubleshooters for Windows 10 and Windows 11',
+        reason: 'Windows 호환성 및 시스템 문제 해결사 공식 Microsoft Learn 안내'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/compatibility/',
+        title: 'Windows application compatibility',
+        reason: '레거시 앱 호환성 해결 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  if (/driver.*sign|서명|0x80070672/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signing',
+        title: 'Driver signing - Windows drivers',
+        reason: 'Windows 드라이버 서명 요구사항 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/install/trusted-root-certification-authorities-certificate-store',
+        title: 'Trusted Root Certification Authorities Certificate Store',
+        reason: '신뢰할 수 있는 드라이버/패키지 서명 인증서 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting',
+        title: 'Troubleshooting packaging, deployment, and query of Windows apps',
+        reason: '패키지 서명 및 등록 충돌 문제 해결 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  if (/release-health/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information',
+        title: 'Windows 11 release information',
+        reason: 'Windows 11 릴리스 상태 및 업데이트 정보 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2',
+        title: 'Resolved issues in Windows 11, version 24H2',
+        reason: 'Windows 11 알려진 문제 및 해결 현황 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  return list;
 }
 
 /**
@@ -1186,7 +1506,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
  * 0. Query live Microsoft Learn Search API for real canonical HTTP 200 URLs
  * 1. Keyless AI providers (Pollinations, OVHcloud, Duck.ai, Custom Public HTTPS Keyless) rank/supplement candidates
  * 2. Keyed Free-Tier AI providers (Groq, Mistral, NVIDIA, Cohere, OpenRouter :free, Cloudflare, HF, Cerebras, DeepInfra)
- * 3. Direct verified Microsoft Learn Search API candidates if LLM candidates fail HTTP verification
+ * 3. Direct verified Microsoft Learn Search API + Curated Official Topic Catalog candidates
  * 4. Gemini Search Grounding Fallback (`gemini-4-hydrogen` + googleSearch tool)
  */
 export async function discoverOfficialMicrosoftReplacement(params: {
@@ -1199,11 +1519,13 @@ export async function discoverOfficialMicrosoftReplacement(params: {
     symptoms?: string;
   };
   brokenUrl: string;
+  existingSourceUrls?: string[];
   geminiApiKey?: string;
   registry?: AiModelRegistry;
 }): Promise<DiscoveredMicrosoftUrlResult | null> {
-  const { issue, brokenUrl } = params;
+  const { issue, brokenUrl, existingSourceUrls } = params;
   const registry = params.registry || loadAiModelRegistry();
+  const verifyOpts = { existingSourceUrls };
 
   // Step 0: Fetch live canonical URLs from Microsoft Learn Official Search API
   const msLearnCandidates = await searchMicrosoftLearnOfficialDocs({ issue, brokenUrl }).catch(() => []);
@@ -1247,7 +1569,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
     'deepinfra'
   ];
 
-  // Tier 1: Unified Keyless / Zero-Signup AI Pool + MS Learn Search candidates
+  // Tier 1: Unified Keyless / Zero-Signup AI Pool + non-Q&A MS Learn Search candidates
   if (registry.keylessFallbackEnabled !== false) {
     try {
       const keylessRes = await callUnifiedKeylessPool(safeExternalPrompt, {
@@ -1264,7 +1586,8 @@ export async function discoverOfficialMicrosoftReplacement(params: {
           keylessRes.provider,
           keylessRes.modelUsed,
           'keyless',
-          issue
+          issue,
+          { ...verifyOpts, allowQna: false }
         );
         if (verified) return verified;
       }
@@ -1290,7 +1613,15 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       if (res?.text) {
         recordRegistryUsage(pid, res.modelUsed, false);
         const candidates = extractCandidateUrlsFromAiResponse(res.text, msLearnCandidates);
-        const verified = await verifyCandidateList(candidates, brokenUrl, pid, res.modelUsed, 'free-key', issue);
+        const verified = await verifyCandidateList(
+          candidates,
+          brokenUrl,
+          pid,
+          res.modelUsed,
+          'free-key',
+          issue,
+          { ...verifyOpts, allowQna: false }
+        );
         if (verified) return verified;
       }
     } catch {
@@ -1298,7 +1629,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
     }
   }
 
-  // Tier 3: Direct Microsoft Learn Official Search API fallback (works even if all LLMs failed or returned 404 guesses)
+  // Tier 3: Direct Microsoft Learn Official Search API fallback (non-Q&A docs first)
   if (msLearnCandidates.length > 0) {
     const directVerified = await verifyCandidateList(
       msLearnCandidates,
@@ -1306,9 +1637,39 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       'microsoft-learn-search',
       'learn.microsoft.com/api/search',
       'keyless',
-      issue
+      issue,
+      { ...verifyOpts, allowQna: false }
     );
     if (directVerified) return directVerified;
+  }
+
+  // Tier 3b: Curated Official Microsoft Topic Catalog fallback (still requires live strict HTTP 200 verification)
+  const curatedCandidates = getCuratedMicrosoftFallbackCandidates(issue, brokenUrl);
+  if (curatedCandidates.length > 0) {
+    const curatedVerified = await verifyCandidateList(
+      curatedCandidates,
+      brokenUrl,
+      'microsoft-official-catalog',
+      'curated-ms-docs-http200',
+      'keyless',
+      issue,
+      { ...verifyOpts, allowQna: false }
+    );
+    if (curatedVerified) return curatedVerified;
+  }
+
+  // Tier 3c: Microsoft Q&A verified HTTP 200 fallback (only if zero non-Q&A official docs matched)
+  if (msLearnCandidates.length > 0) {
+    const qnaVerified = await verifyCandidateList(
+      msLearnCandidates,
+      brokenUrl,
+      'microsoft-learn-search',
+      'learn.microsoft.com/api/search',
+      'keyless',
+      issue,
+      { ...verifyOpts, allowQna: true }
+    );
+    if (qnaVerified) return qnaVerified;
   }
 
   // Tier 4: Gemini Search Grounding Fallback (runs ONLY if Free/Keyless/MS-Learn tiers yielded no verified HTTP 200 MS URL)
@@ -1358,7 +1719,8 @@ export async function discoverOfficialMicrosoftReplacement(params: {
           'gemini-search',
           modelName,
           'gemini-search',
-          issue
+          issue,
+          { ...verifyOpts, allowVertexGroundingRedirect: true }
         );
         if (verified) return verified;
       } catch (err: any) {
@@ -1539,6 +1901,7 @@ export async function runAutonomousLinkRepairCycle(options: {
     try {
       const origUrlBad =
         hasMalformedSupportMicrosoftUrl(brokenUrl) ||
+        hasInvalidMicrosoftLearnPattern(brokenUrl) ||
         isGenericMicrosoftLandingUrl(brokenUrl) ||
         isOffTopicMicrosoftUrl(brokenUrl, issue);
       const origCheck = origUrlBad
@@ -1548,6 +1911,7 @@ export async function runAutonomousLinkRepairCycle(options: {
       const isTrulyHealthy =
         origCheck.reachable &&
         !hasMalformedSupportMicrosoftUrl(resolvedOrig) &&
+        !hasInvalidMicrosoftLearnPattern(resolvedOrig) &&
         !isGenericMicrosoftLandingUrl(resolvedOrig) &&
         !isOffTopicMicrosoftUrl(resolvedOrig, issue);
       if (isTrulyHealthy) {
@@ -1574,6 +1938,7 @@ export async function runAutonomousLinkRepairCycle(options: {
       const verified = await discoverOfficialMicrosoftReplacement({
         issue,
         brokenUrl,
+        existingSourceUrls: Array.isArray(issue.sourceUrls) ? issue.sourceUrls : undefined,
         geminiApiKey: options.geminiApiKey,
         registry
       });

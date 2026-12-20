@@ -11619,7 +11619,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, reset the network stack and retry the share connection."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
       "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/"
     ],
     "isLatest": true,
@@ -11630,12 +11630,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797504715295-0",
     "createdAt": "2026-12-17T19:44:37.899+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-share-connections"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00",
-    "updatedAt": "2026-12-19T07:08:04.520+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "업데이트",
@@ -11969,7 +11967,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys",
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -11979,12 +11977,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797505602120-0",
     "createdAt": "2026-12-17T19:59:15.612+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00",
-    "updatedAt": "2026-12-20T08:55:34.236+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "정품인증",
@@ -12281,8 +12277,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If activation still fails, run slmgr /rearm and retry; escalate with license event logs if the issue persists."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/activation/servicing-aktivate-windows-kms",
-      "https://support.microsoft.com/en-us/windows/activate-windows"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes",
+      "https://learn.microsoft.com/en-us/windows-server/get-started/activation-slmgr-vbs-options"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -12292,12 +12288,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797505636784-8",
     "createdAt": "2026-12-17T20:05:21.919+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/activation/servicing-aktivate-windows-kms",
-      "https://support.microsoft.com/en-us/windows/activate-windows"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "정품인증",
@@ -12324,8 +12318,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If it continues, reboot and run slmgr /ato again; contact Microsoft support or IT if the issue repeats."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/activate-windows",
-      "https://learn.microsoft.com/en-us/windows/activation/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes",
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-activation/activate-using-active-directory-based-activation-client"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -12335,12 +12329,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797505641344-9",
     "createdAt": "2026-12-17T20:05:21.919+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/activate-windows",
-      "https://learn.microsoft.com/en-us/windows/activation/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "하드웨어/드라이버",
@@ -12403,8 +12395,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If it continues, uninstall the app, reinstall it from the Store, and wait for initial cache creation on first launch."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/windows/store-app-install-issues",
-      "https://learn.microsoft.com/en-us/windows/release-health/"
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -12414,12 +12406,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797507563909-1",
     "createdAt": "2026-12-17T20:11:21.751+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/windows/store-app-install-issues",
-      "https://learn.microsoft.com/en-us/windows/release-health/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "스토어/앱",
@@ -12826,8 +12816,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, run the app in a virtual machine or a dedicated compatibility Windows environment, and consider rolling back with a system restore point or reverting recent updates/driver changes."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/windows/program-compatibility-troubleshooter",
-      "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
+      "https://learn.microsoft.com/en-us/defender-endpoint/tune-performance-defender-antivirus"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -12837,12 +12827,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797574474404-0",
     "createdAt": "2026-12-18T15:11:13.403+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/windows/program-compatibility-troubleshooter",
-      "https://support.microsoft.com/windows/use-the-program-compatibility-troubleshooter"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "시스템/블루스크린",
@@ -13140,7 +13128,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Reboot and launch the app. If it still fails, update Windows and Store components, then try again."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -13150,11 +13138,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797576881044-1",
     "createdAt": "2026-12-18T15:53:31.538+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/uwp/packaging/app-installer"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13181,7 +13168,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Check the AppX deployment and application logs in Event Viewer for signature, path, or permission errors, and proceed based on those specific entries."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/windows/release-health/windows-release-health"
+      "https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -13191,11 +13178,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797577476979-0",
     "createdAt": "2026-12-18T16:03:37.815+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/windows/release-health/windows-release-health"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "스토어/앱",
@@ -13222,7 +13208,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, uninstall the app from Settings > Apps > Installed apps, reinstall it from the Store, and update Windows components if needed."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -13232,11 +13218,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797577749020-0",
     "createdAt": "2026-12-18T16:08:01.227+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/develop/app-installer/troubleshoot"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "id": "gh-0x00000077-mxsswwmf-1",
@@ -13387,7 +13372,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If activation still fails, run Windows updates and the activation troubleshooter, then contact Microsoft support with license details if needed."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -13397,11 +13382,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797606329130-0",
     "createdAt": "2026-12-19T00:04:35.741+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/slmgr"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:28.913+09:00",
+    "updatedAt": "2026-12-20T15:49:28.913+09:00"
   },
   {
     "category": "네트워크",
@@ -14053,8 +14037,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, create a new local administrator account and test app installation there to determine whether the problem is profile-specific or system-wide."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/appx-deployment-errors",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/code-signing-reqs"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -14064,12 +14048,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797656854984-0",
     "createdAt": "2026-12-19T14:06:19.148+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/deployment/appx-deployment-errors",
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-signature-requirements"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:59.631+09:00",
+    "updatedAt": "2026-12-20T15:49:59.631+09:00"
   },
   {
     "id": "gh-0x8889001a-mxtz0jwn-1",
@@ -14436,7 +14418,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the PC, then retry downloading or updating the failed app in Microsoft Store to see whether 0x80073D34 repeats."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors"
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -14446,11 +14428,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "id": "ai-cron-1797664708829-0",
     "createdAt": "2026-12-19T16:18:18.340+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/apps/deploy/app-install-errors"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-20T15:49:59.631+09:00",
+    "updatedAt": "2026-12-20T15:49:59.631+09:00"
   },
   {
     "category": "하드웨어/드라이버",
