@@ -15148,16 +15148,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "사용자 설정 레지스트리 하이브 잠금으로 인한 앱 설정 로드 실패",
     "script": "Restart-Service -Name \"StateRepository\" -Force; Restart-Service -Name \"AppXSvc\" -Force; Get-AppXPackage -AllUsers -Name \"Microsoft.WindowsStore\" | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ForceApplicationShutdown}",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/appx/appx-packaging-deployment-and-querying-error-codes",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-10-app-store-error-0x80073d19/ef813d11-c917-488b-a3ff-01fb29792557"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting",
+      "https://learn.microsoft.com/ko-kr/windows/deployment/update/waas-wu-settings"
     ],
-    "updatedAt": "2026-08-10T16:55:08.493+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/win32/appx/appx-packaging-deployment-and-querying-error-codes",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-10-app-store-error-0x80073d19/ef813d11-c917-488b-a3ff-01fb29792557"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "updatedAt": "2026-12-22T06:10:34.755+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1782466702704-1",
@@ -15227,7 +15224,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "레지스트리 제한으로 인한 WebDAV 파일 크기 초과 오류",
     "script": "Set-ItemProperty -Path \"HKLM:\\\\SYSTEM\\\\CurrentControlSet\\\\Services\\\\WebClient\\\\Parameters\" -Name \"FileSizeLimitInBytes\" -Value 4294967295; Restart-Service WebClient",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/error-0x800700df-open-file-from-webdav-folder"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
     ],
     "category": "네트워크",
     "createdAt": {
@@ -15238,12 +15235,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "_seconds": 1777890542,
       "_nanoseconds": 814000000
     },
-    "updatedAt": "2026-08-10T16:55:08.749+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/error-0x800700df-open-file-from-webdav-folder"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "updatedAt": "2026-12-22T06:10:34.755+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1777880146215-1",
@@ -15266,7 +15261,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3315msgdesc",
-      "https://www.windowscentral.com/software-apps/windows-11/microsoft-confirms-windows-11-june-update-fixes-vpn-bugs"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15278,12 +15273,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "_seconds": 1777880146,
       "_nanoseconds": 215000000
     },
-    "updatedAt": "2026-08-10T16:55:08.865+09:00",
-    "brokenLinks": [
-      "https://www.windowscentral.com/software-apps/windows-11/microsoft-confirms-windows-11-june-update-fixes-vpn-bugs"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "updatedAt": "2026-12-22T06:10:34.755+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776762934956-2",
@@ -15313,7 +15306,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "OneDrive 기반 클라우드 파일 작업 실패 오류",
     "script": "%localappdata%\\Microsoft\\OneDrive\\onedrive.exe /reset; start-sleep -s 5; start %localappdata%\\Microsoft\\OneDrive\\onedrive.exe",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/office/fix-onedrive-sync-problems-0899b115-05f7-4502-9c91-3b5353160c94",
+      "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/troubleshoot-sync-issues",
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80070186-the-cloud-operation-was/02685791-356c-482d-8868-9844f23605a9"
     ],
     "category": "파일 시스템/저장소",
@@ -15321,13 +15314,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "_seconds": 1777890542,
       "_nanoseconds": 814000000
     },
-    "updatedAt": "2026-08-10T16:55:08.981+09:00",
+    "updatedAt": "2026-12-22T06:10:34.755+09:00",
     "brokenLinks": [
-      "https://support.microsoft.com/en-us/office/fix-onedrive-sync-problems-0899b115-05f7-4502-9c91-3b5353160c94",
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80070186-the-cloud-operation-was/02685791-356c-482d-8868-9844f23605a9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776686779008-0",
@@ -15363,7 +15355,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/error-codes-in-device-manager-in-windows-5bf4437b-74a7-3844-319d-29eb104d4128"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1777699217492-25",
@@ -15447,7 +15439,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://nvidia.custhelp.com/app/answers/detail/a_id/5157/~/after-updating-to-nvidia-game-ready-driver-461.09-or-newer%2C-some-desktop-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1785995874206-0",
@@ -15490,7 +15482,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/device-protection-in-windows-security-afa11526-de57-b1c5-599f-3a4c6a61c5da"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776609153617-0",
@@ -15592,7 +15584,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/vss-error-0x80042306-during-backup"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776853877939-10",
@@ -15679,7 +15671,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/wheauncorrectableerror-0x00000124-on-windows-11/a6fd772c-2c90-4886-8968-07d04e3c9889"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1780726194167-14",
@@ -15720,7 +15712,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/pin-error-0x80090027-windows-11/8ebbf989-ee6f-40bc-9d7a-18ff8676a086"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-cron-1785398433251-1",
@@ -15759,7 +15751,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-bitlocker-slows-down-ssd/8f1e29cf-a0e2-4638-b118-2e8609592237"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1781430151806-0",
@@ -15803,7 +15795,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1cg9yvx/windows_security_blank_page_not_available_issue/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776685858704-0",
@@ -15845,7 +15837,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/sharepoint/troubleshoot/sync/error-0x8007016a-when-syncing-files"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776684995888-2",
@@ -15889,7 +15881,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/app-start-menu-slow-to-open"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-cron-1780812035331-0",
@@ -15925,7 +15917,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-april-windows-updates-break-vpn-connections/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776610382326-1",
@@ -16048,7 +16040,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-cron-1785974537322-3",
@@ -16091,7 +16083,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1780726191384-6",
@@ -16175,7 +16167,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776686585148-1",
@@ -16215,7 +16207,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776686350955-0",
@@ -16253,7 +16245,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-cron-1784448031145-0",
@@ -16301,7 +16293,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16375,8 +16367,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "_nanoseconds": 504000000
     },
     "updatedAt": "2026-08-10T16:55:11.855+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/cant-establish-powershell-remote-session-using-winrm"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776686727949-2",
@@ -16409,8 +16404,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
     ],
     "updatedAt": "2026-08-10T16:55:11.977+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1d4--ucmucsi-livedump",
+      "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1782097422478-2",
@@ -16448,7 +16447,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     },
     "updatedAt": "2026-08-10T16:55:12.094+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776854653703-52",
@@ -16487,7 +16487,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "updatedAt": "2026-08-10T16:55:12.218+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1776763814076-0",
@@ -16525,7 +16526,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     },
     "updatedAt": "2026-08-10T16:55:12.331+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1786526217844-36",
@@ -16567,8 +16569,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:57.844+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/fix-for-videotdrfailure-0x00000116-bluescreen/ee1c48ea-f2ee-48f5-a0bc-979927623910"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1777801954403-21",
@@ -16604,8 +16609,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
     ],
     "updatedAt": "2026-08-10T16:55:12.453+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-cron-1779768119137-0",
@@ -16646,8 +16654,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "symptoms": "Western Digital Black SN770, Blue SN580 등 DRAM-less SSD 모델을 사용하는 PC에서 Windows 11 24H2 업데이트 적용 후, Host Memory Buffer(HMB) 할당 이슈로 인해 stornvme.sys 드라이버 관련 블루스크린(BSOD)이 발생하거나 시스템이 무작위로 멈추는(프리징) 현상.",
     "category": "시스템/블루스크린",
     "updatedAt": "2026-07-11T16:01:33.079+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wd-sn770-bsod/06e00196-8575-4089-a292-808fbca445cc",
+      "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1783163497748-0",
@@ -16687,8 +16699,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
     ],
     "updatedAt": "2026-12-21T19:42:01.250+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--status-system-process-terminated",
+      "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
   },
   {
     "id": "ai-1781428331684-0",
