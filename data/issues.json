@@ -14858,8 +14858,8 @@
       "Restart your computer."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2",
-      "https://support-en.wd.com/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -14870,12 +14870,10 @@
       "_seconds": 1776683308,
       "_nanoseconds": 219000000
     },
-    "updatedAt": "2026-08-10T16:55:07.682+09:00",
-    "hasBrokenLinks": true,
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
-    ],
-    "lastLinkCheckAt": "2026-09-10T09:00:37.917+09:00"
+    "updatedAt": "2026-12-21T19:45:30.232+09:00",
+    "hasBrokenLinks": false,
+    "brokenLinks": [],
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776855412675-0",
@@ -14899,7 +14897,7 @@
       "Temporarily disable third-party security software or monitoring agents to verify memory leaks."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-2019-and-2020-troubleshooting",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-poolmon-to-find-a-kernel-mode-memory-leak"
     ],
     "isLatest": true,
@@ -14913,12 +14911,10 @@
       "_seconds": 1776855412,
       "_nanoseconds": 675000000
     },
-    "updatedAt": "2026-08-10T16:55:07.856+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-2019-and-2020-troubleshooting"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:00:51.717+09:00"
+    "updatedAt": "2026-12-21T19:45:30.232+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1777612237964-7",
@@ -14985,7 +14981,7 @@
       "Open Registry Editor (regedit) and inspect 'HKLM\\SYSTEM\\CurrentControlSet\\Control\\ProductOptions'. If the keys are modified or corrupted, perform a System Restore."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-9a--system-license-violation"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9a--system-license-violation"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -14994,11 +14990,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:17:02.800+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-9a--system-license-violation"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:01:06.017+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00",
+    "updatedAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776762735580-0",
@@ -15024,7 +15019,7 @@
       "Verify that the warning in Windows Security > Device Security has cleared."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/security-dashboard-and-safety-features-in-windows-security-7a5697d8-6f17-d576-963d-4c3114f61f7d"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15035,12 +15030,10 @@
       "_seconds": 1776762735,
       "_nanoseconds": 580000000
     },
-    "updatedAt": "2026-08-10T16:55:08.127+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/security-dashboard-and-safety-features-in-windows-security-7a5697d8-6f17-d576-963d-4c3114f61f7d"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:01:16.817+09:00"
+    "updatedAt": "2026-12-21T19:45:30.232+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1780818768790-0",
@@ -15117,14 +15110,12 @@
     "script": "# Temporarily disable Hypervisor-Protected Code Integrity (HVCI) to bypass Secure Kernel blocks\n$hvciPath = \"HKLM:\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\DeviceGuard\\\\Scenarios\\\\HypervisorEnforcedCodeIntegrity\"\nif (-not (Test-Path $hvciPath)) { New-Item -Path $hvciPath -Force }\nSet-ItemProperty -Path $hvciPath -Name \"Enabled\" -Value 0 -PropertyType DWord -Force\n# Ensure Virtualization-Based Security (VBS) config is set to zero\nSet-ItemProperty -Path \"HKLM:\\\\SYSTEM\\\\CurrentControlSet\\\\Control\\\\Lsa\" -Name \"LsaCfgFlags\" -Value 0 -PropertyType DWord -Force",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x18b--secure-kernel-error",
-      "https://answers.microsoft.com/en-us/windows/forum/all/securekernelerror-0x18b-crash-on-windows-11"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x18b--secure-kernel-error"
     ],
-    "updatedAt": "2026-08-14T17:54:20.464+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/securekernelerror-0x18b-crash-on-windows-11"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:01:42.617+09:00"
+    "updatedAt": "2026-12-21T19:45:30.232+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776929582813-0",
@@ -15164,7 +15155,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-10-app-store-error-0x80073d19/ef813d11-c917-488b-a3ff-01fb29792557"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:01:52.218+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1782466702704-1",
@@ -15250,7 +15241,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/error-0x800700df-open-file-from-webdav-folder"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:01:58.318+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1777880146215-1",
@@ -15290,7 +15281,7 @@
       "https://www.windowscentral.com/software-apps/windows-11/microsoft-confirms-windows-11-june-update-fixes-vpn-bugs"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:02:05.818+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776762934956-2",
@@ -15334,7 +15325,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80070186-the-cloud-operation-was/02685791-356c-482d-8868-9844f23605a9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:02:14.117+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776686779008-0",
@@ -15370,7 +15361,7 @@
       "https://support.microsoft.com/en-us/topic/error-codes-in-device-manager-in-windows-5bf4437b-74a7-3844-319d-29eb104d4128"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:02:18.517+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1777699217492-25",
@@ -15450,10 +15441,11 @@
     },
     "updatedAt": "2026-08-10T16:55:09.336+09:00",
     "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/bsod-win32k-power-watchdog-timeout-0x0000019c/0b17849c-f94d-4c31-b66b-4e112cb927b5"
+      "https://answers.microsoft.com/en-us/windows/forum/all/bsod-win32k-power-watchdog-timeout-0x0000019c/0b17849c-f94d-4c31-b66b-4e112cb927b5",
+      "https://nvidia.custhelp.com/app/answers/detail/a_id/5157/~/after-updating-to-nvidia-game-ready-driver-461.09-or-newer%2C-some-desktop-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:02:29.091+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1785995874206-0",
@@ -15496,7 +15488,7 @@
       "https://support.microsoft.com/en-us/windows/device-protection-in-windows-security-afa11526-de57-b1c5-599f-3a4c6a61c5da"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:02:34.517+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776609153617-0",
@@ -15598,7 +15590,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/vss-error-0x80042306-during-backup"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:02:46.217+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776853877939-10",
@@ -15685,7 +15677,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/wheauncorrectableerror-0x00000124-on-windows-11/a6fd772c-2c90-4886-8968-07d04e3c9889"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-09-10T09:02:54.817+09:00"
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1780726194167-14",
@@ -15722,8 +15714,11 @@
       "_seconds": 1788325703,
       "_nanoseconds": 730000000
     },
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/pin-error-0x80090027-windows-11/8ebbf989-ee6f-40bc-9d7a-18ff8676a086"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-cron-1785398433251-1",
@@ -15758,8 +15753,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-30T17:00:33.597+09:00",
     "updatedAt": "2026-08-10T16:55:10.191+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-bitlocker-slows-down-ssd/8f1e29cf-a0e2-4638-b118-2e8609592237"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1781430151806-0",
@@ -15798,8 +15796,12 @@
       "_nanoseconds": 806000000
     },
     "updatedAt": "2026-08-10T16:55:10.308+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available/5e7960cf-193d-4c31-97b7-59b9598816cb",
+      "https://reddit.com/r/WindowsHelp/comments/1cg9yvx/windows_security_blank_page_not_available_issue/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776685858704-0",
@@ -15837,8 +15839,11 @@
       "_nanoseconds": 814000000
     },
     "updatedAt": "2026-08-10T16:55:10.426+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/sharepoint/troubleshoot/sync/error-0x8007016a-when-syncing-files"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776684995888-2",
@@ -15878,8 +15883,11 @@
       "_nanoseconds": 815000000
     },
     "updatedAt": "2026-08-10T16:55:10.539+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/app-start-menu-slow-to-open"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-cron-1780812035331-0",
@@ -15911,8 +15919,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T15:00:35.736+09:00",
     "updatedAt": "2026-08-10T16:55:10.658+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-april-windows-updates-break-vpn-connections/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776610382326-1",
@@ -15952,7 +15963,8 @@
       "_nanoseconds": 647000000
     },
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1777801959872-35",
@@ -15990,7 +16002,8 @@
     "createdAt": "2026-05-03T09:52:39.872Z",
     "updatedAt": "2026-08-10T16:55:10.892+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-cron-1784451637518-3",
@@ -16028,8 +16041,12 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T18:00:38.007+09:00",
     "updatedAt": "2026-08-10T16:55:11.015+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-context-menu-is-extremely-slow/c75b8719-2169-450f-a459-7b3d30906803",
+      "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-cron-1785974537322-3",
@@ -16067,8 +16084,12 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T09:02:20.723+09:00",
     "updatedAt": "2026-08-10T16:55:11.133+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-issues-no-internet-secured/3b75a1d7-2b7e-401d-93be-31951590b1cb",
+      "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1780726191384-6",
@@ -16108,7 +16129,8 @@
       "_nanoseconds": 907000000
     },
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1790731324455-2",
@@ -16147,8 +16169,11 @@
       "_seconds": 1790731324,
       "_nanoseconds": 455000000
     },
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776686585148-1",
@@ -16184,8 +16209,11 @@
       "_nanoseconds": 148000000
     },
     "updatedAt": "2026-08-10T16:55:11.372+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776686350955-0",
@@ -16219,8 +16247,11 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
     ],
     "updatedAt": "2026-08-10T16:55:11.507+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-cron-1784448031145-0",
@@ -16264,8 +16295,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:31.563+09:00",
     "updatedAt": "2026-08-10T16:55:11.627+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16301,7 +16335,8 @@
     ],
     "updatedAt": "2026-12-21T19:42:01.759+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-21T19:45:30.232+09:00"
   },
   {
     "id": "ai-1776764038504-0",
