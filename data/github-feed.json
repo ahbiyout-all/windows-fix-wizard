@@ -3,7 +3,7 @@
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "정품인증",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 328,
+  "totalIssuesCount": 1675,
   "newIssues": [
     {
       "id": "gh-0xc004f073-mxwjdjpq-1",
@@ -23,5 +23,6 @@
       "title": "Windows 정품 인증 오류 0xC004F017: 제품 키/에디션 불일치 및 디지털 라이선스 재연결 진단",
       "category": "정품인증"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-21T10:42:02.687Z"
 }
