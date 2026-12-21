@@ -1,6 +1,29 @@
-# Patch Note - System Update (v3.124.2)
+# Patch Note - System Update (v3.125.0)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.125.0] - 2026-12-21 (KST)
+
+### 🚀 Major New Features & Integrations
+- **데이터 백업/복원(Dry-Run) ➔ GitHub 저장소 자동 푸시 연동 (`server.ts`, `src/App.tsx`)**:
+  - `POST /api/admin/restore`에 `pushToGithub`·`overwriteRemoteGithub` 옵션을 추가해, 이슈 데이터 복원(단일/다중 컬렉션, `merge`·`skip_existing`·`overwrite`) 직후 `pushUpdatedIssuesToGithubIfConfigured()`를 통해 `data/issues.json`, `src/data/knownIssues.ts`, `data/github-feed.json`을 GitHub에 원자적으로 자동 푸시합니다.
+  - GitHub Pages 정적 환경의 Dry-Run 복원 실행 시에도 설정된 PAT가 있으면 `data/issues.json`을 GitHub API로 직접 푸시하고, 토큰 미설정·실패·빈 덮어쓰기 차단 시에는 기존처럼 수동 커밋용 `issues.json` 자동 다운로드 폴백으로 안전하게 전환됩니다.
+
+### 🛡️ Security Hardening & Authentication
+- **원격 덮어쓰기 이중 확인 및 빈 데이터셋 차단 가드 (`server.ts`, `src/App.tsx`)**:
+  - 원격 GitHub `data/issues.json` 덮어쓰기(`overwriteRemote: true`)는 복원 전략이 `overwrite`이고 사용자가 별도 경고 체크박스를 명시적으로 활성화한 경우에만 허용되며, 기본값은 원격 전용 최신 항목을 보존하는 **안전 병합(Union-Merge)**으로 유지됩니다.
+  - `pushUpdatedIssuesToGithubIfConfigured()`, `/api/admin/restore`, `/api/github/push-to-repo` 전반에 **빈 데이터셋 덮어쓰기 자동 차단(`empty_overwrite_blocked`)** 가드를 적용하고, 복원 전략 허용값(`merge` / `skip_existing` / `overwrite`) 검증을 추가했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **백업 파일 `KnownIssue` 컬렉션 키 정규화 & 결과 리포트 정직화 (`src/App.tsx`)**:
+  - Dry-Run 복원 페이로드 전송 시 `KnownIssue` 키를 서버 표준 `issues`로 정규화해 누락 없이 복원·동기화되도록 수정했습니다.
+  - 복원 완료 알림에 실제 GitHub 동기화 상태(커밋 SHA, 변경 없음, 안전 병합/원격 덮어쓰기 구분, PAT 미설정 보류, 빈 데이터 차단 등)를 정확히 표시하고, 모달 닫기·파일 재선택·전략 전환 시 원격 덮어쓰기 옵션을 자동 초기화합니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **Dry-Run 모달 GitHub 자동 푸시 제어 패널 추가 (`src/App.tsx`)**:
+  - `issues` 컬렉션이 선택된 경우에만 **복원 적용 직후 GitHub 저장소 자동 푸시** 토글과(`overwrite` 선택 시 노출되는) **원격 GitHub `data/issues.json`도 완전 덮어쓰기** 하위 옵션을 표시하도록 구성하고 주요 버전을 `v3.125.0`으로 동기화했습니다.
 
 ---
 

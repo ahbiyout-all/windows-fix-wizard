@@ -340,7 +340,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.124.2';
+  return '3.125.0';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -3262,9 +3262,10 @@ async function decodeGithubFileJson(
 async function pushUpdatedIssuesToGithubIfConfigured(
   commitMessage: string,
   includeRepairLog = true,
-  options: { syncFeed?: boolean } = {}
-): Promise<{ synced: boolean; skippedReason?: string; commitSha?: string; commitUrl?: string; mergedRemoteCount?: number }> {
+  options: { syncFeed?: boolean; overwriteRemote?: boolean } = {}
+): Promise<{ synced: boolean; skippedReason?: string; commitSha?: string; commitUrl?: string; mergedRemoteCount?: number; overwriteRemote?: boolean }> {
   try {
+    const overwriteRemote = options?.overwriteRemote === true;
     const ghConfig = readLocalCollection('github_config')[0] || {};
     const rawRepo = typeof ghConfig.repo === 'string' ? ghConfig.repo.trim() : '';
     const targetRepo = isValidGithubRepo(rawRepo)
@@ -3275,7 +3276,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
     const { token: authToken } = resolveServerGithubToken(ghConfig);
 
     if (!targetRepo || !authToken) {
-      return { synced: false, skippedReason: 'github_unconfigured' };
+      return { synced: false, skippedReason: 'github_unconfigured', overwriteRemote };
     }
 
     const headers: Record<string, string> = {
@@ -3320,15 +3321,23 @@ async function pushUpdatedIssuesToGithubIfConfigured(
 
       const stagedFiles: StagedRepoFile[] = [];
 
-      // 1. Stage data/issues.json with union-merge against latest remote
+      // 1. Stage data/issues.json (union-merge by default; exact replace only when overwriteRemote=true and non-empty)
       const remoteIssuesInfo = await readRemoteFileInfo('data/issues.json');
-      const remoteIssuesArr = Array.isArray(remoteIssuesInfo.remoteParsed)
-        ? remoteIssuesInfo.remoteParsed
-        : (Array.isArray(remoteIssuesInfo.remoteParsed?.issues) ? remoteIssuesInfo.remoteParsed.issues : []);
       const latestLocalIssues = readLocalCollection('issues');
-      const mergedIssuesRes = mergeRemoteIssuesSafe(latestLocalIssues, remoteIssuesArr);
-      finalIssues = mergedIssuesRes.merged;
-      mergedRemoteCount = mergedIssuesRes.addedFromRemote + mergedIssuesRes.updatedFromRemote;
+      if (overwriteRemote) {
+        if (!Array.isArray(latestLocalIssues) || latestLocalIssues.length === 0) {
+          return { synced: false, skippedReason: 'empty_overwrite_blocked', overwriteRemote: true };
+        }
+        finalIssues = latestLocalIssues;
+        mergedRemoteCount = 0;
+      } else {
+        const remoteIssuesArr = Array.isArray(remoteIssuesInfo.remoteParsed)
+          ? remoteIssuesInfo.remoteParsed
+          : (Array.isArray(remoteIssuesInfo.remoteParsed?.issues) ? remoteIssuesInfo.remoteParsed.issues : []);
+        const mergedIssuesRes = mergeRemoteIssuesSafe(latestLocalIssues, remoteIssuesArr);
+        finalIssues = mergedIssuesRes.merged;
+        mergedRemoteCount = mergedIssuesRes.addedFromRemote + mergedIssuesRes.updatedFromRemote;
+      }
       const issuesContentText = JSON.stringify(finalIssues, null, 2);
       const issuesBase64Clean = Buffer.from(issuesContentText, 'utf8').toString('base64').replace(/\s+/g, '');
       const issuesChanged = !(remoteIssuesInfo.remoteContentClean && remoteIssuesInfo.remoteContentClean === issuesBase64Clean);
@@ -3338,7 +3347,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
         fileSha: remoteIssuesInfo.fileSha,
         changed: issuesChanged,
         onAfterMerge: () => {
-          if (mergedRemoteCount > 0) {
+          if (!overwriteRemote && mergedRemoteCount > 0) {
             writeLocalCollection('issues', finalIssues);
           }
         }
@@ -3417,7 +3426,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
         for (const f of stagedFiles) {
           if (f.onAfterMerge) f.onAfterMerge();
         }
-        return { synced: true, skippedReason: 'no_changes', mergedRemoteCount };
+        return { synced: true, skippedReason: 'no_changes', mergedRemoteCount, overwriteRemote };
       }
 
       let commitSha: string | undefined;
@@ -3550,13 +3559,14 @@ async function pushUpdatedIssuesToGithubIfConfigured(
         synced: true,
         commitSha,
         commitUrl,
-        mergedRemoteCount
+        mergedRemoteCount,
+        overwriteRemote
       };
     }
 
     throw new Error('GitHub atomic push conflict retry exhausted');
   } catch (err: any) {
-    return { synced: false, skippedReason: err?.message || 'github_sync_error' };
+    return { synced: false, skippedReason: err?.message || 'github_sync_error', overwriteRemote: options?.overwriteRemote === true };
   }
 }
 
@@ -10670,8 +10680,45 @@ jobs:
 
   app.post("/api/admin/restore", requireAdmin, async (req, res) => {
     try {
-      const { collection = 'issues', data, collectionsData, strategy = 'merge', mode = strategy, skipAutoBackup = false } = req.body;
-      const effectiveStrategy = strategy || mode || 'merge';
+      const {
+        collection = 'issues',
+        data,
+        collectionsData,
+        strategy = 'merge',
+        mode = strategy,
+        skipAutoBackup = false,
+        pushToGithub = false,
+        overwriteRemoteGithub = false
+      } = req.body || {};
+      const allowedStrategies = new Set(['merge', 'skip_existing', 'overwrite']);
+      const rawStrategy = String(strategy || mode || 'merge').trim();
+      if (!allowedStrategies.has(rawStrategy)) {
+        return res.status(400).json({ success: false, error: "Invalid restore strategy. Allowed: merge, skip_existing, overwrite." });
+      }
+      const effectiveStrategy = rawStrategy as 'merge' | 'skip_existing' | 'overwrite';
+      const shouldPushToGithub = pushToGithub === true;
+      // Remote overwrite is strictly gated on BOTH local overwrite strategy AND explicit opt-in flag
+      const shouldOverwriteRemoteGithub = effectiveStrategy === 'overwrite' && overwriteRemoteGithub === true;
+      const runRestoreGithubSync = async (restoredIssuesCount: number) => {
+        if (!shouldPushToGithub) return null;
+        if (shouldOverwriteRemoteGithub && restoredIssuesCount === 0) {
+          return {
+            attempted: true,
+            synced: false,
+            skippedReason: 'empty_overwrite_blocked',
+            overwriteRemote: true
+          };
+        }
+        const syncRes = await pushUpdatedIssuesToGithubIfConfigured(
+          `♻️ [Restore] Applied ${effectiveStrategy} backup restore (${restoredIssuesCount} issues${shouldOverwriteRemoteGithub ? ', remote overwrite' : ''})`,
+          !shouldOverwriteRemoteGithub,
+          { syncFeed: true, overwriteRemote: shouldOverwriteRemoteGithub }
+        );
+        return {
+          attempted: true,
+          ...syncRes
+        };
+      };
       const allowedRestoreCols = new Set([
         'issues',
         'logs_admin',
@@ -10697,6 +10744,8 @@ jobs:
       // If multi-collection bundle passed
       if (collectionsData && typeof collectionsData === 'object') {
         let totalCount = 0;
+        let issuesRestoredInMulti = false;
+        let restoredIssuesTotal = 0;
         const restoredSummary: Record<string, any> = {};
 
         for (const [col, colItems] of Object.entries(collectionsData)) {
@@ -10705,6 +10754,7 @@ jobs:
           if (!safeCol || !allowedRestoreCols.has(safeCol)) continue;
 
           if (safeCol === 'issues') {
+            issuesRestoredInMulti = true;
             const safeIssueInputs = colItems.map(sanitizeRestoreObject).filter((d): d is Record<string, any> => d !== null);
             const validation = validateKnownIssuesData(safeIssueInputs);
             const validRecords = validation.validRecords.length > 0 ? validation.validRecords : safeIssueInputs;
@@ -10715,6 +10765,7 @@ jobs:
               await syncBundlesToFirestore();
               restoredSummary[safeCol] = { added: validRecords.length, updated: 0, skipped: 0, strategy: 'overwrite' };
               totalCount += validRecords.length;
+              restoredIssuesTotal = validRecords.length;
             } else if (effectiveStrategy === 'skip_existing') {
               const existingIds = new Set(currentIssues.map((i: any) => i.id).filter(Boolean));
               const existingKeys = new Set(currentIssues.map((i: any) => `${(i.code || '').toUpperCase().trim()}___${(i.title || '').toLowerCase().trim()}`));
@@ -10744,11 +10795,13 @@ jobs:
               await syncBundlesToFirestore();
               restoredSummary[safeCol] = { added, updated: 0, skipped, strategy: 'skip_existing' };
               totalCount += added;
+              restoredIssuesTotal = currentIssues.length;
             } else {
               // merge
               const resMerge = await saveIssuesToServer(validRecords);
               restoredSummary[safeCol] = { ...resMerge, strategy: 'merge' };
               totalCount += (resMerge.added + resMerge.updated);
+              restoredIssuesTotal = resMerge.totalCount ?? readLocalCollection('issues').length;
             }
           } else {
             const safeColItems = colItems.map(sanitizeRestoreObject).filter((d): d is Record<string, any> => d !== null);
@@ -10779,17 +10832,25 @@ jobs:
           }
         }
 
+        const githubSync = issuesRestoredInMulti ? await runRestoreGithubSync(restoredIssuesTotal) : null;
+        const ghSuffix = githubSync
+          ? (githubSync.synced
+            ? `, GitHub 동기화: ${githubSync.skippedReason === 'no_changes' ? '변경 없음' : (githubSync.commitSha ? String(githubSync.commitSha).slice(0, 7) : '완료')}${githubSync.overwriteRemote ? ' [덮어쓰기]' : ''}`
+            : `, GitHub 동기화 보류 (${githubSync.skippedReason || 'unknown'})`)
+          : '';
+
         await logSyncEvent({
           type: 'info',
           source: 'adminMultiRestore',
-          message: `다중 컬렉션 데이터 복원 완료 (총 ${totalCount}개 레코드 처리, 전략: ${effectiveStrategy})`
+          message: `다중 컬렉션 데이터 복원 완료 (총 ${totalCount}개 레코드 처리, 전략: ${effectiveStrategy}${ghSuffix})`
         });
 
         return res.json({
           success: true,
           strategy: effectiveStrategy,
           summary: restoredSummary,
-          autoBackupInfo
+          autoBackupInfo,
+          githubSync
         });
       }
 
@@ -10824,10 +10885,11 @@ jobs:
         if (effectiveStrategy === 'overwrite') {
           writeLocalCollection('issues', validRecordsToSave);
           await syncBundlesToFirestore();
+          const githubSync = await runRestoreGithubSync(validRecordsToSave.length);
           await logSyncEvent({
             type: 'info',
             source: 'adminRestoreOverwrite',
-            message: `이슈 DB 완전 덮어쓰기 완료 (총 ${validRecordsToSave.length}개 항목 대체)`
+            message: `이슈 DB 완전 덮어쓰기 완료 (총 ${validRecordsToSave.length}개 항목 대체${githubSync ? (githubSync.synced ? `, GitHub 동기화: ${githubSync.commitSha ? String(githubSync.commitSha).slice(0, 7) : '완료'}${githubSync.overwriteRemote ? ' [덮어쓰기]' : ''}` : `, GitHub 동기화 보류 (${githubSync.skippedReason || 'unknown'})`) : ''})`
           });
           return res.json({
             success: true,
@@ -10835,6 +10897,7 @@ jobs:
             strategy: 'overwrite',
             stats: { added: validRecordsToSave.length, updated: 0, skipped: 0 },
             autoBackupInfo,
+            githubSync,
             validation: {
               totalRecords: validation.totalRecords,
               validCount: validation.validCount,
@@ -10873,10 +10936,11 @@ jobs:
 
           writeLocalCollection('issues', localIssues);
           await syncBundlesToFirestore();
+          const githubSync = await runRestoreGithubSync(localIssues.length);
           await logSyncEvent({
             type: 'info',
             source: 'adminRestoreSkipExisting',
-            message: `이슈 DB 신규 항목만 추가 완료 (신규: ${added}개, 중복건너뜀: ${skipped}개)`
+            message: `이슈 DB 신규 항목만 추가 완료 (신규: ${added}개, 중복건너뜀: ${skipped}개${githubSync ? (githubSync.synced ? `, GitHub 동기화: ${githubSync.commitSha ? String(githubSync.commitSha).slice(0, 7) : '완료'}` : `, GitHub 동기화 보류 (${githubSync.skippedReason || 'unknown'})`) : ''})`
           });
 
           return res.json({
@@ -10885,6 +10949,7 @@ jobs:
             strategy: 'skip_existing',
             stats: { added, updated: 0, skipped },
             autoBackupInfo,
+            githubSync,
             validation: {
               totalRecords: validation.totalRecords,
               validCount: validation.validCount,
@@ -10895,10 +10960,11 @@ jobs:
 
         // Default 'merge'
         const result = await saveIssuesToServer(validRecordsToSave);
+        const githubSync = await runRestoreGithubSync(result.totalCount ?? readLocalCollection('issues').length);
         await logSyncEvent({
           type: 'info',
           source: 'adminRestore',
-          message: `온라인 백업 자료로 로컬 이슈 DB 복구/업데이트 완료 (입력: ${safeDataItems.length}개, 유효: ${validation.validCount}개, 신규: ${result.added}, 수정: ${result.updated})`
+          message: `온라인 백업 자료로 로컬 이슈 DB 복구/업데이트 완료 (입력: ${safeDataItems.length}개, 유효: ${validation.validCount}개, 신규: ${result.added}, 수정: ${result.updated}${githubSync ? (githubSync.synced ? `, GitHub 동기화: ${githubSync.commitSha ? String(githubSync.commitSha).slice(0, 7) : '완료'}` : `, GitHub 동기화 보류 (${githubSync.skippedReason || 'unknown'})`) : ''})`
         });
         return res.json({
           success: true,
@@ -10906,6 +10972,7 @@ jobs:
           strategy: 'merge',
           stats: result,
           autoBackupInfo,
+          githubSync,
           validation: {
             totalRecords: validation.totalRecords,
             validCount: validation.validCount,
@@ -13016,6 +13083,12 @@ jobs:
       }
 
       let issues = readLocalCollection('issues');
+      if (overwriteRemote && (!Array.isArray(issues) || issues.length === 0)) {
+        return res.status(400).json({
+          success: false,
+          error: "빈 이슈 데이터베이스로 원격 GitHub 저장소를 덮어쓸 수 없습니다. (데이터 유실 방지)"
+        });
+      }
       const filePath = 'data/issues.json';
       const fileUrl = `https://api.github.com/repos/${targetRepo}/contents/${filePath}?ref=${encodeURIComponent(targetBranch)}`;
       

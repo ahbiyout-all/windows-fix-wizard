@@ -759,7 +759,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.124.2";
+const APP_VERSION = "3.125.0";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -10560,6 +10560,8 @@ export default function App() {
   const [dryRunStrategy, setDryRunStrategy] = useState<'merge' | 'skip_existing' | 'overwrite'>('merge');
   const [dryRunSelectedCollections, setDryRunSelectedCollections] = useState<Record<string, boolean>>({});
   const [dryRunAutoBackup, setDryRunAutoBackup] = useState(true);
+  const [dryRunPushToGithub, setDryRunPushToGithub] = useState(true);
+  const [dryRunOverwriteRemoteGithub, setDryRunOverwriteRemoteGithub] = useState(false);
 
   // Advanced Multi-Snapshot Explorer Modal States
   const [showSnapshotExplorerModal, setShowSnapshotExplorerModal] = useState(false);
@@ -11907,6 +11909,8 @@ export default function App() {
       const checkedMap: Record<string, boolean> = {};
       summaries.forEach(s => { checkedMap[s.name] = true; });
       setDryRunSelectedCollections(checkedMap);
+      setDryRunPushToGithub(true);
+      setDryRunOverwriteRemoteGithub(false);
 
       setDryRunReport({
         fileName: file.name,
@@ -11937,23 +11941,30 @@ export default function App() {
     setBackupResult(null);
 
     try {
-      // 1. Filter datasets by selected collections
+      // 1. Filter datasets by selected collections (normalize KnownIssue -> issues for server compatibility)
       const selectedDatasets: Record<string, any[]> = {};
       for (const [colName, isChecked] of Object.entries(dryRunSelectedCollections)) {
         if (isChecked && Array.isArray(dryRunReport.rawDatasets[colName])) {
-          selectedDatasets[colName] = dryRunReport.rawDatasets[colName];
+          const normalizedKey = colName === 'KnownIssue' ? 'issues' : colName;
+          selectedDatasets[normalizedKey] = dryRunReport.rawDatasets[colName];
         }
       }
 
+      const hasSelectedIssues = Array.isArray(selectedDatasets['issues']) && selectedDatasets['issues'].length > 0;
+      const shouldPushIssuesToGithub = hasSelectedIssues && dryRunPushToGithub;
+      const shouldOverwriteRemoteGithub = shouldPushIssuesToGithub && dryRunStrategy === 'overwrite' && dryRunOverwriteRemoteGithub;
+
       const activeIssues = dbIssues && dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
 
-      // 2. Client-side execution for GitHub Pages (or fallback)
+      // 2. Client-side execution for GitHub Pages (with optional direct GitHub push)
       if (IS_GITHUB_PAGES) {
         let totalCount = 0;
         let addedCount = 0;
         let updatedCount = 0;
+        let ghNote = '';
+        let downloadedFallback = false;
 
-        const incomingIssues = selectedDatasets['issues'] || selectedDatasets['KnownIssue'] || [];
+        const incomingIssues = selectedDatasets['issues'] || [];
         if (incomingIssues.length > 0) {
           const validation = validateKnownIssuesData(incomingIssues);
           const validRecords = validation.validRecords.length > 0 ? validation.validRecords : incomingIssues;
@@ -12009,16 +12020,118 @@ export default function App() {
           setFullDatasetBreakdown(computeFullDatasetBreakdown(finalIssues, githubLastSync?.at));
           fetchCategoryCounts(true);
 
-          // Auto-download merged issues.json
-          downloadMergedIssuesJsonFile(finalIssues);
+          if (shouldPushIssuesToGithub) {
+            const targetRepo = githubRepo.trim() || 'AhBiYout-all/windows-fix-wizard';
+            const targetBranch = githubBranch.trim() || 'main';
+            const storedToken = (() => {
+              const direct = sanitizeClientGithubToken(githubToken);
+              if (direct) return direct;
+              try {
+                const local = localStorage.getItem('winfix_github_config');
+                return sanitizeClientGithubToken(local ? JSON.parse(local).token : '');
+              } catch {
+                return '';
+              }
+            })();
+
+            if (shouldOverwriteRemoteGithub && finalIssues.length === 0) {
+              downloadedFallback = true;
+              downloadMergedIssuesJsonFile(finalIssues);
+              ghNote = language === 'en'
+                ? '⚠️ GitHub overwrite blocked because restored dataset is empty.'
+                : '⚠️ 복원 데이터가 비어 있어 원격 GitHub 덮어쓰기가 차단되었습니다.';
+            } else if (!storedToken) {
+              downloadedFallback = true;
+              downloadMergedIssuesJsonFile(finalIssues);
+              ghNote = language === 'en'
+                ? 'ℹ️ No GitHub PAT configured — downloaded issues.json for manual commit.'
+                : 'ℹ️ GitHub PAT가 없어 수동 커밋용 issues.json을 다운로드했습니다.';
+            } else {
+              try {
+                const filePath = 'data/issues.json';
+                const headers: Record<string, string> = {
+                  'Authorization': `Bearer ${storedToken}`,
+                  'Accept': 'application/vnd.github.v3+json',
+                  'Content-Type': 'application/json'
+                };
+                let fileSha: string | undefined;
+                let remoteClean = '';
+                let issuesToCommit: KnownIssue[] = finalIssues;
+
+                const getRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${filePath}?ref=${encodeURIComponent(targetBranch)}`, { headers });
+                if (getRes.status === 401 || getRes.status === 403) {
+                  throw new Error(`GitHub 인증/권한 오류 (${getRes.status})`);
+                }
+                if (getRes.ok) {
+                  const fileInfo: any = await getRes.json();
+                  fileSha = fileInfo.sha;
+                  remoteClean = String(fileInfo.content || '').replace(/\s+/g, '');
+                  if (!shouldOverwriteRemoteGithub && remoteClean) {
+                    try {
+                      const bin = atob(remoteClean);
+                      const bytes = new Uint8Array(bin.length);
+                      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                      const remoteParsed = JSON.parse(new TextDecoder().decode(bytes));
+                      const remoteArr = Array.isArray(remoteParsed) ? remoteParsed : (Array.isArray(remoteParsed?.issues) ? remoteParsed.issues : []);
+                      if (remoteArr.length > 0) {
+                        issuesToCommit = mergeIssuesDatasets(finalIssues, remoteArr).finalMerged;
+                      }
+                    } catch (_) {}
+                  }
+                }
+
+                const jsonBytes = new TextEncoder().encode(JSON.stringify(issuesToCommit, null, 2));
+                let binOut = '';
+                for (let i = 0; i < jsonBytes.length; i++) binOut += String.fromCharCode(jsonBytes[i]);
+                const b64Out = btoa(binOut);
+                if (remoteClean && remoteClean === b64Out.replace(/\s+/g, '')) {
+                  ghNote = language === 'en'
+                    ? '✅ GitHub data/issues.json is already up to date (no changes).'
+                    : '✅ GitHub data/issues.json이 이미 최신 상태입니다 (변경 없음).';
+                } else {
+                  const putRes = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${filePath}`, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({
+                      message: `♻️ [Restore] Applied ${dryRunStrategy} backup restore (${issuesToCommit.length} issues${shouldOverwriteRemoteGithub ? ', remote overwrite' : ''})`,
+                      content: b64Out,
+                      branch: targetBranch,
+                      ...(fileSha ? { sha: fileSha } : {})
+                    })
+                  });
+                  if (!putRes.ok) {
+                    throw new Error(`HTTP ${putRes.status}`);
+                  }
+                  const putJson: any = await putRes.json();
+                  const shortSha = putJson?.commit?.sha ? String(putJson.commit.sha).slice(0, 7) : '';
+                  ghNote = language === 'en'
+                    ? `✅ Pushed to GitHub (${shortSha || 'OK'}${shouldOverwriteRemoteGithub ? ', remote overwrite' : ', safe merge'}).`
+                    : `✅ GitHub 저장소 자동 푸시 완료${shortSha ? ` (${shortSha})` : ''}${shouldOverwriteRemoteGithub ? ' [원격 덮어쓰기]' : ' [안전 병합]'}`;
+                }
+              } catch (ghErr: any) {
+                downloadedFallback = true;
+                downloadMergedIssuesJsonFile(finalIssues);
+                ghNote = language === 'en'
+                  ? `⚠️ GitHub push failed (${ghErr?.message || 'error'}) — downloaded issues.json as fallback.`
+                  : `⚠️ GitHub 푸시 실패 (${ghErr?.message || '오류'}) — 대체 파일 issues.json을 다운로드했습니다.`;
+              }
+            }
+          } else {
+            downloadedFallback = true;
+            downloadMergedIssuesJsonFile(finalIssues);
+            ghNote = language === 'en'
+              ? 'ℹ️ GitHub auto-push skipped — issues.json downloaded for manual commit.'
+              : 'ℹ️ GitHub 자동 푸시 미선택 — 수동 커밋용 issues.json을 다운로드했습니다.';
+          }
         }
 
         setShowDryRunModal(false);
         setDryRunReport(null);
+        setDryRunOverwriteRemoteGithub(false);
 
         customAlert(language === 'en'
-          ? `[Dry-Run Restore Applied!]\n\n• Strategy: ${dryRunStrategy}\n• Records Added: ${addedCount}\n• Records Updated: ${updatedCount}\n• Total Live Records: ${totalCount}\n\n✅ Live state updated and 'issues.json' downloaded for GitHub Pages commit.`
-          : `[사전 검증 복원 적용 완료!]\n\n• 복원 전략: ${dryRunStrategy === 'merge' ? '스마트 병합' : dryRunStrategy === 'skip_existing' ? '신규만 추가' : '완전 덮어쓰기'}\n• 신규 추가: ${addedCount}개\n• 기존 갱신: ${updatedCount}개\n• 최종 라이브 레코드: ${totalCount}개\n\n✅ 데이터가 즉시 적용되었으며 GitHub 배포용 'issues.json'이 자동 다운로드되었습니다.`);
+          ? `[Dry-Run Restore Applied!]\n\n• Strategy: ${dryRunStrategy}\n• Records Added: ${addedCount}\n• Records Updated: ${updatedCount}\n• Total Live Records: ${totalCount}\n\n${ghNote || (downloadedFallback ? "✅ 'issues.json' downloaded." : '✅ Live state updated.')}`
+          : `[사전 검증 복원 적용 완료!]\n\n• 복원 전략: ${dryRunStrategy === 'merge' ? '스마트 병합' : dryRunStrategy === 'skip_existing' ? '신규만 추가' : '완전 덮어쓰기'}\n• 신규 추가: ${addedCount}개\n• 기존 갱신: ${updatedCount}개\n• 최종 라이브 레코드: ${totalCount}개\n\n${ghNote || (downloadedFallback ? "✅ 'issues.json' 파일이 다운로드되었습니다." : '✅ 라이브 상태가 업데이트되었습니다.')}`);
 
         return;
       }
@@ -12031,7 +12144,9 @@ export default function App() {
         body: JSON.stringify({
           collectionsData: selectedDatasets,
           strategy: dryRunStrategy,
-          skipAutoBackup: !dryRunAutoBackup
+          skipAutoBackup: !dryRunAutoBackup,
+          pushToGithub: shouldPushIssuesToGithub,
+          overwriteRemoteGithub: shouldOverwriteRemoteGithub
         })
       });
 
@@ -12039,15 +12154,53 @@ export default function App() {
       if (json.success) {
         setShowDryRunModal(false);
         setDryRunReport(null);
-        await Promise.all([
+        setDryRunOverwriteRemoteGithub(false);
+        const refreshes: Promise<any>[] = [
           fetchIssues(false),
           fetchCategoryCounts(),
           fetchLastKnownGoodStatus(),
           fetchServerSnapshots()
-        ]);
+        ];
+        if (json.githubSync?.synced) {
+          refreshes.push(fetchGithubConfig());
+        }
+        await Promise.all(refreshes);
+
+        let ghSummaryLine = '';
+        if (json.githubSync) {
+          if (json.githubSync.synced) {
+            if (json.githubSync.skippedReason === 'no_changes') {
+              ghSummaryLine = language === 'en'
+                ? '\n• GitHub Sync: Already up to date (no changes).'
+                : '\n• GitHub 동기화: 이미 최신 상태입니다 (변경 없음).';
+            } else {
+              const shortSha = json.githubSync.commitSha ? String(json.githubSync.commitSha).slice(0, 7) : '';
+              ghSummaryLine = language === 'en'
+                ? `\n• GitHub Sync: Pushed successfully${shortSha ? ` (${shortSha})` : ''}${json.githubSync.overwriteRemote ? ' [Remote Overwrite]' : ' [Safe Merge]'}.`
+                : `\n• GitHub 동기화: 자동 푸시 완료${shortSha ? ` (${shortSha})` : ''}${json.githubSync.overwriteRemote ? ' [원격 덮어쓰기]' : ' [안전 병합]'}`;
+            }
+          } else if (json.githubSync.skippedReason === 'github_unconfigured') {
+            ghSummaryLine = language === 'en'
+              ? '\n• GitHub Sync: Skipped (repository or server PAT not configured).'
+              : '\n• GitHub 동기화: 보류 (저장소 또는 서버 PAT 미설정 — 로컬 DB만 반영됨).';
+          } else if (json.githubSync.skippedReason === 'empty_overwrite_blocked') {
+            ghSummaryLine = language === 'en'
+              ? '\n• GitHub Sync: Blocked remote overwrite because restored dataset is empty.'
+              : '\n• GitHub 동기화: 복원 데이터가 비어 있어 원격 덮어쓰기가 안전 차단되었습니다.';
+          } else {
+            ghSummaryLine = language === 'en'
+              ? `\n• GitHub Sync: Pending (${json.githubSync.skippedReason || 'error'}).`
+              : `\n• GitHub 동기화: 보류 (${json.githubSync.skippedReason || '오류'} — 로컬 DB는 정상 복원됨).`;
+          }
+        } else if (hasSelectedIssues && !dryRunPushToGithub) {
+          ghSummaryLine = language === 'en'
+            ? '\n• GitHub Sync: Skipped (option unchecked).'
+            : '\n• GitHub 동기화: 미적용 (자동 푸시 옵션 해제됨).';
+        }
+
         customAlert(language === 'en'
-          ? `[Restore Succeeded!]\n\nData restored using strategy '${dryRunStrategy}'. Auto-backup snapshot was safely created.`
-          : `[데이터 복원 성공!]\n\n'${dryRunStrategy === 'merge' ? '스마트 병합' : dryRunStrategy === 'skip_existing' ? '신규만 추가' : '완전 덮어쓰기'}' 전략으로 데이터 복원이 완료되었습니다. 안전 스냅샷이 생성되었습니다.`);
+          ? `[Restore Succeeded!]\n\n• Strategy: ${dryRunStrategy}\n• Auto-backup snapshot: ${dryRunAutoBackup ? 'Created' : 'Skipped'}${ghSummaryLine}`
+          : `[데이터 복원 성공!]\n\n• 복원 전략: ${dryRunStrategy === 'merge' ? '스마트 병합' : dryRunStrategy === 'skip_existing' ? '신규만 추가' : '완전 덮어쓰기'}\n• 안전 스냅샷: ${dryRunAutoBackup ? '자동 생성됨' : '건너뜀'}${ghSummaryLine}`);
       } else {
         throw new Error(json.error || "Server restore returned failure.");
       }
@@ -23871,6 +24024,7 @@ export default function App() {
                 onClick={() => {
                   setShowDryRunModal(false);
                   setDryRunReport(null);
+                  setDryRunOverwriteRemoteGithub(false);
                 }}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
@@ -24012,7 +24166,10 @@ export default function App() {
                     <button
                       key={s.id}
                       type="button"
-                      onClick={() => setDryRunStrategy(s.id as any)}
+                      onClick={() => {
+                        setDryRunStrategy(s.id as any);
+                        if (s.id !== 'overwrite') setDryRunOverwriteRemoteGithub(false);
+                      }}
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                         dryRunStrategy === s.id
                           ? 'bg-blue-500/10 border-blue-500 text-blue-700 dark:text-blue-300 font-bold shadow-xs'
@@ -24051,6 +24208,60 @@ export default function App() {
                   className="w-4 h-4 accent-amber-600 rounded cursor-pointer"
                 />
               </div>
+
+              {/* GitHub Auto-Push Toggle (shown when issues collection is selected) */}
+              {dryRunReport.collections.some(c => (c.name === 'issues' || c.name === 'KnownIssue') && dryRunSelectedCollections[c.name] !== false) && (
+                <div className="bg-blue-50/50 dark:bg-blue-950/20 p-4 rounded-2xl border border-blue-200/80 dark:border-blue-800/60 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-start gap-2.5">
+                      <GitBranch className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block">
+                          {language === 'en' ? 'Push Restored Dataset to GitHub Automatically' : '복원 적용 직후 GitHub 저장소(data/issues.json)로 자동 푸시'}
+                        </span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 block">
+                          {language === 'en'
+                            ? 'By default, remote-only items on GitHub are safely preserved via union-merge.'
+                            : '기본적으로 원격 GitHub에만 있는 최신 항목을 보존하며 안전 병합(Union-Merge)합니다.'}
+                        </span>
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={dryRunPushToGithub}
+                      onChange={(e) => {
+                        setDryRunPushToGithub(e.target.checked);
+                        if (!e.target.checked) setDryRunOverwriteRemoteGithub(false);
+                      }}
+                      className="w-4 h-4 accent-blue-600 rounded cursor-pointer shrink-0"
+                    />
+                  </div>
+
+                  {dryRunPushToGithub && dryRunStrategy === 'overwrite' && (
+                    <div className="pt-2.5 border-t border-blue-200/60 dark:border-blue-800/50 flex items-center justify-between gap-3">
+                      <div className="flex items-start gap-2">
+                        <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <span className="text-xs font-bold text-rose-700 dark:text-rose-300 block">
+                            {language === 'en' ? 'Also overwrite remote GitHub data/issues.json' : '원격 GitHub data/issues.json도 완전 덮어쓰기'}
+                          </span>
+                          <span className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 block">
+                            {language === 'en'
+                              ? 'Checking this removes remote-only issues on GitHub. Empty datasets are always blocked.'
+                              : '선택 시 백업본에 없는 원격 항목도 삭제됩니다. (빈 데이터 덮어쓰기는 자동 차단)'}
+                          </span>
+                        </div>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={dryRunOverwriteRemoteGithub}
+                        onChange={(e) => setDryRunOverwriteRemoteGithub(e.target.checked)}
+                        className="w-4 h-4 accent-rose-600 rounded cursor-pointer shrink-0"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Footer */}
@@ -24059,6 +24270,7 @@ export default function App() {
                 onClick={() => {
                   setShowDryRunModal(false);
                   setDryRunReport(null);
+                  setDryRunOverwriteRemoteGithub(false);
                 }}
                 className="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl transition-all cursor-pointer"
               >
