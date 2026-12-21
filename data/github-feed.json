@@ -1,15 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-20T19:22:23.208Z",
+  "lastCollectedAt": "2026-12-21T00:25:46.686Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "업데이트",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 325,
+  "targetCategory": "정품인증",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 328,
   "newIssues": [
     {
-      "id": "gh-0x80073712-mxw8i138-1",
-      "code": "0x80073712",
-      "title": "Windows 업데이트 구성 요소 저장소 손상 0x80073712 — 업데이트 설치 중 파일/구성 요소 오류",
-      "category": "업데이트"
+      "id": "gh-0xc004f073-mxwjdjpq-1",
+      "code": "0xC004F073",
+      "title": "Windows 정품 인증 오류 0xC004F073: KMS 클라이언트 구성 누락 및 라이선스 서버 통신 실패 진단",
+      "category": "정품인증"
+    },
+    {
+      "id": "gh-0xc004f030-mxwjdmno-2",
+      "code": "0xC004F030",
+      "title": "Windows 정품 인증 오류 0xC004F030: 라이선스 저장 데이터 손상 및 소프트웨어 보호 서비스 상태 점검",
+      "category": "정품인증"
+    },
+    {
+      "id": "gh-0xc004f017-mxwjdphc-3",
+      "code": "0xC004F017",
+      "title": "Windows 정품 인증 오류 0xC004F017: 제품 키/에디션 불일치 및 디지털 라이선스 재연결 진단",
+      "category": "정품인증"
     }
   ]
 }

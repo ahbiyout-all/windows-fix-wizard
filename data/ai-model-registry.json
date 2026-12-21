@@ -1,6 +1,6 @@
 {
   "version": "3.124.2",
-  "updatedAt": "2026-12-20T19:23:55.704Z",
+  "updatedAt": "2026-12-21T00:28:21.716Z",
   "lastDiscoveryAt": "2026-12-20T19:23:53.572Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
@@ -972,8 +972,8 @@
       "origin": "auto-catalog",
       "discoverySource": "catalog:kilo-gateway",
       "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-20T19:23:55.702Z",
-      "lastLatencyMs": 1046,
+      "lastVerifiedAt": "2026-12-21T00:28:21.714Z",
+      "lastLatencyMs": 902,
       "lastScore": 100,
       "lastAutoPromotedAt": "2026-12-20T05:42:58.808Z",
       "modelsUrl": "https://api.kilo.ai/api/gateway/models"
@@ -985,7 +985,7 @@
     "webSearchCandidatesFound": 0,
     "securityRejectedCount": 0,
     "autoActivatedCount": 0,
-    "quarantinedCount": 1,
+    "quarantinedCount": 2,
     "topKeylessKey": "custom:ckep-auto-mxoh5q0m-d4hl:upstage/solar-mini-4-5-free",
     "sourcesChecked": [
       "catalog:kilo-gateway",
@@ -1006,18 +1006,27 @@
       "trippedAt": "2026-12-20T19:23:10.504Z",
       "expiresAt": "2026-12-21T01:23:10.504Z",
       "failureCount": 1
+    },
+    "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free": {
+      "modelId": "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free",
+      "provider": "custom:ckep-auto-mxoh5q0m-d4hl",
+      "statusCode": 502,
+      "reason": "kilo-auto/free: 빈 본문 또는 HTML 응답 격리",
+      "trippedAt": "2026-12-21T00:28:20.790Z",
+      "expiresAt": "2026-12-21T02:28:20.790Z",
+      "failureCount": 1
     }
   },
   "telemetry": {
-    "totalRequests": 152,
+    "totalRequests": 155,
     "geminiRequests": 3,
-    "freeProviderRequests": 149,
-    "keylessRequests": 149,
+    "freeProviderRequests": 152,
+    "keylessRequests": 152,
     "failoverSaves": 25,
-    "circuitTrips404": 75,
+    "circuitTrips404": 76,
     "lastProviderUsed": "custom",
     "lastModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-    "lastUpdatedAt": "2026-12-20T19:23:46.646Z",
+    "lastUpdatedAt": "2026-12-21T00:28:21.716Z",
     "perProviderUsage": {
       "gemini": 3,
       "groq": 0,
@@ -1033,7 +1042,7 @@
       "ovh": 1,
       "pollinations": 14,
       "duckai": 0,
-      "custom": 134
+      "custom": 137
     }
   }
 }
