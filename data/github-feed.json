@@ -1,15 +1,21 @@
 {
-  "lastCollectedAt": "2026-12-22T10:22:09.817Z",
+  "lastCollectedAt": "2026-12-22T19:23:32.925Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "하드웨어/드라이버",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 1677,
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 1679,
   "newIssues": [
     {
-      "id": "gh-0x88890031--audclnt-e-device-invalidated------------------mxyk1x85-1",
-      "code": "0x88890031 (AUDCLNT_E_DEVICE_INVALIDATED / 오디오 끝점 재열거 실패)",
-      "title": "Windows 10/11 오디오 끝점 재열거 실패(0x88890031) 및 Bluetooth/USB 오디오 장치 연결 후 소리 없음",
-      "category": "오디오/사운드"
+      "id": "gh-handle-leak-explorer-freeze-mxz3ezfi-1",
+      "code": "HANDLE_LEAK_EXPLORER_FREEZE",
+      "title": "파일 탐색기 핸들 누수로 인한 응답 없음 및 프리징 진단·해결",
+      "category": "성능/프리징"
+    },
+    {
+      "id": "gh-standby-memory-pressure-freeze-mxz3ezju-2",
+      "code": "STANDBY_MEMORY_PRESSURE_FREEZE",
+      "title": "대기 메모리(Standby Memory) 압박과 캐시 축소로 인한 Windows 10/11 프리징 및 성능 저하 진단",
+      "category": "성능/프리징"
     }
   ]
 }

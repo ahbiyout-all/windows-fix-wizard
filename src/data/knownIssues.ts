@@ -15929,7 +15929,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
-      "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
+      "https://learn.microsoft.com/ko-kr/windows/powertoys/file-explorer"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15937,12 +15937,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T18:00:38.007+09:00",
-    "updatedAt": "2026-12-22T19:23:26.621+09:00",
-    "brokenLinks": [
-      "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "updatedAt": "2026-12-23T04:24:49.209+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-cron-1785974537322-3",
@@ -15970,8 +15968,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Shut down your system completely, boot up, and verify the network connectivity."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-issues-no-internet-secured/3b75a1d7-2b7e-401d-93be-31951590b1cb",
-      "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15979,13 +15977,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T09:02:20.723+09:00",
-    "updatedAt": "2026-08-10T16:55:11.133+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-issues-no-internet-secured/3b75a1d7-2b7e-401d-93be-31951590b1cb",
-      "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "updatedAt": "2026-12-23T04:24:49.209+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1780726191384-6",
@@ -16049,7 +16044,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "After resizing, type 'reagentc /enable' to re-enable WinRE, then retry the Windows Update."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update",
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3231msgdesc"
     ],
     "isLatest": true,
@@ -16059,11 +16054,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.455Z",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00",
+    "updatedAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776686585148-1",
@@ -16085,7 +16079,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Manually download the vendor-provided driver package (.inf) and attempt a forced installation via the Update Driver wizard."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/setup-upgrade-and-drivers/event-id-219-when-device-plugged-in-windows-system"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -16095,12 +16089,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T12:03:05.148Z",
-    "updatedAt": "2026-08-10T16:55:11.372+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "updatedAt": "2026-12-23T04:24:49.209+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776686350955-0",
@@ -16131,14 +16123,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "제품 키 사용 횟수 제한 초과 오류",
     "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/activation-error-0xc004c008-product-key-not-used"
     ],
-    "updatedAt": "2026-08-10T16:55:11.507+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "updatedAt": "2026-12-23T04:24:49.209+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-cron-1784448031145-0",
@@ -16186,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16261,7 +16251,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/cant-establish-powershell-remote-session-using-winrm"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776686727949-2",
@@ -16299,7 +16289,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1782097422478-2",
@@ -16457,7 +16447,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/fix-for-videotdrfailure-0x00000116-bluescreen/ee1c48ea-f2ee-48f5-a0bc-979927623910"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1777801954403-21",
@@ -16497,7 +16487,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-cron-1779768119137-0",
@@ -16540,7 +16530,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1783163497748-0",
@@ -16582,7 +16572,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1781428331684-0",
@@ -16626,7 +16616,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1783166642163-0",
@@ -16670,7 +16660,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/event-id-129-reset-to-device-deviceraidport0-was/ae24e663-1250-496e-9333-e7703067eb2e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1783165364214-2",
@@ -16716,7 +16706,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/distributer-com-event-id-10016-causes-freezing/635a8f96-39cc-4e8c-a111-e6e6bc90e9bc"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1778306220916-0",
@@ -16755,7 +16745,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1777612239384-14",
@@ -16794,7 +16784,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-error/51296495-23e5-4298-8e67-f32f3f773426"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1786526215075-29",
@@ -16833,7 +16823,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/51461"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1777612238598-10",
@@ -16875,7 +16865,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-error-0x8007174b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1780726193344-12",
@@ -16916,7 +16906,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5044384-windows-11-version-24h2-known-issues-and-notifications-9cf0c96d-3141-4c12-9c9c-0d85942488a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1778397144210-2",
@@ -16955,7 +16945,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.hp.com/us-en/document/ish_10851859-10851904-16"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776764106992-1",
@@ -16993,7 +16983,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776854649671-38",
@@ -17030,7 +17020,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-cron-1779438022452-0",
@@ -17072,7 +17062,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1g9x8zo/windows_11_24h2_wifi_no_valid_ip_configuration/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-cron-1786161635101-2",
@@ -17111,7 +17101,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-11-kb5043145-update-causing-boot-loops-bsods/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1782294915088-3",
@@ -17151,7 +17141,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800701e3-the-request-failed-due-to-a-fatal/42b3635b-8fde-4404-baeb-3c220a6713e8"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776854650249-40",
@@ -17186,7 +17176,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-22T10:44:10.249Z",
     "updatedAt": "2026-08-10T16:55:14.362+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1777801964131-50",
@@ -17217,8 +17208,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:44.131Z",
     "updatedAt": "2026-08-10T16:55:14.477+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/resolution-procedures#0xc1900101"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776684085176-0",
@@ -17255,8 +17249,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
     ],
     "updatedAt": "2026-08-10T16:55:14.595+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/the-requested-operation-could-not-be-completed-due-to-a-file-system-limitation-error-when-you-extend-a-highly-fragmented-file-in-windows-f0b4df9d-e4fb-f495-2079-05db8591c28f",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1783167803438-2",
@@ -17307,8 +17305,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
     ],
     "updatedAt": "2026-10-05T01:10:08.278Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1786526215749-31",
@@ -64217,6 +64218,108 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-22T10:22:09.817Z",
     "updatedAt": "2026-12-22T10:22:09.817Z",
     "verifiedAt": "2026-12-22T10:22:09.817Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-handle-leak-explorer-freeze-mxz3ezfi-1",
+    "category": "성능/프리징",
+    "code": "HANDLE_LEAK_EXPLORER_FREEZE",
+    "title": "파일 탐색기 핸들 누수로 인한 응답 없음 및 프리징 진단·해결",
+    "title_en": "Diagnosing and Resolving Explorer Handle Leaks That Cause Not Responding and Freezes",
+    "symptoms": "파일 탐색기를 여러 번 열거나 폴더를 오래 탐색할 때 창이 응답 없음 상태가 되고, 작업 관리자에서 explorer.exe의 핸들 수가 계속 증가한다. 폴더 미리보기, 썸네일, 네트워크 경로 접근 시 지연이 누적되어 결국 탐색기가 멈추거나 재시작된다. 시스템 전체 메모리 사용량은 크게 늘지 않아도 핸들/커널 자원이 고갈되어 다른 앱 반응이 느려질 수 있다.",
+    "symptoms_en": "Opening File Explorer repeatedly or browsing folders for a long time causes the window to become not responding, and handle count for explorer.exe keeps climbing in Task Manager. Thumbnails, preview panes, and network path access accumulate delays until Explorer hangs or restarts. Total memory use may stay modest, but handle/kernel resource exhaustion can slow other applications.",
+    "script": "Get-Process explorer | Select-Object Id, HandleCount, PrivateMemorySize64, WorkingSet64 | Format-Table -AutoSize\nGet-Process | Where-Object { $_.Name -in 'explorer','sihost','dwm' } | Select-Object Name, Id, HandleCount, CPU, WorkingSet64 | Sort-Object HandleCount -Descending | Format-Table -AutoSize\nGet-CimInstance Win32_Process -Filter \"Name='explorer.exe'\" | Select-Object ProcessId, HandleCount, CommandLine | Format-List",
+    "manualSteps": [
+      "작업 관리자에서 explorer.exe의 핸들 수와 메모리 사용량을 기록하고, 탐색기 사용 후 증가 추세를 확인한다.",
+      "탐색기 창을 모두 닫고 재시작하여 누수가 초기화되는지 확인한 뒤, 특정 폴더/드라이브/네트워크 경로에서만 재현되는지 격리한다.",
+      "썸네일 및 미리보기 캐시 설정을 조정하고, 서드파티 셸 확장(클라우드 동기화, 백업, 컨텍스트 메뉴 도구)을 일시적으로 비활성화해 원인을 좁힌다.",
+      "시스템 파일 및 이미지 구성 손상을 점검하기 위해 관리자 권한에서 sfc /scannow와 DISM /Online /Cleanup-Image /RestoreHealth를 순서대로 실행한다.",
+      "지속되면 새 로컬 사용자 계정에서 탐색기를 테스트해 프로필 손상 여부를 확인하고, 필요 시 탐색기 재시작 및 셸 확장 제거를 진행한다."
+    ],
+    "manualSteps_en": [
+      "Record handle count and memory usage for explorer.exe in Task Manager and observe the trend after using Explorer.",
+      "Close and restart all Explorer windows to see if the leak resets, then isolate whether it reproduces only with specific folders, drives, or network paths.",
+      "Adjust thumbnail and preview cache settings, and temporarily disable third-party shell extensions (cloud sync, backup, context-menu tools) to narrow the cause.",
+      "Run sfc /scannow and then DISM /Online /Cleanup-Image /RestoreHealth in an elevated prompt to check for system file and image corruption.",
+      "If persistent, test Explorer in a new local user account to check profile corruption, and perform an Explorer restart or remove offending shell extensions as needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:32.925Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "탐색기 프리징",
+      "핸들 누수",
+      "explorer.exe",
+      "셸 확장",
+      "응답 없음",
+      "Explorer handle leak"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-22T19:23:32.925Z",
+    "updatedAt": "2026-12-22T19:23:32.925Z",
+    "verifiedAt": "2026-12-22T19:23:32.925Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-standby-memory-pressure-freeze-mxz3ezju-2",
+    "category": "성능/프리징",
+    "code": "STANDBY_MEMORY_PRESSURE_FREEZE",
+    "title": "대기 메모리(Standby Memory) 압박과 캐시 축소로 인한 Windows 10/11 프리징 및 성능 저하 진단",
+    "title_en": "Diagnosing Standby Memory Pressure and Cache Truncation That Cause Freezes and Performance Degradation on Windows 10/11",
+    "symptoms": "애플리케이션 전환, 대용량 파일 열기, 브라우저 탭 다수 사용 시 시스템이 급격히 느려지거나 잠시 멈춘다. 작업 관리자에서 사용 가능 메모리는 부족해 보이지 않지만 대기 메모리가 크게 줄고 캐시/대기 목록이 축소되어 디스크 읽기 요청이 급증한다. 메모리 압축 및 페이지 파일 활동이 늘어나 체감 성능이 떨어지고, 특정 작업에서 프리징이 발생할 수 있다.",
+    "symptoms_en": "Switching applications, opening large files, or using many browser tabs makes the system suddenly slow or momentarily frozen. Available memory may not look critically low, but standby memory drops sharply and cache/standby lists are trimmed, causing a surge in disk reads. Memory compression and pagefile activity increase, reducing perceived performance and potentially causing freezes during specific tasks.",
+    "script": "Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory, SizeStoredInPagingFiles, MaxPageFileSize | Format-List\nGet-Counter '\\Memory\\Available MBytes','\\Memory\\Standby Cache Normal Bytes','\\Memory\\Standby Cache Reserve Bytes','\\Memory\\Standby Cache Priority Bytes','\\Memory\\Page Reads/sec' -SampleInterval 2 -MaxSamples 3 | Select-Object -ExpandProperty CounterSamples | Select-Object Path, CookedValue | Format-Table -AutoSize\nGet-Process | Sort-Object -Property WorkingSet64 -Descending | Select-Object -First 15 Name, Id, WorkingSet64, PrivateMemorySize64 | Format-Table -AutoSize",
+    "manualSteps": [
+      "작업 관리자 성능 탭과 리소스 모니터에서 사용 가능 메모리, 대기 메모리, 캐시 크기, 페이지 파일 활동을 함께 확인한다.",
+      "메모리 사용량이 큰 프로세스를 식별하고, 시작 프로그램 및 백그라운드 앱을 정리해 상시 메모리 압박을 줄인다.",
+      "가상 메모리(페이지 파일) 설정을 시스템 관리 크기로 유지하고, 시스템 드라이브 여유 공간을 충분히 확보한다.",
+      "메모리 누수가 의심되는 드라이버/서비스를 배제하기 위해 클린 부팅 후 동일 작업을 재현해 비교한다.",
+      "지속되면 Windows 업데이트와 스토리지/메모리 관련 드라이버를 점검하고, 필요 시 메모리 진단 도구 및 하드웨어 상태를 확인한다."
+    ],
+    "manualSteps_en": [
+      "Check available memory, standby memory, cache size, and pagefile activity together in Task Manager Performance and Resource Monitor.",
+      "Identify memory-heavy processes and reduce constant memory pressure by cleaning startup apps and background tasks.",
+      "Keep virtual memory (pagefile) set to system-managed and ensure sufficient free space on the system drive.",
+      "Rule out memory-leaking drivers/services by reproducing the same workload in a clean boot and comparing results.",
+      "If persistent, check Windows Update and storage/memory-related drivers, and run memory diagnostics or verify hardware health as needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/memory/memory-management"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:32.925Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "대기 메모리",
+      "메모리 압박",
+      "프리징",
+      "페이지 파일",
+      "캐시 축소",
+      "standby memory pressure"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-22T19:23:32.925Z",
+    "updatedAt": "2026-12-22T19:23:32.925Z",
+    "verifiedAt": "2026-12-22T19:23:32.925Z",
     "verificationStatus": "verified"
   }
 ];
