@@ -1,4 +1,4 @@
-import { KnownIssue } from '../types';
+import { KnownIssue } from "../types";
 
 export const KNOWN_ISSUES: KnownIssue[] = [
   {
@@ -15709,13 +15709,14 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "윈도우 보안 앱 실행 시 \"페이지를 사용할 수 없음\" 오류 및 UI 빈 화면 표시 오류",
     "script": "Get-AppxPackage -AllUsers -Name Microsoft.SecHealthUI | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\"}",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available/5e7960cf-193d-4c31-97b7-59b9598816cb",
-      "https://reddit.com/r/WindowsHelp/comments/1cg9yvx/windows_security_blank_page_not_available_issue/"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
     ],
     "createdAt": "2026-06-14T09:42:31.806Z",
-    "updatedAt": "2026-08-10T16:55:10.308+09:00",
+    "updatedAt": "2026-12-22T19:23:26.621+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776685858704-0",
@@ -15745,13 +15746,14 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "OneDrive 클라우드 파일 공급자 오류 0x8007016A",
     "script": "Stop-Process -Name \"OneDrive\" -ErrorAction SilentlyContinue; Start-Process \"$env:LocalAppData\\\\Microsoft\\\\OneDrive\\\\OneDrive.exe\" /reset; Write-Host \"OneDrive has been reset. Please wait for it to restart.\"",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/sharepoint/troubleshoot/sync/error-0x8007016a-when-syncing-files"
+      "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/copy-files-error-0x8007016a"
     ],
     "category": "파일 시스템/저장소",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-08-10T16:55:10.426+09:00",
+    "updatedAt": "2026-12-22T19:23:26.621+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776684995888-2",
@@ -15774,7 +15776,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the Explorer.exe process or reboot the system."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/app-start-menu-slow-to-open"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/troubleshoot-start-menu-errors"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15784,9 +15786,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "성능/프리징",
     "createdAt": "2026-04-20T11:36:35.888Z",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.815Z",
-    "updatedAt": "2026-08-10T16:55:10.539+09:00",
+    "updatedAt": "2026-12-22T19:23:26.621+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-cron-1780812035331-0",
@@ -15808,7 +15811,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "If the issue persists, install the latest cumulative updates released in May 2024 or later (such as KB5039211) which contain the official fix."
     ],
     "sourceUrls": [
-      "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-april-windows-updates-break-vpn-connections/"
+      "https://learn.microsoft.com/en-us/answers/questions/4039169/windows-update-kb5036893-error-0x800f0991"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15817,9 +15820,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T15:00:35.736+09:00",
-    "updatedAt": "2026-08-10T16:55:10.658+09:00",
+    "updatedAt": "2026-12-22T19:23:26.621+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776610382326-1",
@@ -15924,7 +15928,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Press Ctrl + Shift + Esc to open Task Manager, locate 'Windows Explorer' process, right-click it, and select [Restart]."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-context-menu-is-extremely-slow/c75b8719-2169-450f-a459-7b3d30906803",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
       "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
     ],
     "isLatest": true,
@@ -15933,9 +15937,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T18:00:38.007+09:00",
-    "updatedAt": "2026-08-10T16:55:11.015+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "updatedAt": "2026-12-22T19:23:26.621+09:00",
+    "brokenLinks": [
+      "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-cron-1785974537322-3",
@@ -15973,8 +15980,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T09:02:20.723+09:00",
     "updatedAt": "2026-08-10T16:55:11.133+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-issues-no-internet-secured/3b75a1d7-2b7e-401d-93be-31951590b1cb",
+      "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1780726191384-6",
@@ -16048,8 +16059,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.455Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776686585148-1",
@@ -16082,8 +16096,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T12:03:05.148Z",
     "updatedAt": "2026-08-10T16:55:11.372+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776686350955-0",
@@ -16117,8 +16134,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
     ],
     "updatedAt": "2026-08-10T16:55:11.507+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-cron-1784448031145-0",
@@ -16162,8 +16182,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:31.563+09:00",
     "updatedAt": "2026-08-10T16:55:11.627+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16234,8 +16257,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:33:58.504Z",
     "updatedAt": "2026-08-10T16:55:11.855+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/cant-establish-powershell-remote-session-using-winrm"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776686727949-2",
@@ -16268,8 +16294,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
     ],
     "updatedAt": "2026-08-10T16:55:11.977+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1d4--ucmucsi-livedump",
+      "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1782097422478-2",
@@ -16423,8 +16453,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:57.844+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/fix-for-videotdrfailure-0x00000116-bluescreen/ee1c48ea-f2ee-48f5-a0bc-979927623910"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1777801954403-21",
@@ -16460,8 +16493,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
     ],
     "updatedAt": "2026-08-10T16:55:12.453+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-cron-1779768119137-0",
@@ -16499,8 +16535,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "symptoms": "Western Digital Black SN770, Blue SN580 등 DRAM-less SSD 모델을 사용하는 PC에서 Windows 11 24H2 업데이트 적용 후, Host Memory Buffer(HMB) 할당 이슈로 인해 stornvme.sys 드라이버 관련 블루스크린(BSOD)이 발생하거나 시스템이 무작위로 멈추는(프리징) 현상.",
     "category": "시스템/블루스크린",
     "updatedAt": "2026-07-11T16:01:33.079+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wd-sn770-bsod/06e00196-8575-4089-a292-808fbca445cc",
+      "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1783163497748-0",
@@ -16537,8 +16577,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
     ],
     "updatedAt": "2026-12-21T19:42:01.250+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--status-system-process-terminated",
+      "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1781428331684-0",
@@ -16577,8 +16621,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-14T09:12:11.684Z",
     "updatedAt": "2026-08-10T16:55:12.796+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-usb-to-serial-driver-on-windows-11/c9f50e9a-785c-449e-ba5e-990e1f763f03",
+      "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1783166642163-0",
@@ -16617,8 +16665,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T12:04:02.163Z",
     "updatedAt": "2026-08-10T16:55:12.916+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/event-id-129-storport-subsystem",
+      "https://answers.microsoft.com/en-us/windows/forum/all/event-id-129-reset-to-device-deviceraidport0-was/ae24e663-1250-496e-9333-e7703067eb2e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1783165364214-2",
@@ -16659,8 +16711,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:42:44.214Z",
     "updatedAt": "2026-08-10T16:55:13.032+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/event-10016-logged-when-access-dcom",
+      "https://answers.microsoft.com/en-us/windows/forum/all/distributer-com-event-id-10016-causes-freezing/635a8f96-39cc-4e8c-a111-e6e6bc90e9bc"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1778306220916-0",
@@ -16695,8 +16751,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
     ],
     "updatedAt": "2026-08-14T17:54:21.720+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1777612239384-14",
@@ -16731,8 +16790,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-01T05:10:39.384Z",
     "updatedAt": "2026-08-10T16:55:13.277+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-error/51296495-23e5-4298-8e67-f32f3f773426"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1786526215075-29",
@@ -16767,8 +16829,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.075+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support-en.wd.com/app/answers/detail/a_id/51461"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1777612238598-10",
@@ -16806,8 +16871,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "파일 시스템/저장소",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:13.396+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-error-0x8007174b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1780726193344-12",
@@ -16844,8 +16912,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T15:09:53.344+09:00",
     "updatedAt": "2026-08-10T16:55:13.509+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5044384-windows-11-version-24h2-known-issues-and-notifications-9cf0c96d-3141-4c12-9c9c-0d85942488a0"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1778397144210-2",
@@ -16880,8 +16951,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.210+09:00",
     "updatedAt": "2026-08-10T16:55:13.627+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.hp.com/us-en/document/ish_10851859-10851904-16"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776764106992-1",
@@ -16915,8 +16989,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
     ],
     "updatedAt": "2026-08-12T18:17:02.518+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776854649671-38",
@@ -16949,8 +17026,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
     ],
     "updatedAt": "2026-08-10T16:55:13.866+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-cron-1779438022452-0",
@@ -16987,8 +17067,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "[Reboot System] Restart your PC completely to ensure all network configuration changes take effect, then test the connection."
     ],
     "updatedAt": "2026-08-10T16:55:13.986+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-doesnt-have-a-valid-ip/bb83a54b-b0b3-469a-9e32-051834241e30",
+      "https://www.reddit.com/r/WindowsHelp/comments/1g9x8zo/windows_11_24h2_wifi_no_valid_ip_configuration/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-cron-1786161635101-2",
@@ -17023,8 +17107,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-08T13:00:35.353+09:00",
     "updatedAt": "2026-08-10T16:55:14.100+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-11-kb5043145-update-causing-boot-loops-bsods/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1782294915088-3",
@@ -17060,8 +17147,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-24T18:55:15.088+09:00",
     "updatedAt": "2026-08-10T16:55:14.214+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800701e3-the-request-failed-due-to-a-fatal/42b3635b-8fde-4404-baeb-3c220a6713e8"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T19:23:26.621+09:00"
   },
   {
     "id": "ai-1776854650249-40",
@@ -64077,6 +64167,56 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-22T02:42:31.165Z",
     "updatedAt": "2026-12-22T02:42:31.165Z",
     "verifiedAt": "2026-12-22T02:42:31.165Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890031--audclnt-e-device-invalidated------------------mxyk1x85-1",
+    "category": "오디오/사운드",
+    "code": "0x88890031 (AUDCLNT_E_DEVICE_INVALIDATED / 오디오 끝점 재열거 실패)",
+    "title": "Windows 10/11 오디오 끝점 재열거 실패(0x88890031) 및 Bluetooth/USB 오디오 장치 연결 후 소리 없음",
+    "title_en": "Windows 10/11 Audio Endpoint Re-enumeration Failure (0x88890031) and No Sound After Bluetooth/USB Audio Device Reconnection",
+    "symptoms": "Bluetooth 또는 USB 오디오 장치를 다시 연결하면 오디오 끝점이 재생 목록에 다시 나타나지 않거나, 기존 끝점이 비활성화되어 소리가 나지 않습니다. 장치 관리자에서는 장치가 정상으로 보일 수 있으나 Windows Audio/오디오 엔드포인트 빌더 서비스가 끝점을 재초기화하지 못하고, 앱 출력 선택 목록에 장치가 누락되거나 형식 협상 오류가 발생합니다.",
+    "symptoms_en": "After reconnecting a Bluetooth or USB audio device, the audio endpoint does not reappear in the playback list or remains disabled, resulting in no sound. The device may appear normal in Device Manager, but Windows Audio and the Audio Endpoint Builder service fail to re-initialize the endpoint; the device may be missing from app output selection or format negotiation errors occur.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media, Bluetooth | Where-Object {$_.Status -ne 'OK'} | Format-Table FriendlyName, Status, Problem, InstanceId -AutoSize\nGet-Service audiosrv, AudioEndpointBuilder | Format-Table Name, Status, StartType\nRestart-Service audiosrv -Force\nRestart-Service AudioEndpointBuilder -Force\nGet-CimInstance -Namespace root/wmi -ClassName MdmAudioDevice | Select-Object -First 20",
+    "manualSteps": [
+      "장치를 제거한 뒤(장치 관리자 또는 Bluetooth 설정) 다시 페어링/연결하고, Windows가 새 오디오 끝점을 자동 생성하는지 확인합니다.",
+      "관리자 권한 PowerShell에서 audiosrv 및 AudioEndpointBuilder 서비스를 재시작하고, 필요 시 오디오 장치를 다시 열거합니다.",
+      "재생 설정에서 기본 출력 장치를 새로 선택하고, 앱의 출력 장치를 명시적으로 지정한 뒤 테스트 톤으로 확인합니다.",
+      "Bluetooth의 경우 지원 서비스(Bluetooth 지원 서비스)와 오디오 엔드포인트를 재시작하고, USB의 경우 다른 포트/케이블로 교체해 하드웨어 문제를 배제합니다.",
+      "문제가 계속되면 오디오 드라이버를 롤백/재설치하고, Windows 업데이트 및 Bluetooth/USB 드라이버 최신 버전을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Remove the device (Device Manager or Bluetooth settings), re-pair/reconnect, and verify Windows creates a new audio endpoint automatically.",
+      "Restart the audiosrv and AudioEndpointBuilder services in an elevated PowerShell and re-enumerate the audio device if needed.",
+      "Select a new default output device in Sound settings, explicitly set the output device in the app, and test with a test tone.",
+      "For Bluetooth, restart the Bluetooth Support Service and audio endpoints; for USB, try another port/cable to rule out hardware issues.",
+      "If the problem continues, roll back or reinstall the audio driver and check for the latest Windows, Bluetooth, and USB driver updates."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T10:22:09.817Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 끝점 재열거",
+      "블루투스 오디오 소리 없음",
+      "0x88890031",
+      "audio endpoint re-enumeration",
+      "USB audio device no sound Windows 11"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-22T10:22:09.817Z",
+    "updatedAt": "2026-12-22T10:22:09.817Z",
+    "verifiedAt": "2026-12-22T10:22:09.817Z",
     "verificationStatus": "verified"
   }
 ];
