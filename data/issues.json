@@ -15200,14 +15200,8 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
     ],
     "category": "네트워크",
-    "createdAt": {
-      "_seconds": 1776764149,
-      "_nanoseconds": 906000000
-    },
-    "_aiReclassifiedAt": {
-      "_seconds": 1777890542,
-      "_nanoseconds": 814000000
-    },
+    "createdAt": "2026-04-21T09:35:49.906Z",
+    "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-12-22T06:10:34.755+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
@@ -15242,10 +15236,7 @@
       "Windows 11 23H2"
     ],
     "source": "AI Auto-Search",
-    "createdAt": {
-      "_seconds": 1777880146,
-      "_nanoseconds": 215000000
-    },
+    "createdAt": "2026-05-04T07:35:46.215Z",
     "updatedAt": "2026-12-22T06:10:34.755+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
@@ -15282,10 +15273,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/troubleshoot-sync-issues"
     ],
     "category": "파일 시스템/저장소",
-    "_aiReclassifiedAt": {
-      "_seconds": 1777890542,
-      "_nanoseconds": 814000000
-    },
+    "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-12-22T06:10:34.755+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
@@ -15397,10 +15385,7 @@
       "Windows 10"
     ],
     "source": "AI Auto-Search",
-    "createdAt": {
-      "_seconds": 1783168107,
-      "_nanoseconds": 768000000
-    },
+    "createdAt": "2026-07-04T12:28:27.768Z",
     "updatedAt": "2026-12-22T11:45:00.924+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
@@ -15437,10 +15422,7 @@
       "Windows 10"
     ],
     "source": "AI Auto-Search",
-    "createdAt": {
-      "_seconds": 1785995874,
-      "_nanoseconds": 206000000
-    },
+    "createdAt": "2026-08-06T05:57:54.206Z",
     "updatedAt": "2026-12-22T11:45:00.924+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
@@ -15730,12 +15712,8 @@
     ],
     "createdAt": "2026-06-14T09:42:31.806Z",
     "updatedAt": "2026-08-10T16:55:10.308+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available/5e7960cf-193d-4c31-97b7-59b9598816cb",
-      "https://reddit.com/r/WindowsHelp/comments/1cg9yvx/windows_security_blank_page_not_available_issue/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:33.106+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776685858704-0",
@@ -15770,11 +15748,8 @@
     "category": "파일 시스템/저장소",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:10.426+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/sharepoint/troubleshoot/sync/error-0x8007016a-when-syncing-files"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:32.896+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776684995888-2",
@@ -15808,11 +15783,8 @@
     "createdAt": "2026-04-20T11:36:35.888Z",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.815Z",
     "updatedAt": "2026-08-10T16:55:10.539+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/app-start-menu-slow-to-open"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:33.496+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1780812035331-0",
@@ -15844,11 +15816,8 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T15:00:35.736+09:00",
     "updatedAt": "2026-08-10T16:55:10.658+09:00",
-    "brokenLinks": [
-      "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-april-windows-updates-break-vpn-connections/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:33.457+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776610382326-1",
@@ -15963,12 +15932,8 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T18:00:38.007+09:00",
     "updatedAt": "2026-08-10T16:55:11.015+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-context-menu-is-extremely-slow/c75b8719-2169-450f-a459-7b3d30906803",
-      "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:34.127+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1785974537322-3",
@@ -16006,12 +15971,8 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T09:02:20.723+09:00",
     "updatedAt": "2026-08-10T16:55:11.133+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-issues-no-internet-secured/3b75a1d7-2b7e-401d-93be-31951590b1cb",
-      "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:34.117+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1780726191384-6",
@@ -16085,11 +16046,8 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.455Z",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:34.859+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776686585148-1",
@@ -16122,11 +16080,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T12:03:05.148Z",
     "updatedAt": "2026-08-10T16:55:11.372+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:34.533+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776686350955-0",
@@ -16160,11 +16115,8 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
     ],
     "updatedAt": "2026-08-10T16:55:11.507+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:35.397+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1784448031145-0",
@@ -16208,11 +16160,8 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:31.563+09:00",
     "updatedAt": "2026-08-10T16:55:11.627+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:35.396+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776854646555-27",
@@ -16283,11 +16232,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:33:58.504Z",
     "updatedAt": "2026-08-10T16:55:11.855+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/cant-establish-powershell-remote-session-using-winrm"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:35.809+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776686727949-2",
@@ -16320,12 +16266,8 @@
       "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
     ],
     "updatedAt": "2026-08-10T16:55:11.977+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1d4--ucmucsi-livedump",
-      "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:38.996+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1782097422478-2",
@@ -16357,10 +16299,7 @@
       "Windows 11"
     ],
     "source": "AI Auto-Search",
-    "createdAt": {
-      "_seconds": 1782097422,
-      "_nanoseconds": 478000000
-    },
+    "createdAt": "2026-06-22T03:03:42.478Z",
     "updatedAt": "2026-08-10T16:55:12.094+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
@@ -16436,10 +16375,7 @@
       "Windows 10"
     ],
     "source": "AI Auto-Search",
-    "createdAt": {
-      "_seconds": 1776763814,
-      "_nanoseconds": 76000000
-    },
+    "createdAt": "2026-04-21T09:30:14.076Z",
     "updatedAt": "2026-08-10T16:55:12.331+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
@@ -16485,11 +16421,8 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:57.844+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/fix-for-videotdrfailure-0x00000116-bluescreen/ee1c48ea-f2ee-48f5-a0bc-979927623910"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:39.622+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1777801954403-21",
@@ -16525,11 +16458,8 @@
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
     ],
     "updatedAt": "2026-08-10T16:55:12.453+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:39.474+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1779768119137-0",
@@ -16567,12 +16497,8 @@
     "symptoms": "Western Digital Black SN770, Blue SN580 등 DRAM-less SSD 모델을 사용하는 PC에서 Windows 11 24H2 업데이트 적용 후, Host Memory Buffer(HMB) 할당 이슈로 인해 stornvme.sys 드라이버 관련 블루스크린(BSOD)이 발생하거나 시스템이 무작위로 멈추는(프리징) 현상.",
     "category": "시스템/블루스크린",
     "updatedAt": "2026-07-11T16:01:33.079+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wd-sn770-bsod/06e00196-8575-4089-a292-808fbca445cc",
-      "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:40.440+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1783163497748-0",
@@ -16609,12 +16535,8 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
     ],
     "updatedAt": "2026-12-21T19:42:01.250+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--status-system-process-terminated",
-      "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:40.206+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1781428331684-0",
@@ -16653,12 +16575,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-14T09:12:11.684Z",
     "updatedAt": "2026-08-10T16:55:12.796+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-usb-to-serial-driver-on-windows-11/c9f50e9a-785c-449e-ba5e-990e1f763f03",
-      "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:41.849+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1783166642163-0",
@@ -16697,12 +16615,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T12:04:02.163Z",
     "updatedAt": "2026-08-10T16:55:12.916+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/event-id-129-storport-subsystem",
-      "https://answers.microsoft.com/en-us/windows/forum/all/event-id-129-reset-to-device-deviceraidport0-was/ae24e663-1250-496e-9333-e7703067eb2e"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:40.977+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1783165364214-2",
@@ -16743,12 +16657,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:42:44.214Z",
     "updatedAt": "2026-08-10T16:55:13.032+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/event-10016-logged-when-access-dcom",
-      "https://answers.microsoft.com/en-us/windows/forum/all/distributer-com-event-id-10016-causes-freezing/635a8f96-39cc-4e8c-a111-e6e6bc90e9bc"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:42.408+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1778306220916-0",
@@ -16783,11 +16693,8 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
     ],
     "updatedAt": "2026-08-14T17:54:21.720+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:42.506+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1777612239384-14",
@@ -16822,11 +16729,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-01T05:10:39.384Z",
     "updatedAt": "2026-08-10T16:55:13.277+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-error/51296495-23e5-4298-8e67-f32f3f773426"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:42.885+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1786526215075-29",
@@ -16861,11 +16765,8 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.075+09:00",
-    "brokenLinks": [
-      "https://support-en.wd.com/app/answers/detail/a_id/51461"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:43.339+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1777612238598-10",
@@ -16903,11 +16804,8 @@
     "category": "파일 시스템/저장소",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:13.396+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-error-0x8007174b"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:43.717+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1780726193344-12",
@@ -16944,11 +16842,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T15:09:53.344+09:00",
     "updatedAt": "2026-08-10T16:55:13.509+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5044384-windows-11-version-24h2-known-issues-and-notifications-9cf0c96d-3141-4c12-9c9c-0d85942488a0"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:43.833+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1778397144210-2",
@@ -16983,11 +16878,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.210+09:00",
     "updatedAt": "2026-08-10T16:55:13.627+09:00",
-    "brokenLinks": [
-      "https://support.hp.com/us-en/document/ish_10851859-10851904-16"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:54.534+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776764106992-1",
@@ -17021,11 +16913,8 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
     ],
     "updatedAt": "2026-08-12T18:17:02.518+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:44.204+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776854649671-38",
@@ -17058,11 +16947,8 @@
       "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
     ],
     "updatedAt": "2026-08-10T16:55:13.866+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:54.909+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1779438022452-0",
@@ -17099,12 +16985,8 @@
       "[Reboot System] Restart your PC completely to ensure all network configuration changes take effect, then test the connection."
     ],
     "updatedAt": "2026-08-10T16:55:13.986+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-doesnt-have-a-valid-ip/bb83a54b-b0b3-469a-9e32-051834241e30",
-      "https://www.reddit.com/r/WindowsHelp/comments/1g9x8zo/windows_11_24h2_wifi_no_valid_ip_configuration/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T18:31:55.005+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1786161635101-2",

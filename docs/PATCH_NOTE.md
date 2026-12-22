@@ -1,6 +1,84 @@
-# Patch Note - System Update (v3.125.0)
+# Patch Note - System Update (v3.125.5)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.125.5] - 2026-12-22 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **로그 요약 · 전체 로그 ZIP 백업 라우트 충돌 해결 (`server.ts`, `src/App.tsx`)**:
+  - `GET /api/logs/:type`보다 먼저 `GET /api/logs/summary`와 `GET /api/logs/export-all-zip`을 등록하도록 순서를 수정해 HTTP 400 가로채기 오류를 해소했습니다.
+  - `fetchLogSummary`가 비정상 HTTP 응답 시 폴백 처리하도록 보완하고, 요약 폴백·ZIP 안내 문구에 7번째 로그(`script_rating`)를 포함했습니다.
+- **GitHub 자동 동기화 날짜·카테고리 정규화 재발 방지 (`server.ts`, `data/issues.json`, `src/data/knownIssues.ts`)**:
+  - 공통 정규화 헬퍼(`normalizeIssueFields`)를 `saveIssuesToServer()`에도 적용해 GitHub 자동 수집·동기화 시 구버전 Firestore Timestamp 객체가 재유입되지 않도록 차단했습니다.
+  - 이미 재유입됐던 `data/issues.json` 내 객체 타임스탬프를 다시 ISO 문자열로 복구하고 `src/data/knownIssues.ts`를 재생성했습니다.
+- **수집·재분류 카테고리 12종 일괄 동기화 (`server.ts`, `src/App.tsx`, `data/github-collector-options.json`)**:
+  - 서버 자동 수집 풀·기본 목록, 프론트 수동 수집 프롬프트·정규화·가중 수집 대시보드, `github-collector-options.json`의 `preferredTopics`에 누락되어 있던 **`계정/로그인`**을 추가했습니다.
+- **링크 복구 이력·피드·스크립트 버전 정리 (`data/link_repair_proposals.json`, `data/github-feed.json`, `src/components/LinkRepairWorkbench.tsx`, `src/components/QuickSystemScanUtility.tsx`)**:
+  - 구버전 링크 복구 이력 69건에 `verifiedHttpStatus`, `checkedAt`, `resolvedAt` 표준 필드를 보강하고 UI 표시도 구형 필드에 안전하게 폴백하도록 수정했습니다.
+  - `data/github-feed.json`의 `totalIssuesCount`를 실제 이슈 수(1,676건)와 맞추고 `QuickSystemScanUtility` 내부 버전 표기 및 전체 시스템 버전을 `v3.125.5`로 동기화했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **AI 키 상태 조회 API 응답 범위 분리 (`server.ts`, `src/App.tsx`)**:
+  - `GET /api/ai/key-status`에서 비인증 요청에는 기본 가용 상태만 반환하고, 마스킹된 키·출처·등록/유효 키 개수·쿨다운 상세 정보는 관리자 인증을 통과한 요청에만 반환하도록 제한했습니다.
+
+---
+
+## [v3.125.4] - 2026-12-21 (KST)
+
+### 📈 UI/UX & Performance Optimizations
+- **가이드북 초기 분할 렌더링(페이지네이션) 적용 (`src/App.tsx`)**:
+  - 기존처럼 시작 시 1,675건 이상 전체 카드를 한 번에 DOM에 마운트하던 구조를 개선해 최초 **20건(`GUIDEBOOK_PAGE_SIZE`)**만 먼저 렌더링하도록 변경했습니다(일자별 묶어보기 모드 동일 적용).
+  - 검색·필터·정렬은 전체 데이터셋을 대상으로 즉시 유지되며, 하단 안내 바의 **`더 보기 (+20건)`** / **`+100건 더 보기`**(남은 건수 200건 이하 시 `모두 보기`) 버튼으로 필요한 만큼만 점진적으로 펼칠 수 있습니다. 필터·검색어·정렬 변경 시 자동으로 20건으로 초기화됩니다.
+- **초기 로딩 CPU 병목 제거 (`src/App.tsx`)**:
+  - 관리자 탭 전용 데이터 용량 계산(`issuesDatasetSizeKb`, ~7.3 MB `JSON.stringify`)을 `activeTab === 'admin'`일 때만 수행하도록 지연시켜 공개 페이지 초기 로딩 및 필터 전환 지연을 줄였습니다.
+  - `filteredIssues` 정렬 시 항목별 타임스탬프를 1회만 파싱·캐싱해 `O(N log N)` 중복 날짜 파싱을 제거하고 버전을 `v3.125.4`로 동기화했습니다.
+
+---
+
+## [v3.125.3] - 2026-12-21 (KST)
+
+### 📈 UI/UX & Performance Optimizations
+- **가이드북 OS 필터 버튼 정리 및 건수 표시 (`src/App.tsx`, `server.ts`)**:
+  - 데이터가 0건이던 `Windows 8.1`·`Windows 7` 필터 버튼을 제거하고 실제 데이터가 존재하는 **`Windows Server`** 계열 필터 버튼으로 교체했습니다(`전체` · `Windows 11` · `Windows 10` · `Windows Server`).
+  - 각 OS 필터 버튼에 전체 이슈 풀(`myLabIssuesPool`) 기준 실시간 건수 배지를 표시하고, 관리자 수집 대상 옵션(`COLLECTOR_WINDOWS_TARGETS`)에서도 지원 종료 OS인 `Windows 8.1`을 제거했습니다.
+  - 이슈 편집 모달의 Windows 버전 입력 placeholder를 `Windows 11, Windows 10, Windows Server 2022`로 현행화했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **OS 버전 필터 계열/접두사 매칭 보완 (`src/App.tsx`, `server.ts`)**:
+  - 기존 완전 일치(`includes`) 필터로는 `Windows Server 2022/2019/2025`나 `Windows 11 24H2` 같은 세부 빌드 태그가 누락되던 문제를 수정해 공통 접두사 매칭(`matchesOsVersionFilter`)으로 `Windows 11`(1,636건)·`Windows 10`(1,197건)·`Windows Server`(119건) 전체가 정확히 필터링되도록 개선했습니다.
+  - 버전을 `v3.125.3`으로 동기화했습니다.
+
+---
+
+## [v3.125.2] - 2026-12-21 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **중복·미분류 카테고리 21종 ➔ 공식 12종 일괄 통합 (`data/issues.json`, `src/data/knownIssues.ts`)**:
+  - `사용자 계정/로그인`(19)·`사용자 계정 및 로그인`(10)·`사용자 계정`(2)·`계정 및 로그인`(1)을 공식 **`계정/로그인`**으로 통합했습니다.
+  - `파일 시스템/스토리지`(5)·`파일 시스템/저장장치`(1)를 **`파일 시스템/저장소`**로 통일하고, `드라이버`(2)·`시스템/레지스트리`(2)·`새로운 카테고리`(92) 등 총 **134건**을 오류 코드·제목 기반으로 정확한 공식 카테고리로 재분류했습니다.
+- **향후 백업 복원/병합 시 자동 카테고리 정규화 (`server.ts`, `src/App.tsx`)**:
+  - `sanitizeRestoreObject()`와 클라이언트 `mergeIssuesDatasets()`에 `normalizeRestoreCategory` / `normalizeIssueCategory` 규칙을 추가해 이후 동일 백업이 유입되어도 중복 카테고리 칩이 재생성되지 않습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **공식 카테고리 목록 및 버전 동기화 (`src/App.tsx`, `package.json`, `README.md`, `data/ai-model-registry.json`)**:
+  - `OFFICIAL_CATEGORIES`, `ALL_COLLECTOR_TOPICS`, 수집 카테고리 선택 드롭다운에 `계정/로그인` 및 누락 카테고리(`하드웨어/드라이버`, `성능/프리징`, `파일 시스템/저장소`)를 반영하고 버전을 `v3.125.2`로 동기화했습니다.
+
+---
+
+## [v3.125.1] - 2026-12-21 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **병합 백업 데이터의 `[object년 NaN월]` 날짜 필터 오류 해결 (`src/App.tsx`, `server.ts`)**:
+  - 구버전 Firestore 백업 JSON의 직렬화 타임스탬프 객체(`{ seconds, nanoseconds }`, `{ _seconds, _nanoseconds }`, `{ $date }`, 숫자 epoch)를 공통 파서(`parseAnyTimestampToDate`)로 변환하도록 수정해 `formatCollectionDate`, `formatKSTDateTime`, `formatLogTimestamp`, `getIssueTime` 전반에서 실제 수집 연·월로 정상 분류되도록 복구했습니다.
+  - `availableIssueMonths`에 `YYYY-MM` 정규식 검증을 추가하고 날짜가 없거나 해석 불가능한 레코드는 `[object년 NaN월]` 대신 **`날짜 미상`** 칩 및 타임라인 그룹으로 안전하게 묶이도록 개선했습니다.
+  - `POST /api/admin/restore`의 `sanitizeRestoreObject`에서 날짜 필드(`createdAt`, `updatedAt`, `verifiedAt`, `lastLinkCheckAt`, `timestamp`)를 ISO 문자열로 자동 정규화해 이후 백업 병합·복원 시 동일 객체 형식이 저장되지 않도록 차단했습니다.
+  - 병합된 `data/issues.json` 및 `src/data/knownIssues.ts`(총 1,675건) 내 레거시 타임스탬프 객체 **873개 필드**(`createdAt` 524건, `_aiReclassifiedAt` 103건 포함)를 표준 ISO 문자열로 일괄 변환했습니다.
+  - 대용량 병합 데이터셋 번들(`7.29 MB`) 호환을 위해 `vite.config.ts`의 Workbox 프리캐시 한도를 `16 MiB`로 상향하고, `src/types.ts`의 `KnownIssue`에 레거시 선택 필드를 허용했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **버전 동기화**: 앱·서버·`package.json`·`README.md`·`data/ai-model-registry.json`·`/docs/PATCH_NOTE.md` 버전을 `v3.125.1`로 맞췄습니다.
 
 ---
 

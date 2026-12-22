@@ -90,6 +90,12 @@ export interface KnownIssue {
   brokenLinks?: string[];
   lastLinkCheckAt?: string;
   linkRepairProposals?: LinkRepairProposal[];
+  _aiReclassifiedAt?: string;
+  category_en?: string;
+  manual_steps_en?: string[];
+  revisedManualSteps?: string[];
+  revisedScript?: string;
+  revisedSymptoms?: string;
 }
 
 export interface LinkRepairProposal {

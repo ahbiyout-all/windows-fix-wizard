@@ -1362,7 +1362,7 @@ export const LinkRepairWorkbench: React.FC<LinkRepairWorkbenchProps> = ({
                     <span>{formatTriggerLabel(prop.triggerSource)}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono text-emerald-700 dark:text-emerald-400">
-                      HTTP {prop.verifiedHttpStatus || 200}
+                      HTTP {prop.verifiedHttpStatus ?? (prop as any).verifiedStatus ?? 200}
                     </span>
                     {prop.githubSynced && (
                       <>

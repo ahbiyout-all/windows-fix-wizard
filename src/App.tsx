@@ -504,9 +504,33 @@ const OFFICIAL_CATEGORIES = [
   { kr: '디스플레이/그래픽', en: 'Display/Graphics' },
   { kr: '하드웨어/드라이버', en: 'Hardware/Drivers' },
   { kr: '성능/프리징', en: 'Performance' },
-  { kr: '파일 시스템/저장소', en: 'File System' }
+  { kr: '파일 시스템/저장소', en: 'File System' },
+  { kr: '계정/로그인', en: 'Account/Login' }
 ];
 const OFFICIAL_CATEGORY_NAMES = OFFICIAL_CATEGORIES.map(c => c.kr);
+
+const normalizeIssueCategory = (rawCat: string, code = '', title = ''): string => {
+  const cat = String(rawCat || '').trim();
+  if (cat === '사용자 계정/로그인' || cat === '사용자 계정 및 로그인' || cat === '사용자 계정' || cat === '계정 및 로그인' || cat === '계정/로그인') return '계정/로그인';
+  if (cat === '파일 시스템/스토리지' || cat === '파일 시스템/저장장치' || cat === '파일 시스템/저장소') return '파일 시스템/저장소';
+  if (OFFICIAL_CATEGORY_NAMES.includes(cat)) return cat;
+  const text = `${code} ${title}`.toLowerCase();
+  if (cat === '드라이버') {
+    return /nvidia|amd|그래픽|gpu/.test(text) ? '디스플레이/그래픽' : '하드웨어/드라이버';
+  }
+  if (/windows hello|entra id|azure ad|kerberos|로그인|로그온|로그아웃|profilelist|profsvc|임시 프로필|자격 증명|스마트카드|컴퓨터 계정|도메인 가입|lsa|runasppl|fslogix/.test(text)) return '계정/로그인';
+  if (/bitlocker|비트락커|코어 격리|메모리 무결성|hvci|vbs|defender|보안/.test(text)) return '보안/백신';
+  if (/bsod|블루스크린|memory_management|driver_verifier|시스템 하이브|부팅 불가/.test(text)) return '시스템/블루스크린';
+  if (/voicemeeter|오디오|사운드/.test(text)) return '오디오/사운드';
+  if (/nvidia|amd 그래픽|gpu|디스플레이|video_tdr|dxgi/.test(text)) return '디스플레이/그래픽';
+  if (/smb|nas|ntlm|rdma|네트워크|wifi|dns/.test(text) && !/클러스터 공유 볼륨|csv/.test(text)) return '네트워크';
+  if (/ntfs|refs|storage|스토리지|저장 장치|저장 공간|s2d|csv|볼륨|디스크|nvme|ssd|dirty bit|파일 시스템|오프라인 파일|8\.63|disk cleanup|raw/.test(text)) return '파일 시스템/저장소';
+  if (/프리징|cpu|점유율|스터터링|멈춤|응답 없음|메모리 누수|wmiprvse|staterepository|irisservice|mmcss|lsass|appxsvc|데드락/.test(text)) return '성능/프리징';
+  if (/코드 10|code 10|코드 19|code 19|코드 39|code 39|코드 43|code 43|코드 48|code 48|코드 52|code 52|코드 54|code 54|usb4|thunderbolt|카메라|키보드|마우스|드라이버|pcie/.test(text)) return '하드웨어/드라이버';
+  if (/업데이트|dism|sfc|24h2/.test(text)) return '업데이트';
+  if (/store|스토어|appx|com 객체/.test(text)) return '스토어/앱';
+  return cat && cat !== '새로운 카테고리' && cat !== '시스템/레지스트리' ? cat : '시스템/블루스크린';
+};
 
 // AdSense Component
 const AdSense = ({ slot, client }: { slot: string, client?: string }) => {
@@ -759,7 +783,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.125.0";
+const APP_VERSION = "3.125.5";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -862,38 +886,75 @@ const mergeIssuesDeduplicated = (baseList: KnownIssue[], incomingList: KnownIssu
   return { merged: result, addedCount, updatedCount };
 };
 
+const parseAnyTimestampToDate = (rawDate: any): Date | null => {
+  if (rawDate === null || rawDate === undefined || rawDate === '') return null;
+  if (rawDate instanceof Date) {
+    return isNaN(rawDate.getTime()) ? null : rawDate;
+  }
+  if (typeof rawDate === 'number' && Number.isFinite(rawDate)) {
+    const ms = rawDate > 0 && rawDate < 1e12 ? rawDate * 1000 : rawDate;
+    const d = new Date(ms);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  if (typeof rawDate === 'string') {
+    const trimmed = rawDate.trim();
+    if (!trimmed || trimmed === '[object Object]') return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+      const d = new Date(`${trimmed}T00:00:00+09:00`);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    if (/^\d{10,13}$/.test(trimmed)) {
+      const num = Number(trimmed);
+      const ms = trimmed.length <= 10 ? num * 1000 : num;
+      const d = new Date(ms);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    const d = new Date(trimmed);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  if (typeof rawDate === 'object') {
+    if (typeof rawDate.toDate === 'function') {
+      try {
+        const d = rawDate.toDate();
+        if (d instanceof Date && !isNaN(d.getTime())) return d;
+      } catch (_) {}
+    }
+    const sec = rawDate.seconds ?? rawDate._seconds;
+    const nano = rawDate.nanoseconds ?? rawDate._nanoseconds ?? 0;
+    if (typeof sec === 'number' && Number.isFinite(sec)) {
+      const ms = sec * 1000 + (typeof nano === 'number' && Number.isFinite(nano) ? Math.floor(nano / 1e6) : 0);
+      const d = new Date(ms);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    if (rawDate.$date !== undefined) {
+      return parseAnyTimestampToDate(rawDate.$date);
+    }
+  }
+  return null;
+};
+
 const formatCollectionDate = (rawDate: any): string => {
   if (!rawDate) return '2026-11-05';
   if (typeof rawDate === 'string') {
     const trimmed = rawDate.trim();
     if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
-    const parsed = new Date(trimmed);
-    if (!isNaN(parsed.getTime())) {
-      return new Date(parsed.getTime() + 9 * 3600000).toISOString().slice(0, 10);
-    }
-    if (trimmed.includes('T')) return trimmed.split('T')[0];
-    return trimmed;
   }
-  if (rawDate?.toDate && typeof rawDate.toDate === 'function') {
-    try {
-      const d = rawDate.toDate();
-      return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
-    } catch (_) {}
+  const d = parseAnyTimestampToDate(rawDate);
+  if (d) {
+    return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
   }
-  try {
-    const d = new Date(rawDate);
-    if (!isNaN(d.getTime())) {
-      return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
-    }
-  } catch (_) {}
-  return String(rawDate);
+  if (typeof rawDate === 'string') {
+    const match = rawDate.trim().match(/^(\d{4}-\d{2}-\d{2})/);
+    if (match) return match[1];
+  }
+  return '';
 };
 
 const formatKSTDateTime = (rawDate: any): string => {
   if (!rawDate) return '';
   try {
-    const d = typeof rawDate?.toDate === 'function' ? rawDate.toDate() : new Date(rawDate);
-    if (isNaN(d.getTime())) return '';
+    const d = parseAnyTimestampToDate(rawDate);
+    if (!d) return '';
     const kstIso = new Date(d.getTime() + 9 * 3600000).toISOString();
     return `${kstIso.slice(0, 10)} ${kstIso.slice(11, 16)} KST`;
   } catch (_) {
@@ -1023,18 +1084,11 @@ const computeFullDatasetBreakdown = (
 
 const formatLogTimestamp = (rawDate: any): string => {
   if (!rawDate) return '';
-  if (typeof rawDate?.toDate === 'function') {
-    try {
-      return rawDate.toDate().toLocaleString();
-    } catch (_) {}
+  const d = parseAnyTimestampToDate(rawDate);
+  if (d) {
+    return d.toLocaleString();
   }
-  try {
-    const d = new Date(rawDate);
-    if (!isNaN(d.getTime())) {
-      return d.toLocaleString();
-    }
-  } catch (_) {}
-  return String(rawDate);
+  return typeof rawDate === 'string' ? rawDate : '';
 };
 
 const generateDefaultPowerShellScript = (code: string = '', category: string = '', title: string = ''): string => {
@@ -1091,15 +1145,34 @@ const ALL_COLLECTOR_TOPICS: string[] = [
   '디스플레이/그래픽',
   '하드웨어/드라이버',
   '성능/프리징',
-  '파일 시스템/저장소'
+  '파일 시스템/저장소',
+  '계정/로그인'
 ];
 
 const COLLECTOR_WINDOWS_TARGETS: string[] = [
   'Windows 11',
   'Windows 10',
-  'Windows Server',
-  'Windows 8.1'
+  'Windows Server'
 ];
+
+const GUIDEBOOK_OS_FILTERS: string[] = [
+  '전체',
+  'Windows 11',
+  'Windows 10',
+  'Windows Server'
+];
+
+function matchesOsVersionFilter(versions: string[] | undefined, filter: string): boolean {
+  if (!filter || filter === '전체') return true;
+  if (!Array.isArray(versions) || versions.length === 0) return false;
+  const target = filter.toLowerCase();
+  return versions.some(v => {
+    const norm = String(v || '').toLowerCase().trim();
+    if (norm === target) return true;
+    if (target === 'windows server') return norm.startsWith('windows server');
+    return norm.startsWith(target + ' ') || norm.startsWith(target + '/');
+  });
+}
 
 const COLLECTOR_MODEL_OPTIONS: Array<{ value: string; labelKo: string; labelEn: string }> = [
   { value: 'auto', labelKo: '자동 스마트 라우팅 (Gemini 4/Lite + 서킷 브레이커 + Groq/Mistral/OpenRouter)', labelEn: 'Auto Smart Routing (Gemini 4/Lite + Circuit Breaker + Multi-Provider)' },
@@ -1922,8 +1995,10 @@ export default function App() {
   const [selectedVersionFilter, setSelectedVersionFilter] = useState<string>('전체');
   const [selectedHardwareFilter, setSelectedHardwareFilter] = useState<string>('all');
   const [dateSortOrder, setDateSortOrder] = useState<'newest' | 'oldest'>('newest');
+  const GUIDEBOOK_PAGE_SIZE = 20;
   const [selectedDateFilter, setSelectedDateFilter] = useState<string>('all'); // 'all' | '7days' | '30days' | '90days' | 'YYYY-MM'
   const [isGroupByDate, setIsGroupByDate] = useState<boolean>(false);
+  const [visibleIssueLimit, setVisibleIssueLimit] = useState<number>(GUIDEBOOK_PAGE_SIZE);
   const [adminConsoleView, setAdminConsoleView] = useState<'gitops' | 'pages-logs' | 'ai-keys' | 'monitoring' | 'data-vault'>('gitops');
   const [stagingSectionExpanded, setStagingSectionExpanded] = useState<boolean>(false);
 
@@ -2285,10 +2360,20 @@ export default function App() {
     return mergeIssuesDeduplicated(fullIssuesPool, KNOWN_ISSUES).merged;
   }, [hasLiveFullPool, fullIssuesPool]);
 
+  const osVersionCounts = useMemo<Record<string, number>>(() => {
+    const counts: Record<string, number> = { '전체': myLabIssuesPool.length };
+    for (const osKey of GUIDEBOOK_OS_FILTERS) {
+      if (osKey === '전체') continue;
+      counts[osKey] = myLabIssuesPool.filter(i => matchesOsVersionFilter(i.windowsVersions, osKey)).length;
+    }
+    return counts;
+  }, [myLabIssuesPool]);
+
   const issuesDatasetSizeKb = useMemo(() => {
+    if (activeTab !== 'admin') return '0.0';
     const target = fullIssuesPool.length > 0 ? fullIssuesPool : (dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES);
     return (JSON.stringify(target).length / 1024).toFixed(1);
-  }, [fullIssuesPool, dbIssues]);
+  }, [activeTab, fullIssuesPool, dbIssues]);
 
   const [showFeedbackModal, setShowFeedbackModal] = useState<string | null>(null);
   const [feedbackComment, setFeedbackComment] = useState('');
@@ -2747,7 +2832,8 @@ export default function App() {
     }
 
     try {
-      const res = await fetch('/api/ai/key-status');
+      const authHeaders = await getAuthHeaders().catch(() => ({}));
+      const res = await fetch('/api/ai/key-status', { headers: authHeaders });
       const data = await parseJsonResponse(res);
       if (data && data.success) {
         let finalStatus: 'active' | 'throttled' | 'invalid' = data.status || 'invalid';
@@ -7184,6 +7270,9 @@ export default function App() {
         setAdminSessionEmail('');
         return;
       }
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
       const data = await parseJsonResponse(resp);
       if (data.success) {
         setLogSummaryData({
@@ -7192,6 +7281,8 @@ export default function App() {
           totalSizeFormatted: data.totalSizeFormatted || '0 KB',
           totalCount: data.totalCount || 0
         });
+      } else {
+        throw new Error(data.error || 'Log summary unavailable');
       }
     } catch (err) {
       console.warn("API log summary fetch skipped (static client mode):", err);
@@ -7201,7 +7292,8 @@ export default function App() {
         { type: 'feedback', labelKo: '사용자 피드백 로그', labelEn: 'User Feedback Logs', icon: 'ThumbsUp', color: 'emerald' },
         { type: 'error', labelKo: '앱 시스템 에러 로그', labelEn: 'App Error Logs', icon: 'AlertTriangle', color: 'rose' },
         { type: 'backend', labelKo: '백엔드 엔진 로그', labelEn: 'Backend Engine Logs', icon: 'Database', color: 'indigo' },
-        { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', labelEn: 'Visitor & Security Logs', icon: 'Users', color: 'cyan' }
+        { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', labelEn: 'Visitor & Security Logs', icon: 'Users', color: 'cyan' },
+        { type: 'script_rating', labelKo: '스크립트 품질 평점 로그', labelEn: 'Script Rating Logs', icon: 'Star', color: 'amber' }
       ];
 
       const currentLogs = logsFallbackRef.current;
@@ -7276,7 +7368,7 @@ export default function App() {
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            customAlert(language === 'en' ? "All 6 log files exported as ZIP package!" : "모든 6개 시스템 로그 파일이 ZIP 압축 패키지로 백업되었습니다!");
+            customAlert(language === 'en' ? "All 7 log files exported as ZIP package!" : "모든 7개 시스템 로그 파일이 ZIP 압축 패키지로 백업되었습니다!");
             return;
           }
         } catch (e) {
@@ -8656,8 +8748,7 @@ export default function App() {
       const tokens = sq.split(/\s+/).filter(Boolean);
       const localMatches = allCandidates.filter(i => {
         const matchesCategory = selectedCategory === '전체' || i.category === selectedCategory;
-        const matchesVersion = selectedVersionFilter === '전체' || 
-          (i.windowsVersions && i.windowsVersions.includes(selectedVersionFilter));
+        const matchesVersion = matchesOsVersionFilter(i.windowsVersions, selectedVersionFilter);
         if (!matchesCategory || !matchesVersion) return false;
 
         const combined = [
@@ -8754,7 +8845,7 @@ export default function App() {
               filtered = filtered.filter(i => i.category === selectedCategory);
             }
             if (selectedVersionFilter !== '전체') {
-              filtered = filtered.filter(i => i.windowsVersions && i.windowsVersions.includes(selectedVersionFilter));
+              filtered = filtered.filter(i => matchesOsVersionFilter(i.windowsVersions, selectedVersionFilter));
             }
             if (searchQuery) {
               const sq = searchQuery.toLowerCase();
@@ -8824,7 +8915,7 @@ export default function App() {
           filtered = filtered.filter(i => i.category === selectedCategory);
         }
         if (selectedVersionFilter !== '전체') {
-          filtered = filtered.filter(i => i.windowsVersions && i.windowsVersions.includes(selectedVersionFilter));
+          filtered = filtered.filter(i => matchesOsVersionFilter(i.windowsVersions, selectedVersionFilter));
         }
         if (searchQuery) {
           const sq = searchQuery.toLowerCase();
@@ -9503,13 +9594,14 @@ export default function App() {
       
       const canonicalCategories = [
         '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증',
-        '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
+        '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'
       ];
       const deficitSubTopics: Record<string, string> = {
         '파일 시스템/저장소': 'NTFS/ReFS corruption, VSS shadow copy, BitLocker/TPM, NVMe/Storage Spaces, chkdsk',
         '성능/프리징': 'DPC latency, handle/memory leaks, CPU throttling, Standby Memory, WMI/Explorer hangs',
         '하드웨어/드라이버': 'PnP driver failure, Kernel-Power 41, Thunderbolt/USB4, ACPI/PCIe power states',
-        '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen'
+        '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen',
+        '계정/로그인': 'Windows Hello, Entra ID/Azure AD, Kerberos, temporary user profile, credential manager, domain join'
       };
       const focusAreas = [
         'rare and obscure error codes', 
@@ -9593,7 +9685,7 @@ export default function App() {
         
         IMPORTANT LANGUAGE & JSON RULES:
         - Write "title", "symptoms", and "manualSteps" in natural Korean (한국어). Keep "title_en", "symptoms_en", "manualSteps_en" in English.
-        - "category" MUST be exactly one of: "업데이트", "네트워크", "시스템/블루스크린", "스토어/앱", "정품인증", "보안/백신", "오디오/사운드", "디스플레이/그래픽", "하드웨어/드라이버", "성능/프리징", "파일 시스템/저장소".
+        - "category" MUST be exactly one of: "업데이트", "네트워크", "시스템/블루스크린", "스토어/앱", "정품인증", "보안/백신", "오디오/사운드", "디스플레이/그래픽", "하드웨어/드라이버", "성능/프리징", "파일 시스템/저장소", "계정/로그인".
         - Include 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on learn.microsoft.com or support.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
         - Escape all backslashes in file paths, registry keys, and scripts (use double backslashes e.g. C:\\\\Windows\\\\System32 or HKLM:\\\\SOFTWARE).
         - Ensure double quotes within strings are properly escaped.
@@ -9617,9 +9709,10 @@ export default function App() {
 
       const normalizeCollectedCategory = (rawCat: unknown): string => {
         const val = String(rawCat || '').trim();
-        const canonical = ['업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'];
+        const canonical = ['업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'];
         if (canonical.includes(val)) return val;
         const lower = val.toLowerCase();
+        if (lower.includes('account') || lower.includes('login') || lower.includes('logon') || lower.includes('profile') || lower.includes('kerberos') || lower.includes('계정') || lower.includes('로그인') || lower.includes('자격')) return '계정/로그인';
         if (lower.includes('update') || lower.includes('업데이트')) return '업데이트';
         if (lower.includes('net') || lower.includes('wifi') || lower.includes('dns') || lower.includes('네트워크')) return '네트워크';
         if (lower.includes('store') || lower.includes('app') || lower.includes('스토어') || lower.includes('앱')) return '스토어/앱';
@@ -11500,14 +11593,21 @@ export default function App() {
       return `REC_${idx}_${Math.random().toString(36).substring(2, 7)}`;
     };
 
-    // 1. Populate existing issues
+    // 1. Populate existing issues (normalize legacy category aliases)
     existing.forEach((item, idx) => {
       const key = getKey(item, idx);
-      mergedMap.set(key, { ...item });
+      mergedMap.set(key, {
+        ...item,
+        category: normalizeIssueCategory(item.category, item.code, item.title)
+      });
     });
 
-    // 2. Merge incoming issues (Lossless)
-    incoming.forEach((newItem, idx) => {
+    // 2. Merge incoming issues (Lossless + category normalization)
+    incoming.forEach((rawNewItem, idx) => {
+      const newItem: KnownIssue = {
+        ...rawNewItem,
+        category: normalizeIssueCategory(rawNewItem.category, rawNewItem.code, rawNewItem.title)
+      };
       const key = getKey(newItem, existing.length + idx);
       if (mergedMap.has(key)) {
         const prev = mergedMap.get(key)!;
@@ -13165,18 +13265,8 @@ export default function App() {
   };
 
   const getIssueTime = useCallback((issue: KnownIssue): number => {
-    const raw = issue.createdAt || issue.updatedAt;
-    if (!raw) return 0;
-    if (typeof raw === 'number') return raw;
-    if (typeof raw === 'string') {
-      const t = new Date(raw).getTime();
-      return isNaN(t) ? 0 : t;
-    }
-    if (raw.seconds) return raw.seconds * 1000;
-    if (raw.toDate && typeof raw.toDate === 'function') {
-      try { return raw.toDate().getTime(); } catch (_) { return 0; }
-    }
-    return 0;
+    const d = parseAnyTimestampToDate(issue.createdAt) || parseAnyTimestampToDate(issue.updatedAt);
+    return d ? d.getTime() : 0;
   }, []);
 
   const maxIssueTime = useMemo(() => {
@@ -13191,21 +13281,36 @@ export default function App() {
 
   const availableIssueMonths = useMemo(() => {
     const monthMap: Record<string, number> = {};
+    let unknownCount = 0;
     for (const issue of dbIssues) {
       const dStr = formatCollectionDate(issue.createdAt);
-      if (dStr && dStr.length >= 7) {
-        const ym = dStr.slice(0, 7);
+      const ym = dStr ? dStr.slice(0, 7) : '';
+      if (/^\d{4}-\d{2}$/.test(ym)) {
         monthMap[ym] = (monthMap[ym] || 0) + 1;
+      } else {
+        unknownCount++;
       }
     }
-    return Object.keys(monthMap)
+    const items = Object.keys(monthMap)
       .sort((a, b) => b.localeCompare(a))
-      .map(ym => ({
-        month: ym,
-        label: `${ym.split('-')[0]}년 ${parseInt(ym.split('-')[1], 10)}월`,
-        labelEn: `${new Date(ym + '-01T00:00:00').toLocaleString('en', { month: 'short', year: 'numeric' })}`,
-        count: monthMap[ym]
-      }));
+      .map(ym => {
+        const [yearStr, monthStr] = ym.split('-');
+        return {
+          month: ym,
+          label: `${yearStr}년 ${parseInt(monthStr, 10)}월`,
+          labelEn: new Date(`${ym}-01T00:00:00`).toLocaleString('en', { month: 'short', year: 'numeric' }),
+          count: monthMap[ym]
+        };
+      });
+    if (unknownCount > 0) {
+      items.push({
+        month: 'unknown',
+        label: '날짜 미상',
+        labelEn: 'Unknown Date',
+        count: unknownCount
+      });
+    }
+    return items;
   }, [dbIssues]);
 
   const dateCounts = useMemo(() => {
@@ -13231,61 +13336,58 @@ export default function App() {
   }, [dbIssues, maxIssueTime, getIssueTime]);
 
   const filteredIssues = useMemo(() => {
-    const list = dbIssues.filter(issue => {
-      if (selectedCategory === null) return false;
-      
-      const matchesCategory = selectedCategory === '전체' || issue.category === selectedCategory;
-      const matchesVersion = selectedVersionFilter === '전체' || 
-        (issue.windowsVersions && issue.windowsVersions.includes(selectedVersionFilter));
+    if (selectedCategory === null) return [];
+    const searchLower = guidebookQuery.trim().toLowerCase();
+    const tokens = searchLower ? searchLower.split(/\s+/).filter(Boolean) : [];
+    const t7 = maxIssueTime - 7 * 86400000;
+    const t30 = maxIssueTime - 30 * 86400000;
+    const t90 = maxIssueTime - 90 * 86400000;
 
-      let matchesHardware = true;
+    const matchedWithTime: Array<{ issue: KnownIssue; time: number }> = [];
+    for (const issue of dbIssues) {
+      if (selectedCategory !== '전체' && issue.category !== selectedCategory) continue;
+      if (!matchesOsVersionFilter(issue.windowsVersions, selectedVersionFilter)) continue;
+
       if (selectedHardwareFilter !== 'all') {
         const comps = getIssueHardwareComponents(issue);
-        matchesHardware = comps.includes(selectedHardwareFilter);
+        if (!comps.includes(selectedHardwareFilter)) continue;
       }
 
-      // Date filtering
-      let matchesDate = true;
       const issueTime = getIssueTime(issue);
-      const issueDateStr = formatCollectionDate(issue.createdAt);
-
       if (selectedDateFilter === '7days') {
-        matchesDate = issueTime >= maxIssueTime - 7 * 86400000;
+        if (issueTime < t7) continue;
       } else if (selectedDateFilter === '30days') {
-        matchesDate = issueTime >= maxIssueTime - 30 * 86400000;
+        if (issueTime < t30) continue;
       } else if (selectedDateFilter === '90days') {
-        matchesDate = issueTime >= maxIssueTime - 90 * 86400000;
+        if (issueTime < t90) continue;
+      } else if (selectedDateFilter === 'unknown') {
+        const issueDateStr = formatCollectionDate(issue.createdAt);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(issueDateStr)) continue;
       } else if (selectedDateFilter !== 'all') {
-        matchesDate = issueDateStr.startsWith(selectedDateFilter);
+        const issueDateStr = formatCollectionDate(issue.createdAt);
+        if (!issueDateStr.startsWith(selectedDateFilter)) continue;
       }
 
-      if (!matchesDate) return false;
-        
-      const searchLower = guidebookQuery.trim().toLowerCase();
-      if (!searchLower) return matchesCategory && matchesVersion && matchesHardware;
-      
-      const tokens = searchLower.split(/\s+/).filter(Boolean);
-      const combined = [
-        issue.title,
-        issue.title_en,
-        issue.code,
-        issue.symptoms,
-        issue.symptoms_en,
-        issue.category,
-        ...(issue.searchKeywords || [])
-      ].filter(Boolean).join(' ').toLowerCase();
+      if (searchLower) {
+        const combined = [
+          issue.title,
+          issue.title_en,
+          issue.code,
+          issue.symptoms,
+          issue.symptoms_en,
+          issue.category,
+          ...(issue.searchKeywords || [])
+        ].filter(Boolean).join(' ').toLowerCase();
+        if (!combined.includes(searchLower) && !tokens.every(t => combined.includes(t))) continue;
+      }
 
-      const matchesSearch = combined.includes(searchLower) || tokens.every(t => combined.includes(t));
-      
-      return matchesCategory && matchesVersion && matchesHardware && matchesSearch;
-    });
+      matchedWithTime.push({ issue, time: issueTime });
+    }
 
-    // Date sorting
-    return list.sort((a, b) => {
-      const timeA = getIssueTime(a);
-      const timeB = getIssueTime(b);
-      return dateSortOrder === 'newest' ? timeB - timeA : timeA - timeB;
-    });
+    matchedWithTime.sort((a, b) =>
+      dateSortOrder === 'newest' ? b.time - a.time : a.time - b.time
+    );
+    return matchedWithTime.map(entry => entry.issue);
   }, [
     dbIssues, 
     selectedCategory, 
@@ -13298,13 +13400,30 @@ export default function App() {
     getIssueTime
   ]);
 
+  useEffect(() => {
+    setVisibleIssueLimit(GUIDEBOOK_PAGE_SIZE);
+  }, [
+    selectedCategory,
+    selectedVersionFilter,
+    selectedHardwareFilter,
+    selectedDateFilter,
+    dateSortOrder,
+    guidebookQuery,
+    isGroupByDate
+  ]);
+
+  const visibleIssues = useMemo(() => {
+    return filteredIssues.slice(0, visibleIssueLimit);
+  }, [filteredIssues, visibleIssueLimit]);
+
   const groupedIssuesByDate = useMemo(() => {
     if (!isGroupByDate) return [];
     const groups: { date: string; issues: KnownIssue[] }[] = [];
     const map = new Map<string, KnownIssue[]>();
     
-    for (const issue of filteredIssues) {
-      const dStr = formatCollectionDate(issue.createdAt);
+    for (const issue of visibleIssues) {
+      const rawDate = formatCollectionDate(issue.createdAt);
+      const dStr = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : (language === 'en' ? 'Unknown Date' : '날짜 미상');
       if (!map.has(dStr)) {
         map.set(dStr, []);
       }
@@ -13316,7 +13435,7 @@ export default function App() {
     }
 
     return groups;
-  }, [filteredIssues, isGroupByDate]);
+  }, [visibleIssues, isGroupByDate, language]);
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
@@ -14873,18 +14992,21 @@ export default function App() {
                 <Monitor className="w-3.5 h-3.5" />
                 OS:
               </span>
-              {['전체', 'Windows 11', 'Windows 10', 'Windows 8.1', 'Windows 7'].map(v => (
+              {GUIDEBOOK_OS_FILTERS.map(v => (
                 <button
                   key={v}
                   type="button"
                   onClick={() => setSelectedVersionFilter(v)}
-                  className={`min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 whitespace-nowrap transition-colors border cursor-pointer ${
+                  className={`min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shrink-0 whitespace-nowrap transition-colors border cursor-pointer ${
                     selectedVersionFilter === v
                       ? 'bg-blue-600 text-white border-blue-600'
                       : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
-                  {v}
+                  <span>{v}</span>
+                  {osVersionCounts[v] !== undefined && (
+                    <span className="font-mono tabular-nums opacity-70 text-[11px]">{osVersionCounts[v]}</span>
+                  )}
                 </button>
               ))}
             </div>
@@ -15002,8 +15124,12 @@ export default function App() {
                       <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
                         {language === 'en' ? 'Date & Timeline Controls' : '날짜별 보기 및 정렬'}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60">
-                        {language === 'en' ? `${filteredIssues.length} issues` : `${filteredIssues.length}건`}
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 tabular-nums">
+                        {filteredIssues.length > visibleIssues.length
+                          ? (language === 'en'
+                            ? `${visibleIssues.length} / ${filteredIssues.length} shown`
+                            : `${visibleIssues.length} / ${filteredIssues.length}건 표시`)
+                          : (language === 'en' ? `${filteredIssues.length} issues` : `${filteredIssues.length}건`)}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -15583,11 +15709,13 @@ export default function App() {
                     );
                   };
 
+                  const remainingCount = Math.max(0, filteredIssues.length - visibleIssues.length);
+
                   return (
                     <>
                       {!isGroupByDate ? (
-                        filteredIssues.map((issue, index) =>
-                          renderGuidebookIssue(issue, index, index === filteredIssues.length - 1, true)
+                        visibleIssues.map((issue, index) =>
+                          renderGuidebookIssue(issue, index, index === visibleIssues.length - 1, remainingCount === 0)
                         )
                       ) : (
                         groupedIssuesByDate.map((group) => (
@@ -15626,7 +15754,39 @@ export default function App() {
                         </div>
                       )}
 
-                      {hasMore && filteredIssues.length > 0 && !isGroupByDate && (
+                      {remainingCount > 0 && (
+                        <div className="flex flex-col items-center gap-2.5 mt-6 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+                          <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                            {language === 'en'
+                              ? `Showing ${visibleIssues.length} of ${filteredIssues.length} issues for fast rendering.`
+                              : `빠른 화면 반응을 위해 ${filteredIssues.length}건 중 ${visibleIssues.length}건을 먼저 표시하고 있습니다.`}
+                          </p>
+                          <div className="flex flex-wrap items-center justify-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setVisibleIssueLimit(prev => prev + GUIDEBOOK_PAGE_SIZE)}
+                              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+                            >
+                              {language === 'en'
+                                ? `Show ${Math.min(GUIDEBOOK_PAGE_SIZE, remainingCount)} More`
+                                : `더 보기 (+${Math.min(GUIDEBOOK_PAGE_SIZE, remainingCount)}건)`}
+                            </button>
+                            {remainingCount > GUIDEBOOK_PAGE_SIZE && (
+                              <button
+                                type="button"
+                                onClick={() => setVisibleIssueLimit(prev => prev + (remainingCount <= 200 ? remainingCount : 100))}
+                                className="px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                              >
+                                {remainingCount <= 200
+                                  ? (language === 'en' ? `Show All (${remainingCount} left)` : `모두 보기 (남은 ${remainingCount}건)`)
+                                  : (language === 'en' ? 'Show +100 More' : '+100건 더 보기')}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {hasMore && remainingCount === 0 && filteredIssues.length > 0 && !isGroupByDate && (
                         <div className="flex justify-center mt-6">
                           <button
                             onClick={() => fetchIssues(true)}
@@ -17680,6 +17840,10 @@ export default function App() {
                         <option value="보안/백신">보안/백신</option>
                         <option value="오디오/사운드">오디오/사운드</option>
                         <option value="디스플레이/그래픽">디스플레이/그래픽</option>
+                        <option value="하드웨어/드라이버">하드웨어/드라이버</option>
+                        <option value="성능/프리징">성능/프리징</option>
+                        <option value="파일 시스템/저장소">파일 시스템/저장소</option>
+                        <option value="계정/로그인">계정/로그인</option>
                       </select>
 
                       <select
@@ -20807,7 +20971,7 @@ export default function App() {
               {(() => {
                 const deficitPool = [
                   '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증',
-                  '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
+                  '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'
                 ]
                   .map((cat) => ({ cat, count: categoryCounts[cat] ?? 0 }))
                   .sort((a, b) => a.count - b.count);
@@ -21540,7 +21704,7 @@ export default function App() {
                     type="text"
                     value={editForm.windowsVersions?.join(', ') || ''}
                     onChange={e => setEditForm(prev => ({ ...prev, windowsVersions: e.target.value.split(',').map(v => v.trim()).filter(v => v) }))}
-                    placeholder="Windows 11, Windows 10, Windows 8.1"
+                    placeholder="Windows 11, Windows 10, Windows Server 2022"
                     className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   />
                 </div>

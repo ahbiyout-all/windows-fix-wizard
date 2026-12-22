@@ -1111,7 +1111,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:37:09.430Z",
-    "reviewedAt": "2026-12-13T08:37:09.430Z"
+    "reviewedAt": "2026-12-13T08:37:09.430Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:37:09.430Z",
+    "resolvedAt": "2026-12-13T08:37:09.430Z"
   },
   {
     "id": "repair-ai-cron-1796636539582-0-v312313-1797150914577",
@@ -1125,7 +1128,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:35:14.542Z",
-    "reviewedAt": "2026-12-13T08:35:14.542Z"
+    "reviewedAt": "2026-12-13T08:35:14.542Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:35:14.542Z",
+    "resolvedAt": "2026-12-13T08:35:14.542Z"
   },
   {
     "id": "repair-kb-network-0x800704cf-v312313-1797150862670",
@@ -1139,7 +1145,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x803f7001-mvuxnj5c-v312313-1797150862671",
@@ -1153,7 +1162,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80508002-mvvw3ejs-v312313-1797150862671",
@@ -1167,7 +1179,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80073cf9-mw0qmi1q-v312313-1797150862671",
@@ -1181,7 +1196,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x00000124--whea-uncorrectable-error--mw1af634-v312313-1797150862671",
@@ -1195,7 +1213,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80073d02-mw1nd94q-v312313-1797150862671",
@@ -1209,7 +1230,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80244017-mw1nd94q-v312313-1797150862671",
@@ -1223,7 +1247,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-critical-process-died--0x000000ef--mw2qj4dl-v312313-1797150862671",
@@ -1237,7 +1264,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-code-43--graphics-device-error--mw33jiv7-v312313-1797150862671",
@@ -1251,7 +1281,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x800f081f-mw3m9k8k-v312313-1797150862671",
@@ -1265,7 +1298,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80246007-mw4iyvuz-v312313-1797150862671",
@@ -1279,7 +1315,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x0000007b-mw4uenly-v312313-1797150862671",
@@ -1293,7 +1332,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007001f-mw5160ms-v312313-1797150862671",
@@ -1307,7 +1349,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-error-1068-mw5160ms-v312313-1797150862671",
@@ -1321,7 +1366,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x800704cf-mw6du650-v312313-1797150862671",
@@ -1335,7 +1383,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x800704cf-mw6x1z5b-v312313-1797150862671",
@@ -1349,7 +1400,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80073d02-mw7cfs5c-v312313-1797150862671",
@@ -1363,7 +1417,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80072f8f-mw9eppew-v312313-1797150862671",
@@ -1377,7 +1434,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80072ee7-mwc27fme-v312313-1797150862671",
@@ -1391,7 +1451,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80070103-mwc5zvb2-v312313-1797150862671",
@@ -1405,7 +1468,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-dwm-exe-crash-mwc5zvb2-v312313-1797150862671",
@@ -1419,7 +1485,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x800f0922-mwcskvaj-v312313-1797150862671",
@@ -1433,7 +1502,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x800f0922-mwdnpls9-v312313-1797150862671",
@@ -1447,7 +1519,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80070005-mwe67gvt-v312313-1797150862671",
@@ -1461,7 +1536,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80070002-mwej41k4-v312313-1797150862671",
@@ -1475,7 +1553,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x800f0922-mwflk30d-v312313-1797150862671",
@@ -1489,7 +1570,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-code-43-mwfy4w3n-v312313-1797150862671",
@@ -1503,7 +1587,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80070643-mwgyegq5-v312313-1797150862671",
@@ -1517,7 +1604,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007000e-mwnz4n1u-v312313-1797150862671",
@@ -1531,7 +1621,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8024402f-mwp3rfp5-v312313-1797150862671",
@@ -1545,7 +1638,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8024402e-mwqmysvd-v312313-1797150862671",
@@ -1559,7 +1655,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8024402d-mwqmysvd-v312313-1797150862671",
@@ -1573,7 +1672,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007000d-mwr0eafl-v312313-1797150862671",
@@ -1587,7 +1689,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80070032-mwtr9xyz-v312313-1797150862671",
@@ -1601,7 +1706,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8024403e-mwtr9xyz-v312313-1797150862671",
@@ -1615,7 +1723,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007000a-mwuhr1x8-v312313-1797150862671",
@@ -1629,7 +1740,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007000c-mwuhr1x8-v312313-1797150862671",
@@ -1643,7 +1757,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007000f-mwvu0wgq-v312313-1797150862671",
@@ -1657,7 +1774,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0xc00d36b4-mx0onppj-v312313-1797150862671",
@@ -1671,7 +1791,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0xc0210000-mx11oty6-v312313-1797150862671",
@@ -1685,7 +1808,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8024001e-mx5iy68u-3-v312313-1797150862671",
@@ -1699,7 +1825,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007045d-mx6xrva7-1-v312313-1797150862671",
@@ -1713,7 +1842,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796289271300-0-v312313-1797150862671",
@@ -1727,7 +1859,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796289271300-1-v312313-1797150862671",
@@ -1741,7 +1876,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796289318828-0-v312313-1797150862671",
@@ -1755,7 +1893,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796289318828-1-v312313-1797150862671",
@@ -1769,7 +1910,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796545786173-1-v312313-1797150862671",
@@ -1783,7 +1927,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80042306-mxb3775e-3-v312313-1797150862671",
@@ -1797,7 +1944,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8007001f-0x20006-mxbj8pj5-1-v312313-1797150862671",
@@ -1811,7 +1961,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3-v312313-1797150862671",
@@ -1825,7 +1978,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0xc00d36fa-mxf1kn8z-1-v312313-1797150862671",
@@ -1839,7 +1995,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2-v312313-1797150862671",
@@ -1853,7 +2012,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8889000b-mxdblk58-2-v312313-1797150862671",
@@ -1867,7 +2029,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8889000d-mxdblk59-3-v312313-1797150862671",
@@ -1881,7 +2046,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796635009162-2-v312313-1797150862671",
@@ -1895,7 +2063,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-driver-power-state-failure--0x0000009f--mxcixzgj-1-v312313-1797150862671",
@@ -1909,7 +2080,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8889000f-mxcj1xje-2-v312313-1797150862671",
@@ -1923,7 +2097,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796632920407-0-v312313-1797150862671",
@@ -1937,7 +2114,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796632920409-1-v312313-1797150862671",
@@ -1951,7 +2131,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80070015-mxfpotsu-2-v312313-1797150862671",
@@ -1965,7 +2148,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x8889000c-mxfppmz4-3-v312313-1797150862671",
@@ -1979,7 +2165,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1796892504474-0-v312313-1797150862671",
@@ -1993,7 +2182,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x800706ba-mvuh9k8w-v312313-1797150862671",
@@ -2007,7 +2199,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0xc004e003-mxkjajub-1-v312313-1797150862671",
@@ -2021,7 +2216,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0xc004f009-mxkjajuc-2-v312313-1797150862671",
@@ -2035,7 +2233,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-gh-0x80071771-mxkjc2pv-3-v312313-1797150862671",
@@ -2049,7 +2250,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "repair-ai-cron-1797065192646-0-v312313-1797150862671",
@@ -2063,7 +2267,10 @@
     "aiModelUsed": "v3.123.13-link-guard",
     "verifiedStatus": 200,
     "createdAt": "2026-12-13T08:34:22.658Z",
-    "reviewedAt": "2026-12-13T08:34:22.658Z"
+    "reviewedAt": "2026-12-13T08:34:22.658Z",
+    "verifiedHttpStatus": 200,
+    "checkedAt": "2026-12-13T08:34:22.658Z",
+    "resolvedAt": "2026-12-13T08:34:22.658Z"
   },
   {
     "id": "lrp-1797150937949-dejl",

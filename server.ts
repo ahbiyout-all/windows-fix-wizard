@@ -340,7 +340,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.125.0';
+  return '3.125.5';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1352,6 +1352,76 @@ function generateDefaultPowerShellScript(code: string = '', category: string = '
   return `# Windows System Integrity Repair Script (${codeUpper || 'System Fix'})\r\n# Target: SFC System File Checker & DISM Image Servicing\r\n\r\nWrite-Host "[1/3] Running System File Checker (SFC)..." -ForegroundColor Cyan\r\nsfc /scannow\r\n\r\nWrite-Host "[2/3] Checking Component Store Health via DISM..." -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /CheckHealth\r\n\r\nWrite-Host "[3/3] Restoring Component Store Corruption via DISM..." -ForegroundColor Cyan\r\ndism /Online /Cleanup-Image /RestoreHealth\r\n\r\nWrite-Host "[+] System file integrity repair complete. Please restart your system." -ForegroundColor Green`;
 }
 
+const ISSUE_DATE_KEYS = new Set(['createdAt', 'updatedAt', 'verifiedAt', 'lastLinkCheckAt', 'timestamp', '_aiReclassifiedAt']);
+
+function normalizeIssueTimestamp(val: any): any {
+  if (val === null || val === undefined || val === '') return val;
+  if (typeof val === 'number' && Number.isFinite(val)) {
+    const ms = val > 0 && val < 1e12 ? val * 1000 : val;
+    const d = new Date(ms);
+    return isNaN(d.getTime()) ? val : d.toISOString();
+  }
+  if (typeof val === 'object' && !Array.isArray(val)) {
+    const sec = val.seconds ?? val._seconds;
+    const nano = val.nanoseconds ?? val._nanoseconds ?? 0;
+    if (typeof sec === 'number' && Number.isFinite(sec)) {
+      const ms = sec * 1000 + (typeof nano === 'number' && Number.isFinite(nano) ? Math.floor(nano / 1e6) : 0);
+      const d = new Date(ms);
+      return isNaN(d.getTime()) ? val : d.toISOString();
+    }
+    if (val.$date !== undefined) {
+      return normalizeIssueTimestamp(val.$date);
+    }
+  }
+  return val;
+}
+
+function normalizeIssueCategory(rawCat: any, code = '', title = ''): string {
+  const cat = String(rawCat || '').trim();
+  if (cat === '사용자 계정/로그인' || cat === '사용자 계정 및 로그인' || cat === '사용자 계정' || cat === '계정 및 로그인' || cat === '계정/로그인') return '계정/로그인';
+  if (cat === '파일 시스템/스토리지' || cat === '파일 시스템/저장장치' || cat === '파일 시스템/저장소') return '파일 시스템/저장소';
+  if (cat === '드라이버') {
+    return /nvidia|amd|그래픽|gpu/i.test(`${code} ${title}`) ? '디스플레이/그래픽' : '하드웨어/드라이버';
+  }
+  if (cat === '새로운 카테고리' || cat === '시스템/레지스트리') {
+    const text = `${code} ${title}`.toLowerCase();
+    if (/windows hello|entra id|azure ad|kerberos|로그인|로그온|로그아웃|profilelist|profsvc|임시 프로필|자격 증명|스마트카드|컴퓨터 계정|도메인 가입|lsa|runasppl|fslogix/.test(text)) return '계정/로그인';
+    if (/bitlocker|비트락커|코어 격리|메모리 무결성|hvci|vbs|defender|보안/.test(text)) return '보안/백신';
+    if (/bsod|블루스크린|memory_management|driver_verifier|시스템 하이브|부팅 불가/.test(text)) return '시스템/블루스크린';
+    if (/voicemeeter|오디오|사운드/.test(text)) return '오디오/사운드';
+    if (/nvidia|amd 그래픽|gpu|디스플레이|video_tdr|dxgi/.test(text)) return '디스플레이/그래픽';
+    if (/smb|nas|ntlm|rdma|네트워크|wifi|dns/.test(text) && !/클러스터 공유 볼륨|csv/.test(text)) return '네트워크';
+    if (/ntfs|refs|storage|스토리지|저장 장치|저장 공간|s2d|csv|볼륨|디스크|nvme|ssd|dirty bit|파일 시스템|오프라인 파일|8\.63|disk cleanup|raw/.test(text)) return '파일 시스템/저장소';
+    if (/프리징|cpu|점유율|스터터링|멈춤|응답 없음|메모리 누수|wmiprvse|staterepository|irisservice|mmcss|lsass|appxsvc|데드락/.test(text)) return '성능/프리징';
+    if (/코드 10|code 10|코드 19|code 19|코드 39|code 39|코드 43|code 43|코드 48|code 48|코드 52|code 52|코드 54|code 54|usb4|thunderbolt|카메라|키보드|마우스|드라이버|pcie/.test(text)) return '하드웨어/드라이버';
+    if (/업데이트|dism|sfc|24h2/.test(text)) return '업데이트';
+    if (/store|스토어|appx|com 객체/.test(text)) return '스토어/앱';
+    return '시스템/블루스크린';
+  }
+  return cat;
+}
+
+function normalizeIssueFields(obj: Record<string, any>): Record<string, any> {
+  const out: Record<string, any> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (ISSUE_DATE_KEYS.has(k)) {
+      out[k] = normalizeIssueTimestamp(v);
+    } else if (
+      v && typeof v === 'object' && !Array.isArray(v) &&
+      Object.keys(v).length > 0 &&
+      Object.keys(v).every(key => ['seconds', 'nanoseconds', '_seconds', '_nanoseconds'].includes(key))
+    ) {
+      out[k] = normalizeIssueTimestamp(v);
+    } else {
+      out[k] = v;
+    }
+  }
+  if (typeof out.category === 'string' && out.category.trim()) {
+    out.category = normalizeIssueCategory(out.category, String(out.code || ''), String(out.title || ''));
+  }
+  return out;
+}
+
 async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?: boolean } = {}) {
   const skipDuplicates = Boolean(options?.skipDuplicates);
   console.log(`Server-side sync: attempt to save ${issuesData.length} issues (skipDuplicates=${skipDuplicates})`);
@@ -1370,11 +1440,12 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
 
   for (const rawIssueData of issuesData) {
     try {
-      const cleanIssue = sanitizePlainObject(rawIssueData);
-      if (!cleanIssue) {
+      const sanitized = sanitizePlainObject(rawIssueData);
+      if (!sanitized) {
         skippedCount++;
         continue;
       }
+      const cleanIssue = normalizeIssueFields(sanitized);
 
       // 1. Structural & Semantic Refusal Validation
       const requiredFields = ['title', 'code', 'category', 'symptoms'];
@@ -2467,7 +2538,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   const allCategories = [
     '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱',
     '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽',
-    '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
+    '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'
   ];
   const activePool: string[] = Array.isArray(collectorOpts.preferredTopics) && collectorOpts.preferredTopics.length > 0
     ? collectorOpts.preferredTopics.filter((c: string) => allCategories.includes(c))
@@ -5016,7 +5087,13 @@ async function startServer() {
         list = list.filter(i => i.category === category);
       }
       if (version !== "전체" && version !== "") {
-        list = list.filter(i => i.windowsVersions && i.windowsVersions.includes(version));
+        const target = version.toLowerCase();
+        list = list.filter(i => Array.isArray(i.windowsVersions) && i.windowsVersions.some((v: string) => {
+          const norm = String(v || '').toLowerCase().trim();
+          if (norm === target) return true;
+          if (target === 'windows server') return norm.startsWith('windows server');
+          return norm.startsWith(target + ' ') || norm.startsWith(target + '/');
+        }));
       }
       if (rawQuery) {
         const tokens = rawQuery.split(/\s+/).filter(Boolean);
@@ -5783,16 +5860,25 @@ async function startServer() {
       messageEn = `Gemini API Active via backup key (${keySource})`;
     }
 
-    res.json({
+    const isAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
+    const publicPayload = {
       success: true,
       status,
-      message,
-      messageEn,
-      keySource,
-      maskedKey,
+      message: isAdminCaller ? message : (status === 'active' ? 'Gemini API 정상 작동 중' : status === 'throttled' ? 'API 요청 대기 중입니다.' : '서버 AI 키 설정 확인이 필요합니다.'),
+      messageEn: isAdminCaller ? messageEn : (status === 'active' ? 'Gemini API Active and Ready' : status === 'throttled' ? 'Rate limit cooling down.' : 'Server AI key requires configuration.'),
       isPlaceholder,
       isThrottled: hasHealthyActiveBackup ? false : isThrottled,
-      isCooldown: hasHealthyActiveBackup ? false : isCooldown,
+      isCooldown: hasHealthyActiveBackup ? false : isCooldown
+    };
+
+    if (!isAdminCaller) {
+      return res.json(publicPayload);
+    }
+
+    res.json({
+      ...publicPayload,
+      keySource,
+      maskedKey,
       throttleRemainingSeconds: hasHealthyActiveBackup ? 0 : remainingThrottleSeconds,
       remainingCooldownSeconds: hasHealthyActiveBackup ? 0 : remainingCooldownSeconds,
       totalKeysConfigured: allKeys.length,
@@ -6755,6 +6841,119 @@ async function startServer() {
 
   const ALLOWED_PUBLIC_LOG_TYPES = new Set(['search', 'feedback', 'error', 'script_rating']);
   const ALLOWED_ALL_LOG_TYPES = new Set(['admin', 'search', 'feedback', 'error', 'backend', 'visitor', 'script_rating']);
+
+  // Register static log routes BEFORE parameterized /api/logs/:type to prevent Express shadowing
+  app.get("/api/logs/summary", requireAdmin, async (req, res) => {
+    try {
+      const logDefs = [
+        { type: 'admin', labelKo: '관리자 활동 로그', labelEn: 'Admin Activity Logs', icon: 'ShieldCheck', color: 'purple' },
+        { type: 'search', labelKo: '사용자 검색 로그', labelEn: 'User Search Logs', icon: 'Search', color: 'blue' },
+        { type: 'feedback', labelKo: '사용자 피드백 로그', labelEn: 'User Feedback Logs', icon: 'ThumbsUp', color: 'emerald' },
+        { type: 'error', labelKo: '앱 시스템 에러 로그', labelEn: 'App Error Logs', icon: 'AlertTriangle', color: 'rose' },
+        { type: 'backend', labelKo: '백엔드 엔진 로그', labelEn: 'Backend Engine Logs', icon: 'Database', color: 'indigo' },
+        { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', labelEn: 'Visitor & Security Logs', icon: 'Users', color: 'cyan' },
+        { type: 'script_rating', labelKo: '스크립트 품질 평점 로그', labelEn: 'Script Rating Logs', icon: 'Star', color: 'amber' }
+      ];
+
+      let totalSizeBytes = 0;
+      let totalCount = 0;
+
+      const summary = logDefs.map(def => {
+        const collectionName = `logs_${def.type}`;
+        const filePath = getJsonFilePath(collectionName);
+        let sizeBytes = 0;
+        if (fs.existsSync(filePath)) {
+          try {
+            sizeBytes = fs.statSync(filePath).size;
+          } catch (_) {}
+        }
+
+        const logs = readLocalCollection(collectionName);
+        const count = Array.isArray(logs) ? logs.length : 0;
+        const latestLogAt = count > 0 ? (logs[0]?.timestamp || logs[0]?.lastActiveAt || logs[0]?.created_at || null) : null;
+        const oldestLogAt = count > 0 ? (logs[count - 1]?.timestamp || logs[count - 1]?.lastActiveAt || logs[count - 1]?.created_at || null) : null;
+
+        totalSizeBytes += sizeBytes;
+        totalCount += count;
+
+        return {
+          ...def,
+          collectionName,
+          count,
+          sizeBytes,
+          sizeFormatted: sizeBytes > 1024 * 1024 
+            ? `${(sizeBytes / (1024 * 1024)).toFixed(2)} MB` 
+            : `${(sizeBytes / 1024).toFixed(1)} KB`,
+          latestLogAt,
+          oldestLogAt
+        };
+      });
+
+      const maintSettings = await getMaintenanceSettings();
+      const retentionMonths = Number.isFinite(Number(maintSettings?.cleanupMonths))
+        ? Math.max(0, Number(maintSettings.cleanupMonths))
+        : 1;
+
+      res.json({
+        success: true,
+        summary,
+        totalSizeBytes,
+        totalSizeFormatted: totalSizeBytes > 1024 * 1024 
+          ? `${(totalSizeBytes / (1024 * 1024)).toFixed(2)} MB` 
+          : `${(totalSizeBytes / 1024).toFixed(1)} KB`,
+        totalCount,
+        retentionMonths
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  app.get("/api/logs/export-all-zip", requireAdmin, async (req, res) => {
+    try {
+      const zip = new JSZip();
+      const dateStr = getKSTISOString().split('T')[0];
+      const rootFolder = zip.folder(`winfix_logs_bundle_${dateStr}`);
+
+      if (!rootFolder) {
+        throw new Error("Failed to create ZIP folder structure");
+      }
+
+      const logTypes = ['admin', 'search', 'feedback', 'error', 'backend', 'visitor', 'script_rating'];
+      const counts: Record<string, number> = {};
+      let grandTotal = 0;
+      const combinedData: Record<string, any[]> = {};
+
+      for (const t of logTypes) {
+        const logs = readLocalCollection(`logs_${t}`);
+        combinedData[t] = logs;
+        counts[t] = logs.length;
+        grandTotal += logs.length;
+        rootFolder.file(`${t}_logs.json`, JSON.stringify(logs, null, 2));
+      }
+
+      const rawCombined = JSON.stringify(combinedData);
+      const checksum = crypto.createHash('sha256').update(rawCombined).digest('hex');
+
+      const meta = {
+        exportedAt: getKSTISOString(),
+        grandTotalLogs: grandTotal,
+        counts,
+        checksum,
+        algorithm: 'SHA-256',
+        systemVersion: getAppVersion()
+      };
+
+      rootFolder.file('metadata.json', JSON.stringify(meta, null, 2));
+
+      const content = await zip.generateAsync({ type: 'nodebuffer' });
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Content-Disposition', `attachment; filename="winfix_logs_bundle_${dateStr}.zip"`);
+      res.send(content);
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
 
   app.get("/api/logs/:type", requireAdmin, (req, res) => {
     try {
@@ -10192,118 +10391,6 @@ jobs:
     }
   });
 
-  app.get("/api/logs/summary", requireAdmin, async (req, res) => {
-    try {
-      const logDefs = [
-        { type: 'admin', labelKo: '관리자 활동 로그', labelEn: 'Admin Activity Logs', icon: 'ShieldCheck', color: 'purple' },
-        { type: 'search', labelKo: '사용자 검색 로그', labelEn: 'User Search Logs', icon: 'Search', color: 'blue' },
-        { type: 'feedback', labelKo: '사용자 피드백 로그', labelEn: 'User Feedback Logs', icon: 'ThumbsUp', color: 'emerald' },
-        { type: 'error', labelKo: '앱 시스템 에러 로그', labelEn: 'App Error Logs', icon: 'AlertTriangle', color: 'rose' },
-        { type: 'backend', labelKo: '백엔드 엔진 로그', labelEn: 'Backend Engine Logs', icon: 'Database', color: 'indigo' },
-        { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', labelEn: 'Visitor & Security Logs', icon: 'Users', color: 'cyan' },
-        { type: 'script_rating', labelKo: '스크립트 품질 평점 로그', labelEn: 'Script Rating Logs', icon: 'Star', color: 'amber' }
-      ];
-
-      let totalSizeBytes = 0;
-      let totalCount = 0;
-
-      const summary = logDefs.map(def => {
-        const collectionName = `logs_${def.type}`;
-        const filePath = getJsonFilePath(collectionName);
-        let sizeBytes = 0;
-        if (fs.existsSync(filePath)) {
-          try {
-            sizeBytes = fs.statSync(filePath).size;
-          } catch (_) {}
-        }
-
-        const logs = readLocalCollection(collectionName);
-        const count = Array.isArray(logs) ? logs.length : 0;
-        const latestLogAt = count > 0 ? (logs[0].timestamp || logs[0].lastActiveAt || logs[0].created_at || null) : null;
-        const oldestLogAt = count > 0 ? (logs[count - 1].timestamp || logs[count - 1].lastActiveAt || logs[count - 1].created_at || null) : null;
-
-        totalSizeBytes += sizeBytes;
-        totalCount += count;
-
-        return {
-          ...def,
-          collectionName,
-          count,
-          sizeBytes,
-          sizeFormatted: sizeBytes > 1024 * 1024 
-            ? `${(sizeBytes / (1024 * 1024)).toFixed(2)} MB` 
-            : `${(sizeBytes / 1024).toFixed(1)} KB`,
-          latestLogAt,
-          oldestLogAt
-        };
-      });
-
-      const maintSettings = await getMaintenanceSettings();
-      const retentionMonths = Number.isFinite(Number(maintSettings?.cleanupMonths))
-        ? Math.max(0, Number(maintSettings.cleanupMonths))
-        : 1;
-
-      res.json({
-        success: true,
-        summary,
-        totalSizeBytes,
-        totalSizeFormatted: totalSizeBytes > 1024 * 1024 
-          ? `${(totalSizeBytes / (1024 * 1024)).toFixed(2)} MB` 
-          : `${(totalSizeBytes / 1024).toFixed(1)} KB`,
-        totalCount,
-        retentionMonths
-      });
-    } catch (err: any) {
-      res.status(500).json({ success: false, error: err.message });
-    }
-  });
-
-  app.get("/api/logs/export-all-zip", requireAdmin, async (req, res) => {
-    try {
-      const zip = new JSZip();
-      const dateStr = getKSTISOString().split('T')[0];
-      const rootFolder = zip.folder(`winfix_logs_bundle_${dateStr}`);
-
-      if (!rootFolder) {
-        throw new Error("Failed to create ZIP folder structure");
-      }
-
-      const logTypes = ['admin', 'search', 'feedback', 'error', 'backend', 'visitor', 'script_rating'];
-      const counts: Record<string, number> = {};
-      let grandTotal = 0;
-      const combinedData: Record<string, any[]> = {};
-
-      for (const t of logTypes) {
-        const logs = readLocalCollection(`logs_${t}`);
-        combinedData[t] = logs;
-        counts[t] = logs.length;
-        grandTotal += logs.length;
-        rootFolder.file(`${t}_logs.json`, JSON.stringify(logs, null, 2));
-      }
-
-      const rawCombined = JSON.stringify(combinedData);
-      const checksum = crypto.createHash('sha256').update(rawCombined).digest('hex');
-
-      const meta = {
-        exportedAt: getKSTISOString(),
-        grandTotalLogs: grandTotal,
-        counts,
-        checksum,
-        algorithm: 'SHA-256',
-        systemVersion: getAppVersion()
-      };
-
-      rootFolder.file('metadata.json', JSON.stringify(meta, null, 2));
-
-      const content = await zip.generateAsync({ type: 'nodebuffer' });
-      res.setHeader('Content-Type', 'application/zip');
-      res.setHeader('Content-Disposition', `attachment; filename="winfix_logs_bundle_${dateStr}.zip"`);
-      res.send(content);
-    } catch (err: any) {
-      res.status(500).json({ success: false, error: err.message });
-    }
-  });
-
   app.post("/api/logs/auto-prune", requireAdmin, (req, res) => {
     try {
       const rawMonths = req.body?.months;
@@ -10543,7 +10630,7 @@ jobs:
       if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
       clean[k] = v;
     }
-    return clean;
+    return normalizeIssueFields(clean);
   };
 
   const restoreConfigPreservingRedactedSecrets = (colName: string, docs: Record<string, any>) => {
@@ -13568,7 +13655,7 @@ jobs:
   const ALL_COLLECTOR_TOPICS = [
     '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱',
     '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽',
-    '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소'
+    '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'
   ];
 
   const getCollectorOptionsPath = () => path.join(DATA_DIR, 'github-collector-options.json');
