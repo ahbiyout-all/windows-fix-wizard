@@ -15317,7 +15317,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80070186-the-cloud-operation-was/02685791-356c-482d-8868-9844f23605a9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776686779008-0",
@@ -15346,14 +15346,12 @@
     "category": "시스템/블루스크린",
     "script": "Get-CimInstance Win32_PnPEntity | Where-Object {$_.ConfigManagerErrorCode -eq 35} | Select-Object Name, DeviceID, Status",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/error-codes-in-device-manager-in-windows-5bf4437b-74a7-3844-319d-29eb104d4128"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting"
     ],
-    "updatedAt": "2026-08-10T16:55:09.091+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/error-codes-in-device-manager-in-windows-5bf4437b-74a7-3844-319d-29eb104d4128"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "updatedAt": "2026-12-22T11:45:00.924+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1777699217492-25",
@@ -15418,8 +15416,8 @@
       "Restart your PC to save all modifications and check if the freeze is resolved."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/bsod-win32k-power-watchdog-timeout-0x0000019c/0b17849c-f94d-4c31-b66b-4e112cb927b5",
-      "https://nvidia.custhelp.com/app/answers/detail/a_id/5157/~/after-updating-to-nvidia-game-ready-driver-461.09-or-newer%2C-some-desktop-apps"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x19c--win32k-power-watchdog-timeout",
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x19c--win32k-power-watchdog-timeout"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15431,13 +15429,10 @@
       "_seconds": 1783168107,
       "_nanoseconds": 768000000
     },
-    "updatedAt": "2026-08-10T16:55:09.336+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/bsod-win32k-power-watchdog-timeout-0x0000019c/0b17849c-f94d-4c31-b66b-4e112cb927b5",
-      "https://nvidia.custhelp.com/app/answers/detail/a_id/5157/~/after-updating-to-nvidia-game-ready-driver-461.09-or-newer%2C-some-desktop-apps"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "updatedAt": "2026-12-22T11:45:00.924+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1785995874206-0",
@@ -15461,8 +15456,8 @@
       "Reboot the system to apply the changes and resolve the legacy driver freezes."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-relaunch-to-vbs",
-      "https://support.microsoft.com/en-us/windows/device-protection-in-windows-security-afa11526-de57-b1c5-599f-3a4c6a61c5da"
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15474,13 +15469,10 @@
       "_seconds": 1785995874,
       "_nanoseconds": 206000000
     },
-    "updatedAt": "2026-08-10T16:55:09.466+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-relaunch-to-vbs",
-      "https://support.microsoft.com/en-us/windows/device-protection-in-windows-security-afa11526-de57-b1c5-599f-3a4c6a61c5da"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "updatedAt": "2026-12-22T11:45:00.924+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776609153617-0",
@@ -15582,7 +15574,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/vss-error-0x80042306-during-backup"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776853877939-10",
@@ -15669,7 +15661,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/wheauncorrectableerror-0x00000124-on-windows-11/a6fd772c-2c90-4886-8968-07d04e3c9889"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1780726194167-14",
@@ -15710,7 +15702,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/pin-error-0x80090027-windows-11/8ebbf989-ee6f-40bc-9d7a-18ff8676a086"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-cron-1785398433251-1",
@@ -15749,7 +15741,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-bitlocker-slows-down-ssd/8f1e29cf-a0e2-4638-b118-2e8609592237"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1781430151806-0",
@@ -15793,7 +15785,7 @@
       "https://reddit.com/r/WindowsHelp/comments/1cg9yvx/windows_security_blank_page_not_available_issue/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776685858704-0",
@@ -15835,7 +15827,7 @@
       "https://learn.microsoft.com/en-us/sharepoint/troubleshoot/sync/error-0x8007016a-when-syncing-files"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776684995888-2",
@@ -15879,7 +15871,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/app-start-menu-slow-to-open"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-cron-1780812035331-0",
@@ -15915,7 +15907,7 @@
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-april-windows-updates-break-vpn-connections/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776610382326-1",
@@ -16038,7 +16030,7 @@
       "https://reddit.com/r/Windows11/comments/px56f6/how_to_restore_classic_context_menu_in_windows_11/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-cron-1785974537322-3",
@@ -16081,7 +16073,7 @@
       "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1780726191384-6",
@@ -16165,7 +16157,7 @@
       "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776686585148-1",
@@ -16205,7 +16197,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776686350955-0",
@@ -16243,7 +16235,7 @@
       "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-cron-1784448031145-0",
@@ -16291,7 +16283,7 @@
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16369,7 +16361,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/cant-establish-powershell-remote-session-using-winrm"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1776686727949-2",
@@ -16407,7 +16399,7 @@
       "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1782097422478-2",
@@ -16571,7 +16563,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/fix-for-videotdrfailure-0x00000116-bluescreen/ee1c48ea-f2ee-48f5-a0bc-979927623910"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1777801954403-21",
@@ -16611,7 +16603,7 @@
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-cron-1779768119137-0",
@@ -16657,7 +16649,7 @@
       "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1783163497748-0",
@@ -16702,7 +16694,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-22T06:10:34.755+09:00"
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1781428331684-0",
@@ -16744,8 +16736,12 @@
       "_nanoseconds": 684000000
     },
     "updatedAt": "2026-08-10T16:55:12.796+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-usb-to-serial-driver-on-windows-11/c9f50e9a-785c-449e-ba5e-990e1f763f03",
+      "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1783166642163-0",
@@ -16787,8 +16783,12 @@
       "_nanoseconds": 163000000
     },
     "updatedAt": "2026-08-10T16:55:12.916+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/event-id-129-storport-subsystem",
+      "https://answers.microsoft.com/en-us/windows/forum/all/event-id-129-reset-to-device-deviceraidport0-was/ae24e663-1250-496e-9333-e7703067eb2e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1783165364214-2",
@@ -16832,8 +16832,12 @@
       "_nanoseconds": 214000000
     },
     "updatedAt": "2026-08-10T16:55:13.032+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/event-10016-logged-when-access-dcom",
+      "https://answers.microsoft.com/en-us/windows/forum/all/distributer-com-event-id-10016-causes-freezing/635a8f96-39cc-4e8c-a111-e6e6bc90e9bc"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1778306220916-0",
@@ -16868,8 +16872,11 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
     ],
     "updatedAt": "2026-08-14T17:54:21.720+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1777612239384-14",
@@ -16904,8 +16911,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-01T05:10:39.384Z",
     "updatedAt": "2026-08-10T16:55:13.277+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-error/51296495-23e5-4298-8e67-f32f3f773426"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1786526215075-29",
@@ -16940,8 +16950,11 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.075+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support-en.wd.com/app/answers/detail/a_id/51461"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-22T11:45:00.924+09:00"
   },
   {
     "id": "ai-1777612238598-10",
@@ -66721,5 +66734,55 @@
     "createdAt": "2026-05-03T08:19:07.345Z",
     "brokenLinks": [],
     "hasBrokenLinks": false
+  },
+  {
+    "id": "gh-audclnt-e-not-initialized-mxy3mc7a-1",
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_NOT_INITIALIZED",
+    "title": "Windows 11/10 오디오 끝점 초기화 실패: AUDCLNT_E_NOT_INITIALIZED (오디오 엔진과 엔드포인트 간 초기화 불일치)",
+    "title_en": "Windows 11/10 Audio Endpoint Initialization Failure: AUDCLNT_E_NOT_INITIALIZED (Audio Engine/Endpoint Mismatch)",
+    "symptoms": "특정 앱(게임, 화상회의, 미디어 플레이어)에서만 소리가 나지 않거나 '오디오 장치를 사용할 수 없습니다' 오류가 발생하며, 다른 앱은 정상입니다. 오디오 끝점(재생/녹음) 초기화 시 AUDCLNT_E_NOT_INITIALIZED가 반환되고, 오디오 서비스 재시작이나 장치 재연결 후에도 반복될 수 있습니다. Windows 업데이트 후 오디오 스택 구성 변경, 독점 모드/샘플레이트 충돌, 손상된 오디오 엔드포인트 등록과 관련이 있습니다.",
+    "symptoms_en": "Only some apps (games, video conferencing, media players) have no sound or report 'audio device unavailable', while others work. Audio endpoint initialization returns AUDCLNT_E_NOT_INITIALIZED; it may persist after restarting audio services or reconnecting devices. Often linked to post-update audio stack changes, exclusive-mode/sample-rate conflicts, or corrupted endpoint registration.",
+    "script": "Get-Service audiosrv, AudioEndpointBuilder | Format-Table Name,Status,StartType\nGet-PnpDevice -Class AudioEndpoint | Format-Table FriendlyName,Status,InstanceId\nnetsh winsock reset\nRestart-Service audiosrv -Force\nRestart-Service AudioEndpointBuilder -Force",
+    "manualSteps": [
+      "문제 앱의 출력 장치를 확인하고, Windows 설정에서 기본 출력 장치를 다른 장치로 변경했다가 원래 장치로 되돌립니다.",
+      "Windows Audio 및 Windows Audio Endpoint Builder 서비스를 재시작하고, 필요 시 재부팅합니다.",
+      "오디오 끝점 장치 목록에서 오류/사용 안 함 상태를 확인하고, 해당 장치를 사용 안 함으로 설정 후 다시 사용함으로 전환합니다.",
+      "독점 모드(Exclusive Mode) 옵션을 끄고 앱의 샘플레이트/채널 설정을 시스템 기본값과 일치시킵니다.",
+      "winsock 리셋 및 오디오 스택 재구성이 필요하면 네트워크/오디오 관련 구성 요소를 점검한 뒤, 지속 시 드라이버 재설치와 시스템 파일 검사를 수행합니다."
+    ],
+    "manualSteps_en": [
+      "Check the output device in the problematic app, then change the Windows default output to another device and back to the original.",
+      "Restart the Windows Audio and Windows Audio Endpoint Builder services, and reboot if needed.",
+      "In the audio endpoint device list, check for error/disabled states, disable the device, then re-enable it.",
+      "Disable exclusive mode and align the app's sample rate/channel settings with the system defaults.",
+      "If needed, reset winsock and rebuild audio stack components; otherwise reinstall the audio driver and run system file checks."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T02:42:31.165Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "AUDCLNT_E_NOT_INITIALIZED",
+      "오디오 끝점 초기화 실패",
+      "오디오 엔진 초기화 오류",
+      "audio endpoint not initialized",
+      "Windows audio endpoint reset"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-22T02:42:31.165Z",
+    "updatedAt": "2026-12-22T02:42:31.165Z",
+    "verifiedAt": "2026-12-22T02:42:31.165Z",
+    "verificationStatus": "verified"
   }
 ]
