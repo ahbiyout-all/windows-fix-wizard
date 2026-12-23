@@ -16174,7 +16174,7 @@
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:26.469+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16498,8 +16498,8 @@
     "script": "# Run as Administrator\n$RegistryPath = \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\stornvme\\Parameters\\Device\"\nif (-not (Test-Path $RegistryPath)) {\n    New-Item -Path $RegistryPath -Force\n}\nNew-ItemProperty -Path $RegistryPath -Name \"HmbAllocationPolicy\" -Value 0 -PropertyType DWord -Force\nWrite-Host \"WD SSD HMB Registry fix applied successfully. Please restart your PC.\" -ForegroundColor Green",
     "createdAt": "2026-04-21T09:31:13.646Z",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wd-sn770-bsod/06e00196-8575-4089-a292-808fbca445cc",
-      "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "code": "0x0000009F (DRIVER_POWER_STATE_FAILURE)",
     "source": "AI Auto-Search",
@@ -16514,13 +16514,10 @@
     "symptoms_en": "On PCs utilizing DRAM-less Western Digital SSDs (such as WD Black SN770, Blue SN580), updating to Windows 11 24H2 causes random system freezes or BSODs pointing to stornvme.sys due to excessive Host Memory Buffer (HMB) allocation requests.",
     "symptoms": "Western Digital Black SN770, Blue SN580 등 DRAM-less SSD 모델을 사용하는 PC에서 Windows 11 24H2 업데이트 적용 후, Host Memory Buffer(HMB) 할당 이슈로 인해 stornvme.sys 드라이버 관련 블루스크린(BSOD)이 발생하거나 시스템이 무작위로 멈추는(프리징) 현상.",
     "category": "시스템/블루스크린",
-    "updatedAt": "2026-07-11T16:01:33.079+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wd-sn770-bsod/06e00196-8575-4089-a292-808fbca445cc",
-      "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "updatedAt": "2026-12-23T17:15:54.015+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:54.015+09:00"
   },
   {
     "id": "ai-1783163497748-0",
@@ -16553,16 +16550,13 @@
     "title": "윈도우 치명적 시스템 프로세스 중단 오류 (0xC000021A) 해결 방법",
     "script": "Write-Output \"Starting System File Integrity Check to resolve BSOD 0xC000021A...\"\n# Scan and repair corrupted system files\nsfc /scannow\nWrite-Output \"Repairing component store with DISM...\"\nDism /Online /Cleanup-Image /RestoreHealth\nWrite-Output \"Clearing pending system updates that might be corrupted...\"\n# Clear pending installation tasks\nreg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" /v PendingFileRenameOperations /t REG_MULTI_SZ /d \"\" /f\nWrite-Output \"System file repair complete. Please restart your PC.\"",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--status-system-process-terminated",
-      "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error",
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error"
     ],
-    "updatedAt": "2026-12-21T19:42:01.250+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--status-system-process-terminated",
-      "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "updatedAt": "2026-12-23T17:15:54.015+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:54.015+09:00"
   },
   {
     "id": "ai-1781428331684-0",
@@ -16590,7 +16584,7 @@
       "To prevent Windows Update from automatically overwriting this driver in the future, use the 'Show or hide updates' troubleshooter tool (wushowhide) to block Prolific driver updates."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-usb-to-serial-driver-on-windows-11/c9f50e9a-785c-449e-ba5e-990e1f763f03",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/",
       "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
     ],
     "isLatest": true,
@@ -16600,13 +16594,12 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-14T09:12:11.684Z",
-    "updatedAt": "2026-08-10T16:55:12.796+09:00",
+    "updatedAt": "2026-12-23T17:15:54.015+09:00",
     "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-usb-to-serial-driver-on-windows-11/c9f50e9a-785c-449e-ba5e-990e1f763f03",
       "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:54.015+09:00"
   },
   {
     "id": "ai-1783166642163-0",
@@ -16650,7 +16643,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/event-id-129-reset-to-device-deviceraidport0-was/ae24e663-1250-496e-9333-e7703067eb2e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:31.710+09:00"
   },
   {
     "id": "ai-1783165364214-2",
@@ -16696,7 +16689,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/distributer-com-event-id-10016-causes-freezing/635a8f96-39cc-4e8c-a111-e6e6bc90e9bc"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:31.769+09:00"
   },
   {
     "id": "ai-1778306220916-0",
@@ -16735,7 +16728,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:32.316+09:00"
   },
   {
     "id": "ai-1777612239384-14",
@@ -16774,7 +16767,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-error/51296495-23e5-4298-8e67-f32f3f773426"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:32.168+09:00"
   },
   {
     "id": "ai-1786526215075-29",
@@ -16813,7 +16806,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/51461"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:33.053+09:00"
   },
   {
     "id": "ai-1777612238598-10",
@@ -16855,7 +16848,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-error-0x8007174b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:32.682+09:00"
   },
   {
     "id": "ai-1780726193344-12",
@@ -16896,7 +16889,7 @@
       "https://support.microsoft.com/en-us/topic/kb5044384-windows-11-version-24h2-known-issues-and-notifications-9cf0c96d-3141-4c12-9c9c-0d85942488a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:33.532+09:00"
   },
   {
     "id": "ai-1778397144210-2",
@@ -16935,7 +16928,7 @@
       "https://support.hp.com/us-en/document/ish_10851859-10851904-16"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:43.526+09:00"
   },
   {
     "id": "ai-1776764106992-1",
@@ -16973,7 +16966,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:43.929+09:00"
   },
   {
     "id": "ai-1776854649671-38",
@@ -17010,7 +17003,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:43.896+09:00"
   },
   {
     "id": "ai-cron-1779438022452-0",
@@ -17052,7 +17045,7 @@
       "https://www.reddit.com/r/WindowsHelp/comments/1g9x8zo/windows_11_24h2_wifi_no_valid_ip_configuration/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:44.381+09:00"
   },
   {
     "id": "ai-cron-1786161635101-2",
@@ -17091,7 +17084,7 @@
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-11-kb5043145-update-causing-boot-loops-bsods/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:44.241+09:00"
   },
   {
     "id": "ai-1782294915088-3",
@@ -17131,7 +17124,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800701e3-the-request-failed-due-to-a-fatal/42b3635b-8fde-4404-baeb-3c220a6713e8"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:44.756+09:00"
   },
   {
     "id": "ai-1776854650249-40",
@@ -17202,7 +17195,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/resolution-procedures#0xc1900101"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:44.747+09:00"
   },
   {
     "id": "ai-1776684085176-0",
@@ -17244,7 +17237,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:45.414+09:00"
   },
   {
     "id": "ai-1783167803438-2",
@@ -17299,7 +17292,7 @@
       "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:45.554+09:00"
   },
   {
     "id": "ai-1786526215749-31",
@@ -17341,7 +17334,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:47.245+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17379,7 +17372,7 @@
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62726c-6489-52da-a372-3f5e14455f55"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:45.755+09:00"
   },
   {
     "id": "ai-1776684728147-0",
@@ -17414,7 +17407,7 @@
       "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:47.649+09:00"
   },
   {
     "id": "ai-1776686221756-1",
@@ -17487,7 +17480,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:48.006+09:00"
   },
   {
     "id": "ai-1776763699904-0",
@@ -17531,7 +17524,7 @@
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:48.643+09:00"
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17566,8 +17559,12 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T15:00:40.597+09:00",
     "updatedAt": "2026-08-10T16:55:15.438+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.intel.com/t5/Processors/August-2024-Update-on-Recent-Instability-Reports-on-Intel-Core/m-p/1620831",
+      "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:49.571+09:00"
   },
   {
     "id": "ai-1784856849753-0",
@@ -17604,7 +17601,8 @@
     ],
     "updatedAt": "2026-09-20T01:08:14.053Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:50.147+09:00"
   },
   {
     "id": "ai-1780726165638-3",
@@ -17644,8 +17642,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:14:06.048+09:00",
     "updatedAt": "2026-08-10T16:55:15.682+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update",
+      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:51.511+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17677,7 +17679,8 @@
     "createdAt": "2026-06-11T12:01:45.102+09:00",
     "updatedAt": "2026-08-10T16:55:15.805+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:51.764+09:00"
   },
   {
     "id": "ai-1778397144289-3",
@@ -17714,8 +17717,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.289+09:00",
     "updatedAt": "2026-08-10T16:55:15.933+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
+      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:52.019+09:00"
   },
   {
     "id": "ai-1776684674068-1",
