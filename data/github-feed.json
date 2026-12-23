@@ -1,34 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-23T08:18:27.640Z",
-  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
+  "lastCollectedAt": "2026-12-23T08:51:59.941Z",
+  "modelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 1683,
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 1684,
   "newIssues": [
     {
-      "id": "ai-cron-1798013856634",
-      "code": "0x887A0005",
-      "title": "DXGI_ERROR_DEVICE_REMOVED 발생: GPU 드라이버 응답 중단 및 앱 종료",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798013885486-0",
-      "code": "0x887A0008",
-      "title": "Windows 11/10 다중 모니터 리프레시 레이트 불일치로 인한 화면 깜빡임 및 HDR/VRR 블랙스크린 진단",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798013903244",
-      "code": "0x887A0005",
-      "title": "DXGI_ERROR_DEVICE_REMOVED 발생: GPU 드라이버 응답 중단 후 앱 종료 및 화면 깜빡임",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798013903053-0",
-      "code": "0x00000292",
-      "title": "MPO 플리커 (Multi-Stream Transport 플리커) 현상 해결",
+      "id": "ai-cron-1798015919744-0",
+      "code": "0x887A0007",
+      "title": "Windows 10/11 그래픽 앱 실행 중 DXGI_ERROR_DEVICE_RESET (0x887A0007) 발생: GPU 장치 재설정 진단",
       "category": "디스플레이/그래픽"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }
