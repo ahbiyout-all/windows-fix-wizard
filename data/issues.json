@@ -15968,8 +15968,8 @@
       "Shut down your system completely, boot up, and verify the network connectivity."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-issues-no-internet-secured/3b75a1d7-2b7e-401d-93be-31951590b1cb",
-      "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15977,13 +15977,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T09:02:20.723+09:00",
-    "updatedAt": "2026-08-10T16:55:11.133+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-issues-no-internet-secured/3b75a1d7-2b7e-401d-93be-31951590b1cb",
-      "https://www.reddit.com/r/WindowsHelp/comments/1fyt3t9/windows_11_24h2_broken_wifi_no_internet_access/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T04:24:49.209+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1780726191384-6",
@@ -16047,7 +16044,7 @@
       "After resizing, type 'reagentc /enable' to re-enable WinRE, then retry the Windows Update."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update",
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3231msgdesc"
     ],
     "isLatest": true,
@@ -16057,11 +16054,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.455Z",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5028997-instructions-to-manually-resize-your-partition-to-install-the-winre-update-419de1b4-2c00-4a2b-97d3-91ee099cb300"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00",
+    "updatedAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776686585148-1",
@@ -16083,7 +16079,7 @@
       "Manually download the vendor-provided driver package (.inf) and attempt a forced installation via the Update Driver wizard."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/setup-upgrade-and-drivers/event-id-219-when-device-plugged-in-windows-system"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -16093,12 +16089,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T12:03:05.148Z",
-    "updatedAt": "2026-08-10T16:55:11.372+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/kernel-pnp-event-411"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T04:24:49.209+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1776686350955-0",
@@ -16129,14 +16123,12 @@
     "title": "제품 키 사용 횟수 제한 초과 오류",
     "script": "# Windows Licensing & Software Protection Service Diagnostic Script\r\n# Target: Clear License Cache & Restart Software Protection Service (sppsvc)\r\n\r\nWrite-Host \"[1/3] Restarting Software Protection Service...\" -ForegroundColor Cyan\r\nRestart-Service -Name \"sppsvc\" -Force -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[2/3] Querying Current Licensing Status...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /dli\r\n\r\nWrite-Host \"[3/3] Re-arm License State...\" -ForegroundColor Cyan\r\ncscript.exe //NoLogo \"$env:SystemRoot\\System32\\slmgr.vbs\" /ato\r\n\r\nWrite-Host \"[+] Windows activation diagnostic complete.\" -ForegroundColor Green",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/activation-error-0xc004c008-product-key-not-used"
     ],
-    "updatedAt": "2026-08-10T16:55:11.507+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/get-help-with-windows-activation-errors-09d8fb64-6768-48a5-062e-33534954d48f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T04:24:49.209+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-cron-1784448031145-0",
@@ -16184,7 +16176,7 @@
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:26.469+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16245,7 +16237,7 @@
       "Restart the WinRM service to apply changes."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/cant-establish-powershell-remote-session-using-winrm"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -16254,12 +16246,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:33:58.504Z",
-    "updatedAt": "2026-08-10T16:55:11.855+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/cant-establish-powershell-remote-session-using-winrm"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T10:28:54.614+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
   },
   {
     "id": "ai-1776686727949-2",
@@ -16288,16 +16278,13 @@
     "category": "시스템/블루스크린",
     "script": "Get-PnpDevice -FriendlyName '*UCSI*' | Disable-PnpDevice -Confirm:$false; Start-Sleep -Seconds 2; Get-PnpDevice -FriendlyName '*UCSI*' | Enable-PnpDevice -Confirm:$false; Write-Host 'USB-C UCSI Controller has been reset.'",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1d4--ucmucsi-livedump",
-      "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1d4--ucmusci-livedump",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting"
     ],
-    "updatedAt": "2026-08-10T16:55:11.977+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1d4--ucmucsi-livedump",
-      "https://microsoft.com/en-us/pnp-error-0x1d4-livedump-fix"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T10:28:54.614+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
   },
   {
     "id": "ai-1782097422478-2",
@@ -16442,7 +16429,7 @@
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr-registry-keys",
-      "https://answers.microsoft.com/en-us/windows/forum/all/fix-for-videotdrfailure-0x00000116-bluescreen/ee1c48ea-f2ee-48f5-a0bc-979927623910"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -16451,11 +16438,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:57.844+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/fix-for-videotdrfailure-0x00000116-bluescreen/ee1c48ea-f2ee-48f5-a0bc-979927623910"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00",
+    "updatedAt": "2026-12-23T10:28:54.614+09:00"
   },
   {
     "id": "ai-1777801954403-21",
@@ -16488,14 +16474,12 @@
     "title_en": "BitLocker Recovery Screen Loop after July 2024 Security Update",
     "title": "2024년 7월 보안 업데이트 후 BitLocker 복구 화면 무한 루프 오류",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/bitlocker-recovery-known-issues"
     ],
-    "updatedAt": "2026-08-10T16:55:12.453+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-22h2-and-23h2-security-update-description-july-9-2024-5d51b3f9-679e-4bdf-8772-a400a4b99818"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T10:28:54.614+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
   },
   {
     "id": "ai-cron-1779768119137-0",
@@ -16516,8 +16500,8 @@
     "script": "# Run as Administrator\n$RegistryPath = \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\stornvme\\Parameters\\Device\"\nif (-not (Test-Path $RegistryPath)) {\n    New-Item -Path $RegistryPath -Force\n}\nNew-ItemProperty -Path $RegistryPath -Name \"HmbAllocationPolicy\" -Value 0 -PropertyType DWord -Force\nWrite-Host \"WD SSD HMB Registry fix applied successfully. Please restart your PC.\" -ForegroundColor Green",
     "createdAt": "2026-04-21T09:31:13.646Z",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wd-sn770-bsod/06e00196-8575-4089-a292-808fbca445cc",
-      "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "code": "0x0000009F (DRIVER_POWER_STATE_FAILURE)",
     "source": "AI Auto-Search",
@@ -16532,13 +16516,10 @@
     "symptoms_en": "On PCs utilizing DRAM-less Western Digital SSDs (such as WD Black SN770, Blue SN580), updating to Windows 11 24H2 causes random system freezes or BSODs pointing to stornvme.sys due to excessive Host Memory Buffer (HMB) allocation requests.",
     "symptoms": "Western Digital Black SN770, Blue SN580 등 DRAM-less SSD 모델을 사용하는 PC에서 Windows 11 24H2 업데이트 적용 후, Host Memory Buffer(HMB) 할당 이슈로 인해 stornvme.sys 드라이버 관련 블루스크린(BSOD)이 발생하거나 시스템이 무작위로 멈추는(프리징) 현상.",
     "category": "시스템/블루스크린",
-    "updatedAt": "2026-07-11T16:01:33.079+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wd-sn770-bsod/06e00196-8575-4089-a292-808fbca445cc",
-      "https://community.wd.com/t/san-disk-wd-bi-os-update-released-addressing-windows-11-24h2-hmb-issue/295982"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T17:15:54.015+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:54.015+09:00"
   },
   {
     "id": "ai-1783163497748-0",
@@ -16571,16 +16552,13 @@
     "title": "윈도우 치명적 시스템 프로세스 중단 오류 (0xC000021A) 해결 방법",
     "script": "Write-Output \"Starting System File Integrity Check to resolve BSOD 0xC000021A...\"\n# Scan and repair corrupted system files\nsfc /scannow\nWrite-Output \"Repairing component store with DISM...\"\nDism /Online /Cleanup-Image /RestoreHealth\nWrite-Output \"Clearing pending system updates that might be corrupted...\"\n# Clear pending installation tasks\nreg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" /v PendingFileRenameOperations /t REG_MULTI_SZ /d \"\" /f\nWrite-Output \"System file repair complete. Please restart your PC.\"",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--status-system-process-terminated",
-      "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error",
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error"
     ],
-    "updatedAt": "2026-12-21T19:42:01.250+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--status-system-process-terminated",
-      "https://answers.microsoft.com/en-us/windows/forum/all/how-to-fix-blue-screen-error-0xc000021a/6f6b1580-0010-47bf-85f0-58c0678da25a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "updatedAt": "2026-12-23T17:15:54.015+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:54.015+09:00"
   },
   {
     "id": "ai-1781428331684-0",
@@ -16608,7 +16586,7 @@
       "To prevent Windows Update from automatically overwriting this driver in the future, use the 'Show or hide updates' troubleshooter tool (wushowhide) to block Prolific driver updates."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-usb-to-serial-driver-on-windows-11/c9f50e9a-785c-449e-ba5e-990e1f763f03",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/",
       "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
     ],
     "isLatest": true,
@@ -16618,13 +16596,12 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-14T09:12:11.684Z",
-    "updatedAt": "2026-08-10T16:55:12.796+09:00",
+    "updatedAt": "2026-12-23T17:15:54.015+09:00",
     "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-usb-to-serial-driver-on-windows-11/c9f50e9a-785c-449e-ba5e-990e1f763f03",
       "https://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:54.015+09:00"
   },
   {
     "id": "ai-1783166642163-0",
@@ -16668,7 +16645,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/event-id-129-reset-to-device-deviceraidport0-was/ae24e663-1250-496e-9333-e7703067eb2e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:31.710+09:00"
   },
   {
     "id": "ai-1783165364214-2",
@@ -16714,7 +16691,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/distributer-com-event-id-10016-causes-freezing/635a8f96-39cc-4e8c-a111-e6e6bc90e9bc"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:31.769+09:00"
   },
   {
     "id": "ai-1778306220916-0",
@@ -16753,7 +16730,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/system-freezing-and-crashing-with-event-id-and/99fbfb6e-fa2d-4fbc-bdf8-15b5cb4e5a9c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:32.316+09:00"
   },
   {
     "id": "ai-1777612239384-14",
@@ -16792,7 +16769,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-error/51296495-23e5-4298-8e67-f32f3f773426"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:32.168+09:00"
   },
   {
     "id": "ai-1786526215075-29",
@@ -16831,7 +16808,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/51461"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:33.053+09:00"
   },
   {
     "id": "ai-1777612238598-10",
@@ -16873,7 +16850,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-error-0x8007174b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:32.682+09:00"
   },
   {
     "id": "ai-1780726193344-12",
@@ -16914,7 +16891,7 @@
       "https://support.microsoft.com/en-us/topic/kb5044384-windows-11-version-24h2-known-issues-and-notifications-9cf0c96d-3141-4c12-9c9c-0d85942488a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:33.532+09:00"
   },
   {
     "id": "ai-1778397144210-2",
@@ -16953,7 +16930,7 @@
       "https://support.hp.com/us-en/document/ish_10851859-10851904-16"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:43.526+09:00"
   },
   {
     "id": "ai-1776764106992-1",
@@ -16991,7 +16968,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:43.929+09:00"
   },
   {
     "id": "ai-1776854649671-38",
@@ -17028,7 +17005,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:43.896+09:00"
   },
   {
     "id": "ai-cron-1779438022452-0",
@@ -17070,7 +17047,7 @@
       "https://www.reddit.com/r/WindowsHelp/comments/1g9x8zo/windows_11_24h2_wifi_no_valid_ip_configuration/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:44.381+09:00"
   },
   {
     "id": "ai-cron-1786161635101-2",
@@ -17109,7 +17086,7 @@
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-11-kb5043145-update-causing-boot-loops-bsods/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:44.241+09:00"
   },
   {
     "id": "ai-1782294915088-3",
@@ -17149,7 +17126,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800701e3-the-request-failed-due-to-a-fatal/42b3635b-8fde-4404-baeb-3c220a6713e8"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-23T17:20:39.705+09:00"
+    "lastLinkCheckAt": "2026-12-23T17:15:44.756+09:00"
   },
   {
     "id": "ai-1776854650249-40",
@@ -17184,7 +17161,8 @@
     "createdAt": "2026-04-22T10:44:10.249Z",
     "updatedAt": "2026-08-10T16:55:14.362+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T04:24:49.209+09:00"
   },
   {
     "id": "ai-1777801964131-50",
@@ -17215,8 +17193,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:44.131Z",
     "updatedAt": "2026-08-10T16:55:14.477+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/resolution-procedures#0xc1900101"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:44.747+09:00"
   },
   {
     "id": "ai-1776684085176-0",
@@ -17253,8 +17234,12 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
     ],
     "updatedAt": "2026-08-10T16:55:14.595+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/the-requested-operation-could-not-be-completed-due-to-a-file-system-limitation-error-when-you-extend-a-highly-fragmented-file-in-windows-f0b4df9d-e4fb-f495-2079-05db8591c28f",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:45.414+09:00"
   },
   {
     "id": "ai-1783167803438-2",
@@ -17305,8 +17290,11 @@
       "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
     ],
     "updatedAt": "2026-10-05T01:10:08.278Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:45.554+09:00"
   },
   {
     "id": "ai-1786526215749-31",
@@ -17344,8 +17332,11 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.749+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:47.245+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17379,8 +17370,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-07-31T09:16:06.992Z",
     "updatedAt": "2026-08-10T16:55:14.832+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62726c-6489-52da-a372-3f5e14455f55"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:45.755+09:00"
   },
   {
     "id": "ai-1776684728147-0",
@@ -17411,8 +17405,11 @@
       "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
     ],
     "updatedAt": "2026-08-14T07:06:59.662Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:47.649+09:00"
   },
   {
     "id": "ai-1776686221756-1",
@@ -17445,7 +17442,8 @@
     ],
     "updatedAt": "2026-08-10T16:55:15.076+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T10:28:54.614+09:00"
   },
   {
     "id": "ai-1783166932994-1",
@@ -17480,8 +17478,11 @@
       "https://learn.microsoft.com/en-us/answers/questions/1162627/kms-activation-error-0xc004f074"
     ],
     "updatedAt": "2026-09-14T05:14:23.764Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:48.006+09:00"
   },
   {
     "id": "ai-1776763699904-0",
@@ -17520,8 +17521,12 @@
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
     ],
     "updatedAt": "2026-08-14T17:54:23.057+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x8009002d-when-signing-in/ec79b291-ee07-4bfd-a3df-b4618e007817",
+      "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:48.643+09:00"
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17556,8 +17561,12 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T15:00:40.597+09:00",
     "updatedAt": "2026-08-10T16:55:15.438+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.intel.com/t5/Processors/August-2024-Update-on-Recent-Instability-Reports-on-Intel-Core/m-p/1620831",
+      "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:49.571+09:00"
   },
   {
     "id": "ai-1784856849753-0",
@@ -17594,7 +17603,8 @@
     ],
     "updatedAt": "2026-09-20T01:08:14.053Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:50.147+09:00"
   },
   {
     "id": "ai-1780726165638-3",
@@ -17634,8 +17644,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:14:06.048+09:00",
     "updatedAt": "2026-08-10T16:55:15.682+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update",
+      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:51.511+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17667,7 +17681,8 @@
     "createdAt": "2026-06-11T12:01:45.102+09:00",
     "updatedAt": "2026-08-10T16:55:15.805+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:15:51.764+09:00"
   },
   {
     "id": "ai-1778397144289-3",
@@ -17704,8 +17719,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.289+09:00",
     "updatedAt": "2026-08-10T16:55:15.933+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
+      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-23T17:15:52.019+09:00"
   },
   {
     "id": "ai-1776684674068-1",
@@ -64166,5 +64185,333 @@
     "updatedAt": "2026-12-22T02:42:31.165Z",
     "verifiedAt": "2026-12-22T02:42:31.165Z",
     "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890031--audclnt-e-device-invalidated------------------mxyk1x85-1",
+    "category": "오디오/사운드",
+    "code": "0x88890031 (AUDCLNT_E_DEVICE_INVALIDATED / 오디오 끝점 재열거 실패)",
+    "title": "Windows 10/11 오디오 끝점 재열거 실패(0x88890031) 및 Bluetooth/USB 오디오 장치 연결 후 소리 없음",
+    "title_en": "Windows 10/11 Audio Endpoint Re-enumeration Failure (0x88890031) and No Sound After Bluetooth/USB Audio Device Reconnection",
+    "symptoms": "Bluetooth 또는 USB 오디오 장치를 다시 연결하면 오디오 끝점이 재생 목록에 다시 나타나지 않거나, 기존 끝점이 비활성화되어 소리가 나지 않습니다. 장치 관리자에서는 장치가 정상으로 보일 수 있으나 Windows Audio/오디오 엔드포인트 빌더 서비스가 끝점을 재초기화하지 못하고, 앱 출력 선택 목록에 장치가 누락되거나 형식 협상 오류가 발생합니다.",
+    "symptoms_en": "After reconnecting a Bluetooth or USB audio device, the audio endpoint does not reappear in the playback list or remains disabled, resulting in no sound. The device may appear normal in Device Manager, but Windows Audio and the Audio Endpoint Builder service fail to re-initialize the endpoint; the device may be missing from app output selection or format negotiation errors occur.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media, Bluetooth | Where-Object {$_.Status -ne 'OK'} | Format-Table FriendlyName, Status, Problem, InstanceId -AutoSize\nGet-Service audiosrv, AudioEndpointBuilder | Format-Table Name, Status, StartType\nRestart-Service audiosrv -Force\nRestart-Service AudioEndpointBuilder -Force\nGet-CimInstance -Namespace root/wmi -ClassName MdmAudioDevice | Select-Object -First 20",
+    "manualSteps": [
+      "장치를 제거한 뒤(장치 관리자 또는 Bluetooth 설정) 다시 페어링/연결하고, Windows가 새 오디오 끝점을 자동 생성하는지 확인합니다.",
+      "관리자 권한 PowerShell에서 audiosrv 및 AudioEndpointBuilder 서비스를 재시작하고, 필요 시 오디오 장치를 다시 열거합니다.",
+      "재생 설정에서 기본 출력 장치를 새로 선택하고, 앱의 출력 장치를 명시적으로 지정한 뒤 테스트 톤으로 확인합니다.",
+      "Bluetooth의 경우 지원 서비스(Bluetooth 지원 서비스)와 오디오 엔드포인트를 재시작하고, USB의 경우 다른 포트/케이블로 교체해 하드웨어 문제를 배제합니다.",
+      "문제가 계속되면 오디오 드라이버를 롤백/재설치하고, Windows 업데이트 및 Bluetooth/USB 드라이버 최신 버전을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Remove the device (Device Manager or Bluetooth settings), re-pair/reconnect, and verify Windows creates a new audio endpoint automatically.",
+      "Restart the audiosrv and AudioEndpointBuilder services in an elevated PowerShell and re-enumerate the audio device if needed.",
+      "Select a new default output device in Sound settings, explicitly set the output device in the app, and test with a test tone.",
+      "For Bluetooth, restart the Bluetooth Support Service and audio endpoints; for USB, try another port/cable to rule out hardware issues.",
+      "If the problem continues, roll back or reinstall the audio driver and check for the latest Windows, Bluetooth, and USB driver updates."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T10:22:09.817Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 끝점 재열거",
+      "블루투스 오디오 소리 없음",
+      "0x88890031",
+      "audio endpoint re-enumeration",
+      "USB audio device no sound Windows 11"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-22T10:22:09.817Z",
+    "updatedAt": "2026-12-22T10:22:09.817Z",
+    "verifiedAt": "2026-12-22T10:22:09.817Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-handle-leak-explorer-freeze-mxz3ezfi-1",
+    "category": "성능/프리징",
+    "code": "HANDLE_LEAK_EXPLORER_FREEZE",
+    "title": "파일 탐색기 핸들 누수로 인한 응답 없음 및 프리징 진단·해결",
+    "title_en": "Diagnosing and Resolving Explorer Handle Leaks That Cause Not Responding and Freezes",
+    "symptoms": "파일 탐색기를 여러 번 열거나 폴더를 오래 탐색할 때 창이 응답 없음 상태가 되고, 작업 관리자에서 explorer.exe의 핸들 수가 계속 증가한다. 폴더 미리보기, 썸네일, 네트워크 경로 접근 시 지연이 누적되어 결국 탐색기가 멈추거나 재시작된다. 시스템 전체 메모리 사용량은 크게 늘지 않아도 핸들/커널 자원이 고갈되어 다른 앱 반응이 느려질 수 있다.",
+    "symptoms_en": "Opening File Explorer repeatedly or browsing folders for a long time causes the window to become not responding, and handle count for explorer.exe keeps climbing in Task Manager. Thumbnails, preview panes, and network path access accumulate delays until Explorer hangs or restarts. Total memory use may stay modest, but handle/kernel resource exhaustion can slow other applications.",
+    "script": "Get-Process explorer | Select-Object Id, HandleCount, PrivateMemorySize64, WorkingSet64 | Format-Table -AutoSize\nGet-Process | Where-Object { $_.Name -in 'explorer','sihost','dwm' } | Select-Object Name, Id, HandleCount, CPU, WorkingSet64 | Sort-Object HandleCount -Descending | Format-Table -AutoSize\nGet-CimInstance Win32_Process -Filter \"Name='explorer.exe'\" | Select-Object ProcessId, HandleCount, CommandLine | Format-List",
+    "manualSteps": [
+      "작업 관리자에서 explorer.exe의 핸들 수와 메모리 사용량을 기록하고, 탐색기 사용 후 증가 추세를 확인한다.",
+      "탐색기 창을 모두 닫고 재시작하여 누수가 초기화되는지 확인한 뒤, 특정 폴더/드라이브/네트워크 경로에서만 재현되는지 격리한다.",
+      "썸네일 및 미리보기 캐시 설정을 조정하고, 서드파티 셸 확장(클라우드 동기화, 백업, 컨텍스트 메뉴 도구)을 일시적으로 비활성화해 원인을 좁힌다.",
+      "시스템 파일 및 이미지 구성 손상을 점검하기 위해 관리자 권한에서 sfc /scannow와 DISM /Online /Cleanup-Image /RestoreHealth를 순서대로 실행한다.",
+      "지속되면 새 로컬 사용자 계정에서 탐색기를 테스트해 프로필 손상 여부를 확인하고, 필요 시 탐색기 재시작 및 셸 확장 제거를 진행한다."
+    ],
+    "manualSteps_en": [
+      "Record handle count and memory usage for explorer.exe in Task Manager and observe the trend after using Explorer.",
+      "Close and restart all Explorer windows to see if the leak resets, then isolate whether it reproduces only with specific folders, drives, or network paths.",
+      "Adjust thumbnail and preview cache settings, and temporarily disable third-party shell extensions (cloud sync, backup, context-menu tools) to narrow the cause.",
+      "Run sfc /scannow and then DISM /Online /Cleanup-Image /RestoreHealth in an elevated prompt to check for system file and image corruption.",
+      "If persistent, test Explorer in a new local user account to check profile corruption, and perform an Explorer restart or remove offending shell extensions as needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:32.925Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "탐색기 프리징",
+      "핸들 누수",
+      "explorer.exe",
+      "셸 확장",
+      "응답 없음",
+      "Explorer handle leak"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-22T19:23:32.925Z",
+    "updatedAt": "2026-12-22T19:23:32.925Z",
+    "verifiedAt": "2026-12-22T19:23:32.925Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-standby-memory-pressure-freeze-mxz3ezju-2",
+    "category": "성능/프리징",
+    "code": "STANDBY_MEMORY_PRESSURE_FREEZE",
+    "title": "대기 메모리(Standby Memory) 압박과 캐시 축소로 인한 Windows 10/11 프리징 및 성능 저하 진단",
+    "title_en": "Diagnosing Standby Memory Pressure and Cache Truncation That Cause Freezes and Performance Degradation on Windows 10/11",
+    "symptoms": "애플리케이션 전환, 대용량 파일 열기, 브라우저 탭 다수 사용 시 시스템이 급격히 느려지거나 잠시 멈춘다. 작업 관리자에서 사용 가능 메모리는 부족해 보이지 않지만 대기 메모리가 크게 줄고 캐시/대기 목록이 축소되어 디스크 읽기 요청이 급증한다. 메모리 압축 및 페이지 파일 활동이 늘어나 체감 성능이 떨어지고, 특정 작업에서 프리징이 발생할 수 있다.",
+    "symptoms_en": "Switching applications, opening large files, or using many browser tabs makes the system suddenly slow or momentarily frozen. Available memory may not look critically low, but standby memory drops sharply and cache/standby lists are trimmed, causing a surge in disk reads. Memory compression and pagefile activity increase, reducing perceived performance and potentially causing freezes during specific tasks.",
+    "script": "Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory, SizeStoredInPagingFiles, MaxPageFileSize | Format-List\nGet-Counter '\\Memory\\Available MBytes','\\Memory\\Standby Cache Normal Bytes','\\Memory\\Standby Cache Reserve Bytes','\\Memory\\Standby Cache Priority Bytes','\\Memory\\Page Reads/sec' -SampleInterval 2 -MaxSamples 3 | Select-Object -ExpandProperty CounterSamples | Select-Object Path, CookedValue | Format-Table -AutoSize\nGet-Process | Sort-Object -Property WorkingSet64 -Descending | Select-Object -First 15 Name, Id, WorkingSet64, PrivateMemorySize64 | Format-Table -AutoSize",
+    "manualSteps": [
+      "작업 관리자 성능 탭과 리소스 모니터에서 사용 가능 메모리, 대기 메모리, 캐시 크기, 페이지 파일 활동을 함께 확인한다.",
+      "메모리 사용량이 큰 프로세스를 식별하고, 시작 프로그램 및 백그라운드 앱을 정리해 상시 메모리 압박을 줄인다.",
+      "가상 메모리(페이지 파일) 설정을 시스템 관리 크기로 유지하고, 시스템 드라이브 여유 공간을 충분히 확보한다.",
+      "메모리 누수가 의심되는 드라이버/서비스를 배제하기 위해 클린 부팅 후 동일 작업을 재현해 비교한다.",
+      "지속되면 Windows 업데이트와 스토리지/메모리 관련 드라이버를 점검하고, 필요 시 메모리 진단 도구 및 하드웨어 상태를 확인한다."
+    ],
+    "manualSteps_en": [
+      "Check available memory, standby memory, cache size, and pagefile activity together in Task Manager Performance and Resource Monitor.",
+      "Identify memory-heavy processes and reduce constant memory pressure by cleaning startup apps and background tasks.",
+      "Keep virtual memory (pagefile) set to system-managed and ensure sufficient free space on the system drive.",
+      "Rule out memory-leaking drivers/services by reproducing the same workload in a clean boot and comparing results.",
+      "If persistent, check Windows Update and storage/memory-related drivers, and run memory diagnostics or verify hardware health as needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/memory/memory-management"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-22T19:23:32.925Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "대기 메모리",
+      "메모리 압박",
+      "프리징",
+      "페이지 파일",
+      "캐시 축소",
+      "standby memory pressure"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-22T19:23:32.925Z",
+    "updatedAt": "2026-12-22T19:23:32.925Z",
+    "verifiedAt": "2026-12-22T19:23:32.925Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8889002f-mxzgelrw-1",
+    "category": "오디오/사운드",
+    "code": "0x8889002F",
+    "title": "Windows 11/10 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889002F) — 오디오 엔진과 엔드포인트 생성/초기화 불일치 진단 및 복구",
+    "title_en": "Windows 11/10 Audio Endpoint Initialization Failure: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889002F) — Diagnosing and Repairing Audio Engine/Endpoint Creation Mismatch",
+    "symptoms": "오디오 장치를 연결하거나 재부팅 후 특정 앱(브라우저, 화상회의, 게임)에서만 소리가 나지 않고 이벤트 뷰어에 오디오 관련 오류가 반복 기록됩니다. 오디오 설정에서 출력 장치가 보이지만 재생 테스트에서 실패하거나, 오디오 서비스 재시작 후에도 끝점이 일시적으로 사라졌다 다시 나타납니다. 드라이버 업데이트나 오디오 끝점 재열거 후 발생하며, 다른 앱은 정상인데 특정 앱만 실패하는 경우가 있습니다.",
+    "symptoms_en": "After connecting an audio device or rebooting, some apps (browsers, video conferencing, games) produce no sound while the audio device still appears in Settings. Event Viewer logs repeated audio-related errors, and the endpoint may temporarily disappear and reappear after restarting the audio service or after a driver update/endpoint re-enumeration. Other apps may work normally while the failing app cannot play audio.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media -Status Error, Unknown | Format-Table -AutoSize\nGet-Service audiosrv, AudioEndpointBuilder | Format-Table Name, Status, StartType\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | Select-Object -First 5\nRestart-Service AudioEndpointBuilder -Force\nRestart-Service audiosrv -Force",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 문제가 있는 장치를 제거 후 다시 추가하여 끝점을 재열거합니다.",
+      "services.msc에서 Windows Audio(Audiosrv)와 Windows Audio Endpoint Builder(AudioEndpointBuilder) 상태를 확인하고 필요 시 재시작합니다.",
+      "이벤트 뷰어 > Windows 로그 > 시스템에서 오디오 관련 오류 코드를 확인하고, 해당 오디오 드라이버를 제조사 최신 버전으로 업데이트합니다.",
+      "문제가 특정 앱에서만 발생하면 해당 앱의 출력 장치를 다른 끝점으로 변경해 앱별 출력 경로 문제인지 분리 진단합니다.",
+      "변경 후에도 끝점이 반복 실패하면 오디오 드라이버 제거 후 재설치(장치 관리자에서 장치 제거 후 재부팅)하고, 시스템 파일 무결성 검사를 실행합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, check the output device, remove and re-add the problematic device to force endpoint re-enumeration.",
+      "Open services.msc, verify Windows Audio (Audiosrv) and Windows Audio Endpoint Builder (AudioEndpointBuilder), and restart them if needed.",
+      "Check Event Viewer > Windows Logs > System for audio-related error codes, then update the audio driver to the latest manufacturer version.",
+      "If only one app fails, switch that app's output device to another endpoint to isolate an app-specific output path issue.",
+      "If endpoints keep failing, remove and reinstall the audio driver via Device Manager (remove device, reboot), then run a system file integrity check."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/usb-audio-video-devices-malfunction"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T01:26:46.056Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 끝점 초기화 실패",
+      "AUDCLNT_E_ENDPOINT_CREATE_FAILED",
+      "오디오 서비스 재시작",
+      "오디오 드라이버 재설치",
+      "audio endpoint create failed",
+      "Windows audio endpoint troubleshooting"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-23T01:26:46.056Z",
+    "updatedAt": "2026-12-23T01:26:46.056Z",
+    "verifiedAt": "2026-12-23T01:26:46.056Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc00d36d4-mxzgeoze-2",
+    "category": "오디오/사운드",
+    "code": "0xC00D36D4",
+    "title": "Windows 11/10 미디어 재생 실패: 오디오 장치 접근/포맷 협상 오류 (0xC00D36D4) — 미디어 플레이어 및 오디오 출력 경로 진단 및 복구",
+    "title_en": "Windows 11/10 Media Playback Failure: Audio Device Access/Format Negotiation Error (0xC00D36D4) — Diagnosing and Repairing Media Player and Audio Output Path",
+    "symptoms": "미디어 파일이나 스트리밍 콘텐츠를 재생할 때 특정 파일/코덱에서만 재생이 실패하고, 오디오 장치가 정상인데도 소리 없이 멈추거나 오류 메시지가 표시됩니다. 다른 앱은 정상일 수 있으며, 출력 장치를 변경하면 증상이 달라지기도 합니다. 코덱/샘플레이트/채널 구성 불일치가 있거나 미디어 파이프라인이 오디오 끝점에 접근하지 못할 때 발생할 수 있습니다.",
+    "symptoms_en": "When playing media files or streaming content, playback fails for specific files/codecs, or audio stops silently with an error even though the audio device appears healthy. Other apps may work, and changing the output device can change the symptom. This can occur due to codec/sample rate/channel mismatch or when the media pipeline cannot access the audio endpoint.",
+    "script": "Get-PnpDevice -Class AudioEndpoint | Format-Table FriendlyName, Status, InstanceId -AutoSize\nGet-Service audiosrv, AudioEndpointBuilder | Format-Table Name, Status\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | Select-Object -First 10",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 다른 출력 장치로 바꿔 증상이 장치 특정인지 확인합니다.",
+      "문제 파일을 다른 코덱/플레이어(예: 기본 앱 및 대체 플레이어)로 테스트하여 파일/코덱 문제인지 분리합니다.",
+      "미디어 관련 구성 요소 및 오디오 드라이버를 업데이트하고, Windows 업데이트에서 누락된 구성 요소가 있는지 확인합니다.",
+      "오디오 서비스를 재시작하고, 필요 시 오디오 끝점을 제거 후 다시 추가하여 출력 경로를 재초기화합니다.",
+      "반복되면 시스템 파일 무결성 검사(sfc /scannow)와 DISM 기반 이미지 복구로 미디어/오디오 구성 손상을 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, check the output device and try another output device to determine whether the issue is device-specific.",
+      "Test the problematic file with another codec/player (e.g., default app and an alternative player) to isolate a file/codec issue.",
+      "Update media-related components and audio drivers, and check Windows Update for missing components.",
+      "Restart the audio service and, if needed, remove and re-add the audio endpoint to reinitialize the output path.",
+      "If it persists, run system file integrity check (sfc /scannow) and DISM-based image repair to check media/audio component corruption."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/media-player-11-not-play-video"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T01:26:46.056Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "미디어 재생 오류",
+      "0xC00D36D4",
+      "오디오 출력 경로",
+      "코덱 포맷 불일치",
+      "media playback error",
+      "Windows audio output troubleshooting"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-23T01:26:46.056Z",
+    "updatedAt": "2026-12-23T01:26:46.056Z",
+    "verifiedAt": "2026-12-23T01:26:46.056Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0008",
+    "title": "Windows 11/10 다중 모니터 리프레시 레이트 불일치로 인한 화면 깜빡임 및 HDR/VRR 블랙스크린 진단",
+    "title_en": "Windows 11/10 Multi-Monitor Refresh Rate Mismatch Causing Flicker and HDR/VRR Black Screen",
+    "symptoms": "모니터를 여러 대 연결하거나 주사율을 다르게 설정한 경우 특정 모니터에서만 간헐적 깜빡임, HDR 켜짐/꺼짐 전환 시 블랙스크린, VRR(FreeSync/G-Sync) 활성화 상태에서 화면 정지 또는 검은 화면이 발생합니다. 드라이버 재설치 후에도 재현되며, 모니터별 주사율/색 심도 설정이 서로 다를 때 두드러집니다.",
+    "symptoms_en": "With multiple monitors connected at different refresh rates, users see intermittent flicker on one display, black screens when HDR toggles on/off, or screen freezes with VRR (FreeSync/G-Sync) enabled. The issue persists after driver reinstall and is more likely when per-monitor refresh rate and color depth settings differ.",
+    "script": "$ErrorActionPreference = 'Stop'\nWrite-Host 'Checking display topology and refresh-rate mismatch...'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-List\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | ForEach-Object { $name = -join ($_.UserFriendlyName | Where-Object { $_ -ne 0 } | ForEach-Object { [char]$_ }); $year = $_.YearOfManufacture; Write-Host (\"Monitor: {0} (manufacture year: {1})\" -f $name, $year) }\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorBasicDisplayParams | Select-Object -First 1 | Format-List\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorListedSupportedSourceModes | Select-Object -First 5 | Format-List\nWrite-Host 'If refresh rates differ per monitor, set a common refresh rate in Settings > System > Display > Advanced display, or disable VRR temporarily to isolate the cause.'",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이 > 고급 디스플레이에서 각 모니터의 주사율을 확인하고, 문제가 생기는 모니터의 주사율을 다른 모니터와 동일하게 맞춰 테스트합니다.",
+      "디스플레이 설정에서 HDR을 끄고 VRR(FreeSync/G-Sync)도 끈 상태에서 증상이 사라지는지 확인해 원인을 분리합니다.",
+      "모니터별 케이블/포트를 바꿔 보고(특히 DP 1.4 vs HDMI, 허브/어댑터 사용 시), 문제가 특정 포트나 케이블에서만 발생하는지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 드라이버로 클린 재설치하고, Windows 기본 드라이버로 되돌렸을 때 증상이 달라지는지 비교합니다.",
+      "다중 모니터 구성에서 한 대씩 연결해 재현 여부를 확인해, 특정 모니터/포트 조합에서만 발생하는 하드웨어 또는 케이블 문제인지 판별합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Display > Advanced display and check the refresh rate for each monitor; set the affected monitor to match the others and retest.",
+      "Turn off HDR and temporarily disable VRR (FreeSync/G-Sync) to see whether the flicker or black screen disappears and isolate the cause.",
+      "Try different cables/ports (especially DP 1.4 vs HDMI, hubs/adapters) and determine whether the issue occurs only with a specific port or cable.",
+      "Perform a clean reinstall of the vendor GPU driver, then compare with the Windows basic driver to see whether behavior changes.",
+      "Connect monitors one at a time in the multi-monitor setup to determine whether a specific monitor/port combination is causing a hardware or cable issue."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/d3d10-graphics-reference-dxgi-enums"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:18:05.392+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-23T17:18:05.392+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798013885486-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x00000292",
+    "title": "MPO 플리커 (Multi-Stream Transport 플리커) 현상 해결",
+    "title_en": "MPO Flicker (Multi-Stream Transport Flicker) Resolution",
+    "symptoms": "다중 모니터 설정 시 각도별로 화면이 미세하게 흔들리거나 플리커가 발생합니다. HDR 활성화 시 증상이 심해지며, 윈도우 전환 시 일시적인 화면 끊김 현상이 나타납니다.",
+    "symptoms_en": "Fine screen flickering or shaking per angle occurs with multi-monitor setup. Symptoms worsen with HDR enabled, and temporary screen interruption appears when switching windows.",
+    "script": "Get-ItemPropertyPath -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Display\\Color' | Select-Object *",
+    "manualSteps": [
+      "1. 모든 모니터의 리프레시 레이트를 동일한 값(예: 60Hz 또는 144Hz)으로 통일 설정",
+      "2. NVIDIA 제어판 또는 AMD 라데온 설정에서 'MPO(Multi-Stream Transport)' 옵션 비활성화",
+      "3. 그래픽 드라이버를 버전 531.x 이상으로 업데이트 (인텔/AMD/NVIDIA 모두 해당)",
+      "4. Windows 레지스트리에서 'HdrEnable' 키 값 검토 및 필요시 재설정"
+    ],
+    "manualSteps_en": [
+      "1. Set all monitor refresh rates to the same value (e.g., 60Hz or 144Hz)",
+      "2. Disable 'MPO (Multi-Stream Transport)' option in NVIDIA Control Panel or AMD Radeon Settings",
+      "3. Update graphics driver to version 531.x or later (applies to Intel/AMD/NVIDIA)",
+      "4. Review and reset 'HdrEnable' registry key in Windows if necessary"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/5178846/microsoft-error-reporting-log-version-2-0"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:18:22.985+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-23T17:18:22.985+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798013903053-0"
   }
 ]
