@@ -1,6 +1,6 @@
 {
   "version": "3.125.7",
-  "updatedAt": "2026-12-23T08:51:59.457Z",
+  "updatedAt": "2026-12-23T10:15:42.369Z",
   "lastDiscoveryAt": "2026-12-23T08:30:38.016Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
@@ -990,8 +990,8 @@
       "origin": "auto-catalog",
       "discoverySource": "catalog:kilo-gateway",
       "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-23T08:51:59.455Z",
-      "lastLatencyMs": 17182,
+      "lastVerifiedAt": "2026-12-23T10:15:42.367Z",
+      "lastLatencyMs": 1106,
       "lastScore": 97,
       "lastAutoPromotedAt": "2026-12-23T08:30:39.497Z",
       "modelsUrl": "https://api.kilo.ai/api/gateway/models"
@@ -1003,7 +1003,7 @@
     "webSearchCandidatesFound": 0,
     "securityRejectedCount": 0,
     "autoActivatedCount": 1,
-    "quarantinedCount": 0,
+    "quarantinedCount": 1,
     "topKeylessKey": "custom:ckep-auto-mxoh5q0m-d4hl:upstage/solar-mini-4-5-free",
     "sourcesChecked": [
       "catalog:kilo-gateway",
@@ -1015,17 +1015,27 @@
       "Duck.ai keyless status: browser JS challenge (x-vqd-hash-1) active"
     ]
   },
-  "circuitBreakers": {},
+  "circuitBreakers": {
+    "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free": {
+      "modelId": "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free",
+      "provider": "custom:ckep-auto-mxoh5q0m-d4hl",
+      "statusCode": 502,
+      "reason": "kilo-auto/free: 빈 본문 또는 HTML 응답 격리",
+      "trippedAt": "2026-12-23T10:15:24.730Z",
+      "expiresAt": "2026-12-23T12:15:24.730Z",
+      "failureCount": 1
+    }
+  },
   "telemetry": {
-    "totalRequests": 159,
+    "totalRequests": 165,
     "geminiRequests": 3,
-    "freeProviderRequests": 156,
-    "keylessRequests": 156,
+    "freeProviderRequests": 162,
+    "keylessRequests": 162,
     "failoverSaves": 25,
-    "circuitTrips404": 78,
+    "circuitTrips404": 79,
     "lastProviderUsed": "custom",
-    "lastModelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
-    "lastUpdatedAt": "2026-12-23T08:51:59.456Z",
+    "lastModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "lastUpdatedAt": "2026-12-23T10:15:42.368Z",
     "perProviderUsage": {
       "gemini": 3,
       "groq": 0,
@@ -1041,7 +1051,7 @@
       "ovh": 1,
       "pollinations": 15,
       "duckai": 0,
-      "custom": 140
+      "custom": 146
     }
   }
 }
