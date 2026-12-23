@@ -1,16 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-23T08:51:59.941Z",
-  "modelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
+  "lastCollectedAt": "2026-12-23T19:03:28.447Z",
+  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+  "targetCategory": "성능/프리징",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1684,
+  "totalIssuesCount": 1685,
   "newIssues": [
     {
-      "id": "ai-cron-1798015919744-0",
-      "code": "0x887A0007",
-      "title": "Windows 10/11 그래픽 앱 실행 중 DXGI_ERROR_DEVICE_RESET (0x887A0007) 발생: GPU 장치 재설정 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x8889002e-my0i6459-1",
+      "code": "0x8889002E",
+      "title": "Windows 10/11 오디오 끝점 형식 협상 실패(0x8889002E) — WASAPI/오디오 엔진과 앱 간 샘플레이트·채널 구성 불일치 진단",
+      "category": "오디오/사운드"
     }
-  ],
-  "source": "watchdog-topup"
+  ]
 }
