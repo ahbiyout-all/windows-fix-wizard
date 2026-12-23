@@ -1,21 +1,34 @@
 {
-  "lastCollectedAt": "2026-12-23T01:26:46.056Z",
-  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "하드웨어/드라이버",
+  "lastCollectedAt": "2026-12-23T08:18:27.640Z",
+  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
+  "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 2,
-  "totalIssuesCount": 1681,
+  "totalIssuesCount": 1683,
   "newIssues": [
     {
-      "id": "gh-0x8889002f-mxzgelrw-1",
-      "code": "0x8889002F",
-      "title": "Windows 11/10 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889002F) — 오디오 엔진과 엔드포인트 생성/초기화 불일치 진단 및 복구",
-      "category": "오디오/사운드"
+      "id": "ai-cron-1798013856634",
+      "code": "0x887A0005",
+      "title": "DXGI_ERROR_DEVICE_REMOVED 발생: GPU 드라이버 응답 중단 및 앱 종료",
+      "category": "디스플레이/그래픽"
     },
     {
-      "id": "gh-0xc00d36d4-mxzgeoze-2",
-      "code": "0xC00D36D4",
-      "title": "Windows 11/10 미디어 재생 실패: 오디오 장치 접근/포맷 협상 오류 (0xC00D36D4) — 미디어 플레이어 및 오디오 출력 경로 진단 및 복구",
-      "category": "오디오/사운드"
+      "id": "ai-cron-1798013885486-0",
+      "code": "0x887A0008",
+      "title": "Windows 11/10 다중 모니터 리프레시 레이트 불일치로 인한 화면 깜빡임 및 HDR/VRR 블랙스크린 진단",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "ai-cron-1798013903244",
+      "code": "0x887A0005",
+      "title": "DXGI_ERROR_DEVICE_REMOVED 발생: GPU 드라이버 응답 중단 후 앱 종료 및 화면 깜빡임",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "ai-cron-1798013903053-0",
+      "code": "0x00000292",
+      "title": "MPO 플리커 (Multi-Stream Transport 플리커) 현상 해결",
+      "category": "디스플레이/그래픽"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }

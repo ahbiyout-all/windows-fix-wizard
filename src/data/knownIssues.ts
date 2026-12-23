@@ -64439,5 +64439,79 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-23T01:26:46.056Z",
     "verifiedAt": "2026-12-23T01:26:46.056Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0008",
+    "title": "Windows 11/10 다중 모니터 리프레시 레이트 불일치로 인한 화면 깜빡임 및 HDR/VRR 블랙스크린 진단",
+    "title_en": "Windows 11/10 Multi-Monitor Refresh Rate Mismatch Causing Flicker and HDR/VRR Black Screen",
+    "symptoms": "모니터를 여러 대 연결하거나 주사율을 다르게 설정한 경우 특정 모니터에서만 간헐적 깜빡임, HDR 켜짐/꺼짐 전환 시 블랙스크린, VRR(FreeSync/G-Sync) 활성화 상태에서 화면 정지 또는 검은 화면이 발생합니다. 드라이버 재설치 후에도 재현되며, 모니터별 주사율/색 심도 설정이 서로 다를 때 두드러집니다.",
+    "symptoms_en": "With multiple monitors connected at different refresh rates, users see intermittent flicker on one display, black screens when HDR toggles on/off, or screen freezes with VRR (FreeSync/G-Sync) enabled. The issue persists after driver reinstall and is more likely when per-monitor refresh rate and color depth settings differ.",
+    "script": "$ErrorActionPreference = 'Stop'\nWrite-Host 'Checking display topology and refresh-rate mismatch...'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-List\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | ForEach-Object { $name = -join ($_.UserFriendlyName | Where-Object { $_ -ne 0 } | ForEach-Object { [char]$_ }); $year = $_.YearOfManufacture; Write-Host (\"Monitor: {0} (manufacture year: {1})\" -f $name, $year) }\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorBasicDisplayParams | Select-Object -First 1 | Format-List\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorListedSupportedSourceModes | Select-Object -First 5 | Format-List\nWrite-Host 'If refresh rates differ per monitor, set a common refresh rate in Settings > System > Display > Advanced display, or disable VRR temporarily to isolate the cause.'",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이 > 고급 디스플레이에서 각 모니터의 주사율을 확인하고, 문제가 생기는 모니터의 주사율을 다른 모니터와 동일하게 맞춰 테스트합니다.",
+      "디스플레이 설정에서 HDR을 끄고 VRR(FreeSync/G-Sync)도 끈 상태에서 증상이 사라지는지 확인해 원인을 분리합니다.",
+      "모니터별 케이블/포트를 바꿔 보고(특히 DP 1.4 vs HDMI, 허브/어댑터 사용 시), 문제가 특정 포트나 케이블에서만 발생하는지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 드라이버로 클린 재설치하고, Windows 기본 드라이버로 되돌렸을 때 증상이 달라지는지 비교합니다.",
+      "다중 모니터 구성에서 한 대씩 연결해 재현 여부를 확인해, 특정 모니터/포트 조합에서만 발생하는 하드웨어 또는 케이블 문제인지 판별합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Display > Advanced display and check the refresh rate for each monitor; set the affected monitor to match the others and retest.",
+      "Turn off HDR and temporarily disable VRR (FreeSync/G-Sync) to see whether the flicker or black screen disappears and isolate the cause.",
+      "Try different cables/ports (especially DP 1.4 vs HDMI, hubs/adapters) and determine whether the issue occurs only with a specific port or cable.",
+      "Perform a clean reinstall of the vendor GPU driver, then compare with the Windows basic driver to see whether behavior changes.",
+      "Connect monitors one at a time in the multi-monitor setup to determine whether a specific monitor/port combination is causing a hardware or cable issue."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/d3d10-graphics-reference-dxgi-enums"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:18:05.392+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-23T17:18:05.392+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798013885486-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x00000292",
+    "title": "MPO 플리커 (Multi-Stream Transport 플리커) 현상 해결",
+    "title_en": "MPO Flicker (Multi-Stream Transport Flicker) Resolution",
+    "symptoms": "다중 모니터 설정 시 각도별로 화면이 미세하게 흔들리거나 플리커가 발생합니다. HDR 활성화 시 증상이 심해지며, 윈도우 전환 시 일시적인 화면 끊김 현상이 나타납니다.",
+    "symptoms_en": "Fine screen flickering or shaking per angle occurs with multi-monitor setup. Symptoms worsen with HDR enabled, and temporary screen interruption appears when switching windows.",
+    "script": "Get-ItemPropertyPath -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Display\\Color' | Select-Object *",
+    "manualSteps": [
+      "1. 모든 모니터의 리프레시 레이트를 동일한 값(예: 60Hz 또는 144Hz)으로 통일 설정",
+      "2. NVIDIA 제어판 또는 AMD 라데온 설정에서 'MPO(Multi-Stream Transport)' 옵션 비활성화",
+      "3. 그래픽 드라이버를 버전 531.x 이상으로 업데이트 (인텔/AMD/NVIDIA 모두 해당)",
+      "4. Windows 레지스트리에서 'HdrEnable' 키 값 검토 및 필요시 재설정"
+    ],
+    "manualSteps_en": [
+      "1. Set all monitor refresh rates to the same value (e.g., 60Hz or 144Hz)",
+      "2. Disable 'MPO (Multi-Stream Transport)' option in NVIDIA Control Panel or AMD Radeon Settings",
+      "3. Update graphics driver to version 531.x or later (applies to Intel/AMD/NVIDIA)",
+      "4. Review and reset 'HdrEnable' registry key in Windows if necessary"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/5178846/microsoft-error-reporting-log-version-2-0"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-23T17:18:22.985+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-23T17:18:22.985+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798013903053-0"
   }
 ];
