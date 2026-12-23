@@ -340,7 +340,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.125.5';
+  return '3.125.7';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -619,19 +619,17 @@ function generateInitialSystemEventLogs(limit: number = 50): any[] {
     { provider: "Microsoft-Windows-WER-SystemErrorReporting", channel: "Application", eventId: 1001, source: "Windows Error Reporting" }
   ];
 
-  const levels: ("Info" | "Warning" | "Error")[] = ["Info", "Warning", "Error", "Info", "Info", "Warning", "Error", "Info", "Info", "Warning"];
-
-  const messages = [
-    "The Windows Update service entered the running state successfully.",
-    "Installation Successful: Windows Update KB5034441 has been applied.",
-    "Microsoft Defender Antivirus has detected malware or unwanted software (Trojan:Win32/Script.A). Remediation initiated.",
-    "The operating system started at system time with boot status 0x0.",
-    "Faulting application name: explorer.exe, version: 10.0.22621.3155, faulting module name: ntdll.dll.",
-    "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.",
-    "Group Policy settings for the computer were updated successfully in 42 milliseconds.",
-    "Successfully created System Restore Point: WinFix_SafetyPoint_PreRepair.",
-    "The IO operation at logical block address 0x1f003a for Disk 0 was retried.",
-    "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420)."
+  const samples: Array<{ message: string; level: "Info" | "Warning" | "Error" }> = [
+    { message: "The Windows Update service entered the running state successfully.", level: "Info" },
+    { message: "Installation Successful: Windows Update KB5034441 has been applied.", level: "Info" },
+    { message: "Microsoft Defender Antivirus has detected malware or unwanted software (Trojan:Win32/Script.A). Remediation initiated.", level: "Error" },
+    { message: "The operating system started at system time with boot status 0x0.", level: "Info" },
+    { message: "Faulting application name: explorer.exe, version: 10.0.22621.3155, faulting module name: ntdll.dll.", level: "Error" },
+    { message: "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.", level: "Warning" },
+    { message: "Group Policy settings for the computer were updated successfully in 42 milliseconds.", level: "Info" },
+    { message: "Successfully created System Restore Point: WinFix_SafetyPoint_PreRepair.", level: "Info" },
+    { message: "The IO operation at logical block address 0x1f003a for Disk 0 was retried.", level: "Warning" },
+    { message: "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).", level: "Error" }
   ];
 
   const logs = [];
@@ -639,10 +637,11 @@ function generateInitialSystemEventLogs(limit: number = 50): any[] {
 
   for (let i = 0; i < limit; i++) {
     const p = providers[i % providers.length];
-    const level = levels[(i * 3 + p.eventId) % levels.length];
+    const sample = samples[i % samples.length];
+    const level = sample.level;
     const timeOffsetMs = i * 1800000;
     const logTime = new Date(baseTime - timeOffsetMs).toISOString();
-    const msg = messages[i % messages.length];
+    const msg = sample.message;
 
     logs.push({
       id: `evt-${limit - i}`,
@@ -3008,25 +3007,23 @@ IMPORTANT JSON FORMATTING RULES:
     }
 
     if (acceptedPass.length > 0) {
+      const prevIds = new Set(localIssues.map((i: any) => String(i?.id || '')));
       const saveRes = await saveIssuesToServer(acceptedPass, { skipDuplicates: true });
       totalAdded += saveRes.added;
       totalUpdated += saveRes.updated;
       lastModelUsed = modelUsed || String(providerUsed || 'auto');
       lastCategoryUsed = categoryName;
       localIssues = readLocalCollection('issues');
-      for (const acc of acceptedPass) {
-        const accCodeLower = String(acc.code || '').toLowerCase().trim();
-        const savedMatch = localIssues.find(
-          (i: any) =>
-            String(i.code || '').toLowerCase().trim() === accCodeLower &&
-            String(i.title || '').toLowerCase().trim() === String(acc.title || '').toLowerCase().trim()
-        );
-        addedSummaryItems.push({
-          id: savedMatch?.id || `ai-cron-${Date.now()}`,
-          code: acc.code,
-          title: acc.title,
-          category: acc.category
-        });
+      if (saveRes.added > 0) {
+        const addedItems = localIssues.filter((i: any) => i?.id && !prevIds.has(String(i.id)));
+        for (const savedMatch of addedItems) {
+          addedSummaryItems.push({
+            id: savedMatch.id,
+            code: savedMatch.code,
+            title: savedMatch.title,
+            category: savedMatch.category
+          });
+        }
       }
     } else {
       duplicateFilteredCount += parsedItems.length;
@@ -4101,6 +4098,7 @@ async function runMaintenance(options: {
                 for (const item of remainingBroken.slice(0, 20)) {
                   brokenIssueIds.push(String(item.id));
                 }
+                linkResult += ` (잔여 ${brokenLinksCount}건)`;
               }
             }
           } catch (repErr: any) {
@@ -7016,8 +7014,9 @@ async function startServer() {
     const settings = getAutoBlockSettings();
     const ua = userAgent || '';
 
-    // 1. Scanner / Malicious Bot User-Agent Detection
-    if (settings.enableBotFilter) {
+    // 1. Scanner / Malicious Bot User-Agent Detection (skip loopback preview/health checks)
+    const isLoopbackIp = ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
+    if (settings.enableBotFilter && !isLoopbackIp) {
       const botRegex = /(sqlmap|nikto|nmap|masscan|zgrab|censys|shodan|python-requests|curl\/|go-http-client|wget|harvest|libwww-perl|headlesschrome|phantomjs|scrapy|dirbuster|w3af)/i;
       if (botRegex.test(ua)) {
         return {
@@ -7152,11 +7151,14 @@ async function startServer() {
           // Record security warning in admin log
           addLocalLog("logs_admin", {
             action: 'autoblock',
+            category: 'SECURITY',
             target: safeVisitorId,
+            targetId: safeVisitorId,
             details: `[비정상 방문자 자동 차단] IP: ${ip} | ${abnormalCheck.reason}`,
             severity: 'warning',
             timestamp: now,
-            admin: 'SECURITY_SHIELD'
+            admin: 'SECURITY_SHIELD',
+            adminEmail: 'SECURITY_SHIELD'
           });
         }
       }

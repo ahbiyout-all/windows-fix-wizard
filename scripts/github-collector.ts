@@ -84,7 +84,8 @@ const CATEGORIES = [
   '디스플레이/그래픽',
   '하드웨어/드라이버',
   '성능/프리징',
-  '파일 시스템/저장소'
+  '파일 시스템/저장소',
+  '계정/로그인'
 ];
 
 async function runCollector() {
@@ -361,7 +362,9 @@ function generateDefaultPowerShellScript(code: string = '', category: string = '
                 ? 'DPC latency, handle/memory leaks, CPU throttling, Standby Memory, WMI/Explorer hangs'
                 : categoryForAttempt === '하드웨어/드라이버'
                   ? 'PnP drivers, Kernel-Power 41, USB4/Thunderbolt, ACPI/PCIe power states'
-                  : 'specific non-generic Windows 11/10 error codes'
+                  : categoryForAttempt === '계정/로그인'
+                    ? 'Windows Hello, Entra ID/Azure AD, Kerberos, temporary user profile, credential manager, domain join'
+                    : 'specific non-generic Windows 11/10 error codes'
           }.`
         : '';
     return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).

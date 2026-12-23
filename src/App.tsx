@@ -6,7 +6,7 @@ import {
   RefreshCw, Wifi, Monitor, ShoppingBag, Key, Shield, Database, Globe, LogIn, LogOut, AlertTriangle, Moon, Sun, Download, Upload, Edit2, Trash2, X, XCircle, Save, ThumbsUp, ThumbsDown, FileCheck, Sparkles, Flame, Settings, Zap, Layers, ShieldAlert, Check, ArrowRight, Activity, Sliders, RotateCcw,
   Heart, Bookmark, BookmarkCheck, BookmarkX, Clock, History, Filter, Users, UserCheck, Smartphone, Laptop, Tablet, Ban, Eye, EyeOff, Server, Bot, HelpCircle, LifeBuoy, Menu,
   Github, GitBranch, Play, Code2, Rocket, Building2, Mic, MicOff, HardDrive, Volume2, Keyboard, Tv, Cpu,
-  Archive, FileText, Printer, CheckSquare, Square, Hash, Plus, Calendar
+  Archive, FileText, Printer, CheckSquare, Square, Hash, Plus, Calendar, Star
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 const auth = {
@@ -783,7 +783,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.125.5";
+const APP_VERSION = "3.125.7";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -7303,7 +7303,8 @@ export default function App() {
         feedback: currentLogs.feedbackLogs,
         error: currentLogs.appErrorLogs,
         backend: currentLogs.backendLogs,
-        visitor: currentLogs.visitorLogs
+        visitor: currentLogs.visitorLogs,
+        script_rating: []
       };
 
       let grandTotalCount = 0;
@@ -7554,7 +7555,7 @@ export default function App() {
     const path = 'issues';
     
     try {
-      // 1. Identify all "others" style categories using full 11 official categories (officialNames)
+      // 1. Identify all "others" style categories using full 12 official categories (officialNames)
       const othersVariations = ['기타', '미분류', '기타/미분류', 'Others', 'Uncategorized', 'ETC', 'None', 'undefined'];
       
       let actualOthersCategories = Object.keys(categoryCounts).filter(cat => 
@@ -16868,6 +16869,7 @@ export default function App() {
                               type="checkbox"
                               checked={maintenanceSettings.engineEnabled === true}
                               onChange={async (e) => {
+                                const prevEnabled = maintenanceSettings.engineEnabled === true;
                                 const nextEnabled = e.target.checked;
                                 const nextSettings = { ...maintenanceSettings, engineEnabled: nextEnabled, updatedAt: getKSTISOString() };
                                 setMaintenanceSettings(nextSettings);
@@ -16878,13 +16880,19 @@ export default function App() {
                                     headers: { 'Content-Type': 'application/json', ...authHeaders },
                                     body: JSON.stringify({ engineEnabled: nextEnabled, engineIntervalMin: nextSettings.engineIntervalMin })
                                   });
-                                  const resJson = await parseJsonResponse(resp);
-                                  if (resJson.success && resJson.settings) {
+                                  const resJson = await parseJsonResponse(resp).catch(() => ({}));
+                                  if (resp.ok && resJson.success && resJson.settings) {
                                     setMaintenanceSettings({ ...defaultMaintenanceSettings, ...resJson.settings });
                                     localStorage.setItem('winfix_maintenance_settings', JSON.stringify({ ...defaultMaintenanceSettings, ...resJson.settings }));
                                     if (resJson.schedulerStatus) setMaintenanceSchedulerStatus(resJson.schedulerStatus);
+                                  } else {
+                                    setMaintenanceSettings(prev => ({ ...prev, engineEnabled: prevEnabled }));
+                                    customAlert(resJson.error || (language === 'en' ? `Failed to update cron setting (HTTP ${resp.status})` : `보조 크론 설정 저장 실패 (HTTP ${resp.status})`));
                                   }
-                                } catch (_) {}
+                                } catch (err: any) {
+                                  setMaintenanceSettings(prev => ({ ...prev, engineEnabled: prevEnabled }));
+                                  customAlert(language === 'en' ? `Failed to update cron setting: ${err?.message || err}` : `보조 크론 설정 저장 오류: ${err?.message || err}`);
+                                }
                               }}
                               className="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                             />
@@ -17362,13 +17370,13 @@ export default function App() {
                           {language === 'en' ? 'Integrated Log Files Management & Audit Center' : '통합 시스템 로그 파일 점검 및 관리 센터'}
                         </h3>
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
-                          6 COLLECTIONS
+                          {logSummaryData?.summary?.length || 7} COLLECTIONS
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 max-w-2xl mt-0.5">
                         {language === 'en'
-                          ? 'Audit file sizes, record counts, and timestamps across all 6 log types. Perform one-click ZIP exports and retention-based auto-pruning.'
-                          : '관리자, 검색, 피드백, 앱 에러, 백엔드 크론, 방문자 등 시스템 6개 분야별 로그 데이터 크기 및 최신 기록을 실시간 점검하고 일괄 ZIP 백업과 자동 정돈을 수행합니다.'}
+                          ? 'Audit file sizes, record counts, and timestamps across all 7 log types. Perform one-click ZIP exports and retention-based auto-pruning.'
+                          : '관리자, 검색, 피드백, 앱 에러, 백엔드 크론, 방문자, 스크립트 평점 등 시스템 7개 분야별 로그 데이터 크기 및 최신 기록을 실시간 점검하고 일괄 ZIP 백업과 자동 정돈을 수행합니다.'}
                       </p>
                     </div>
                   </div>
@@ -17388,7 +17396,7 @@ export default function App() {
                       onClick={handleExportAllLogsZip}
                       disabled={isExportingAllLogsZip}
                       className="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
-                      title="6개 로그 파일 전체를 하나의 ZIP 패키지로 백업다운로드합니다"
+                      title="7개 로그 파일 전체를 하나의 ZIP 패키지로 백업다운로드합니다"
                     >
                       {isExportingAllLogsZip ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                       <span>{language === 'en' ? 'Export All Logs ZIP' : '전체 로그 ZIP 일괄 백업'}</span>
@@ -17434,7 +17442,7 @@ export default function App() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
                   <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Log Collections' : '등록된 로그 유형'}</p>
-                    <p className="text-lg font-bold text-slate-800 dark:text-slate-100 mt-0.5">6개 <span className="text-xs font-normal text-slate-400">(전체 연동중)</span></p>
+                    <p className="text-lg font-bold text-slate-800 dark:text-slate-100 mt-0.5">{logSummaryData?.summary?.length || 7}개 <span className="text-xs font-normal text-slate-400">(전체 연동중)</span></p>
                   </div>
                   <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{language === 'en' ? 'Total Log Records' : '총 누적 로그 수'}</p>
@@ -17452,7 +17460,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Grid of 6 Log Types Cards */}
+                {/* Grid of 7 Log Types Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {(logSummaryData?.summary || [
                     { type: 'visitor', labelKo: '방문자 정보 & 보안 로그', icon: 'Users', color: 'cyan', collectionName: 'logs_visitor', count: visitorLogs.length, sizeFormatted: 'Calculated' },
@@ -17460,7 +17468,8 @@ export default function App() {
                     { type: 'feedback', labelKo: '사용자 피드백 로그', icon: 'ThumbsUp', color: 'emerald', collectionName: 'logs_feedback', count: feedbackLogs.length, sizeFormatted: 'Calculated' },
                     { type: 'admin', labelKo: '관리자 활동 로그', icon: 'ShieldCheck', color: 'purple', collectionName: 'logs_admin', count: adminLogs.length, sizeFormatted: 'Calculated' },
                     { type: 'error', labelKo: '앱 시스템 에러 로그', icon: 'AlertTriangle', color: 'rose', collectionName: 'logs_error', count: appErrorLogs.length, sizeFormatted: 'Calculated' },
-                    { type: 'backend', labelKo: '백엔드 엔진 로그', icon: 'Database', color: 'indigo', collectionName: 'logs_backend', count: backendLogs.length, sizeFormatted: 'Calculated' }
+                    { type: 'backend', labelKo: '백엔드 엔진 로그', icon: 'Database', color: 'indigo', collectionName: 'logs_backend', count: backendLogs.length, sizeFormatted: 'Calculated' },
+                    { type: 'script_rating', labelKo: '스크립트 품질 평점 로그', icon: 'Star', color: 'amber', collectionName: 'logs_script_rating', count: 0, sizeFormatted: 'Calculated' }
                   ]).map((item: any) => {
                     const isVisitor = item.type === 'visitor';
                     const isSearch = item.type === 'search';
@@ -17468,6 +17477,7 @@ export default function App() {
                     const isAdminLog = item.type === 'admin';
                     const isError = item.type === 'error';
                     const isBackend = item.type === 'backend';
+                    const isScriptRating = item.type === 'script_rating';
 
                     const openModal = () => {
                       if (isVisitor) fetchVisitorLogs();
@@ -17476,6 +17486,35 @@ export default function App() {
                       else if (isAdminLog) fetchAdminLogs(0, true);
                       else if (isError) fetchAppErrorLogs(0, true);
                       else if (isBackend) fetchBackendLogs(true);
+                      else if (isScriptRating) {
+                        void (async () => {
+                          try {
+                            const authHeaders = await getAuthHeaders();
+                            const resp = await fetch('/api/logs/script_rating', { headers: authHeaders });
+                            const json = await parseJsonResponse(resp).catch(() => ({}));
+                            if (!resp.ok || !json.success) {
+                              customAlert(json.error || `스크립트 평점 로그 조회 실패 (HTTP ${resp.status})`);
+                              return;
+                            }
+                            const rows: any[] = Array.isArray(json.logs) ? json.logs : [];
+                            if (rows.length === 0) {
+                              customAlert(language === 'en' ? 'No script rating logs recorded yet.' : '아직 기록된 스크립트 품질 평점 로그가 없습니다.');
+                              return;
+                            }
+                            const avg = (rows.reduce((sum, r) => sum + (Number(r?.rating) || 0), 0) / rows.length).toFixed(2);
+                            const preview = rows.slice(0, 5).map((r, i) =>
+                              `${i + 1}. [${r?.rating ?? '-'}/5] ${r?.issueTitle || r?.issueCode || r?.issueId || 'Script'} ${r?.comment ? `- ${String(r.comment).slice(0, 40)}` : ''}`
+                            ).join('\n');
+                            customAlert(
+                              language === 'en'
+                                ? `Script Rating Logs (${rows.length} total, avg ${avg}/5)\n\n${preview}`
+                                : `스크립트 품질 평점 로그 (총 ${rows.length}건, 평균 ${avg}/5)\n\n${preview}`
+                            );
+                          } catch (err: any) {
+                            customAlert(`스크립트 평점 로그 조회 오류: ${err?.message || err}`);
+                          }
+                        })();
+                      }
                     };
 
                     const clearLog = () => {
@@ -17485,6 +17524,32 @@ export default function App() {
                       else if (isAdminLog) clearAdminLogs();
                       else if (isError) clearAppErrorLogs();
                       else if (isBackend) clearBackendLogs();
+                      else if (isScriptRating) {
+                        customConfirm(
+                          language === 'en' ? 'Clear all script rating logs?' : '모든 스크립트 품질 평점 로그를 삭제하시겠습니까?',
+                          async () => {
+                            try {
+                              const authHeaders = await getAuthHeaders();
+                              if (!authHeaders.Authorization) {
+                                throw new Error(language === 'en' ? 'Admin authorization token is missing.' : '관리자 인증 토큰이 없습니다.');
+                              }
+                              const resp = await fetch('/api/logs/clear', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', ...authHeaders },
+                                body: JSON.stringify({ type: 'script_rating' })
+                              });
+                              if (!resp.ok) {
+                                const errData = await parseJsonResponse(resp).catch(() => ({}));
+                                throw new Error(errData.error || `HTTP ${resp.status}`);
+                              }
+                              fetchLogSummary();
+                              customAlert(language === 'en' ? 'Script rating logs cleared.' : '스크립트 품질 평점 로그가 삭제되었습니다.');
+                            } catch (e: any) {
+                              customAlert(`Error: ${e?.message || e}`);
+                            }
+                          }
+                        );
+                      }
                     };
 
                     return (
@@ -17498,6 +17563,7 @@ export default function App() {
                               {isAdminLog && <ShieldCheck className="w-5 h-5 text-purple-500" />}
                               {isError && <AlertTriangle className="w-5 h-5 text-rose-500" />}
                               {isBackend && <Database className="w-5 h-5 text-indigo-500" />}
+                              {isScriptRating && <Star className="w-5 h-5 text-amber-500" />}
                               <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">{item.labelKo}</span>
                               {isVisitor && visitorStats.activeNowCount > 0 && (
                                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
@@ -22949,7 +23015,10 @@ export default function App() {
                     </div>
                   ) : (
                     <div className="space-y-4">
-                    {showLogsModal === 'admin' && adminLogs.map((log, idx) => (
+                    {showLogsModal === 'admin' && adminLogs.map((log, idx) => {
+                      const actorLabel = String(log.adminEmail || (log as any).admin || 'SYSTEM');
+                      const targetRef = String(log.targetId || (log as any).target || '');
+                      return (
                       <div key={log.id ? `${log.id}-${idx}` : `admin-log-${idx}`} className={`p-4 bg-white dark:bg-slate-900 border-l-4 rounded-r-xl border-y border-r border-slate-200 dark:border-slate-700 text-sm shadow-sm hover:shadow-md transition-shadow ${
                         log.severity === 'error' ? 'border-l-red-500' :
                         log.severity === 'warning' ? 'border-l-amber-500' :
@@ -22961,13 +23030,15 @@ export default function App() {
                               log.action === 'create' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' :
                               log.action === 'update' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' : 
                               log.action === 'delete' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                              log.action === 'verify' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' : 
+                              log.action === 'verify' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                              log.action === 'autoblock' ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400' :
+                              (log.action === 'automated_maintenance' || log.action === 'automated_link_repair') ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400' :
                               'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                             }`}>
                               {log.action}
                             </span>
                             <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold text-[9px] px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
-                              {log.category || 'GENERAL'}
+                              {log.category || (log.action === 'autoblock' ? 'SECURITY' : 'SYSTEM')}
                             </span>
                           </div>
                           <span className="text-slate-400 text-[10px] whitespace-nowrap bg-slate-50 dark:bg-slate-800 px-2 py-0.5 rounded tabular-nums border border-slate-100 dark:border-slate-700">
@@ -22984,9 +23055,9 @@ export default function App() {
                                 <div key={field} className="flex flex-col gap-0.5">
                                   <span className="text-blue-600 dark:text-blue-400 font-bold">{field}:</span>
                                   <div className="flex items-center gap-2 pl-2">
-                                    <span className="text-red-500 line-through opacity-70 truncate max-w-[150px]">{JSON.stringify(delta.old)}</span>
+                                    <span className="text-red-500 line-through opacity-70 truncate max-w-[150px]">{JSON.stringify(delta?.old)}</span>
                                     <ChevronRight className="w-2.5 h-2.5 text-slate-300" />
-                                    <span className="text-emerald-600 dark:text-emerald-400 font-bold truncate max-w-[150px]">{JSON.stringify(delta.new)}</span>
+                                    <span className="text-emerald-600 dark:text-emerald-400 font-bold truncate max-w-[150px]">{JSON.stringify(delta?.new)}</span>
                                   </div>
                                 </div>
                               ))}
@@ -22997,12 +23068,12 @@ export default function App() {
                         <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
                           <div className="flex items-center gap-1.5 overflow-hidden">
                             <div className="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-500 shrink-0">
-                                {log.adminEmail?.[0].toUpperCase()}
+                                {(actorLabel.charAt(0) || 'S').toUpperCase()}
                             </div>
-                            <span className="text-slate-500 dark:text-slate-400 text-[11px] truncate max-w-[150px]">{log.adminEmail}</span>
+                            <span className="text-slate-500 dark:text-slate-400 text-[11px] truncate max-w-[200px]">{actorLabel}</span>
                           </div>
                           <div className="flex items-center gap-2 text-[10px] text-slate-400 italic">
-                             ID: {log.targetId?.substring(0, 8)}...
+                             {targetRef ? `ID: ${targetRef.length > 16 ? `${targetRef.substring(0, 16)}...` : targetRef}` : 'ID: -'}
                           </div>
                         </div>
                         {log.metadata && (
@@ -23012,7 +23083,8 @@ export default function App() {
                            </div>
                         )}
                       </div>
-                    ))}
+                      );
+                    })}
 
                     {showLogsModal === 'search' && searchLogs.map((log, idx) => (
                       <div key={log.id ? `${log.id}-${idx}` : `search-log-${idx}`} className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">

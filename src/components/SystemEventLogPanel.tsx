@@ -312,27 +312,26 @@ export const SystemEventLogPanel: React.FC<SystemEventLogPanelProps> = ({
       { provider: "Microsoft-Windows-WER-SystemErrorReporting", channel: "Application", eventId: 1001, source: "Windows Error Reporting" }
     ];
 
-    const levels: ('Info' | 'Warning' | 'Error')[] = ['Info', 'Warning', 'Error', 'Info', 'Info', 'Warning', 'Error', 'Info', 'Info', 'Warning'];
-
-    const messages = [
-      "The Windows Update service entered the running state successfully.",
-      "Installation Successful: Windows Update KB5034441 has been applied.",
-      "Microsoft Defender Antivirus has detected malware or unwanted software (Trojan:Win32/Script.A). Remediation initiated.",
-      "The operating system started at system time with boot status 0x0.",
-      "Faulting application name: explorer.exe, version: 10.0.22621.3155, faulting module name: ntdll.dll.",
-      "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.",
-      "Group Policy settings for the computer were updated successfully in 42 milliseconds.",
-      "Successfully created System Restore Point: WinFix_SafetyPoint_PreRepair.",
-      "The IO operation at logical block address 0x1f003a for Disk 0 was retried.",
-      "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420)."
+    const samples: Array<{ message: string; level: 'Info' | 'Warning' | 'Error' }> = [
+      { message: "The Windows Update service entered the running state successfully.", level: 'Info' },
+      { message: "Installation Successful: Windows Update KB5034441 has been applied.", level: 'Info' },
+      { message: "Microsoft Defender Antivirus has detected malware or unwanted software (Trojan:Win32/Script.A). Remediation initiated.", level: 'Error' },
+      { message: "The operating system started at system time with boot status 0x0.", level: 'Info' },
+      { message: "Faulting application name: explorer.exe, version: 10.0.22621.3155, faulting module name: ntdll.dll.", level: 'Error' },
+      { message: "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.", level: 'Warning' },
+      { message: "Group Policy settings for the computer were updated successfully in 42 milliseconds.", level: 'Info' },
+      { message: "Successfully created System Restore Point: WinFix_SafetyPoint_PreRepair.", level: 'Info' },
+      { message: "The IO operation at logical block address 0x1f003a for Disk 0 was retried.", level: 'Warning' },
+      { message: "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).", level: 'Error' }
     ];
 
     const baseTime = Date.now();
     return Array.from({ length: limit }, (_, i) => {
       const p = providers[i % providers.length];
-      const level = levels[(i * 3 + p.eventId) % levels.length];
+      const sample = samples[i % samples.length];
+      const level = sample.level;
       const logTime = new Date(baseTime - i * 1800000).toISOString();
-      const msg = messages[i % messages.length];
+      const msg = sample.message;
 
       return {
         id: `evt-${limit - i}`,

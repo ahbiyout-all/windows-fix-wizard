@@ -1,6 +1,35 @@
-# Patch Note - System Update (v3.125.5)
+# Patch Note - System Update (v3.125.7)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.125.7] - 2026-12-23 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **관리자 감사 로그 모달 렌더링/충돌 오류 수정 (`src/App.tsx`, `server.ts`)**:
+  - 서버가 생성한 감사 로그(`autoblock`, `automated_maintenance`, `automated_link_repair`)가 `adminEmail`/`targetId` 대신 `admin`/`target`을 사용할 때 행이 공란으로 표시되거나 빈 문자열에서 `.toUpperCase()` 예외가 발생할 수 있던 문제를 수정하고, 작업 유형별 배지 색상을 보강했습니다.
+  - 서버 `autoblock` 로그 기록 시에도 `category: 'SECURITY'`, `adminEmail`, `targetId`를 함께 기록하도록 스키마를 통일했습니다.
+- **로컬호스트 자동 차단 오탐 해소 및 데이터 정합화 (`server.ts`, `data/logs_visitor.json`)**:
+  - 루프백(`127.0.0.1`, `::1`, `::ffff:127.0.0.1`) 미리보기·헬스 체크 요청이 `HeadlessChrome` 규칙으로 악성 봇 오탐 차단되던 문제를 해소하고, 기존 오탐 차단 방문자 기록 2건을 정리했습니다(외부 스캐너 차단은 그대로 유지).
+- **보조 수집 크론 토글·이벤트 로그 심각도·유지보수 링크 문구 개선 (`src/App.tsx`, `server.ts`, `src/components/SystemEventLogPanel.tsx`)**:
+  - 로컬 서버 보조 AI 수집 크론 토글 실패 시 체크박스를 원복하고 오류 알림을 표시하도록 수정했습니다(기존 무응답 `catch {}` 제거).
+  - Windows 이벤트 로그 시드·폴백 데이터에서 정상/성공 메시지가 `Error` 등급으로 잘못 표시되던 매핑을 바로잡고, `data/system_event_logs.json`도 실제 심각도에 맞게 정리했습니다.
+  - 유지보수 자동 교정 후 잔여 오류 건수가 바뀔 때 보고 문구에 `(잔여 N건)`이 함께 표시되도록 명확화하고 버전을 `v3.125.7`로 동기화했습니다.
+
+---
+
+## [v3.125.6] - 2026-12-23 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **관리자 로그 센터 7번째 로그(`script_rating`) 버튼 무반응 오류 수정 (`src/App.tsx`)**:
+  - `스크립트 품질 평점 로그` 카드의 아이콘(`Star`)·`상세조회`(평균 평점/최근 5건 요약 표시)·`비우기`(관리자 인증 `POST /api/logs/clear`) 동작을 실제 연결해 무반응 버튼을 해소했습니다.
+  - 상단 배지(`6 COLLECTIONS` → `7 COLLECTIONS`), 안내 문구, 등록 로그 유형 수 표시, `fetchLogSummary` 폴백 맵을 모두 7개 로그 기준으로 통일했습니다.
+- **모델 레지스트리 버전 자동 회귀 오류 수정 (`lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`)**:
+  - `saveAiModelRegistry` 등에서 하드코딩된 `'3.124.2'` 때문에 자동 발굴·저장 시 `data/ai-model-registry.json` 버전이 매번 구버전으로 되돌아가던 문제를 해결하고 `package.json`에서 버전을 동적으로 읽도록 개선했습니다.
+- **GitHub Actions 수집기 `계정/로그인` 누락 및 피드 중복 기록 보완 (`scripts/github-collector.ts`, `server.ts`)**:
+  - `scripts/github-collector.ts`의 `CATEGORIES` 및 부족 분야 안내에 `계정/로그인`을 추가해 스케줄 수집에서도 공식 12개 카테고리가 모두 반영되도록 했습니다.
+  - 자동 수집 후 `github-feed.json`의 `newIssues`가 중복 스킵된 항목까지 포함하던 불일치를 실제 신규 저장된 ID만 기록하도록 수정하고 버전을 `v3.125.6`으로 동기화했습니다.
 
 ---
 

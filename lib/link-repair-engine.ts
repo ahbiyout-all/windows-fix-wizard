@@ -26,6 +26,18 @@ import type {
   LinkRepairProposal
 } from '../src/types';
 
+function getLinkRepairAppVersion(): string {
+  try {
+    const pkgPath = path.join(process.cwd(), 'package.json');
+    if (fs.existsSync(pkgPath)) {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+      if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
+    }
+  } catch {}
+  return '3.125.7';
+}
+const LINK_REPAIR_APP_VERSION = getLinkRepairAppVersion();
+
 export const OFFICIAL_MICROSOFT_DOMAINS = [
   'learn.microsoft.com',
   'support.microsoft.com',
@@ -1224,7 +1236,7 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
       const apiUrl = `https://learn.microsoft.com/api/search?search=${encodeURIComponent(q)}&locale=${locale}${scopeParam}&$top=10`;
       const resp = await fetch(apiUrl, {
         headers: {
-          'User-Agent': 'WindowsFixWizard-LinkRepair/3.124.2',
+          'User-Agent': `WindowsFixWizard-LinkRepair/${LINK_REPAIR_APP_VERSION}`,
           Accept: 'application/json'
         },
         signal: (AbortSignal as any).timeout(7000)

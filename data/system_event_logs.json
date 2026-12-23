@@ -2,34 +2,34 @@
   {
     "id": "evt-50",
     "eventId": 7036,
-    "level": "Error",
+    "level": "Info",
     "provider": "Service Control Manager",
     "channel": "System",
     "source": "System Core",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1024,
     "threadId": 2048,
     "timestamp": "2026-11-17T08:39:09.235Z",
     "message": "The Windows Update service entered the running state successfully. (Log Entry #50)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-17T08:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T08:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-49",
     "eventId": 20,
-    "level": "Error",
+    "level": "Info",
     "provider": "Microsoft-Windows-WindowsUpdateClient",
     "channel": "System",
     "source": "Windows Update",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1036,
     "threadId": 2064,
     "timestamp": "2026-11-17T08:09:09.235Z",
     "message": "Installation Successful: Windows Update KB5034441 has been applied. (Log Entry #49)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-17T08:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T08:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-48",
@@ -50,18 +50,18 @@
   {
     "id": "evt-47",
     "eventId": 15,
-    "level": "Warning",
+    "level": "Info",
     "provider": "Microsoft-Windows-Kernel-General",
     "channel": "System",
     "source": "Kernel Power",
-    "taskCategory": "Performance Audit",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1060,
     "threadId": 2096,
     "timestamp": "2026-11-17T07:09:09.235Z",
     "message": "The operating system started at system time with boot status 0x0. (Log Entry #47)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-17T07:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T07:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-46",
@@ -82,18 +82,18 @@
   {
     "id": "evt-45",
     "eventId": 4201,
-    "level": "Error",
+    "level": "Warning",
     "provider": "Microsoft-Windows-TCPIP",
     "channel": "System",
     "source": "Network Stack",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1084,
     "threadId": 2128,
     "timestamp": "2026-11-17T06:09:09.235Z",
     "message": "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout. (Log Entry #45)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-17T06:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-17T06:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-44",
@@ -130,66 +130,66 @@
   {
     "id": "evt-42",
     "eventId": 157,
-    "level": "Info",
+    "level": "Warning",
     "provider": "Microsoft-Windows-Disk",
     "channel": "System",
     "source": "Storage Subsystem",
-    "taskCategory": "Service Status",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1120,
     "threadId": 2176,
     "timestamp": "2026-11-17T04:39:09.235Z",
     "message": "The IO operation at logical block address 0x1f003a for Disk 0 was retried. (Log Entry #42)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T04:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-17T04:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-41",
     "eventId": 1005,
-    "level": "Info",
+    "level": "Error",
     "provider": "Microsoft-Windows-WER-SystemErrorReporting",
     "channel": "Application",
     "source": "Windows Error Reporting",
-    "taskCategory": "Service Status",
+    "taskCategory": "System Repair Required",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1132,
     "threadId": 2192,
     "timestamp": "2026-11-17T04:09:09.235Z",
     "message": "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420). (Log Entry #41)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T04:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-17T04:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-40",
     "eventId": 7036,
-    "level": "Error",
+    "level": "Info",
     "provider": "Service Control Manager",
     "channel": "System",
     "source": "System Core",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1144,
     "threadId": 2208,
     "timestamp": "2026-11-17T03:39:09.235Z",
     "message": "The Windows Update service entered the running state successfully. (Log Entry #40)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-17T03:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T03:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-39",
     "eventId": 20,
-    "level": "Error",
+    "level": "Info",
     "provider": "Microsoft-Windows-WindowsUpdateClient",
     "channel": "System",
     "source": "Windows Update",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1156,
     "threadId": 2224,
     "timestamp": "2026-11-17T03:09:09.235Z",
     "message": "Installation Successful: Windows Update KB5034441 has been applied. (Log Entry #39)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-17T03:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T03:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-38",
@@ -210,18 +210,18 @@
   {
     "id": "evt-37",
     "eventId": 15,
-    "level": "Warning",
+    "level": "Info",
     "provider": "Microsoft-Windows-Kernel-General",
     "channel": "System",
     "source": "Kernel Power",
-    "taskCategory": "Performance Audit",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1180,
     "threadId": 2256,
     "timestamp": "2026-11-17T02:09:09.235Z",
     "message": "The operating system started at system time with boot status 0x0. (Log Entry #37)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-17T02:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-17T02:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-36",
@@ -242,18 +242,18 @@
   {
     "id": "evt-35",
     "eventId": 4201,
-    "level": "Error",
+    "level": "Warning",
     "provider": "Microsoft-Windows-TCPIP",
     "channel": "System",
     "source": "Network Stack",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1204,
     "threadId": 2288,
     "timestamp": "2026-11-17T01:09:09.235Z",
     "message": "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout. (Log Entry #35)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-17T01:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-17T01:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-34",
@@ -290,66 +290,66 @@
   {
     "id": "evt-32",
     "eventId": 157,
-    "level": "Info",
+    "level": "Warning",
     "provider": "Microsoft-Windows-Disk",
     "channel": "System",
     "source": "Storage Subsystem",
-    "taskCategory": "Service Status",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1240,
     "threadId": 2336,
     "timestamp": "2026-11-16T23:39:09.235Z",
     "message": "The IO operation at logical block address 0x1f003a for Disk 0 was retried. (Log Entry #32)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T23:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T23:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-31",
     "eventId": 1005,
-    "level": "Info",
+    "level": "Error",
     "provider": "Microsoft-Windows-WER-SystemErrorReporting",
     "channel": "Application",
     "source": "Windows Error Reporting",
-    "taskCategory": "Service Status",
+    "taskCategory": "System Repair Required",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1252,
     "threadId": 2352,
     "timestamp": "2026-11-16T23:09:09.235Z",
     "message": "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420). (Log Entry #31)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T23:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T23:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-30",
     "eventId": 7036,
-    "level": "Error",
+    "level": "Info",
     "provider": "Service Control Manager",
     "channel": "System",
     "source": "System Core",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1264,
     "threadId": 2368,
     "timestamp": "2026-11-16T22:39:09.235Z",
     "message": "The Windows Update service entered the running state successfully. (Log Entry #30)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T22:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T22:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-29",
     "eventId": 20,
-    "level": "Error",
+    "level": "Info",
     "provider": "Microsoft-Windows-WindowsUpdateClient",
     "channel": "System",
     "source": "Windows Update",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1276,
     "threadId": 2384,
     "timestamp": "2026-11-16T22:09:09.235Z",
     "message": "Installation Successful: Windows Update KB5034441 has been applied. (Log Entry #29)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T22:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T22:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-28",
@@ -370,18 +370,18 @@
   {
     "id": "evt-27",
     "eventId": 15,
-    "level": "Warning",
+    "level": "Info",
     "provider": "Microsoft-Windows-Kernel-General",
     "channel": "System",
     "source": "Kernel Power",
-    "taskCategory": "Performance Audit",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1300,
     "threadId": 2416,
     "timestamp": "2026-11-16T21:09:09.235Z",
     "message": "The operating system started at system time with boot status 0x0. (Log Entry #27)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T21:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T21:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-26",
@@ -402,18 +402,18 @@
   {
     "id": "evt-25",
     "eventId": 4201,
-    "level": "Error",
+    "level": "Warning",
     "provider": "Microsoft-Windows-TCPIP",
     "channel": "System",
     "source": "Network Stack",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1324,
     "threadId": 2448,
     "timestamp": "2026-11-16T20:09:09.235Z",
     "message": "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout. (Log Entry #25)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T20:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T20:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-24",
@@ -450,66 +450,66 @@
   {
     "id": "evt-22",
     "eventId": 157,
-    "level": "Info",
+    "level": "Warning",
     "provider": "Microsoft-Windows-Disk",
     "channel": "System",
     "source": "Storage Subsystem",
-    "taskCategory": "Service Status",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1360,
     "threadId": 2496,
     "timestamp": "2026-11-16T18:39:09.235Z",
     "message": "The IO operation at logical block address 0x1f003a for Disk 0 was retried. (Log Entry #22)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T18:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T18:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-21",
     "eventId": 1005,
-    "level": "Info",
+    "level": "Error",
     "provider": "Microsoft-Windows-WER-SystemErrorReporting",
     "channel": "Application",
     "source": "Windows Error Reporting",
-    "taskCategory": "Service Status",
+    "taskCategory": "System Repair Required",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1372,
     "threadId": 2512,
     "timestamp": "2026-11-16T18:09:09.235Z",
     "message": "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420). (Log Entry #21)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T18:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T18:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-20",
     "eventId": 7036,
-    "level": "Error",
+    "level": "Info",
     "provider": "Service Control Manager",
     "channel": "System",
     "source": "System Core",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1384,
     "threadId": 2528,
     "timestamp": "2026-11-16T17:39:09.235Z",
     "message": "The Windows Update service entered the running state successfully. (Log Entry #20)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T17:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T17:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-19",
     "eventId": 20,
-    "level": "Error",
+    "level": "Info",
     "provider": "Microsoft-Windows-WindowsUpdateClient",
     "channel": "System",
     "source": "Windows Update",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1396,
     "threadId": 2544,
     "timestamp": "2026-11-16T17:09:09.235Z",
     "message": "Installation Successful: Windows Update KB5034441 has been applied. (Log Entry #19)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T17:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T17:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-18",
@@ -530,18 +530,18 @@
   {
     "id": "evt-17",
     "eventId": 15,
-    "level": "Warning",
+    "level": "Info",
     "provider": "Microsoft-Windows-Kernel-General",
     "channel": "System",
     "source": "Kernel Power",
-    "taskCategory": "Performance Audit",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1420,
     "threadId": 2576,
     "timestamp": "2026-11-16T16:09:09.235Z",
     "message": "The operating system started at system time with boot status 0x0. (Log Entry #17)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T16:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T16:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-16",
@@ -562,18 +562,18 @@
   {
     "id": "evt-15",
     "eventId": 4201,
-    "level": "Error",
+    "level": "Warning",
     "provider": "Microsoft-Windows-TCPIP",
     "channel": "System",
     "source": "Network Stack",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1444,
     "threadId": 2608,
     "timestamp": "2026-11-16T15:09:09.235Z",
     "message": "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout. (Log Entry #15)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T15:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T15:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-14",
@@ -610,66 +610,66 @@
   {
     "id": "evt-12",
     "eventId": 157,
-    "level": "Info",
+    "level": "Warning",
     "provider": "Microsoft-Windows-Disk",
     "channel": "System",
     "source": "Storage Subsystem",
-    "taskCategory": "Service Status",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1480,
     "threadId": 2656,
     "timestamp": "2026-11-16T13:39:09.235Z",
     "message": "The IO operation at logical block address 0x1f003a for Disk 0 was retried. (Log Entry #12)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T13:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T13:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-11",
     "eventId": 1005,
-    "level": "Info",
+    "level": "Error",
     "provider": "Microsoft-Windows-WER-SystemErrorReporting",
     "channel": "Application",
     "source": "Windows Error Reporting",
-    "taskCategory": "Service Status",
+    "taskCategory": "System Repair Required",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1492,
     "threadId": 2672,
     "timestamp": "2026-11-16T13:09:09.235Z",
     "message": "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420). (Log Entry #11)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T13:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T13:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-10",
     "eventId": 7036,
-    "level": "Error",
+    "level": "Info",
     "provider": "Service Control Manager",
     "channel": "System",
     "source": "System Core",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1504,
     "threadId": 2688,
     "timestamp": "2026-11-16T12:39:09.235Z",
     "message": "The Windows Update service entered the running state successfully. (Log Entry #10)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T12:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Service Control Manager' />\n    <EventID>7036</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T12:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The Windows Update service entered the running state successfully.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-9",
     "eventId": 20,
-    "level": "Error",
+    "level": "Info",
     "provider": "Microsoft-Windows-WindowsUpdateClient",
     "channel": "System",
     "source": "Windows Update",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1516,
     "threadId": 2704,
     "timestamp": "2026-11-16T12:09:09.235Z",
     "message": "Installation Successful: Windows Update KB5034441 has been applied. (Log Entry #9)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T12:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WindowsUpdateClient' />\n    <EventID>19</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T12:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Installation Successful: Windows Update KB5034441 has been applied.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-8",
@@ -690,18 +690,18 @@
   {
     "id": "evt-7",
     "eventId": 15,
-    "level": "Warning",
+    "level": "Info",
     "provider": "Microsoft-Windows-Kernel-General",
     "channel": "System",
     "source": "Kernel Power",
-    "taskCategory": "Performance Audit",
+    "taskCategory": "Service Status",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1540,
     "threadId": 2736,
     "timestamp": "2026-11-16T11:09:09.235Z",
     "message": "The operating system started at system time with boot status 0x0. (Log Entry #7)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T11:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Kernel-General' />\n    <EventID>12</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T11:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The operating system started at system time with boot status 0x0.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-6",
@@ -722,18 +722,18 @@
   {
     "id": "evt-5",
     "eventId": 4201,
-    "level": "Error",
+    "level": "Warning",
     "provider": "Microsoft-Windows-TCPIP",
     "channel": "System",
     "source": "Network Stack",
-    "taskCategory": "System Repair Required",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1564,
     "threadId": 2768,
     "timestamp": "2026-11-16T10:09:09.235Z",
     "message": "The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout. (Log Entry #5)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T10:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-TCPIP' />\n    <EventID>4201</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T10:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The network interface Intel(R) Wi-Fi 6 AX201 160MHz has begun resetting due to packet timeout.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-4",
@@ -770,33 +770,33 @@
   {
     "id": "evt-2",
     "eventId": 157,
-    "level": "Info",
+    "level": "Warning",
     "provider": "Microsoft-Windows-Disk",
     "channel": "System",
     "source": "Storage Subsystem",
-    "taskCategory": "Service Status",
+    "taskCategory": "Performance Audit",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1600,
     "threadId": 2816,
     "timestamp": "2026-11-16T08:39:09.235Z",
     "message": "The IO operation at logical block address 0x1f003a for Disk 0 was retried. (Log Entry #2)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T08:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-Disk' />\n    <EventID>154</EventID>\n    <Level>3</Level>\n    <TimeCreated SystemTime='2026-11-16T08:39:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>The IO operation at logical block address 0x1f003a for Disk 0 was retried.</Data>\n  </EventData>\n</Event>"
   },
   {
     "id": "evt-1",
     "eventId": 1005,
-    "level": "Info",
+    "level": "Error",
     "provider": "Microsoft-Windows-WER-SystemErrorReporting",
     "channel": "Application",
     "source": "Windows Error Reporting",
-    "taskCategory": "Service Status",
+    "taskCategory": "System Repair Required",
     "computer": "WIN11-PRO-FIXWIZARD",
     "user": "NT AUTHORITY\\SYSTEM",
     "processId": 1612,
     "threadId": 2832,
     "timestamp": "2026-11-16T08:09:09.235Z",
     "message": "Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420). (Log Entry #1)",
-    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-11-16T08:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='Microsoft-Windows-WER-SystemErrorReporting' />\n    <EventID>1001</EventID>\n    <Level>2</Level>\n    <TimeCreated SystemTime='2026-11-16T08:09:09.235Z' />\n    <Computer>WIN11-PRO-FIXWIZARD</Computer>\n  </System>\n  <EventData>\n    <Data Name='Message'>Windows Error Reporting successfully logged crash dump for process svchost.exe (pid: 1420).</Data>\n  </EventData>\n</Event>"
   }
 ]
