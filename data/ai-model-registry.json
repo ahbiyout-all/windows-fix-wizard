@@ -1,13 +1,13 @@
 {
   "version": "3.124.2",
-  "updatedAt": "2026-12-22T19:26:30.297Z",
-  "lastDiscoveryAt": "2026-12-22T19:26:06.600Z",
+  "updatedAt": "2026-12-23T01:29:57.458Z",
+  "lastDiscoveryAt": "2026-12-23T01:29:55.034Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
   "autoRotateEnabled": true,
   "rotationIntervalHours": 6,
-  "lastRotationAt": "2026-12-22T19:26:30.296Z",
-  "nextRotationAt": "2026-12-23T01:26:30.296Z",
+  "lastRotationAt": "2026-12-23T01:29:57.457Z",
+  "nextRotationAt": "2026-12-23T07:29:57.457Z",
   "activePrimaryProvider": "ovh",
   "activePrimaryModel": "gemma-4-26b-a4b",
   "providerOrder": [
@@ -201,9 +201,9 @@
     "Qwen3.6-27B",
     "Meta-Llama-3_3-70B-Instruct",
     "DeepSeek-V4.1-Flash-1017",
+    "solaria-3",
     "clef-flash",
-    "laguna-xs-2.1",
-    "nemotron3-nano-30b"
+    "Olala-v1.0-mini-7A1B"
   ],
   "duckaiModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
@@ -213,15 +213,15 @@
   ],
   "deepinfraModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "deepseek-ai/DeepSeek-V4-Pro",
     "deepseek-ai/DeepSeek-V3.2",
+    "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "deepseek-ai/DeepSeek-R1-0528",
+    "deepseek-ai/DeepSeek-V4-Flash",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-    "deepseek-ai/DeepSeek-V4-Flash-0731",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "deepseek-ai/DeepSeek-V4.1-Flash",
-    "deepseek-ai/DeepSeek-V3.1",
-    "deepseek-ai/DeepSeek-V4-Pro-0813"
+    "deepseek-ai/DeepSeek-V4-Flash-0731"
   ],
   "opencodeModels": [
     "deepseek-v4.1-flash-free",
@@ -293,15 +293,15 @@
     ],
     "deepinfra": [
       "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "deepseek-ai/DeepSeek-V4-Pro",
       "deepseek-ai/DeepSeek-V3.2",
+      "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "deepseek-ai/DeepSeek-R1-0528",
+      "deepseek-ai/DeepSeek-V4-Flash",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-      "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "deepseek-ai/DeepSeek-V4.1-Flash",
-      "deepseek-ai/DeepSeek-V3.1",
-      "deepseek-ai/DeepSeek-V4-Pro-0813"
+      "deepseek-ai/DeepSeek-V4-Flash-0731"
     ],
     "opencode": [
       "deepseek-v4.1-flash-free",
@@ -321,9 +321,9 @@
       "Qwen3.6-27B",
       "Meta-Llama-3_3-70B-Instruct",
       "DeepSeek-V4.1-Flash-1017",
+      "solaria-3",
       "clef-flash",
-      "laguna-xs-2.1",
-      "nemotron3-nano-30b"
+      "Olala-v1.0-mini-7A1B"
     ],
     "pollinations": [
       "gpt-oss"
@@ -574,13 +574,13 @@
       "modelId": "upstage/solar-mini-4-5-free",
       "isKeyless": true,
       "koreanJsonScore": 100,
-      "latencyMs": 1037,
+      "latencyMs": 1242,
       "jsonPassRate": 100,
-      "attempts": 13,
-      "successes": 13,
+      "attempts": 14,
+      "successes": 14,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-12-22T19:26:08.990Z"
+      "lastBenchmarkedAt": "2026-12-23T01:29:57.456Z"
     },
     "pollinations:openai": {
       "key": "pollinations:openai",
@@ -603,13 +603,13 @@
       "modelId": "gpt-oss",
       "isKeyless": true,
       "koreanJsonScore": 0,
-      "latencyMs": 436,
+      "latencyMs": 298,
       "jsonPassRate": 0,
-      "attempts": 3,
+      "attempts": 4,
       "successes": 0,
-      "consecutiveFailures": 5,
+      "consecutiveFailures": 6,
       "status": "quarantined",
-      "lastBenchmarkedAt": "2026-12-22T19:26:08.387Z",
+      "lastBenchmarkedAt": "2026-12-23T01:29:56.511Z",
       "lastError": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BA"
     },
     "custom:ckep-auto-mx7fn32n-ldgc:nvidia/nemotron-3-ultra-550b-a55b:free": {
@@ -642,6 +642,19 @@
     }
   },
   "rotationHistory": [
+    {
+      "id": "rot-mxzggq1d",
+      "rotatedAt": "2026-12-23T01:29:57.457Z",
+      "trigger": "github-actions",
+      "provider": "ovh",
+      "fromModel": "gemma-4-26b-a4b",
+      "toModel": "gemma-4-26b-a4b",
+      "score": 70,
+      "latencyMs": 3750,
+      "discoveredActivated": 0,
+      "quarantinedCount": 1,
+      "reason": "6h benchmark verification completed (2 probed, top keyless: custom:ckep-auto-mxoh5q0m-d4hl:upstage/solar-mini-4-5-free)"
+    },
     {
       "id": "rot-mxz3hbiw",
       "rotatedAt": "2026-12-22T19:26:30.296Z",
@@ -953,19 +966,6 @@
       "discoveredActivated": 1,
       "quarantinedCount": 0,
       "reason": "6h benchmark verification completed (3 probed, top keyless: pollinations:openai-fast)"
-    },
-    {
-      "id": "rot-mxa4mpal",
-      "rotatedAt": "2026-12-05T08:04:26.637Z",
-      "trigger": "schedule-6h",
-      "provider": "gemini",
-      "fromModel": "gemini-4-hydrogen",
-      "toModel": "gemini-4-hydrogen",
-      "score": 99,
-      "latencyMs": 345,
-      "discoveredActivated": 1,
-      "quarantinedCount": 1,
-      "reason": "6h benchmark verification completed (6 probed, top keyless: pollinations:openai-fast)"
     }
   ],
   "customKeylessEndpoints": [
@@ -989,20 +989,20 @@
       "origin": "auto-catalog",
       "discoverySource": "catalog:kilo-gateway",
       "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-22T19:26:08.990Z",
-      "lastLatencyMs": 1037,
+      "lastVerifiedAt": "2026-12-23T01:29:57.456Z",
+      "lastLatencyMs": 1242,
       "lastScore": 100,
       "lastAutoPromotedAt": "2026-12-22T09:47:37.878Z",
       "modelsUrl": "https://api.kilo.ai/api/gateway/models"
     }
   ],
   "keylessDiscoverySummary": {
-    "lastRunAt": "2026-12-22T19:26:06.600Z",
+    "lastRunAt": "2026-12-23T01:29:55.034Z",
     "catalogCandidatesFound": 3,
     "webSearchCandidatesFound": 0,
     "securityRejectedCount": 0,
     "autoActivatedCount": 0,
-    "quarantinedCount": 4,
+    "quarantinedCount": 1,
     "topKeylessKey": "custom:ckep-auto-mxoh5q0m-d4hl:upstage/solar-mini-4-5-free",
     "sourcesChecked": [
       "catalog:kilo-gateway",
@@ -1015,53 +1015,26 @@
     ]
   },
   "circuitBreakers": {
-    "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free": {
-      "modelId": "custom:ckep-auto-mxoh5q0m-d4hl:kilo-auto/free",
-      "provider": "custom:ckep-auto-mxoh5q0m-d4hl",
-      "statusCode": 502,
-      "reason": "kilo-auto/free: 빈 본문 또는 HTML 응답 격리",
-      "trippedAt": "2026-12-22T19:25:30.007Z",
-      "expiresAt": "2026-12-22T21:25:30.007Z",
-      "failureCount": 1
-    },
-    "custom:ckep-auto-mxoh5q0m-d4hl:recursive/flint-v1.1:free": {
-      "modelId": "custom:ckep-auto-mxoh5q0m-d4hl:recursive/flint-v1.1:free",
-      "provider": "custom:ckep-auto-mxoh5q0m-d4hl",
-      "statusCode": 504,
-      "reason": "Kilo Free Gateway 타임아웃 격리",
-      "trippedAt": "2026-12-22T19:25:48.047Z",
-      "expiresAt": "2026-12-22T19:55:48.047Z",
-      "failureCount": 1
-    },
     "pollinations:gpt-oss": {
       "modelId": "pollinations:gpt-oss",
       "provider": "pollinations",
       "statusCode": 400,
       "reason": "Auto-quarantined (HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BA)",
-      "trippedAt": "2026-12-22T19:26:08.387Z",
-      "expiresAt": "2026-12-23T01:26:08.387Z",
-      "failureCount": 1
-    },
-    "ovh:Qwen3.5-397B-A17B": {
-      "modelId": "ovh:Qwen3.5-397B-A17B",
-      "provider": "ovh",
-      "statusCode": 200,
-      "reason": "Auto-quarantined (3 consecutive failures)",
-      "trippedAt": "2026-12-22T19:26:29.577Z",
-      "expiresAt": "2026-12-23T01:26:29.577Z",
+      "trippedAt": "2026-12-23T01:29:56.511Z",
+      "expiresAt": "2026-12-23T07:29:56.511Z",
       "failureCount": 1
     }
   },
   "telemetry": {
-    "totalRequests": 167,
+    "totalRequests": 175,
     "geminiRequests": 3,
-    "freeProviderRequests": 164,
-    "keylessRequests": 164,
+    "freeProviderRequests": 172,
+    "keylessRequests": 172,
     "failoverSaves": 25,
-    "circuitTrips404": 82,
+    "circuitTrips404": 83,
     "lastProviderUsed": "custom",
     "lastModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-    "lastUpdatedAt": "2026-12-22T19:26:06.467Z",
+    "lastUpdatedAt": "2026-12-23T01:29:54.919Z",
     "perProviderUsage": {
       "gemini": 3,
       "groq": 0,
@@ -1077,7 +1050,7 @@
       "ovh": 1,
       "pollinations": 14,
       "duckai": 0,
-      "custom": 149
+      "custom": 157
     }
   }
 }

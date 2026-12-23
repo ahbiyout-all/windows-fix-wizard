@@ -1,21 +1,21 @@
 {
-  "lastCollectedAt": "2026-12-22T19:23:32.925Z",
+  "lastCollectedAt": "2026-12-23T01:26:46.056Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "하드웨어/드라이버",
   "newlyAddedCount": 2,
-  "totalIssuesCount": 1679,
+  "totalIssuesCount": 1681,
   "newIssues": [
     {
-      "id": "gh-handle-leak-explorer-freeze-mxz3ezfi-1",
-      "code": "HANDLE_LEAK_EXPLORER_FREEZE",
-      "title": "파일 탐색기 핸들 누수로 인한 응답 없음 및 프리징 진단·해결",
-      "category": "성능/프리징"
+      "id": "gh-0x8889002f-mxzgelrw-1",
+      "code": "0x8889002F",
+      "title": "Windows 11/10 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889002F) — 오디오 엔진과 엔드포인트 생성/초기화 불일치 진단 및 복구",
+      "category": "오디오/사운드"
     },
     {
-      "id": "gh-standby-memory-pressure-freeze-mxz3ezju-2",
-      "code": "STANDBY_MEMORY_PRESSURE_FREEZE",
-      "title": "대기 메모리(Standby Memory) 압박과 캐시 축소로 인한 Windows 10/11 프리징 및 성능 저하 진단",
-      "category": "성능/프리징"
+      "id": "gh-0xc00d36d4-mxzgeoze-2",
+      "code": "0xC00D36D4",
+      "title": "Windows 11/10 미디어 재생 실패: 오디오 장치 접근/포맷 협상 오류 (0xC00D36D4) — 미디어 플레이어 및 오디오 출력 경로 진단 및 복구",
+      "category": "오디오/사운드"
     }
   ]
 }
