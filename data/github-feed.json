@@ -2,14 +2,32 @@
   "lastCollectedAt": "2026-12-24T01:30:49.839Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "성능/프리징",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 1686,
+  "newlyAddedCount": 4,
+  "totalIssuesCount": 1685,
   "newIssues": [
     {
       "id": "gh-dpc-latency-spike-my0vzc1c-1",
       "code": "DPC_LATENCY_SPIKE",
       "title": "DPC 지연 시간 급증으로 인한 전체 시스템 프리징 및 입력 지연 진단·해결",
       "category": "성능/프리징"
+    },
+    {
+      "id": "ai-1778397144210-2",
+      "code": "0x12F (Microcode Update)",
+      "title": "인텔 13/14세대 CPU Vmin Shift 불안정성 및 블루스크린 해결 (2025)",
+      "category": "하드웨어/드라이버"
+    },
+    {
+      "id": "ai-cron-1779438022452-0",
+      "code": "DHCP_FAIL_169_254",
+      "title": "Windows 11 24H2 및 2024년 후반기 업데이트 이후 DHCP IP 할당 실패 오류 (169.254.x.x 자동 구성 주소 발생)",
+      "category": "네트워크"
+    },
+    {
+      "id": "ai-cron-1786161635101-2",
+      "code": "STATUS_SYSTEM_PROCESS_TERMINATED (0xc000021a)",
+      "title": "Windows 11 KB5043145 업데이트 후 부팅 루프 및 블루/그린스크린(BSOD/GSOD) 현상",
+      "category": "시스템/블루스크린"
     }
   ]
 }
