@@ -16170,8 +16170,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:31.563+09:00",
     "updatedAt": "2026-08-10T16:55:11.627+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17224,14 +17227,12 @@
     "script": "Write-Host \"Analyzing and defragmenting files to resolve NTFS layout limitations...\" -ForegroundColor Yellow\ndefrag C: /O /X /V\nfsutil fsinfo ntfsinfo C:",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart"
     ],
-    "updatedAt": "2026-12-24T19:31:55.215+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T19:31:55.215+09:00"
+    "updatedAt": "2026-12-24T21:30:01.947+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1783167803438-2",
@@ -17279,11 +17280,12 @@
     "script": "# PowerShell script to reset the corrupted NGC folder and verify KB status\r\n$ngcPath = \"C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc\"\r\nif (Test-Path $ngcPath) {\r\n    Write-Output \"Taking ownership of the NGC folder to clear corrupted PIN containers...\"\r\n    takeown /f $ngcPath /r /d y\r\n    icacls $ngcPath /grant administrators:F /t\r\n    Remove-Item -Path \"$ngcPath\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\n    Write-Output \"NGC folder contents cleared successfully. Please restart and re-register Windows Hello PIN.\"\r\n} else {\r\n    Write-Warning \"NGC folder was not found at the expected location.\"\r\n}",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/answers/questions/1659146/windows-hello-for-business-pin-creation-fails-wit",
-      "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
     ],
-    "updatedAt": "2026-10-05T01:10:08.278Z",
+    "updatedAt": "2026-12-24T21:30:01.947+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1786526215749-31",
@@ -17321,8 +17323,11 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.749+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17346,7 +17351,7 @@
       "Run System File Checker to repair registry-related references"
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62726c-6489-52da-a372-3f5e14455f55"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x74--bad-system-config-info"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17355,9 +17360,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-07-31T09:16:06.992Z",
-    "updatedAt": "2026-08-10T16:55:14.832+09:00",
+    "updatedAt": "2026-12-24T21:30:01.947+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1776684728147-0",
@@ -17385,11 +17391,12 @@
     "title": "Windows 11 하드웨어 가속 GPU 스케줄링 충돌",
     "script": "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v HwSchMode /t REG_DWORD /d 1 /f",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
     ],
-    "updatedAt": "2026-08-14T07:06:59.662Z",
+    "updatedAt": "2026-12-24T21:30:01.947+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1776686221756-1",
@@ -17458,8 +17465,11 @@
       "https://learn.microsoft.com/en-us/answers/questions/1162627/kms-activation-error-0xc004f074"
     ],
     "updatedAt": "2026-09-14T05:14:23.764Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1776763699904-0",
@@ -17498,8 +17508,12 @@
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
     ],
     "updatedAt": "2026-08-14T17:54:23.057+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x8009002d-when-signing-in/ec79b291-ee07-4bfd-a3df-b4618e007817",
+      "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17534,8 +17548,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T15:00:40.597+09:00",
     "updatedAt": "2026-08-10T16:55:15.438+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1784856849753-0",
@@ -17613,8 +17630,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:14:06.048+09:00",
     "updatedAt": "2026-08-10T16:55:15.682+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update",
+      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17684,8 +17705,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.289+09:00",
     "updatedAt": "2026-08-10T16:55:15.933+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
+      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1776684674068-1",
@@ -17719,8 +17744,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:31:14.068Z",
     "updatedAt": "2026-08-10T16:55:16.053+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1783162530055-1",
@@ -17790,8 +17818,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T08:17:09.600Z",
     "updatedAt": "2026-08-10T16:55:16.308+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-install/troubleshoot-app-install-windows-store",
+      "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1783165855829-0",
@@ -17828,8 +17860,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:50:55.829Z",
     "updatedAt": "2026-08-10T16:55:16.452+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d05-when-downloading-apps-from-the/7521501e-c247-4950-8919-ff37eb084920",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17867,8 +17903,12 @@
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "updatedAt": "2026-09-02T03:38:29.484Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-blue-sn580-wd-black-sn770-unusable-on-win11-24h2/295555",
+      "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17904,8 +17944,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:39.981+09:00",
     "updatedAt": "2026-08-10T16:55:16.694+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17942,8 +17985,11 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "updatedAt": "2026-08-10T16:55:16.834+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -17979,8 +18025,12 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.308Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-memory-integrity-incompatible/0e37a91a-8bb7-4db5-9e32-2d1f9706dbcd",
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18017,8 +18067,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T15:09:50.963+09:00",
     "updatedAt": "2026-08-10T16:55:16.947+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/non-paged-pool-memory-leak/710f4435-08e8-4235-866a-1e9b25ec0d74",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18055,8 +18109,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:24:40.331Z",
     "updatedAt": "2026-08-10T16:55:17.073+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-wdcsam64sys/3b140b9b-dfcb-485d-8f2c-567c29379685",
+      "https://support-en.wd.com/app/answers/detail/a_id/50416"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18087,8 +18145,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T09:20:59.630Z",
     "updatedAt": "2026-08-10T16:55:17.193+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18172,8 +18233,11 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
     ],
     "updatedAt": "2026-09-16T01:23:01.032Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18209,8 +18273,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-30T16:00:38.467+09:00",
     "updatedAt": "2026-08-10T16:55:17.577+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://forum.avast.com/index.php?topic=327618.0"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1782465545544-0",
@@ -18246,8 +18313,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:19:05.544Z",
     "updatedAt": "2026-08-10T16:55:17.701+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support-en.wd.com/app/answers/detail/a_id/51469"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18285,8 +18355,12 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-04T19:01:10.378+09:00",
     "updatedAt": "2026-08-10T16:55:17.819+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support-en.wd.com/app/answers/detail/a_id/51466",
+      "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18322,8 +18396,11 @@
       "https://learn.microsoft.com/en-us/answers/questions/2101340/windows-11-24h2-bsod-kernel-security-check-failure"
     ],
     "updatedAt": "2026-08-10T16:55:17.936+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18358,7 +18435,8 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-08-14T17:54:14.836+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1777801961107-39",
@@ -18393,8 +18471,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:41.107Z",
     "updatedAt": "2026-08-10T16:55:18.065+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-connection-errors-in-microsoft-store-163273c7-466d-1510-4100-349f2b8a7c29",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18428,8 +18510,11 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
     ],
     "updatedAt": "2026-07-04T10:37:14.719Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18465,8 +18550,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-29T12:03:18.725+09:00",
     "updatedAt": "2026-08-10T16:55:18.294+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
   },
   {
     "id": "ai-1776685929523-0",
