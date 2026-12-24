@@ -43,6 +43,16 @@ import {
   writeLinkAutoRepairConfig,
   writeLinkRepairProposals
 } from '../lib/link-repair-engine';
+import {
+  CANONICAL_ISSUE_CATEGORY_IDS,
+  DEFICIT_SUB_TOPICS,
+  buildFallbackSearchKeywords,
+  buildStandardIssueGenerationPrompt,
+  hasDestructivePowerShellCommand,
+  isSameCauseIssue,
+  normalizeStandardCategory,
+  selectAvoidCodesForPrompt
+} from '../lib/issue-generation-standards';
 import { parseAiJson } from '../src/utils/safeFetch';
 
 interface KnownIssue {
@@ -73,20 +83,7 @@ interface KnownIssue {
   verificationStatus?: 'pending' | 'verified' | 'needs_update' | 'obsolete';
 }
 
-const CATEGORIES = [
-  '업데이트',
-  '네트워크',
-  '시스템/블루스크린',
-  '스토어/앱',
-  '정품인증',
-  '보안/백신',
-  '오디오/사운드',
-  '디스플레이/그래픽',
-  '하드웨어/드라이버',
-  '성능/프리징',
-  '파일 시스템/저장소',
-  '계정/로그인'
-];
+const CATEGORIES: string[] = [...CANONICAL_ISSUE_CATEGORY_IDS];
 
 async function runCollector() {
   console.log('====================================================');
@@ -167,16 +164,21 @@ async function runCollector() {
     }
   }
 
-  // Build complete avoidance list (all unique canonical error codes + per-category counts)
-  const avoidCodes = new Set<string>();
+  // Build cause-aware code lookup map + per-category counts
+  const existingByCanonicalCode = new Map<string, KnownIssue[]>();
   for (const item of existingIssues) {
+    const keys = new Set<string>();
     const rawCode = String(item.code || '').trim().toLowerCase();
-    if (rawCode) avoidCodes.add(rawCode);
+    if (rawCode && rawCode.length >= 4) keys.add(rawCode);
     for (const canonicalKey of extractCanonicalErrorCodes(item.code)) {
-      avoidCodes.add(canonicalKey);
+      if (canonicalKey && canonicalKey.length >= 4) keys.add(canonicalKey);
+    }
+    for (const k of keys) {
+      const list = existingByCanonicalCode.get(k) || [];
+      list.push(item);
+      existingByCanonicalCode.set(k, list);
     }
   }
-  const allUniqueCodesDisplay = Array.from(new Set(existingIssues.map(i => (i.code || '').trim()).filter(Boolean)));
   const categoryCounts = new Map<string, number>();
   for (const cat of CATEGORIES) categoryCounts.set(cat, 0);
   for (const issue of existingIssues) {
@@ -331,85 +333,40 @@ function generateDefaultPowerShellScript(code: string = '', category: string = '
   const nowIso = new Date().toISOString();
 
   const buildCategoryPrompt = (categoryForAttempt: string, attemptNum: number, requestedCount: number) => {
-    const categoryCodes = existingIssues
-      .filter((i) => i.category === categoryForAttempt)
-      .map((i) => (i.code || '').trim())
-      .filter(Boolean);
-    const categoryTitles = existingIssues
+    const poolWithPending = [...existingIssues, ...newIssues];
+    const { codes: avoidCodes, totalUniqueCount } = selectAvoidCodesForPrompt({
+      allIssues: poolWithPending,
+      targetCategory: categoryForAttempt,
+      rejectedCodes: rejectedCodesThisRun,
+      maxTotal: 200
+    });
+    const categoryTitles = poolWithPending
       .filter((i) => i.category === categoryForAttempt)
       .map((i) => i.title)
-      .slice(-25)
-      .join(', ');
-    const recentGlobalTitles = existingIssues
+      .slice(-15)
+      .filter(Boolean);
+    const recentGlobalTitles = poolWithPending
       .slice(-15)
       .map((i) => i.title)
-      .join(', ');
-    const conciseCodesList = Array.from(
-      new Set([
-        ...categoryCodes,
-        ...allUniqueCodesDisplay,
-        ...rejectedCodesThisRun,
-        ...newIssues.map((i) => i.code)
-      ])
-    ).join(', ');
+      .filter(Boolean);
+    const avoidTitles = Array.from(new Set([...categoryTitles, ...recentGlobalTitles]));
     const catExistingCount = categoryCounts.get(categoryForAttempt) || 0;
-    const catDeficitHint =
-      catExistingCount < avgCoverage - 1
-        ? `\nPRIORITY DEFICIT FOCUS: "${categoryForAttempt}" is underrepresented (${catExistingCount} vs avg ${avgCoverage.toFixed(1)}). Prioritize concrete sub-topics such as ${
-            categoryForAttempt === '파일 시스템/저장소'
-              ? 'NTFS/ReFS, VSS shadow copy, BitLocker/TPM, NVMe/Storage Spaces, chkdsk'
-              : categoryForAttempt === '성능/프리징'
-                ? 'DPC latency, handle/memory leaks, CPU throttling, Standby Memory, WMI/Explorer hangs'
-                : categoryForAttempt === '하드웨어/드라이버'
-                  ? 'PnP drivers, Kernel-Power 41, USB4/Thunderbolt, ACPI/PCIe power states'
-                  : categoryForAttempt === '계정/로그인'
-                    ? 'Windows Hello, Entra ID/Azure AD, Kerberos, temporary user profile, credential manager, domain join'
-                    : 'specific non-generic Windows 11/10 error codes'
-          }.`
-        : '';
-    return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
-Category focus: "${categoryForAttempt}".
-Target OS focus: ${JSON.stringify(targetWindowsVersions)}.${catDeficitHint}
-CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Attempt #${attemptNum}):
-- You MUST return a JSON array of EXACTLY ${requestedCount} distinct items (array length === ${requestedCount}). Do NOT return only 1 item when ${requestedCount} are requested!
-- NEVER generate ANY of these already-registered error codes: [${conciseCodesList}].
-- NEVER return a placeholder, refusal, or "prohibited / omitted / 제공 불가" entry for a forbidden code — always skip that code and choose a completely DIFFERENT valid Windows error code.
-- Do NOT generate issues similar to existing titles in this category: [${categoryTitles || 'none'}].
-- Also avoid these recent titles: [${recentGlobalTitles}].
-- Do NOT use generic cliché codes like 0x80070002, 0x80070005, 0x8024402f, 0x800f081f, or 0x80070422 if listed above. Pick genuine, specific error codes (e.g., driver/BSOD bugcheck codes, BitLocker/TPM/WinRE codes, audio/WASAPI/bluetooth codes, Storage/NTFS/VSS codes, Windows Update/Defender/AppX specific codes) NOT in the forbidden list!
+    const subTopicHint = DEFICIT_SUB_TOPICS[categoryForAttempt]
+      ? `${DEFICIT_SUB_TOPICS[categoryForAttempt]} (${catExistingCount} existing vs avg ${avgCoverage.toFixed(1)})`
+      : '';
 
-Requirements for each item:
-1. Specific Windows error code (e.g., 0x80070490, 0x8024001e, DRIVER_POWER_STATE_FAILURE, 0x88890008, 0x80070070) NOT present in the forbidden list above.
-2. Accurate Korean title & symptoms explaining why it occurs in Windows 10/11.
-3. English title and English symptoms.
-4. A MANDATORY, working, non-destructive PowerShell repair or diagnostic script specifically tailored for this error (e.g. sfc /scannow, DISM, Get-AppxPackage, netsh, Get-PnpDevice, etc.). Do NOT leave script empty or null!
-5. 3-5 structured step-by-step recovery instructions in Korean (manualSteps) and English (manualSteps_en).
-6. 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on support.microsoft.com or learn.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
-7. Applicable Windows versions (${JSON.stringify(targetWindowsVersions)}).
-8. 4-6 search keywords in Korean & English.
-
-IMPORTANT JSON FORMATTING RULES:
-- Return ONLY a valid JSON array of EXACTLY ${requestedCount} objects.
-- Double-escape backslashes in Windows file paths (e.g. C:\\\\Windows\\\\System32).
-- Do not use markdown wrappers or trailing comments.
-
-JSON Schema:
-[
-  {
-    "category": "${categoryForAttempt}",
-    "code": "string",
-    "title": "Korean Title",
-    "title_en": "English Title",
-    "symptoms": "Korean Symptoms",
-    "symptoms_en": "English Symptoms",
-    "script": "PowerShell Script for this error",
-    "manualSteps": ["Step 1", "Step 2", "Step 3"],
-    "manualSteps_en": ["Step 1", "Step 2", "Step 3"],
-    "sourceUrls": ["https://learn.microsoft.com/..."],
-    "windowsVersions": ${JSON.stringify(targetWindowsVersions)},
-    "searchKeywords": ["Keyword1", "Keyword2"]
-  }
-]`;
+    return buildStandardIssueGenerationPrompt({
+      requestedCount,
+      targetCategory: categoryForAttempt,
+      allowedCategories: CANONICAL_ISSUE_CATEGORY_IDS,
+      isStrictCategory: isPinnedCategory,
+      subTopicHint,
+      targetWindowsVersions,
+      avoidCodes,
+      avoidCodesTotalCount: totalUniqueCount,
+      avoidTitles,
+      attemptLabel: `Attempt #${attemptNum}`
+    });
   };
 
   let ranEmergencyReplenish = false;
@@ -663,30 +620,47 @@ JSON Schema:
       const normalizedCode = code.toLowerCase().trim();
       const canonicalKeys = extractCanonicalErrorCodes(code);
       const normalizedTitle = title.toLowerCase().replace(/\s+/g, '');
+      const resolvedCategory = normalizeStandardCategory((raw as any).category, code, title, attemptCategory);
+      const resolvedSymptomsPreview = asCleanString((raw as any).symptoms || (raw as any).symptoms_en || (raw as any).description || (raw as any).summary) || title;
+      const candidateLike = {
+        code,
+        category: resolvedCategory,
+        title,
+        symptoms: resolvedSymptomsPreview
+      };
       const isDupTitle =
         batchNormalizedTitles.has(normalizedTitle) ||
         existingIssues.some(ex => typeof ex?.title === 'string' && ex.title.toLowerCase().replace(/\s+/g, '') === normalizedTitle);
-      const isDupCodeStrict =
+      const codeLookupKeys = Array.from(new Set([normalizedCode, ...canonicalKeys].filter((k) => k && k.length >= 4)));
+      const isDupCodeSameCause =
         dedupStrictness === 'strict' &&
-        ((normalizedCode.length >= 4 && avoidCodes.has(normalizedCode)) ||
-          canonicalKeys.some((k) => k.length >= 4 && avoidCodes.has(k)));
+        codeLookupKeys.some((k) => {
+          const peers = existingByCanonicalCode.get(k);
+          return Array.isArray(peers) && peers.some((peer) => isSameCauseIssue(peer, candidateLike));
+        });
       const isDupCodeAndTitle = existingIssues.some(
         ex => typeof ex?.code === 'string' && typeof ex?.title === 'string' && ex.code.toLowerCase().trim() === normalizedCode && ex.title.toLowerCase().replace(/\s+/g, '') === normalizedTitle
       );
 
-      if (isDupTitle || isDupCodeAndTitle || isDupCodeStrict) {
-        console.log(`⏭️ Skipping duplicate issue (${dedupStrictness}): [${code}] ${title}`);
+      if (isDupTitle || isDupCodeAndTitle || isDupCodeSameCause) {
+        console.log(`⏭️ Skipping duplicate/same-cause issue (${dedupStrictness}): [${code}] ${title}`);
+        if (code) rejectedCodesThisRun.push(code);
+        continue;
+      }
+
+      const rawScriptCandidate = asCleanString((raw as any).script);
+      if (hasDestructivePowerShellCommand(rawScriptCandidate)) {
+        console.warn(`🛡️ Skipping issue with destructive PowerShell script: [${code}] ${title}`);
         if (code) rejectedCodesThisRun.push(code);
         continue;
       }
 
       const cleanCode = code || 'WIN-GEN-' + Math.floor(1000 + Math.random() * 9000);
       const issueId = `gh-${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now().toString(36)}-${newIssues.length + 1}`;
-      const resolvedCategory = asCleanString((raw as any).category) || attemptCategory;
       const resolvedTitleEn = asCleanString((raw as any).title_en) || title;
-      const resolvedSymptoms = asCleanString((raw as any).symptoms || (raw as any).symptoms_en || (raw as any).description || (raw as any).summary) || title;
+      const resolvedSymptoms = resolvedSymptomsPreview;
       const resolvedSymptomsEn = asCleanString((raw as any).symptoms_en) || resolvedSymptoms;
-      const resolvedScript = asCleanString((raw as any).script);
+      const resolvedScript = rawScriptCandidate;
       const resolvedSteps = asCleanStringArray((raw as any).manualSteps || (raw as any).steps || (raw as any).resolutionSteps);
       const resolvedStepsEn = asCleanStringArray((raw as any).manualSteps_en);
       const rawUrls = filterSafeHttpUrls((raw as any).sourceUrls).filter(
@@ -770,7 +744,7 @@ JSON Schema:
         ...(resolvedUrls.length > 0 ? { lastLinkCheckAt: nowIso } : {}),
         source: 'GitHub Actions Autonomous Collector',
         windowsVersions: resolvedVersions.length > 0 ? resolvedVersions : targetWindowsVersions,
-        searchKeywords: resolvedKeywords.length > 0 ? resolvedKeywords : [cleanCode, attemptCategory, 'Windows Fix'],
+        searchKeywords: resolvedKeywords.length > 0 ? resolvedKeywords : buildFallbackSearchKeywords(cleanCode, resolvedCategory, title),
         upvoteCount: 0,
         upvotedBy: [],
         downvotedBy: [],
@@ -789,8 +763,11 @@ JSON Schema:
 
       newIssues.push(formattedIssue);
       batchNormalizedTitles.add(normalizedTitle);
-      if (normalizedCode) avoidCodes.add(normalizedCode);
-      for (const k of canonicalKeys) avoidCodes.add(k);
+      for (const k of codeLookupKeys) {
+        const list = existingByCanonicalCode.get(k) || [];
+        list.push(formattedIssue);
+        existingByCanonicalCode.set(k, list);
+      }
     }
 
     if (newIssues.length >= batchSize) {
