@@ -1,53 +1,6 @@
-# Patch Note - System Update (v3.125.11)
+# Patch Note - System Update (v3.125.7)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
-
----
-
-## [v3.125.11] - 2026-12-24 (KST)
-
-### 🚀 Major New Features & Integrations
-- **AI 데이터 생성 표준 규칙 단일 모듈 통합 (`lib/issue-generation-standards.ts`)**:
-  - 앱(대량/수동 수집), 서버 자동 수집기(`server.ts`), GitHub Actions 수집기(`scripts/github-collector.ts`) 3곳에 분리되어 있던 12개 공식 카테고리, 부족 카테고리 서브토픽 힌트(`DEFICIT_SUB_TOPICS`), 프롬프트 생성기(`buildStandardIssueGenerationPrompt`), 제외 코드 샘플링(`selectAvoidCodesForPrompt`), 카테고리 정규화(`normalizeStandardCategory`), 원인·해결방법 유사도 엔진을 공통 모듈로 통합했습니다.
-  - 동일 오류 코드라도 **원인(카테고리/제목/증상)이 다르면 수집을 허용**하고, 동일 제목 또는 **동일 코드 + 동일/유사 원인**만 중복으로 차단하도록 3개 수집기와 `saveIssuesToServer` 중복 판별 기준을 통일했습니다.
-- **필수 품질·안전성 기준 및 링크 실시간 검증 일원화 (`src/App.tsx`, `server.ts`, `scripts/github-collector.ts`)**:
-  - `searchKeywords` 4~6개, `manualSteps`/`manualSteps_en` 3~5단계, 거부/플레이스홀더 출력 금지, `/en-us/`·`/ko-kr/` 로케일 포함 Microsoft 공식 URL 규칙 및 일치하는 JSON 예시, 동적 연도 범위를 3개 수집기 프롬프트에 공통 적용했습니다.
-  - 앱 수집 경로(`/api/issues/sync`)에 `verifyLinks: true` 옵션을 추가해 서버·GitHub 수집기와 동일하게 공식 Microsoft URL의 실제 2xx 응답 검증 및 대체 링크 탐색을 수행합니다.
-
-### 🛡️ Security Hardening & Authentication
-- **파괴적 PowerShell 스크립트 자동 차단 (`hasDestructivePowerShellCommand`)**:
-  - `Format-Volume`, `Clear-Disk`, `diskpart clean`, 시스템 드라이브 삭제, `vssadmin delete shadows /all`, `bcdedit /delete` 등 위험 명령이 포함된 AI 생성 스크립트를 3개 수집기 모두에서 차단하고, 저장 단계(`saveIssuesToServer`)에서도 비파괴 기본 복구 스크립트로 안전하게 치환합니다.
-
----
-
-## [v3.125.10] - 2026-12-24 (KST)
-
-### 🚀 Major New Features & Integrations
-- **중복 데이터 원인·해결방법 자동 판별 및 3가지 대응 방식 추가 (`src/App.tsx`)**:
-  - 동일 오류 코드 중복 항목에 대해 한국어 키워드·바이그램 유사도와 Windows CLI/PowerShell 명령(`sfc`, `dism`, `netsh`, `wsreset`, `slmgr`, `dsregcmd` 등) 비교를 수행해 `유사 중복`, `원인 다름`, `해결법 다름`, `원인·해결법 모두 다름` 4종으로 자동 분류합니다.
-  - 항목별로 **`둘 다 유지` / `해결법 병합` / `중복 삭제`** 3가지 대응 방식을 선택할 수 있으며, 기본값으로 `유사 중복`은 삭제, `해결법 다름`은 최신 항목에 대안 해결 절차·스크립트·참고 URL·지원 OS를 병합 후 정리, `원인 다름`/`모두 다름`은 별도 문서로 유지하도록 설정해 오삭제를 방지합니다.
-  - 각 카드에 `원인 유사도`, `해결법 유사도`, 검출된 주요 명령, `원인·해결방법 상세 비교` 펼치기/접기 UI와 `권장 자동 설정`, `유사 중복만 삭제`, `해결법 다름 일괄 병합`, `모두 유지` 프리셋을 추가하고 버전을 `v3.125.10`으로 동기화했습니다.
-
----
-
-## [v3.125.9] - 2026-12-24 (KST)
-
-### 📈 UI/UX & Performance Optimizations
-- **데이터베이스 중복 삭제 확인 미리보기 모달 추가 (`src/App.tsx`)**:
-  - `데이터베이스 이슈 검색 · 편집/삭제`의 중복 정리 버튼 클릭 시 바로 일괄 삭제하던 방식 대신, 중복으로 감지된 항목의 **유지(최신)** 내용과 **삭제 대상(중복)** 내용을 나란히 비교할 수 있는 확인 모달을 표시하도록 개선했습니다.
-  - 중복 사유별 필터(`전체`, `ID 중복`, `코드 중복`, `제목 중복`, `카테고리 다름`), 검색어 필터, 개별 체크박스 선택, `카테고리 다른 항목 제외` 일괄 해제 버튼, 40건 단위 `더 보기` 페이징을 지원해 오삭제를 방지합니다.
-  - 삭제 실행 시 최신 서버 목록을 다시 조회한 뒤 선택한 항목만 안전하게 제거(자동 백업 스냅샷 유지)하고 버전을 `v3.125.9`로 동기화했습니다.
-
----
-
-## [v3.125.8] - 2026-12-24 (KST)
-
-### 🚀 Major New Features & Integrations
-- **대량 데이터 수집 모드 파트별 선택 수집 기능 추가 (`src/App.tsx`)**:
-  - 12개 공식 카테고리(`업데이트`, `네트워크`, `시스템/블루스크린`, `스토어/앱`, `정품인증`, `보안/백신`, `오디오/사운드`, `디스플레이/그래픽`, `하드웨어/드라이버`, `성능/프리징`, `파일 시스템/저장소`, `계정/로그인`)별 토글 선택 UI와 보유 건수 표시를 추가했습니다.
-  - `전체 선택`, `부족 상위 3개`, `선택 해제` 빠른 프리셋과 단일 파트 집중 / 복수 파트 가중 순환 수집 모드를 지원하며, 실행 중 현재 수집 대상 파트를 실시간으로 강조 표시합니다.
-  - 선택한 파트는 브라우저 `localStorage` 및 한도 소진 자동 재개 체크포인트(`BatchResumeCheckpoint.selectedParts`)에 함께 저장되어 중단 후 이어받기 시에도 동일한 파트 구성으로 재개됩니다.
-  - 수집 프롬프트의 허용 카테고리 목록과 가중 선택 범위를 선택된 파트로 엄격히 제한하고, 시스템 버전을 `v3.125.8`로 동기화했습니다.
 
 ---
 

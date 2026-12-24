@@ -73,17 +73,6 @@ import {
   writeLinkAutoRepairConfig,
   runAutonomousLinkRepairCycle
 } from "./lib/link-repair-engine";
-import {
-  CANONICAL_ISSUE_CATEGORY_IDS,
-  DEFICIT_SUB_TOPICS,
-  buildFallbackSearchKeywords,
-  buildStandardIssueGenerationPrompt,
-  cleanStringArray,
-  hasDestructivePowerShellCommand,
-  isSameCauseIssue,
-  normalizeStandardCategory,
-  selectAvoidCodesForPrompt
-} from "./lib/issue-generation-standards";
 
 const getKSTISOString = (ts: number = Date.now()) => {
   const kst = new Date(ts + 9 * 3600000);
@@ -351,7 +340,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.125.11';
+  return '3.125.7';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1387,7 +1376,28 @@ function normalizeIssueTimestamp(val: any): any {
 }
 
 function normalizeIssueCategory(rawCat: any, code = '', title = ''): string {
-  return normalizeStandardCategory(rawCat, code, title, '시스템/블루스크린');
+  const cat = String(rawCat || '').trim();
+  if (cat === '사용자 계정/로그인' || cat === '사용자 계정 및 로그인' || cat === '사용자 계정' || cat === '계정 및 로그인' || cat === '계정/로그인') return '계정/로그인';
+  if (cat === '파일 시스템/스토리지' || cat === '파일 시스템/저장장치' || cat === '파일 시스템/저장소') return '파일 시스템/저장소';
+  if (cat === '드라이버') {
+    return /nvidia|amd|그래픽|gpu/i.test(`${code} ${title}`) ? '디스플레이/그래픽' : '하드웨어/드라이버';
+  }
+  if (cat === '새로운 카테고리' || cat === '시스템/레지스트리') {
+    const text = `${code} ${title}`.toLowerCase();
+    if (/windows hello|entra id|azure ad|kerberos|로그인|로그온|로그아웃|profilelist|profsvc|임시 프로필|자격 증명|스마트카드|컴퓨터 계정|도메인 가입|lsa|runasppl|fslogix/.test(text)) return '계정/로그인';
+    if (/bitlocker|비트락커|코어 격리|메모리 무결성|hvci|vbs|defender|보안/.test(text)) return '보안/백신';
+    if (/bsod|블루스크린|memory_management|driver_verifier|시스템 하이브|부팅 불가/.test(text)) return '시스템/블루스크린';
+    if (/voicemeeter|오디오|사운드/.test(text)) return '오디오/사운드';
+    if (/nvidia|amd 그래픽|gpu|디스플레이|video_tdr|dxgi/.test(text)) return '디스플레이/그래픽';
+    if (/smb|nas|ntlm|rdma|네트워크|wifi|dns/.test(text) && !/클러스터 공유 볼륨|csv/.test(text)) return '네트워크';
+    if (/ntfs|refs|storage|스토리지|저장 장치|저장 공간|s2d|csv|볼륨|디스크|nvme|ssd|dirty bit|파일 시스템|오프라인 파일|8\.63|disk cleanup|raw/.test(text)) return '파일 시스템/저장소';
+    if (/프리징|cpu|점유율|스터터링|멈춤|응답 없음|메모리 누수|wmiprvse|staterepository|irisservice|mmcss|lsass|appxsvc|데드락/.test(text)) return '성능/프리징';
+    if (/코드 10|code 10|코드 19|code 19|코드 39|code 39|코드 43|code 43|코드 48|code 48|코드 52|code 52|코드 54|code 54|usb4|thunderbolt|카메라|키보드|마우스|드라이버|pcie/.test(text)) return '하드웨어/드라이버';
+    if (/업데이트|dism|sfc|24h2/.test(text)) return '업데이트';
+    if (/store|스토어|appx|com 객체/.test(text)) return '스토어/앱';
+    return '시스템/블루스크린';
+  }
+  return cat;
 }
 
 function normalizeIssueFields(obj: Record<string, any>): Record<string, any> {
@@ -1463,8 +1473,7 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         const incomingKeys = new Set(extractCanonicalErrorCodes(cleanIssue.code));
         if (incomingKeys.size > 0) {
           matchedLocalIdx = localIssues.findIndex((i: any) =>
-            extractCanonicalErrorCodes(i?.code).some((k) => incomingKeys.has(k)) &&
-            isSameCauseIssue(i, cleanIssue)
+            extractCanonicalErrorCodes(i?.code).some((k) => incomingKeys.has(k))
           );
         }
       }
@@ -1475,23 +1484,9 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         continue;
       }
 
-      // Guarantee non-destructive PowerShell script is populated without mutating caller input
-      if (
-        !cleanIssue.script ||
-        typeof cleanIssue.script !== 'string' ||
-        cleanIssue.script.trim().length < 15 ||
-        hasDestructivePowerShellCommand(cleanIssue.script)
-      ) {
+      // Guarantee PowerShell script is populated without mutating caller input
+      if (!cleanIssue.script || typeof cleanIssue.script !== 'string' || cleanIssue.script.trim().length < 15) {
         cleanIssue.script = generateDefaultPowerShellScript(cleanIssue.code, cleanIssue.category, cleanIssue.title);
-      }
-      if (!Array.isArray(cleanIssue.manualSteps_en) || cleanIssue.manualSteps_en.length === 0) {
-        cleanIssue.manualSteps_en = [
-          'Run Windows Settings > System > Troubleshoot.',
-          'Run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth in Administrator PowerShell.'
-        ];
-      }
-      if (!Array.isArray(cleanIssue.searchKeywords) || cleanIssue.searchKeywords.length === 0) {
-        cleanIssue.searchKeywords = buildFallbackSearchKeywords(cleanIssue.code, cleanIssue.category, cleanIssue.title);
       }
 
       const rawIncomingId = typeof cleanIssue.id === 'string' ? cleanIssue.id.trim() : '';
@@ -2596,7 +2591,12 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
     categoryPool.length > 0
       ? categoryPool.reduce((sum, cat) => sum + (categoryCounts.get(cat) || 0), 0) / categoryPool.length
       : 0;
-  const deficitSubTopics: Readonly<Record<string, string>> = DEFICIT_SUB_TOPICS;
+  const deficitSubTopics: Record<string, string> = {
+    '파일 시스템/저장소': 'NTFS/ReFS corruption, VSS shadow copy errors, BitLocker recovery/TPM lock, NVMe/Storage Spaces I/O, chkdsk/diskpart codes',
+    '성능/프리징': 'DPC latency spikes, handle/memory leaks, CPU throttling, Standby Memory exhaustion, WMI/Explorer shell freeze, SysMain/Search indexing lag',
+    '하드웨어/드라이버': 'PnP driver failure, Kernel-Power 41, Thunderbolt/USB4 dock dropouts, ACPI/PCIe power states, WHQL signature mismatch',
+    '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen, multi-monitor refresh mismatch'
+  };
   // Build deficit-weighted pass queue so severely underrepresented categories get prioritized first
   const buildDeficitWeightedCategories = (count: number): string[] => {
     const queue: string[] = [];
@@ -2642,40 +2642,68 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   const modelsToTry = getHealthyGeminiCandidates(collectorOpts.modelPreference, syncRegistry);
 
   const generateSyncPrompt = (categoryName: string, requestedCount: number, passNum: number) => {
-    const { codes: avoidCodes, totalUniqueCount } = selectAvoidCodesForPrompt({
-      allIssues: localIssues,
-      targetCategory: categoryName,
-      rejectedCodes: rejectedCodesThisRun,
-      maxTotal: 200
-    });
+    const existingCodesInCat = localIssues
+      .filter((i: any) => i?.category === categoryName)
+      .map((i: any) => String(i.code || '').trim())
+      .filter(Boolean);
+    const allDbCodes = localIssues
+      .map((i: any) => String(i.code || '').trim())
+      .filter(Boolean);
+    const avoidCodesStr = Array.from(new Set([...existingCodesInCat, ...rejectedCodesThisRun, ...allDbCodes]))
+      .slice(0, 280)
+      .join(', ');
     const catTitles = localIssues
       .filter((i: any) => i?.category === categoryName)
-      .slice(-15)
+      .slice(-20)
       .map((i: any) => i.title)
       .filter(Boolean);
     const globalRecentTitles = localIssues
-      .slice(-15)
+      .slice(-20)
       .map((i: any) => i.title)
       .filter(Boolean);
-    const avoidTitles = Array.from(new Set([...catTitles, ...globalRecentTitles]));
+    const recentTitlesStr = Array.from(new Set([...catTitles, ...globalRecentTitles])).join(', ');
     const catCount = categoryCounts.get(categoryName) || 0;
     const deficit = Math.max(0, Math.round(avgCategoryCount - catCount));
     const subTopicHint = deficitSubTopics[categoryName]
-      ? `${deficitSubTopics[categoryName]} (${catCount} existing vs avg ${avgCategoryCount.toFixed(1)}, deficit ~${deficit})`
+      ? `\nPRIORITY DEFICIT SUB-TOPICS for "${categoryName}" (${catCount} existing vs avg ${avgCategoryCount.toFixed(1)}, deficit ~${deficit}): focus on ${deficitSubTopics[categoryName]}.`
       : '';
 
-    return buildStandardIssueGenerationPrompt({
-      requestedCount,
-      targetCategory: categoryName,
-      allowedCategories: CANONICAL_ISSUE_CATEGORY_IDS,
-      isStrictCategory: Boolean(isPinnedCategory),
-      subTopicHint,
-      targetWindowsVersions,
-      avoidCodes,
-      avoidCodesTotalCount: totalUniqueCount,
-      avoidTitles,
-      attemptLabel: `Pass #${passNum}`
-    });
+    return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
+Category focus: "${categoryName}".
+Target OS focus: ${JSON.stringify(targetWindowsVersions)}.${subTopicHint}
+CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Pass #${passNum}):
+- Return a JSON array containing EXACTLY ${requestedCount} distinct items (length === ${requestedCount}).
+- NEVER generate ANY of these already-registered error codes: [${avoidCodesStr}].
+- Do NOT repeat or paraphrase existing titles: [${recentTitlesStr.substring(0, 1200)}].
+
+Requirements for each item:
+1. Specific Windows error code (e.g. 0x80070490, 0x8024001e, DRIVER_POWER_STATE_FAILURE, 0x88890008).
+2. Clear Korean title and symptoms, plus English title_en and symptoms_en.
+3. Working non-destructive PowerShell recovery script (script).
+4. 3-5 step-by-step recovery instructions in Korean (manualSteps) and English (manualSteps_en).
+5. 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on support.microsoft.com or learn.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
+6. Applicable Windows versions (${JSON.stringify(targetWindowsVersions)}).
+
+IMPORTANT JSON FORMATTING RULES:
+- Escape all backslashes in Windows paths (e.g. C:\\\\Windows\\\\System32).
+- Do NOT use unescaped newlines inside JSON string values.
+- Return ONLY a raw JSON array of EXACTLY ${requestedCount} object(s):
+[
+  {
+    "category": "${categoryName}",
+    "code": "string",
+    "title": "Korean title",
+    "title_en": "English title",
+    "symptoms": "Korean symptoms",
+    "symptoms_en": "English symptoms",
+    "script": "PowerShell script",
+    "manualSteps": ["Korean steps"],
+    "manualSteps_en": ["English steps"],
+    "sourceUrls": ["https://learn.microsoft.com/..."],
+    "isLatest": true,
+    "windowsVersions": ${JSON.stringify(targetWindowsVersions)}
+  }
+]`;
   };
 
   for (let passIdx = 0; passIdx < passCategories.length && totalAdded < targetBatchSize; passIdx++) {
@@ -2870,18 +2898,12 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
       continue;
     }
 
+    const existingCodesSet = new Set(
+      localIssues.map((i: any) => String(i?.code || '').toLowerCase().trim()).filter(Boolean)
+    );
     const existingTitlesSet = new Set(
       localIssues.map((i: any) => String(i?.title || '').toLowerCase().replace(/\s+/g, '')).filter(Boolean)
     );
-    const existingByCanonicalCode = new Map<string, any[]>();
-    for (const ex of localIssues) {
-      for (const k of extractCanonicalErrorCodes(ex?.code)) {
-        if (!k || k.length < 4) continue;
-        const arr = existingByCanonicalCode.get(k) || [];
-        arr.push(ex);
-        existingByCanonicalCode.set(k, arr);
-      }
-    }
 
     const acceptedPass: any[] = [];
     for (const item of parsedItems) {
@@ -2891,22 +2913,12 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
       const title = String(item.title || '').trim();
       if (!title || !code) continue;
 
-      const normalizedCategory = normalizeStandardCategory(item.category, code, title, categoryName);
+      const normCode = code.toLowerCase();
       const normTitle = title.toLowerCase().replace(/\s+/g, '');
-      const candidateLike = { ...item, category: normalizedCategory, code, title };
-      const incomingCanonicalKeys = extractCanonicalErrorCodes(code).filter((k) => k.length >= 4);
-      const hasSameCauseCodeDup =
-        dedupStrictness === 'strict' &&
-        incomingCanonicalKeys.some((k) => {
-          const peers = existingByCanonicalCode.get(k);
-          return Array.isArray(peers) && peers.some((peer) => isSameCauseIssue(peer, candidateLike));
-        });
-
       if (
         isInvalidOrRefusalIssue(item) ||
-        hasDestructivePowerShellCommand(item.script) ||
         existingTitlesSet.has(normTitle) ||
-        hasSameCauseCodeDup
+        (dedupStrictness === 'strict' && normCode.length >= 4 && existingCodesSet.has(normCode))
       ) {
         rejectedCodesThisRun.push(code);
         continue;
@@ -2976,17 +2988,9 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
       const finalSourceUrls = verifiedUrls;
       const finalBroken: string[] = [];
 
-      const resolvedKeywords = cleanStringArray(item.searchKeywords);
-      const resolvedStepsEn = cleanStringArray(item.manualSteps_en);
-      const acceptedItem = {
+      acceptedPass.push({
         ...item,
-        category: normalizedCategory,
-        manualSteps_en: resolvedStepsEn.length > 0
-          ? resolvedStepsEn
-          : ['Run Windows Settings > System > Troubleshoot.', 'Run sfc /scannow in Administrator PowerShell.'],
-        searchKeywords: resolvedKeywords.length > 0
-          ? resolvedKeywords
-          : buildFallbackSearchKeywords(code, normalizedCategory, title),
+        category: String(item.category || categoryName).trim() || categoryName,
         sourceUrls: finalSourceUrls,
         brokenLinks: finalBroken,
         hasBrokenLinks: finalBroken.length > 0,
@@ -2997,14 +3001,9 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
         createdAt: nowItemIso,
         isLatest: true,
         verificationStatus: 'verified'
-      };
-      acceptedPass.push(acceptedItem);
+      });
+      existingCodesSet.add(normCode);
       existingTitlesSet.add(normTitle);
-      for (const k of incomingCanonicalKeys) {
-        const arr = existingByCanonicalCode.get(k) || [];
-        arr.push(acceptedItem);
-        existingByCanonicalCode.set(k, arr);
-      }
     }
 
     if (acceptedPass.length > 0) {
@@ -6787,88 +6786,11 @@ async function startServer() {
 
   app.post("/api/issues/sync", requireAdmin, async (req, res) => {
     try {
-      const { issues, skipDuplicates, verifyLinks } = req.body || {};
+      const { issues, skipDuplicates } = req.body || {};
       if (!Array.isArray(issues) || issues.length > 1000) {
         return res.status(400).json({ success: false, error: "Issues payload must be an array of at most 1000 records" });
       }
-      const preparedIssues = [...issues];
-      if (verifyLinks === true && preparedIssues.length <= 30) {
-        const latestRegistry = loadAiModelRegistry();
-        const validKeyObj = getAllAvailableKeys().find((k) => !k.isPlaceholder);
-        const nowItemIso = getKSTISOString();
-        for (let idx = 0; idx < preparedIssues.length; idx++) {
-          const item = preparedIssues[idx];
-          if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
-          const normCat = normalizeStandardCategory(item.category, String(item.code || ''), String(item.title || ''));
-          const candidateUrls = (Array.isArray(item.sourceUrls) ? item.sourceUrls : [])
-            .map((u: any) => (typeof u === 'string' ? u.trim() : ''))
-            .filter(
-              (u: string) =>
-                u &&
-                isOfficialMicrosoftDomain(u) &&
-                !hasMalformedSupportMicrosoftUrl(u) &&
-                !hasInvalidMicrosoftLearnPattern(u) &&
-                !isGenericMicrosoftLandingUrl(u) &&
-                !isBlockedLinkSourceUrl(u, DATA_DIR) &&
-                !isOffTopicMicrosoftUrl(u, { ...item, category: normCat })
-            );
-          const verifiedUrls: string[] = [];
-          const sourceFailures: Array<{ url: string; reason: string }> = [];
-          for (const u of candidateUrls.slice(0, 3)) {
-            try {
-              const chk = await verifyUrlWithStatus(u, { strict2xx: true, allowSupportWafSoftPass: false });
-              const finalU = (chk.finalUrl || u).trim();
-              if (
-                chk.reachable &&
-                chk.status !== null &&
-                chk.status >= 200 &&
-                chk.status < 300 &&
-                isOfficialMicrosoftDomain(finalU) &&
-                !hasMalformedSupportMicrosoftUrl(finalU) &&
-                !hasInvalidMicrosoftLearnPattern(finalU) &&
-                !isGenericMicrosoftLandingUrl(finalU) &&
-                !isBlockedLinkSourceUrl(finalU, DATA_DIR) &&
-                !isOffTopicMicrosoftUrl(finalU, { ...item, category: normCat })
-              ) {
-                if (!verifiedUrls.includes(finalU)) verifiedUrls.push(finalU);
-              } else {
-                sourceFailures.push({ url: u, reason: !chk.reachable ? `sync-api-http-${chk.status || 'fail'}` : 'sync-api-invalid-pattern' });
-              }
-            } catch {
-              sourceFailures.push({ url: u, reason: 'sync-api-fetch-error' });
-            }
-          }
-          if (sourceFailures.length > 0) {
-            recordLinkSourceFailures(sourceFailures, DATA_DIR, 2);
-          }
-          if (verifiedUrls.length === 0) {
-            try {
-              const grounded = await discoverOfficialMicrosoftReplacement({
-                issue: {
-                  code: String(item.code || ''),
-                  title: String(item.title || ''),
-                  title_en: item.title_en,
-                  category: normCat,
-                  symptoms: item.symptoms
-                },
-                brokenUrl: candidateUrls[0] || 'https://learn.microsoft.com/en-us/troubleshoot/',
-                geminiApiKey: validKeyObj?.value,
-                registry: latestRegistry
-              });
-              if (grounded?.url) verifiedUrls.push(grounded.url);
-            } catch {}
-          }
-          preparedIssues[idx] = {
-            ...item,
-            category: normCat,
-            sourceUrls: verifiedUrls,
-            brokenLinks: [],
-            hasBrokenLinks: false,
-            ...(verifiedUrls.length > 0 ? { lastLinkCheckAt: nowItemIso } : {})
-          };
-        }
-      }
-      const result = await saveIssuesToServer(preparedIssues, { skipDuplicates: Boolean(skipDuplicates) });
+      const result = await saveIssuesToServer(issues, { skipDuplicates: Boolean(skipDuplicates) });
       res.json({ success: true, ...result, result });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });

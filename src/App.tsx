@@ -74,22 +74,6 @@ import { LinkRepairWorkbench } from './components/LinkRepairWorkbench';
 import { PagesDeploymentLogMonitor } from './components/PagesDeploymentLogMonitor';
 import { compileScriptWithRollback, stripRollbackPreamble, evaluatePreFlightSafety } from './utils/psRollback';
 import { getAdminAuthHeaders, clearStoredAdminSession } from './utils/adminAuth';
-import {
-  CANONICAL_ISSUE_CATEGORIES,
-  CANONICAL_ISSUE_CATEGORY_IDS,
-  CAUSE_SIMILARITY_DUP_THRESHOLD,
-  DEFICIT_SUB_TOPICS,
-  SOLUTION_SIMILARITY_DUP_THRESHOLD,
-  buildFallbackSearchKeywords,
-  buildStandardIssueGenerationPrompt,
-  computeCauseSimilarity,
-  computeSolutionSimilarity,
-  extractSolutionCommands,
-  hasDestructivePowerShellCommand,
-  normalizeComparisonText,
-  normalizeStandardCategory,
-  selectAvoidCodesForPrompt
-} from '../lib/issue-generation-standards';
 
 interface AppErrorLog {
   id?: string;
@@ -643,17 +627,7 @@ interface BatchResumeCheckpoint {
   syncSummary: string;
   autoResumeCount: number;
   maxAutoResumes: number;
-  selectedParts?: string[];
 }
-
-const BULK_COLLECT_PARTS = CANONICAL_ISSUE_CATEGORIES;
-const BULK_COLLECT_PART_IDS: readonly string[] = CANONICAL_ISSUE_CATEGORY_IDS;
-const BATCH_SELECTED_PARTS_KEY = 'winfix_batch_selected_parts';
-const sanitizeBulkCollectParts = (raw: unknown): string[] => {
-  if (!Array.isArray(raw)) return [];
-  const allowed = new Set(BULK_COLLECT_PART_IDS);
-  return Array.from(new Set(raw.map((v) => String(v || '').trim()).filter((v) => allowed.has(v))));
-};
 
 const BATCH_RESUME_CHECKPOINT_KEY = 'winfix_batch_resume_checkpoint';
 
@@ -703,10 +677,7 @@ const parseSanitizedBatchCheckpoint = (raw: string | null): BatchResumeCheckpoin
       flushedStagedCount,
       syncSummary: String(parsed.syncSummary || '').slice(0, 280),
       autoResumeCount,
-      maxAutoResumes,
-      selectedParts: sanitizeBulkCollectParts(parsed.selectedParts).length > 0
-        ? sanitizeBulkCollectParts(parsed.selectedParts)
-        : undefined
+      maxAutoResumes
     };
   } catch {
     return null;
@@ -812,7 +783,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.125.11";
+const APP_VERSION = "3.125.7";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -2227,17 +2198,6 @@ export default function App() {
   const [batchIntervalSeconds, setBatchIntervalSeconds] = useState(60);
   const [batchDurationMinutes, setBatchDurationMinutes] = useState(60);
   const [batchItemCount, setBatchItemCount] = useState(3);
-  const [batchSelectedParts, setBatchSelectedParts] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem(BATCH_SELECTED_PARTS_KEY);
-      if (saved) {
-        const parsed = sanitizeBulkCollectParts(JSON.parse(saved));
-        if (parsed.length > 0) return parsed;
-      }
-    } catch {}
-    return [...BULK_COLLECT_PART_IDS];
-  });
-  const [lastBatchTargetPart, setLastBatchTargetPart] = useState<string>('');
   const batchEndTimeRef = useRef(0);
   const batchTimerRef = useRef<number | null>(null);
   const batchConsecutiveErrorsRef = useRef(0);
@@ -2245,13 +2205,6 @@ export default function App() {
   const batchIntervalSecondsRef = useRef(60);
   const batchDurationMinutesRef = useRef(60);
   const batchItemCountRef = useRef(3);
-  const batchSelectedPartsRef = useRef<string[]>(batchSelectedParts);
-  useEffect(() => {
-    batchSelectedPartsRef.current = batchSelectedParts;
-    try {
-      localStorage.setItem(BATCH_SELECTED_PARTS_KEY, JSON.stringify(batchSelectedParts));
-    } catch {}
-  }, [batchSelectedParts]);
   const [editForm, setEditForm] = useState<Partial<KnownIssue>>({});
   const [disclaimerChecked, setDisclaimerChecked] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -2567,14 +2520,13 @@ export default function App() {
     githubPending: boolean;
     summaryText: string;
   } | void>>(async () => {});
-  const handleTriggerAiSearchRef = useRef<(isAuto?: boolean, count?: number, targetParts?: string[]) => Promise<{
+  const handleTriggerAiSearchRef = useRef<(isAuto?: boolean, count?: number) => Promise<{
     added: number;
     updated: number;
     error?: string;
     isQuotaOrStandby?: boolean;
     rateLimitWaitSec?: number;
     skippedBusy?: boolean;
-    pickedCategory?: string;
   }>>(async () => ({ added: 0, updated: 0 }));
   const defaultMaintenanceSettings = {
     cleanupMonths: 1,
@@ -9150,7 +9102,6 @@ export default function App() {
     updatedCount?: number;
     autoResumeCount?: number;
     isAutoResume?: boolean;
-    selectedParts?: string[];
   } | any) => {
     if (isBatchCollecting || isBatchCollectingRef.current) return;
     clearBatchTimer();
@@ -9161,19 +9112,6 @@ export default function App() {
       !('nativeEvent' in resumeOptions) &&
       typeof resumeOptions.remainingDurationMs === 'number'
     );
-
-    const activeSelectedParts = isResumePayload
-      ? (sanitizeBulkCollectParts(resumeOptions.selectedParts).length > 0
-          ? sanitizeBulkCollectParts(resumeOptions.selectedParts)
-          : [...BULK_COLLECT_PART_IDS])
-      : sanitizeBulkCollectParts(batchSelectedPartsRef.current);
-
-    if (activeSelectedParts.length === 0) {
-      customAlert(language === 'en'
-        ? 'Please select at least one collection part before starting.'
-        : '수집을 시작하기 전에 최소 1개 이상의 수집 파트를 선택해 주세요.');
-      return;
-    }
 
     const safeIntervalSec = Math.max(10, Math.min(3600, Math.round(Number(isResumePayload ? resumeOptions.intervalSec : batchIntervalSeconds) || 60)));
     const safeDurationMin = Math.max(1, Math.min(1440, Math.round(Number(batchDurationMinutes) || 60)));
@@ -9187,9 +9125,6 @@ export default function App() {
       setBatchDurationMinutes(safeDurationMin);
     }
     setBatchItemCount(safeItemCount);
-    setBatchSelectedParts(activeSelectedParts);
-    batchSelectedPartsRef.current = activeSelectedParts;
-    setLastBatchTargetPart('');
     batchIntervalSecondsRef.current = safeIntervalSec;
     batchDurationMinutesRef.current = isResumePayload
       ? Math.max(1, Math.ceil(targetDurationMs / 60000))
@@ -9219,15 +9154,12 @@ export default function App() {
     );
 
     if (isResumePayload) {
-      const partSummary = activeSelectedParts.length === BULK_COLLECT_PART_IDS.length
-        ? (language === 'en' ? 'All 12 parts' : '전체 12개 파트')
-        : `${activeSelectedParts.length}개 (${activeSelectedParts.join(', ')})`;
       await logAdminAction(
         'system',
         'batch_auto_resume',
         language === 'en'
-          ? `${resumeOptions.isAutoResume ? 'Auto-resumed' : 'Manually resumed'} bulk collection (remaining ${Math.ceil(targetDurationMs / 60000)}m · interval ${safeIntervalSec}s · parts: ${partSummary} · carried New ${initialAdded}/Updated ${initialUpdated})`
-          : `${resumeOptions.isAutoResume ? '예약 시각 도달 자동 재개' : '관리자 즉시 이어받기 재개'} (남은 목표 ${Math.ceil(targetDurationMs / 60000)}분 · 간격 ${safeIntervalSec}초 · 파트: ${partSummary} · 누적 신규 ${initialAdded}건 / 업데이트 ${initialUpdated}건)`,
+          ? `${resumeOptions.isAutoResume ? 'Auto-resumed' : 'Manually resumed'} bulk collection (remaining ${Math.ceil(targetDurationMs / 60000)}m · interval ${safeIntervalSec}s · carried New ${initialAdded}/Updated ${initialUpdated})`
+          : `${resumeOptions.isAutoResume ? '예약 시각 도달 자동 재개' : '관리자 즉시 이어받기 재개'} (남은 목표 ${Math.ceil(targetDurationMs / 60000)}분 · 간격 ${safeIntervalSec}초 · 누적 신규 ${initialAdded}건 / 업데이트 ${initialUpdated}건)`,
         'info',
         'AI'
       );
@@ -9240,7 +9172,6 @@ export default function App() {
     clearBatchTimer();
     setIsBatchCollecting(false);
     isBatchCollectingRef.current = false;
-    setLastBatchTargetPart('');
     batchConsecutiveErrorsRef.current = 0;
     batchCooldownWaitsRef.current = 0;
     if (!preserveCheckpoint) {
@@ -9283,8 +9214,7 @@ export default function App() {
         addedCount: target.addedCount,
         updatedCount: target.updatedCount,
         autoResumeCount: target.autoResumeCount,
-        isAutoResume,
-        selectedParts: target.selectedParts
+        isAutoResume
       });
     } finally {
       isResumingBatchCheckpointRef.current = false;
@@ -9407,10 +9337,7 @@ export default function App() {
         flushedStagedCount,
         syncSummary: syncSummary.slice(0, 280),
         autoResumeCount: nextAutoResumeCount,
-        maxAutoResumes,
-        selectedParts: sanitizeBulkCollectParts(batchSelectedPartsRef.current).length > 0
-          ? sanitizeBulkCollectParts(batchSelectedPartsRef.current)
-          : undefined
+        maxAutoResumes
       };
 
       persistBatchResumeCheckpoint(checkpoint);
@@ -9503,19 +9430,9 @@ export default function App() {
     const activeIntervalSec = Math.max(10, Math.min(3600, batchIntervalSecondsRef.current || 60));
     const activeBatchCount = Math.max(1, Math.min(20, batchItemCountRef.current || 3));
 
-    const activeParts = sanitizeBulkCollectParts(batchSelectedPartsRef.current);
-    const effectiveParts = activeParts.length > 0 ? activeParts : [...BULK_COLLECT_PART_IDS];
-
     try {
-      setBatchStatus(
-        language === 'en'
-          ? `Analyzing web trends (${effectiveParts.length === BULK_COLLECT_PART_IDS.length ? 'All parts' : `${effectiveParts.length} selected`})...`
-          : `웹 트렌드 분석 중 (${effectiveParts.length === BULK_COLLECT_PART_IDS.length ? '전체 파트' : `${effectiveParts.length}개 선택 파트`})...`
-      );
-      const result = await handleTriggerAiSearchRef.current(true, activeBatchCount, effectiveParts);
-      if (result.pickedCategory) {
-        setLastBatchTargetPart(result.pickedCategory);
-      }
+      setBatchStatus(language === 'en' ? "Analyzing web trends..." : "웹 트렌드 분석 중...");
+      const result = await handleTriggerAiSearchRef.current(true, activeBatchCount);
 
       if (!isBatchCollectingRef.current) return;
 
@@ -9648,14 +9565,13 @@ export default function App() {
     }
   };
 
-  const handleTriggerAiSearch = async (isAuto = false, count = 3, targetParts?: string[]): Promise<{
+  const handleTriggerAiSearch = async (isAuto = false, count = 3): Promise<{
     added: number;
     updated: number;
     error?: string;
     isQuotaOrStandby?: boolean;
     rateLimitWaitSec?: number;
     skippedBusy?: boolean;
-    pickedCategory?: string;
   }> => {
     if (!isAuto && !isAdmin) {
       customAlert(language === 'en' ? "Administrator login required." : "관리자 로그인이 필요합니다.");
@@ -9669,21 +9585,25 @@ export default function App() {
 
     setTriggeringAi(true);
     try {
-      const sanitizedTargetParts = sanitizeBulkCollectParts(targetParts);
-      const isSubsetMode = sanitizedTargetParts.length > 0 && sanitizedTargetParts.length < BULK_COLLECT_PART_IDS.length;
       if (!isAuto) {
         await logAdminAction('verify', 'ai_search', 'AI 수집 프로세스 시작', 'info', 'AI');
       } else {
-        const partLogLabel = isSubsetMode
-          ? ` [${sanitizedTargetParts.join(', ')}]`
-          : '';
-        await logAdminAction('verify', 'ai_search', language === 'en' ? `Bulk Data Auto-Collection started (Count: ${count})${partLogLabel}` : `대량 데이터 자동 수집 시작 (수집 목표: ${count}개)${partLogLabel}`, 'info', 'AI');
+        await logAdminAction('verify', 'ai_search', language === 'en' ? `Bulk Data Auto-Collection started (Count: ${count})` : `대량 데이터 자동 수집 시작 (수집 목표: ${count}개)`, 'info', 'AI');
       }
       
       const ai = getAiClient();
       
-      const canonicalCategories: readonly string[] = CANONICAL_ISSUE_CATEGORY_IDS;
-      const deficitSubTopics: Readonly<Record<string, string>> = DEFICIT_SUB_TOPICS;
+      const canonicalCategories = [
+        '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증',
+        '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'
+      ];
+      const deficitSubTopics: Record<string, string> = {
+        '파일 시스템/저장소': 'NTFS/ReFS corruption, VSS shadow copy, BitLocker/TPM, NVMe/Storage Spaces, chkdsk',
+        '성능/프리징': 'DPC latency, handle/memory leaks, CPU throttling, Standby Memory, WMI/Explorer hangs',
+        '하드웨어/드라이버': 'PnP driver failure, Kernel-Power 41, Thunderbolt/USB4, ACPI/PCIe power states',
+        '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen',
+        '계정/로그인': 'Windows Hello, Entra ID/Azure AD, Kerberos, temporary user profile, credential manager, domain join'
+      };
       const focusAreas = [
         'rare and obscure error codes', 
         'recently trending issues in Windows 11', 
@@ -9705,29 +9625,24 @@ export default function App() {
         stagedIssuesRef.current,
         mergeIssuesDeduplicated(fullIssuesPoolRef.current, dbIssuesRef.current).merged
       ).merged;
-      const activeCandidateCategories = sanitizedTargetParts.length > 0
-        ? sanitizedTargetParts
-        : canonicalCategories;
-      // Deficit-squared weighted category picker restricted to selected collection parts
+      // Deficit-squared weighted category picker so underrepresented categories fill faster
       const poolCatCounts = new Map<string, number>();
-      for (const cat of activeCandidateCategories) poolCatCounts.set(cat, 0);
+      for (const cat of canonicalCategories) poolCatCounts.set(cat, 0);
       for (const item of currentPool) {
         if (item?.category && poolCatCounts.has(item.category)) {
           poolCatCounts.set(item.category, (poolCatCounts.get(item.category) || 0) + 1);
         }
       }
-      const sortedPoolCats = [...activeCandidateCategories].sort((a, b) => (poolCatCounts.get(a) || 0) - (poolCatCounts.get(b) || 0));
+      const sortedPoolCats = [...canonicalCategories].sort((a, b) => (poolCatCounts.get(a) || 0) - (poolCatCounts.get(b) || 0));
       const maxPoolCatCount = Math.max(1, ...sortedPoolCats.map((c) => poolCatCounts.get(c) || 0));
-      const avgPoolCatCount = activeCandidateCategories.length > 0
-        ? sortedPoolCats.reduce((sum, c) => sum + (poolCatCounts.get(c) || 0), 0) / activeCandidateCategories.length
-        : 0;
-      const weightedTopCats = sortedPoolCats.slice(0, Math.min(4, sortedPoolCats.length)).map((cat) => {
+      const avgPoolCatCount = currentPool.length / canonicalCategories.length;
+      const weightedTopCats = sortedPoolCats.slice(0, 4).map((cat) => {
         const deficit = Math.max(0.5, maxPoolCatCount - (poolCatCounts.get(cat) || 0) + 1);
         return { cat, weight: deficit * deficit };
       });
       const totalCatWeight = weightedTopCats.reduce((acc, w) => acc + w.weight, 0);
       let catRoll = Math.random() * totalCatWeight;
-      let randomCategory = weightedTopCats[0]?.cat || activeCandidateCategories[0];
+      let randomCategory = weightedTopCats[0]?.cat || canonicalCategories[0];
       for (const w of weightedTopCats) {
         catRoll -= w.weight;
         if (catRoll <= 0) {
@@ -9735,50 +9650,81 @@ export default function App() {
           break;
         }
       }
-      if (isAuto) {
-        setLastBatchTargetPart(randomCategory);
-        setBatchStatus(
-          language === 'en'
-            ? `[${randomCategory}] Analyzing web trends...`
-            : `[${randomCategory}] 웹 트렌드 분석 중...`
-        );
-      }
       const pickedCatCount = poolCatCounts.get(randomCategory) || 0;
       const deficitPromptNote =
-        (isSubsetMode || pickedCatCount < avgPoolCatCount - 0.5) && deficitSubTopics[randomCategory]
-          ? `${deficitSubTopics[randomCategory]} (${pickedCatCount} existing vs avg ${avgPoolCatCount.toFixed(1)})`
+        pickedCatCount < avgPoolCatCount - 0.5 && deficitSubTopics[randomCategory]
+          ? `\n        PRIORITY DEFICIT SUB-TOPICS (${pickedCatCount} existing vs avg ${avgPoolCatCount.toFixed(1)}): ${deficitSubTopics[randomCategory]}.`
           : '';
-      const { codes: avoidCodes, totalUniqueCount } = selectAvoidCodesForPrompt({
-        allIssues: currentPool,
-        targetCategory: randomCategory,
-        maxTotal: isKeylessFallbackMode ? 90 : 180
-      });
-      const catTitles = currentPool
-        .filter((i) => i?.category === randomCategory)
-        .slice(-15)
-        .map((i) => i.title_en || i.title)
-        .filter(Boolean);
-      const recentGlobalTitles = currentPool
-        .slice(0, isKeylessFallbackMode ? 10 : 15)
-        .map((i) => (i.code ? `${i.code} ${i.title_en || i.title}` : (i.title_en || i.title)))
-        .filter(Boolean);
-      const avoidTitles = Array.from(new Set([...catTitles, ...recentGlobalTitles]));
+      const uniqueCodes = Array.from(
+        new Set(currentPool.map(i => String(i.code || '').trim()).filter(Boolean))
+      );
+      const compactCodesList = uniqueCodes.length > 90
+        ? [
+            ...uniqueCodes.slice(0, 60),
+            ...uniqueCodes.slice(60).sort(() => 0.5 - Math.random()).slice(0, 30)
+          ]
+        : uniqueCodes;
+      const existingCodes = compactCodesList.join(', ');
+      const existingCodesNote = uniqueCodes.length > 90
+        ? ` (showing ${compactCodesList.length} of ${uniqueCodes.length} existing codes; server deduplicates full DB)`
+        : '';
+      const avoidList = currentPool
+        .slice(0, isKeylessFallbackMode ? 10 : 20)
+        .map(i => i.code ? `${i.code} ${i.title_en || i.title}` : (i.title_en || i.title))
+        .join(', ');
 
-      const prompt = buildStandardIssueGenerationPrompt({
-        requestedCount: effectiveCount,
-        targetCategory: randomCategory,
-        allowedCategories: activeCandidateCategories,
-        isStrictCategory: isSubsetMode,
-        focusArea: randomFocus,
-        subTopicHint: deficitPromptNote,
-        avoidCodes,
-        avoidCodesTotalCount: totalUniqueCount,
-        avoidTitles,
-        attemptLabel: isAuto ? 'Auto-Bulk' : 'Manual-Search'
-      });
+      const prompt = `Search the web for details on ${effectiveCount} DIFFERENT troubleshooting guides for Windows error codes or issues.
+        CRITICAL: Focus on category "${randomCategory}" and area "${randomFocus}".${deficitPromptNote}
+        
+        DO NOT generate any error code already present in this list${existingCodesNote}:
+        [${existingCodes}]
+        AND DO NOT duplicate these recent issues:
+        [${avoidList}]
+        NEVER output a refusal or placeholder stub (such as "제공 불가", "Unavailable", "prohibited", or "omitted") if an error code is excluded; pick a completely different valid Windows error code instead.
 
-      const normalizeCollectedCategory = (rawCat: unknown, code = '', title = ''): string => {
-        return normalizeStandardCategory(rawCat, code, title, randomCategory);
+        Do NOT generate generic errors like 'Update is slow'. Find unique, specific error codes or new trending issues (2024-2026).
+        
+        IMPORTANT LANGUAGE & JSON RULES:
+        - Write "title", "symptoms", and "manualSteps" in natural Korean (한국어). Keep "title_en", "symptoms_en", "manualSteps_en" in English.
+        - "category" MUST be exactly one of: "업데이트", "네트워크", "시스템/블루스크린", "스토어/앱", "정품인증", "보안/백신", "오디오/사운드", "디스플레이/그래픽", "하드웨어/드라이버", "성능/프리징", "파일 시스템/저장소", "계정/로그인".
+        - Include 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on learn.microsoft.com or support.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
+        - Escape all backslashes in file paths, registry keys, and scripts (use double backslashes e.g. C:\\\\Windows\\\\System32 or HKLM:\\\\SOFTWARE).
+        - Ensure double quotes within strings are properly escaped.
+        - Return ONLY a raw JSON array of ${effectiveCount} objects without markdown decoration:
+        [
+          { 
+            "category": "${randomCategory}", 
+            "code": "0x...", 
+            "title": "Korean title", 
+            "title_en": "English title", 
+            "symptoms": "Korean detailed symptoms", 
+            "symptoms_en": "English detailed symptoms", 
+            "script": "PowerShell fix", 
+            "manualSteps": ["Korean steps"], 
+            "manualSteps_en": ["English steps"], 
+            "sourceUrls": ["https://learn.microsoft.com/en-us/..."], 
+            "isLatest": true, 
+            "windowsVersions": ["Windows 11", "Windows 10"] 
+          }
+        ]`;
+
+      const normalizeCollectedCategory = (rawCat: unknown): string => {
+        const val = String(rawCat || '').trim();
+        const canonical = ['업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'];
+        if (canonical.includes(val)) return val;
+        const lower = val.toLowerCase();
+        if (lower.includes('account') || lower.includes('login') || lower.includes('logon') || lower.includes('profile') || lower.includes('kerberos') || lower.includes('계정') || lower.includes('로그인') || lower.includes('자격')) return '계정/로그인';
+        if (lower.includes('update') || lower.includes('업데이트')) return '업데이트';
+        if (lower.includes('net') || lower.includes('wifi') || lower.includes('dns') || lower.includes('네트워크')) return '네트워크';
+        if (lower.includes('store') || lower.includes('app') || lower.includes('스토어') || lower.includes('앱')) return '스토어/앱';
+        if (lower.includes('activ') || lower.includes('licens') || lower.includes('정품')) return '정품인증';
+        if (lower.includes('secur') || lower.includes('defend') || lower.includes('보안') || lower.includes('백신')) return '보안/백신';
+        if (lower.includes('audio') || lower.includes('sound') || lower.includes('오디오') || lower.includes('사운드')) return '오디오/사운드';
+        if (lower.includes('display') || lower.includes('gpu') || lower.includes('graphic') || lower.includes('디스플레이') || lower.includes('그래픽')) return '디스플레이/그래픽';
+        if (lower.includes('driver') || lower.includes('hardware') || lower.includes('하드웨어') || lower.includes('드라이버')) return '하드웨어/드라이버';
+        if (lower.includes('perf') || lower.includes('freez') || lower.includes('성능') || lower.includes('프리징')) return '성능/프리징';
+        if (lower.includes('disk') || lower.includes('storage') || lower.includes('file') || lower.includes('저장소') || lower.includes('파일')) return '파일 시스템/저장소';
+        return '시스템/블루스크린';
       };
 
       const extractValidIssuesFromAiText = (rawText: string): any[] => {
@@ -9818,16 +9764,9 @@ export default function App() {
               : (Array.isArray(item.manualSteps_en) && item.manualSteps_en.length > 0
                 ? item.manualSteps_en
                 : (Array.isArray(item.steps) && item.steps.length > 0 ? item.steps : item.resolutionSteps));
-            const normCat = normalizeCollectedCategory(item.category, code, title);
-            const rawStepsEn = Array.isArray(item.manualSteps_en) && item.manualSteps_en.length > 0
-              ? item.manualSteps_en.map((s: any) => String(s)).filter(Boolean)
-              : [];
-            const rawKeywords = Array.isArray(item.searchKeywords) && item.searchKeywords.length > 0
-              ? item.searchKeywords.map((k: any) => String(k).trim()).filter(Boolean)
-              : [];
             return {
               ...item,
-              category: normCat,
+              category: normalizeCollectedCategory(item.category),
               code,
               title,
               title_en: String(item.title_en || title).trim(),
@@ -9836,12 +9775,6 @@ export default function App() {
               manualSteps: Array.isArray(rawSteps) && rawSteps.length > 0
                 ? rawSteps.map((s: any) => String(s))
                 : ['Windows 설정 > 문제 해결사 실행', '관리자 권한 PowerShell에서 sfc /scannow 실행'],
-              manualSteps_en: rawStepsEn.length > 0
-                ? rawStepsEn
-                : ['Run Windows Settings > System > Troubleshoot', 'Run sfc /scannow in Administrator PowerShell'],
-              searchKeywords: rawKeywords.length > 0
-                ? rawKeywords
-                : buildFallbackSearchKeywords(code, normCat, title),
               sourceUrls: Array.isArray(item.sourceUrls) ? item.sourceUrls.map((u: any) => String(u)).filter(Boolean) : [],
               windowsVersions: Array.isArray(item.windowsVersions) && item.windowsVersions.length > 0
                 ? item.windowsVersions.map((v: any) => String(v))
@@ -9852,7 +9785,6 @@ export default function App() {
           })
           .filter((item: any) => {
             if (!item.code || !item.title || !item.symptoms) return false;
-            if (hasDestructivePowerShellCommand(item.script)) return false;
             const tLow = item.title.toLowerCase();
             const cLow = item.code.toLowerCase();
             const sLow = item.symptoms.toLowerCase();
@@ -9925,7 +9857,7 @@ export default function App() {
             ? `Collected ${newIssues.length} issue(s) into local staging queue.`
             : `수집된 ${newIssues.length}건의 이슈를 로컬 스테이징 대기열에 추가했습니다.`);
         }
-        return { added: newIssues.length, updated: 0, pickedCategory: randomCategory };
+        return { added: newIssues.length, updated: 0 };
       }
 
       const localExistingMap: Record<string, KnownIssue> = {};
@@ -9942,7 +9874,7 @@ export default function App() {
         const syncResp = await fetch('/api/issues/sync', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...authHeaders },
-          body: JSON.stringify({ issues: issuesData, skipDuplicates: isAuto, verifyLinks: true })
+          body: JSON.stringify({ issues: issuesData, skipDuplicates: isAuto })
         });
         const syncData = await parseJsonResponse<any>(syncResp);
         if (!syncResp.ok || !syncData?.success) {
@@ -10003,7 +9935,7 @@ export default function App() {
       } catch (_) {}
       trackUsage(0, 1);
 
-      return { added: addedCount, updated: updatedCount, pickedCategory: randomCategory };
+      return { added: addedCount, updated: updatedCount };
 
     } catch (err: any) {
       const errMessageStr = String(err?.message || err || '');
@@ -10672,30 +10604,8 @@ export default function App() {
   ]);
 
   const [isCleaningDuplicates, setIsCleaningDuplicates] = useState(false);
-  const [isScanningDuplicates, setIsScanningDuplicates] = useState(false);
   const [showCleanupConfirm, setShowCleanupConfirm] = useState(false);
   const [cleanupResult, setCleanupResult] = useState<string | null>(null);
-  const [duplicatePreviewItems, setDuplicatePreviewItems] = useState<Array<{
-    key: string;
-    reason: 'ID' | 'CODE' | 'TITLE';
-    diffType: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF';
-    recommendedAction: 'DELETE' | 'MERGE_SOLUTION' | 'KEEP';
-    causeSimilarity: number;
-    solutionSimilarity: number;
-    matchedCommandsKept: string[];
-    matchedCommandsDup: string[];
-    matchedValue: string;
-    kept: KnownIssue;
-    duplicate: KnownIssue;
-    duplicateOriginalIndex: number;
-  }>>([]);
-  const [duplicatePreviewTotalScanned, setDuplicatePreviewTotalScanned] = useState(0);
-  const [duplicateActions, setDuplicateActions] = useState<Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'>>({});
-  const [expandedDuplicateKeys, setExpandedDuplicateKeys] = useState<Set<string>>(new Set());
-  const [duplicatePreviewFilter, setDuplicatePreviewFilter] = useState<'ALL' | 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF' | 'DIFF_CAT'>('ALL');
-  const [duplicatePreviewSearch, setDuplicatePreviewSearch] = useState('');
-  const [duplicatePreviewLimit, setDuplicatePreviewLimit] = useState(40);
-  const [showDuplicatePreviewModal, setShowDuplicatePreviewModal] = useState(false);
 
   const [isExporting, setIsExporting] = useState(false);
   const [isSystemBackingUp, setIsSystemBackingUp] = useState(false);
@@ -11140,9 +11050,11 @@ export default function App() {
 
   const handleCleanupDuplicates = async () => {
     if (!isAdmin) return;
-    setIsScanningDuplicates(true);
+    
+    setIsCleaningDuplicates(true);
     setCleanupResult(null);
     try {
+      // 1. Fetch current pool of issues (server API or in-memory dbIssues)
       let currentIssues: KnownIssue[] = dbIssues && dbIssues.length > 0 ? [...dbIssues] : [...KNOWN_ISSUES];
       if (!IS_GITHUB_PAGES) {
         try {
@@ -11154,263 +11066,62 @@ export default function App() {
         } catch (_) {}
       }
 
-      const sorted = [...currentIssues].sort((a, b) => {
+      // Sort newest first
+      currentIssues.sort((a, b) => {
         const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
         const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
         return tB - tA;
       });
 
-      const normalize = normalizeComparisonText;
-      const extractCommands = extractSolutionCommands;
+      const normalize = (str: string) => {
+        if (!str) return "";
+        return str.trim().toLowerCase().replace(/[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g, "").replace(/\s+/g, " ");
+      };
 
-      const seenCodes = new Map<string, KnownIssue>();
-      const seenTitles = new Map<string, KnownIssue>();
-      const seenDataIds = new Map<string, KnownIssue>();
-      const foundDuplicates: Array<{
-        key: string;
-        reason: 'ID' | 'CODE' | 'TITLE';
-        diffType: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF';
-        recommendedAction: 'DELETE' | 'MERGE_SOLUTION' | 'KEEP';
-        causeSimilarity: number;
-        solutionSimilarity: number;
-        matchedCommandsKept: string[];
-        matchedCommandsDup: string[];
-        matchedValue: string;
-        kept: KnownIssue;
-        duplicate: KnownIssue;
-        duplicateOriginalIndex: number;
-      }> = [];
-      const initialActions: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
+      const seenCodes = new Set<string>();
+      const seenTitles = new Set<string>();
+      const seenDataIds = new Set<string>();
+      const uniqueList: KnownIssue[] = [];
+      let duplicateCount = 0;
 
-      sorted.forEach((item, idx) => {
+      for (const item of currentIssues) {
         const code = item.code?.trim().toLowerCase();
-        const isValidCode = Boolean(code && code !== 'n/a' && code !== '알 수 없음' && code !== 'unknown');
         const title = normalize(item.title);
         const dataId = item.id?.trim();
 
-        let reason: 'ID' | 'CODE' | 'TITLE' | null = null;
-        let matchedValue = '';
-        let kept: KnownIssue | undefined;
+        let isDuplicate = false;
 
         if (dataId && seenDataIds.has(dataId)) {
-          reason = 'ID';
-          matchedValue = dataId;
-          kept = seenDataIds.get(dataId);
-        } else if (isValidCode && code && seenCodes.has(code)) {
-          reason = 'CODE';
-          matchedValue = item.code?.trim() || code;
-          kept = seenCodes.get(code);
+          isDuplicate = true;
+        } else if (code && code !== 'n/a' && code !== '알 수 없음' && code !== 'unknown' && seenCodes.has(code)) {
+          isDuplicate = true;
         } else if (title && seenTitles.has(title)) {
-          reason = 'TITLE';
-          matchedValue = item.title?.trim() || title;
-          kept = seenTitles.get(title);
+          isDuplicate = true;
         }
 
-        if (reason && kept) {
-          const causeSimRaw = computeCauseSimilarity(kept, item);
-          const keptCmds = extractCommands(kept);
-          const dupCmds = extractCommands(item);
-          const solSimRaw = computeSolutionSimilarity(kept, item);
-
-          const isDiffCategory = kept.category !== item.category;
-          const isDiffCause = reason === 'CODE' && (isDiffCategory || causeSimRaw < CAUSE_SIMILARITY_DUP_THRESHOLD);
-          const isDiffSolution = reason === 'CODE' && solSimRaw < SOLUTION_SIMILARITY_DUP_THRESHOLD;
-
-          let diffType: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF' = 'EXACT_OR_SIMILAR';
-          let recommendedAction: 'DELETE' | 'MERGE_SOLUTION' | 'KEEP' = 'DELETE';
-          if (reason === 'ID' || reason === 'TITLE') {
-            diffType = 'EXACT_OR_SIMILAR';
-            recommendedAction = 'DELETE';
-          } else if (isDiffCause && isDiffSolution) {
-            diffType = 'BOTH_DIFF';
-            recommendedAction = 'KEEP';
-          } else if (isDiffCause) {
-            diffType = 'DIFF_CAUSE';
-            recommendedAction = 'KEEP';
-          } else if (isDiffSolution) {
-            diffType = 'DIFF_SOLUTION';
-            recommendedAction = 'MERGE_SOLUTION';
-          } else {
-            diffType = 'EXACT_OR_SIMILAR';
-            recommendedAction = 'DELETE';
-          }
-
-          const key = `${reason}:${item.id || 'noid'}:${idx}`;
-          foundDuplicates.push({
-            key,
-            reason,
-            diffType,
-            recommendedAction,
-            causeSimilarity: Math.round(causeSimRaw * 100),
-            solutionSimilarity: Math.round(solSimRaw * 100),
-            matchedCommandsKept: keptCmds,
-            matchedCommandsDup: dupCmds,
-            matchedValue,
-            kept,
-            duplicate: item,
-            duplicateOriginalIndex: idx
-          });
-          initialActions[key] = recommendedAction;
+        if (isDuplicate) {
+          duplicateCount++;
         } else {
-          if (dataId && !seenDataIds.has(dataId)) seenDataIds.set(dataId, item);
-          if (isValidCode && code && !seenCodes.has(code)) seenCodes.set(code, item);
-          if (title && !seenTitles.has(title)) seenTitles.set(title, item);
+          if (dataId) seenDataIds.add(dataId);
+          if (code && code !== 'n/a' && code !== '알 수 없음' && code !== 'unknown') seenCodes.add(code);
+          if (title) seenTitles.add(title);
+          uniqueList.push(item);
         }
-      });
-
-      setDuplicatePreviewTotalScanned(sorted.length);
-      if (foundDuplicates.length === 0) {
-        setCleanupResult(language === 'en' ? "No duplicate data found." : "중복된 데이터가 없습니다.");
-        setShowCleanupConfirm(false);
-        setTimeout(() => setCleanupResult(null), 5000);
-        return;
       }
 
-      setDuplicatePreviewItems(foundDuplicates);
-      setDuplicateActions(initialActions);
-      setExpandedDuplicateKeys(new Set());
-      setDuplicatePreviewFilter('ALL');
-      setDuplicatePreviewSearch('');
-      setDuplicatePreviewLimit(40);
-      setShowDuplicatePreviewModal(true);
-      setShowCleanupConfirm(false);
-    } catch (error: any) {
-      console.error("Duplicate scan error:", error);
-      setCleanupResult(language === 'en' ? "An error occurred while scanning duplicates." : "중복 항목을 조회하는 중 오류가 발생했습니다.");
-      setTimeout(() => setCleanupResult(null), 5000);
-    } finally {
-      setIsScanningDuplicates(false);
-    }
-  };
+      console.log(`Identified ${duplicateCount} duplicates via O(1) hash engine.`);
 
-  const handleConfirmDeleteSelectedDuplicates = async () => {
-    if (!isAdmin) return;
-    const deleteTargets = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'DELETE');
-    const mergeTargets = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'MERGE_SOLUTION');
-    if (deleteTargets.length === 0 && mergeTargets.length === 0) {
-      customAlert(language === 'en'
-        ? 'No items are marked for Delete or Merge.'
-        : '삭제 또는 해결방법 병합으로 지정된 항목이 없습니다.');
-      return;
-    }
-
-    setIsCleaningDuplicates(true);
-    setCleanupResult(null);
-    try {
-      let latestIssues: KnownIssue[] = dbIssues && dbIssues.length > 0 ? [...dbIssues] : [...KNOWN_ISSUES];
-      if (!IS_GITHUB_PAGES) {
+      if (duplicateCount > 0) {
+        // Update local memory and cache
+        setDbIssues(uniqueList);
+        setFullIssuesPool(uniqueList);
+        setHasLiveFullPool(true);
+        localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(uniqueList.slice(0, 100)));
         try {
-          const resp = await fetch('/api/issues');
-          const d = await parseJsonResponse(resp);
-          if (d && Array.isArray(d.issues) && d.issues.length > 0) {
-            latestIssues = d.issues;
-          }
+          await idbSet('winfix_merged_issues', uniqueList);
         } catch (_) {}
-      }
 
-      // 1. Apply solution merges onto kept entries first (accumulate when multiple duplicates merge into the same kept entry)
-      const mergedById = new Map<string, KnownIssue>();
-      const findLatestById = (id: string) => mergedById.get(id) || latestIssues.find((it) => it.id?.trim() === id);
-      const normLine = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
-      let actuallyMerged = 0;
-
-      for (const m of mergeTargets) {
-        const keptId = m.kept.id?.trim();
-        if (!keptId) continue;
-        const baseKept = findLatestById(keptId);
-        if (!baseKept) continue;
-        const dup = m.duplicate;
-
-        const baseSteps = Array.isArray(baseKept.manualSteps) ? [...baseKept.manualSteps] : (baseKept.manualSteps ? [String(baseKept.manualSteps)] : []);
-        const dupSteps = Array.isArray(dup.manualSteps) ? dup.manualSteps : (dup.manualSteps ? [String(dup.manualSteps)] : []);
-        const seenSteps = new Set(baseSteps.map((s) => normLine(String(s))));
-        const newStepsToAdd = dupSteps
-          .map((s) => String(s || '').trim())
-          .filter((s) => s && !seenSteps.has(normLine(s)));
-        const mergedSteps = newStepsToAdd.length > 0
-          ? [...baseSteps, `[대안 해결책 · ${dup.title.slice(0, 48)}]`, ...newStepsToAdd]
-          : baseSteps;
-
-        const baseScript = String(baseKept.script || '').trim();
-        const dupScript = String(dup.script || '').trim();
-        let mergedScript = baseScript;
-        if (dupScript && !baseScript.includes(dupScript.slice(0, Math.min(80, dupScript.length)))) {
-          mergedScript = baseScript
-            ? `${baseScript}\n\n# --- [대안 해결 스크립트: ${dup.title.slice(0, 50)}] ---\n${dupScript}`
-            : dupScript;
-        }
-
-        const baseUrls = Array.isArray(baseKept.sourceUrls) ? baseKept.sourceUrls : [];
-        const dupUrls = Array.isArray(dup.sourceUrls) ? dup.sourceUrls : [];
-        const mergedUrls = Array.from(new Set([...baseUrls, ...dupUrls].filter(Boolean)));
-
-        const baseVersions = Array.isArray(baseKept.windowsVersions) ? baseKept.windowsVersions : [];
-        const dupVersions = Array.isArray(dup.windowsVersions) ? dup.windowsVersions : [];
-        const mergedVersions = Array.from(new Set([...baseVersions, ...dupVersions].filter(Boolean)));
-
-        const baseSymptoms = String(baseKept.symptoms || '').trim();
-        const dupSymptoms = String(dup.symptoms || '').trim();
-        const mergedSymptoms =
-          m.diffType === 'BOTH_DIFF' || m.diffType === 'DIFF_CAUSE'
-            ? (dupSymptoms && !baseSymptoms.includes(dupSymptoms.slice(0, 50))
-                ? `${baseSymptoms}\n\n[추가 원인/증상 · ${dup.category || '-'}] ${dupSymptoms}`
-                : baseSymptoms)
-            : baseSymptoms;
-
-        mergedById.set(keptId, {
-          ...baseKept,
-          symptoms: mergedSymptoms,
-          manualSteps: mergedSteps,
-          script: mergedScript,
-          sourceUrls: mergedUrls,
-          windowsVersions: mergedVersions.length > 0 ? mergedVersions : baseKept.windowsVersions,
-          updatedAt: getKSTISOString()
-        });
-        actuallyMerged++;
-      }
-
-      const updatedLatest = latestIssues.map((it) => {
-        const id = it.id?.trim();
-        return id && mergedById.has(id) ? mergedById.get(id)! : it;
-      });
-
-      // 2. Remove all DELETE and MERGE_SOLUTION older duplicate rows safely
-      const allRemovalTargets = [...deleteTargets, ...mergeTargets];
-      const removeIdCounts = new Map<string, number>();
-      const removedWithoutId = new Set<string>();
-      for (const t of allRemovalTargets) {
-        const id = t.duplicate.id?.trim();
-        if (id) {
-          removeIdCounts.set(id, (removeIdCounts.get(id) || 0) + 1);
-        } else {
-          removedWithoutId.add(`${t.duplicate.code}|${t.duplicate.title}|${t.duplicate.createdAt || ''}`);
-        }
-      }
-
-      const remainingReversed: KnownIssue[] = [];
-      let actuallyRemoved = 0;
-      const oldestFirst = [...updatedLatest].reverse();
-      for (const item of oldestFirst) {
-        const id = item.id?.trim();
-        if (id && (removeIdCounts.get(id) || 0) > 0) {
-          removeIdCounts.set(id, (removeIdCounts.get(id) || 0) - 1);
-          actuallyRemoved++;
-          continue;
-        }
-        if (!id) {
-          const sig = `${item.code}|${item.title}|${item.createdAt || ''}`;
-          if (removedWithoutId.has(sig)) {
-            removedWithoutId.delete(sig);
-            actuallyRemoved++;
-            continue;
-          }
-        }
-        remainingReversed.push(item);
-      }
-      const uniqueList = remainingReversed.reverse();
-      const pureDeletedCount = Math.max(0, actuallyRemoved - actuallyMerged);
-
-      if (actuallyRemoved > 0 || actuallyMerged > 0) {
+        // Persist to server local JSON database if not on static host
         if (!IS_GITHUB_PAGES) {
           const authHeaders = await getAuthHeaders();
           const resp = await fetch('/api/admin/restore', {
@@ -11423,42 +11134,19 @@ export default function App() {
           }
         }
 
-        setDbIssues(uniqueList);
-        setFullIssuesPool(uniqueList);
-        setHasLiveFullPool(true);
-        localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(uniqueList.slice(0, 100)));
-        try {
-          await idbSet('winfix_merged_issues', uniqueList);
-        } catch (_) {}
-
-        await logAdminAction(
-          'delete',
-          'batch_cleanup',
-          `중복 데이터 처리 완료: 단순 삭제 ${pureDeletedCount}건 · 해결방법 병합 후 정리 ${actuallyMerged}건 (남은 레코드: ${uniqueList.length}건)`,
-          'info',
-          'DATABASE'
-        );
-        setCleanupResult(
-          language === 'en'
-            ? `Done: ${pureDeletedCount} deleted, ${actuallyMerged} merged into newer entries. (${uniqueList.length} records remain)`
-            : `중복 처리 완료: 단순 삭제 ${pureDeletedCount}건 · 해결방법 병합 ${actuallyMerged}건 (총 ${uniqueList.length}건 유지)`
-        );
+        await logAdminAction('delete', 'batch_cleanup', `O(1) 중복 데이터 정리 완료: ${duplicateCount}개 항목 삭제됨 (남은 레코드: ${uniqueList.length}개)`, 'info', 'DATABASE');
+        setCleanupResult(language === 'en' ? `Cleaned up ${duplicateCount} duplicate entries. (${uniqueList.length} unique records remain)` : `${duplicateCount}개의 중복 항목을 정리했습니다. (총 ${uniqueList.length}개 유지)`);
         fetchCategoryCounts(true);
       } else {
-        setCleanupResult(language === 'en' ? "No matching duplicate entries found." : "처리할 대상 중복 항목이 이미 정리되었습니다.");
+        setCleanupResult(language === 'en' ? "No duplicate data found." : "중복된 데이터가 없습니다.");
       }
-
-      setShowDuplicatePreviewModal(false);
-      setDuplicatePreviewItems([]);
-      setDuplicateActions({});
-      setExpandedDuplicateKeys(new Set());
     } catch (error: any) {
       console.error("Cleanup error:", error);
       setCleanupResult(language === 'en' ? "An error occurred during cleanup." : "중복 정리 중 오류가 발생했습니다.");
     } finally {
       setIsCleaningDuplicates(false);
       setShowCleanupConfirm(false);
-      setTimeout(() => setCleanupResult(null), 6000);
+      setTimeout(() => setCleanupResult(null), 5000);
     }
   };
 
@@ -20955,24 +20643,38 @@ export default function App() {
                           {filteredAdminIssues.length} / {sourceIssues.length}{language === 'en' ? '' : '건'}
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={handleCleanupDuplicates}
-                          disabled={isCleaningDuplicates || isScanningDuplicates}
-                          className="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
-                          title={language === 'en' ? 'Scan and preview duplicate entries before deleting' : '삭제 전 동일 ID/코드/제목 중복 내역을 미리 비교·선택합니다'}
-                        >
-                          {isScanningDuplicates ? (
-                            <RefreshCw className="w-3.5 h-3.5 animate-spin text-blue-500" />
-                          ) : (
+                        {!showCleanupConfirm ? (
+                          <button
+                            type="button"
+                            onClick={() => setShowCleanupConfirm(true)}
+                            disabled={isCleaningDuplicates}
+                            className="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                            title={language === 'en' ? 'O(1) Hash Duplicate Cleanup' : '동일 제목/코드 O(1) 해시 중복 데이터 정리'}
+                          >
                             <Trash2 className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                          )}
-                          <span>
-                            {isScanningDuplicates
-                              ? (language === 'en' ? 'Scanning...' : '중복 검사 중...')
-                              : (language === 'en' ? 'Review Duplicates' : '중복 정리 · 미리보기')}
-                          </span>
-                        </button>
+                            <span>{language === 'en' ? 'Deduplicate' : '중복 정리 (O(1))'}</span>
+                          </button>
+                        ) : (
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={handleCleanupDuplicates}
+                              disabled={isCleaningDuplicates}
+                              className="px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer"
+                            >
+                              {isCleaningDuplicates ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+                              <span>{language === 'en' ? 'Confirm' : '중복 삭제 확인'}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setShowCleanupConfirm(false)}
+                              disabled={isCleaningDuplicates}
+                              className="px-2.5 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors cursor-pointer"
+                            >
+                              {language === 'en' ? 'Cancel' : '취소'}
+                            </button>
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -20981,499 +20683,6 @@ export default function App() {
                         {cleanupResult}
                       </div>
                     )}
-
-                    {showDuplicatePreviewModal && (() => {
-                      const similarCount = duplicatePreviewItems.filter((d) => d.diffType === 'EXACT_OR_SIMILAR').length;
-                      const diffCauseCount = duplicatePreviewItems.filter((d) => d.diffType === 'DIFF_CAUSE').length;
-                      const diffSolCount = duplicatePreviewItems.filter((d) => d.diffType === 'DIFF_SOLUTION').length;
-                      const bothDiffCount = duplicatePreviewItems.filter((d) => d.diffType === 'BOTH_DIFF').length;
-                      const diffCatCount = duplicatePreviewItems.filter((d) => d.kept.category !== d.duplicate.category).length;
-
-                      const deleteCount = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'DELETE').length;
-                      const mergeCount = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'MERGE_SOLUTION').length;
-                      const keepCount = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'KEEP').length;
-
-                      const q = duplicatePreviewSearch.trim().toLowerCase();
-                      const filteredDups = duplicatePreviewItems.filter((d) => {
-                        if (duplicatePreviewFilter === 'DIFF_CAT') {
-                          if (d.kept.category === d.duplicate.category) return false;
-                        } else if (duplicatePreviewFilter !== 'ALL' && d.diffType !== duplicatePreviewFilter) {
-                          return false;
-                        }
-                        if (!q) return true;
-                        return (
-                          d.matchedValue.toLowerCase().includes(q) ||
-                          (d.kept.title || '').toLowerCase().includes(q) ||
-                          (d.duplicate.title || '').toLowerCase().includes(q) ||
-                          (d.kept.symptoms || '').toLowerCase().includes(q) ||
-                          (d.duplicate.symptoms || '').toLowerCase().includes(q) ||
-                          (d.kept.category || '').toLowerCase().includes(q) ||
-                          (d.duplicate.category || '').toLowerCase().includes(q) ||
-                          (d.duplicate.id || '').toLowerCase().includes(q)
-                        );
-                      });
-                      const visibleDups = filteredDups.slice(0, duplicatePreviewLimit);
-                      const formatShortDate = (val: any) => {
-                        if (!val) return '-';
-                        const dt = new Date(val);
-                        return Number.isNaN(dt.getTime()) ? String(val).slice(0, 10) : dt.toLocaleDateString('ko-KR');
-                      };
-                      const diffBadge = (t: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF') => {
-                        if (t === 'DIFF_CAUSE') {
-                          return {
-                            cls: 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800',
-                            text: language === 'en' ? 'Diff Cause (Keep)' : '원인 다름 · 유지 권장'
-                          };
-                        }
-                        if (t === 'DIFF_SOLUTION') {
-                          return {
-                            cls: 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800',
-                            text: language === 'en' ? 'Diff Solution (Merge)' : '해결법 다름 · 병합 권장'
-                          };
-                        }
-                        if (t === 'BOTH_DIFF') {
-                          return {
-                            cls: 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800',
-                            text: language === 'en' ? 'Diff Cause & Solution (Keep)' : '원인·해결법 모두 다름 · 유지 권장'
-                          };
-                        }
-                        return {
-                          cls: 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800',
-                          text: language === 'en' ? 'Similar Dup (Delete)' : '유사 중복 · 삭제 권장'
-                        };
-                      };
-                      const applyPreset = (preset: 'RECOMMENDED' | 'SIMILAR_DELETE_ONLY' | 'MERGE_DIFF_SOL' | 'KEEP_ALL' | 'DELETE_FILTERED') => {
-                        if (preset === 'RECOMMENDED') {
-                          const next: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
-                          for (const d of duplicatePreviewItems) next[d.key] = d.recommendedAction;
-                          setDuplicateActions(next);
-                        } else if (preset === 'SIMILAR_DELETE_ONLY') {
-                          const next: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
-                          for (const d of duplicatePreviewItems) next[d.key] = d.diffType === 'EXACT_OR_SIMILAR' ? 'DELETE' : 'KEEP';
-                          setDuplicateActions(next);
-                        } else if (preset === 'MERGE_DIFF_SOL') {
-                          setDuplicateActions((prev) => {
-                            const next = { ...prev };
-                            for (const d of duplicatePreviewItems) {
-                              if (d.diffType === 'DIFF_SOLUTION') next[d.key] = 'MERGE_SOLUTION';
-                            }
-                            return next;
-                          });
-                        } else if (preset === 'KEEP_ALL') {
-                          const next: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
-                          for (const d of duplicatePreviewItems) next[d.key] = 'KEEP';
-                          setDuplicateActions(next);
-                        } else if (preset === 'DELETE_FILTERED') {
-                          setDuplicateActions((prev) => {
-                            const next = { ...prev };
-                            for (const d of filteredDups) next[d.key] = 'DELETE';
-                            return next;
-                          });
-                        }
-                      };
-                      return (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-xs">
-                          <div className="w-full max-w-6xl max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
-                            {/* Header */}
-                            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
-                              <div>
-                                <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                                  <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
-                                  <span>{language === 'en' ? 'Confirm Duplicate Resolution' : '중복 데이터 삭제 · 원인/해결법 대응 확인'}</span>
-                                </h4>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums">
-                                  {language === 'en'
-                                    ? `Scanned ${duplicatePreviewTotalScanned} · ${duplicatePreviewItems.length} pairs (Similar ${similarCount} · Diff Cause ${diffCauseCount} · Diff Solution ${diffSolCount} · Both Diff ${bothDiffCount})`
-                                    : `전체 ${duplicatePreviewTotalScanned}건 검사 · 중복 ${duplicatePreviewItems.length}쌍 (유사 ${similarCount} · 원인 다름 ${diffCauseCount} · 해결법 다름 ${diffSolCount} · 모두 다름 ${bothDiffCount})`}
-                                </p>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => setShowDuplicatePreviewModal(false)}
-                                disabled={isCleaningDuplicates}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                                aria-label={language === 'en' ? 'Close' : '닫기'}
-                              >
-                                <X className="w-5 h-5" />
-                              </button>
-                            </div>
-
-                            {/* Guidance Bar */}
-                            <div className="px-5 py-2.5 bg-blue-50/60 dark:bg-blue-950/25 border-b border-blue-100 dark:border-blue-900/40 text-[11px] text-blue-900 dark:text-blue-200 flex flex-wrap items-center gap-x-4 gap-y-1">
-                              <span>
-                                <strong>{language === 'en' ? 'Diff Cause:' : '원인 다름:'}</strong>{' '}
-                                {language === 'en' ? 'Defaulted to Keep so distinct cases remain searchable.' : '동일 코드라도 발생 원인이 다르면 별도 문서로 유지(기본값)됩니다.'}
-                              </span>
-                              <span>
-                                <strong>{language === 'en' ? 'Diff Solution:' : '해결법 다름:'}</strong>{' '}
-                                {language === 'en' ? 'Defaulted to Merge so extra steps/scripts/links are appended to the newest entry.' : '원인은 비슷하나 명령·절차가 다르면 최신 항목에 대안 해결법으로 병합(기본값)합니다.'}
-                              </span>
-                            </div>
-
-                            {/* Filter & Bulk Preset Toolbar */}
-                            <div className="px-5 py-3 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-col gap-2.5">
-                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <div className="relative flex-1 max-w-sm">
-                                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                                  <input
-                                    type="text"
-                                    value={duplicatePreviewSearch}
-                                    onChange={(e) => {
-                                      setDuplicatePreviewSearch(e.target.value);
-                                      setDuplicatePreviewLimit(40);
-                                    }}
-                                    placeholder={language === 'en' ? 'Search code, title, symptoms, category...' : '오류 코드, 제목, 원인, 카테고리 검색...'}
-                                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-none"
-                                  />
-                                </div>
-
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <button
-                                    type="button"
-                                    onClick={() => applyPreset('RECOMMENDED')}
-                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-900 dark:border-slate-200 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
-                                  >
-                                    {language === 'en' ? 'Apply Recommended' : '권장 자동 설정'}
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => applyPreset('SIMILAR_DELETE_ONLY')}
-                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 cursor-pointer"
-                                  >
-                                    {language === 'en' ? 'Delete Similar Only' : '유사 중복만 삭제'}
-                                  </button>
-                                  {diffSolCount > 0 && (
-                                    <button
-                                      type="button"
-                                      onClick={() => applyPreset('MERGE_DIFF_SOL')}
-                                      className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 cursor-pointer"
-                                    >
-                                      {language === 'en' ? 'Merge Diff Solutions' : '해결법 다름 일괄 병합'}
-                                    </button>
-                                  )}
-                                  <button
-                                    type="button"
-                                    onClick={() => applyPreset('KEEP_ALL')}
-                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                                  >
-                                    {language === 'en' ? 'Keep All' : '모두 유지'}
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => applyPreset('DELETE_FILTERED')}
-                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
-                                  >
-                                    {language === 'en' ? 'Delete Filtered' : '필터 항목 삭제 지정'}
-                                  </button>
-                                </div>
-                              </div>
-
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                {([
-                                  { id: 'ALL', label: language === 'en' ? `All (${duplicatePreviewItems.length})` : `전체 (${duplicatePreviewItems.length})` },
-                                  { id: 'EXACT_OR_SIMILAR', label: language === 'en' ? `Similar (${similarCount})` : `유사 중복 (${similarCount})` },
-                                  { id: 'DIFF_CAUSE', label: language === 'en' ? `Diff Cause (${diffCauseCount})` : `원인 다름 (${diffCauseCount})` },
-                                  { id: 'DIFF_SOLUTION', label: language === 'en' ? `Diff Solution (${diffSolCount})` : `해결법 다름 (${diffSolCount})` },
-                                  { id: 'BOTH_DIFF', label: language === 'en' ? `Both Diff (${bothDiffCount})` : `원인·해결 모두 다름 (${bothDiffCount})` },
-                                  { id: 'DIFF_CAT', label: language === 'en' ? `Diff Category (${diffCatCount})` : `카테고리 다름 (${diffCatCount})` }
-                                ] as const).map((tab) => (
-                                  <button
-                                    key={tab.id}
-                                    type="button"
-                                    onClick={() => {
-                                      setDuplicatePreviewFilter(tab.id);
-                                      setDuplicatePreviewLimit(40);
-                                    }}
-                                    className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors cursor-pointer ${
-                                      duplicatePreviewFilter === tab.id
-                                        ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100'
-                                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
-                                    }`}
-                                  >
-                                    {tab.label}
-                                  </button>
-                                ))}
-                              </div>
-                            </div>
-
-                            {/* Duplicate Pairs Comparison List */}
-                            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 custom-scrollbar">
-                              {filteredDups.length === 0 ? (
-                                <div className="py-12 text-center text-xs text-slate-500 dark:text-slate-400">
-                                  {language === 'en' ? 'No duplicate items match the current filter.' : '현재 필터 조건과 일치하는 중복 항목이 없습니다.'}
-                                </div>
-                              ) : (
-                                <>
-                                  {visibleDups.map((entry) => {
-                                    const action = duplicateActions[entry.key] || 'KEEP';
-                                    const isDiffCategory = entry.kept.category !== entry.duplicate.category;
-                                    const isExpanded = expandedDuplicateKeys.has(entry.key);
-                                    const badge = diffBadge(entry.diffType);
-                                    const keptStepsArr = Array.isArray(entry.kept.manualSteps) ? entry.kept.manualSteps : (entry.kept.manualSteps ? [String(entry.kept.manualSteps)] : []);
-                                    const dupStepsArr = Array.isArray(entry.duplicate.manualSteps) ? entry.duplicate.manualSteps : (entry.duplicate.manualSteps ? [String(entry.duplicate.manualSteps)] : []);
-                                    return (
-                                      <div
-                                        key={entry.key}
-                                        className={`rounded-xl border p-3.5 transition-colors ${
-                                          action === 'DELETE'
-                                            ? 'border-rose-200 dark:border-rose-900/60 bg-rose-50/25 dark:bg-rose-950/15'
-                                            : action === 'MERGE_SOLUTION'
-                                              ? 'border-blue-200 dark:border-blue-900/60 bg-blue-50/25 dark:bg-blue-950/15'
-                                              : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/25'
-                                        }`}
-                                      >
-                                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 mb-2.5">
-                                          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${badge.cls}`}>
-                                              {badge.text}
-                                            </span>
-                                            <span className="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100 break-all">
-                                              {entry.matchedValue}
-                                            </span>
-                                            <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
-                                              {language === 'en'
-                                                ? `Cause ${entry.causeSimilarity}% · Solution ${entry.solutionSimilarity}%`
-                                                : `원인 유사도 ${entry.causeSimilarity}% · 해결법 유사도 ${entry.solutionSimilarity}%`}
-                                            </span>
-                                            {isDiffCategory && (
-                                              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">
-                                                {language === 'en' ? 'Diff Category' : '카테고리 다름'}
-                                              </span>
-                                            )}
-                                          </div>
-
-                                          {/* 3-Way Action Segmented Control */}
-                                          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 shrink-0 self-start lg:self-auto">
-                                            {([
-                                              { id: 'KEEP', label: language === 'en' ? 'Keep Both' : '둘 다 유지', activeCls: 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900' },
-                                              { id: 'MERGE_SOLUTION', label: language === 'en' ? 'Merge Sol' : '해결법 병합', activeCls: 'bg-blue-600 text-white' },
-                                              { id: 'DELETE', label: language === 'en' ? 'Delete Dup' : '중복 삭제', activeCls: 'bg-rose-600 text-white' }
-                                            ] as const).map((opt) => (
-                                              <button
-                                                key={opt.id}
-                                                type="button"
-                                                onClick={() => setDuplicateActions((prev) => ({ ...prev, [entry.key]: opt.id }))}
-                                                className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                                                  action === opt.id
-                                                    ? opt.activeCls
-                                                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                                                }`}
-                                              >
-                                                {opt.label}
-                                              </button>
-                                            ))}
-                                          </div>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                                          {/* Kept (newer) entry */}
-                                          <div className="p-2.5 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/35 dark:bg-emerald-950/20">
-                                            <div className="flex items-center justify-between gap-2 mb-1">
-                                              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                                                {language === 'en' ? 'Keep (Newest)' : '유지 (최신)'}
-                                              </span>
-                                              <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
-                                                {formatShortDate(entry.kept.createdAt)}
-                                              </span>
-                                            </div>
-                                            <p className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-                                              {entry.kept.title}
-                                            </p>
-                                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-                                              <span>{entry.kept.category || '-'}</span>
-                                              <span>·</span>
-                                              <span>{entry.kept.code || '-'}</span>
-                                              {entry.matchedCommandsKept.length > 0 && (
-                                                <>
-                                                  <span>·</span>
-                                                  <span className="text-emerald-700 dark:text-emerald-400">
-                                                    {entry.matchedCommandsKept.slice(0, 3).join(', ')}
-                                                  </span>
-                                                </>
-                                              )}
-                                            </div>
-                                          </div>
-
-                                          {/* Duplicate (older) entry */}
-                                          <div className={`p-2.5 rounded-lg border ${
-                                            action === 'DELETE'
-                                              ? 'border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-900'
-                                              : action === 'MERGE_SOLUTION'
-                                                ? 'border-blue-200 dark:border-blue-900/60 bg-white dark:bg-slate-900'
-                                                : 'border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70'
-                                          }`}>
-                                            <div className="flex items-center justify-between gap-2 mb-1">
-                                              <span className={`text-[10px] font-bold uppercase tracking-wider ${
-                                                action === 'DELETE'
-                                                  ? 'text-rose-700 dark:text-rose-300'
-                                                  : action === 'MERGE_SOLUTION'
-                                                    ? 'text-blue-700 dark:text-blue-300'
-                                                    : 'text-slate-600 dark:text-slate-300'
-                                              }`}>
-                                                {action === 'DELETE'
-                                                  ? (language === 'en' ? 'Remove (Older)' : '삭제 예정 (구버전)')
-                                                  : action === 'MERGE_SOLUTION'
-                                                    ? (language === 'en' ? 'Merge into Newest & Remove' : '최신 항목에 해결법 병합 후 정리')
-                                                    : (language === 'en' ? 'Keep as Separate Entry' : '별도 항목으로 유지')}
-                                              </span>
-                                              <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
-                                                {formatShortDate(entry.duplicate.createdAt)}
-                                              </span>
-                                            </div>
-                                            <p className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-                                              {entry.duplicate.title}
-                                            </p>
-                                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-                                              <span>{entry.duplicate.category || '-'}</span>
-                                              <span>·</span>
-                                              <span>{entry.duplicate.code || '-'}</span>
-                                              {entry.matchedCommandsDup.length > 0 && (
-                                                <>
-                                                  <span>·</span>
-                                                  <span className="text-blue-700 dark:text-blue-400">
-                                                    {entry.matchedCommandsDup.slice(0, 3).join(', ')}
-                                                  </span>
-                                                </>
-                                              )}
-                                            </div>
-                                          </div>
-                                        </div>
-
-                                        {/* Expandable Cause & Solution Detail Comparison */}
-                                        <div className="mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between">
-                                          <button
-                                            type="button"
-                                            onClick={() => {
-                                              setExpandedDuplicateKeys((prev) => {
-                                                const next = new Set(prev);
-                                                if (next.has(entry.key)) next.delete(entry.key);
-                                                else next.add(entry.key);
-                                                return next;
-                                              });
-                                            }}
-                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
-                                          >
-                                            {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                                            <span>
-                                              {isExpanded
-                                                ? (language === 'en' ? 'Hide cause & solution diff' : '원인·해결방법 상세 비교 접기')
-                                                : (language === 'en' ? 'Compare cause & solution' : '원인·해결방법 상세 비교')}
-                                            </span>
-                                          </button>
-                                        </div>
-
-                                        {isExpanded && (
-                                          <div className="mt-2.5 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px]">
-                                            <div className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-emerald-200/80 dark:border-emerald-900/50 space-y-2">
-                                              <div>
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? 'Cause / Symptoms' : '원인 · 증상'}</div>
-                                                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words line-clamp-4">
-                                                  {entry.kept.symptoms || '-'}
-                                                </p>
-                                              </div>
-                                              <div>
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? `Manual Steps (${keptStepsArr.length})` : `수동 해결 절차 (${keptStepsArr.length}단계)`}</div>
-                                                <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300">
-                                                  {keptStepsArr.slice(0, 4).map((s, si) => (
-                                                    <li key={si} className="break-words">{String(s)}</li>
-                                                  ))}
-                                                </ul>
-                                              </div>
-                                              {entry.kept.script && (
-                                                <div>
-                                                  <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">PowerShell</div>
-                                                  <pre className="p-2 rounded bg-slate-900 text-emerald-300 font-mono text-[10px] overflow-x-auto max-h-24">
-                                                    {String(entry.kept.script).slice(0, 320)}
-                                                  </pre>
-                                                </div>
-                                              )}
-                                            </div>
-
-                                            <div className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 space-y-2">
-                                              <div>
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? 'Cause / Symptoms' : '원인 · 증상'}</div>
-                                                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words line-clamp-4">
-                                                  {entry.duplicate.symptoms || '-'}
-                                                </p>
-                                              </div>
-                                              <div>
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? `Manual Steps (${dupStepsArr.length})` : `수동 해결 절차 (${dupStepsArr.length}단계)`}</div>
-                                                <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300">
-                                                  {dupStepsArr.slice(0, 4).map((s, si) => (
-                                                    <li key={si} className="break-words">{String(s)}</li>
-                                                  ))}
-                                                </ul>
-                                              </div>
-                                              {entry.duplicate.script && (
-                                                <div>
-                                                  <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">PowerShell</div>
-                                                  <pre className="p-2 rounded bg-slate-900 text-blue-300 font-mono text-[10px] overflow-x-auto max-h-24">
-                                                    {String(entry.duplicate.script).slice(0, 320)}
-                                                  </pre>
-                                                </div>
-                                              )}
-                                            </div>
-                                          </div>
-                                        )}
-                                      </div>
-                                    );
-                                  })}
-                                  {filteredDups.length > duplicatePreviewLimit && (
-                                    <div className="pt-2 text-center">
-                                      <button
-                                        type="button"
-                                        onClick={() => setDuplicatePreviewLimit((prev) => prev + 40)}
-                                        className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
-                                      >
-                                        {language === 'en'
-                                          ? `Show more (${filteredDups.length - duplicatePreviewLimit} remaining)`
-                                          : `더 보기 (${filteredDups.length - duplicatePreviewLimit}건 남음)`}
-                                      </button>
-                                    </div>
-                                  )}
-                                </>
-                              )}
-                            </div>
-
-                            {/* Footer */}
-                            <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex flex-wrap items-center justify-between gap-2">
-                              <div className="text-[11px] font-mono tabular-nums text-slate-600 dark:text-slate-300">
-                                {language === 'en'
-                                  ? `Delete ${deleteCount} · Merge ${mergeCount} · Keep ${keepCount} (auto-backup created before applying)`
-                                  : `삭제 ${deleteCount}건 · 병합 후 정리 ${mergeCount}건 · 유지 ${keepCount}건 (적용 전 자동 백업 생성)`}
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => setShowDuplicatePreviewModal(false)}
-                                  disabled={isCleaningDuplicates}
-                                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
-                                >
-                                  {language === 'en' ? 'Cancel' : '취소'}
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => void handleConfirmDeleteSelectedDuplicates()}
-                                  disabled={isCleaningDuplicates || (deleteCount + mergeCount) === 0}
-                                  className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                                >
-                                  {isCleaningDuplicates ? (
-                                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                                  ) : (
-                                    <CheckCircle2 className="w-3.5 h-3.5" />
-                                  )}
-                                  <span>
-                                    {language === 'en'
-                                      ? `Apply (Del ${deleteCount} · Merge ${mergeCount})`
-                                      : `적용 실행 (삭제 ${deleteCount} · 병합 ${mergeCount})`}
-                                  </span>
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })()}
 
                     <div className="space-y-3 max-h-[800px] overflow-y-auto pr-1.5 custom-scrollbar">
                       {filteredAdminIssues.length === 0 ? (
@@ -21971,8 +21180,8 @@ export default function App() {
                       </p>
                       <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                         {language === 'en'
-                          ? `Resume at ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('en-US')} · Remaining budget ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}m · Every ${batchResumeCheckpoint.intervalSec}s (${batchResumeCheckpoint.itemsPerBatch}/batch) · Parts: ${batchResumeCheckpoint.selectedParts && batchResumeCheckpoint.selectedParts.length < BULK_COLLECT_PART_IDS.length ? batchResumeCheckpoint.selectedParts.join(', ') : 'All 12'} · Carried +${batchResumeCheckpoint.addedCount}/~${batchResumeCheckpoint.updatedCount} · Attempt ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}`
-                          : `예정 시각 ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('ko-KR')} · 잔여 목표 ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}분 · 간격 ${batchResumeCheckpoint.intervalSec}초 (${batchResumeCheckpoint.itemsPerBatch}건/회) · 파트: ${batchResumeCheckpoint.selectedParts && batchResumeCheckpoint.selectedParts.length < BULK_COLLECT_PART_IDS.length ? batchResumeCheckpoint.selectedParts.join(', ') : '전체 12개'} · 누적 신규 ${batchResumeCheckpoint.addedCount}건 / 업데이트 ${batchResumeCheckpoint.updatedCount}건 · 자동재개 ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}회`}
+                          ? `Resume at ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('en-US')} · Remaining budget ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}m · Every ${batchResumeCheckpoint.intervalSec}s (${batchResumeCheckpoint.itemsPerBatch}/batch) · Carried +${batchResumeCheckpoint.addedCount}/~${batchResumeCheckpoint.updatedCount} · Attempt ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}`
+                          : `예정 시각 ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('ko-KR')} · 잔여 목표 ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}분 · 간격 ${batchResumeCheckpoint.intervalSec}초 (${batchResumeCheckpoint.itemsPerBatch}건/회) · 누적 신규 ${batchResumeCheckpoint.addedCount}건 / 업데이트 ${batchResumeCheckpoint.updatedCount}건 · 자동재개 ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}회`}
                       </p>
                     </div>
 
@@ -22053,136 +21262,16 @@ export default function App() {
                   </div>
                 )}
 
-                {/* Per-Part Collection Selector */}
-                <div className="mb-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                        {language === 'en' ? 'Collection Parts' : '수집 파트 선택'}
-                      </span>
-                      <span className="text-xs font-mono tabular-nums font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                        {batchSelectedParts.length}/{BULK_COLLECT_PART_IDS.length}
-                      </span>
-                      {batchSelectedParts.length === BULK_COLLECT_PART_IDS.length ? (
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {language === 'en' ? 'Deficit-weighted across all parts' : '전체 파트 가중 순환 수집'}
-                        </span>
-                      ) : batchSelectedParts.length === 1 ? (
-                        <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                          {language === 'en' ? `Focused solely on ${batchSelectedParts[0]}` : `${batchSelectedParts[0]} 집중 수집 모드`}
-                        </span>
-                      ) : batchSelectedParts.length > 1 ? (
-                        <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                          {language === 'en' ? 'Weighted rotation across selected parts' : '선택 파트 내 가중 순환 수집'}
-                        </span>
-                      ) : (
-                        <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-                          {language === 'en' ? 'Select at least 1 part' : '최소 1개 파트를 선택하세요'}
-                        </span>
-                      )}
-                    </div>
-
-                    {!isBatchCollecting && (
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <button
-                          type="button"
-                          onClick={() => setBatchSelectedParts([...BULK_COLLECT_PART_IDS])}
-                          className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          {language === 'en' ? 'Select All' : '전체 선택'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const top3 = [...BULK_COLLECT_PART_IDS]
-                              .sort((a, b) => (categoryCounts[a] ?? 0) - (categoryCounts[b] ?? 0))
-                              .slice(0, 3);
-                            setBatchSelectedParts(top3);
-                          }}
-                          className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          {language === 'en' ? 'Top 3 Deficit' : '부족 상위 3개'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setBatchSelectedParts([])}
-                          className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                          {language === 'en' ? 'Clear' : '선택 해제'}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
-                    {BULK_COLLECT_PARTS.map((part) => {
-                      const isSelected = batchSelectedParts.includes(part.id);
-                      const isCurrentTarget = isBatchCollecting && lastBatchTargetPart === part.id;
-                      const partCount = categoryCounts[part.id] ?? 0;
-                      return (
-                        <button
-                          key={part.id}
-                          type="button"
-                          disabled={isBatchCollecting}
-                          aria-pressed={isSelected}
-                          onClick={() => {
-                            setBatchSelectedParts((prev) =>
-                              prev.includes(part.id)
-                                ? prev.filter((id) => id !== part.id)
-                                : [...prev, part.id]
-                            );
-                          }}
-                          className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-left text-xs font-semibold transition-all ${
-                            isBatchCollecting ? 'cursor-default' : 'cursor-pointer'
-                          } ${
-                            isCurrentTarget
-                              ? 'bg-blue-600 border-blue-600 text-white shadow-xs ring-2 ring-blue-300 dark:ring-blue-800'
-                              : isSelected
-                                ? 'bg-slate-900 dark:bg-slate-100 border-slate-900 dark:border-slate-100 text-white dark:text-slate-900'
-                                : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                          } ${isBatchCollecting && !isSelected ? 'opacity-40' : ''}`}
-                        >
-                          <span className="flex items-center gap-1.5 min-w-0">
-                            {isCurrentTarget ? (
-                              <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" />
-                            ) : isSelected ? (
-                              <CheckSquare className="w-3.5 h-3.5 shrink-0" />
-                            ) : (
-                              <Square className="w-3.5 h-3.5 shrink-0 opacity-60" />
-                            )}
-                            <span className="truncate">
-                              {language === 'en' ? part.labelEn : part.labelKo}
-                            </span>
-                          </span>
-                          <span className={`font-mono text-[10px] tabular-nums shrink-0 ${
-                            isCurrentTarget
-                              ? 'text-blue-100'
-                              : isSelected
-                                ? 'text-slate-300 dark:text-slate-600'
-                                : 'text-slate-400 dark:text-slate-500'
-                          }`}>
-                            {partCount}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
                 <div className="flex gap-3">
                   {!isBatchCollecting ? (
                     <button
                       type="button"
-                      disabled={isFlushingBeforeStop || batchSelectedParts.length === 0}
+                      disabled={isFlushingBeforeStop}
                       onClick={() => void handleStartBatchCollection()}
-                      className="flex-1 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99] whitespace-nowrap cursor-pointer"
+                      className="flex-1 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold rounded-xl hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99] whitespace-nowrap cursor-pointer"
                     >
                       <Download className="w-5 h-5" />
-                      {batchSelectedParts.length === BULK_COLLECT_PART_IDS.length
-                        ? (language === 'en' ? 'Start Continuous Auto-Collection (All Parts)' : '연속 자동 수집 시작 (전체 파트)')
-                        : batchSelectedParts.length === 0
-                          ? (language === 'en' ? 'Select Collection Parts to Start' : '수집할 파트를 선택하세요')
-                          : (language === 'en' ? `Start Auto-Collection (${batchSelectedParts.length} Selected)` : `연속 자동 수집 시작 (${batchSelectedParts.length}개 파트)`)}
+                      {language === 'en' ? 'Start Continuous Auto-Collection' : '연속 자동 수집 시작'}
                     </button>
                   ) : (
                     <button
