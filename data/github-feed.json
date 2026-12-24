@@ -1,17 +1,17 @@
 {
-  "lastCollectedAt": "2026-12-24T10:17:20.742Z",
-  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
+  "lastCollectedAt": "2026-12-24T10:54:08.385Z",
+  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1687,
+  "totalIssuesCount": 1688,
   "newIssues": [
     {
-      "id": "ai-cron-1798107412613-0",
-      "code": "TDR_VIDEO_TDR_FAILURE",
-      "title": "TDR 비디오_TDR_FAILURE: 화면 깜빡임 및 드라이버 복구",
+      "id": "ai-cron-1798109648167-0",
+      "code": "0x887A0006",
+      "title": "Windows 11/10 다중 모니터 HDR/VRR 환경에서 MPO·DSC 불일치로 인한 블랙스크린 및 깜빡임 진단: 특정 모니터 조합에서만 발생하는 디스플레이 플리커와 GPU 응답 정지",
       "category": "디스플레이/그래픽"
     }
   ],
-  "source": "watchdog-catchup",
+  "source": "watchdog-topup",
   "updatedAt": "2026-12-24T10:37:57.984Z"
 }

@@ -64651,5 +64651,49 @@
     "createdAt": "2026-12-24T19:37:57.529+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1798108677729-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "Windows 11/10 다중 모니터 HDR/VRR 환경에서 MPO·DSC 불일치로 인한 블랙스크린 및 깜빡임 진단: 특정 모니터 조합에서만 발생하는 디스플레이 플리커와 GPU 응답 정지",
+    "title_en": "Windows 11/10 multi-monitor HDR/VRR black screen and flicker caused by MPO/DSC mismatch on a specific monitor combination",
+    "symptoms": "여러 모니터를 연결하거나 HDR/VRR을 켠 상태에서 특정 모니터 조합(예: 고주사율 + DSC 지원 모니터 + HDR 동시 사용)에서만 화면이 순간적으로 검게 변하거나 깜빡이고, 일부 그래픽 앱은 DXGI_ERROR_DEVICE_HUNG(0x887A0006) 또는 GPU 응답 정지로 종료될 수 있습니다. 단일 모니터나 HDR/VRR을 끈 상태에서는 정상 동작하는 경우가 많아, 드라이버 자체보다 다중 스트림(MPO)과 디스플레이 스트림 압축(DSC) 협상, 리프레시 레이트/색 심도 불일치가 원인일 수 있습니다. 이벤트 뷰어에서 디스플레이 드라이버 응답 중단(TDR) 관련 이벤트나 GPU 오류 이벤트가 함께 기록될 수 있습니다.",
+    "symptoms_en": "With multiple monitors connected and HDR/VRR enabled, only certain monitor combinations (e.g., high refresh rate plus DSC-capable display plus HDR) may show brief black screens or flicker, and some graphics apps can terminate with DXGI_ERROR_DEVICE_HUNG (0x887A0006) or a GPU hang. Single-monitor or HDR/VRR-disabled setups often work normally, pointing to Multi-Plane Overlay (MPO), Display Stream Compression (DSC) negotiation, refresh-rate/color-depth mismatch, or driver composition issues rather than a generic GPU failure. Event Viewer may contain display driver timeout (TDR) or GPU-related events.",
+    "script": "# Requires Administrator\n$ErrorActionPreference = 'Continue'\nWrite-Host 'Checking display/GPU configuration and recent display-related events...'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, VideoProcessor, AdapterRAM | Format-List\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorID -ErrorAction SilentlyContinue | ForEach-Object { $name = -join ($_.UserFriendlyName | Where-Object { $_ -ne 0 } | ForEach-Object { [char]$_ }); [pscustomobject]@{ InstanceName = $_.InstanceName; Monitor = $name; Manufacturer = $_.ManufacturerName; ProductCode = $_.ProductCodeID; Serial = $_.SerialNumberID } } | Format-Table -AutoSize\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorListedSupportedSourceModes -ErrorAction SilentlyContinue | Select-Object InstanceName, SupportedSourceModes | Format-List\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102,4110,4111} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nGet-WinEvent -FilterHashtable @{LogName='Application'; ProviderName='Microsoft-Windows-DXGI'; Id=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nWrite-Host 'Review the monitor list, supported modes, and events above before changing display settings.'",
+    "manualSteps": [
+      "1단계: 문제가 특정 모니터 조합에서만 발생하는지 확인합니다. 모니터를 하나씩 연결해 HDR/VRR을 끈 상태와 켠 상태를 비교하여, 특정 조합에서만 검은 화면/깜빡임이 나타나는지 확인합니다.",
+      "2단계: 설정 > 시스템 > 디스플레이에서 HDR과 VRR(가변 재생 빈도) 상태를 확인하고, 가능하면 한 번에 하나씩만 켜서 증상이 사라지는지 확인합니다. 모니터 OSD에서 주사율, 색 심도, DSC/디스플레이 스트림 압축 관련 옵션을 확인합니다.",
+      "3단계: 그래픽 드라이버를 제조사 공식 드라이버로 최신 또는 이전 안정 버전으로 재설치하고, 다중 모니터 구성에서 케이블/포트를 바꾸어 DSC 협상이나 대역폭 문제가 있는지 확인합니다.",
+      "4단계: 이벤트 뷰어에서 시스템 및 응용 프로그램의 디스플레이/GPU 관련 이벤트를 확인하고, 위 스크립트로 모니터 지원 모드와 드라이버 버전을 기록한 뒤 필요 시 Microsoft 지원 또는 제조사 지원에 제공합니다."
+    ],
+    "manualSteps_en": [
+      "Step 1: Determine whether the issue occurs only with a specific monitor combination by connecting monitors one at a time and testing with HDR/VRR both off and on.",
+      "Step 2: In Settings > System > Display, check HDR and variable refresh rate (VRR) status, and test enabling only one at a time. Check the monitor OSD for refresh rate, color depth, and DSC/display stream compression options.",
+      "Step 3: Reinstall the GPU driver using the manufacturer's official driver as the latest or a previous stable version, and try a different cable/port with the multi-monitor setup to check for DSC negotiation or bandwidth issues.",
+      "Step 4: Check Event Viewer for display/GPU-related System and Application events, and use the script above to record monitor supported modes and driver versions before contacting Microsoft or the monitor/GPU vendor support if needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+    ],
+    "searchKeywords": [
+      "MPO DSC 불일치",
+      "다중 모니터 블랙스크린",
+      "HDR VRR 깜빡임",
+      "DXGI_ERROR_DEVICE_HUNG",
+      "Windows 11 디스플레이 플리커",
+      "monitor combination flicker"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T19:54:08.102+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-24T19:54:08.102+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798109648167-0"
   }
 ]
