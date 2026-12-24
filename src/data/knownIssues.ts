@@ -16172,11 +16172,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:31.563+09:00",
     "updatedAt": "2026-08-10T16:55:11.627+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:45.314+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776854646555-27",
@@ -16945,11 +16942,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
     ],
     "updatedAt": "2026-08-12T18:17:02.518+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:47.170+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776854649671-38",
@@ -16982,11 +16976,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
     ],
     "updatedAt": "2026-08-10T16:55:13.866+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:47.176+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1779438022452-0",
@@ -17098,11 +17089,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-24T18:55:15.088+09:00",
     "updatedAt": "2026-08-10T16:55:14.214+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800701e3-the-request-failed-due-to-a-fatal/42b3635b-8fde-4404-baeb-3c220a6713e8"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:47.591+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776854650249-40",
@@ -17169,11 +17157,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:44.131Z",
     "updatedAt": "2026-08-10T16:55:14.477+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/resolution-procedures#0xc1900101"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:47.549+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776684085176-0",
@@ -17210,12 +17195,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
     ],
     "updatedAt": "2026-08-10T16:55:14.595+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/the-requested-operation-could-not-be-completed-due-to-a-file-system-limitation-error-when-you-extend-a-highly-fragmented-file-in-windows-f0b4df9d-e4fb-f495-2079-05db8591c28f",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:48.510+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1783167803438-2",
@@ -17266,11 +17247,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
     ],
     "updatedAt": "2026-10-05T01:10:08.278Z",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:48.417+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1786526215749-31",
@@ -17308,11 +17286,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.749+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:48.960+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1785489366992-1",
@@ -17346,11 +17321,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-31T09:16:06.992Z",
     "updatedAt": "2026-08-10T16:55:14.832+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62726c-6489-52da-a372-3f5e14455f55"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:48.712+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776684728147-0",
@@ -17381,11 +17353,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
     ],
     "updatedAt": "2026-08-14T07:06:59.662Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:49.332+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776686221756-1",
@@ -17454,11 +17423,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/1162627/kms-activation-error-0xc004f074"
     ],
     "updatedAt": "2026-09-14T05:14:23.764Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:49.661+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776763699904-0",
@@ -17497,12 +17463,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
     ],
     "updatedAt": "2026-08-14T17:54:23.057+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x8009002d-when-signing-in/ec79b291-ee07-4bfd-a3df-b4618e007817",
-      "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:50.203+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17537,11 +17499,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T15:00:40.597+09:00",
     "updatedAt": "2026-08-10T16:55:15.438+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:51.346+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1784856849753-0",
@@ -17619,12 +17578,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:14:06.048+09:00",
     "updatedAt": "2026-08-10T16:55:15.682+09:00",
-    "brokenLinks": [
-      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update",
-      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:53.169+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17694,12 +17649,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.289+09:00",
     "updatedAt": "2026-08-10T16:55:15.933+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
-      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:51.827+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776684674068-1",
@@ -17733,11 +17684,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:31:14.068Z",
     "updatedAt": "2026-08-10T16:55:16.053+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:53.369+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1783162530055-1",
@@ -17807,12 +17755,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T08:17:09.600Z",
     "updatedAt": "2026-08-10T16:55:16.308+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-install/troubleshoot-app-install-windows-store",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:53.808+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1783165855829-0",
@@ -17849,12 +17793,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:50:55.829Z",
     "updatedAt": "2026-08-10T16:55:16.452+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d05-when-downloading-apps-from-the/7521501e-c247-4950-8919-ff37eb084920",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:54.364+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17892,12 +17832,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "updatedAt": "2026-09-02T03:38:29.484Z",
-    "brokenLinks": [
-      "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-blue-sn580-wd-black-sn770-unusable-on-win11-24h2/295555",
-      "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:55.948+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17933,11 +17869,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:39.981+09:00",
     "updatedAt": "2026-08-10T16:55:16.694+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:56.438+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1777699202501-3",
@@ -17974,11 +17907,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "updatedAt": "2026-08-10T16:55:16.834+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:56.696+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1790731324308-1",
@@ -18014,12 +17944,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.308Z",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-memory-integrity-incompatible/0e37a91a-8bb7-4db5-9e32-2d1f9706dbcd",
-      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:57.359+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1780726190963-3",
@@ -18056,12 +17982,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T15:09:50.963+09:00",
     "updatedAt": "2026-08-10T16:55:16.947+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/non-paged-pool-memory-leak/710f4435-08e8-4235-866a-1e9b25ec0d74",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:57.348+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1783164280331-1",
@@ -18098,12 +18020,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:24:40.331Z",
     "updatedAt": "2026-08-10T16:55:17.073+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-wdcsam64sys/3b140b9b-dfcb-485d-8f2c-567c29379685",
-      "https://support-en.wd.com/app/answers/detail/a_id/50416"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:58.195+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776936059630-1",
@@ -18134,11 +18052,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T09:20:59.630Z",
     "updatedAt": "2026-08-10T16:55:17.193+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T18:58:57.844+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -64611,5 +64526,41 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-12-24T01:30:49.839Z",
     "verificationStatus": "verified",
     "lastLinkCheckAt": "2026-12-24T10:34:25.720+09:00"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "TDR_VIDEO_TDR_FAILURE",
+    "title": "TDR 비디오_TDR_FAILURE: 화면 깜빡임 및 드라이버 복구",
+    "title_en": "TDR Video_TDR_FAILURE: Screen flickering and driver recovery",
+    "symptoms": "화면이 순간 blackout 되거나 깜빡이며, 'TDR이 발생했습니다. 드라이버가 다시 시작되었습니다' 메시지가 표시됩니다. 게임 또는 heavy 그래픽 작업 중 주로 발생합니다.",
+    "symptoms_en": "Screen momentarily goes black or flickers, with message 'TDR has occurred. The driver has been restarted.' Primarily occurs during gaming or heavy graphics workloads.",
+    "script": "Get-EventLog -LogName System -Source 'Display' -After (Get-Date).AddMinutes(-5) | Select-Object TimeGenerated, EventID, Message | Format-List",
+    "manualSteps": [
+      "1. 레지스트리 편집기(regedit)에서 TdrLevel 값을 0에서 1로 변경",
+      "2. 시스템 재부팅 후 TDR 타임아웃 시간 연장 확인",
+      "3. 그래픽 카드 오버클럭 설정 초기화 또는 해제",
+      "4. 최신 그래픽 드라이버로 업데이트 후 안정성 테스트 실행"
+    ],
+    "manualSteps_en": [
+      "1. In Registry Editor (regedit), change TdrLevel value from 0 to 1",
+      "2. Restart system and verify extended TDR timeout",
+      "3. Reset or disable graphics card overclocking settings",
+      "4. Update to latest graphics driver and run stability test"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T19:16:52.548+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-24T19:16:52.548+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798107412613-0"
   }
 ];
