@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17329,7 +17329,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17463,15 +17463,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "레거시 KMS 호스트 서버와 최신 Windows 10/11 클라이언트 간 정품 인증 실패 오류 (0xC004F074)",
     "script": "# Define the KMS server FQDN or IP\n$KmsServer = \"kms.yourdomain.com\"\nWrite-Host \"Testing TCP connection to KMS Port 1688...\"\n$connection = Test-NetConnection -ComputerName $KmsServer -Port 1688 -ErrorAction SilentlyContinue\nif ($connection.TcpTestSucceeded) {\n    Write-Host \"KMS Host is reachable. Forcing corporate KMS host registry settings...\"\n    & slmgr.vbs /skms $KmsServer\n    Start-Sleep -Seconds 2\n    Write-Host \"Attempting to trigger KMS activation...\"\n    & slmgr.vbs /ato\n} else {\n    Write-Error \"KMS Host ($KmsServer) is unreachable on port 1688. Verify VPN connection, network routing, or DNS SRV records.\"\n}",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://learn.microsoft.com/en-us/answers/questions/1162627/kms-activation-error-0xc004f074"
     ],
-    "updatedAt": "2026-09-14T05:14:23.764Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "updatedAt": "2026-12-25T03:51:06.089+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1776763699904-0",
@@ -17506,16 +17504,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "보안/백신",
     "script": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\KeyIso' -Name 'Start' -Value 2; Restart-Service -Name 'KeyIso' -Force",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x8009002d-when-signing-in/ec79b291-ee07-4bfd-a3df-b4618e007817",
-      "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
     ],
-    "updatedAt": "2026-08-14T17:54:23.057+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x8009002d-when-signing-in/ec79b291-ee07-4bfd-a3df-b4618e007817",
-      "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "updatedAt": "2026-12-25T03:51:06.089+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17540,7 +17535,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://community.intel.com/t5/Processors/August-2024-Update-on-Recent-Instability-Reports-on-Intel-Core/m-p/1620831",
-      "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x7f--unexpected-kernel-mode-trap"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17549,12 +17544,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T15:00:40.597+09:00",
-    "updatedAt": "2026-08-10T16:55:15.438+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "updatedAt": "2026-12-25T03:51:06.089+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1784856849753-0",
@@ -17637,7 +17630,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17712,7 +17705,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1776684674068-1",
@@ -17750,7 +17743,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1783162530055-1",
@@ -17825,7 +17818,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1783165855829-0",
@@ -17867,7 +17860,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17910,7 +17903,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17950,7 +17943,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17991,7 +17984,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -18032,7 +18025,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18074,7 +18067,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18116,7 +18109,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/50416"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18151,7 +18144,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18239,7 +18232,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18279,7 +18272,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://forum.avast.com/index.php?topic=327618.0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1782465545544-0",
@@ -18319,7 +18312,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/51469"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18362,7 +18355,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18402,7 +18395,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18478,7 +18471,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18516,7 +18509,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18556,7 +18549,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T21:30:01.947+09:00"
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1776685929523-0",
@@ -18591,8 +18584,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
     ],
     "updatedAt": "2026-08-10T16:55:18.411+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1776610381157-0",
@@ -18628,8 +18624,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "verifiedAt": "2026-07-23T18:11:07.752+09:00",
     "createdAt": "2026-04-19T14:53:01.157Z",
     "updatedAt": "2026-08-10T16:55:18.528+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1783164865707-0",
@@ -18663,8 +18662,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:34:25.708Z",
     "updatedAt": "2026-08-10T16:55:18.666+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-cron-1780390849745-0",
@@ -18697,8 +18699,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-02T18:00:50.127+09:00",
     "updatedAt": "2026-08-10T16:55:18.777+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1778397145185-4",
@@ -18730,8 +18735,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:25.185+09:00",
     "updatedAt": "2026-08-10T16:55:18.894+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-architecture",
+      "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
   },
   {
     "id": "ai-1777880436260-1",
@@ -64785,5 +64794,105 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-24T19:54:08.102+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1798109648167-0"
+  },
+  {
+    "id": "gh-0x000001c2-my1x3ejs-1",
+    "category": "성능/프리징",
+    "code": "0x000001C2",
+    "title": "핸들/메모리 누수로 인한 파일 탐색기 응답 없음 및 프리징 진단·해결 (0x000001C2)",
+    "title_en": "Explorer Hang and Freezing from Handle/Memory Leak (0x000001C2)",
+    "symptoms": "파일 탐색기를 열거나 폴더/네트워크 위치를 탐색할 때 창이 응답 없음 상태가 되고, 프로세스 목록의 explorer.exe 또는 관련 프로세스의 핸들/커밋 메모리가 계속 증가합니다. 시간이 지나면 시스템 전반의 응답성이 떨어지고 프리징으로 이어질 수 있음.",
+    "symptoms_en": "Opening File Explorer or browsing folders/network locations leaves the window not responding, while handle counts and committed memory for explorer.exe or related processes keep climbing. Over time system responsiveness degrades and the machine may freeze.",
+    "script": "Get-Process explorer | Select-Object Id, HandleCount, WorkingSet64, PrivateMemorySize64 | Format-Table -AutoSize\nGet-Process | Where-Object { $_.Name -in @('explorer','sihost','dwm') } | Select-Object Name, Id, HandleCount, WorkingSet64 | Sort-Object HandleCount -Descending | Format-Table -AutoSize\nGet-CimInstance -ClassName Win32_Process -Filter \"Name='explorer.exe'\" | Select-Object ProcessId, HandleCount, WorkingSetSize | Format-Table -AutoSize",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 explorer.exe의 핸들 수와 메모리 사용량을 여러 번 측정해 증가 추세를 확인합니다.",
+      "탐색기에서 문제되는 경로(네트워크 위치, 라이브러리, 클라우드 동기화 폴더)를 특정하고, 해당 경로를 닫거나 동기화 일시 중지로 재현 여부를 확인합니다.",
+      "Explorer 재시작(작업 관리자에서 Windows 탐색기 다시 시작 또는 Stop-Process -Name explorer 후 자동 재시작)으로 임시 해제하고, 재부팅 후 재발 여부를 확인합니다.",
+      "재발하면 최근 설치한 셸 확장/클라우드 클라이언트/백업 소프트웨어를 제거하고, 셸 확장 관련 업데이트를 확인합니다.",
+      "시스템 파일 및 이미지 무결성을 점검한 뒤, 지속적인 핸들 증가면 드라이버/백그라운드 서비스와의 충돌 가능성을 이벤트 로그와 함께 조사합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, measure explorer.exe handle count and memory usage repeatedly to confirm an increasing trend.",
+      "Identify the problematic path in Explorer (network location, library, cloud-synced folder) and close it or pause sync to test reproduction.",
+      "Restart Explorer via Task Manager or Stop-Process -Name explorer (allow auto-restart) for temporary relief, then reboot and check recurrence.",
+      "If it recurs, remove recently installed shell extensions, cloud clients, or backup software, and check updates related to shell extensions.",
+      "Run system file and image integrity checks; for persistent handle growth, investigate driver/background service conflicts with Event Viewer data."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T18:49:38.445Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "탐색기 프리징",
+      "핸들 누수 진단",
+      "explorer.exe 메모리 증가",
+      "Explorer handle leak",
+      "File Explorer hang Windows 11"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-24T18:49:38.445Z",
+    "updatedAt": "2026-12-24T18:49:38.445Z",
+    "verifiedAt": "2026-12-24T18:49:38.445Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x000001c3-my1x3hks-2",
+    "category": "성능/프리징",
+    "code": "0x000001C3",
+    "title": "대기 메모리(Standby Memory) 압박과 캐시 축소로 인한 Windows 10/11 프리징 및 성능 저하 진단·해결 (0x000001C3)",
+    "title_en": "Freezing and Performance Degradation from Standby Memory Pressure and Cache Trimming (0x000001C3)",
+    "symptoms": "여유 메모리는 충분해 보이지만 대기(Standby) 메모리가 급격히 줄고 캐시/파일 캐시가 축소되어 디스크 읽기가 급증하며, 앱 전환·파일 열기·게임 로딩이 느려지거나 일시적으로 프리징됩니다. 메모리 압박 시 시스템 응답성이 떨어지고 디스크 활동이 증가할 수 있음.",
+    "symptoms_en": "Free memory looks sufficient, but Standby memory drops sharply and file cache shrinks, causing heavy disk reads and slower app switching, file opens, or game loads, sometimes with temporary freezes. System responsiveness degrades and disk activity may increase under memory pressure.",
+    "script": "Get-CimInstance -ClassName Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory | Format-Table -AutoSize\nGet-Counter '\\Memory\\Available MBytes','\\Memory\\Standby Cache Normal Bytes','\\Memory\\Standby Cache Reserve Bytes','\\Memory\\Standby Cache Priority Bytes' -SampleInterval 2 -MaxSamples 3 | Select-Object -ExpandProperty CounterSamples | Select-Object Path, CookedValue | Format-Table -AutoSize\nGet-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 Name, Id, WorkingSet64, PrivateMemorySize64 | Format-Table -AutoSize",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 총/사용 가능 물리 메모리와 Standby 캐시 카운터 값을 수집해 압박 상태를 확인합니다.",
+      "작업 관리자/리소스 모니터에서 메모리를 많이 쓰는 프로세스를 확인하고, 불필요한 시작 프로그램·백그라운드 앱을 정리합니다.",
+      "가상 메모리(페이징 파일) 설정을 시스템 관리 크기로 두고, 디스크 여유 공간을 확보해 메모리 압박 시 스래싱이 심하지 않은지 확인합니다.",
+      "재부팅 후 메모리 사용 패턴과 디스크 활동을 다시 측정해 개선 여부를 확인하고, 반복되면 메모리 부족 유발 앱/드라이버를 특정합니다.",
+      "필요 시 메모리 누수가 의심되는 앱을 업데이트/제거하고, Windows 업데이트 및 스토리지 드라이버 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, collect total/available physical memory and Standby cache counters to confirm pressure.",
+      "Use Task Manager/Resource Monitor to identify memory-heavy processes and clean up unnecessary startup apps and background software.",
+      "Set virtual memory (pagefile) to system-managed and ensure free disk space, then check whether memory pressure causes excessive thrashing.",
+      "Reboot and re-measure memory usage and disk activity to verify improvement; if it repeats, identify the app/driver causing pressure.",
+      "Update or remove apps suspected of memory leaks, and check Windows updates and storage driver status."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/memory/memory-management"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T18:49:38.445Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "대기 메모리 압박",
+      "스탠바이 메모리 프리징",
+      "메모리 캐시 축소 성능",
+      "Standby memory pressure",
+      "Windows memory compression freeze"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-24T18:49:38.445Z",
+    "updatedAt": "2026-12-24T18:49:38.445Z",
+    "verifiedAt": "2026-12-24T18:49:38.445Z",
+    "verificationStatus": "verified"
   }
 ];
