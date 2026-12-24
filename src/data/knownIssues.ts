@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -16876,7 +16876,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5044384-windows-11-version-24h2-known-issues-and-notifications-9cf0c96d-3141-4c12-9c9c-0d85942488a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1778397144210-2",
@@ -16901,7 +16901,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://www.intel.com/content/www/us/en/support/articles/000097126/processors.html",
-      "https://support.hp.com/us-en/document/ish_10851859-10851904-16"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x17e--microcode-revision-mismatch"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -16910,12 +16910,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.210+09:00",
-    "updatedAt": "2026-08-10T16:55:13.627+09:00",
-    "brokenLinks": [
-      "https://support.hp.com/us-en/document/ish_10851859-10851904-16"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "updatedAt": "2026-12-24T10:32:13.972+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776764106992-1",
@@ -16949,11 +16947,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
     ],
     "updatedAt": "2026-08-12T18:17:02.518+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-51--registry-error"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776854649671-38",
@@ -16986,11 +16982,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
     ],
     "updatedAt": "2026-08-10T16:55:13.866+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/1987541/windows-11-24h2-unidentified-network-issue"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-cron-1779438022452-0",
@@ -17001,7 +16995,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "Windows 11 24H2 및 2024년 후반기 업데이트 이후 DHCP IP 할당 실패 오류 (169.254.x.x 자동 구성 주소 발생)",
     "sourceUrls": [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-doesnt-have-a-valid-ip/bb83a54b-b0b3-469a-9e32-051834241e30",
-      "https://www.reddit.com/r/WindowsHelp/comments/1g9x8zo/windows_11_24h2_wifi_no_valid_ip_configuration/"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2"
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "windowsVersions": [
@@ -17026,13 +17020,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "[Restart Network Adapter] Open Device Manager (devmgmt.msc), expand 'Network adapters', right-click your active Wi-Fi or Ethernet adapter, select 'Disable device', and then select 'Enable device' again.",
       "[Reboot System] Restart your PC completely to ensure all network configuration changes take effect, then test the connection."
     ],
-    "updatedAt": "2026-08-10T16:55:13.986+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-wifi-doesnt-have-a-valid-ip/bb83a54b-b0b3-469a-9e32-051834241e30",
-      "https://www.reddit.com/r/WindowsHelp/comments/1g9x8zo/windows_11_24h2_wifi_no_valid_ip_configuration/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "updatedAt": "2026-12-24T10:32:13.972+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-cron-1786161635101-2",
@@ -17058,7 +17049,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Once completed, reboot your system normally."
     ],
     "sourceUrls": [
-      "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-11-kb5043145-update-causing-boot-loops-bsods/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17066,12 +17057,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-08T13:00:35.353+09:00",
-    "updatedAt": "2026-08-10T16:55:14.100+09:00",
-    "brokenLinks": [
-      "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-11-kb5043145-update-causing-boot-loops-bsods/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "updatedAt": "2026-12-24T10:32:13.972+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1782294915088-3",
@@ -17107,11 +17096,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-24T18:55:15.088+09:00",
     "updatedAt": "2026-08-10T16:55:14.214+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800701e3-the-request-failed-due-to-a-fatal/42b3635b-8fde-4404-baeb-3c220a6713e8"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776854650249-40",
@@ -17178,11 +17165,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:44.131Z",
     "updatedAt": "2026-08-10T16:55:14.477+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/resolution-procedures#0xc1900101"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776684085176-0",
@@ -17219,12 +17204,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
     ],
     "updatedAt": "2026-08-10T16:55:14.595+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/the-requested-operation-could-not-be-completed-due-to-a-file-system-limitation-error-when-you-extend-a-highly-fragmented-file-in-windows-f0b4df9d-e4fb-f495-2079-05db8591c28f",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/file-system-limitation-decompression-error"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1783167803438-2",
@@ -17279,7 +17261,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1786526215749-31",
@@ -17317,11 +17299,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.749+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17359,7 +17339,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62726c-6489-52da-a372-3f5e14455f55"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776684728147-0",
@@ -17390,11 +17370,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
     ],
     "updatedAt": "2026-08-14T07:06:59.662Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776686221756-1",
@@ -17463,11 +17441,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/1162627/kms-activation-error-0xc004f074"
     ],
     "updatedAt": "2026-09-14T05:14:23.764Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776763699904-0",
@@ -17506,12 +17482,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
     ],
     "updatedAt": "2026-08-14T17:54:23.057+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x8009002d-when-signing-in/ec79b291-ee07-4bfd-a3df-b4618e007817",
-      "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17550,7 +17523,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1784856849753-0",
@@ -17629,11 +17602,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-06-06T13:14:06.048+09:00",
     "updatedAt": "2026-08-10T16:55:15.682+09:00",
     "brokenLinks": [
-      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update",
-      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
+      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17704,11 +17676,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-05-10T16:12:24.289+09:00",
     "updatedAt": "2026-08-10T16:55:15.933+09:00",
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
       "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776684674068-1",
@@ -17746,7 +17717,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1783162530055-1",
@@ -17816,12 +17787,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T08:17:09.600Z",
     "updatedAt": "2026-08-10T16:55:16.308+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-install/troubleshoot-app-install-windows-store",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1783165855829-0",
@@ -17858,12 +17826,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:50:55.829Z",
     "updatedAt": "2026-08-10T16:55:16.452+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d05-when-downloading-apps-from-the/7521501e-c247-4950-8919-ff37eb084920",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17906,7 +17871,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17946,7 +17911,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17983,11 +17948,9 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "updatedAt": "2026-08-10T16:55:16.834+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-24T04:05:55.659+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -18024,7 +17987,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.308Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18062,7 +18026,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-06-06T15:09:50.963+09:00",
     "updatedAt": "2026-08-10T16:55:16.947+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18099,8 +18064,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:24:40.331Z",
     "updatedAt": "2026-08-10T16:55:17.073+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support-en.wd.com/app/answers/detail/a_id/50416"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18131,8 +18099,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T09:20:59.630Z",
     "updatedAt": "2026-08-10T16:55:17.193+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18171,7 +18142,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-05-20T20:11:19.331+09:00",
     "updatedAt": "2026-08-10T16:55:17.312+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-24T10:32:13.972+09:00"
   },
   {
     "id": "ai-1783168297710-1",
@@ -64602,6 +64574,53 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-23T19:03:28.447Z",
     "updatedAt": "2026-12-23T19:03:28.447Z",
     "verifiedAt": "2026-12-23T19:03:28.447Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-dpc-latency-spike-my0vzc1c-1",
+    "category": "성능/프리징",
+    "code": "DPC_LATENCY_SPIKE",
+    "title": "DPC 지연 시간 급증으로 인한 전체 시스템 프리징 및 입력 지연 진단·해결",
+    "title_en": "DPC Latency Spikes Causing System Freezes and Input Lag: Diagnosis and Repair",
+    "symptoms": "특정 드라이버(특히 구형 USB 오디오/직렬 어댑터, 네트워크 드라이버)의 DPC 처리 지연으로 마우스·키보드 입력이 끊기고, 창 전환·게임 중 화면이 수 초간 멈추는 현상이 발생합니다. 작업 관리자에서 CPU 사용률은 낮은데 체감 지연이 크고, LatencyMon에서 DPC/ISR 지연이 반복적으로 치솟습니다. Windows 10/11 모두에서 드라이버 업데이트나 전원 관리 설정 변경 후 나타날 수 있습니다.",
+    "symptoms_en": "High DPC processing time from specific drivers (often older USB audio/serial or network drivers) causes dropped mouse/keyboard input and multi-second screen freezes during window switching or gaming. Task Manager CPU may look low while perceived lag is high, and LatencyMon shows repeated DPC/ISR spikes. This can occur on Windows 10 and 11 after driver updates or power-management changes.",
+    "script": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, CPU, WorkingSet | Format-Table -AutoSize\nGet-CimInstance Win32_PerfRawData_PerfOS_Processor | Select-Object Name, PercentProcessorTime | Format-Table -AutoSize\nGet-CimInstance Win32_PnPEntity | Where-Object { $_.Status -ne 'OK' } | Select-Object Name, Status, DeviceID | Format-Table -AutoSize\nGet-Service | Where-Object { $_.Status -eq 'Running' -and $_.StartType -eq 'Auto' } | Select-Object -First 20 Name, DisplayName | Format-Table -AutoSize",
+    "manualSteps": [
+      "LatencyMon 또는 유사한 도구로 10~15분간 측정해 가장 높은 DPC/ISR 지연을 유발하는 드라이버 이름을 확인합니다.",
+      "해당 장치의 제조사 최신 드라이버를 설치하고, 가능하면 Windows 기본 구버전 드라이버로 롤백해 비교합니다.",
+      "장치 관리자에서 해당 장치의 전원 관리 '이 장치를 끄어 전원을 절약' 옵션을 해제하고, USB 선택적 일시 중단 및 PCIe 링크 상태 전원 관리 설정을 조정합니다.",
+      "재부팅 후 동일 작업을 반복해 지연이 감소했는지 확인하고, 필요하면 클린 부팅으로 서드파티 서비스/드라이버 영향을 분리합니다.",
+      "시스템 파일과 디스크 상태를 점검합니다: sfc /scannow 및 DISM /Online /Cleanup-Image /RestoreHealth 실행 후 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Use LatencyMon or a similar tool for 10-15 minutes and identify the driver causing the highest DPC/ISR latency.",
+      "Install the device manufacturer's latest driver, or roll back to the previous Windows driver to compare behavior.",
+      "In Device Manager, disable the device's power-saving 'allow the computer to turn off this device' option, and adjust USB selective suspend and PCIe link-state power management.",
+      "Reboot and repeat the same workload to confirm improvement; if needed, use a clean boot to isolate third-party services/drivers.",
+      "Check system files and disk health: run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth, then reboot."
+    ],
+    "sourceUrls": [],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "DPC 지연 프리징",
+      "DPC latency freeze",
+      "LatencyMon 드라이버",
+      "입력 지연 해결",
+      "드라이버 DPC 스파이크"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-24T01:30:49.839Z",
+    "updatedAt": "2026-12-24T01:30:49.839Z",
+    "verifiedAt": "2026-12-24T01:30:49.839Z",
     "verificationStatus": "verified"
   }
 ];

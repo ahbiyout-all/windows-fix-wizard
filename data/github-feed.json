@@ -1,15 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-23T19:03:28.447Z",
+  "lastCollectedAt": "2026-12-24T01:30:49.839Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "성능/프리징",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1685,
+  "totalIssuesCount": 1686,
   "newIssues": [
     {
-      "id": "gh-0x8889002e-my0i6459-1",
-      "code": "0x8889002E",
-      "title": "Windows 10/11 오디오 끝점 형식 협상 실패(0x8889002E) — WASAPI/오디오 엔진과 앱 간 샘플레이트·채널 구성 불일치 진단",
-      "category": "오디오/사운드"
+      "id": "gh-dpc-latency-spike-my0vzc1c-1",
+      "code": "DPC_LATENCY_SPIKE",
+      "title": "DPC 지연 시간 급증으로 인한 전체 시스템 프리징 및 입력 지연 진단·해결",
+      "category": "성능/프리징"
     }
   ]
 }
