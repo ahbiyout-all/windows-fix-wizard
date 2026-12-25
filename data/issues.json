@@ -64648,5 +64648,137 @@
     "createdAt": "2026-12-24T19:16:52.548+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1798107412613-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "VIDEO_TDR_FAILURE",
+    "title": "Windows 11/10 화면 깜빡임과 GPU 드라이버 복구(TDR) 반복: nvlddmkm/amdkmdag 응답 지연 진단 및 복구",
+    "title_en": "Windows 11/10 Screen Flicker and Repeated GPU Driver Recovery (TDR): Diagnosing nvlddmkm/amdkmdag Timeouts",
+    "symptoms": "게임이나 3D 앱 실행 중 화면이 순간적으로 깜빡이거나 검은 화면이 된 뒤 복구되며, 이벤트 뷰어에 디스플레이 드라이버가 응답하지 않아 복구되었다는 TDR(Timeout Detection and Recovery) 기록이 남습니다. 원인은 GPU 드라이버의 장시간 작업, 전원 관리/오버클럭, 드라이버 버전 불일치 등이며, nvlddmkm.sys(NVIDIA) 또는 amdkmdag.sys(AMD) 관련 오류가 반복될 수 있습니다.",
+    "symptoms_en": "During games or 3D apps the screen flickers or goes black briefly and then recovers, and Event Viewer records a display driver timeout/recovery (TDR). Causes include long GPU driver work, power management/overclocking, or driver version mismatches; nvlddmkm.sys (NVIDIA) or amdkmdag.sys (AMD) errors may repeat.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그의 디스플레이 드라이버 응답 중단(TDR) 기록과 발생 시각, 실행 중이던 앱을 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 드라이버로 최신 또는 검증된 버전으로 업데이트한 뒤 재부팅합니다.",
+      "오버클럭/언더볼트 설정과 GPU 전원 관리 옵션을 기본값으로 되돌리고, 노트북은 전원 연결 상태에서 재현 여부를 확인합니다.",
+      "문제가 계속되면 클린 부팅으로 타사 앱/드라이버 영향을 배제하고, 필요 시 시스템 복원 또는 드라이버 롤백을 검토합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer, check the System log for display driver timeout/recovery (TDR) records, timestamps, and the app in use.",
+      "Update the GPU driver to the latest or validated version from the manufacturer, then reboot.",
+      "Reset overclocking/undervolting and GPU power management settings to defaults; on laptops, retest while plugged in.",
+      "If it persists, use a clean boot to rule out third-party apps/drivers and consider system restore or driver rollback if needed."
+    ],
+    "searchKeywords": [
+      "TDR",
+      "VIDEO_TDR_FAILURE",
+      "nvlddmkm",
+      "amdkmdag",
+      "그래픽 드라이버 복구",
+      "화면 깜빡임"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:17:21.928+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-25T19:17:21.928+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798193845744-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x88890031",
+    "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림/깜빡임 및 디스플레이 재열거 문제 진단",
+    "title_en": "Windows 11/10 Multi-Monitor DPI Scaling Mismatch: Blurry/Flickering Displays and Re-enumeration Issues",
+    "symptoms": "모니터가 여러 대일 때 해상도/주사율/배율(DPI)이 다른 디스플레이를 오가면 특정 앱 텍스트가 흐리게 보이거나 창이 엉뚱한 배율로 열리고, 모니터 연결/재열거 시 디스플레이가 일시적으로 깜빡이거나 인식이 불안정할 수 있습니다. 이는 디스플레이 배율 정책과 앱 DPI 인식, 드라이버/포트 구성 간 불일치가 원인일 수 있습니다.",
+    "symptoms_en": "With multiple monitors of different resolution/refresh rate/scaling, some apps show blurry text or open at the wrong DPI, and reconnecting/re-enumerating displays can cause brief flicker or unstable detection. Causes include DPI scaling policy, app DPI awareness, and driver/port configuration mismatches.",
+    "script": "Get-CimInstance -Namespace root/cimv2 -ClassName Win32_VideoController | Select-Object Name, CurrentHorizontalResolution, CurrentVerticalResolution, VideoModeDescription | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 디스플레이에서 각 모니터의 배율(100%/125% 등)과 해상도, 주사율을 확인하고 모니터별로 적절히 설정합니다.",
+      "문제가 되는 앱의 속성 > 호환성 > 높은 DPI 설정 변경에서 '배율 재정의' 동작을 시험해 앱별 동작을 확인합니다.",
+      "모니터 케이블/포트를 바꾸고, 가능하면 동일 배율·주사율 구성으로 테스트해 하드웨어/포트 문제인지 구분합니다.",
+      "그래픽 드라이버를 최신 공식 버전으로 업데이트한 뒤 재부팅하고, 다중 모니터 구성에서 재현 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Display, check and set scaling, resolution, and refresh rate per monitor.",
+      "For affected apps, use Properties > Compatibility > Change high DPI settings and test scaling override behavior.",
+      "Try different cables/ports and test with matched scaling/refresh rates to isolate hardware/port issues.",
+      "Update the GPU driver to the latest official version, reboot, and retest the multi-monitor setup."
+    ],
+    "searchKeywords": [
+      "DPI 스케일링",
+      "다중 모니터",
+      "디스플레이 깜빡임",
+      "배율",
+      "모니터 재열거"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/powertoys/power-display"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:17:25.682+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-25T19:17:25.682+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798193845748-1"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0005",
+    "title": "TDR GPU 재설정: nvlddmkm/amdkmdag 응답 지연",
+    "title_en": "TDR GPU Reset: nvlddmkm/amdkmdag Response Delay",
+    "symptoms": "화면이 검은색으로 변하거나 'Windows가 디스플레이 드라이버를 다시 시작했습니다' 메시지가 나타남. 게임 또는 3D 앱 실행 중 GPU가 응답하지 않아 시스템이 일시적으로 화면을 끄고 드라이버를 재설정함. 로그에 TDR_TIMEOUT_DETECTED가 표시될 수 있음.",
+    "symptoms_en": "Screen goes black or 'Windows has recovered your display driver' message appears. GPU does not respond while running games or 3D apps. System temporarily turns off the display and resets the driver. TDR_TIMEOUT_DETECTED may appear in logs.",
+    "script": "Get-ItemPropertyValue -Path 'HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\VideoSettings' -Name 'TdrLevel' | Select-Object -ExpandProperty PropertyValue",
+    "manualSteps": [
+      "레지스트리 편집기( regedit )를 관리자 권한으로 실행합니다.",
+      "다음 경로로 이동합니다: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT\\CurrentVersion\\VideoSettings",
+      "오른쪽 창에서 'TdrLevel' 값을 찾습니다. 값이 없으면 새 DWORD(32비트) 값을 이름으로 'TdrLevel'을 만들어 생성합니다.",
+      "값 데이터를 '2'로 설정합니다(즉시 재설정).",
+      "변경 사항을 저장하고 컴퓨터를 다시 시작합니다."
+    ],
+    "manualSteps_en": [
+      "Run Registry Editor ( regedit ) as administrator.",
+      "Navigate to the following path: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT\\CurrentVersion\\VideoSettings",
+      "In the right pane, find the 'TdrLevel' value. If it does not exist, create a new 32-bit DWORD value named 'TdrLevel'.",
+      "Set the value data to '2' (immediate reset).",
+      "Save changes and restart the computer."
+    ],
+    "searchKeywords": [
+      "TDR GPU 재설정",
+      "nvlddmkm 응답 지연",
+      "amdkmdag TDR",
+      "0x887A0005",
+      "그래픽 드라이버 응답 없음"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x117---video-tdr-timeout-detected"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:17:39.960+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-25T19:17:39.960+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798193860045-0"
   }
 ]

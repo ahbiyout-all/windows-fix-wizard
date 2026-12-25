@@ -1,40 +1,28 @@
 {
-  "lastCollectedAt": "2026-12-25T09:40:07.702Z",
-  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "오디오/사운드",
+  "lastCollectedAt": "2026-12-25T10:17:40.271Z",
+  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
+  "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 1686,
+  "totalIssuesCount": 1689,
   "source": "watchdog-catchup",
   "newIssues": [
     {
-      "id": "ai-cron-1798191578401-0",
+      "id": "ai-cron-1798193845744-0",
+      "code": "VIDEO_TDR_FAILURE",
+      "title": "Windows 11/10 화면 깜빡임과 GPU 드라이버 복구(TDR) 반복: nvlddmkm/amdkmdag 응답 지연 진단 및 복구",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "ai-cron-1798193845748-1",
+      "code": "0x88890031",
+      "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림/깜빡임 및 디스플레이 재열거 문제 진단",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "ai-cron-1798193860045-0",
       "code": "0x887A0005",
-      "title": "MPO 플리커 및 DSC 불일치로 인한 다중 모니터 HDR/VRR 블랙스크린",
+      "title": "TDR GPU 재설정: nvlddmkm/amdkmdag 응답 지연",
       "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798191589720-0",
-      "code": "0x887A0027",
-      "title": "Windows 11/10 HDR/VRR 블랙스크린 및 화면 깜빡임: MPO 활성 다중 모니터에서 DSC 협상 실패와 GPU 리셋이 반복되는 디스플레이 경로 진단",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798191597709-0",
-      "code": "0x80070017",
-      "title": "Windows 파일 복사/저장 중 0x80070017 (데이터 오류, CRC 불일치) — NTFS/저장 매체 손상 진단 및 복구",
-      "category": "파일 시스템/저장소"
-    },
-    {
-      "id": "ai-cron-1798191598371-1",
-      "code": "0x80070005",
-      "title": "0x80070005 네트워크 공유/드라이브 매핑 액세스 거부 — SMB 자격 증명 및 공유 권한 충돌",
-      "category": "네트워크"
-    },
-    {
-      "id": "ai-cron-1798191607482-0",
-      "code": "0x88890018",
-      "title": "Windows 11/10 오디오 끝점 초기화 실패: AUDCLNT_E_NOT_INITIALIZED (0x88890018) — WASAPI 독점 모드/오디오 엔진 세션 데드락 진단 및 복구",
-      "category": "오디오/사운드"
     }
   ]
 }
