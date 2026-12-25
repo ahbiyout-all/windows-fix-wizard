@@ -64780,5 +64780,340 @@
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798193860045-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "DXGI_ERROR_DEVICE_HUNG (0x887A0006) 다중 모니터 HDR/VRR 환경에서 GPU 응답 지연 진단",
+    "title_en": "DXGI_ERROR_DEVICE_HUNG (0x887A0006) Diagnosing GPU Response Delays in Multi-Monitor HDR/VRR Environments",
+    "symptoms": "여러 모니터와 HDR/VRR이 활성화된 상태에서 그래픽 응용 프로그램이 응답하지 않거나 화면이 잠시 멈췄다가 복구됩니다. 원인은 다중 디스플레이 파이프라인과 가변 주사율 전환 시 GPU 작업 큐가 지연되어 DXGI가 디바이스 행(hang)을 보고하는 경우가 많습니다. 기존 0x887A0006 항목과 달리, 본 가이드는 단일 앱 행이 아닌 다중 모니터 구성에서의 주사율/HDR 전환 및 MPO 관련 지연을 다룹니다.",
+    "symptoms_en": "With multiple monitors and HDR/VRR enabled, a graphics application becomes unresponsive or the screen freezes briefly and then recovers. The cause is often a delayed GPU work queue during display mode, refresh-rate, or HDR/VRR transitions across the multi-display pipeline, leading DXGI to report a device hang. Unlike the existing single-application 0x887A0006 case, this guide addresses multi-monitor refresh-rate/HDR transition and MPO-related latency.",
+    "script": "Get-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-Table -AutoSize\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | ForEach-Object { [PSCustomObject]@{ InstanceName=$_.InstanceName; Manufacturer=(-join $_.ManufacturerName | ForEach-Object {[char]$_}); Product=(-join $_.ProductName | ForEach-Object {[char]$_}) } } | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 각 모니터의 해상도, 주사율, HDR 및 동적 새로 고침 빈도 설정을 확인하고 문제가 발생하는 전환 조합을 기록합니다.",
+      "그래픽 드라이버를 제조사 공식 도구로 최신 버전으로 업데이트한 뒤, 문제가 지속되면 해당 모니터의 HDR 또는 VRR을 하나씩 비활성화하여 원인을 분리합니다.",
+      "이벤트 뷰어에서 시스템 로그의 디스플레이 및 GPU 관련 경고와 응용 프로그램 오류를 확인하고, 재현 시각과 모니터 구성 정보를 함께 기록합니다.",
+      "원격 관리 환경에서는 다중 모니터 구성을 유지한 채 진단 도구를 실행하고, 드라이버 롤백 또는 클린 부팅으로 그래픽 소프트웨어 충돌 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Display, check resolution, refresh rate, HDR, and dynamic refresh rate settings for each monitor and record which transition combinations trigger the issue.",
+      "Update the graphics driver to the latest version using the vendor's official tool; if the issue persists, disable HDR or VRR on the affected monitor one at a time to isolate the cause.",
+      "Check Event Viewer under System logs for display- and GPU-related warnings and application errors, and record the reproduction time along with the monitor configuration.",
+      "In remote-managed environments, run diagnostic tools while preserving the multi-monitor configuration, and use driver rollback or clean boot to check for graphics software conflicts."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_HUNG",
+      "0x887A0006",
+      "multi-monitor flicker",
+      "HDR VRR flicker",
+      "GPU hang Windows 11"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/com/com-error-codes-10"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194521327-0",
+    "createdAt": "2026-12-25T19:26:20.221+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:28:45.164+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x8007007B",
+    "title": "0x8007007B 네트워크 공유/드라이버 패키지 설치 실패와 디스플레이 드라이버 서명/경로 문제 진단",
+    "title_en": "0x8007007B: Diagnosing Network Share or Driver Package Installation Failures Affecting Display Drivers",
+    "symptoms": "그래픽 드라이버 패키지나 드라이버 관련 설치 파일을 네트워크 공유에서 가져올 때 0x8007007B(오류 있는 네트워크 경로/접근 실패)가 발생하며, 그 결과 디스플레이 드라이버 설치가 중단되거나 재부팅 후 화면 설정이 초기화될 수 있습니다. 원인은 공유 권한/경로 오류, 프록시 또는 오프라인 파일 문제, 그리고 설치 프로그램이 서명된 드라이버 패키지를 찾지 못하는 상황이 겹치는 경우가 많습니다.",
+    "symptoms_en": "When a graphics driver package or driver-related installer is retrieved from a network share, 0x8007007B (network path/access failure) can occur, causing display driver installation to stop or display settings to reset after reboot. Common causes include share permissions/path errors, proxy or Offline Files issues, and the installer failing to locate a signed driver package.",
+    "script": "$ErrorActionPreference = 'Continue'\nTest-NetConnection -ComputerName '<share-host>' -Port 445 -InformationLevel Detailed\nGet-SmbConnection | Select-Object ServerName, ShareName, Dialect, NumOpens\nGet-ChildItem -Path '<local-driver-folder>' -Filter *.inf | Select-Object FullName, Length, LastWriteTime",
+    "manualSteps": [
+      "문제가 발생한 설치 경로(네트워크 공유 또는 다운로드 위치)를 확인하고, 공유 이름/경로와 계정 권한이 정확한지 점검합니다.",
+      "같은 네트워크에서 다른 파일로 공유 접근이 되는지 확인하고, 프록시/방화벽/오프라인 파일 설정을 점검한 뒤 가능하면 로컬 폴더에 드라이버 패키지를 내려받아 설치합니다.",
+      "장치 관리자 > 디스플레이 어댑터에서 드라이버 상태를 확인하고, 공식 설치 프로그램으로 로컬 패키지의 드라이버를 재설치한 뒤 재부팅합니다.",
+      "재발 시 이벤트 뷰어에서 설치 실패 시각의 시스템/응용 프로그램 오류를 확인하고, 조직 환경이면 IT 관리자에게 공유 정책과 드라이버 배포 경로를 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Confirm the installation path (network share or download location) used when the problem occurred, and verify the share name/path and account permissions.",
+      "Test whether other files can be accessed from the same share, check proxy/firewall/Offline Files settings, and if possible download the driver package to a local folder before installing.",
+      "Check the driver status under Device Manager > Display adapters, reinstall the driver from the local package using the official installer, then reboot.",
+      "If it recurs, check Event Viewer for System/Application errors around the installation failure time; in organizational environments, ask IT admins about share policy and driver deployment paths."
+    ],
+    "searchKeywords": [
+      "0x8007007B",
+      "network share driver",
+      "driver installation failed",
+      "display driver",
+      "SMB access",
+      "Windows Update driver"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194525178-1",
+    "createdAt": "2026-12-25T19:27:31.603+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:28:49.415+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890004",
+    "title": "WASAPI 독점 모드 오디오 끊김 및 장치 초기화 실패 (0x88890004)",
+    "title_en": "WASAPI Exclusive Mode Audio Glitches and Device Initialization Failure (0x88890004)",
+    "symptoms": "음악/영상 재생 중 간헐적 끊김, 잡음, 또는 앱이 '오디오 장치를 사용할 수 없음' 오류를 표시하며 WASAPI 독점 모드에서만 증상이 발생합니다. 원인은 오디오 드라이버와 앱 간 샘플 레이트/버퍼 협상 실패, 오디오 끝점 재열거, 또는 독점 모드 잠금 충돌입니다. 기존 AUDCLNT_E_DEVICE_INVALIDATED(0x88890018/0x88890019) 및 AUDCLNT_E_NOT_INITIALIZED(0x88890006)와는 달리, 이 코드는 독점 모드 스트림 초기화 단계에서 장치 상태가 유효하지 않을 때 나타납니다.",
+    "symptoms_en": "Intermittent crackling, dropouts, or an app reporting the audio device is unavailable during music/video playback, occurring only in WASAPI exclusive mode. Causes include sample-rate/buffer negotiation failure between the audio driver and app, audio endpoint re-enumeration, or exclusive-mode lock conflicts. Unlike AUDCLNT_E_DEVICE_INVALIDATED (0x88890018/0x88890019) or AUDCLNT_E_NOT_INITIALIZED (0x88890006), this code appears when the device state is invalid during exclusive-mode stream initialization.",
+    "script": "$ErrorActionPreference='Stop'\nGet-PnpDevice -Class AudioEndpoint, MEDIA -Status Error | Select-Object FriendlyName, Status, Problem, InstanceId | Format-Table -AutoSize\nGet-Service Audiosrv | Select-Object Name, Status, StartType\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | Select-Object -First 1",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 독점 모드(Exclusive mode) 허용 옵션을 끈 뒤 테스트 재생으로 증상이 사라지는지 확인합니다.",
+      "오디오 장치를 사용 안 함으로 설정 후 다시 활성화하고, 재부팅하여 오디오 끝점을 재열거합니다.",
+      "Realtek/Intel SST 등 오디오 드라이버를 제조사 공식 드라이버로 업데이트하거나 롤백하고, 오디오 서비스와 앱 재시작 후 독점 모드 앱을 다시 실행합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > System > Sound for the output device, disable Exclusive mode access, and test playback to see if the glitches stop.",
+      "Disable and re-enable the audio device, then reboot to re-enumerate the audio endpoint.",
+      "Update or roll back the audio driver (e.g., Realtek/Intel SST) using the manufacturer's official driver, restart the audio service and app, then retry exclusive mode."
+    ],
+    "searchKeywords": [
+      "WASAPI 독점 모드",
+      "오디오 끊김",
+      "0x88890004",
+      "AUDCLNT",
+      "Realtek 드라이버"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194529423-2",
+    "createdAt": "2026-12-25T19:28:39.560+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:28:49.583+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "Code 10 (Audio Controller)",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 인한 Code 10 (Audio Controller)",
+    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Code 10 (Audio Controller)",
+    "symptoms": "사운드 장치에 '이 장치에 올바른 드라이버가 설치되어 있지 않습니다 (코드 10)' 오류가 표시되고, 사운드 장치가 사라지거나 오디오가 출력되지 않습니다. Realtek/Intel Smart Sound Technology(SST) 드라이버 또는 오디오 코덱 드라이버가 누락/손상되었거나, Windows 업데이트 후 드라이버가 제거된 경우 발생합니다. 기존 오디오 끝점 초기화 오류(0x8889xxxx)와 달리 장치 관리자 수준에서 드라이버 인식 실패가 핵심입니다.",
+    "symptoms_en": "Sound devices show 'This device cannot start (Code 10)' or audio is missing because the Realtek/Intel Smart Sound Technology (SST) or audio codec driver is missing or corrupted, often after a Windows update. Unlike audio endpoint initialization errors (0x8889xxxx), the core issue is driver recognition failure at Device Manager level.",
+    "script": "$ErrorActionPreference='Stop'\nGet-PnpDevice -Class AudioEndpoint, MEDIA, HIDClass | Where-Object { $_.Status -ne 'OK' } | Select-Object FriendlyName, Status, Problem, InstanceId | Format-Table -AutoSize\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -in @('AudioEndpoint','MEDIA') } | Select-Object DeviceName, DriverVersion, DriverDate | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러 또는 시스템 장치의 Code 10 장치를 확인하고, 드라이버 업데이트를 자동으로 실행합니다.",
+      "제조사(Realtek/Intel/노트북 제조사) 공식 사이트에서 SST/코덱 드라이버를 받아 설치하며, 필요 시 기존 드라이버를 제거 후 재설치합니다.",
+      "재부팅 후 소리 설정에서 출력/입력 장치가 정상인지 확인하고, 오디오 서비스(Audiosrv) 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check the Code 10 device under Sound, video and game controllers or System devices, and run driver update automatically.",
+      "Install the SST/codec driver from the manufacturer (Realtek/Intel/laptop maker) official site; if needed, remove the existing driver and reinstall.",
+      "After rebooting, verify output/input devices in Sound settings and check the Audio service (Audiosrv) status."
+    ],
+    "searchKeywords": [
+      "Code 10",
+      "Audio Controller",
+      "Realtek",
+      "Intel SST",
+      "드라이버 누락"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-audio-not-playing"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194529595-3",
+    "createdAt": "2026-12-25T19:28:39.560+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:28:52.506+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x80070057",
+    "title": "HDMI/DisplayPort 연결 시 오디오 출력 손실 및 마이크 개인정보 잠금 (0x80070057)",
+    "title_en": "HDMI/DisplayPort Audio Loss and Microphone Privacy Lock (0x80070057)",
+    "symptoms": "HDMI/DisplayPort 모니터나 TV에 연결했을 때 오디오가 출력되지 않거나, 기본 출력 장치가 내부 스피커로 고정되어 있습니다. 또한 설정 > 개인 정보 및 보안 > 마이크에서 앱 접근이 차단되어 마이크가 비활성화될 수 있습니다. 0x80070057(E_INVALIDARG)은 오디오 끝점/장치 매개변수 또는 권한/기본 장치 설정이 유효하지 않을 때 발생하며, 기존 AUDCLNT_E_DEVICE_INVALIDATED나 Bluetooth 오디오 초기화 오류(0x88890030)와는 원인이 다릅니다.",
+    "symptoms_en": "No audio output when connected to an HDMI/DisplayPort monitor or TV, or the default output remains the internal speakers. Microphone access may also be blocked in Settings > Privacy & security > Microphone, disabling mic input. 0x80070057 (E_INVALIDARG) occurs when audio endpoint/device parameters or permission/default-device settings are invalid; it differs from AUDCLNT_E_DEVICE_INVALIDATED and Bluetooth audio initialization errors (0x88890030).",
+    "script": "$ErrorActionPreference='Stop'\nGet-PnpDevice -Class AudioEndpoint | Select-Object FriendlyName, Status, InstanceId | Format-Table -AutoSize\nGet-ItemProperty 'HKCU:\\Software\\Microsoft\\Internet Explorer\\Main' -ErrorAction SilentlyContinue | Select-Object -First 1\nGet-MpPreference | Select-Object -First 1",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 HDMI/DisplayPort 출력 장치를 기본 장치로 설정하고, 모니터/TV의 오디오 입력 및 볼륨/음소거 상태를 확인합니다.",
+      "설정 > 개인 정보 및 보안 > 마이크에서 앱 마이크 액세스를 켜고, 사용 중인 앱의 마이크 권한을 허용합니다.",
+      "그래픽/오디오 드라이버를 업데이트하고 케이블/포트를 교체 테스트한 뒤, 필요 시 오디오 끝점을 사용 안 함/활성화로 재열거합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, set the HDMI/DisplayPort output as the default device, and check the monitor/TV audio input, volume, and mute state.",
+      "In Settings > Privacy & security > Microphone, enable app microphone access and grant permission to the app in use.",
+      "Update graphics/audio drivers, test with a different cable/port, and if needed re-enumerate the audio endpoint by disabling/enabling it."
+    ],
+    "searchKeywords": [
+      "HDMI 오디오",
+      "DisplayPort 소리",
+      "마이크 권한",
+      "0x80070057",
+      "기본 장치"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194532511-4",
+    "createdAt": "2026-12-25T19:28:39.560+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:29:01.517+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x80070103",
+    "title": "레거시 그래픽 드라이버 패키지 설치 후 디스플레이 재열거 문제",
+    "title_en": "Display Re-enumeration Issues After Legacy Graphics Driver Package Installation",
+    "symptoms": "구형 그래픽 드라이버 패키지를 수동 설치한 뒤 모니터가 일시적으로 사라졌다 다시 나타나거나, 해상도/주사율 설정이 초기화되고 일부 앱이 검은 화면을 보입니다. 드라이버 패키지와 현재 Windows 그래픽 스택 간 호환성 문제가 원인일 수 있습니다.",
+    "symptoms_en": "After manually installing an older graphics driver package, monitors may temporarily disappear and reappear, resolution or refresh rate settings reset, and some apps show a black screen. A compatibility issue between the driver package and the current Windows graphics stack may be the cause.",
+    "script": "Get-WindowsDriver -Online | Where-Object { $_.ClassName -eq 'Display' } | Select-Object Driver, OriginalFileName, ProviderName, Date | Format-Table -AutoSize\nGet-PnpDevice -Class Display | Select-Object FriendlyName, Status, InstanceId | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 디스플레이 어댑터를 확인하고, 문제가 있는 드라이버의 속성 > 드라이버 탭에서 현재 드라이버 버전과 날짜를 확인합니다.",
+      "제조사 공식 사이트의 호환 드라이버를 사용해 설치하되, 설치 전 시스템 복원 지점을 만들고 설치 후 재부팅하여 디스플레이 재열거 상태를 확인합니다.",
+      "설정 > 시스템 > 디스플레이에서 해상도, 새로 고침 빈도, 확장/복제 모드를 다시 구성하고, 이벤트 뷰어에서 디스플레이 관련 재열거 이벤트를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check Display adapters and review the current driver version and date under Properties > Driver.",
+      "Install a compatible driver from the manufacturer's official site, create a system restore point first, reboot, and verify display re-enumeration.",
+      "Reconfigure resolution, refresh rate, and extend/duplicate mode in Settings > System > Display, then check Event Viewer for display re-enumeration events."
+    ],
+    "searchKeywords": [
+      "레거시 그래픽 드라이버",
+      "디스플레이 재열거",
+      "0x80070103",
+      "드라이버 패키지"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-examples"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194662692-0",
+    "createdAt": "2026-12-25T19:29:45.096+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:31:09.398+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0004",
+    "title": "그래픽 드라이버 업데이트 후 다중 모니터 DPI 배율 불일치와 앱 흐림",
+    "title_en": "Multi-Monitor DPI Scaling Mismatch and App Blurriness After Graphics Driver Update",
+    "symptoms": "그래픽 드라이버 업데이트 후 서로 다른 DPI 배율을 사용하는 다중 모니터에서 일부 앱이 흐리게 표시되거나 창 위치가 어긋나고, 모니터 전환 시 레이아웃이 다시 배치됩니다. 레거시 앱이 배율 변경을 완전히 처리하지 못해 발생하는 표시 호환성 문제일 수 있습니다.",
+    "symptoms_en": "After a graphics driver update, some apps appear blurry or windows are misplaced on multi-monitor setups with different DPI scaling, and layouts can shift when monitors are switched. Legacy apps may not fully handle scaling changes, causing a display compatibility issue.",
+    "script": "Get-CimInstance -Namespace root/cimv2 -ClassName Win32_DesktopMonitor | Select-Object Name, Status, ScreenWidth, ScreenHeight | Format-Table -AutoSize\nGet-ItemProperty -Path 'HKCU:\\Control Panel\\Desktop' -Name LogPixels | Select-Object LogPixels",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 각 모니터의 배율을 확인하고, 문제가 되는 앱의 속성 > 호환성 > 높은 DPI 설정 변경에서 배율 동작을 조정합니다.",
+      "드라이버 업데이트 전 상태로 되돌려야 하는 경우 제조사 공식 드라이버 롤백 절차를 사용하고, 재부팅 후 모니터별 배율과 해상도를 다시 설정합니다.",
+      "여러 모니터를 다른 배율로 사용할 때는 앱별로 DPI 동작을 확인하고, 이벤트 뷰어에서 디스플레이 구성 변경 관련 이벤트를 확인해 원인을 기록합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Display, check the scaling for each monitor, then for the affected app use Properties > Compatibility > Change high DPI settings to adjust scaling behavior.",
+      "If you need to revert to the pre-update driver state, use the manufacturer's official driver rollback procedure, reboot, and reconfigure per-monitor scaling and resolution.",
+      "When using different scaling levels on multiple monitors, check DPI behavior per app and review Event Viewer for display configuration change events to document the cause."
+    ],
+    "searchKeywords": [
+      "DPI 배율 불일치",
+      "다중 모니터 흐림",
+      "0x887A0004",
+      "그래픽 드라이버 업데이트"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194669404-1",
+    "createdAt": "2026-12-25T19:29:45.096+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:31:14.625+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x0000015E",
+    "title": "TDR GPU 리셋 후 레지스트리 리소스 오류와 디스플레이 복구 진단",
+    "title_en": "TDR GPU Reset and Registry Resource Error During Display Recovery",
+    "symptoms": "게임이나 그래픽 집약 작업 중 화면이 일시적으로 검게 변하거나 드라이버가 복구되면서 디스플레이가 재초기화되고, 이후 0x0000015E 관련 레지스트리 리소스 오류가 표시될 수 있습니다. 원인은 GPU 드라이버 응답 지연(TDR)과 함께 드라이버/디스플레이 관련 레지스트리 리소스 상태가 비정상일 가능성이 있습니다.",
+    "symptoms_en": "During games or graphics-intensive work, the screen may briefly go black, the driver may recover and reinitialize the display, and a 0x0000015E registry resource error may appear afterward. A possible cause is a GPU driver response delay (TDR) combined with abnormal driver/display-related registry resource state.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nGet-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' | Select-Object *",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그의 TDR 관련 이벤트(4101/4102 등)와 발생 시간을 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 드라이버로 업데이트하거나 이전 안정 버전으로 되돌린 뒤 재부팅합니다.",
+      "문제 재현 시 모니터 케이블, 포트, 주사율, HDR/VRR 설정을 하나씩 변경해 디스플레이 경로 영향을 확인합니다.",
+      "PowerShell에서 TDR 관련 이벤트와 그래픽 드라이버 레지스트리 키를 조회해 상태를 확인합니다.",
+      "복구 후 증상이 반복되면 드라이버 제거 후 클린 재설치 절차를 제조사 안내에 따라 진행합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer, check the System log for TDR-related events such as 4101/4102 and note the timestamps.",
+      "Update the graphics driver to the manufacturer's official driver or roll back to a previous stable version, then restart.",
+      "When the issue reproduces, change monitor cables, ports, refresh rate, or HDR/VRR settings one at a time to check display path impact.",
+      "Run PowerShell to query TDR-related events and the graphics driver registry key for status.",
+      "If the issue recurs after recovery, follow the manufacturer's guidance for a clean driver reinstall after removal."
+    ],
+    "searchKeywords": [
+      "TDR registry resource error",
+      "0x0000015E",
+      "GPU reset display recovery",
+      "nvlddmkm amdkmdag",
+      "Windows 11 TDR"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194674632-2",
+    "createdAt": "2026-12-25T19:30:51.059+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:31:19.156+09:00",
+    "verificationStatus": "verified"
   }
 ]
