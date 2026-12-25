@@ -65331,5 +65331,47 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-25T19:35:38.221+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0005",
+    "title": "0x887A0005 (DXGI_ERROR_DEVICE_REMOVED): Store 앱/그래픽 작업 중 GPU 디바이스 제거 오류와 드라이버 복구 진단",
+    "title_en": "0x887A0005 (DXGI_ERROR_DEVICE_REMOVED): GPU Device Removal Errors During Store App/Graphics Work and Driver Recovery Diagnostics",
+    "symptoms": "Microsoft Store 앱이나 그래픽 집약적 앱을 실행할 때 0x887A0005(DXGI_ERROR_DEVICE_REMOVED)가 표시되며 앱이 종료되거나 화면이 일시적으로 검게 변한 뒤 복구될 수 있습니다. GPU 드라이버가 디바이스를 제거/복구하는 상황에서 발생하며, 과열/전원 관리, 드라이버 버전 불일치, 다중 모니터 및 HDR/VRR 부하, 시스템 메모리/리소스 압박 등이 복합적으로 작용할 수 있습니다. 단순 앱 재시작으로 반복되면 드라이버·펌웨어와 하드웨어 상태(전원/냉각)를 함께 점검해야 합니다.",
+    "symptoms_en": "Launching a Microsoft Store app or graphics-intensive app can show 0x887A0005 (DXGI_ERROR_DEVICE_REMOVED), causing the app to close or the screen to briefly go black and recover. It occurs when the GPU driver removes/recovers the device; factors can include overheating/power management, driver version mismatches, multi-monitor and HDR/VRR load, and system memory/resource pressure. If it repeats after simple app restarts, check driver/firmware and hardware health (power/cooling) together.",
+    "script": "Get-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-Table -AutoSize\nGet-WinEvent -FilterHashtable @{LogName='System'; StartTime=(Get-Date).AddHours(-24)} -MaxEvents 100 | Where-Object { $_.ProviderName -match 'Display|nvlddmkm|amdkmdag' } | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "그래픽 드라이버와 칩셋/시스템 펌웨어를 제조사 공식 최신 버전으로 업데이트하고, 노트북은 전원/냉각 상태와 통풍 막힘 여부를 확인합니다.",
+      "HDR/VRR 및 다중 모니터 구성을 단순화(한 화면, 기본 주사율)해 증상이 감소하는지 확인하고, 반복되면 하드웨어 진단(온도/전원)과 드라이버 롤백을 검토합니다.",
+      "이벤트 뷰어에서 GPU/드라이버 관련 오류와 앱 크래시 기록을 확인해 0x887A0005 발생 조건(부하, 특정 모니터, 특정 앱)을 기록하고, Store 앱 재등록/재설치로 앱 측 문제인지 구분합니다."
+    ],
+    "manualSteps_en": [
+      "Update the graphics driver and chipset/system firmware to the latest official versions; for laptops, check power/cooling status and that vents are not blocked.",
+      "Simplify HDR/VRR and multi-monitor setup (single screen, default refresh rate) to see whether symptoms decrease; if they persist, consider hardware diagnostics (temperature/power) and driver rollback.",
+      "Check Event Viewer for GPU/driver errors and app crash records to document conditions for 0x887A0005 (load, specific monitor, specific app), and use Store app re-registration/reinstall to determine whether the issue is app-side."
+    ],
+    "searchKeywords": [
+      "0x887A0005",
+      "DXGI_ERROR_DEVICE_REMOVED",
+      "GPU device removed",
+      "driver recovery",
+      "Store app crash",
+      "graphics driver update"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/ai/directml/dml-errors"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798195059640-0",
+    "createdAt": "2026-12-25T19:36:31.777+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:37:43.104+09:00",
+    "verificationStatus": "verified"
   }
 ]
