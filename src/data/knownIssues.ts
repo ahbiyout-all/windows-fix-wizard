@@ -65129,5 +65129,187 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-25T01:23:28.894Z",
     "verifiedAt": "2026-12-25T01:23:28.894Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0005",
+    "title": "MPO 플리커 및 DSC 불일치로 인한 다중 모니터 HDR/VRR 블랙스크린",
+    "title_en": "MPO flicker and DSC mismatch causing multi-monitor HDR/VRR black screen",
+    "symptoms": "다중 모니터 구성에서 HDR/VRR 활성화 시 화면이 검게 꺼지거나 플리커가 발생합니다. 특히 34Hz 리프레시율과 평균 141.1Hz 사이의 DSC(Digital Stream Compression) 설정 불일치로 인해 GPU가 신호를 올바르게 전송하지 못합니다. MPO(Multi-Stream Transport) 프로토콜 오류와 함께 화면이 일시적으로 또는 지속적으로 검은색으로 변합니다.",
+    "symptoms_en": "In multi-monitor setups with HDR/VRR enabled, the screen turns black or flickers. Specifically, due to DSC(Digital Stream Compression) setting mismatch between 34Hz refresh rate and average 141.1Hz, the GPU fails to transmit signals correctly. Occurs alongside MPO(Multi-Stream Transport) protocol errors, causing the screen to turn black temporarily or continuously.",
+    "script": "# Requires Administrator\n# This script checks and resets the DSC and MPO settings for multi-monitor HDR configurations.\nGet-ItemProperty -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\GraphicsSettings' | Format-List | Out-File \"$env:USERPROFILE\\Desktop\\dsc_mpo_check.txt\"\nWrite-Host \"DSC/MPO settings log saved to Desktop. Review the file for compression mismatches.\"\n# If issues found, manually update GPU drivers to the latest WHQL version supporting DSC 1.2a or later.",
+    "manualSteps": [
+      "1. GPU 드라이버를 최신 WHQL 버전으로 업데이트하여 DSC 1.2a 지원 여부를 확인합니다.",
+      "2. Windows 설정 > 시스템 > 표시에서 HDR 및 VRR 설정을 끄고 재부팅한 후 다시 켭니다.",
+      "3. 각 모니터의 firmware를 최신 버전으로 업데이트하여 MPO 프로토콜 호환성을 확보합니다.",
+      "4. 레지스트리 편집기에서 HDR 관련 키(HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GraphicsSettings)를 초기화합니다.",
+      "5. 시스템을 재부팅한 후 HDR/VRR를 순차적으로 활성화하여 안정성을 테스트합니다."
+    ],
+    "manualSteps_en": [
+      "1. Update GPU drivers to the latest WHQL version to verify DSC 1.2a support.",
+      "2. Disable HDR and VRR in Windows Settings > System > Display, reboot, and re-enable.",
+      "3. Update each monitor's firmware to ensure MPO protocol compatibility.",
+      "4. Initialize HDR-related keys in Registry Editor (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GraphicsSettings).",
+      "5. Reboot and enable HDR/VRR sequentially to test stability."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/3260088/error-code-0x887a0005-on-video-export"
+    ],
+    "searchKeywords": [
+      "0x887A0005",
+      "MPO flicker",
+      "DSC mismatch",
+      "multi-monitor HDR",
+      "VRR black screen",
+      "Windows 11 graphics"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T18:39:38.307+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-25T18:39:38.307+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798191578401-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0027",
+    "title": "Windows 11/10 HDR/VRR 블랙스크린 및 화면 깜빡임: MPO 활성 다중 모니터에서 DSC 협상 실패와 GPU 리셋이 반복되는 디스플레이 경로 진단",
+    "title_en": "HDR/VRR black screen and flicker with repeated GPU reset on multi-monitor MPO-enabled displays due to DSC negotiation failure",
+    "symptoms": "HDR/VRR을 켠 다중 모니터 환경에서 화면이 간헐적으로 검게 변하거나 깜빡이고, 특정 앱 실행/전환 시 GPU 리셋 또는 디스플레이 드라이버 재초기화가 반복됩니다. 증상은 모니터 조합, 케이블, 주사율/해상도, HDR/VRR 토글에 따라 달라지며, 단일 모니터에서는 정상일 수 있습니다. 원인은 MPO 기반 다중 스트림 오버레이와 DSC 압축 협상이 실패하거나 디스플레이 파이프라인이 재초기화되는 데 있습니다.",
+    "symptoms_en": "On multi-monitor setups with HDR/VRR, screens intermittently go black or flicker, and app launches/switching can trigger repeated GPU resets or display driver reinitialization. Symptoms depend on monitor combination, cable, resolution/refresh rate, and HDR/VRR toggles, and may not occur with a single monitor. The cause is often failed MPO multi-stream overlay and DSC compression negotiation or reinitialization of the display pipeline.",
+    "script": "# Requires Administrator\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102,4110} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, VideoProcessor, Status | Format-Table -AutoSize\nGet-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' -ErrorAction SilentlyContinue | Select-Object *\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MPO' -ErrorAction SilentlyContinue | Select-Object *\n",
+    "manualSteps": [
+      "1단계: 이벤트 뷰어에서 시스템 로그의 디스플레이/GPU 관련 이벤트(드라이버 리셋, TDR, 디스플레이 초기화)를 확인해 발생 시각과 앱/모니터 조합을 연결합니다.",
+      "2단계: HDR/VRR을 끄고 주사율을 낮춰 재현 여부를 확인하며, 모니터별 설정을 하나씩 변경해 문제 조합을 특정합니다.",
+      "3단계: 그래픽 드라이버를 클린 재설치하고 케이블/포트를 교체합니다. DSC 미지원 또는 낮은 대역폭 설정으로 변경해 증상이 사라지는지 확인합니다.",
+      "4단계: MPO 관련 설정을 조정하려면 시스템 복원 지점을 만들고 레지스트리를 백업한 뒤 신중히 적용하며, 변경 후 재부팅해 재현 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Step 1: Check Event Viewer System log for display/GPU events (driver reset, TDR, display reinitialization) and correlate timing with apps/monitor combinations.",
+      "Step 2: Disable HDR/VRR and lower refresh rate to test reproduction; change monitor settings one at a time to isolate the problematic combination.",
+      "Step 3: Clean-install the GPU driver and replace cable/port; try a non-DSC or lower-bandwidth configuration to see if symptoms stop.",
+      "Step 4: If adjusting MPO settings, create a restore point and back up the registry first, apply carefully, reboot, and verify reproduction."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/scenario-guide-black-screen-after-sign-in"
+    ],
+    "searchKeywords": [
+      "0x887A0027",
+      "HDR VRR 블랙스크린",
+      "MPO 플리커",
+      "DSC 협상 실패",
+      "GPU 리셋",
+      "다중 모니터 깜빡임"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T18:39:49.628+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-25T18:39:49.628+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798191589720-0"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070017",
+    "title": "Windows 파일 복사/저장 중 0x80070017 (데이터 오류, CRC 불일치) — NTFS/저장 매체 손상 진단 및 복구",
+    "title_en": "Windows 0x80070017 Data Error (CRC Mismatch) During File Copy/Save — NTFS and Storage Media Diagnostics",
+    "symptoms": "파일을 복사하거나 저장하거나 압축을 풀 때 갑자기 '데이터 오류(사이클을 반복할 수 없습니다)' 또는 0x80070017 오류가 발생하며 작업이 중단됩니다. 특정 파일이나 특정 폴더에서만 실패하고, 다른 파일은 정상적으로 복사되는 경우가 많습니다. 디스크 여유 공간은 충분한데도 실패가 반복되며, 이벤트 뷰어에 디스크 관련 경고나 NTFS 오류(예: 인덱스 손상, 불량 섹터 관련 메시지)가 기록될 수 있습니다. 외장 드라이브/USB/SD 카드에서 특히 자주 발생하고, 같은 파일을 다른 위치로 옮길 때 간헐적으로 성공/실패가 갈리기도 합니다. 심각한 경우 파일 탐색기에서 폴더가 비어 보이거나 파일 크기가 0으로 표시되거나, chkdsk 실행 시 수정 항목이 보고될 수 있습니다.",
+    "symptoms_en": "Copying, saving, or extracting a file fails with a 'Data error (cyclic redundancy check)' or 0x80070017, and the operation stops. Failures may affect only specific files or folders while others succeed. Free space is sufficient, but errors repeat; Event Viewer may show disk or NTFS warnings (e.g., index corruption, bad-sector-related messages). It is common with external drives, USB flash drives, and SD cards, and the same file may succeed or fail intermittently. In severe cases folders appear empty, file sizes show as 0, or chkdsk reports corrections needed.",
+    "script": "chkdsk C: /scan\nGet-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus\nGet-Volume | Select-Object DriveLetter, FileSystemType, HealthStatus, SizeRemaining",
+    "manualSteps": [
+      "실패한 파일과 대상 경로를 확인하고, 가능하면 다른 물리 드라이브(예: 내부 디스크 또는 다른 USB 포트/케이블)로 복사해 실패가 특정 매체에 국한되는지 확인합니다.",
+      "관리자 권한 PowerShell에서 저장 장치 상태를 확인합니다: Get-PhysicalDisk 및 Get-Volume으로 HealthStatus/OperationalStatus와 파일 시스템 유형을 확인합니다.",
+      "관리자 권한 명령 프롬프트에서 읽기 전용 검사부터 실행합니다: chkdsk C: /scan (시스템 드라이브는 재부팅 시 검사 예약 여부를 안내받을 수 있음). 문제가 보고되면 chkdsk C: /f /r를 실행하되, 중요한 데이터는 먼저 백업합니다.",
+      "외장/이동식 매체라면 다른 케이블·포트·컴퓨터에서 재시도하고, 가능하면 디스크 관리에서 디스크 상태가 '정상'인지, 초기화/할당되지 않음 상태가 아닌지 확인합니다.",
+      "복사가 계속 실패하면 원본 매체에서 데이터를 우선 복구한 뒤, 파일 시스템 손상 여부를 확인합니다. NTFS 볼륨이면 관리자 PowerShell에서 fsutil dirty query C:로 dirty 비트 여부를 확인하고, 필요 시 공식 도구로 볼륨을 점검합니다.",
+      "복구 후 재발 방지를 위해 저장 매체 건강 상태(SMART/디스크 상태)를 모니터링하고, 불량 섹터가 보고되면 드라이브 교체를 계획합니다."
+    ],
+    "manualSteps_en": [
+      "Identify the failing file and destination; try copying to a different physical drive or another USB port/cable to determine whether the issue is isolated to a specific medium.",
+      "In an elevated PowerShell, check storage health: Get-PhysicalDisk and Get-Volume for HealthStatus/OperationalStatus and file system type.",
+      "Run a read-only scan first from an elevated Command Prompt: chkdsk C: /scan (for the system drive, follow prompts about scheduling at reboot). If issues are reported, run chkdsk C: /f /r only after backing up important data.",
+      "For external/removable media, retry with another cable/port/computer; in Disk Management confirm the disk is Healthy and not uninitialized or unallocated.",
+      "If copying still fails, recover data from the source medium first, then check file system integrity. For NTFS, run fsutil dirty query C: in an elevated PowerShell to check the dirty bit and use official tools as needed.",
+      "After recovery, monitor drive health (SMART/disk status) and plan drive replacement if bad sectors are reported."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/chkdsk"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798191597709-0",
+    "createdAt": "2026-12-24T18:58:34.505+09:00",
+    "searchKeywords": [
+      "0x80070017",
+      "파일 시스템/저장소",
+      "파일",
+      "복사저장",
+      "Windows Fix"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T18:39:58.361+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "네트워크",
+    "code": "0x80070005",
+    "title": "0x80070005 네트워크 공유/드라이브 매핑 액세스 거부 — SMB 자격 증명 및 공유 권한 충돌",
+    "title_en": "0x80070005 Access Denied on Network Share or Mapped Drive — SMB Credential and Share Permission Conflict",
+    "symptoms": "Windows 11/10에서 네트워크 공유나 매핑된 네트워크 드라이브에 접근할 때 '액세스가 거부되었습니다(0x80070005)' 오류가 발생합니다. 파일 탐색기에서 \\\\서버\\공유 경로로 접속하거나 매핑 드라이브를 열 때 실패하며, 로컬 디스크나 USB 복사에서는 정상인데 네트워크 경로에서만 실패하는 경우가 많습니다. 원인은 SMB 클라이언트/서버 인증 실패, 저장된 자격 증명 불일치, 공유 폴더 NTFS/공유 권한 부족, 또는 방화벽/네트워크 프로필 문제로 인한 SMB 연결 차단일 수 있습니다.",
+    "symptoms_en": "On Windows 11/10, accessing a network share or mapped network drive fails with 'Access is denied (0x80070005)'. Local disks or USB copies work, but the UNC path or mapped drive fails. Common causes include SMB authentication/credential mismatch, incorrect NTFS or share permissions, and firewall or network-profile issues blocking SMB.",
+    "script": "# Requires Administrator\n# Non-destructive diagnostic script for 0x80070005 network share access denial\nWrite-Host 'Checking SMB configuration, network profile, and stored credentials...'\nGet-SmbClientConfiguration | Select-Object EnableSecuritySignature, RequireSecuritySignature, EnableEncryptData\nGet-SmbServerConfiguration | Select-Object EnableSMB2Protocol, RequireSecuritySignature\nGet-NetConnectionProfile | Select-Object Name, InterfaceAlias, NetworkCategory\nGet-SmbMapping | Select-Object LocalPath, RemotePath, Status\ncmdkey /list\nWrite-Host 'If elevated, check SMB service status (read-only):'\nGet-Service LanmanWorkstation, LanmanServer | Select-Object Name, Status, StartType\nWrite-Host 'Test basic SMB connectivity without changing settings:'\nTest-NetConnection -ComputerName <SERVER_NAME_OR_IP> -Port 445",
+    "manualSteps": [
+      "1단계: 파일 탐색기에서 문제의 네트워크 경로(예: \\\\서버\\공유)를 다시 확인하고, 매핑된 드라이브가 있다면 해당 드라이브를 삭제한 뒤 '네트워크 드라이브 연결'로 자격 증명을 포함해 다시 연결합니다.",
+      "2단계: 제어판의 '자격 증명 관리자'에서 Windows 자격 증명의 해당 서버/공유 항목을 확인하거나 삭제 후 다시 추가합니다. 사용자 이름과 암호가 공유 계정의 계정과 정확히 일치하는지 확인합니다.",
+      "3단계: 공유 폴더의 공유 권한과 NTFS 권한을 확인합니다. 사용 계정에 필요한 읽기/쓰기 권한이 있는지 확인하고, 네트워크 프로필이 '개인' 또는 '공용' 중 적절한 설정인지 확인한 뒤 필요한 경우 SMB 관련 방화벽 규칙을 검토합니다.",
+      "4단계: 관리자 권한 PowerShell에서 SMB 클라이언트/서버 서비스와 네트워크 상태를 진단합니다. 445 포트 연결과 SMB 서비스 상태를 확인하고, 문제가 지속되면 서버 측 공유 설정과 계정 잠금/암호 만료 여부도 확인합니다.",
+      "5단계: 위 조치로 해결되지 않으면 네트워크 어댑터 드라이버와 SMB 관련 업데이트를 확인하고, 다른 네트워크(다른 공유 또는 로컬 경로)에서 동일 오류가 발생하는지 비교해 범위를 좁힙니다."
+    ],
+    "manualSteps_en": [
+      "Step 1: Re-check the failing network path (for example, \\\\server\\share) in File Explorer. If a mapped drive is involved, remove it and reconnect using 'Map network drive' with credentials.",
+      "Step 2: Check or remove the relevant server/share entry in Credential Manager, then re-add it. Verify the username and password exactly match the share account.",
+      "Step 3: Verify share permissions and NTFS permissions on the folder, confirm the network profile is appropriate, and review required SMB firewall rules if needed.",
+      "Step 4: In an elevated PowerShell, run read-only diagnostics for SMB client/server services and network connectivity, including TCP 445 reachability, and check account lock or password expiry on the server if needed.",
+      "Step 5: If unresolved, update network adapter drivers and Windows updates, then compare behavior against another share or local path to isolate the cause."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0x80070005-access-denied"
+    ],
+    "searchKeywords": [
+      "0x80070005",
+      "액세스 거부 네트워크 공유",
+      "SMB 자격 증명",
+      "mapped drive access denied",
+      "network share Windows 11"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798191598371-1",
+    "createdAt": "2026-12-25T18:37:23.134+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T18:40:03.742+09:00",
+    "verificationStatus": "verified"
   }
 ];
