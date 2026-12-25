@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17252,14 +17252,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "script": "# PowerShell script to reset the corrupted NGC folder and verify KB status\r\n$ngcPath = \"C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc\"\r\nif (Test-Path $ngcPath) {\r\n    Write-Output \"Taking ownership of the NGC folder to clear corrupted PIN containers...\"\r\n    takeown /f $ngcPath /r /d y\r\n    icacls $ngcPath /grant administrators:F /t\r\n    Remove-Item -Path \"$ngcPath\\*\" -Recurse -Force -ErrorAction SilentlyContinue\r\n    Write-Output \"NGC folder contents cleared successfully. Please restart and re-register Windows Hello PIN.\"\r\n} else {\r\n    Write-Warning \"NGC folder was not found at the expected location.\"\r\n}",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/answers/questions/1659146/windows-hello-for-business-pin-creation-fails-wit",
-      "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
     ],
-    "updatedAt": "2026-10-05T01:10:08.278Z",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/april-9-2024-kb5036893-os-builds-22621-3447-and-22631-3447-11277a06-ca96-41f2-be7c-a496f863e414"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "updatedAt": "2026-12-25T19:43:29.963+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1786526215749-31",
@@ -17301,7 +17299,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17325,7 +17323,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run System File Checker to repair registry-related references"
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62726c-6489-52da-a372-3f5e14455f55"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x74--bad-system-config-info"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17334,12 +17332,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-07-31T09:16:06.992Z",
-    "updatedAt": "2026-08-10T16:55:14.832+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/troubleshoot-blue-screen-errors-5c62726c-6489-52da-a372-3f5e14455f55"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "updatedAt": "2026-12-25T19:43:29.963+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776684728147-0",
@@ -17367,14 +17363,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "Windows 11 하드웨어 가속 GPU 스케줄링 충돌",
     "script": "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" /v HwSchMode /t REG_DWORD /d 1 /f",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
     ],
-    "updatedAt": "2026-08-14T07:06:59.662Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/client-management/troubleshoot-gpu-issues"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "updatedAt": "2026-12-25T19:43:29.963+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776686221756-1",
@@ -17439,15 +17433,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "레거시 KMS 호스트 서버와 최신 Windows 10/11 클라이언트 간 정품 인증 실패 오류 (0xC004F074)",
     "script": "# Define the KMS server FQDN or IP\n$KmsServer = \"kms.yourdomain.com\"\nWrite-Host \"Testing TCP connection to KMS Port 1688...\"\n$connection = Test-NetConnection -ComputerName $KmsServer -Port 1688 -ErrorAction SilentlyContinue\nif ($connection.TcpTestSucceeded) {\n    Write-Host \"KMS Host is reachable. Forcing corporate KMS host registry settings...\"\n    & slmgr.vbs /skms $KmsServer\n    Start-Sleep -Seconds 2\n    Write-Host \"Attempting to trigger KMS activation...\"\n    & slmgr.vbs /ato\n} else {\n    Write-Error \"KMS Host ($KmsServer) is unreachable on port 1688. Verify VPN connection, network routing, or DNS SRV records.\"\n}",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
       "https://learn.microsoft.com/en-us/answers/questions/1162627/kms-activation-error-0xc004f074"
     ],
-    "updatedAt": "2026-09-14T05:14:23.764Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-kms"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "updatedAt": "2026-12-25T19:43:29.963+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776763699904-0",
@@ -17491,7 +17483,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-errors"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17530,7 +17522,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/guidance-for-intel-core-13th-and-14th-gen-instability-issues-8cfc1a5e-2f9b-4497-8c46-95fa04fb4697"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1784856849753-0",
@@ -17613,7 +17605,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17688,7 +17680,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776684674068-1",
@@ -17726,7 +17718,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1783162530055-1",
@@ -17801,7 +17793,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1783165855829-0",
@@ -17843,7 +17835,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17886,7 +17878,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17926,7 +17918,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17967,7 +17959,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -18008,7 +18000,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18050,7 +18042,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18092,7 +18084,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/50416"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18127,7 +18119,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18207,7 +18199,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18247,7 +18239,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://forum.avast.com/index.php?topic=327618.0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1782465545544-0",
@@ -18287,7 +18279,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/51469"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18330,7 +18322,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18366,8 +18358,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/2101340/windows-11-24h2-bsod-kernel-security-check-failure"
     ],
     "updatedAt": "2026-08-10T16:55:17.936+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18402,7 +18397,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-08-14T17:54:14.836+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1777801961107-39",
@@ -18437,8 +18433,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:41.107Z",
     "updatedAt": "2026-08-10T16:55:18.065+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/windows/fix-connection-errors-in-microsoft-store-163273c7-466d-1510-4100-349f2b8a7c29",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18472,8 +18472,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
     ],
     "updatedAt": "2026-07-04T10:37:14.719Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18509,8 +18512,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-29T12:03:18.725+09:00",
     "updatedAt": "2026-08-10T16:55:18.294+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776685929523-0",
@@ -18545,8 +18551,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
     ],
     "updatedAt": "2026-08-10T16:55:18.411+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T19:43:29.963+09:00"
   },
   {
     "id": "ai-1776610381157-0",
