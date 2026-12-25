@@ -375,15 +375,18 @@ export const SystemEventLogPanel: React.FC<SystemEventLogPanelProps> = ({
         if (res.ok) {
           const data = await parseJsonResponse<any>(res);
           if (!isMountedRef.current) return;
-          if (data.success && Array.isArray(data.logs) && data.logs.length > 0) {
+          if (data.success && Array.isArray(data.logs)) {
             setLogs(data.logs);
-            setFetchNotice(null);
+            setFetchNotice(
+              data.logs.length === 0
+                ? (isEn
+                    ? 'No live server operational events have been recorded yet.'
+                    : '아직 기록된 실시간 서버 운영 이벤트가 없습니다.')
+                : null
+            );
             setIsLoading(false);
             return;
           }
-          notice = isEn
-            ? 'No live server event entries returned — showing diagnostic reference samples.'
-            : '수신된 실시간 서버 이벤트 로그가 없어 표준 참조 샘플을 표시합니다.';
         } else {
           notice = isEn
             ? `Failed to fetch live event logs (HTTP ${res.status}) — showing reference samples.`

@@ -16,6 +16,7 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
           cleanupOutdatedCaches: true,
+          globIgnores: ['**/knownIssues-*.js'],
           navigateFallbackDenylist: [/^\/api\//, /\/data\//],
           runtimeCaching: [
             {

@@ -23,6 +23,7 @@ import {
   callExternalFreeProvider,
   callUnifiedKeylessPool,
   buildExternalFallbackPrompt,
+  isValidGeminiKeyFormat,
   KEYLESS_PROVIDER_IDS,
   type ProviderId
 } from '../lib/ai-resilience-router';
@@ -96,7 +97,7 @@ async function runCollector() {
 
   let registry = loadAiModelRegistry();
   const apiKey = (process.env.GEMINI_API_KEY || process.env.CUSTOM_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
-  const hasGeminiKey = apiKey.startsWith('AIza') && apiKey.length >= 30;
+  const hasGeminiKey = isValidGeminiKeyFormat(apiKey);
   const hasAnyKeyedExternal = Boolean(
     process.env.GROQ_API_KEY?.trim() ||
     process.env.MISTRAL_API_KEY?.trim() ||

@@ -1,5 +1,5 @@
 # 📝 Blogger Patch Guide (`blogger_patch_guide.md`)
-# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.124.2)
+# 구글 블로거 패치노트 및 릴리즈 포스팅 표준 가이드 (v3.125.16)
 
 본 문서는 **Windows Fix Wizard (윈도우 문제 해결 마법사)** 서비스의 신규 버전 배포 시, 구글 블로거(Google Blogger / Blogspot)에 일관성 있고 표준화된 포스팅을 작성할 수 있도록 정의된 **공식 포스팅 템플릿 규격서**입니다.
 
@@ -39,7 +39,7 @@
 ---
 
 ### [1. Title]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.124.2)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.125.16)
 
 ---
 
@@ -53,6 +53,10 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ---
 
 ### [3. Update Info]
+- **페이지 마운트 복구 · 초대형 번들 지연 로딩 코드 분할 & Service Worker 자가 치유 (v3.125.16)**: 정적 import 되던 `knownIssues.ts`(`13.94 MB`)·`jszip`·16종 관리자/보조 패널을 `React.lazy` 및 동적 청크로 분리하고 초기 동기 `localStorage` 다중 파싱을 제거해 초기 로딩 지연을 근본 해소했습니다. 또한 `index.html` 부팅 스플래시(20초 워치독 · 스크립트/모듈 에러 캡처)와 개발 서버 `/sw.js`·`/workbox-*.js` 자가 등록 해제 미들웨어·정적 HTML/SW `Cache-Control: no-store` 및 `knownIssues` Workbox 프리캐시 제외(`globIgnores`)를 적용해 `Mount timeout` 화면 멈춤을 방지합니다.
+- **자아성찰 심층 감사 · 보안 시크릿 마스킹 · SMTP 준비 상태 & 실시간 운영 이벤트 파이프라인 정비 (v3.125.14 ~ v3.125.15)**: 유지보수·설정 API(`POST /api/maintenance`, `/api/settings/maintenance`) 응답에 `maskSystemConfigSecrets`와 공통 `buildMaintenanceReadiness` 요약을 적용하고, 스냅샷·LKG 복원에 6대 로그 컬렉션(`logs_script_rating`, `system_event_logs` 포함)을 일원화했습니다. 가짜 이벤트 샘플 재시드 제거 및 실시간 운영 이벤트 미러링(XML 이스케이프), SMTP 미설정 시 `simulated: true` 샌드박스 정직 표기·비밀번호 검증 배지, `runCollectorCadenceWatchdog` 점검 하트비트 기록, `GET /api/ai/key-status` `degraded` 폴백 진단 및 `aud-5` 연동 감사 항목을 추가했습니다.
+- **중복 정리 후 자동 GitHub 동기화 · 원인/해결법 분석 3가지 대응 & 공통 AI 생성 표준 통합 (v3.125.8 ~ v3.125.13)**: `lib/issue-generation-standards.ts`로 앱·서버·GitHub 수집기의 12개 공식 카테고리, 파괴적 PowerShell 차단(`hasDestructivePowerShellCommand`), `strict2xx` 링크 검증, **동일 오류 코드라도 원인·해결법이 다르면 수집 허용** 기준을 통일했습니다. 또한 파트별 선택 수집과 유지/삭제 나란히 비교 미리보기 모달, 원인·해결법·명령어 유사도 기반 **`둘 다 유지` / `해결법 병합` / `중복 삭제`** 3가지 대응 및 정리 직후 GitHub `overwriteRemote` 자동 동기화를 지원합니다.
+- **가이드북 20건 분할 렌더링 · 레거시 타임스탬프/카테고리 정합화 · 백업 복원 GitHub 푸시 (v3.125.0 ~ v3.125.7)**: 초기 20건 분할 렌더링(`더 보기` 페이징)으로 로딩 병목을 해소하고, 873개 레거시 타임스탬프 ISO 정규화 및 134건 카테고리 12종 통합, `Windows Server` 접두사 OS 필터, `Dry-Run` 백업 복원 직후 안전 병합/원격 덮어쓰기 GitHub 푸시, 7번째 로그(`script_rating`) 버튼과 `logs/summary` 라우트 순서 충돌·루프백 오탐 차단을 완료했습니다.
 - **깨진 참고 링크 워크벤치 동작 고도화 & 단일 계층 플랫 UI 개선 (v3.124.2)**: 자가 복구 판정·수동 스캔에 잘못된 Learn 경로 및 차단 출처 패턴 검사를 통합하고, `blocked-sources`·`clear-cooldowns`·실시간 `verify-url` 관리자 API를 추가했습니다. 중첩 박스를 제거한 4-메트릭 진행률/비중 요약, `차단 출처` 관리 탭 포함 5탭 구성, 검색·엔진 필터·`20건씩` 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사 및 자연어 상태 표기를 적용했습니다.
 - **부족 카테고리 가중 우선 수집 · 반복 깨진 링크 출처 차단 · 격리 AI 모델 정리 & 관리자/모바일 UX 고도화 (v3.124.0)**: `파일 시스템/저장소`·`성능/프리징` 등 부족 카테고리와 하위 주제를 부족도 제곱 가중치로 우선 수집하고 `ko-kr`/`en-us` 로케일 URL 규칙과 `protectedBroadPrefixes` 안전 가드를 적용한 `data/blocked_link_sources.json`(8건 차단)을 도입했습니다. `pruneAndRebalanceRegistryModels()`로 격리된 무키 모델 4종과 고아 벤치마크 2건을 정리해 실사용 검증 모델 순으로 재정렬하고, 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(`X`)·단일 행 가로 스냅 스크롤 필터·`필터 초기화` 버튼을 추가했습니다.
 - **대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 · 최단 복구 시각 자동 예약 & 체크포인트 이어받기 (v3.123.23)**: 장시간 대량 수집 중 모든 AI 프로바이더의 일일 한도(RPD)·분당 쿨다운이 소진되면 `handleQuotaExhaustionAutoStopAndSchedule`가 기존 `stagedIssues`와 `pendingGitOpsCommit`을 무경고(`auto-stop`) 방식으로 안전 저장·GitOps 동기화한 뒤 수집을 중지합니다. 동시에 서버 `GET /api/ai/recovery-window`가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 가장 빠른 복구 시각을 보안 마스킹 없이 산출해 `localStorage`(`winfix_batch_resume_checkpoint`)에 체크포인트를 보존하며, `HH:MM:SS` 실시간 카운트다운, `visibilitychange`/타이머 자동 이어받기(최대 6회), `지금 즉시 재개`·`예약 취소` 제어 및 관리자 감사 로그 기록을 제공합니다.
@@ -80,7 +84,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.124.2 [Online] │
+│  🛠️ Windows Fix Wizard                                 v3.125.16 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -95,8 +99,8 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 │    └────────────────────────────────────────────────────────────────────┘  │
 │    [📋 안전 복사]  [⚡ 샌드박스 시험(실행기록)]  [⭐ 추천]  [📄 PDF 리포트] │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  📚 220+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD]   │
-│  [네트워크] [성능/프리징] [파일시스템/SSD] [드라이버] [보안/스토어]         │
+│  📚 1,680+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD] │
+│  [네트워크] [성능/프리징] [파일시스템/저장소] [드라이버] [계정/로그인]       │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 *(실제 배포 시 위 영역에 앱 화면 캡처 이미지를 삽입하거나 텍스트 목업을 그대로 사용하세요)*
@@ -119,16 +123,16 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [6. Version Info]
 | 항목 | 사양 및 내용 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.124.2** (Official Stable Release) |
-| **최신 업데이트 일자** | 2026년 12월 20일 (KST) |
+| **소프트웨어 버전** | **v3.125.16** (Official Stable Release) |
+| **최신 업데이트 일자** | 2026년 12월 24일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료) |
-| **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
+| **데이터 및 보안 아키텍처** | Zero Cloud DB (`1,680+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 14종 무료/무키 AI(OpenCode Zen $0 포함) 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
 
 ---
 
 ### [7. System Requirements]
-- **지원 운영체제**: Windows 11 (24H2, 23H2 등 전 빌드), Windows 10
+- **지원 운영체제**: Windows 11 (24H2, 23H2 등 전 빌드), Windows 10, Windows Server
 - **지원 브라우저**: Google Chrome, Microsoft Edge, Mozilla Firefox, Naver Whale, Safari 등 최신 브라우저
 - **음성 인식 (STT)**: Chrome 또는 Edge 브라우저 권장 (마이크 장치 필요)
 - **스크립트 실행 권한**: Windows PowerShell 관리자 권한 (`Run as Administrator`)
@@ -147,6 +151,15 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
 ### [9. Patch Notes (from latest commits)]
 *(최신 커밋 및 릴리즈 기준 **기능 개선에 대한 내용만 엄선하여 기록**되었습니다)*
 
+- **v3.125.16 (2026-12-24)**: 페이지 마운트 복구 — `knownIssues.ts`·`jszip`·16개 패널 `React.lazy` 지연 로딩 분할, 초기 동기 `localStorage` 파싱 최소화, `index.html` 20초 워치독·부팅 스플래시, 개발 서버 `/sw.js`·`/workbox-*.js` 자가 해제 미들웨어 및 `Cache-Control: no-store`·Workbox `globIgnores` 적용
+- **v3.125.15 (2026-12-24)**: 자아성찰 심층 감사 — `POST /api/maintenance` 및 `/api/settings/maintenance` 시크릿 마스킹 일관화·공통 `buildMaintenanceReadiness` 적용, 스냅샷/LKG 복원에 6대 로그 컬렉션 일원화, SMTP 비밀번호 검증 배지·`simulated` 모의 알림 로그 갱신·`aud-5` 연동 감사 추가 및 전체 코드·`/docs/` 11종 `v3.125.15` 동기화
+- **v3.125.14 (2026-12-24)**: 가짜 이벤트 로그 샘플 50건 자동 재시드 제거 및 실제 운영 이벤트 미러링(XML 이스케이프), SMTP 미설정 시 `simulated: true` 샌드박스 정직 표기, 워치독 점검 하트비트 기록, AI 키 `degraded` 폴백 진단 및 관리자 연동 준비 상태 요약 추가
+- **v3.125.13 (2026-12-24)**: 중복 정리 모달에 `정리 후 자동으로 GitHub 동기화` 기본 활성 옵션(`overwriteRemote: true`)을 추가해 삭제·병합 결과가 원격 재병합 시 되살아나지 않도록 차단
+- **v3.125.12 (2026-12-24)**: GitHub 부팅 자동 통합 `localByTitle` 정규화·no-op 갱신 차단 및 `link_repair_proposals.json` `issueId::originalUrl` 중복 정리(202→199건)
+- **v3.125.11 (2026-12-24)**: `lib/issue-generation-standards.ts`로 앱·서버·GitHub 수집기 12개 카테고리·프롬프트·`strict2xx` 링크 검증·파괴적 PowerShell 차단(`hasDestructivePowerShellCommand`) 통합 및 동일 코드 상이 원인 수집 허용
+- **v3.125.8 ~ v3.125.10 (2026-12-24)**: 대량 수집 파트별 선택 수집·체크포인트 연동, 중복 삭제 나란히 비교 미리보기 모달, 원인·해결법·명령어 유사도 기반 **`둘 다 유지` / `해결법 병합` / `중복 삭제`** 3가지 대응 방식 추가
+- **v3.125.5 ~ v3.125.7 (2026-12-22 ~ 2026-12-23)**: 관리자 로그 `script_rating` 버튼 및 `logs/summary`·`export-all-zip` 라우트 순서 수정, 루프백 자동 차단 오탐 해소, 12종 카테고리 일원화, `package.json` 동적 버전 참조 적용
+- **v3.125.0 ~ v3.125.4 (2026-12-21)**: `Dry-Run` 백업 복원 직후 GitHub 자동 푸시, 873개 레거시 Timestamp ISO 정규화, 중복 카테고리 134건 12종 통합, `Windows Server` 접두사 OS 필터 및 가이드북 20건 분할 렌더링 최적화
 - **v3.124.2 (2026-12-20)**: 깨진 참고 링크 워크벤치 동작 고도화(`blocked-sources`·`clear-cooldowns`·실시간 `verify-url` API, 자가 복구/수동 스캔 차단 패턴 통합, URL별 실패 원인 분류) 및 단일 계층 플랫 UI(5탭, 검색·엔진 필터, 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사, 자연어 상태 표기) 개선
 - **v3.124.0 (2026-12-20)**: 부족 카테고리 가중 우선 수집(`파일 시스템/저장소`·`성능/프리징`), 반복 깨진 링크 출처 차단 레지스트리(`data/blocked_link_sources.json`, 8건 차단) 및 정상 문서 접두사 보호, 격리 무키 AI 모델 4종 정리·재정렬(`pruneAndRebalanceRegistryModels`), 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(`X`)·단일 행 가로 스냅 스크롤 필터·`필터 초기화` 개선
 - **v3.123.23 (2026-12-17)**: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — `stagedIssues`·`pendingGitOpsCommit` 무경고(`auto-stop`) 안전 저장/GitOps 동기화 후 자동 중지, `GET /api/ai/recovery-window` 최단 한도 리셋·쿨다운 해제 시각 계산 및 `localStorage` 체크포인트(`winfix_batch_resume_checkpoint`) 영속화, `HH:MM:SS` 실시간 카운트다운·`visibilitychange`/타이머 자동 이어받기(최대 6회)·`지금 즉시 재개`/`예약 취소` 제어 및 관리자 로그 기록 구현
@@ -223,7 +236,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [1. Title (제목)] -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); color: #ffffff; padding: 42px 28px; border-radius: 24px; text-align: center; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.25); margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.15);">
     <span style="background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); color: #ffffff; text-transform: uppercase; font-size: 11px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: 1.5px; display: inline-block; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.25);">
-      🚀 OFFICIAL SYSTEM RELEASE v3.124.2
+      🚀 OFFICIAL SYSTEM RELEASE v3.125.16
     </span>
     <h1 style="font-size: 27px; font-weight: 900; margin: 0 0 12px 0; color: #ffffff; line-height: 1.38; letter-spacing: -0.5px;">
       [윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법
@@ -272,10 +285,14 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
   <!-- [3. Update Info (업데이트 정보)] -->
   <div style="margin-bottom: 35px;">
     <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; display: flex; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
-      🚀 최신 v3.124.2 주요 업데이트 사항
+      🚀 최신 v3.125.16 주요 업데이트 사항
     </h2>
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%); border: 1px solid #bfdbfe; border-radius: 18px; padding: 24px; box-shadow: 0 4px 14px rgba(37,99,235,0.06);">
       <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #1e3a8a; line-height: 1.85;">
+        <li><b>⚡ 페이지 마운트 복구 · 초대형 번들 지연 로딩 코드 분할 &amp; Service Worker 자가 치유 (v3.125.16)</b>: 정적 import 되던 <code>knownIssues.ts</code>(13.94 MB)·<code>jszip</code>·16종 관리자/보조 패널을 <code>React.lazy</code> 및 동적 청크로 분리하고 초기 동기 <code>localStorage</code> 다중 파싱을 제거해 로딩 병목을 해소했습니다. 또한 <code>index.html</code> 20초 부팅 스플래시·개발 서버 <code>/sw.js</code>·<code>/workbox-*.js</code> 자가 해제 미들웨어·<code>Cache-Control: no-store</code> 및 Workbox <code>globIgnores</code>를 적용해 <code>Mount timeout</code> 화면 멈춤을 방지합니다.</li>
+        <li><b>🔍 자아성찰 심층 감사 · 시크릿 마스킹 · SMTP 준비 상태 &amp; 실시간 운영 이벤트 정비 (v3.125.14 ~ v3.125.15)</b>: 유지보수·설정 API 응답에 <code>maskSystemConfigSecrets</code>와 공통 <code>buildMaintenanceReadiness</code> 요약을 적용하고, 스냅샷·LKG 복원 <code>allowedCols</code>에 6대 로그 컬렉션(<code>logs_script_rating</code>, <code>system_event_logs</code>)을 일원화했습니다. 가짜 이벤트 샘플 재시드 제거 및 실시간 운영 이벤트 미러링(XML 이스케이프), SMTP 미설정 시 <code>simulated: true</code> 샌드박스 정직 표기·비밀번호 검증 배지, 워치독 점검 하트비트, <code>key-status</code> <code>degraded</code> 폴백 진단 및 <code>aud-5</code> 연동 감사 항목을 추가했습니다.</li>
+        <li><b>🔄 중복 정리 후 자동 GitHub 동기화 · 원인/해결법 분석 3가지 대응 &amp; 공통 AI 생성 표준 통합 (v3.125.8 ~ v3.125.13)</b>: <code>lib/issue-generation-standards.ts</code>로 앱·서버·GitHub 수집기의 12대 공식 카테고리·파괴적 PowerShell 차단·<code>strict2xx</code> 링크 검증 및 <b>동일 오류 코드라도 원인·해결법이 다르면 수집 허용</b> 기준을 통일하고, 파트별 선택 수집과 유지/삭제 나란히 비교 모달·<b>둘 다 유지 / 해결법 병합 / 중복 삭제</b> 대응·정리 직후 GitHub <code>overwriteRemote</code> 자동 동기화를 구현했습니다.</li>
+        <li><b>⚡ 가이드북 20건 분할 렌더링 · 레거시 타임스탬프/카테고리 정합화 · 백업 복원 GitHub 푸시 (v3.125.0 ~ v3.125.7)</b>: 최초 20건 분할 렌더링(<code>더 보기</code> 페이징)으로 초기 로딩 병목을 해소하고, 873개 레거시 타임스탬프 ISO 정규화 및 134건 카테고리 12종 통합, <code>Windows Server</code> 접두사 OS 필터, <code>Dry-Run</code> 복원 직후 안전 병합/원격 덮어쓰기 GitHub 푸시, <code>script_rating</code> 로그 버튼·<code>logs/summary</code> 라우트 충돌·루프백 오탐 차단을 완료했습니다.</li>
         <li><b>🔗 깨진 참고 링크 워크벤치 동작 고도화 &amp; 단일 계층 플랫 UI 개선 (v3.124.2)</b>: 자가 복구 판정·수동 스캔에 잘못된 Learn 경로 및 차단 출처 패턴 검사를 통합하고, <code>blocked-sources</code>·<code>clear-cooldowns</code>·실시간 <code>verify-url</code> 관리자 API를 추가했습니다. 중첩 박스를 제거한 4-메트릭 진행률/비중 요약, <code>차단 출처</code> 관리 탭 포함 5탭 구성, 검색·엔진 필터·<code>20건씩</code> 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사 및 자연어 상태 표기를 적용했습니다.</li>
         <li><b>🧭 부족 카테고리 가중 우선 수집 · 반복 깨진 링크 출처 차단 · AI 풀 재정렬 &amp; 관리자/모바일 UX 개선 (v3.124.0)</b>: <code>파일 시스템/저장소</code>·<code>성능/프리징</code> 등 부족 카테고리와 하위 주제를 부족도 제곱 가중치로 우선 수집하고 <code>ko-kr</code>/<code>en-us</code> 로케일 규칙 및 <code>protectedBroadPrefixes</code> 안전 가드를 적용한 <code>data/blocked_link_sources.json</code>(8건 차단)을 도입했습니다. <code>pruneAndRebalanceRegistryModels()</code>로 격리 무키 모델 4종·고아 벤치마크 2건을 정리해 검증 모델 순으로 재정렬하고, 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(<code>X</code>)·단일 행 가로 스냅 스크롤 필터·<code>필터 초기화</code> 버튼을 추가했습니다.</li>
         <li><b>⏱️ 대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 &amp; 체크포인트 예약 이어받기 (v3.123.23)</b>: 장시간 대량 수집 중 모든 AI 한도·쿨다운이 소진되면 <code>handleQuotaExhaustionAutoStopAndSchedule</code>이 기존 <code>stagedIssues</code>와 <code>pendingGitOpsCommit</code>을 무경고(<code>auto-stop</code>) 방식으로 안전 저장·GitOps 동기화한 뒤 중지합니다. 서버 <code>GET /api/ai/recovery-window</code>가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 최단 복구 시각을 산출해 <code>localStorage</code>(<code>winfix_batch_resume_checkpoint</code>)에 체크포인트를 보존하고, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어·관리자 로그 기록을 제공합니다.</li>
@@ -296,7 +313,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
         <li><b>📊 무로그인 즉시 진단 · 관리자 2탭 인증 &amp; 일일 할당량 자동 보정 (v3.123.0 ~ v3.123.2)</b>: 공개 회원가입 폐지, 익명 추천(<code>winfix_client_voter_id</code>)·로컬 <code>나의 실험실</code> 보관함 일원화 및 Gemini 멀티키 페일오버·공용 429 쿨다운을 구현했습니다.</li>
         <li><b>🧠 AI 진단 정규화 &amp; 하이브리드 무가입·무키 AI 자동 발굴 (v3.122.0 ~ v3.122.1)</b>: 진단 응답 정규화·경쟁 상태 방지, <code>Pollinations Gen v1</code>·<code>LLM7</code>·공개 디렉터리·웹 검색 자동 발굴 무키 AI의 보안/한국어 JSON 검증 즉시 활성화 및 자동 격리를 적용했습니다.</li>
         <li><b>🎯 증상 선택형 4단계 진단 마법사 &amp; Pre-Flight AST+자동 롤백 래퍼</b>: 문제 영역(업데이트·네트워크·부팅/BSOD·성능/디스크·드라이버·보안/앱)부터 <code>Checkpoint-Computer</code>·<code>Restore_Registry.cmd</code> 자동 백업까지 단계별 처방을 제공합니다.</li>
-        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 220+ 공인 DB</b>: 최대 30건 실행 이력 저장·재실행 및 IndexedDB 오프라인 검색을 지원합니다.</li>
+        <li><b>📜 PowerShell 샌드박스 '실행 기록' 사이드바 &amp; 1,680+ 공인 DB</b>: 최대 30건 실행 이력 저장·재실행 및 IndexedDB 오프라인 검색을 지원합니다.</li>
       </ul>
     </div>
   </div>
@@ -315,7 +332,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
           <span style="width: 12px; height: 12px; border-radius: 50%; background-color: #10b981; display: inline-block;"></span>
         </div>
         <div style="color: #94a3b8; font-size: 12px; font-family: monospace; font-weight: 600;">
-          https://windows-fix-wizard.ai.studio/ (v3.124.2)
+          https://windows-fix-wizard.ai.studio/ (v3.125.16)
         </div>
         <div style="color: #34d399; font-size: 11px; font-weight: 700;">● ZERO CLOUD DB</div>
       </div>
@@ -408,11 +425,11 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">소프트웨어 버전</th>
-          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.124.2</span> (Official Stable Release)</td>
+          <td style="padding: 12px 18px; color: #0f172a; font-weight: 800;"><span style="color: #2563eb;">v3.125.16</span> (Official Stable Release)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">최신 업데이트 일자</th>
-          <td style="padding: 12px 18px; color: #334155;">2026년 12월 20일 (KST)</td>
+          <td style="padding: 12px 18px; color: #334155;">2026년 12월 24일 (KST)</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">소프트웨어 라이선스</th>
@@ -428,7 +445,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
         </tr>
         <tr>
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">데이터 및 보안 아키텍처</th>
-          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (220+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고</td>
+          <td style="padding: 12px 18px; color: #334155;">Zero Cloud DB (1,680+ 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고</td>
         </tr>
       </tbody>
     </table>
@@ -443,7 +460,7 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
       <tbody>
         <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc;">
           <th style="padding: 12px 18px; width: 32%; color: #475569; font-weight: 700;">지원 운영체제</th>
-          <td style="padding: 12px 18px; color: #334155;">Windows 11 (24H2, 23H2 등 전 빌드), Windows 10</td>
+          <td style="padding: 12px 18px; color: #334155;">Windows 11 (24H2, 23H2 등 전 빌드), Windows 10, Windows Server</td>
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="padding: 12px 18px; color: #475569; font-weight: 700;">권장 웹 브라우저</th>
@@ -482,6 +499,15 @@ Windows 11이나 Windows 10 PC를 사용하다 보면 누구나 한 번쯤 마�
     </h2>
     <div style="max-height: 480px; overflow-y: auto; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 22px; font-size: 13px; line-height: 1.8; color: #334155;">
       <ul style="margin: 0; padding-left: 20px;">
+        <li><b>v3.125.16 (2026-12-24)</b>: 페이지 마운트 복구 — <code>knownIssues.ts</code>·<code>jszip</code>·16개 패널 <code>React.lazy</code> 지연 로딩 분할, 초기 동기 <code>localStorage</code> 파싱 최소화, <code>index.html</code> 20초 워치독·부팅 스플래시, 개발 서버 <code>/sw.js</code>·<code>/workbox-*.js</code> 자가 해제 미들웨어 및 <code>Cache-Control: no-store</code>·Workbox <code>globIgnores</code> 적용</li>
+        <li><b>v3.125.15 (2026-12-24)</b>: 자아성찰 심층 감사 — <code>POST /api/maintenance</code>·<code>/api/settings/maintenance</code> 시크릿 마스킹 일관화·공통 <code>buildMaintenanceReadiness</code> 적용, 스냅샷·LKG 복원 6대 로그 컬렉션 일원화, SMTP 비밀번호 검증 배지·<code>simulated</code> 알림 로그 갱신·<code>aud-5</code> 연동 감사 추가 및 전체 코드·<code>/docs/</code> 11종 <code>v3.125.15</code> 동기화</li>
+        <li><b>v3.125.14 (2026-12-24)</b>: 가짜 이벤트 로그 샘플 50건 자동 재시드 제거 및 실제 운영 이벤트 미러링(XML 이스케이프), SMTP 미설정 시 <code>simulated: true</code> 샌드박스 정직 표기, 워치독 점검 하트비트 기록, AI 키 <code>degraded</code> 폴백 진단 및 관리자 연동 준비 상태 요약 추가</li>
+        <li><b>v3.125.13 (2026-12-24)</b>: 중복 정리 모달에 <code>정리 후 자동으로 GitHub 동기화</code> 기본 활성 옵션(<code>overwriteRemote: true</code>)을 추가해 삭제·병합 결과가 원격 재병합 시 되살아나지 않도록 차단</li>
+        <li><b>v3.125.12 (2026-12-24)</b>: GitHub 부팅 자동 통합 <code>localByTitle</code> 정규화·no-op 갱신 차단 및 <code>link_repair_proposals.json</code> <code>issueId::originalUrl</code> 중복 정리(202→199건)</li>
+        <li><b>v3.125.11 (2026-12-24)</b>: <code>lib/issue-generation-standards.ts</code>로 앱·서버·GitHub 수집기 12개 카테고리·프롬프트·<code>strict2xx</code> 링크 검증·파괴적 PowerShell 차단(<code>hasDestructivePowerShellCommand</code>) 통합 및 동일 코드 상이 원인 수집 허용</li>
+        <li><b>v3.125.8 ~ v3.125.10 (2026-12-24)</b>: 대량 수집 파트별 선택 수집·체크포인트 연동, 중복 삭제 나란히 비교 미리보기 모달, 원인·해결법·명령어 유사도 기반 <b>둘 다 유지 / 해결법 병합 / 중복 삭제</b> 3가지 대응 방식 추가</li>
+        <li><b>v3.125.5 ~ v3.125.7 (2026-12-22 ~ 2026-12-23)</b>: 관리자 로그 <code>script_rating</code> 버튼 및 <code>logs/summary</code>·<code>export-all-zip</code> 라우트 순서 수정, 루프백 자동 차단 오탐 해소, 12종 카테고리 일원화, <code>package.json</code> 동적 버전 참조 적용</li>
+        <li><b>v3.125.0 ~ v3.125.4 (2026-12-21)</b>: <code>Dry-Run</code> 백업 복원 직후 GitHub 자동 푸시, 873개 레거시 Timestamp ISO 정규화, 중복 카테고리 134건 12종 통합, <code>Windows Server</code> 접두사 OS 필터 및 가이드북 20건 분할 렌더링 최적화</li>
         <li><b>v3.124.2 (2026-12-20)</b>: 깨진 참고 링크 워크벤치 동작 고도화(<code>blocked-sources</code>·<code>clear-cooldowns</code>·실시간 <code>verify-url</code> API, 자가 복구/수동 스캔 차단 패턴 통합, URL별 실패 원인 분류) 및 단일 계층 플랫 UI(5탭, 검색·엔진 필터, 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사, 자연어 상태 표기) 개선</li>
         <li><b>v3.124.0 (2026-12-20)</b>: 부족 카테고리 가중 우선 수집(<code>파일 시스템/저장소</code>·<code>성능/프리징</code>), 반복 깨진 링크 출처 차단 레지스트리(<code>data/blocked_link_sources.json</code>, 8건 차단) 및 정상 문서 접두사 보호, 격리 무키 AI 모델 4종 정리·재정렬(<code>pruneAndRebalanceRegistryModels</code>), 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(<code>X</code>)·단일 행 가로 스냅 스크롤 필터·<code>필터 초기화</code> 개선</li>
         <li><b>v3.123.23 (2026-12-17)</b>: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — <code>stagedIssues</code>·<code>pendingGitOpsCommit</code> 무경고(<code>auto-stop</code>) 안전 저장/GitOps 동기화 후 자동 중지, <code>GET /api/ai/recovery-window</code> 최단 한도 리셋·쿨다운 해제 시각 계산 및 <code>localStorage</code> 체크포인트(<code>winfix_batch_resume_checkpoint</code>) 영속화, <code>HH:MM:SS</code> 실시간 카운트다운·<code>visibilitychange</code>/타이머 자동 이어받기(최대 6회)·<code>지금 즉시 재개</code>/<code>예약 취소</code> 제어 및 관리자 로그 기록 구현</li>

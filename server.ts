@@ -41,6 +41,8 @@ import {
   registerAiUsageListener,
   getProviderServerReadiness,
   isProhibitedGeminiModel,
+  isValidGeminiKeyFormat,
+  isGeminiAuthKey,
   normalizeProviderOrder,
   PROVIDER_STRATEGY_CATALOG,
   KEYLESS_PROVIDER_IDS,
@@ -73,6 +75,17 @@ import {
   writeLinkAutoRepairConfig,
   runAutonomousLinkRepairCycle
 } from "./lib/link-repair-engine";
+import {
+  CANONICAL_ISSUE_CATEGORY_IDS,
+  DEFICIT_SUB_TOPICS,
+  buildFallbackSearchKeywords,
+  buildStandardIssueGenerationPrompt,
+  cleanStringArray,
+  hasDestructivePowerShellCommand,
+  isSameCauseIssue,
+  normalizeStandardCategory,
+  selectAvoidCodesForPrompt
+} from "./lib/issue-generation-standards";
 
 const getKSTISOString = (ts: number = Date.now()) => {
   const kst = new Date(ts + 9 * 3600000);
@@ -340,7 +353,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.125.7';
+  return '3.125.16';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -724,13 +737,7 @@ function readLocalCollection(collection: string): any[] {
       return [];
     }
     if (collection === 'system_event_logs') {
-      try {
-        const seededLogs = generateInitialSystemEventLogs(50);
-        writeJsonFileAtomic(filePath, seededLogs);
-        return seededLogs;
-      } catch (e) {
-        return [];
-      }
+      return [];
     }
     return [];
   }
@@ -1308,15 +1315,59 @@ function addLocalLog(collection: string, logData: any) {
 }
 
 async function logSyncEvent(event: { type: 'start' | 'success' | 'failure' | 'info', source: string, message: string, details?: any }) {
-  const logId = `sync-log-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+  const timestamp = getKSTISOString();
+  const suffix = crypto.randomBytes(3).toString('hex');
+  const logId = `sync-log-${Date.now()}-${suffix}`;
   const logObj = {
     id: logId,
-    timestamp: getKSTISOString(),
+    timestamp,
     ...event
   };
 
   // 1. Write to native File DB logs_backend
   addLocalLog('logs_backend', logObj);
+
+  // 2. Mirror real operational events into system_event_logs (never fake XML samples)
+  try {
+    const level: 'Info' | 'Warning' | 'Error' =
+      event.type === 'failure'
+        ? 'Error'
+        : /실패|오류|미설정|시뮬레이션|잔여|불가|경고|warn/i.test(String(event.message || ''))
+          ? 'Warning'
+          : 'Info';
+    const eventId = event.type === 'failure' ? 1001 : event.type === 'success' ? 2000 : event.type === 'start' ? 1999 : 1000;
+    const provider = String(event.source || 'winfix-server').slice(0, 80);
+    const channel = /github|webhook/i.test(provider)
+      ? 'GitOps'
+      : /maintenance|link/i.test(provider)
+        ? 'Maintenance'
+        : /alert|email|smtp/i.test(provider)
+          ? 'Notifications'
+          : /ai|model|router|watchdog/i.test(provider)
+            ? 'AI-Pipeline'
+            : 'System';
+    const msg = String(event.message || '').slice(0, 600);
+    const levelNum = level === 'Error' ? 2 : level === 'Warning' ? 3 : 4;
+    const sysEvent = {
+      id: `evt-${Date.now()}-${suffix}`,
+      eventId,
+      level,
+      provider,
+      channel,
+      source: provider,
+      taskCategory: level === 'Error' ? 'Action Required' : level === 'Warning' ? 'Health Warning' : 'Operational Event',
+      computer: 'WINFIX-SERVER',
+      user: 'SYSTEM',
+      timestamp,
+      message: msg,
+      detailsXml: `<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='${escapeHtml(provider)}' />\n    <EventID>${eventId}</EventID>\n    <Level>${levelNum}</Level>\n    <TimeCreated SystemTime='${escapeHtml(timestamp)}' />\n    <Channel>${escapeHtml(channel)}</Channel>\n  </System>\n  <EventData>\n    <Data Name='Message'>${escapeHtml(msg)}</Data>\n  </EventData>\n</Event>`
+    };
+    const existing = readLocalCollection('system_event_logs');
+    existing.unshift(sysEvent);
+    writeLocalCollection('system_event_logs', existing.slice(0, 500));
+  } catch (evtErr) {
+    console.warn('Failed to mirror event into system_event_logs:', evtErr);
+  }
 }
 
 async function syncBundlesToFirestore() {
@@ -1376,28 +1427,7 @@ function normalizeIssueTimestamp(val: any): any {
 }
 
 function normalizeIssueCategory(rawCat: any, code = '', title = ''): string {
-  const cat = String(rawCat || '').trim();
-  if (cat === '사용자 계정/로그인' || cat === '사용자 계정 및 로그인' || cat === '사용자 계정' || cat === '계정 및 로그인' || cat === '계정/로그인') return '계정/로그인';
-  if (cat === '파일 시스템/스토리지' || cat === '파일 시스템/저장장치' || cat === '파일 시스템/저장소') return '파일 시스템/저장소';
-  if (cat === '드라이버') {
-    return /nvidia|amd|그래픽|gpu/i.test(`${code} ${title}`) ? '디스플레이/그래픽' : '하드웨어/드라이버';
-  }
-  if (cat === '새로운 카테고리' || cat === '시스템/레지스트리') {
-    const text = `${code} ${title}`.toLowerCase();
-    if (/windows hello|entra id|azure ad|kerberos|로그인|로그온|로그아웃|profilelist|profsvc|임시 프로필|자격 증명|스마트카드|컴퓨터 계정|도메인 가입|lsa|runasppl|fslogix/.test(text)) return '계정/로그인';
-    if (/bitlocker|비트락커|코어 격리|메모리 무결성|hvci|vbs|defender|보안/.test(text)) return '보안/백신';
-    if (/bsod|블루스크린|memory_management|driver_verifier|시스템 하이브|부팅 불가/.test(text)) return '시스템/블루스크린';
-    if (/voicemeeter|오디오|사운드/.test(text)) return '오디오/사운드';
-    if (/nvidia|amd 그래픽|gpu|디스플레이|video_tdr|dxgi/.test(text)) return '디스플레이/그래픽';
-    if (/smb|nas|ntlm|rdma|네트워크|wifi|dns/.test(text) && !/클러스터 공유 볼륨|csv/.test(text)) return '네트워크';
-    if (/ntfs|refs|storage|스토리지|저장 장치|저장 공간|s2d|csv|볼륨|디스크|nvme|ssd|dirty bit|파일 시스템|오프라인 파일|8\.63|disk cleanup|raw/.test(text)) return '파일 시스템/저장소';
-    if (/프리징|cpu|점유율|스터터링|멈춤|응답 없음|메모리 누수|wmiprvse|staterepository|irisservice|mmcss|lsass|appxsvc|데드락/.test(text)) return '성능/프리징';
-    if (/코드 10|code 10|코드 19|code 19|코드 39|code 39|코드 43|code 43|코드 48|code 48|코드 52|code 52|코드 54|code 54|usb4|thunderbolt|카메라|키보드|마우스|드라이버|pcie/.test(text)) return '하드웨어/드라이버';
-    if (/업데이트|dism|sfc|24h2/.test(text)) return '업데이트';
-    if (/store|스토어|appx|com 객체/.test(text)) return '스토어/앱';
-    return '시스템/블루스크린';
-  }
-  return cat;
+  return normalizeStandardCategory(rawCat, code, title, '시스템/블루스크린');
 }
 
 function normalizeIssueFields(obj: Record<string, any>): Record<string, any> {
@@ -1473,7 +1503,8 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         const incomingKeys = new Set(extractCanonicalErrorCodes(cleanIssue.code));
         if (incomingKeys.size > 0) {
           matchedLocalIdx = localIssues.findIndex((i: any) =>
-            extractCanonicalErrorCodes(i?.code).some((k) => incomingKeys.has(k))
+            extractCanonicalErrorCodes(i?.code).some((k) => incomingKeys.has(k)) &&
+            isSameCauseIssue(i, cleanIssue)
           );
         }
       }
@@ -1484,9 +1515,23 @@ async function saveIssuesToServer(issuesData: any[], options: { skipDuplicates?:
         continue;
       }
 
-      // Guarantee PowerShell script is populated without mutating caller input
-      if (!cleanIssue.script || typeof cleanIssue.script !== 'string' || cleanIssue.script.trim().length < 15) {
+      // Guarantee non-destructive PowerShell script is populated without mutating caller input
+      if (
+        !cleanIssue.script ||
+        typeof cleanIssue.script !== 'string' ||
+        cleanIssue.script.trim().length < 15 ||
+        hasDestructivePowerShellCommand(cleanIssue.script)
+      ) {
         cleanIssue.script = generateDefaultPowerShellScript(cleanIssue.code, cleanIssue.category, cleanIssue.title);
+      }
+      if (!Array.isArray(cleanIssue.manualSteps_en) || cleanIssue.manualSteps_en.length === 0) {
+        cleanIssue.manualSteps_en = [
+          'Run Windows Settings > System > Troubleshoot.',
+          'Run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth in Administrator PowerShell.'
+        ];
+      }
+      if (!Array.isArray(cleanIssue.searchKeywords) || cleanIssue.searchKeywords.length === 0) {
+        cleanIssue.searchKeywords = buildFallbackSearchKeywords(cleanIssue.code, cleanIssue.category, cleanIssue.title);
       }
 
       const rawIncomingId = typeof cleanIssue.id === 'string' ? cleanIssue.id.trim() : '';
@@ -1700,6 +1745,22 @@ let lastSyncError = "";
 let lastSyncErrorTime = 0;
 const keyInvalidUntil = new Map<string, number>();
 
+const enterpriseAqKeyHashes = new Set<string>();
+
+function hashGeminiKey(value: string): string {
+  return crypto.createHash("sha256").update(value.trim()).digest("hex");
+}
+
+function createGeminiClientForKey(apiKey: string, httpOptions: Record<string, any> = { headers: { 'User-Agent': 'aistudio-build' } }) {
+  const clean = apiKey.trim();
+  const useEnterprise = isGeminiAuthKey(clean) && enterpriseAqKeyHashes.has(hashGeminiKey(clean));
+  return new GoogleGenAI({
+    apiKey: clean,
+    ...(useEnterprise ? { enterprise: true } : {}),
+    httpOptions
+  });
+}
+
 function isValidGeminiApiKey(value: string): { isValid: boolean; reason: string } {
   if (!value || typeof value !== "string") {
     return { isValid: false, reason: "Empty Value" };
@@ -1708,38 +1769,11 @@ function isValidGeminiApiKey(value: string): { isValid: boolean; reason: string 
   if (clean.length < 30) {
     return { isValid: false, reason: "Key Length Too Short (<30 chars)" };
   }
-  const upper = clean.toUpperCase();
-  const lower = clean.toLowerCase();
-
-  if (
-    upper === "MY_GEMINI_API_KEY" ||
-    upper === "YOUR_GEMINI_API_KEY" ||
-    upper === "CUSTOM_API_KEY" ||
-    upper === "GEMINI_API_KEY" ||
-    upper === "GOOGLE_API_KEY" ||
-    upper === "API_KEY" ||
-    upper === "MY_PROJECT_40329" ||
-    upper === "AI_STUDIO_DEFAULT" ||
-    upper === "SET_ME_IN_SECRETS" ||
-    lower === "undefined" ||
-    lower === "null" ||
-    lower.includes("placeholder") ||
-    lower.includes("your_api_key") ||
-    lower.includes("my_project") ||
-    lower.includes("custom_api") ||
-    lower.includes("gemini_api") ||
-    lower.includes("google_api") ||
-    lower.includes("project_40329") ||
-    lower.includes("ai_studio") ||
-    lower.includes("dummy") ||
-    lower.includes("fake") ||
-    lower.includes("secret")
-  ) {
-    return { isValid: false, reason: "Unset or Placeholder Key Value" };
+  if (!clean.startsWith("AIza") && !clean.startsWith("AQ.")) {
+    return { isValid: false, reason: "Invalid Gemini Key Format (Must start with AIza or AQ.)" };
   }
-
-  if (!clean.startsWith("AIza")) {
-    return { isValid: false, reason: "Invalid Gemini Key Format (Must start with AIza)" };
+  if (!isValidGeminiKeyFormat(clean)) {
+    return { isValid: false, reason: "Unset or Placeholder Key Value" };
   }
 
   return { isValid: true, reason: "" };
@@ -1971,10 +2005,7 @@ async function executeServerGeminiCall(
   const attemptGeminiKeyLoop = async (modelsToUse: string[]) => {
     for (const k of validKeys) {
       if (Date.now() > geminiBudgetDeadline) break;
-      const ai = new GoogleGenAI({
-        apiKey: k.value,
-        httpOptions: { timeout: 12000, headers: { 'User-Agent': 'aistudio-build' } }
-      });
+      const ai = createGeminiClientForKey(k.value, { timeout: 12000, headers: { 'User-Agent': 'aistudio-build' } });
       let transientErrorsOnKey = 0;
       for (const modelName of modelsToUse) {
         if (Date.now() > geminiBudgetDeadline) break;
@@ -2303,8 +2334,14 @@ async function sendEmailAlert(subject: string, htmlContent: string, recipientOve
     subject,
     template: htmlContent,
     success: false,
+    simulated: false,
+    deliveryMode: 'smtp' as 'smtp' | 'sandbox',
     info: ""
   };
+
+  let simulated = false;
+  let deliveryMode: 'smtp' | 'sandbox' = 'smtp';
+  let failureReason: string | undefined;
 
   try {
     if (smtpHost && smtpUser && smtpPass) {
@@ -2331,17 +2368,25 @@ async function sendEmailAlert(subject: string, htmlContent: string, recipientOve
 
       console.log(`[ALERT SUCCESS] Real Email sent to ${recipient} (${info.messageId})`);
       alertLog.success = true;
-      alertLog.info = `SMTP Delivery Successful (MessageID: ${info.messageId})`;
+      alertLog.simulated = false;
+      alertLog.deliveryMode = 'smtp';
+      alertLog.info = `SMTP 실제 발송 성공 (MessageID: ${info.messageId})`;
     } else {
-      const mockMsg = `[ALERT SANDBOX SIMULATION] Standard configuration keys (EMAIL_SMTP_HOST, EMAIL_SMTP_USER, EMAIL_SMTP_PASS) are not found in Secrets. Sent email to console sandbox instead.`;
-      console.log(mockMsg);
-      alertLog.success = true;
-      alertLog.info = `Sandbox Delivery Active. Email formatted and routed successfully to local diagnostics stream. Configure EMAIL_SMTP_HOST if you wish to run physical remote SMTP relays.`;
+      simulated = true;
+      deliveryMode = 'sandbox';
+      failureReason = 'smtp_unconfigured';
+      const mockMsg = `[ALERT SANDBOX SIMULATION] SMTP 설정(EMAIL_SMTP_HOST, EMAIL_SMTP_USER, EMAIL_SMTP_PASS 또는 관리자 SMTP 입력값)이 비어 있어 실제 메일을 발송하지 않고 콘솔 시뮬레이션으로 기록했습니다.`;
+      console.warn(mockMsg);
+      alertLog.success = false;
+      alertLog.simulated = true;
+      alertLog.deliveryMode = 'sandbox';
+      alertLog.info = `실제 메일 미발송(SMTP 미설정 · 시뮬레이션 모드). 관리자 SMTP 서버 정보 또는 EMAIL_SMTP_HOST/USER/PASS 환경변수를 설정해야 수신함으로 발송됩니다.`;
     }
   } catch (err: any) {
     console.error(`[ALERT FAILURE] Failed to send email alert to ${recipient}:`, err);
     alertLog.success = false;
     alertLog.info = `Failed to deliver email: ${err.message || err}`;
+    failureReason = 'smtp_error';
   }
 
   lastEmailAlertLogs.unshift(alertLog);
@@ -2350,12 +2395,19 @@ async function sendEmailAlert(subject: string, htmlContent: string, recipientOve
   }
 
   await logSyncEvent({
-    type: 'info',
+    type: alertLog.success ? 'success' : 'info',
     source: 'sendEmailAlert',
-    message: `[이메일 알림 경고 발송] 수신처: ${recipient}, 결과: ${alertLog.success ? '성공' : '실패'} (${alertLog.info.substring(0, 100)})`
+    message: `[이메일 알림 ${simulated ? '시뮬레이션(SMTP 미설정)' : (alertLog.success ? '발송 성공' : '발송 실패')}] 수신처: ${recipient} (${alertLog.info.substring(0, 120)})`
   });
 
-  return { success: alertLog.success, info: alertLog.info, recipient };
+  return {
+    success: alertLog.success,
+    simulated,
+    deliveryMode,
+    reason: failureReason,
+    info: alertLog.info,
+    recipient
+  };
 }
 
 async function runAiSync(options?: { targetCount?: number; trigger?: string }) {
@@ -2591,12 +2643,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
     categoryPool.length > 0
       ? categoryPool.reduce((sum, cat) => sum + (categoryCounts.get(cat) || 0), 0) / categoryPool.length
       : 0;
-  const deficitSubTopics: Record<string, string> = {
-    '파일 시스템/저장소': 'NTFS/ReFS corruption, VSS shadow copy errors, BitLocker recovery/TPM lock, NVMe/Storage Spaces I/O, chkdsk/diskpart codes',
-    '성능/프리징': 'DPC latency spikes, handle/memory leaks, CPU throttling, Standby Memory exhaustion, WMI/Explorer shell freeze, SysMain/Search indexing lag',
-    '하드웨어/드라이버': 'PnP driver failure, Kernel-Power 41, Thunderbolt/USB4 dock dropouts, ACPI/PCIe power states, WHQL signature mismatch',
-    '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen, multi-monitor refresh mismatch'
-  };
+  const deficitSubTopics: Readonly<Record<string, string>> = DEFICIT_SUB_TOPICS;
   // Build deficit-weighted pass queue so severely underrepresented categories get prioritized first
   const buildDeficitWeightedCategories = (count: number): string[] => {
     const queue: string[] = [];
@@ -2642,68 +2689,40 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
   const modelsToTry = getHealthyGeminiCandidates(collectorOpts.modelPreference, syncRegistry);
 
   const generateSyncPrompt = (categoryName: string, requestedCount: number, passNum: number) => {
-    const existingCodesInCat = localIssues
-      .filter((i: any) => i?.category === categoryName)
-      .map((i: any) => String(i.code || '').trim())
-      .filter(Boolean);
-    const allDbCodes = localIssues
-      .map((i: any) => String(i.code || '').trim())
-      .filter(Boolean);
-    const avoidCodesStr = Array.from(new Set([...existingCodesInCat, ...rejectedCodesThisRun, ...allDbCodes]))
-      .slice(0, 280)
-      .join(', ');
+    const { codes: avoidCodes, totalUniqueCount } = selectAvoidCodesForPrompt({
+      allIssues: localIssues,
+      targetCategory: categoryName,
+      rejectedCodes: rejectedCodesThisRun,
+      maxTotal: 200
+    });
     const catTitles = localIssues
       .filter((i: any) => i?.category === categoryName)
-      .slice(-20)
+      .slice(-15)
       .map((i: any) => i.title)
       .filter(Boolean);
     const globalRecentTitles = localIssues
-      .slice(-20)
+      .slice(-15)
       .map((i: any) => i.title)
       .filter(Boolean);
-    const recentTitlesStr = Array.from(new Set([...catTitles, ...globalRecentTitles])).join(', ');
+    const avoidTitles = Array.from(new Set([...catTitles, ...globalRecentTitles]));
     const catCount = categoryCounts.get(categoryName) || 0;
     const deficit = Math.max(0, Math.round(avgCategoryCount - catCount));
     const subTopicHint = deficitSubTopics[categoryName]
-      ? `\nPRIORITY DEFICIT SUB-TOPICS for "${categoryName}" (${catCount} existing vs avg ${avgCategoryCount.toFixed(1)}, deficit ~${deficit}): focus on ${deficitSubTopics[categoryName]}.`
+      ? `${deficitSubTopics[categoryName]} (${catCount} existing vs avg ${avgCategoryCount.toFixed(1)}, deficit ~${deficit})`
       : '';
 
-    return `Identify EXACTLY ${requestedCount} verified, SPECIFIC and LESS-COMMON (2024-2026) ${targetWindowsVersions.join(' / ')} troubleshooting guide(s) or error code(s).
-Category focus: "${categoryName}".
-Target OS focus: ${JSON.stringify(targetWindowsVersions)}.${subTopicHint}
-CRITICAL ANTI-DUPLICATE & EXACT COUNT REQUIREMENT (Pass #${passNum}):
-- Return a JSON array containing EXACTLY ${requestedCount} distinct items (length === ${requestedCount}).
-- NEVER generate ANY of these already-registered error codes: [${avoidCodesStr}].
-- Do NOT repeat or paraphrase existing titles: [${recentTitlesStr.substring(0, 1200)}].
-
-Requirements for each item:
-1. Specific Windows error code (e.g. 0x80070490, 0x8024001e, DRIVER_POWER_STATE_FAILURE, 0x88890008).
-2. Clear Korean title and symptoms, plus English title_en and symptoms_en.
-3. Working non-destructive PowerShell recovery script (script).
-4. 3-5 step-by-step recovery instructions in Korean (manualSteps) and English (manualSteps_en).
-5. 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on support.microsoft.com or learn.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
-6. Applicable Windows versions (${JSON.stringify(targetWindowsVersions)}).
-
-IMPORTANT JSON FORMATTING RULES:
-- Escape all backslashes in Windows paths (e.g. C:\\\\Windows\\\\System32).
-- Do NOT use unescaped newlines inside JSON string values.
-- Return ONLY a raw JSON array of EXACTLY ${requestedCount} object(s):
-[
-  {
-    "category": "${categoryName}",
-    "code": "string",
-    "title": "Korean title",
-    "title_en": "English title",
-    "symptoms": "Korean symptoms",
-    "symptoms_en": "English symptoms",
-    "script": "PowerShell script",
-    "manualSteps": ["Korean steps"],
-    "manualSteps_en": ["English steps"],
-    "sourceUrls": ["https://learn.microsoft.com/..."],
-    "isLatest": true,
-    "windowsVersions": ${JSON.stringify(targetWindowsVersions)}
-  }
-]`;
+    return buildStandardIssueGenerationPrompt({
+      requestedCount,
+      targetCategory: categoryName,
+      allowedCategories: CANONICAL_ISSUE_CATEGORY_IDS,
+      isStrictCategory: Boolean(isPinnedCategory),
+      subTopicHint,
+      targetWindowsVersions,
+      avoidCodes,
+      avoidCodesTotalCount: totalUniqueCount,
+      avoidTitles,
+      attemptLabel: `Pass #${passNum}`
+    });
   };
 
   for (let passIdx = 0; passIdx < passCategories.length && totalAdded < targetBatchSize; passIdx++) {
@@ -2762,10 +2781,7 @@ IMPORTANT JSON FORMATTING RULES:
         if (!preferKeylessFirst) {
           lastKeySourceAttempted = k.name;
         }
-        const ai = new GoogleGenAI({
-          apiKey: k.value,
-          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
-        });
+        const ai = createGeminiClientForKey(k.value, { headers: { 'User-Agent': 'aistudio-build' } });
         for (const modelName of modelsToTry) {
           try {
             let result: any = null;
@@ -2898,12 +2914,18 @@ IMPORTANT JSON FORMATTING RULES:
       continue;
     }
 
-    const existingCodesSet = new Set(
-      localIssues.map((i: any) => String(i?.code || '').toLowerCase().trim()).filter(Boolean)
-    );
     const existingTitlesSet = new Set(
       localIssues.map((i: any) => String(i?.title || '').toLowerCase().replace(/\s+/g, '')).filter(Boolean)
     );
+    const existingByCanonicalCode = new Map<string, any[]>();
+    for (const ex of localIssues) {
+      for (const k of extractCanonicalErrorCodes(ex?.code)) {
+        if (!k || k.length < 4) continue;
+        const arr = existingByCanonicalCode.get(k) || [];
+        arr.push(ex);
+        existingByCanonicalCode.set(k, arr);
+      }
+    }
 
     const acceptedPass: any[] = [];
     for (const item of parsedItems) {
@@ -2913,12 +2935,22 @@ IMPORTANT JSON FORMATTING RULES:
       const title = String(item.title || '').trim();
       if (!title || !code) continue;
 
-      const normCode = code.toLowerCase();
+      const normalizedCategory = normalizeStandardCategory(item.category, code, title, categoryName);
       const normTitle = title.toLowerCase().replace(/\s+/g, '');
+      const candidateLike = { ...item, category: normalizedCategory, code, title };
+      const incomingCanonicalKeys = extractCanonicalErrorCodes(code).filter((k) => k.length >= 4);
+      const hasSameCauseCodeDup =
+        dedupStrictness === 'strict' &&
+        incomingCanonicalKeys.some((k) => {
+          const peers = existingByCanonicalCode.get(k);
+          return Array.isArray(peers) && peers.some((peer) => isSameCauseIssue(peer, candidateLike));
+        });
+
       if (
         isInvalidOrRefusalIssue(item) ||
+        hasDestructivePowerShellCommand(item.script) ||
         existingTitlesSet.has(normTitle) ||
-        (dedupStrictness === 'strict' && normCode.length >= 4 && existingCodesSet.has(normCode))
+        hasSameCauseCodeDup
       ) {
         rejectedCodesThisRun.push(code);
         continue;
@@ -2988,9 +3020,17 @@ IMPORTANT JSON FORMATTING RULES:
       const finalSourceUrls = verifiedUrls;
       const finalBroken: string[] = [];
 
-      acceptedPass.push({
+      const resolvedKeywords = cleanStringArray(item.searchKeywords);
+      const resolvedStepsEn = cleanStringArray(item.manualSteps_en);
+      const acceptedItem = {
         ...item,
-        category: String(item.category || categoryName).trim() || categoryName,
+        category: normalizedCategory,
+        manualSteps_en: resolvedStepsEn.length > 0
+          ? resolvedStepsEn
+          : ['Run Windows Settings > System > Troubleshoot.', 'Run sfc /scannow in Administrator PowerShell.'],
+        searchKeywords: resolvedKeywords.length > 0
+          ? resolvedKeywords
+          : buildFallbackSearchKeywords(code, normalizedCategory, title),
         sourceUrls: finalSourceUrls,
         brokenLinks: finalBroken,
         hasBrokenLinks: finalBroken.length > 0,
@@ -3001,9 +3041,14 @@ IMPORTANT JSON FORMATTING RULES:
         createdAt: nowItemIso,
         isLatest: true,
         verificationStatus: 'verified'
-      });
-      existingCodesSet.add(normCode);
+      };
+      acceptedPass.push(acceptedItem);
       existingTitlesSet.add(normTitle);
+      for (const k of incomingCanonicalKeys) {
+        const arr = existingByCanonicalCode.get(k) || [];
+        arr.push(acceptedItem);
+        existingByCanonicalCode.set(k, arr);
+      }
     }
 
     if (acceptedPass.length > 0) {
@@ -4286,7 +4331,15 @@ let lastWatchdogCatchupAt = (() => {
 })();
 let isCadenceWatchdogRunning = false;
 
-function persistWatchdogState(patch: { lastCatchupAt: number; lastReason: string; lastMode: string; lastAddedCount?: number }) {
+function persistWatchdogState(patch: {
+  lastCatchupAt?: number;
+  lastReason?: string;
+  lastMode?: string;
+  lastAddedCount?: number;
+  lastCheckedAt?: string;
+  lastCheckReason?: string;
+  lastSkipReason?: string | null;
+}) {
   try {
     const prev = readJsonFileSafe<Record<string, any>>(WATCHDOG_STATE_PATH, {});
     writeJsonFileAtomic(WATCHDOG_STATE_PATH, {
@@ -4294,7 +4347,9 @@ function persistWatchdogState(patch: { lastCatchupAt: number; lastReason: string
       ...patch,
       updatedAt: getKSTISOString()
     });
-  } catch (_) {}
+  } catch (err: any) {
+    console.warn('[Collector Watchdog] Failed to persist watchdog state:', err?.message || err);
+  }
 }
 
 function getIntervalHoursFromCronExpr(cronExpr: string): number {
@@ -4331,7 +4386,10 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
         collectorOpts = { ...collectorOpts, ...(JSON.parse(fs.readFileSync(optPath, 'utf8')) || {}) };
       } catch {}
     }
-    if (collectorOpts.enabled === false) return;
+    if (collectorOpts.enabled === false) {
+      persistWatchdogState({ lastCheckedAt: getKSTISOString(), lastCheckReason: reason, lastSkipReason: 'collector-disabled' });
+      return;
+    }
 
     const targetBatchSize = Math.min(10, Math.max(1, Number(collectorOpts.batchSize) || 3));
     const intervalHours = getIntervalHoursFromCronExpr(collectorOpts.scheduleCron || '17 */3 * * *');
@@ -4346,6 +4404,7 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     const { token: resolvedPat } = resolveServerGithubToken(ghCfg);
     const hasServerGithubPat = Boolean(resolvedPat);
     if (!hasServerGithubPat && maintSettings?.engineEnabled !== true) {
+      persistWatchdogState({ lastCheckedAt: getKSTISOString(), lastCheckReason: reason, lastSkipReason: 'github-actions-only (no server PAT & local engine disabled)' });
       return;
     }
 
@@ -4356,6 +4415,7 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     const effectiveLastCatchupAt = Math.max(lastWatchdogCatchupAt, persistedLastAt);
     lastWatchdogCatchupAt = effectiveLastCatchupAt;
     if (effectiveLastCatchupAt > 0 && nowMs - effectiveLastCatchupAt < 40 * 60 * 1000) {
+      persistWatchdogState({ lastCheckedAt: getKSTISOString(), lastCheckReason: reason, lastSkipReason: 'cooldown-40m' });
       return;
     }
 
@@ -4366,6 +4426,7 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
         const feed = JSON.parse(fs.readFileSync(feedPath, 'utf8'));
         const lastFeedMs = feed?.lastCollectedAt ? new Date(feed.lastCollectedAt).getTime() : 0;
         if (lastFeedMs > 0 && nowMs - lastFeedMs < 18 * 60 * 1000) {
+          persistWatchdogState({ lastCheckedAt: getKSTISOString(), lastCheckReason: reason, lastSkipReason: 'recent-github-feed' });
           return;
         }
       }
@@ -4380,6 +4441,7 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     }).length;
 
     if (collectedInWindow >= targetBatchSize) {
+      persistWatchdogState({ lastCheckedAt: getKSTISOString(), lastCheckReason: reason, lastSkipReason: `quota-met (${collectedInWindow}/${targetBatchSize})` });
       return;
     }
 
@@ -4616,10 +4678,14 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
 
       const localById = new Map<string, any>();
       const localByCodeTitle = new Map<string, any>();
+      const localByTitle = new Map<string, any>();
+      const normTitleKey = (t: any) => String(t || '').toLowerCase().replace(/\s+/g, '');
       filteredLocalIssues.forEach((item: any) => {
         if (item.id) localById.set(String(item.id), item);
         const key = `${String(item.code || '').toUpperCase().trim()}::${String(item.title || '').toLowerCase().trim()}`;
         localByCodeTitle.set(key, item);
+        const tKey = normTitleKey(item.title);
+        if (tKey && !localByTitle.has(tKey)) localByTitle.set(tKey, item);
       });
 
       const deltaIssues: any[] = [];
@@ -4628,7 +4694,10 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         if (!remote || !remote.title || !remote.code || !remote.category || !remote.symptoms) continue;
         if (isInvalidOrRefusalIssue(remote)) continue;
         const remoteKey = `${String(remote.code || '').toUpperCase().trim()}::${String(remote.title || '').toLowerCase().trim()}`;
-        const existing = (remote.id && localById.get(String(remote.id))) || localByCodeTitle.get(remoteKey);
+        const existing =
+          (remote.id && localById.get(String(remote.id))) ||
+          localByCodeTitle.get(remoteKey) ||
+          localByTitle.get(normTitleKey(remote.title));
         if (!existing) {
           const remoteUrlsRaw = Array.isArray(remote.sourceUrls) ? remote.sourceUrls : [];
           const remoteSpecificUrls = remoteUrlsRaw.filter(
@@ -4704,17 +4773,27 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
             const reconciledBroken = rawBroken.filter(
               (u: any) => typeof u === 'string' && effectiveRemoteUrls.includes(u)
             );
+            const nextUpdatedAt = remoteTime > localTime ? remote.updatedAt : (existing.updatedAt || remote.updatedAt);
+            const nextCheckAt = keepLocalLinkState && existing.lastLinkCheckAt
+              ? existing.lastLinkCheckAt
+              : remote.lastLinkCheckAt;
+            const existingBrokenArr = Array.isArray(existing.brokenLinks) ? existing.brokenLinks : [];
+            const isNoOpUpdate =
+              sameSourceUrls &&
+              String(existing.updatedAt || '') === String(nextUpdatedAt || '') &&
+              String(existing.lastLinkCheckAt || '') === String(nextCheckAt || '') &&
+              JSON.stringify(existingBrokenArr) === JSON.stringify(reconciledBroken) &&
+              Boolean(existing.hasBrokenLinks) === (reconciledBroken.length > 0);
+            if (isNoOpUpdate) continue;
             deltaIssues.push({
               ...remote,
               id: existing.id || remote.id,
               sourceUrls: effectiveRemoteUrls,
               source: remote.source || existing.source || 'GitHub Actions Autonomous Collector',
-              updatedAt: remoteTime > localTime ? remote.updatedAt : (existing.updatedAt || remote.updatedAt),
+              updatedAt: nextUpdatedAt,
               brokenLinks: reconciledBroken,
               hasBrokenLinks: reconciledBroken.length > 0,
-              ...(keepLocalLinkState && existing.lastLinkCheckAt
-                ? { lastLinkCheckAt: existing.lastLinkCheckAt }
-                : {})
+              ...(nextCheckAt ? { lastLinkCheckAt: nextCheckAt } : {})
             });
           }
         }
@@ -4725,37 +4804,39 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
         added = syncRes.added;
         updated = syncRes.updated;
 
-        try {
-          const latestGhConfig = readLocalCollection('github_config')[0] || ghConfig || {};
-          updateGithubConfigPreserveSecrets({
-            repo: latestGhConfig.repo || targetRepo,
-            branch: latestGhConfig.branch || targetBranch,
-            lastSyncAt: getKSTISOString(),
-            lastSyncCount: added + updated,
-            lastSyncStatus: `Auto-Integrated (${reason}): +${added} new, ~${updated} updated`
+        if (added > 0 || updated > 0) {
+          try {
+            const latestGhConfig = readLocalCollection('github_config')[0] || ghConfig || {};
+            updateGithubConfigPreserveSecrets({
+              repo: latestGhConfig.repo || targetRepo,
+              branch: latestGhConfig.branch || targetBranch,
+              lastSyncAt: getKSTISOString(),
+              lastSyncCount: added + updated,
+              lastSyncStatus: `Auto-Integrated (${reason}): +${added} new, ~${updated} updated`
+            });
+          } catch {}
+
+          await logSyncEvent({
+            type: 'success',
+            source: 'github-auto-integrate',
+            message: `GitHub 자동 수집 데이터 ${added}건 신규 · ${updated}건 갱신 통합 완료 (원인: ${reason}, 총 ${readLocalCollection('issues').length}건)`,
+            details: { repo: targetRepo, branch: targetBranch, added, updated, reason }
           });
-        } catch {}
 
-        await logSyncEvent({
-          type: 'success',
-          source: 'github-auto-integrate',
-          message: `GitHub 자동 수집 데이터 ${added}건 신규 · ${updated}건 갱신 통합 완료 (원인: ${reason}, 총 ${readLocalCollection('issues').length}건)`,
-          details: { repo: targetRepo, branch: targetBranch, added, updated, reason }
-        });
-
-        totalSyncSuccesses++;
-        syncRunRecords.unshift({
-          id: `gh-pull-${Date.now()}`,
-          timestamp: getKSTISOString(),
-          durationMs: Math.max(250, Date.now() - now),
-          syncedItemsCount: added + updated,
-          success: true,
-          keySourceUsed: 'GITHUB_ACTIONS'
-        });
-        if (syncRunRecords.length > 20) syncRunRecords.pop();
-        recordApiKeyUsageMetric('GITHUB_ACTIONS', 'success');
-        recordDailyQuotaMetric({ gitopsSyncs: 1 });
-        saveSyncTelemetryState();
+          totalSyncSuccesses++;
+          syncRunRecords.unshift({
+            id: `gh-pull-${Date.now()}`,
+            timestamp: getKSTISOString(),
+            durationMs: Math.max(250, Date.now() - now),
+            syncedItemsCount: added + updated,
+            success: true,
+            keySourceUsed: 'GITHUB_ACTIONS'
+          });
+          if (syncRunRecords.length > 20) syncRunRecords.pop();
+          recordApiKeyUsageMetric('GITHUB_ACTIONS', 'success');
+          recordDailyQuotaMetric({ gitopsSyncs: 1 });
+          saveSyncTelemetryState();
+        }
       }
     }
 
@@ -5830,7 +5911,19 @@ async function startServer() {
 
     const hasHealthyActiveBackup = !isPlaceholder && validKeys.length > 0 && ((keyThrottledUntil.get(keySource) || 0) <= now);
 
-    let status: 'active' | 'throttled' | 'invalid' = 'active';
+    const historicalStat = apiKeyUsageStats[keySource] || { successCount: 0, failureCount: 0, throttledCount: 0 };
+    const hasOnlyHistoricalFailures = historicalStat.failureCount > 0 && historicalStat.successCount === 0;
+    let fallbackProvider: string | null = null;
+    let fallbackModel: string | null = null;
+    try {
+      const reg = loadAiModelRegistry();
+      fallbackProvider = reg?.activePrimaryProvider || null;
+      fallbackModel = reg?.activePrimaryModel || null;
+    } catch {}
+    const ghStat = apiKeyUsageStats['GITHUB_ACTIONS'] || { successCount: 0, failureCount: 0 };
+    const keylessStat = apiKeyUsageStats['KEYLESS_NO_AUTH'] || { successCount: 0, failureCount: 0 };
+
+    let status: 'active' | 'degraded' | 'throttled' | 'invalid' = 'active';
     let message = "Gemini API 정상 작동 중";
     let messageEn = "Gemini API Active and Ready";
 
@@ -5856,14 +5949,35 @@ async function startServer() {
       status = 'active';
       message = `백업 Gemini API 키(${keySource})로 정상 작동 중 (일부 키 쿨다운 제외)`;
       messageEn = `Gemini API Active via backup key (${keySource})`;
+    } else if (hasOnlyHistoricalFailures) {
+      status = 'degraded';
+      const fallbackLabel = fallbackProvider && fallbackModel ? `${fallbackProvider}/${fallbackModel}` : '무료 폴백 경로';
+      message = `${keySource} 키가 설정되어 있으나 누적 호출 실패 이력이 있습니다(성공 ${historicalStat.successCount} / 실패 ${historicalStat.failureCount}). 현재 ${fallbackLabel} 및 GitHub Actions(성공 ${ghStat.successCount})·키리스(성공 ${keylessStat.successCount}) 경로로 보완 운영 중입니다.`;
+      messageEn = `${keySource} is configured but has only failed calls logged (${historicalStat.successCount} ok / ${historicalStat.failureCount} failed). Fallback active via ${fallbackLabel} and GitHub Actions (${ghStat.successCount} ok).`;
     }
 
     const isAdminCaller = verifyAdminAuthHeader(req.headers.authorization).ok;
     const publicPayload = {
       success: true,
       status,
-      message: isAdminCaller ? message : (status === 'active' ? 'Gemini API 정상 작동 중' : status === 'throttled' ? 'API 요청 대기 중입니다.' : '서버 AI 키 설정 확인이 필요합니다.'),
-      messageEn: isAdminCaller ? messageEn : (status === 'active' ? 'Gemini API Active and Ready' : status === 'throttled' ? 'Rate limit cooling down.' : 'Server AI key requires configuration.'),
+      message: isAdminCaller
+        ? message
+        : (status === 'active'
+            ? 'Gemini API 정상 작동 중'
+            : status === 'degraded'
+              ? 'AI 보조/대체 경로로 운영 중입니다.'
+              : status === 'throttled'
+                ? 'API 요청 대기 중입니다.'
+                : '서버 AI 키 설정 확인이 필요합니다.'),
+      messageEn: isAdminCaller
+        ? messageEn
+        : (status === 'active'
+            ? 'Gemini API Active and Ready'
+            : status === 'degraded'
+              ? 'Operating via fallback AI routing.'
+              : status === 'throttled'
+                ? 'Rate limit cooling down.'
+                : 'Server AI key requires configuration.'),
       isPlaceholder,
       isThrottled: hasHealthyActiveBackup ? false : isThrottled,
       isCooldown: hasHealthyActiveBackup ? false : isCooldown
@@ -5880,7 +5994,14 @@ async function startServer() {
       throttleRemainingSeconds: hasHealthyActiveBackup ? 0 : remainingThrottleSeconds,
       remainingCooldownSeconds: hasHealthyActiveBackup ? 0 : remainingCooldownSeconds,
       totalKeysConfigured: allKeys.length,
-      activeValidKeysCount: validKeys.length
+      activeValidKeysCount: validKeys.length,
+      historicalStats: {
+        successCount: historicalStat.successCount,
+        failureCount: historicalStat.failureCount,
+        throttledCount: historicalStat.throttledCount
+      },
+      fallbackProvider,
+      fallbackModel
     });
   });
 
@@ -5896,39 +6017,81 @@ async function startServer() {
         return res.json({ success: true, isValid: false, reason: check.reason, status: 'invalid' });
       }
 
-      try {
-        const testAi = new GoogleGenAI({ 
-          apiKey: trimmed, 
-          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } } 
+      const probeModel = getHealthyGeminiCandidates()[0] || 'gemini-4-hydrogen';
+      const tryProbe = async (useEnterprise: boolean) => {
+        const testAi = new GoogleGenAI({
+          apiKey: trimmed,
+          ...(useEnterprise ? { enterprise: true } : {}),
+          httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
         });
-        const probeModel = getHealthyGeminiCandidates()[0] || 'gemini-4-hydrogen';
         await testAi.models.generateContent({
           model: probeModel,
           contents: 'test',
           config: { maxOutputTokens: 2 }
         });
-        return res.json({ 
-          success: true, 
-          isValid: true, 
-          status: 'active', 
-          message: 'API 키가 정상적으로 검증되었습니다.' 
+      };
+
+      const keyHash = hashGeminiKey(trimmed);
+      const isAqKey = isGeminiAuthKey(trimmed);
+
+      try {
+        await tryProbe(isAqKey && enterpriseAqKeyHashes.has(keyHash));
+        return res.json({
+          success: true,
+          isValid: true,
+          status: 'active',
+          message: isAqKey
+            ? 'API 키(AQ. 인증 키)가 정상적으로 검증되었습니다.'
+            : 'API 키가 정상적으로 검증되었습니다.'
         });
       } catch (callErr: any) {
         const cleanMsg = getCleanErrorMessage(callErr);
         const lower = cleanMsg.toLowerCase();
         if (lower.includes('quota') || lower.includes('429') || lower.includes('resource_exhausted')) {
-          return res.json({ 
-            success: true, 
-            isValid: true, 
-            status: 'throttled', 
-            message: 'API 키 형식은 유효하나, 현재 Google 할당량 초과(429) 상태입니다.' 
+          return res.json({
+            success: true,
+            isValid: true,
+            status: 'throttled',
+            message: 'API 키 형식은 유효하나, 현재 Google 할당량 초과(429) 상태입니다.'
           });
         }
-        return res.json({ 
-          success: true, 
-          isValid: false, 
-          status: 'invalid', 
-          reason: cleanMsg 
+
+        if (isAqKey && !enterpriseAqKeyHashes.has(keyHash)) {
+          try {
+            await tryProbe(true);
+            enterpriseAqKeyHashes.add(keyHash);
+            return res.json({
+              success: true,
+              isValid: true,
+              status: 'active',
+              message: 'API 키(AQ. Vertex AI Express 모드)가 정상적으로 검증되었습니다.'
+            });
+          } catch (enterpriseErr: any) {
+            const entMsg = getCleanErrorMessage(enterpriseErr);
+            const entLower = entMsg.toLowerCase();
+            if (entLower.includes('quota') || entLower.includes('429') || entLower.includes('resource_exhausted')) {
+              enterpriseAqKeyHashes.add(keyHash);
+              return res.json({
+                success: true,
+                isValid: true,
+                status: 'throttled',
+                message: 'API 키(AQ. Vertex AI Express 모드) 형식은 유효하나, 현재 할당량 초과(429) 상태입니다.'
+              });
+            }
+            return res.json({
+              success: true,
+              isValid: false,
+              status: 'invalid',
+              reason: `${cleanMsg} / Enterprise 모드: ${entMsg}`
+            });
+          }
+        }
+
+        return res.json({
+          success: true,
+          isValid: false,
+          status: 'invalid',
+          reason: cleanMsg
         });
       }
     } catch (e: any) {
@@ -6786,11 +6949,88 @@ async function startServer() {
 
   app.post("/api/issues/sync", requireAdmin, async (req, res) => {
     try {
-      const { issues, skipDuplicates } = req.body || {};
+      const { issues, skipDuplicates, verifyLinks } = req.body || {};
       if (!Array.isArray(issues) || issues.length > 1000) {
         return res.status(400).json({ success: false, error: "Issues payload must be an array of at most 1000 records" });
       }
-      const result = await saveIssuesToServer(issues, { skipDuplicates: Boolean(skipDuplicates) });
+      const preparedIssues = [...issues];
+      if (verifyLinks === true && preparedIssues.length <= 30) {
+        const latestRegistry = loadAiModelRegistry();
+        const validKeyObj = getAllAvailableKeys().find((k) => !k.isPlaceholder);
+        const nowItemIso = getKSTISOString();
+        for (let idx = 0; idx < preparedIssues.length; idx++) {
+          const item = preparedIssues[idx];
+          if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+          const normCat = normalizeStandardCategory(item.category, String(item.code || ''), String(item.title || ''));
+          const candidateUrls = (Array.isArray(item.sourceUrls) ? item.sourceUrls : [])
+            .map((u: any) => (typeof u === 'string' ? u.trim() : ''))
+            .filter(
+              (u: string) =>
+                u &&
+                isOfficialMicrosoftDomain(u) &&
+                !hasMalformedSupportMicrosoftUrl(u) &&
+                !hasInvalidMicrosoftLearnPattern(u) &&
+                !isGenericMicrosoftLandingUrl(u) &&
+                !isBlockedLinkSourceUrl(u, DATA_DIR) &&
+                !isOffTopicMicrosoftUrl(u, { ...item, category: normCat })
+            );
+          const verifiedUrls: string[] = [];
+          const sourceFailures: Array<{ url: string; reason: string }> = [];
+          for (const u of candidateUrls.slice(0, 3)) {
+            try {
+              const chk = await verifyUrlWithStatus(u, { strict2xx: true, allowSupportWafSoftPass: false });
+              const finalU = (chk.finalUrl || u).trim();
+              if (
+                chk.reachable &&
+                chk.status !== null &&
+                chk.status >= 200 &&
+                chk.status < 300 &&
+                isOfficialMicrosoftDomain(finalU) &&
+                !hasMalformedSupportMicrosoftUrl(finalU) &&
+                !hasInvalidMicrosoftLearnPattern(finalU) &&
+                !isGenericMicrosoftLandingUrl(finalU) &&
+                !isBlockedLinkSourceUrl(finalU, DATA_DIR) &&
+                !isOffTopicMicrosoftUrl(finalU, { ...item, category: normCat })
+              ) {
+                if (!verifiedUrls.includes(finalU)) verifiedUrls.push(finalU);
+              } else {
+                sourceFailures.push({ url: u, reason: !chk.reachable ? `sync-api-http-${chk.status || 'fail'}` : 'sync-api-invalid-pattern' });
+              }
+            } catch {
+              sourceFailures.push({ url: u, reason: 'sync-api-fetch-error' });
+            }
+          }
+          if (sourceFailures.length > 0) {
+            recordLinkSourceFailures(sourceFailures, DATA_DIR, 2);
+          }
+          if (verifiedUrls.length === 0) {
+            try {
+              const grounded = await discoverOfficialMicrosoftReplacement({
+                issue: {
+                  code: String(item.code || ''),
+                  title: String(item.title || ''),
+                  title_en: item.title_en,
+                  category: normCat,
+                  symptoms: item.symptoms
+                },
+                brokenUrl: candidateUrls[0] || 'https://learn.microsoft.com/en-us/troubleshoot/',
+                geminiApiKey: validKeyObj?.value,
+                registry: latestRegistry
+              });
+              if (grounded?.url) verifiedUrls.push(grounded.url);
+            } catch {}
+          }
+          preparedIssues[idx] = {
+            ...item,
+            category: normCat,
+            sourceUrls: verifiedUrls,
+            brokenLinks: [],
+            hasBrokenLinks: false,
+            ...(verifiedUrls.length > 0 ? { lastLinkCheckAt: nowItemIso } : {})
+          };
+        }
+      }
+      const result = await saveIssuesToServer(preparedIssues, { skipDuplicates: Boolean(skipDuplicates) });
       res.json({ success: true, ...result, result });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -7272,9 +7512,8 @@ async function startServer() {
       const levelFilter = (req.query.level as string || '').trim();
 
       let logs = readLocalCollection('system_event_logs');
-      if (!logs || logs.length === 0) {
-        logs = generateInitialSystemEventLogs(50);
-        writeLocalCollection('system_event_logs', logs);
+      if (!Array.isArray(logs)) {
+        logs = [];
       }
 
       if (levelFilter && levelFilter !== 'All') {
@@ -10672,7 +10911,7 @@ jobs:
       const snapshotData = parsed.data || {};
       let restoredRecordsCount = 0;
 
-      const allowedCols = new Set(['issues', 'logs_admin', 'logs_feedback', 'maintenance_config', 'system_config', 'feedback', 'bookmarks', 'admin_logs']);
+      const allowedCols = new Set(['issues', 'logs_admin', 'logs_search', 'logs_feedback', 'logs_error', 'logs_backend', 'logs_visitor', 'logs_script_rating', 'system_event_logs', 'maintenance_config', 'system_config', 'feedback', 'bookmarks', 'admin_logs']);
       const objectCols = new Set(['system_config', 'maintenance_config']);
       let maintenanceRestored = false;
       for (const colName of Object.keys(snapshotData)) {
@@ -10727,7 +10966,7 @@ jobs:
       const snapshotData = parsed.data || {};
       let restoredRecordsCount = 0;
 
-      const allowedCols = new Set(['issues', 'logs_admin', 'logs_feedback', 'maintenance_config', 'system_config', 'feedback', 'bookmarks', 'admin_logs']);
+      const allowedCols = new Set(['issues', 'logs_admin', 'logs_search', 'logs_feedback', 'logs_error', 'logs_backend', 'logs_visitor', 'logs_script_rating', 'system_event_logs', 'maintenance_config', 'system_config', 'feedback', 'bookmarks', 'admin_logs']);
       const objectCols = new Set(['system_config', 'maintenance_config']);
       let maintenanceRestored = false;
       for (const colName of Object.keys(snapshotData)) {
@@ -11320,10 +11559,41 @@ jobs:
     res.json({ success: true, message: "Engine sync triggered." });
   });
 
+  const buildMaintenanceReadiness = (settings: Record<string, any>) => {
+    const smtpHost = String(settings.smtpHost || process.env.EMAIL_SMTP_HOST || '').trim();
+    const smtpUser = String(settings.smtpUser || process.env.EMAIL_SMTP_USER || '').trim();
+    const smtpPass = String(settings.smtpPass || process.env.EMAIL_SMTP_PASS || '').trim();
+    const smtpConfigured = Boolean(smtpHost && smtpUser && smtpPass);
+    const ghCfg = readLocalCollection('github_config')[0] || {};
+    const { token: resolvedPat, source: githubTokenSource } = resolveServerGithubToken(ghCfg);
+    const { hmacSecret, source: webhookSecretSource } = resolveServerCronAndWebhookSecret();
+    const watchdogState = readJsonFileSafe(WATCHDOG_STATE_PATH, {}) as Record<string, any>;
+    const linkRepairCfg = readLinkAutoRepairConfig(DATA_DIR);
+    const lastRep = linkRepairCfg?.lastReport || null;
+    const unresolvedInLastBatch = lastRep
+      ? Math.max(0, Number(lastRep.brokenDetectedCount || 0) - Number(lastRep.repairedCount || 0))
+      : 0;
+    return {
+      smtpConfigured,
+      smtpDeliveryMode: smtpConfigured ? ('smtp' as const) : ('sandbox' as const),
+      webhookConfigured: Boolean(hmacSecret),
+      webhookSecretSource,
+      githubTokenConfigured: Boolean(resolvedPat),
+      githubTokenSource,
+      engineEnabled: settings.engineEnabled === true,
+      watchdogLastCheckedAt: watchdogState?.lastCheckedAt || watchdogState?.updatedAt || null,
+      watchdogLastSkipReason: watchdogState?.lastSkipReason || null,
+      linkRepairBacklog: unresolvedInLastBatch,
+      linkRepairMaxPerRun: Number(linkRepairCfg?.maxRepairsPerRun || 6),
+      cooldownUrlsCount: Object.keys(linkRepairCfg?.failedUrlCooldowns || {}).length
+    };
+  };
+
   app.get("/api/maintenance/status", requireAdmin, async (req, res) => {
     try {
       const settings = await getMaintenanceSettings();
       const { pattern, description } = getMaintenanceCronPattern(settings);
+      const safeSettings = maskSystemConfigSecrets(settings);
       res.json({
         success: true,
         schedulerActive: Boolean(activeMaintenanceCronTask && settings.maintenanceEnabled !== false),
@@ -11338,7 +11608,8 @@ jobs:
         lastMaintenanceAt: settings.lastMaintenanceAt || null,
         lastLinkVerifyAt: settings.lastLinkVerifyAt || null,
         lastMaintenanceResult: settings.lastMaintenanceResult || null,
-        settings
+        readiness: buildMaintenanceReadiness(settings),
+        settings: safeSettings
       });
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message || "Failed to load maintenance status" });
@@ -11355,7 +11626,8 @@ jobs:
       res.json({
         success: true,
         result,
-        settings: updatedSettings,
+        readiness: buildMaintenanceReadiness(updatedSettings),
+        settings: maskSystemConfigSecrets(updatedSettings),
         nextMaintenanceAt: computeNextMaintenanceAt(updatedSettings)
       });
     } catch (error: any) {
@@ -11368,11 +11640,7 @@ jobs:
     try {
       const settings = await getMaintenanceSettings();
       const { pattern, description } = getMaintenanceCronPattern(settings);
-      const safeSettings = {
-        ...settings,
-        hasSmtpPass: Boolean(settings?.smtpPass),
-        smtpPass: settings?.smtpPass ? "••••••••" : ""
-      };
+      const safeSettings = maskSystemConfigSecrets(settings);
       res.json({
         success: true,
         settings: safeSettings,
@@ -11382,7 +11650,8 @@ jobs:
           isMaintenanceRunning,
           cronPattern: settings.maintenanceEnabled !== false ? pattern : null,
           scheduleDescription: settings.maintenanceEnabled !== false ? description : 'Disabled by admin',
-          nextMaintenanceAt: computeNextMaintenanceAt(settings)
+          nextMaintenanceAt: computeNextMaintenanceAt(settings),
+          readiness: buildMaintenanceReadiness(settings)
         }
       });
     } catch (error: any) {
@@ -11469,11 +11738,7 @@ jobs:
 
       const { pattern, description } = getMaintenanceCronPattern(cleanSettings);
       void schedulePrivateVaultSync('system', 'maintenance-config-update');
-      const safeCleanSettings = {
-        ...cleanSettings,
-        hasSmtpPass: Boolean(cleanSettings.smtpPass),
-        smtpPass: cleanSettings.smtpPass ? "••••••••" : ""
-      };
+      const safeCleanSettings = maskSystemConfigSecrets(cleanSettings);
       res.json({
         success: true,
         settings: safeCleanSettings,
@@ -11483,7 +11748,8 @@ jobs:
           isMaintenanceRunning,
           cronPattern: cleanSettings.maintenanceEnabled !== false ? pattern : null,
           scheduleDescription: cleanSettings.maintenanceEnabled !== false ? description : 'Disabled by admin',
-          nextMaintenanceAt: computeNextMaintenanceAt(cleanSettings)
+          nextMaintenanceAt: computeNextMaintenanceAt(cleanSettings),
+          readiness: buildMaintenanceReadiness(cleanSettings)
         }
       });
     } catch (error: any) {
@@ -15082,6 +15348,10 @@ jobs:
 
       const dbIntegrityHealthy = liveIssues.length > 0 && refusalStubCount === 0 && feedStubCount === 0 && feedTotalCount === liveIssues.length;
 
+      const liveEventLogs = readLocalCollection('system_event_logs');
+      const liveSysCfg = readSystemConfigObject();
+      const readinessSnapshot = buildMaintenanceReadiness(liveSysCfg);
+
       // Real status calculation
       const auditResults = [
         { 
@@ -15111,6 +15381,13 @@ jobs:
           nameEn: 'Sentry Port Configuration Alignment Check', 
           status: 'success', 
           value: 'Port 3000 Secured' 
+        },
+        {
+          id: 'aud-5',
+          nameKo: '외부 연동·SMTP 알림 및 운영 이벤트 파이프라인 점검',
+          nameEn: 'External Integration, SMTP Relay & Event Log Readiness',
+          status: readinessSnapshot.smtpConfigured && readinessSnapshot.githubTokenConfigured && readinessSnapshot.linkRepairBacklog === 0 ? 'success' : 'warning',
+          value: `SMTP=${readinessSnapshot.smtpConfigured ? '실발송' : '시뮬레이션'} · 웹훅=${readinessSnapshot.webhookConfigured ? '연동' : '미설정'} · GitHub토큰=${readinessSnapshot.githubTokenConfigured ? readinessSnapshot.githubTokenSource : '미설정'} · 링크대기=${readinessSnapshot.linkRepairBacklog}건 · 운영이벤트=${liveEventLogs.length}건`
         }
       ];
 
@@ -15120,6 +15397,7 @@ jobs:
         `[AUDIT] Checked ServerEntry: ${serverFileExists ? 'server.ts FOUND (' + Math.round(serverSize / 1024) + 'KB)' : 'NOT FOUND'}`,
         `[AUDIT] Checked PowerShellVerifierPanel: ${panelFileExists ? 'src/components/PowerShellVerifierPanel.tsx FOUND (' + Math.round(panelSize / 1024) + 'KB)' : 'NOT FOUND'}`,
         `[AUDIT] Checked KnowledgeDB: ${validIssuesCount} valid records, ${refusalStubCount} DB stubs, ${feedStubCount} feed stubs (feed total: ${feedTotalCount}).`,
+        `[AUDIT] Checked Integrations: SMTP=${readinessSnapshot.smtpDeliveryMode}, Webhook=${readinessSnapshot.webhookConfigured ? 'ready' : 'unset'}, GitHubPAT=${readinessSnapshot.githubTokenConfigured ? readinessSnapshot.githubTokenSource : 'unset'}, EventLogs=${liveEventLogs.length}, LinkBacklog=${readinessSnapshot.linkRepairBacklog}.`,
         `[AUDIT] SUCCESS: Live files & DB analysis completed (v${getAppVersion()}).`
       ];
 
@@ -15170,8 +15448,29 @@ jobs:
 
   // Vite middleware for development (lazy-loaded after port 3000 binds so dev readiness checks succeed immediately)
   if (process.env.NODE_ENV !== "production") {
+    // Dev mode self-healing: prevent stale production Service Workers from hijacking Vite ESM or looping on HTML MIME errors
+    app.get(['/sw.js', '/workbox-:hash.js'], (_req, res) => {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      res.send(
+        "self.addEventListener('install',function(){self.skipWaiting();});" +
+        "self.addEventListener('activate',function(e){e.waitUntil(" +
+        "(typeof caches!=='undefined'?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}):Promise.resolve())" +
+        ".then(function(){return self.registration.unregister();})" +
+        ");});"
+      );
+    });
+    app.get('/registerSW.js', (_req, res) => {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      res.send('/* Service worker registration disabled in development mode */');
+    });
+
     app.use(async (req, res, next) => {
       try {
+        if (req.method === 'GET' && (req.path === '/' || req.path === '/index.html' || (req.headers.accept || '').includes('text/html'))) {
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        }
         const vite = await getViteServer();
         vite.middlewares(req, res, next);
       } catch (err) {
@@ -15180,8 +15479,15 @@ jobs:
     });
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (req, res) => {
+    app.use(express.static(distPath, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('index.html') || filePath.endsWith('sw.js') || filePath.endsWith('registerSW.js')) {
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        }
+      }
+    }));
+    app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

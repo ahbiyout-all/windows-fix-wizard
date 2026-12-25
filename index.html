@@ -22,14 +22,78 @@
     <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="winfix-boot-splash" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f8fafc;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;">
+        <div style="max-width:420px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(15,23,42,0.06);text-align:center;">
+          <div style="width:36px;height:36px;margin:0 auto 12px;border:3px solid #dbeafe;border-top-color:#2563eb;border-radius:9999px;"></div>
+          <h2 style="margin:0 0 6px;font-size:16px;font-weight:700;">Windows Fix Wizard</h2>
+          <p id="winfix-boot-status" style="margin:0;font-size:13px;color:#475569;">화면과 진단 모듈을 불러오는 중입니다...</p>
+          <button id="winfix-slow-reset-btn" style="display:none;margin:14px auto 0;padding:8px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#334155;font-size:12px;font-weight:600;cursor:pointer;">응답이 지연되면 캐시 초기화 후 다시 열기</button>
+        </div>
+      </div>
+    </div>
     <script>
       (function () {
+        window.__WINFIX_MOUNTED__ = false;
         var reloadedKey = 'winfix_sw_reloaded_v1';
+        var devSwClearedKey = 'winfix_dev_sw_cleared_v1';
+        var modRetryKey = 'winfix_mod_retry_v1';
+        var isDevEntry = true;
+        try {
+          var scripts = document.getElementsByTagName('script');
+          // Build output rewrites /src/main.tsx to ./assets/index-*.js; detect dev only if not running built assets
+          isDevEntry = window.location.hostname.indexOf('github.io') === -1 &&
+            !document.querySelector('script[src*="/assets/index-"], script[src*="./assets/index-"]');
+        } catch (e) {}
+
+        function clearCachesAndWorkers() {
+          return Promise.all([
+            'serviceWorker' in navigator
+              ? navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                })
+              : Promise.resolve(),
+            'caches' in window
+              ? caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                })
+              : Promise.resolve()
+          ]);
+        }
+
+        function resetAndReload(extraParam) {
+          clearCachesAndWorkers().finally(function () {
+            try {
+              localStorage.removeItem('ai_auto_sync_counts');
+              localStorage.removeItem('cached_category_counts');
+              localStorage.removeItem('winfix_db_issues_cache');
+              localStorage.removeItem('winfix_github_pages_merged_issues');
+              localStorage.removeItem('winfix_dataset_breakdown_cache');
+              sessionStorage.removeItem(reloadedKey);
+              sessionStorage.removeItem(devSwClearedKey);
+              sessionStorage.removeItem(modRetryKey);
+            } catch (e) {}
+            window.location.replace(window.location.pathname + '?' + (extraParam || 'v') + '=' + Date.now());
+          });
+        }
+
+        // In Vite dev mode, auto-clear any leftover Service Worker from previous prod builds so it cannot break ESM modules
         if ('serviceWorker' in navigator) {
+          if (isDevEntry && navigator.serviceWorker.controller) {
+            try {
+              if (sessionStorage.getItem(devSwClearedKey) !== '1') {
+                sessionStorage.setItem(devSwClearedKey, '1');
+                clearCachesAndWorkers().finally(function () {
+                  window.location.replace(window.location.pathname + '?sw_reset=' + Date.now());
+                });
+                return;
+              }
+            } catch (e) {}
+          }
+
           var refreshing = false;
           navigator.serviceWorker.addEventListener('controllerchange', function () {
-            if (refreshing) return;
+            if (refreshing || isDevEntry) return;
             try {
               if (sessionStorage.getItem(reloadedKey) === '1') return;
               sessionStorage.setItem(reloadedKey, '1');
@@ -39,9 +103,15 @@
           });
         }
 
+        var slowBtn = document.getElementById('winfix-slow-reset-btn');
+        if (slowBtn) {
+          slowBtn.onclick = function () { resetAndReload('v'); };
+        }
+
         function showRecoveryUI(reason) {
+          if (window.__WINFIX_MOUNTED__) return;
           var root = document.getElementById('root');
-          if (!root || root.childElementCount > 0) return;
+          if (!root) return;
           root.innerHTML =
             '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f8fafc;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;">' +
               '<div style="max-width:460px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(15,23,42,0.06);">' +
@@ -53,46 +123,57 @@
             '</div>';
           var btn = document.getElementById('winfix-recover-btn');
           if (btn) {
-            btn.onclick = function () {
-              Promise.all([
-                'serviceWorker' in navigator
-                  ? navigator.serviceWorker.getRegistrations().then(function (regs) {
-                      return Promise.all(regs.map(function (r) { return r.unregister(); }));
-                    })
-                  : Promise.resolve(),
-                'caches' in window
-                  ? caches.keys().then(function (keys) {
-                      return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-                    })
-                  : Promise.resolve()
-              ]).finally(function () {
-                try {
-                  localStorage.removeItem('ai_auto_sync_counts');
-                  localStorage.removeItem('cached_category_counts');
-                  sessionStorage.removeItem(reloadedKey);
-                } catch (e) {}
-                window.location.replace(window.location.pathname + '?v=' + Date.now());
-              });
-            };
+            btn.onclick = function () { resetAndReload('v'); };
           }
         }
 
         window.addEventListener('error', function (ev) {
-          var root = document.getElementById('root');
-          if (root && root.childElementCount === 0) {
-            showRecoveryUI(ev && ev.message ? ev.message : 'Script load error');
+          if (window.__WINFIX_MOUNTED__) return;
+          var target = ev && ev.target;
+          if (target && target.tagName === 'SCRIPT') {
+            var src = target.getAttribute('src') || 'entry';
+            try {
+              if (sessionStorage.getItem(modRetryKey) !== '1') {
+                sessionStorage.setItem(modRetryKey, '1');
+                clearCachesAndWorkers().finally(function () {
+                  window.location.replace(window.location.pathname + '?mod_retry=' + Date.now());
+                });
+                return;
+              }
+            } catch (e) {}
+            showRecoveryUI('Blocked or missing script module: ' + src);
+            return;
+          }
+          var msg = ev && ev.message ? String(ev.message) : '';
+          if (!msg || /ResizeObserver/i.test(msg)) return;
+          if (ev.error || (ev.filename && /\.(js|mjs|ts|tsx)(\?|$)/i.test(ev.filename))) {
+            showRecoveryUI(msg);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (window.__WINFIX_MOUNTED__) return;
+          var reasonMsg = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : '';
+          if (/Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(reasonMsg)) {
+            showRecoveryUI(reasonMsg);
           }
         });
 
         setTimeout(function () {
-          var root = document.getElementById('root');
-          if (root && root.childElementCount === 0) {
+          if (window.__WINFIX_MOUNTED__) return;
+          var statusEl = document.getElementById('winfix-boot-status');
+          var slowResetBtn = document.getElementById('winfix-slow-reset-btn');
+          if (statusEl) statusEl.textContent = '초기 모듈을 불러오는 중입니다. 네트워크 상태에 따라 잠시 걸릴 수 있습니다...';
+          if (slowResetBtn) slowResetBtn.style.display = 'inline-block';
+        }, 6000);
+
+        setTimeout(function () {
+          if (!window.__WINFIX_MOUNTED__) {
             showRecoveryUI('Mount timeout (stale cache or blocked module)');
           }
-        }, 4500);
+        }, 20000);
       })();
     </script>
-    <script type="module" src="./src/main.tsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -12,7 +12,7 @@ function getRouterAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.125.7';
+  return '3.125.16';
 }
 const ROUTER_APP_VERSION = getRouterAppVersion();
 
@@ -926,10 +926,53 @@ export function resolveProviderCredentials(
   }
 }
 
+export function isGeminiAuthKey(key: string): boolean {
+  return typeof key === 'string' && key.trim().startsWith('AQ.');
+}
+
+export function isValidGeminiKeyFormat(key: string): boolean {
+  if (!key || typeof key !== 'string') return false;
+  const clean = key.trim();
+  if (clean.length < 30) return false;
+  const hasValidPrefix = clean.startsWith('AIza') || clean.startsWith('AQ.');
+  if (!hasValidPrefix) return false;
+  if (!/^[A-Za-z0-9\-_.]+$/.test(clean)) return false;
+  const upper = clean.toUpperCase();
+  const lower = clean.toLowerCase();
+  if (
+    upper === 'MY_GEMINI_API_KEY' ||
+    upper === 'YOUR_GEMINI_API_KEY' ||
+    upper === 'CUSTOM_API_KEY' ||
+    upper === 'GEMINI_API_KEY' ||
+    upper === 'GOOGLE_API_KEY' ||
+    upper === 'API_KEY' ||
+    upper === 'MY_PROJECT_40329' ||
+    upper === 'AI_STUDIO_DEFAULT' ||
+    upper === 'SET_ME_IN_SECRETS' ||
+    lower === 'undefined' ||
+    lower === 'null' ||
+    lower.includes('placeholder') ||
+    lower.includes('your_api_key') ||
+    lower.includes('my_project') ||
+    lower.includes('custom_api') ||
+    lower.includes('gemini_api') ||
+    lower.includes('google_api') ||
+    lower.includes('project_40329') ||
+    lower.includes('ai_studio') ||
+    lower.includes('dummy') ||
+    lower.includes('fake') ||
+    lower.includes('secret')
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export function sanitizePromptForKeylessEndpoint(promptText: string): string {
   const input = String(promptText || '');
   return input
     .replace(/\bAIza[0-9A-Za-z\-_]{20,}\b/g, '[REDACTED_GEMINI_KEY]')
+    .replace(/\bAQ\.[0-9A-Za-z\-_.]{20,}\b/g, '[REDACTED_GEMINI_KEY]')
     .replace(/\bgsk_[0-9A-Za-z_]{16,}\b/g, '[REDACTED_GROQ_KEY]')
     .replace(/\bnvapi-[0-9A-Za-z\-_]{20,}\b/g, '[REDACTED_NVIDIA_KEY]')
     .replace(/\bhf_[0-9A-Za-z]{20,}\b/g, '[REDACTED_HF_TOKEN]')
@@ -1621,7 +1664,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         const resp = await fetch(spec.modelsUrl, {
           redirect: 'manual',
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
         });
         if (resp.status >= 300 && resp.status < 400) {
           securityRejectedCount++;
@@ -1660,7 +1703,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
           const resp = await fetch(feed.url, {
             redirect: 'manual',
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -1733,7 +1776,7 @@ async function discoverKeylessCandidatesViaWebSearch(
   securityRejectedCount: number;
   error?: string;
 }> {
-  if (!geminiKey || !geminiKey.startsWith('AIza')) {
+  if (!geminiKey || !isValidGeminiKeyFormat(geminiKey)) {
     return { candidates: [], securityRejectedCount: 0 };
   }
   let securityRejectedCount = 0;
@@ -2041,7 +2084,7 @@ export async function discoverLiveModels(options?: {
         process.env.GOOGLE_API_KEY
       ]
         .map((k) => String(k || '').trim())
-        .filter((k) => k.startsWith('AIza') && k.length >= 30)
+        .filter((k) => isValidGeminiKeyFormat(k))
     )
   );
 
@@ -2109,7 +2152,7 @@ export async function discoverLiveModels(options?: {
       errors.push(`Gemini catalog discovery: ${conciseMsg}`);
     }
   } else {
-    errors.push('Gemini discovery skipped (no valid server AIza key configured).');
+    errors.push('Gemini discovery skipped (no valid server AIza/AQ. key configured).');
   }
 
   const cohereCred = resolveProviderCredentials('cohere').key;
@@ -2144,7 +2187,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -2168,7 +2211,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -2218,7 +2261,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -2278,7 +2321,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -2302,7 +2345,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -2326,7 +2369,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -2388,7 +2431,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16'
           }
         });
         if (cohereResp.ok) {
@@ -2437,7 +2480,7 @@ export async function discoverLiveModels(options?: {
       const mResp = await fetch(candidateModelsUrl, {
         redirect: 'manual',
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.7' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.125.16' }
       });
       if (mResp.status >= 300 && mResp.status < 400) continue;
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
@@ -2541,7 +2584,7 @@ export function getProviderServerReadiness(
       const parsed = JSON.parse(fs.readFileSync(apiKeysPath, 'utf8'));
       if (Array.isArray(parsed?.keys)) {
         hasConfiguredGeminiKey = parsed.keys.some(
-          (k: any) => k && k.isActive !== false && typeof k.key === 'string' && k.key.trim().startsWith('AIza') && k.key.trim().length >= 30
+          (k: any) => k && k.isActive !== false && typeof k.key === 'string' && isValidGeminiKeyFormat(k.key)
         );
       }
     }
@@ -2549,9 +2592,9 @@ export function getProviderServerReadiness(
 
   const hasGemini = Boolean(
     hasConfiguredGeminiKey ||
-    (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().startsWith('AIza')) ||
-    (process.env.GOOGLE_API_KEY && process.env.GOOGLE_API_KEY.trim().startsWith('AIza')) ||
-    (process.env.CUSTOM_API_KEY && process.env.CUSTOM_API_KEY.trim().startsWith('AIza'))
+    (process.env.GEMINI_API_KEY && isValidGeminiKeyFormat(process.env.GEMINI_API_KEY)) ||
+    (process.env.GOOGLE_API_KEY && isValidGeminiKeyFormat(process.env.GOOGLE_API_KEY)) ||
+    (process.env.CUSTOM_API_KEY && isValidGeminiKeyFormat(process.env.CUSTOM_API_KEY))
   );
 
   const groq = resolveProviderCredentials('groq');
@@ -3173,7 +3216,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.125.7'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.125.16'
             },
             body: JSON.stringify({
               model,
@@ -3248,7 +3291,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.125.7'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.125.16'
             },
             body: JSON.stringify({
               model,
@@ -3502,7 +3545,7 @@ async function callSingleCustomKeylessEndpoint(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.125.7'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.125.16'
       },
       body: JSON.stringify({
         model,
@@ -3744,7 +3787,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.125.7'
+        'User-Agent': 'WindowsFixWizard-Probe/3.125.16'
       },
       body: JSON.stringify({
         model,
@@ -3946,11 +3989,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.125.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.125.16' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.125.7' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.125.16' },
           extraBody: { private: true }
         }
       };

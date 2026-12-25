@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import JSZip from 'jszip';
+import React, { useState, useEffect, useRef, useCallback, useMemo, Suspense } from 'react';
 import { 
   Terminal, Search, AlertCircle, AlertOctagon, Wrench, CheckCircle2, Copy, LayoutList,
   ExternalLink, ShieldCheck, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, ChevronsUp, ChevronsDown, Info, BookOpen, 
@@ -41,39 +40,62 @@ import {
   AutoBlockSettings,
   Type
 } from './types';
-import { PowerShellVerifierPanel } from './components/PowerShellVerifierPanel';
-import { PowerShellSandbox } from './components/PowerShellSandbox';
+function lazyNamed<T extends React.ComponentType<any>>(
+  loader: () => Promise<Record<string, any>>,
+  exportName: string
+): React.LazyExoticComponent<T> {
+  return React.lazy(async () => {
+    const mod = await loader();
+    return { default: mod[exportName] as T };
+  });
+}
+
+const PowerShellVerifierPanel = lazyNamed(() => import('./components/PowerShellVerifierPanel'), 'PowerShellVerifierPanel');
+const PowerShellSandbox = lazyNamed(() => import('./components/PowerShellSandbox'), 'PowerShellSandbox');
 import { WizardScriptRatingPanel } from './components/WizardScriptRatingPanel';
 import { SystemRestoreUtility } from './components/SystemRestoreUtility';
 import { QuickSystemScanUtility } from './components/QuickSystemScanUtility';
-import { SystemEventLogPanel } from './components/SystemEventLogPanel';
-import { MemberManagementPanel } from './components/MemberManagementPanel';
-import { PrivateRepoOpsHub } from './components/PrivateRepoOpsHub';
-import { AdminBackupPolicyModal } from './components/AdminBackupPolicyModal';
-import { InteractiveRoadmap } from './components/InteractiveRoadmap';
+const SystemEventLogPanel = lazyNamed(() => import('./components/SystemEventLogPanel'), 'SystemEventLogPanel');
+const MemberManagementPanel = lazyNamed(() => import('./components/MemberManagementPanel'), 'MemberManagementPanel');
+const PrivateRepoOpsHub = lazyNamed(() => import('./components/PrivateRepoOpsHub'), 'PrivateRepoOpsHub');
+const AdminBackupPolicyModal = lazyNamed(() => import('./components/AdminBackupPolicyModal'), 'AdminBackupPolicyModal');
+const InteractiveRoadmap = lazyNamed(() => import('./components/InteractiveRoadmap'), 'InteractiveRoadmap');
 import { DashboardWidget } from './components/DashboardWidget';
-import { DailyQuotaUsageChart } from './components/DailyQuotaUsageChart';
+const DailyQuotaUsageChart = lazyNamed(() => import('./components/DailyQuotaUsageChart'), 'DailyQuotaUsageChart');
 import { SystemInfoWidget } from './components/SystemInfoWidget';
-import { GitHubPagesDeployDoc } from './components/GitHubPagesDeployDoc';
-import { GitHubWorkflowStatus } from './components/GitHubWorkflowStatus';
+const GitHubPagesDeployDoc = lazyNamed(() => import('./components/GitHubPagesDeployDoc'), 'GitHubPagesDeployDoc');
+const GitHubWorkflowStatus = lazyNamed(() => import('./components/GitHubWorkflowStatus'), 'GitHubWorkflowStatus');
 import { ReadingProgressBar } from './components/ReadingProgressBar';
 import { parseJsonResponse, parseAiJson } from './utils/safeFetch';
 import { validateKnownIssuesData, ValidationResult } from './utils/validateKnownIssue';
 import { idbGet, idbSet, idbRemove } from './utils/idbStorage';
-import { HiddenLogArchiveModal } from './components/HiddenLogArchiveModal';
+const HiddenLogArchiveModal = lazyNamed(() => import('./components/HiddenLogArchiveModal'), 'HiddenLogArchiveModal');
 import { compressLogsToHiddenZip, getHiddenArchiveList } from './utils/logArchiveManager';
-import {
-  FreeAiExplorerTab,
-  SecondaryFreeAiKeysPanel,
-  type ServerKeyPresence,
-  type ProbeTestResult
-} from './components/FreeAiExplorerAndKeyPanel';
+import type { ServerKeyPresence, ProbeTestResult } from './components/FreeAiExplorerAndKeyPanel';
+const FreeAiExplorerTab = lazyNamed(() => import('./components/FreeAiExplorerAndKeyPanel'), 'FreeAiExplorerTab');
+const SecondaryFreeAiKeysPanel = lazyNamed(() => import('./components/FreeAiExplorerAndKeyPanel'), 'SecondaryFreeAiKeysPanel');
 import { SymptomDiagnosticWizard } from './components/SymptomDiagnosticWizard';
-import { TriangleSyncMonitor } from './components/TriangleSyncMonitor';
-import { LinkRepairWorkbench } from './components/LinkRepairWorkbench';
-import { PagesDeploymentLogMonitor } from './components/PagesDeploymentLogMonitor';
+const TriangleSyncMonitor = lazyNamed(() => import('./components/TriangleSyncMonitor'), 'TriangleSyncMonitor');
+const LinkRepairWorkbench = lazyNamed(() => import('./components/LinkRepairWorkbench'), 'LinkRepairWorkbench');
+const PagesDeploymentLogMonitor = lazyNamed(() => import('./components/PagesDeploymentLogMonitor'), 'PagesDeploymentLogMonitor');
 import { compileScriptWithRollback, stripRollbackPreamble, evaluatePreFlightSafety } from './utils/psRollback';
 import { getAdminAuthHeaders, clearStoredAdminSession } from './utils/adminAuth';
+import {
+  CANONICAL_ISSUE_CATEGORIES,
+  CANONICAL_ISSUE_CATEGORY_IDS,
+  CAUSE_SIMILARITY_DUP_THRESHOLD,
+  DEFICIT_SUB_TOPICS,
+  SOLUTION_SIMILARITY_DUP_THRESHOLD,
+  buildFallbackSearchKeywords,
+  buildStandardIssueGenerationPrompt,
+  computeCauseSimilarity,
+  computeSolutionSimilarity,
+  extractSolutionCommands,
+  hasDestructivePowerShellCommand,
+  normalizeComparisonText,
+  normalizeStandardCategory,
+  selectAvoidCodesForPrompt
+} from '../lib/issue-generation-standards';
 
 interface AppErrorLog {
   id?: string;
@@ -121,7 +143,8 @@ export const isValidApiKeyFormat = (key: string): boolean => {
   ) {
     return false;
   }
-  if (!clean.startsWith('AIza')) return false;
+  if (!clean.startsWith('AIza') && !clean.startsWith('AQ.')) return false;
+  if (!/^[A-Za-z0-9\-_.]+$/.test(clean)) return false;
   return true;
 };
 
@@ -276,7 +299,7 @@ export type ApiKeyConfig = {
 };
 
 export interface ApiKeyStatusInfo {
-  status: 'active' | 'throttled' | 'invalid';
+  status: 'active' | 'degraded' | 'throttled' | 'invalid';
   message: string;
   messageEn: string;
   keySource: string;
@@ -287,6 +310,13 @@ export interface ApiKeyStatusInfo {
   throttleRemainingSeconds?: number;
   remainingCooldownSeconds?: number;
   totalKeysConfigured?: number;
+  historicalStats?: {
+    successCount: number;
+    failureCount: number;
+    throttledCount: number;
+  };
+  fallbackProvider?: string | null;
+  fallbackModel?: string | null;
   lastChecked?: string;
 }
 
@@ -482,7 +512,30 @@ declare global {
   }
 }
 
-import { KNOWN_ISSUES } from './data/knownIssues';
+let knownIssuesSeedCache: KnownIssue[] = [];
+let knownIssuesSeedPromise: Promise<KnownIssue[]> | null = null;
+const loadKnownIssuesSeed = async (): Promise<KnownIssue[]> => {
+  if (knownIssuesSeedCache.length > 0) return knownIssuesSeedCache;
+  if (!knownIssuesSeedPromise) {
+    knownIssuesSeedPromise = import('./data/knownIssues')
+      .then((mod) => {
+        const arr = Array.isArray(mod?.KNOWN_ISSUES) ? mod.KNOWN_ISSUES : [];
+        knownIssuesSeedCache = arr;
+        return arr;
+      })
+      .catch((err) => {
+        console.warn('Lazy load knownIssues seed failed:', err);
+        knownIssuesSeedPromise = null;
+        return [];
+      });
+  }
+  return knownIssuesSeedPromise;
+};
+
+const loadJSZip = async () => {
+  const mod = await import('jszip');
+  return mod.default;
+};
 
 const WINDOWS_VERSIONS = [
   "Windows 11",
@@ -627,7 +680,17 @@ interface BatchResumeCheckpoint {
   syncSummary: string;
   autoResumeCount: number;
   maxAutoResumes: number;
+  selectedParts?: string[];
 }
+
+const BULK_COLLECT_PARTS = CANONICAL_ISSUE_CATEGORIES;
+const BULK_COLLECT_PART_IDS: readonly string[] = CANONICAL_ISSUE_CATEGORY_IDS;
+const BATCH_SELECTED_PARTS_KEY = 'winfix_batch_selected_parts';
+const sanitizeBulkCollectParts = (raw: unknown): string[] => {
+  if (!Array.isArray(raw)) return [];
+  const allowed = new Set(BULK_COLLECT_PART_IDS);
+  return Array.from(new Set(raw.map((v) => String(v || '').trim()).filter((v) => allowed.has(v))));
+};
 
 const BATCH_RESUME_CHECKPOINT_KEY = 'winfix_batch_resume_checkpoint';
 
@@ -677,7 +740,10 @@ const parseSanitizedBatchCheckpoint = (raw: string | null): BatchResumeCheckpoin
       flushedStagedCount,
       syncSummary: String(parsed.syncSummary || '').slice(0, 280),
       autoResumeCount,
-      maxAutoResumes
+      maxAutoResumes,
+      selectedParts: sanitizeBulkCollectParts(parsed.selectedParts).length > 0
+        ? sanitizeBulkCollectParts(parsed.selectedParts)
+        : undefined
     };
   } catch {
     return null;
@@ -783,7 +849,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.125.7";
+const APP_VERSION = "3.125.16";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1886,7 +1952,7 @@ export default function App() {
   const [language, setLanguage] = useState<'ko' | 'en'>(() => {
     const savedLang = localStorage.getItem('winfix_language');
     if (savedLang === 'ko' || savedLang === 'en') return savedLang;
-    const browserLang = navigator.language.toLowerCase();
+    const browserLang = (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'ko').toLowerCase();
     return browserLang.startsWith('ko') ? 'ko' : 'en';
   });
   
@@ -2106,20 +2172,22 @@ export default function App() {
     };
   }, [sendScriptToSandbox, sendScriptToValidator]);
   
+  const [knownIssuesSeed, setKnownIssuesSeed] = useState<KnownIssue[]>(() => knownIssuesSeedCache);
+
   const [dbIssues, setDbIssues] = useState<KnownIssue[]>(() => {
-    // Try to load from LocalStorage on initialization
+    // Try to load small preview cache from LocalStorage on initialization (non-blocking)
     try {
       const saved = localStorage.getItem('winfix_db_issues_cache');
-      if (saved) {
+      if (saved && saved.length < 2_500_000) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= KNOWN_ISSUES.length) {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed;
         }
       }
     } catch (e) {
       console.warn("Failed to load dbIssues from cache", e);
     }
-    return KNOWN_ISSUES;
+    return [];
   });
 
   const hardwareCounts = useMemo(() => {
@@ -2198,6 +2266,17 @@ export default function App() {
   const [batchIntervalSeconds, setBatchIntervalSeconds] = useState(60);
   const [batchDurationMinutes, setBatchDurationMinutes] = useState(60);
   const [batchItemCount, setBatchItemCount] = useState(3);
+  const [batchSelectedParts, setBatchSelectedParts] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(BATCH_SELECTED_PARTS_KEY);
+      if (saved) {
+        const parsed = sanitizeBulkCollectParts(JSON.parse(saved));
+        if (parsed.length > 0) return parsed;
+      }
+    } catch {}
+    return [...BULK_COLLECT_PART_IDS];
+  });
+  const [lastBatchTargetPart, setLastBatchTargetPart] = useState<string>('');
   const batchEndTimeRef = useRef(0);
   const batchTimerRef = useRef<number | null>(null);
   const batchConsecutiveErrorsRef = useRef(0);
@@ -2205,6 +2284,13 @@ export default function App() {
   const batchIntervalSecondsRef = useRef(60);
   const batchDurationMinutesRef = useRef(60);
   const batchItemCountRef = useRef(3);
+  const batchSelectedPartsRef = useRef<string[]>(batchSelectedParts);
+  useEffect(() => {
+    batchSelectedPartsRef.current = batchSelectedParts;
+    try {
+      localStorage.setItem(BATCH_SELECTED_PARTS_KEY, JSON.stringify(batchSelectedParts));
+    } catch {}
+  }, [batchSelectedParts]);
   const [editForm, setEditForm] = useState<Partial<KnownIssue>>({});
   const [disclaimerChecked, setDisclaimerChecked] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -2243,20 +2329,15 @@ export default function App() {
       const saved = localStorage.getItem('ai_auto_sync_counts');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && parsed['전체'] >= KNOWN_ISSUES.length) {
+        if (parsed && typeof parsed['전체'] === 'number' && parsed['전체'] > 0) {
           return parsed;
         }
       }
     } catch (e) {
       console.error("Failed to load counts from localStorage", e);
     }
-    const counts: Record<string, number> = { '전체': KNOWN_ISSUES.length };
+    const counts: Record<string, number> = { '전체': 0 };
     OFFICIAL_CATEGORY_NAMES.forEach(c => { counts[c] = 0; });
-    KNOWN_ISSUES.forEach(item => {
-      if (item.category && OFFICIAL_CATEGORY_NAMES.includes(item.category)) {
-        counts[item.category] = (counts[item.category] || 0) + 1;
-      }
-    });
     return counts;
   });
 
@@ -2276,32 +2357,12 @@ export default function App() {
     return null;
   });
 
-  const [fullIssuesPool, setFullIssuesPool] = useState<KnownIssue[]>(() => {
-    try {
-      if (IS_GITHUB_PAGES) {
-        const merged = localStorage.getItem('winfix_github_pages_merged_issues');
-        if (merged) {
-          const parsedMerged = JSON.parse(merged);
-          if (Array.isArray(parsedMerged) && parsedMerged.length > 0) {
-            return parsedMerged;
-          }
-        }
-      }
-      const saved = localStorage.getItem('winfix_db_issues_cache');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= KNOWN_ISSUES.length) {
-          return parsed;
-        }
-      }
-    } catch {}
-    return KNOWN_ISSUES;
-  });
+  const [fullIssuesPool, setFullIssuesPool] = useState<KnownIssue[]>(() => dbIssues);
   const [hasLiveFullPool, setHasLiveFullPool] = useState<boolean>(false);
 
   const knownIssuesFallbackDataset = useMemo(() => {
-    return computeFullDatasetBreakdown(KNOWN_ISSUES, githubLastSync?.at);
-  }, [githubLastSync]);
+    return computeFullDatasetBreakdown(knownIssuesSeed, githubLastSync?.at);
+  }, [knownIssuesSeed, githubLastSync]);
 
   const clientComputedDataset = useMemo(() => {
     return computeFullDatasetBreakdown(dbIssues, githubLastSync?.at);
@@ -2357,8 +2418,11 @@ export default function App() {
     if (hasLiveFullPool && fullIssuesPool.length > 0) {
       return fullIssuesPool;
     }
-    return mergeIssuesDeduplicated(fullIssuesPool, KNOWN_ISSUES).merged;
-  }, [hasLiveFullPool, fullIssuesPool]);
+    if (knownIssuesSeed.length > 0) {
+      return mergeIssuesDeduplicated(fullIssuesPool, knownIssuesSeed).merged;
+    }
+    return fullIssuesPool.length > 0 ? fullIssuesPool : dbIssues;
+  }, [hasLiveFullPool, fullIssuesPool, knownIssuesSeed, dbIssues]);
 
   const osVersionCounts = useMemo<Record<string, number>>(() => {
     const counts: Record<string, number> = { '전체': myLabIssuesPool.length };
@@ -2371,9 +2435,9 @@ export default function App() {
 
   const issuesDatasetSizeKb = useMemo(() => {
     if (activeTab !== 'admin') return '0.0';
-    const target = fullIssuesPool.length > 0 ? fullIssuesPool : (dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES);
+    const target = fullIssuesPool.length > 0 ? fullIssuesPool : (dbIssues.length > 0 ? dbIssues : knownIssuesSeed);
     return (JSON.stringify(target).length / 1024).toFixed(1);
-  }, [activeTab, fullIssuesPool, dbIssues]);
+  }, [activeTab, fullIssuesPool, dbIssues, knownIssuesSeed]);
 
   const [showFeedbackModal, setShowFeedbackModal] = useState<string | null>(null);
   const [feedbackComment, setFeedbackComment] = useState('');
@@ -2520,13 +2584,14 @@ export default function App() {
     githubPending: boolean;
     summaryText: string;
   } | void>>(async () => {});
-  const handleTriggerAiSearchRef = useRef<(isAuto?: boolean, count?: number) => Promise<{
+  const handleTriggerAiSearchRef = useRef<(isAuto?: boolean, count?: number, targetParts?: string[]) => Promise<{
     added: number;
     updated: number;
     error?: string;
     isQuotaOrStandby?: boolean;
     rateLimitWaitSec?: number;
     skippedBusy?: boolean;
+    pickedCategory?: string;
   }>>(async () => ({ added: 0, updated: 0 }));
   const defaultMaintenanceSettings = {
     cleanupMonths: 1,
@@ -2578,6 +2643,20 @@ export default function App() {
     cronPattern: string | null;
     scheduleDescription: string;
     nextMaintenanceAt: string | null;
+    readiness?: {
+      smtpConfigured: boolean;
+      smtpDeliveryMode: 'smtp' | 'sandbox';
+      webhookConfigured: boolean;
+      webhookSecretSource: string;
+      githubTokenConfigured: boolean;
+      githubTokenSource: string;
+      engineEnabled: boolean;
+      watchdogLastCheckedAt: string | null;
+      watchdogLastSkipReason: string | null;
+      linkRepairBacklog: number;
+      linkRepairMaxPerRun: number;
+      cooldownUrlsCount: number;
+    } | null;
   } | null>(null);
   const [isRunningMaintenance, setIsRunningMaintenance] = useState(false);
   const [isSavingSettings, setIsSavingSettings] = useState(false);
@@ -2798,11 +2877,20 @@ export default function App() {
 
   const fetchApiKeyStatus = useCallback(async (targetConfigOverride?: ApiKeyConfig) => {
     setIsCheckingKeyStatus(true);
-    const targetConfig = targetConfigOverride || apiKeyConfigRef.current;
+    const hasValidOverride =
+      targetConfigOverride &&
+      typeof targetConfigOverride === 'object' &&
+      Array.isArray(targetConfigOverride.keys);
+    const rawTargetConfig = hasValidOverride ? targetConfigOverride : apiKeyConfigRef.current;
+    const targetConfig: ApiKeyConfig = {
+      mode: rawTargetConfig?.mode || 'priority',
+      keys: Array.isArray(rawTargetConfig?.keys) ? rawTargetConfig.keys : []
+    };
     const currentSync = cloudKeySyncInfoRef.current;
     
-    const checkLocalOnly = (currConfig = targetConfig) => {
-      const activeCustomKeys = currConfig.keys.filter(k => k.isActive);
+    const checkLocalOnly = (currConfig: ApiKeyConfig = targetConfig) => {
+      const safeKeys = Array.isArray(currConfig?.keys) ? currConfig.keys : [];
+      const activeCustomKeys = safeKeys.filter(k => k && k.isActive);
       const hasValidKey = activeCustomKeys.some(k => isValidApiKeyFormat(k.key));
       const sourceLabel = currentSync.source 
         ? currentSync.source 
@@ -2820,7 +2908,7 @@ export default function App() {
         maskedKey: hasValidKey ? activeCustomKeys.find(k => isValidApiKeyFormat(k.key))?.key.substring(0, 10) + '...' : 'NONE',
         isPlaceholder: !hasValidKey,
         isThrottled: false,
-        totalKeysConfigured: currConfig.keys.length,
+        totalKeysConfigured: safeKeys.length,
         lastChecked: new Date().toLocaleTimeString()
       });
     };
@@ -2836,22 +2924,25 @@ export default function App() {
       const res = await fetch('/api/ai/key-status', { headers: authHeaders });
       const data = await parseJsonResponse(res);
       if (data && data.success) {
-        let finalStatus: 'active' | 'throttled' | 'invalid' = data.status || 'invalid';
+        let finalStatus: 'active' | 'degraded' | 'throttled' | 'invalid' = data.status || 'invalid';
         let message = data.message || '';
         let messageEn = data.messageEn || '';
 
         // Cross-check with client active keys using isValidApiKeyFormat
-        const activeCustomKeys = targetConfig.keys.filter(k => k.isActive);
+        const activeCustomKeys = targetConfig.keys.filter(k => k && k.isActive);
         if (activeCustomKeys.length > 0) {
           const hasValidCustomKey = activeCustomKeys.some(k => isValidApiKeyFormat(k.key));
           if (!hasValidCustomKey) {
             finalStatus = 'invalid';
-            message = '등록된 커스텀 API 키 형식이 올바르지 않습니다 (AIza로 시작하고 30자 이상 필요).';
-            messageEn = 'Configured custom API key format is invalid (must start with AIza and be at least 30 chars).';
+            message = '등록된 커스텀 API 키 형식이 올바르지 않습니다 (AIza 또는 AQ.로 시작하고 30자 이상 필요).';
+            messageEn = 'Configured custom API key format is invalid (must start with AIza or AQ. and be at least 30 chars).';
           } else if (finalStatus === 'invalid') {
             finalStatus = 'active';
             message = '서버 키는 없지만 커스텀 API 키가 활성화되었습니다.';
             messageEn = 'Using active custom API key.';
+          } else if (finalStatus === 'degraded') {
+            message = `${message} (브라우저 커스텀 API 키 ${activeCustomKeys.length}개도 병행 활성 상태)`;
+            messageEn = `${messageEn} (${activeCustomKeys.length} client custom API key(s) also active).`;
           }
         }
 
@@ -2867,6 +2958,9 @@ export default function App() {
           throttleRemainingSeconds: data.throttleRemainingSeconds || 0,
           remainingCooldownSeconds: data.remainingCooldownSeconds || 0,
           totalKeysConfigured: data.totalKeysConfigured || targetConfig.keys.length,
+          historicalStats: data.historicalStats,
+          fallbackProvider: data.fallbackProvider || null,
+          fallbackModel: data.fallbackModel || null,
           lastChecked: new Date().toLocaleTimeString()
         });
       } else {
@@ -2904,8 +2998,8 @@ export default function App() {
     if (!isValidApiKeyFormat(cleanKey)) {
       customAlert(
         language === 'en'
-          ? "Invalid API key format! A valid Google Gemini API key must start with 'AIza' and be at least 30 characters long."
-          : "유효하지 않은 API 키 형식입니다! Google Gemini API 키는 'AIza'로 시작하며 최소 30자 이상이어야 합니다."
+          ? "Invalid API key format! A valid Google Gemini API key must start with 'AIza' or 'AQ.' and be at least 30 characters long."
+          : "유효하지 않은 API 키 형식입니다! Google Gemini API 키는 'AIza' 또는 'AQ.'로 시작하며 최소 30자 이상이어야 합니다."
       );
       return;
     }
@@ -2971,7 +3065,7 @@ export default function App() {
         });
         setNewKeyInput('');
       } else {
-        customAlert(language === 'en' ? 'Invalid API Key format in input box.' : '입력란의 API 키 형식이 올바르지 않습니다 (AIza로 시작, 30자 이상 필요).');
+        customAlert(language === 'en' ? 'Invalid API Key format in input box.' : '입력란의 API 키 형식이 올바르지 않습니다 (AIza 또는 AQ.로 시작, 30자 이상 필요).');
         return;
       }
     }
@@ -3053,7 +3147,7 @@ export default function App() {
     setTestingKeyIndex(index);
     try {
       if (!isValidApiKeyFormat(keyVal)) {
-        throw new Error(language === 'en' ? 'Invalid format (Must start with AIza...)' : '형식 오류 (AIza로 시작하고 30자 이상 필요)');
+        throw new Error(language === 'en' ? 'Invalid format (Must start with AIza or AQ.)' : '형식 오류 (AIza 또는 AQ.로 시작하고 30자 이상 필요)');
       }
 
       // If running on static GitHub Pages, validate format locally
@@ -3256,10 +3350,12 @@ export default function App() {
       if (data.success) {
         setMaintenanceSchedulerStatus({
           schedulerActive: Boolean(data.schedulerActive),
+          engineCronActive: Boolean(data.engineCronActive),
           isMaintenanceRunning: Boolean(data.isMaintenanceRunning),
           cronPattern: data.cronPattern ?? null,
           scheduleDescription: data.scheduleDescription || '',
-          nextMaintenanceAt: data.nextMaintenanceAt || null
+          nextMaintenanceAt: data.nextMaintenanceAt || null,
+          readiness: data.readiness || null
         });
         if (data.settings) {
           const merged = { ...defaultMaintenanceSettings, ...data.settings };
@@ -3452,13 +3548,15 @@ export default function App() {
         setMaintenanceSettings(merged);
         localStorage.setItem('winfix_maintenance_settings', JSON.stringify(merged));
       }
-      if (data.nextMaintenanceAt !== undefined) {
+      if (data.nextMaintenanceAt !== undefined || data.readiness) {
         setMaintenanceSchedulerStatus((prev) => ({
           schedulerActive: prev?.schedulerActive ?? (maintenanceSettings.maintenanceEnabled !== false),
+          engineCronActive: prev?.engineCronActive,
           isMaintenanceRunning: false,
           cronPattern: prev?.cronPattern ?? null,
           scheduleDescription: prev?.scheduleDescription || '',
-          nextMaintenanceAt: data.nextMaintenanceAt || null
+          nextMaintenanceAt: data.nextMaintenanceAt || null,
+          readiness: data.readiness || prev?.readiness || null
         }));
       }
 
@@ -5074,7 +5172,9 @@ export default function App() {
     );
 
     try {
-      const issuesToPush = dbIssues && dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
+      const issuesToPush = dbIssues && dbIssues.length > 0
+        ? dbIssues
+        : (fullIssuesPool.length > 0 ? fullIssuesPool : await loadKnownIssuesSeed());
       const jsonStr = JSON.stringify(issuesToPush, null, 2);
       const encoder = new TextEncoder();
       const dataBytes = encoder.encode(jsonStr);
@@ -5384,7 +5484,9 @@ export default function App() {
     try {
       if (activeDbMode === 'server_file') {
         if (IS_GITHUB_PAGES) {
-          let mergedIssues: KnownIssue[] = [...KNOWN_ISSUES];
+          const seedIssues = await loadKnownIssuesSeed();
+          if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
+          let mergedIssues: KnownIssue[] = [...seedIssues];
           try {
             const idbMerged = await idbGet<KnownIssue[]>('winfix_merged_issues');
             if (Array.isArray(idbMerged) && idbMerged.length > 0) {
@@ -5594,7 +5696,7 @@ export default function App() {
       // Cache for 1 hour
       if (!force && cached && cachedTime && Date.now() - Number(cachedTime) < 1000 * 60 * 60) {
         const parsedCounts = JSON.parse(cached);
-        if (parsedCounts && parsedCounts['전체'] >= KNOWN_ISSUES.length) {
+        if (parsedCounts && typeof parsedCounts['전체'] === 'number' && parsedCounts['전체'] > 0) {
           setCategoryCounts(parsedCounts);
           
           // Also update categories state
@@ -5623,9 +5725,11 @@ export default function App() {
       console.log("Firestore total issues count:", totalCount);
 
       if (totalCount === 0) {
+        const seedIssues = await loadKnownIssuesSeed();
+        if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
         setDbStatus('connected');
-        const localCounts: Record<string, number> = { '전체': KNOWN_ISSUES.length };
-        KNOWN_ISSUES.forEach(issue => {
+        const localCounts: Record<string, number> = { '전체': seedIssues.length };
+        seedIssues.forEach(issue => {
           if (issue.category) localCounts[issue.category] = (localCounts[issue.category] || 0) + 1;
         });
         setCategoryCounts(localCounts);
@@ -5684,14 +5788,16 @@ export default function App() {
       setLoadingDb(false); 
       
       // Fallback to local data ONLY if we have NO previous count
+      const seedIssues = await loadKnownIssuesSeed();
+      if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
       setCategoryCounts(prev => {
-        if (prev['전체'] && prev['전체'] > KNOWN_ISSUES.length) {
+        if (prev['전체'] && prev['전체'] > seedIssues.length) {
           return prev; 
         }
         
         const localCounts: Record<string, number> = {};
         let localTotal = 0;
-        KNOWN_ISSUES.forEach(issue => {
+        seedIssues.forEach(issue => {
           if (issue.category) {
             localCounts[issue.category] = (localCounts[issue.category] || 0) + 1;
             localTotal++;
@@ -5700,8 +5806,16 @@ export default function App() {
         localCounts['전체'] = localTotal;
         return localCounts;
       });
-      setDbIssues(KNOWN_ISSUES);
+      setDbIssues(seedIssues);
     }
+  };
+
+  const getActivePreviewIssues = async (limitCount: number = 3): Promise<KnownIssue[]> => {
+    const pool = fullIssuesPoolRef.current.length > 0 ? fullIssuesPoolRef.current : dbIssuesRef.current;
+    if (pool.length > 0) return pool.slice(0, limitCount);
+    const seed = await loadKnownIssuesSeed();
+    if (seed.length > 0) setKnownIssuesSeed(seed);
+    return seed.slice(0, limitCount);
   };
 
   const fetchRecentIssues = async (force: boolean = false) => {
@@ -5709,7 +5823,8 @@ export default function App() {
     try {
       const activeDbMode = (localStorage.getItem('winfix_db_mode') as 'server_file') || dbMode;
       if (activeDbMode === 'server_file') {
-        setRecentIssues(KNOWN_ISSUES.slice(0, 3));
+        const preview = await getActivePreviewIssues(3);
+        if (preview.length > 0) setRecentIssues(preview);
         return;
       }
 
@@ -5736,7 +5851,7 @@ export default function App() {
       });
 
       if (issues.length === 0) {
-        setRecentIssues(KNOWN_ISSUES.slice(0, 3));
+        setRecentIssues(await getActivePreviewIssues(3));
       } else {
         setRecentIssues(issues);
         localStorage.setItem('cached_recent_issues', JSON.stringify(issues));
@@ -5751,7 +5866,7 @@ export default function App() {
       handleFirestoreError(error, OperationType.LIST, path);
 
       if (isQuota) {
-        setRecentIssues(KNOWN_ISSUES.slice(0, 3));
+        setRecentIssues(await getActivePreviewIssues(3));
         return;
       }
 
@@ -5767,13 +5882,13 @@ export default function App() {
         fallbackSnapshot.forEach((doc) => {
           fallbackIssues.push(doc.data() as KnownIssue);
         });
-        const finalIssues = fallbackIssues.length > 0 ? fallbackIssues : KNOWN_ISSUES.slice(0, 3);
+        const finalIssues = fallbackIssues.length > 0 ? fallbackIssues : await getActivePreviewIssues(3);
         setRecentIssues(finalIssues);
         localStorage.setItem('cached_recent_issues', JSON.stringify(finalIssues));
         localStorage.setItem('cached_recent_issues_time', Date.now().toString());
       } catch (e) {
         // Fallback 2: Local data
-        setRecentIssues(KNOWN_ISSUES.slice(0, 3));
+        setRecentIssues(await getActivePreviewIssues(3));
       }
     }
   };
@@ -5783,7 +5898,8 @@ export default function App() {
     try {
       const activeDbMode = (localStorage.getItem('winfix_db_mode') as 'server_file') || dbMode;
       if (activeDbMode === 'server_file') {
-        setPopularIssues(KNOWN_ISSUES.slice(0, 3));
+        const preview = await getActivePreviewIssues(3);
+        if (preview.length > 0) setPopularIssues(preview);
         return;
       }
 
@@ -5810,7 +5926,7 @@ export default function App() {
       
       let top3 = issues;
       if (top3.length === 0) {
-        top3 = KNOWN_ISSUES.slice(0, 3);
+        top3 = await getActivePreviewIssues(3);
       }
       
       setPopularIssues(top3);
@@ -5820,13 +5936,30 @@ export default function App() {
       console.warn("fetchPopularIssues failed (likely quota):", error);
       handleFirestoreError(error, OperationType.LIST, path);
       // Fallback to first 3 known issues
-      setPopularIssues(KNOWN_ISSUES.slice(0, 3));
+      setPopularIssues(await getActivePreviewIssues(3));
     }
   };
 
   useEffect(() => {
+    const activePool = fullIssuesPool.length > 0 ? fullIssuesPool : dbIssues;
+    if (activePool.length > 0) {
+      if (recentIssues.length === 0) {
+        setRecentIssues(activePool.slice(0, 3));
+      }
+      if (popularIssues.length === 0) {
+        setPopularIssues(activePool.slice(0, 3));
+      }
+    }
+  }, [fullIssuesPool, dbIssues, recentIssues.length, popularIssues.length]);
+
+  useEffect(() => {
     fetchCategoryCounts();
     fetchBackendStatus();
+    if (IS_GITHUB_PAGES) {
+      void loadKnownIssuesSeed().then((seed) => {
+        if (seed.length > 0) setKnownIssuesSeed(seed);
+      });
+    }
   }, [user]); // Fetch on mount and when user auth state changes
 
   // Automatic Background Integration: Automatically sync GitHub-collected issues into main data
@@ -5894,7 +6027,9 @@ export default function App() {
           const parsed = await parseJsonResponse(cdnResp);
           const remoteList: KnownIssue[] = Array.isArray(parsed) ? parsed : (parsed?.issues || []);
           if (remoteList.length > 0 && !cancelled) {
-            let baseList: KnownIssue[] = [...KNOWN_ISSUES];
+            const seedIssues = await loadKnownIssuesSeed();
+            if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
+            let baseList: KnownIssue[] = [...seedIssues];
             try {
               const idbMerged = await idbGet<KnownIssue[]>('winfix_merged_issues');
               if (Array.isArray(idbMerged) && idbMerged.length > 0) {
@@ -6621,24 +6756,6 @@ export default function App() {
       }
     }
 
-    if (!logsLoaded) {
-      try {
-        const staticResp = await fetch('./data/system_event_logs.json');
-        if (staticResp.ok) {
-          const logs = await parseJsonResponse(staticResp);
-          if (Array.isArray(logs)) {
-            const searchFiltered = logs.filter((l: any) => l.query || l.category === 'SEARCH');
-            const startIdx = page * 50;
-            const sliced = searchFiltered.slice(startIdx, startIdx + 50);
-            setSearchLogs(sliced);
-            setLogHasMore(prev => ({ ...prev, search: searchFiltered.length > startIdx + 50 }));
-            setLogPages(prev => ({ ...prev, search: page }));
-            logsLoaded = true;
-          }
-        }
-      } catch (_) {}
-    }
-
     if (openModal) {
       setLoadingLogs(false);
       setShowLogsModal('search');
@@ -6703,24 +6820,6 @@ export default function App() {
       } catch (localErr) {
         console.warn("Local feedback logs fallback failed:", localErr);
       }
-    }
-
-    if (!logsLoaded) {
-      try {
-        const staticResp = await fetch('./data/system_event_logs.json');
-        if (staticResp.ok) {
-          const logs = await parseJsonResponse(staticResp);
-          if (Array.isArray(logs)) {
-            const feedbackFiltered = logs.filter((l: any) => l.issueId || l.category === 'FEEDBACK');
-            const startIdx = page * 50;
-            const sliced = feedbackFiltered.slice(startIdx, startIdx + 50);
-            setFeedbackLogs(sliced);
-            setLogHasMore(prev => ({ ...prev, feedback: feedbackFiltered.length > startIdx + 50 }));
-            setLogPages(prev => ({ ...prev, feedback: page }));
-            logsLoaded = true;
-          }
-        }
-      } catch (_) {}
     }
 
     if (openModal) {
@@ -6891,7 +6990,7 @@ export default function App() {
       });
       const data = await parseJsonResponse(resp);
       setTestAlertResult(data);
-      if (data.success) {
+      if (data.success || data.simulated) {
         setTimeout(fetchEngineStatus, 1500);
       }
     } catch (e: any) {
@@ -6968,9 +7067,12 @@ export default function App() {
             body: JSON.stringify(resetSettings)
           });
           const data = await parseJsonResponse(resp);
-          const finalSettings = data.settings || resetSettings;
+          const finalSettings = { ...(data.settings || resetSettings), hasSmtpPass: false };
           setMaintenanceSettings(finalSettings);
           localStorage.setItem('winfix_maintenance_settings', JSON.stringify(finalSettings));
+          if (data.schedulerStatus) {
+            setMaintenanceSchedulerStatus(data.schedulerStatus);
+          }
           await logAdminAction('update', 'system_config', 'SMTP 연동 설정 초기화', 'success', 'SYSTEM');
           customAlert(language === 'en' ? 'SMTP settings have been reset to default.' : 'SMTP 연동 설정이 성공적으로 초기화되었습니다.');
         } catch (err: any) {
@@ -7041,24 +7143,6 @@ export default function App() {
       } catch (localErr) {
         console.warn("Local app error logs fallback failed:", localErr);
       }
-    }
-
-    if (!logsLoaded) {
-      try {
-        const staticResp = await fetch('./data/system_event_logs.json');
-        if (staticResp.ok) {
-          const logs = await parseJsonResponse(staticResp);
-          if (Array.isArray(logs)) {
-            const errorFiltered = logs.filter((l: any) => l.severity || l.category === 'ERROR');
-            const startIdx = page * 50;
-            const sliced = errorFiltered.slice(startIdx, startIdx + 50);
-            setAppErrorLogs(sliced);
-            setLogHasMore(prev => ({ ...prev, error: errorFiltered.length > startIdx + 50 }));
-            setLogPages(prev => ({ ...prev, error: page }));
-            logsLoaded = true;
-          }
-        }
-      } catch (_) {}
     }
 
     if (openModal) {
@@ -7377,6 +7461,7 @@ export default function App() {
         }
       }
 
+      const JSZip = await loadJSZip();
       const zip = new JSZip();
       const dateStr = new Date().toISOString().split('T')[0];
       const folder = zip.folder(`winfix_logs_bundle_${dateStr}`);
@@ -8740,7 +8825,7 @@ export default function App() {
         const defaultIssues = safeParseLocalArray<KnownIssue>(ISSUES_CACHE_KEY);
         const pagesMerged = safeParseLocalArray<KnownIssue>('winfix_github_pages_merged_issues');
         return mergeIssuesDeduplicated(
-          [...KNOWN_ISSUES, ...dbIssues],
+          [...knownIssuesSeedCache, ...fullIssuesPoolRef.current, ...dbIssues],
           [...bundleIssues, ...defaultIssues, ...pagesMerged]
         ).merged;
       })();
@@ -8793,7 +8878,9 @@ export default function App() {
       if (activeDbMode === 'server_file') {
         if (IS_GITHUB_PAGES) {
           // On GitHub Pages, continuously merge KNOWN_ISSUES + IndexedDB + ./data/issues.json + GitHub CDN
-          let mergedIssues: KnownIssue[] = [...KNOWN_ISSUES];
+          const seedIssues = await loadKnownIssuesSeed();
+          if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
+          let mergedIssues: KnownIssue[] = [...seedIssues];
           try {
             const idbMerged = await idbGet<KnownIssue[]>('winfix_merged_issues');
             if (Array.isArray(idbMerged) && idbMerged.length > 0) {
@@ -8899,7 +8986,7 @@ export default function App() {
       // Jamstack Static Dataset & Local Storage Cache Fallback
       const bundleCache = localStorage.getItem('winfix_unpacked_bundles');
       const bundleCacheTime = localStorage.getItem('winfix_unpacked_bundles_time');
-      let allUnpacked: KnownIssue[] = [...KNOWN_ISSUES];
+      let allUnpacked: KnownIssue[] = [...(await loadKnownIssuesSeed())];
 
       if (!force && bundleCache && bundleCacheTime && Date.now() - Number(bundleCacheTime) < 1000 * 60 * 120) {
         try {
@@ -9004,9 +9091,10 @@ export default function App() {
         });
       } else {
         if (issues.length === 0) {
+          const seedIssues = await loadKnownIssuesSeed();
           const localIssues = selectedCategory === '전체' 
-            ? KNOWN_ISSUES 
-            : KNOWN_ISSUES.filter(i => i.category === selectedCategory);
+            ? seedIssues 
+            : seedIssues.filter(i => i.category === selectedCategory);
           setDbIssues(localIssues);
         } else {
           setDbIssues(issues);
@@ -9043,10 +9131,12 @@ export default function App() {
         console.warn("Fallback REST fetch error:", restErr);
       }
 
-      // If REST also fails, use local KNOWN_ISSUES
+      // If REST also fails, use local KNOWN_ISSUES seed fallback
+      const seedIssues = await loadKnownIssuesSeed();
+      if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
       const localIssues = selectedCategory === '전체' 
-        ? KNOWN_ISSUES 
-        : KNOWN_ISSUES.filter(i => i.category === selectedCategory);
+        ? seedIssues 
+        : seedIssues.filter(i => i.category === selectedCategory);
       setDbIssues(localIssues);
       setHasMore(false);
     } finally {
@@ -9102,6 +9192,7 @@ export default function App() {
     updatedCount?: number;
     autoResumeCount?: number;
     isAutoResume?: boolean;
+    selectedParts?: string[];
   } | any) => {
     if (isBatchCollecting || isBatchCollectingRef.current) return;
     clearBatchTimer();
@@ -9112,6 +9203,19 @@ export default function App() {
       !('nativeEvent' in resumeOptions) &&
       typeof resumeOptions.remainingDurationMs === 'number'
     );
+
+    const activeSelectedParts = isResumePayload
+      ? (sanitizeBulkCollectParts(resumeOptions.selectedParts).length > 0
+          ? sanitizeBulkCollectParts(resumeOptions.selectedParts)
+          : [...BULK_COLLECT_PART_IDS])
+      : sanitizeBulkCollectParts(batchSelectedPartsRef.current);
+
+    if (activeSelectedParts.length === 0) {
+      customAlert(language === 'en'
+        ? 'Please select at least one collection part before starting.'
+        : '수집을 시작하기 전에 최소 1개 이상의 수집 파트를 선택해 주세요.');
+      return;
+    }
 
     const safeIntervalSec = Math.max(10, Math.min(3600, Math.round(Number(isResumePayload ? resumeOptions.intervalSec : batchIntervalSeconds) || 60)));
     const safeDurationMin = Math.max(1, Math.min(1440, Math.round(Number(batchDurationMinutes) || 60)));
@@ -9125,6 +9229,9 @@ export default function App() {
       setBatchDurationMinutes(safeDurationMin);
     }
     setBatchItemCount(safeItemCount);
+    setBatchSelectedParts(activeSelectedParts);
+    batchSelectedPartsRef.current = activeSelectedParts;
+    setLastBatchTargetPart('');
     batchIntervalSecondsRef.current = safeIntervalSec;
     batchDurationMinutesRef.current = isResumePayload
       ? Math.max(1, Math.ceil(targetDurationMs / 60000))
@@ -9154,12 +9261,15 @@ export default function App() {
     );
 
     if (isResumePayload) {
+      const partSummary = activeSelectedParts.length === BULK_COLLECT_PART_IDS.length
+        ? (language === 'en' ? 'All 12 parts' : '전체 12개 파트')
+        : `${activeSelectedParts.length}개 (${activeSelectedParts.join(', ')})`;
       await logAdminAction(
         'system',
         'batch_auto_resume',
         language === 'en'
-          ? `${resumeOptions.isAutoResume ? 'Auto-resumed' : 'Manually resumed'} bulk collection (remaining ${Math.ceil(targetDurationMs / 60000)}m · interval ${safeIntervalSec}s · carried New ${initialAdded}/Updated ${initialUpdated})`
-          : `${resumeOptions.isAutoResume ? '예약 시각 도달 자동 재개' : '관리자 즉시 이어받기 재개'} (남은 목표 ${Math.ceil(targetDurationMs / 60000)}분 · 간격 ${safeIntervalSec}초 · 누적 신규 ${initialAdded}건 / 업데이트 ${initialUpdated}건)`,
+          ? `${resumeOptions.isAutoResume ? 'Auto-resumed' : 'Manually resumed'} bulk collection (remaining ${Math.ceil(targetDurationMs / 60000)}m · interval ${safeIntervalSec}s · parts: ${partSummary} · carried New ${initialAdded}/Updated ${initialUpdated})`
+          : `${resumeOptions.isAutoResume ? '예약 시각 도달 자동 재개' : '관리자 즉시 이어받기 재개'} (남은 목표 ${Math.ceil(targetDurationMs / 60000)}분 · 간격 ${safeIntervalSec}초 · 파트: ${partSummary} · 누적 신규 ${initialAdded}건 / 업데이트 ${initialUpdated}건)`,
         'info',
         'AI'
       );
@@ -9172,6 +9282,7 @@ export default function App() {
     clearBatchTimer();
     setIsBatchCollecting(false);
     isBatchCollectingRef.current = false;
+    setLastBatchTargetPart('');
     batchConsecutiveErrorsRef.current = 0;
     batchCooldownWaitsRef.current = 0;
     if (!preserveCheckpoint) {
@@ -9214,7 +9325,8 @@ export default function App() {
         addedCount: target.addedCount,
         updatedCount: target.updatedCount,
         autoResumeCount: target.autoResumeCount,
-        isAutoResume
+        isAutoResume,
+        selectedParts: target.selectedParts
       });
     } finally {
       isResumingBatchCheckpointRef.current = false;
@@ -9337,7 +9449,10 @@ export default function App() {
         flushedStagedCount,
         syncSummary: syncSummary.slice(0, 280),
         autoResumeCount: nextAutoResumeCount,
-        maxAutoResumes
+        maxAutoResumes,
+        selectedParts: sanitizeBulkCollectParts(batchSelectedPartsRef.current).length > 0
+          ? sanitizeBulkCollectParts(batchSelectedPartsRef.current)
+          : undefined
       };
 
       persistBatchResumeCheckpoint(checkpoint);
@@ -9430,9 +9545,19 @@ export default function App() {
     const activeIntervalSec = Math.max(10, Math.min(3600, batchIntervalSecondsRef.current || 60));
     const activeBatchCount = Math.max(1, Math.min(20, batchItemCountRef.current || 3));
 
+    const activeParts = sanitizeBulkCollectParts(batchSelectedPartsRef.current);
+    const effectiveParts = activeParts.length > 0 ? activeParts : [...BULK_COLLECT_PART_IDS];
+
     try {
-      setBatchStatus(language === 'en' ? "Analyzing web trends..." : "웹 트렌드 분석 중...");
-      const result = await handleTriggerAiSearchRef.current(true, activeBatchCount);
+      setBatchStatus(
+        language === 'en'
+          ? `Analyzing web trends (${effectiveParts.length === BULK_COLLECT_PART_IDS.length ? 'All parts' : `${effectiveParts.length} selected`})...`
+          : `웹 트렌드 분석 중 (${effectiveParts.length === BULK_COLLECT_PART_IDS.length ? '전체 파트' : `${effectiveParts.length}개 선택 파트`})...`
+      );
+      const result = await handleTriggerAiSearchRef.current(true, activeBatchCount, effectiveParts);
+      if (result.pickedCategory) {
+        setLastBatchTargetPart(result.pickedCategory);
+      }
 
       if (!isBatchCollectingRef.current) return;
 
@@ -9565,13 +9690,14 @@ export default function App() {
     }
   };
 
-  const handleTriggerAiSearch = async (isAuto = false, count = 3): Promise<{
+  const handleTriggerAiSearch = async (isAuto = false, count = 3, targetParts?: string[]): Promise<{
     added: number;
     updated: number;
     error?: string;
     isQuotaOrStandby?: boolean;
     rateLimitWaitSec?: number;
     skippedBusy?: boolean;
+    pickedCategory?: string;
   }> => {
     if (!isAuto && !isAdmin) {
       customAlert(language === 'en' ? "Administrator login required." : "관리자 로그인이 필요합니다.");
@@ -9585,25 +9711,21 @@ export default function App() {
 
     setTriggeringAi(true);
     try {
+      const sanitizedTargetParts = sanitizeBulkCollectParts(targetParts);
+      const isSubsetMode = sanitizedTargetParts.length > 0 && sanitizedTargetParts.length < BULK_COLLECT_PART_IDS.length;
       if (!isAuto) {
         await logAdminAction('verify', 'ai_search', 'AI 수집 프로세스 시작', 'info', 'AI');
       } else {
-        await logAdminAction('verify', 'ai_search', language === 'en' ? `Bulk Data Auto-Collection started (Count: ${count})` : `대량 데이터 자동 수집 시작 (수집 목표: ${count}개)`, 'info', 'AI');
+        const partLogLabel = isSubsetMode
+          ? ` [${sanitizedTargetParts.join(', ')}]`
+          : '';
+        await logAdminAction('verify', 'ai_search', language === 'en' ? `Bulk Data Auto-Collection started (Count: ${count})${partLogLabel}` : `대량 데이터 자동 수집 시작 (수집 목표: ${count}개)${partLogLabel}`, 'info', 'AI');
       }
       
       const ai = getAiClient();
       
-      const canonicalCategories = [
-        '업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증',
-        '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'
-      ];
-      const deficitSubTopics: Record<string, string> = {
-        '파일 시스템/저장소': 'NTFS/ReFS corruption, VSS shadow copy, BitLocker/TPM, NVMe/Storage Spaces, chkdsk',
-        '성능/프리징': 'DPC latency, handle/memory leaks, CPU throttling, Standby Memory, WMI/Explorer hangs',
-        '하드웨어/드라이버': 'PnP driver failure, Kernel-Power 41, Thunderbolt/USB4, ACPI/PCIe power states',
-        '디스플레이/그래픽': 'TDR VIDEO_TDR_FAILURE, DXGI_ERROR_DEVICE_REMOVED, MPO flicker, HDR/VRR black screen',
-        '계정/로그인': 'Windows Hello, Entra ID/Azure AD, Kerberos, temporary user profile, credential manager, domain join'
-      };
+      const canonicalCategories: readonly string[] = CANONICAL_ISSUE_CATEGORY_IDS;
+      const deficitSubTopics: Readonly<Record<string, string>> = DEFICIT_SUB_TOPICS;
       const focusAreas = [
         'rare and obscure error codes', 
         'recently trending issues in Windows 11', 
@@ -9625,24 +9747,29 @@ export default function App() {
         stagedIssuesRef.current,
         mergeIssuesDeduplicated(fullIssuesPoolRef.current, dbIssuesRef.current).merged
       ).merged;
-      // Deficit-squared weighted category picker so underrepresented categories fill faster
+      const activeCandidateCategories = sanitizedTargetParts.length > 0
+        ? sanitizedTargetParts
+        : canonicalCategories;
+      // Deficit-squared weighted category picker restricted to selected collection parts
       const poolCatCounts = new Map<string, number>();
-      for (const cat of canonicalCategories) poolCatCounts.set(cat, 0);
+      for (const cat of activeCandidateCategories) poolCatCounts.set(cat, 0);
       for (const item of currentPool) {
         if (item?.category && poolCatCounts.has(item.category)) {
           poolCatCounts.set(item.category, (poolCatCounts.get(item.category) || 0) + 1);
         }
       }
-      const sortedPoolCats = [...canonicalCategories].sort((a, b) => (poolCatCounts.get(a) || 0) - (poolCatCounts.get(b) || 0));
+      const sortedPoolCats = [...activeCandidateCategories].sort((a, b) => (poolCatCounts.get(a) || 0) - (poolCatCounts.get(b) || 0));
       const maxPoolCatCount = Math.max(1, ...sortedPoolCats.map((c) => poolCatCounts.get(c) || 0));
-      const avgPoolCatCount = currentPool.length / canonicalCategories.length;
-      const weightedTopCats = sortedPoolCats.slice(0, 4).map((cat) => {
+      const avgPoolCatCount = activeCandidateCategories.length > 0
+        ? sortedPoolCats.reduce((sum, c) => sum + (poolCatCounts.get(c) || 0), 0) / activeCandidateCategories.length
+        : 0;
+      const weightedTopCats = sortedPoolCats.slice(0, Math.min(4, sortedPoolCats.length)).map((cat) => {
         const deficit = Math.max(0.5, maxPoolCatCount - (poolCatCounts.get(cat) || 0) + 1);
         return { cat, weight: deficit * deficit };
       });
       const totalCatWeight = weightedTopCats.reduce((acc, w) => acc + w.weight, 0);
       let catRoll = Math.random() * totalCatWeight;
-      let randomCategory = weightedTopCats[0]?.cat || canonicalCategories[0];
+      let randomCategory = weightedTopCats[0]?.cat || activeCandidateCategories[0];
       for (const w of weightedTopCats) {
         catRoll -= w.weight;
         if (catRoll <= 0) {
@@ -9650,81 +9777,50 @@ export default function App() {
           break;
         }
       }
+      if (isAuto) {
+        setLastBatchTargetPart(randomCategory);
+        setBatchStatus(
+          language === 'en'
+            ? `[${randomCategory}] Analyzing web trends...`
+            : `[${randomCategory}] 웹 트렌드 분석 중...`
+        );
+      }
       const pickedCatCount = poolCatCounts.get(randomCategory) || 0;
       const deficitPromptNote =
-        pickedCatCount < avgPoolCatCount - 0.5 && deficitSubTopics[randomCategory]
-          ? `\n        PRIORITY DEFICIT SUB-TOPICS (${pickedCatCount} existing vs avg ${avgPoolCatCount.toFixed(1)}): ${deficitSubTopics[randomCategory]}.`
+        (isSubsetMode || pickedCatCount < avgPoolCatCount - 0.5) && deficitSubTopics[randomCategory]
+          ? `${deficitSubTopics[randomCategory]} (${pickedCatCount} existing vs avg ${avgPoolCatCount.toFixed(1)})`
           : '';
-      const uniqueCodes = Array.from(
-        new Set(currentPool.map(i => String(i.code || '').trim()).filter(Boolean))
-      );
-      const compactCodesList = uniqueCodes.length > 90
-        ? [
-            ...uniqueCodes.slice(0, 60),
-            ...uniqueCodes.slice(60).sort(() => 0.5 - Math.random()).slice(0, 30)
-          ]
-        : uniqueCodes;
-      const existingCodes = compactCodesList.join(', ');
-      const existingCodesNote = uniqueCodes.length > 90
-        ? ` (showing ${compactCodesList.length} of ${uniqueCodes.length} existing codes; server deduplicates full DB)`
-        : '';
-      const avoidList = currentPool
-        .slice(0, isKeylessFallbackMode ? 10 : 20)
-        .map(i => i.code ? `${i.code} ${i.title_en || i.title}` : (i.title_en || i.title))
-        .join(', ');
+      const { codes: avoidCodes, totalUniqueCount } = selectAvoidCodesForPrompt({
+        allIssues: currentPool,
+        targetCategory: randomCategory,
+        maxTotal: isKeylessFallbackMode ? 90 : 180
+      });
+      const catTitles = currentPool
+        .filter((i) => i?.category === randomCategory)
+        .slice(-15)
+        .map((i) => i.title_en || i.title)
+        .filter(Boolean);
+      const recentGlobalTitles = currentPool
+        .slice(0, isKeylessFallbackMode ? 10 : 15)
+        .map((i) => (i.code ? `${i.code} ${i.title_en || i.title}` : (i.title_en || i.title)))
+        .filter(Boolean);
+      const avoidTitles = Array.from(new Set([...catTitles, ...recentGlobalTitles]));
 
-      const prompt = `Search the web for details on ${effectiveCount} DIFFERENT troubleshooting guides for Windows error codes or issues.
-        CRITICAL: Focus on category "${randomCategory}" and area "${randomFocus}".${deficitPromptNote}
-        
-        DO NOT generate any error code already present in this list${existingCodesNote}:
-        [${existingCodes}]
-        AND DO NOT duplicate these recent issues:
-        [${avoidList}]
-        NEVER output a refusal or placeholder stub (such as "제공 불가", "Unavailable", "prohibited", or "omitted") if an error code is excluded; pick a completely different valid Windows error code instead.
+      const prompt = buildStandardIssueGenerationPrompt({
+        requestedCount: effectiveCount,
+        targetCategory: randomCategory,
+        allowedCategories: activeCandidateCategories,
+        isStrictCategory: isSubsetMode,
+        focusArea: randomFocus,
+        subTopicHint: deficitPromptNote,
+        avoidCodes,
+        avoidCodesTotalCount: totalUniqueCount,
+        avoidTitles,
+        attemptLabel: isAuto ? 'Auto-Bulk' : 'Manual-Search'
+      });
 
-        Do NOT generate generic errors like 'Update is slow'. Find unique, specific error codes or new trending issues (2024-2026).
-        
-        IMPORTANT LANGUAGE & JSON RULES:
-        - Write "title", "symptoms", and "manualSteps" in natural Korean (한국어). Keep "title_en", "symptoms_en", "manualSteps_en" in English.
-        - "category" MUST be exactly one of: "업데이트", "네트워크", "시스템/블루스크린", "스토어/앱", "정품인증", "보안/백신", "오디오/사운드", "디스플레이/그래픽", "하드웨어/드라이버", "성능/프리징", "파일 시스템/저장소", "계정/로그인".
-        - Include 1-2 legitimate Microsoft URLs WITH explicit locale (/en-us/ or /ko-kr/) on learn.microsoft.com or support.microsoft.com. Never output generic root index URLs or fabricated slugs without GUID/taxonomy.
-        - Escape all backslashes in file paths, registry keys, and scripts (use double backslashes e.g. C:\\\\Windows\\\\System32 or HKLM:\\\\SOFTWARE).
-        - Ensure double quotes within strings are properly escaped.
-        - Return ONLY a raw JSON array of ${effectiveCount} objects without markdown decoration:
-        [
-          { 
-            "category": "${randomCategory}", 
-            "code": "0x...", 
-            "title": "Korean title", 
-            "title_en": "English title", 
-            "symptoms": "Korean detailed symptoms", 
-            "symptoms_en": "English detailed symptoms", 
-            "script": "PowerShell fix", 
-            "manualSteps": ["Korean steps"], 
-            "manualSteps_en": ["English steps"], 
-            "sourceUrls": ["https://learn.microsoft.com/en-us/..."], 
-            "isLatest": true, 
-            "windowsVersions": ["Windows 11", "Windows 10"] 
-          }
-        ]`;
-
-      const normalizeCollectedCategory = (rawCat: unknown): string => {
-        const val = String(rawCat || '').trim();
-        const canonical = ['업데이트', '네트워크', '시스템/블루스크린', '스토어/앱', '정품인증', '보안/백신', '오디오/사운드', '디스플레이/그래픽', '하드웨어/드라이버', '성능/프리징', '파일 시스템/저장소', '계정/로그인'];
-        if (canonical.includes(val)) return val;
-        const lower = val.toLowerCase();
-        if (lower.includes('account') || lower.includes('login') || lower.includes('logon') || lower.includes('profile') || lower.includes('kerberos') || lower.includes('계정') || lower.includes('로그인') || lower.includes('자격')) return '계정/로그인';
-        if (lower.includes('update') || lower.includes('업데이트')) return '업데이트';
-        if (lower.includes('net') || lower.includes('wifi') || lower.includes('dns') || lower.includes('네트워크')) return '네트워크';
-        if (lower.includes('store') || lower.includes('app') || lower.includes('스토어') || lower.includes('앱')) return '스토어/앱';
-        if (lower.includes('activ') || lower.includes('licens') || lower.includes('정품')) return '정품인증';
-        if (lower.includes('secur') || lower.includes('defend') || lower.includes('보안') || lower.includes('백신')) return '보안/백신';
-        if (lower.includes('audio') || lower.includes('sound') || lower.includes('오디오') || lower.includes('사운드')) return '오디오/사운드';
-        if (lower.includes('display') || lower.includes('gpu') || lower.includes('graphic') || lower.includes('디스플레이') || lower.includes('그래픽')) return '디스플레이/그래픽';
-        if (lower.includes('driver') || lower.includes('hardware') || lower.includes('하드웨어') || lower.includes('드라이버')) return '하드웨어/드라이버';
-        if (lower.includes('perf') || lower.includes('freez') || lower.includes('성능') || lower.includes('프리징')) return '성능/프리징';
-        if (lower.includes('disk') || lower.includes('storage') || lower.includes('file') || lower.includes('저장소') || lower.includes('파일')) return '파일 시스템/저장소';
-        return '시스템/블루스크린';
+      const normalizeCollectedCategory = (rawCat: unknown, code = '', title = ''): string => {
+        return normalizeStandardCategory(rawCat, code, title, randomCategory);
       };
 
       const extractValidIssuesFromAiText = (rawText: string): any[] => {
@@ -9764,9 +9860,16 @@ export default function App() {
               : (Array.isArray(item.manualSteps_en) && item.manualSteps_en.length > 0
                 ? item.manualSteps_en
                 : (Array.isArray(item.steps) && item.steps.length > 0 ? item.steps : item.resolutionSteps));
+            const normCat = normalizeCollectedCategory(item.category, code, title);
+            const rawStepsEn = Array.isArray(item.manualSteps_en) && item.manualSteps_en.length > 0
+              ? item.manualSteps_en.map((s: any) => String(s)).filter(Boolean)
+              : [];
+            const rawKeywords = Array.isArray(item.searchKeywords) && item.searchKeywords.length > 0
+              ? item.searchKeywords.map((k: any) => String(k).trim()).filter(Boolean)
+              : [];
             return {
               ...item,
-              category: normalizeCollectedCategory(item.category),
+              category: normCat,
               code,
               title,
               title_en: String(item.title_en || title).trim(),
@@ -9775,6 +9878,12 @@ export default function App() {
               manualSteps: Array.isArray(rawSteps) && rawSteps.length > 0
                 ? rawSteps.map((s: any) => String(s))
                 : ['Windows 설정 > 문제 해결사 실행', '관리자 권한 PowerShell에서 sfc /scannow 실행'],
+              manualSteps_en: rawStepsEn.length > 0
+                ? rawStepsEn
+                : ['Run Windows Settings > System > Troubleshoot', 'Run sfc /scannow in Administrator PowerShell'],
+              searchKeywords: rawKeywords.length > 0
+                ? rawKeywords
+                : buildFallbackSearchKeywords(code, normCat, title),
               sourceUrls: Array.isArray(item.sourceUrls) ? item.sourceUrls.map((u: any) => String(u)).filter(Boolean) : [],
               windowsVersions: Array.isArray(item.windowsVersions) && item.windowsVersions.length > 0
                 ? item.windowsVersions.map((v: any) => String(v))
@@ -9785,6 +9894,7 @@ export default function App() {
           })
           .filter((item: any) => {
             if (!item.code || !item.title || !item.symptoms) return false;
+            if (hasDestructivePowerShellCommand(item.script)) return false;
             const tLow = item.title.toLowerCase();
             const cLow = item.code.toLowerCase();
             const sLow = item.symptoms.toLowerCase();
@@ -9857,7 +9967,7 @@ export default function App() {
             ? `Collected ${newIssues.length} issue(s) into local staging queue.`
             : `수집된 ${newIssues.length}건의 이슈를 로컬 스테이징 대기열에 추가했습니다.`);
         }
-        return { added: newIssues.length, updated: 0 };
+        return { added: newIssues.length, updated: 0, pickedCategory: randomCategory };
       }
 
       const localExistingMap: Record<string, KnownIssue> = {};
@@ -9874,7 +9984,7 @@ export default function App() {
         const syncResp = await fetch('/api/issues/sync', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...authHeaders },
-          body: JSON.stringify({ issues: issuesData, skipDuplicates: isAuto })
+          body: JSON.stringify({ issues: issuesData, skipDuplicates: isAuto, verifyLinks: true })
         });
         const syncData = await parseJsonResponse<any>(syncResp);
         if (!syncResp.ok || !syncData?.success) {
@@ -9935,7 +10045,7 @@ export default function App() {
       } catch (_) {}
       trackUsage(0, 1);
 
-      return { added: addedCount, updated: updatedCount };
+      return { added: addedCount, updated: updatedCount, pickedCategory: randomCategory };
 
     } catch (err: any) {
       const errMessageStr = String(err?.message || err || '');
@@ -10008,8 +10118,10 @@ export default function App() {
   const executeGitHubDatabaseCommit = async (
     issuesForCommit: KnownIssue[],
     deployPages: boolean,
-    commitMessage: string
+    commitMessage: string,
+    options?: { overwriteRemote?: boolean }
   ): Promise<{ committed: boolean; commitSha?: string; commitUrl?: string; error?: string }> => {
+    const overwriteRemote = Boolean(options?.overwriteRemote);
     const targetRepo = githubRepo.trim() || 'AhBiYout-all/windows-fix-wizard';
     const targetBranch = githubBranch.trim() || 'main';
     const sanitizePat = (val: string) => {
@@ -10033,13 +10145,14 @@ export default function App() {
         const resp = await fetch('/api/github/push-to-repo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...authHeaders },
-          signal: AbortSignal.timeout(20000),
+          signal: AbortSignal.timeout(overwriteRemote ? 45000 : 20000),
           body: JSON.stringify({
             repo: targetRepo,
             branch: targetBranch,
             token: storedToken || undefined,
             commitMessage,
             deployPages,
+            overwriteRemote,
           }),
         });
         const data = await parseJsonResponse(resp);
@@ -10160,7 +10273,8 @@ export default function App() {
       return fullIssuesPoolRef.current.length > 0 ? fullIssuesPoolRef.current : dbIssuesRef.current;
     }
 
-    let basePool: KnownIssue[] = mergeIssuesDeduplicated(fullIssuesPool, KNOWN_ISSUES).merged;
+    const seedIssues = await loadKnownIssuesSeed();
+    let basePool: KnownIssue[] = mergeIssuesDeduplicated(fullIssuesPool, seedIssues).merged;
 
     try {
       const idbMerged = await idbGet<KnownIssue[]>('winfix_merged_issues');
@@ -10604,8 +10718,31 @@ export default function App() {
   ]);
 
   const [isCleaningDuplicates, setIsCleaningDuplicates] = useState(false);
+  const [isScanningDuplicates, setIsScanningDuplicates] = useState(false);
   const [showCleanupConfirm, setShowCleanupConfirm] = useState(false);
   const [cleanupResult, setCleanupResult] = useState<string | null>(null);
+  const [duplicatePreviewItems, setDuplicatePreviewItems] = useState<Array<{
+    key: string;
+    reason: 'ID' | 'CODE' | 'TITLE';
+    diffType: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF';
+    recommendedAction: 'DELETE' | 'MERGE_SOLUTION' | 'KEEP';
+    causeSimilarity: number;
+    solutionSimilarity: number;
+    matchedCommandsKept: string[];
+    matchedCommandsDup: string[];
+    matchedValue: string;
+    kept: KnownIssue;
+    duplicate: KnownIssue;
+    duplicateOriginalIndex: number;
+  }>>([]);
+  const [duplicatePreviewTotalScanned, setDuplicatePreviewTotalScanned] = useState(0);
+  const [duplicateActions, setDuplicateActions] = useState<Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'>>({});
+  const [expandedDuplicateKeys, setExpandedDuplicateKeys] = useState<Set<string>>(new Set());
+  const [duplicatePreviewFilter, setDuplicatePreviewFilter] = useState<'ALL' | 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF' | 'DIFF_CAT'>('ALL');
+  const [duplicatePreviewSearch, setDuplicatePreviewSearch] = useState('');
+  const [duplicatePreviewLimit, setDuplicatePreviewLimit] = useState(40);
+  const [showDuplicatePreviewModal, setShowDuplicatePreviewModal] = useState(false);
+  const [autoSyncGithubAfterCleanup, setAutoSyncGithubAfterCleanup] = useState(true);
 
   const [isExporting, setIsExporting] = useState(false);
   const [isSystemBackingUp, setIsSystemBackingUp] = useState(false);
@@ -10756,7 +10893,7 @@ export default function App() {
   }, []);
 
   const handleSaveBrowserSnapshot = async (customLabel?: string) => {
-    const activeIssues = dbIssues && dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
+    const activeIssues = dbIssues && dbIssues.length > 0 ? dbIssues : await loadKnownIssuesSeed();
     const label = customLabel?.trim() || newBrowserSnapshotLabel.trim() || `스냅샷 #${browserSnapshotsList.length + 1}`;
     const newSnapshot = {
       id: `snap_${Date.now()}`,
@@ -11050,12 +11187,10 @@ export default function App() {
 
   const handleCleanupDuplicates = async () => {
     if (!isAdmin) return;
-    
-    setIsCleaningDuplicates(true);
+    setIsScanningDuplicates(true);
     setCleanupResult(null);
     try {
-      // 1. Fetch current pool of issues (server API or in-memory dbIssues)
-      let currentIssues: KnownIssue[] = dbIssues && dbIssues.length > 0 ? [...dbIssues] : [...KNOWN_ISSUES];
+      let currentIssues: KnownIssue[] = dbIssues && dbIssues.length > 0 ? [...dbIssues] : [...(await loadKnownIssuesSeed())];
       if (!IS_GITHUB_PAGES) {
         try {
           const resp = await fetch('/api/issues');
@@ -11066,62 +11201,263 @@ export default function App() {
         } catch (_) {}
       }
 
-      // Sort newest first
-      currentIssues.sort((a, b) => {
+      const sorted = [...currentIssues].sort((a, b) => {
         const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
         const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
         return tB - tA;
       });
 
-      const normalize = (str: string) => {
-        if (!str) return "";
-        return str.trim().toLowerCase().replace(/[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g, "").replace(/\s+/g, " ");
-      };
+      const normalize = normalizeComparisonText;
+      const extractCommands = extractSolutionCommands;
 
-      const seenCodes = new Set<string>();
-      const seenTitles = new Set<string>();
-      const seenDataIds = new Set<string>();
-      const uniqueList: KnownIssue[] = [];
-      let duplicateCount = 0;
+      const seenCodes = new Map<string, KnownIssue>();
+      const seenTitles = new Map<string, KnownIssue>();
+      const seenDataIds = new Map<string, KnownIssue>();
+      const foundDuplicates: Array<{
+        key: string;
+        reason: 'ID' | 'CODE' | 'TITLE';
+        diffType: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF';
+        recommendedAction: 'DELETE' | 'MERGE_SOLUTION' | 'KEEP';
+        causeSimilarity: number;
+        solutionSimilarity: number;
+        matchedCommandsKept: string[];
+        matchedCommandsDup: string[];
+        matchedValue: string;
+        kept: KnownIssue;
+        duplicate: KnownIssue;
+        duplicateOriginalIndex: number;
+      }> = [];
+      const initialActions: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
 
-      for (const item of currentIssues) {
+      sorted.forEach((item, idx) => {
         const code = item.code?.trim().toLowerCase();
+        const isValidCode = Boolean(code && code !== 'n/a' && code !== '알 수 없음' && code !== 'unknown');
         const title = normalize(item.title);
         const dataId = item.id?.trim();
 
-        let isDuplicate = false;
+        let reason: 'ID' | 'CODE' | 'TITLE' | null = null;
+        let matchedValue = '';
+        let kept: KnownIssue | undefined;
 
         if (dataId && seenDataIds.has(dataId)) {
-          isDuplicate = true;
-        } else if (code && code !== 'n/a' && code !== '알 수 없음' && code !== 'unknown' && seenCodes.has(code)) {
-          isDuplicate = true;
+          reason = 'ID';
+          matchedValue = dataId;
+          kept = seenDataIds.get(dataId);
+        } else if (isValidCode && code && seenCodes.has(code)) {
+          reason = 'CODE';
+          matchedValue = item.code?.trim() || code;
+          kept = seenCodes.get(code);
         } else if (title && seenTitles.has(title)) {
-          isDuplicate = true;
+          reason = 'TITLE';
+          matchedValue = item.title?.trim() || title;
+          kept = seenTitles.get(title);
         }
 
-        if (isDuplicate) {
-          duplicateCount++;
+        if (reason && kept) {
+          const causeSimRaw = computeCauseSimilarity(kept, item);
+          const keptCmds = extractCommands(kept);
+          const dupCmds = extractCommands(item);
+          const solSimRaw = computeSolutionSimilarity(kept, item);
+
+          const isDiffCategory = kept.category !== item.category;
+          const isDiffCause = reason === 'CODE' && (isDiffCategory || causeSimRaw < CAUSE_SIMILARITY_DUP_THRESHOLD);
+          const isDiffSolution = reason === 'CODE' && solSimRaw < SOLUTION_SIMILARITY_DUP_THRESHOLD;
+
+          let diffType: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF' = 'EXACT_OR_SIMILAR';
+          let recommendedAction: 'DELETE' | 'MERGE_SOLUTION' | 'KEEP' = 'DELETE';
+          if (reason === 'ID' || reason === 'TITLE') {
+            diffType = 'EXACT_OR_SIMILAR';
+            recommendedAction = 'DELETE';
+          } else if (isDiffCause && isDiffSolution) {
+            diffType = 'BOTH_DIFF';
+            recommendedAction = 'KEEP';
+          } else if (isDiffCause) {
+            diffType = 'DIFF_CAUSE';
+            recommendedAction = 'KEEP';
+          } else if (isDiffSolution) {
+            diffType = 'DIFF_SOLUTION';
+            recommendedAction = 'MERGE_SOLUTION';
+          } else {
+            diffType = 'EXACT_OR_SIMILAR';
+            recommendedAction = 'DELETE';
+          }
+
+          const key = `${reason}:${item.id || 'noid'}:${idx}`;
+          foundDuplicates.push({
+            key,
+            reason,
+            diffType,
+            recommendedAction,
+            causeSimilarity: Math.round(causeSimRaw * 100),
+            solutionSimilarity: Math.round(solSimRaw * 100),
+            matchedCommandsKept: keptCmds,
+            matchedCommandsDup: dupCmds,
+            matchedValue,
+            kept,
+            duplicate: item,
+            duplicateOriginalIndex: idx
+          });
+          initialActions[key] = recommendedAction;
         } else {
-          if (dataId) seenDataIds.add(dataId);
-          if (code && code !== 'n/a' && code !== '알 수 없음' && code !== 'unknown') seenCodes.add(code);
-          if (title) seenTitles.add(title);
-          uniqueList.push(item);
+          if (dataId && !seenDataIds.has(dataId)) seenDataIds.set(dataId, item);
+          if (isValidCode && code && !seenCodes.has(code)) seenCodes.set(code, item);
+          if (title && !seenTitles.has(title)) seenTitles.set(title, item);
+        }
+      });
+
+      setDuplicatePreviewTotalScanned(sorted.length);
+      if (foundDuplicates.length === 0) {
+        setCleanupResult(language === 'en' ? "No duplicate data found." : "중복된 데이터가 없습니다.");
+        setShowCleanupConfirm(false);
+        setTimeout(() => setCleanupResult(null), 5000);
+        return;
+      }
+
+      setDuplicatePreviewItems(foundDuplicates);
+      setDuplicateActions(initialActions);
+      setExpandedDuplicateKeys(new Set());
+      setDuplicatePreviewFilter('ALL');
+      setDuplicatePreviewSearch('');
+      setDuplicatePreviewLimit(40);
+      setShowDuplicatePreviewModal(true);
+      setShowCleanupConfirm(false);
+    } catch (error: any) {
+      console.error("Duplicate scan error:", error);
+      setCleanupResult(language === 'en' ? "An error occurred while scanning duplicates." : "중복 항목을 조회하는 중 오류가 발생했습니다.");
+      setTimeout(() => setCleanupResult(null), 5000);
+    } finally {
+      setIsScanningDuplicates(false);
+    }
+  };
+
+  const handleConfirmDeleteSelectedDuplicates = async () => {
+    if (!isAdmin) return;
+    const deleteTargets = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'DELETE');
+    const mergeTargets = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'MERGE_SOLUTION');
+    if (deleteTargets.length === 0 && mergeTargets.length === 0) {
+      customAlert(language === 'en'
+        ? 'No items are marked for Delete or Merge.'
+        : '삭제 또는 해결방법 병합으로 지정된 항목이 없습니다.');
+      return;
+    }
+
+    setIsCleaningDuplicates(true);
+    setCleanupResult(null);
+    try {
+      let latestIssues: KnownIssue[] = dbIssues && dbIssues.length > 0 ? [...dbIssues] : [...(await loadKnownIssuesSeed())];
+      if (!IS_GITHUB_PAGES) {
+        try {
+          const resp = await fetch('/api/issues');
+          const d = await parseJsonResponse(resp);
+          if (d && Array.isArray(d.issues) && d.issues.length > 0) {
+            latestIssues = d.issues;
+          }
+        } catch (_) {}
+      }
+
+      // 1. Apply solution merges onto kept entries first (accumulate when multiple duplicates merge into the same kept entry)
+      const mergedById = new Map<string, KnownIssue>();
+      const findLatestById = (id: string) => mergedById.get(id) || latestIssues.find((it) => it.id?.trim() === id);
+      const normLine = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+      let actuallyMerged = 0;
+
+      for (const m of mergeTargets) {
+        const keptId = m.kept.id?.trim();
+        if (!keptId) continue;
+        const baseKept = findLatestById(keptId);
+        if (!baseKept) continue;
+        const dup = m.duplicate;
+
+        const baseSteps = Array.isArray(baseKept.manualSteps) ? [...baseKept.manualSteps] : (baseKept.manualSteps ? [String(baseKept.manualSteps)] : []);
+        const dupSteps = Array.isArray(dup.manualSteps) ? dup.manualSteps : (dup.manualSteps ? [String(dup.manualSteps)] : []);
+        const seenSteps = new Set(baseSteps.map((s) => normLine(String(s))));
+        const newStepsToAdd = dupSteps
+          .map((s) => String(s || '').trim())
+          .filter((s) => s && !seenSteps.has(normLine(s)));
+        const mergedSteps = newStepsToAdd.length > 0
+          ? [...baseSteps, `[대안 해결책 · ${dup.title.slice(0, 48)}]`, ...newStepsToAdd]
+          : baseSteps;
+
+        const baseScript = String(baseKept.script || '').trim();
+        const dupScript = String(dup.script || '').trim();
+        let mergedScript = baseScript;
+        if (dupScript && !baseScript.includes(dupScript.slice(0, Math.min(80, dupScript.length)))) {
+          mergedScript = baseScript
+            ? `${baseScript}\n\n# --- [대안 해결 스크립트: ${dup.title.slice(0, 50)}] ---\n${dupScript}`
+            : dupScript;
+        }
+
+        const baseUrls = Array.isArray(baseKept.sourceUrls) ? baseKept.sourceUrls : [];
+        const dupUrls = Array.isArray(dup.sourceUrls) ? dup.sourceUrls : [];
+        const mergedUrls = Array.from(new Set([...baseUrls, ...dupUrls].filter(Boolean)));
+
+        const baseVersions = Array.isArray(baseKept.windowsVersions) ? baseKept.windowsVersions : [];
+        const dupVersions = Array.isArray(dup.windowsVersions) ? dup.windowsVersions : [];
+        const mergedVersions = Array.from(new Set([...baseVersions, ...dupVersions].filter(Boolean)));
+
+        const baseSymptoms = String(baseKept.symptoms || '').trim();
+        const dupSymptoms = String(dup.symptoms || '').trim();
+        const mergedSymptoms =
+          m.diffType === 'BOTH_DIFF' || m.diffType === 'DIFF_CAUSE'
+            ? (dupSymptoms && !baseSymptoms.includes(dupSymptoms.slice(0, 50))
+                ? `${baseSymptoms}\n\n[추가 원인/증상 · ${dup.category || '-'}] ${dupSymptoms}`
+                : baseSymptoms)
+            : baseSymptoms;
+
+        mergedById.set(keptId, {
+          ...baseKept,
+          symptoms: mergedSymptoms,
+          manualSteps: mergedSteps,
+          script: mergedScript,
+          sourceUrls: mergedUrls,
+          windowsVersions: mergedVersions.length > 0 ? mergedVersions : baseKept.windowsVersions,
+          updatedAt: getKSTISOString()
+        });
+        actuallyMerged++;
+      }
+
+      const updatedLatest = latestIssues.map((it) => {
+        const id = it.id?.trim();
+        return id && mergedById.has(id) ? mergedById.get(id)! : it;
+      });
+
+      // 2. Remove all DELETE and MERGE_SOLUTION older duplicate rows safely
+      const allRemovalTargets = [...deleteTargets, ...mergeTargets];
+      const removeIdCounts = new Map<string, number>();
+      const removedWithoutId = new Set<string>();
+      for (const t of allRemovalTargets) {
+        const id = t.duplicate.id?.trim();
+        if (id) {
+          removeIdCounts.set(id, (removeIdCounts.get(id) || 0) + 1);
+        } else {
+          removedWithoutId.add(`${t.duplicate.code}|${t.duplicate.title}|${t.duplicate.createdAt || ''}`);
         }
       }
 
-      console.log(`Identified ${duplicateCount} duplicates via O(1) hash engine.`);
+      const remainingReversed: KnownIssue[] = [];
+      let actuallyRemoved = 0;
+      const oldestFirst = [...updatedLatest].reverse();
+      for (const item of oldestFirst) {
+        const id = item.id?.trim();
+        if (id && (removeIdCounts.get(id) || 0) > 0) {
+          removeIdCounts.set(id, (removeIdCounts.get(id) || 0) - 1);
+          actuallyRemoved++;
+          continue;
+        }
+        if (!id) {
+          const sig = `${item.code}|${item.title}|${item.createdAt || ''}`;
+          if (removedWithoutId.has(sig)) {
+            removedWithoutId.delete(sig);
+            actuallyRemoved++;
+            continue;
+          }
+        }
+        remainingReversed.push(item);
+      }
+      const uniqueList = remainingReversed.reverse();
+      const pureDeletedCount = Math.max(0, actuallyRemoved - actuallyMerged);
 
-      if (duplicateCount > 0) {
-        // Update local memory and cache
-        setDbIssues(uniqueList);
-        setFullIssuesPool(uniqueList);
-        setHasLiveFullPool(true);
-        localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(uniqueList.slice(0, 100)));
-        try {
-          await idbSet('winfix_merged_issues', uniqueList);
-        } catch (_) {}
-
-        // Persist to server local JSON database if not on static host
+      if (actuallyRemoved > 0 || actuallyMerged > 0) {
         if (!IS_GITHUB_PAGES) {
           const authHeaders = await getAuthHeaders();
           const resp = await fetch('/api/admin/restore', {
@@ -11134,19 +11470,69 @@ export default function App() {
           }
         }
 
-        await logAdminAction('delete', 'batch_cleanup', `O(1) 중복 데이터 정리 완료: ${duplicateCount}개 항목 삭제됨 (남은 레코드: ${uniqueList.length}개)`, 'info', 'DATABASE');
-        setCleanupResult(language === 'en' ? `Cleaned up ${duplicateCount} duplicate entries. (${uniqueList.length} unique records remain)` : `${duplicateCount}개의 중복 항목을 정리했습니다. (총 ${uniqueList.length}개 유지)`);
+        setDbIssues(uniqueList);
+        setFullIssuesPool(uniqueList);
+        setHasLiveFullPool(true);
+        localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(uniqueList.slice(0, 100)));
+        try {
+          await idbSet('winfix_merged_issues', uniqueList);
+        } catch (_) {}
+
+        let githubSyncNoteKo = '';
+        let githubSyncNoteEn = '';
+        if (autoSyncGithubAfterCleanup && uniqueList.length > 0) {
+          setCleanupResult(
+            language === 'en'
+              ? `Local cleanup done (${pureDeletedCount} deleted, ${actuallyMerged} merged). Syncing with GitHub...`
+              : `로컬 중복 정리 완료 (삭제 ${pureDeletedCount}건 · 병합 ${actuallyMerged}건). GitHub 동기화 중...`
+          );
+          const commitMsg = `🧹 [Dedup Cleanup] ${pureDeletedCount} deleted, ${actuallyMerged} merged (${uniqueList.length} issues)`;
+          const ghRes = await executeGitHubDatabaseCommit(
+            uniqueList,
+            Boolean(stagingAutomation.triggerPagesDeploy),
+            commitMsg,
+            { overwriteRemote: true }
+          );
+          if (ghRes.committed) {
+            const shortSha = ghRes.commitSha ? String(ghRes.commitSha).slice(0, 7) : '';
+            githubSyncNoteKo = shortSha ? ` · GitHub 동기화 완료 (${shortSha})` : ' · GitHub 동기화 완료';
+            githubSyncNoteEn = shortSha ? ` · GitHub synced (${shortSha})` : ' · GitHub synced';
+            setPendingGitOpsCommit(false);
+          } else {
+            const errTxt = ghRes.error || '원인 미상';
+            githubSyncNoteKo = ` · GitHub 동기화 보류 (${errTxt})`;
+            githubSyncNoteEn = ` · GitHub sync skipped (${errTxt})`;
+          }
+        }
+
+        await logAdminAction(
+          'delete',
+          'batch_cleanup',
+          `중복 데이터 처리 완료: 단순 삭제 ${pureDeletedCount}건 · 해결방법 병합 후 정리 ${actuallyMerged}건 (남은 레코드: ${uniqueList.length}건)${githubSyncNoteKo}`,
+          githubSyncNoteKo.includes('보류') ? 'warning' : 'info',
+          'DATABASE'
+        );
+        setCleanupResult(
+          language === 'en'
+            ? `Done: ${pureDeletedCount} deleted, ${actuallyMerged} merged into newer entries. (${uniqueList.length} records remain)${githubSyncNoteEn}`
+            : `중복 처리 완료: 단순 삭제 ${pureDeletedCount}건 · 해결방법 병합 ${actuallyMerged}건 (총 ${uniqueList.length}건 유지)${githubSyncNoteKo}`
+        );
         fetchCategoryCounts(true);
       } else {
-        setCleanupResult(language === 'en' ? "No duplicate data found." : "중복된 데이터가 없습니다.");
+        setCleanupResult(language === 'en' ? "No matching duplicate entries found." : "처리할 대상 중복 항목이 이미 정리되었습니다.");
       }
+
+      setShowDuplicatePreviewModal(false);
+      setDuplicatePreviewItems([]);
+      setDuplicateActions({});
+      setExpandedDuplicateKeys(new Set());
     } catch (error: any) {
       console.error("Cleanup error:", error);
       setCleanupResult(language === 'en' ? "An error occurred during cleanup." : "중복 정리 중 오류가 발생했습니다.");
     } finally {
       setIsCleaningDuplicates(false);
       setShowCleanupConfirm(false);
-      setTimeout(() => setCleanupResult(null), 5000);
+      setTimeout(() => setCleanupResult(null), 6000);
     }
   };
 
@@ -11173,10 +11559,10 @@ export default function App() {
               const d = await parseJsonResponse(resp);
               colItems = d.issues || [];
             } catch (_) {
-              colItems = dbIssues && dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
+              colItems = dbIssues && dbIssues.length > 0 ? dbIssues : await loadKnownIssuesSeed();
             }
           } else {
-            colItems = dbIssues && dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
+            colItems = dbIssues && dbIssues.length > 0 ? dbIssues : await loadKnownIssuesSeed();
           }
         } else if (col === 'bookmarks') {
           try {
@@ -11240,6 +11626,7 @@ export default function App() {
       };
 
       if (exportFormat === 'zip') {
+        const JSZip = await loadJSZip();
         const zip = new JSZip();
         const folder = zip.folder(`winfix_backup_${timestamp}`);
         if (!folder) throw new Error("ZIP folder creation failed");
@@ -11362,7 +11749,7 @@ export default function App() {
   const handleSyncJamstackDataset = async () => {
     setIsPullingFirestoreBundles(true);
     try {
-      const currentList: KnownIssue[] = [...KNOWN_ISSUES];
+      const currentList: KnownIssue[] = [...(await loadKnownIssuesSeed())];
       const existingCacheStr = localStorage.getItem('winfix_unpacked_bundles') || localStorage.getItem(ISSUES_CACHE_KEY);
       if (existingCacheStr) {
         try {
@@ -11481,6 +11868,7 @@ export default function App() {
     try {
       let backupData: any = {};
       if (file.name.endsWith('.zip')) {
+        const JSZip = await loadJSZip();
         const zip = new JSZip();
         const zipContent = await zip.loadAsync(file);
         for (const filename of Object.keys(zipContent.files)) {
@@ -11565,7 +11953,7 @@ export default function App() {
 
     // 5. Memory or fallback
     if (dbIssues && dbIssues.length > 0) return dbIssues;
-    return KNOWN_ISSUES;
+    return await loadKnownIssuesSeed();
   };
 
   const mergeIssuesDatasets = (existing: KnownIssue[], incoming: KnownIssue[]) => {
@@ -11667,7 +12055,7 @@ export default function App() {
     }
   };
 
-  const handleDownloadCurrentMergedIssuesJson = () => {
+  const handleDownloadCurrentMergedIssuesJson = async () => {
     try {
       const stored = localStorage.getItem('winfix_github_pages_merged_issues');
       let dataToDownload: KnownIssue[] = [];
@@ -11676,7 +12064,7 @@ export default function App() {
       } else if (dbIssues && dbIssues.length > 0) {
         dataToDownload = dbIssues;
       } else {
-        dataToDownload = KNOWN_ISSUES;
+        dataToDownload = await loadKnownIssuesSeed();
       }
       downloadMergedIssuesJsonFile(dataToDownload);
       customAlert(language === 'en'
@@ -11720,6 +12108,7 @@ export default function App() {
     try {
       let backupData: any = {};
       if (file.name.endsWith('.zip')) {
+        const JSZip = await loadJSZip();
         const zip = new JSZip();
         const zipContent = await zip.loadAsync(file);
         for (const filename of Object.keys(zipContent.files)) {
@@ -11897,6 +12286,7 @@ export default function App() {
       const computedChecksum = await computeSha256(arrayBuffer);
 
       if (file.name.endsWith('.zip')) {
+        const JSZip = await loadJSZip();
         const zip = new JSZip();
         const zipContent = await zip.loadAsync(arrayBuffer);
 
@@ -11951,7 +12341,7 @@ export default function App() {
       };
 
       let issuesValidation: ValidationResult | undefined = undefined;
-      const activeIssues = dbIssues && dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
+      const activeIssues = dbIssues && dbIssues.length > 0 ? dbIssues : await loadKnownIssuesSeed();
 
       // Existing maps for issues comparison
       const existingIds = new Set(activeIssues.map(i => i.id).filter(Boolean));
@@ -12055,7 +12445,7 @@ export default function App() {
       const shouldPushIssuesToGithub = hasSelectedIssues && dryRunPushToGithub;
       const shouldOverwriteRemoteGithub = shouldPushIssuesToGithub && dryRunStrategy === 'overwrite' && dryRunOverwriteRemoteGithub;
 
-      const activeIssues = dbIssues && dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
+      const activeIssues = dbIssues && dbIssues.length > 0 ? dbIssues : await loadKnownIssuesSeed();
 
       // 2. Client-side execution for GitHub Pages (with optional direct GitHub push)
       if (IS_GITHUB_PAGES) {
@@ -12665,7 +13055,12 @@ export default function App() {
   };
 
   const findLocalTroubleshootingGuide = (q: string, ver: string, fallbackReason?: string): TroubleshootingResult | null => {
-    const list = dbIssues.length > 0 ? dbIssues : KNOWN_ISSUES;
+    const list = dbIssues.length > 0
+      ? dbIssues
+      : (fullIssuesPool.length > 0 ? fullIssuesPool : knownIssuesSeedCache);
+    if (list.length === 0) {
+      void loadKnownIssuesSeed();
+    }
     const qLower = q.toLowerCase().trim();
     const tokens = qLower.split(/[\s,;:?!\n\r]+/).filter(t => t.length >= 2);
     const verFamily = /windows 10/i.test(ver) ? 'windows 10' : 'windows 11';
@@ -14505,13 +14900,15 @@ export default function App() {
 
                   {/* PowerShell Advanced Signature and Obfuscated Verification Analyzer */}
                   {result.script && result.isScriptApplicable && (
-                    <PowerShellVerifierPanel
-                      scriptText={wizardRollbackEnabled ? compileScriptWithRollback(stripRollbackPreamble(result.script), { issueCode: result.code || query || 'WinFix' }) : stripRollbackPreamble(result.script)}
-                      language={language}
-                      onScriptSigned={(newScript) => {
-                        setResult(prev => prev ? { ...prev, script: newScript } : null);
-                      }}
-                    />
+                    <Suspense fallback={<div className="p-4 text-xs text-slate-400">검증 모듈 로딩 중...</div>}>
+                      <PowerShellVerifierPanel
+                        scriptText={wizardRollbackEnabled ? compileScriptWithRollback(stripRollbackPreamble(result.script), { issueCode: result.code || query || 'WinFix' }) : stripRollbackPreamble(result.script)}
+                        language={language}
+                        onScriptSigned={(newScript) => {
+                          setResult(prev => prev ? { ...prev, script: newScript } : null);
+                        }}
+                      />
+                    </Suspense>
                   )}
 
                   {/* Manual Steps Card */}
@@ -15606,16 +16003,18 @@ export default function App() {
                                     </div>
                                   </div>
 
-                                  <PowerShellVerifierPanel
-                                    scriptText={scriptSignedOverrides[issue.id] || ((issue.script && typeof issue.script === 'string' && issue.script.trim().length >= 15) ? issue.script : generateDefaultPowerShellScript(issue.code, issue.category, getLocalizedText(issue, 'title')))}
-                                    language={language}
-                                    onScriptSigned={(newScript) => {
-                                      setScriptSignedOverrides(prev => ({
-                                        ...prev,
-                                        [issue.id]: newScript
-                                      }));
-                                    }}
-                                  />
+                                  <Suspense fallback={<div className="p-4 text-xs text-slate-400">검증 모듈 로딩 중...</div>}>
+                                    <PowerShellVerifierPanel
+                                      scriptText={scriptSignedOverrides[issue.id] || ((issue.script && typeof issue.script === 'string' && issue.script.trim().length >= 15) ? issue.script : generateDefaultPowerShellScript(issue.code, issue.category, getLocalizedText(issue, 'title')))}
+                                      language={language}
+                                      onScriptSigned={(newScript) => {
+                                        setScriptSignedOverrides(prev => ({
+                                          ...prev,
+                                          [issue.id]: newScript
+                                        }));
+                                      }}
+                                    />
+                                  </Suspense>
                                 </div>
                               )}
 
@@ -16341,22 +16740,24 @@ export default function App() {
             </div>
 
             {/* Windows Event Viewer System Log Panel & Live PC Spec Diagnostics */}
-            <SystemEventLogPanel 
-              language={language} 
-              limit={50} 
-              onNavigateToWizard={(queryStr) => {
-                setQuery(queryStr);
-                setActiveTab('wizard');
-              }}
-              onNavigateToGuidebook={(code) => {
-                setSelectedCategory('전체');
-                setSelectedVersionFilter('전체');
-                setSelectedHardwareFilter('all');
-                setGuidebookQuery(code);
-                setActiveTab('guidebook');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+            <Suspense fallback={<div className="p-6 text-center text-xs text-slate-400">이벤트 로그 모듈 로딩 중...</div>}>
+              <SystemEventLogPanel 
+                language={language} 
+                limit={50} 
+                onNavigateToWizard={(queryStr) => {
+                  setQuery(queryStr);
+                  setActiveTab('wizard');
+                }}
+                onNavigateToGuidebook={(code) => {
+                  setSelectedCategory('전체');
+                  setSelectedVersionFilter('전체');
+                  setSelectedHardwareFilter('all');
+                  setGuidebookQuery(code);
+                  setActiveTab('guidebook');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </Suspense>
           </motion.div>
         )}
 
@@ -16538,20 +16939,22 @@ export default function App() {
             </div>
 
             {adminConsoleView === 'pages-logs' && (
-              <PagesDeploymentLogMonitor
-                language={language}
-                repo={githubRepo || `${GITHUB_USERNAME}/${GITHUB_REPO_NAME}`}
-                branch={githubBranch || 'main'}
-                token={githubToken}
-                hasServerToken={hasServerGithubToken}
-                isServerMode={!IS_GITHUB_PAGES}
-                getAuthHeaders={getAuthHeaders}
-                onDeployTriggered={() => { void fetchGithubConfig(); }}
-              />
+              <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">Pages 로그 모듈 로딩 중...</div>}>
+                <PagesDeploymentLogMonitor
+                  language={language}
+                  repo={githubRepo || `${GITHUB_USERNAME}/${GITHUB_REPO_NAME}`}
+                  branch={githubBranch || 'main'}
+                  token={githubToken}
+                  hasServerToken={hasServerGithubToken}
+                  isServerMode={!IS_GITHUB_PAGES}
+                  getAuthHeaders={getAuthHeaders}
+                  onDeployTriggered={() => { void fetchGithubConfig(); }}
+                />
+              </Suspense>
             )}
 
             {adminConsoleView === 'monitoring' && (
-              <>
+              <Suspense fallback={<div className="p-8 text-center text-xs text-slate-400">모니터링 차트 로딩 중...</div>}>
                 <DailyQuotaUsageChart language={language} />
 
             <DashboardWidget
@@ -17351,11 +17754,13 @@ export default function App() {
               </div>
 
               {/* Broken Reference Link Detection & Official Microsoft URL Repair Workbench */}
-              <LinkRepairWorkbench
-                language={language}
-                getAuthHeaders={getAuthHeaders}
-                onLinksRepaired={() => { void fetchIssues(false, true); }}
-              />
+              <Suspense fallback={<div className="p-6 text-center text-xs text-slate-400">링크 복구 워크벤치 로딩 중...</div>}>
+                <LinkRepairWorkbench
+                  language={language}
+                  getAuthHeaders={getAuthHeaders}
+                  onLinksRepaired={() => { void fetchIssues(false, true); }}
+                />
+              </Suspense>
 
               {/* INTEGRATED SYSTEM LOG FILES AUDIT & MANAGEMENT CENTER */}
               <div id="log-files-management-center" className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 mb-8 space-y-6">
@@ -17622,7 +18027,7 @@ export default function App() {
                   })}
                 </div>
               </div>
-              </>
+              </Suspense>
             )}
 
               {adminConsoleView === 'gitops' && (
@@ -17686,45 +18091,49 @@ export default function App() {
                   const wfRepo = repoParts[1]?.trim() || GITHUB_REPO_NAME;
                   const wfBranch = githubBranch.trim() || 'main';
                   return (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <GitHubWorkflowStatus
-                        owner={wfOwner}
-                        repo={wfRepo}
-                        branch={wfBranch}
-                        workflowFile="deploy-pages.yml"
-                        language={language}
-                        token={githubToken}
-                        hasServerToken={hasServerGithubToken}
-                        isServerMode={!IS_GITHUB_PAGES}
-                        getAuthHeaders={getAuthHeaders}
-                        onTriggerSuccess={() => { void fetchGithubConfig(); }}
-                        onViewLogs={() => setAdminConsoleView('pages-logs')}
-                        title={language === 'en' ? 'GitHub Pages Deployment Pipeline' : 'GitHub Pages 웹 서비스 배포 파이프라인'}
-                      />
-                      <GitHubWorkflowStatus
-                        owner={wfOwner}
-                        repo={wfRepo}
-                        branch={wfBranch}
-                        workflowFile="windows-fix-collector.yml"
-                        language={language}
-                        token={githubToken}
-                        hasServerToken={hasServerGithubToken}
-                        isServerMode={!IS_GITHUB_PAGES}
-                        getAuthHeaders={getAuthHeaders}
-                        onTriggerSuccess={() => { void fetchGithubConfig(); }}
-                        title={language === 'en' ? 'Autonomous AI Collector Engine' : 'AI 자율 수집 및 GitOps 동기화 엔진'}
-                      />
-                    </div>
+                    <Suspense fallback={<div className="p-4 text-center text-xs text-slate-400">워크플로 상태 로딩 중...</div>}>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <GitHubWorkflowStatus
+                          owner={wfOwner}
+                          repo={wfRepo}
+                          branch={wfBranch}
+                          workflowFile="deploy-pages.yml"
+                          language={language}
+                          token={githubToken}
+                          hasServerToken={hasServerGithubToken}
+                          isServerMode={!IS_GITHUB_PAGES}
+                          getAuthHeaders={getAuthHeaders}
+                          onTriggerSuccess={() => { void fetchGithubConfig(); }}
+                          onViewLogs={() => setAdminConsoleView('pages-logs')}
+                          title={language === 'en' ? 'GitHub Pages Deployment Pipeline' : 'GitHub Pages 웹 서비스 배포 파이프라인'}
+                        />
+                        <GitHubWorkflowStatus
+                          owner={wfOwner}
+                          repo={wfRepo}
+                          branch={wfBranch}
+                          workflowFile="windows-fix-collector.yml"
+                          language={language}
+                          token={githubToken}
+                          hasServerToken={hasServerGithubToken}
+                          isServerMode={!IS_GITHUB_PAGES}
+                          getAuthHeaders={getAuthHeaders}
+                          onTriggerSuccess={() => { void fetchGithubConfig(); }}
+                          title={language === 'en' ? 'Autonomous AI Collector Engine' : 'AI 자율 수집 및 GitOps 동기화 엔진'}
+                        />
+                      </div>
+                    </Suspense>
                   );
                 })()}
 
                 {/* 3-Way Triangle Live Telemetry & HMAC Webhook Console */}
-                <TriangleSyncMonitor
-                  language={language}
-                  repo={githubRepo || `${GITHUB_USERNAME}/${GITHUB_REPO_NAME}`}
-                  branch={githubBranch || 'main'}
-                  getAuthHeaders={getAuthHeaders}
-                />
+                <Suspense fallback={<div className="p-6 text-center text-xs text-slate-400">동기화 모니터 로딩 중...</div>}>
+                  <TriangleSyncMonitor
+                    language={language}
+                    repo={githubRepo || `${GITHUB_USERNAME}/${GITHUB_REPO_NAME}`}
+                    branch={githubBranch || 'main'}
+                    getAuthHeaders={getAuthHeaders}
+                  />
+                </Suspense>
 
                 {/* Featured Hero Action: One-Click Instant Dataset Sync & Pages Deploy */}
                 <div className="p-5 bg-gradient-to-br from-indigo-900/90 via-slate-900 to-purple-950 text-white rounded-2xl shadow-lg border border-indigo-500/30 space-y-4">
@@ -17757,7 +18166,7 @@ export default function App() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-700/60 text-xs">
                     <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                       <div className="text-[10px] text-slate-400 uppercase font-semibold">이슈 수량</div>
-                      <div className="text-sm font-bold text-indigo-300 tabular-nums">{(fullIssuesPool.length > 0 ? fullIssuesPool.length : dbSourceBreakdown.total || dbIssues.length || KNOWN_ISSUES.length)}개</div>
+                      <div className="text-sm font-bold text-indigo-300 tabular-nums">{(fullIssuesPool.length > 0 ? fullIssuesPool.length : dbSourceBreakdown.total || dbIssues.length || knownIssuesSeed.length)}개</div>
                     </div>
                     <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/50">
                       <div className="text-[10px] text-slate-400 uppercase font-semibold">데이터 용량</div>
@@ -18715,11 +19124,13 @@ export default function App() {
                 </div>
 
                 {/* GitHub Actions Pages Deployment (deploy.yml) Snippet & Architecture Safeguards Component */}
-                <GitHubPagesDeployDoc
-                  repo={githubRepo || `${GITHUB_USERNAME}/${GITHUB_REPO_NAME}`}
-                  branch={githubBranch || 'main'}
-                  language={language}
-                />
+                <Suspense fallback={<div className="p-4 text-center text-xs text-slate-400">배포 가이드 로딩 중...</div>}>
+                  <GitHubPagesDeployDoc
+                    repo={githubRepo || `${GITHUB_USERNAME}/${GITHUB_REPO_NAME}`}
+                    branch={githubBranch || 'main'}
+                    language={language}
+                  />
+                </Suspense>
 
               </div>
               </>
@@ -19750,19 +20161,20 @@ export default function App() {
 
                 {/* TAB 3: Free AI Key Explorer, Guides & Live Korean JSON Probe */}
                 {aiHubTab === 'strategy' && (
-                  <FreeAiExplorerTab
-                    language={language}
-                    isStaticHost={IS_GITHUB_PAGES}
-                    strategyCatalog={resilienceStatus?.strategyCatalog || []}
-                    readiness={resilienceStatus?.readiness}
-                    providerModels={resilienceStatus?.registry?.providerModels}
-                    openrouterFreeModels={resilienceStatus?.registry?.openrouterFreeModels}
-                    pollinationsModels={resilienceStatus?.registry?.pollinationsModels}
-                    ovhModels={resilienceStatus?.registry?.ovhModels}
-                    duckaiModels={resilienceStatus?.registry?.duckaiModels}
-                    deepinfraModels={resilienceStatus?.registry?.deepinfraModels}
-                    opencodeModels={resilienceStatus?.registry?.opencodeModels}
-                    testingProviderKey={testingChainProvider}
+                  <Suspense fallback={<div className="p-6 text-center text-xs text-slate-400">AI 탐색기 로딩 중...</div>}>
+                    <FreeAiExplorerTab
+                      language={language}
+                      isStaticHost={IS_GITHUB_PAGES}
+                      strategyCatalog={resilienceStatus?.strategyCatalog || []}
+                      readiness={resilienceStatus?.readiness}
+                      providerModels={resilienceStatus?.registry?.providerModels}
+                      openrouterFreeModels={resilienceStatus?.registry?.openrouterFreeModels}
+                      pollinationsModels={resilienceStatus?.registry?.pollinationsModels}
+                      ovhModels={resilienceStatus?.registry?.ovhModels}
+                      duckaiModels={resilienceStatus?.registry?.duckaiModels}
+                      deepinfraModels={resilienceStatus?.registry?.deepinfraModels}
+                      opencodeModels={resilienceStatus?.registry?.opencodeModels}
+                      testingProviderKey={testingChainProvider}
                     probeResult={chainTestResult}
                     onProbeProvider={(pid, mode) => handleTestProviderChain(pid, mode)}
                     onJumpToKeyPanel={() => {
@@ -19770,6 +20182,7 @@ export default function App() {
                     }}
                     onClearProbeResult={() => setChainTestResult(null)}
                   />
+                  </Suspense>
                 )}
               </div>
 
@@ -19793,7 +20206,7 @@ export default function App() {
 
                   <button
                     type="button"
-                    onClick={fetchApiKeyStatus}
+                    onClick={() => fetchApiKeyStatus()}
                     disabled={isCheckingKeyStatus}
                     className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
                     title="API 키 상태 즉시 새로고침"
@@ -19807,7 +20220,7 @@ export default function App() {
                 <div className={`p-4 rounded-xl border mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   apiKeyStatus?.status === 'active'
                     ? 'bg-emerald-500/10 border-emerald-500/30'
-                    : apiKeyStatus?.status === 'throttled'
+                    : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded'
                       ? 'bg-amber-500/10 border-amber-500/30'
                       : 'bg-rose-500/10 border-rose-500/30'
                 }`}>
@@ -19815,14 +20228,14 @@ export default function App() {
                     <div className={`p-2 rounded-lg shrink-0 ${
                       apiKeyStatus?.status === 'active'
                         ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-                        : apiKeyStatus?.status === 'throttled'
+                        : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded'
                           ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400'
                           : 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
                     }`}>
                       {apiKeyStatus?.status === 'active' ? (
                         <CheckCircle2 className="w-5 h-5" />
-                      ) : apiKeyStatus?.status === 'throttled' ? (
-                        <AlertTriangle className="w-5 h-5 animate-pulse" />
+                      ) : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded' ? (
+                        <AlertTriangle className="w-5 h-5" />
                       ) : (
                         <AlertOctagon className="w-5 h-5" />
                       )}
@@ -19832,11 +20245,12 @@ export default function App() {
                         <span className={`text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                           apiKeyStatus?.status === 'active'
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'
-                            : apiKeyStatus?.status === 'throttled'
+                            : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded'
                               ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200'
                               : 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200'
                         }`}>
                           {apiKeyStatus?.status === 'active' ? (language === 'en' ? 'Active / Healthy' : '정상 활성 (Active)') : 
+                           apiKeyStatus?.status === 'degraded' ? (language === 'en' ? 'Fallback Active (Key Errors)' : '폴백 보완 운영 중 (Degraded)') :
                            apiKeyStatus?.status === 'throttled' ? (language === 'en' ? 'Throttled / Cooldown' : '할당량 초과 쿨다운 (Throttled)') : 
                            (language === 'en' ? 'Invalid / Key Required' : '키 오류 또는 미설정 (Invalid)')}
                         </span>
@@ -19855,7 +20269,7 @@ export default function App() {
                         {apiKeyStatus?.throttleRemainingSeconds ? (
                           <span className="text-amber-600 dark:text-amber-400 font-bold">쿨다운 잔여: {apiKeyStatus.throttleRemainingSeconds}초</span>
                         ) : null}
-                        <span className="text-emerald-600 dark:text-emerald-400">HA 로컬 지식베이스: 가동중 ({(dbSourceBreakdown.total || KNOWN_ISSUES.length).toLocaleString()}+ 이슈)</span>
+                        <span className="text-emerald-600 dark:text-emerald-400">HA 로컬 지식베이스: 가동중 ({(dbSourceBreakdown.total || knownIssuesSeed.length).toLocaleString()}+ 이슈)</span>
                       </div>
                     </div>
                   </div>
@@ -19932,7 +20346,7 @@ export default function App() {
                       type="password"
                       value={newKeyInput}
                       onChange={(e) => setNewKeyInput(e.target.value)}
-                      placeholder={language === 'en' ? 'Add new Gemini API Key (starts with AIza...)' : '추가할 Gemini API 키 입력 (AIza로 시작)...'}
+                      placeholder={language === 'en' ? 'Add new Gemini API Key (starts with AIza... or AQ....)' : '추가할 Gemini API 키 입력 (AIza 또는 AQ.로 시작)...'}
                       className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
                     />
                     <button
@@ -19954,12 +20368,12 @@ export default function App() {
                       {isValidApiKeyFormat(newKeyInput) ? (
                         <>
                           <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                          <span>{language === 'en' ? `Valid Gemini API key format (AIza... confirmed, ${newKeyInput.trim().length} chars)` : `✓ 올바른 Gemini API 키 형식입니다 (AIza 확인됨, ${newKeyInput.trim().length}자)`}</span>
+                          <span>{language === 'en' ? `Valid Gemini API key format (${newKeyInput.trim().startsWith('AQ.') ? 'AQ.' : 'AIza'}... confirmed, ${newKeyInput.trim().length} chars)` : `✓ 올바른 Gemini API 키 형식입니다 (${newKeyInput.trim().startsWith('AQ.') ? 'AQ.' : 'AIza'} 확인됨, ${newKeyInput.trim().length}자)`}</span>
                         </>
                       ) : (
                         <>
                           <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
-                          <span>{language === 'en' ? 'Invalid key format: Gemini API key must start with "AIza" and be at least 30 characters.' : '⚠️ 잘못된 키 형식: Gemini API 키는 "AIza"로 시작하며 30자 이상이어야 합니다.'}</span>
+                          <span>{language === 'en' ? 'Invalid key format: Gemini API key must start with "AIza" or "AQ." and be at least 30 characters.' : '⚠️ 잘못된 키 형식: Gemini API 키는 "AIza" 또는 "AQ."로 시작하며 30자 이상이어야 합니다.'}</span>
                         </>
                       )}
                     </div>
@@ -20077,16 +20491,18 @@ export default function App() {
               </div>
 
               {/* Secondary Free AI Providers Management & Live Probe (Server-Only Storage) */}
-              <SecondaryFreeAiKeysPanel
-                language={language}
-                isStaticHost={IS_GITHUB_PAGES}
-                readiness={resilienceStatus?.readiness}
-                serverKeyPresence={serverKeyPresence}
-                onSaveProviderKey={handleSaveSecondaryProviderKey}
-                onTestProvider={handleTestSecondaryKey}
-                testingKeyId={testingSecondaryProvider}
-                testResult={secondaryTestResult}
-              />
+              <Suspense fallback={<div className="p-6 text-center text-xs text-slate-400">AI 키 패널 로딩 중...</div>}>
+                <SecondaryFreeAiKeysPanel
+                  language={language}
+                  isStaticHost={IS_GITHUB_PAGES}
+                  readiness={resilienceStatus?.readiness}
+                  serverKeyPresence={serverKeyPresence}
+                  onSaveProviderKey={handleSaveSecondaryProviderKey}
+                  onTestProvider={handleTestSecondaryKey}
+                  testingKeyId={testingSecondaryProvider}
+                  testResult={secondaryTestResult}
+                />
+              </Suspense>
               </div>
 
               {/* AI ENGINE SENTINEL HEALTH & ALARM CONTROLLER */}
@@ -20224,6 +20640,29 @@ export default function App() {
                     </h3>
                   </div>
 
+                  {maintenanceSchedulerStatus?.readiness && (
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]">
+                      <div className={`px-2.5 py-1.5 rounded-lg border ${maintenanceSchedulerStatus.readiness.smtpConfigured ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300'}`}>
+                        SMTP 메일: {maintenanceSchedulerStatus.readiness.smtpConfigured ? '실발송 가능' : '미설정 (시뮬레이션)'}
+                      </div>
+                      <div className={`px-2.5 py-1.5 rounded-lg border ${maintenanceSchedulerStatus.readiness.webhookConfigured ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300'}`}>
+                        GitHub 웹훅: {maintenanceSchedulerStatus.readiness.webhookConfigured ? '연동됨' : '시크릿 미설정'}
+                      </div>
+                      <div className={`px-2.5 py-1.5 rounded-lg border ${maintenanceSchedulerStatus.readiness.githubTokenConfigured ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300'}`}>
+                        서버 GitHub 토큰: {maintenanceSchedulerStatus.readiness.githubTokenConfigured ? `설정됨 (${maintenanceSchedulerStatus.readiness.githubTokenSource})` : '미설정'}
+                      </div>
+                      <div className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                        로컬 수집 엔진: {maintenanceSchedulerStatus.readiness.engineEnabled ? '활성' : '비활성 (GitHub 전담)'}
+                      </div>
+                      <div className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 truncate" title={maintenanceSchedulerStatus.readiness.watchdogLastSkipReason || ''}>
+                        워치독 점검: {maintenanceSchedulerStatus.readiness.watchdogLastCheckedAt ? new Date(maintenanceSchedulerStatus.readiness.watchdogLastCheckedAt).toLocaleString('ko-KR') : '기록 없음'}
+                      </div>
+                      <div className={`px-2.5 py-1.5 rounded-lg border ${maintenanceSchedulerStatus.readiness.linkRepairBacklog > 0 ? 'border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300' : 'border-emerald-200 bg-emerald-50/70 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300'}`}>
+                        링크 교정 대기: {maintenanceSchedulerStatus.readiness.linkRepairBacklog}건 (배치 {maintenanceSchedulerStatus.readiness.linkRepairMaxPerRun}건)
+                      </div>
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-4">
                       <div>
@@ -20332,19 +20771,25 @@ export default function App() {
                       className={`p-3 rounded-lg border text-xs flex items-start gap-2 ${
                         testAlertResult.success
                           ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
-                          : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
+                          : testAlertResult.simulated
+                            ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200'
+                            : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
                       }`}
                     >
                       {testAlertResult.success ? (
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                      ) : testAlertResult.simulated ? (
+                        <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                       ) : (
                         <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                       )}
                       <div className="min-w-0 space-y-0.5">
                         <div className="font-bold">
                           {testAlertResult.success
-                            ? (language === 'en' ? 'Test Alert Dispatched' : '테스트 경고 메일 발송 완료')
-                            : (language === 'en' ? 'Test Alert Failed' : '테스트 경고 메일 발송 실패')}
+                            ? (language === 'en' ? 'Test Alert Dispatched' : '테스트 경고 메일 실제 발송 완료')
+                            : testAlertResult.simulated
+                              ? (language === 'en' ? 'Simulated Only (SMTP Not Configured)' : '시뮬레이션 기록 완료 · 실제 메일 미발송')
+                              : (language === 'en' ? 'Test Alert Failed' : '테스트 경고 메일 발송 실패')}
                           {testAlertResult.recipient ? ` (${testAlertResult.recipient})` : ''}
                         </div>
                         <p className="text-[11px] opacity-90 break-words">
@@ -20371,7 +20816,7 @@ export default function App() {
                       </h4>
                     </div>
                     <div>
-                      {maintenanceSettings.smtpHost && maintenanceSettings.smtpUser ? (
+                      {(maintenanceSchedulerStatus?.readiness?.smtpConfigured || (maintenanceSettings.smtpHost && maintenanceSettings.smtpUser && (maintenanceSettings.smtpPass || (maintenanceSettings as any).hasSmtpPass))) ? (
                         <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                           {language === 'en' ? 'Real SMTP Active' : '실제 SMTP 전송 활성화'}
@@ -20379,7 +20824,7 @@ export default function App() {
                       ) : (
                         <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-300 dark:border-amber-800 flex items-center gap-1">
                           <Info className="w-3 h-3 text-amber-600" />
-                          {language === 'en' ? 'Sandbox Mode (No SMTP Host)' : '가상 샌드박스 중계 모드'}
+                          {language === 'en' ? 'Sandbox Mode (No SMTP Host)' : '가상 샌드박스 중계 모드 (실발송 불가)'}
                         </span>
                       )}
                     </div>
@@ -20643,38 +21088,24 @@ export default function App() {
                           {filteredAdminIssues.length} / {sourceIssues.length}{language === 'en' ? '' : '건'}
                         </div>
 
-                        {!showCleanupConfirm ? (
-                          <button
-                            type="button"
-                            onClick={() => setShowCleanupConfirm(true)}
-                            disabled={isCleaningDuplicates}
-                            className="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
-                            title={language === 'en' ? 'O(1) Hash Duplicate Cleanup' : '동일 제목/코드 O(1) 해시 중복 데이터 정리'}
-                          >
+                        <button
+                          type="button"
+                          onClick={handleCleanupDuplicates}
+                          disabled={isCleaningDuplicates || isScanningDuplicates}
+                          className="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                          title={language === 'en' ? 'Scan and preview duplicate entries before deleting' : '삭제 전 동일 ID/코드/제목 중복 내역을 미리 비교·선택합니다'}
+                        >
+                          {isScanningDuplicates ? (
+                            <RefreshCw className="w-3.5 h-3.5 animate-spin text-blue-500" />
+                          ) : (
                             <Trash2 className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                            <span>{language === 'en' ? 'Deduplicate' : '중복 정리 (O(1))'}</span>
-                          </button>
-                        ) : (
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={handleCleanupDuplicates}
-                              disabled={isCleaningDuplicates}
-                              className="px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer"
-                            >
-                              {isCleaningDuplicates ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
-                              <span>{language === 'en' ? 'Confirm' : '중복 삭제 확인'}</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setShowCleanupConfirm(false)}
-                              disabled={isCleaningDuplicates}
-                              className="px-2.5 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors cursor-pointer"
-                            >
-                              {language === 'en' ? 'Cancel' : '취소'}
-                            </button>
-                          </div>
-                        )}
+                          )}
+                          <span>
+                            {isScanningDuplicates
+                              ? (language === 'en' ? 'Scanning...' : '중복 검사 중...')
+                              : (language === 'en' ? 'Review Duplicates' : '중복 정리 · 미리보기')}
+                          </span>
+                        </button>
                       </div>
                     </div>
 
@@ -20683,6 +21114,519 @@ export default function App() {
                         {cleanupResult}
                       </div>
                     )}
+
+                    {showDuplicatePreviewModal && (() => {
+                      const similarCount = duplicatePreviewItems.filter((d) => d.diffType === 'EXACT_OR_SIMILAR').length;
+                      const diffCauseCount = duplicatePreviewItems.filter((d) => d.diffType === 'DIFF_CAUSE').length;
+                      const diffSolCount = duplicatePreviewItems.filter((d) => d.diffType === 'DIFF_SOLUTION').length;
+                      const bothDiffCount = duplicatePreviewItems.filter((d) => d.diffType === 'BOTH_DIFF').length;
+                      const diffCatCount = duplicatePreviewItems.filter((d) => d.kept.category !== d.duplicate.category).length;
+
+                      const deleteCount = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'DELETE').length;
+                      const mergeCount = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'MERGE_SOLUTION').length;
+                      const keepCount = duplicatePreviewItems.filter((d) => duplicateActions[d.key] === 'KEEP').length;
+
+                      const q = duplicatePreviewSearch.trim().toLowerCase();
+                      const filteredDups = duplicatePreviewItems.filter((d) => {
+                        if (duplicatePreviewFilter === 'DIFF_CAT') {
+                          if (d.kept.category === d.duplicate.category) return false;
+                        } else if (duplicatePreviewFilter !== 'ALL' && d.diffType !== duplicatePreviewFilter) {
+                          return false;
+                        }
+                        if (!q) return true;
+                        return (
+                          d.matchedValue.toLowerCase().includes(q) ||
+                          (d.kept.title || '').toLowerCase().includes(q) ||
+                          (d.duplicate.title || '').toLowerCase().includes(q) ||
+                          (d.kept.symptoms || '').toLowerCase().includes(q) ||
+                          (d.duplicate.symptoms || '').toLowerCase().includes(q) ||
+                          (d.kept.category || '').toLowerCase().includes(q) ||
+                          (d.duplicate.category || '').toLowerCase().includes(q) ||
+                          (d.duplicate.id || '').toLowerCase().includes(q)
+                        );
+                      });
+                      const visibleDups = filteredDups.slice(0, duplicatePreviewLimit);
+                      const formatShortDate = (val: any) => {
+                        if (!val) return '-';
+                        const dt = new Date(val);
+                        return Number.isNaN(dt.getTime()) ? String(val).slice(0, 10) : dt.toLocaleDateString('ko-KR');
+                      };
+                      const diffBadge = (t: 'EXACT_OR_SIMILAR' | 'DIFF_CAUSE' | 'DIFF_SOLUTION' | 'BOTH_DIFF') => {
+                        if (t === 'DIFF_CAUSE') {
+                          return {
+                            cls: 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800',
+                            text: language === 'en' ? 'Diff Cause (Keep)' : '원인 다름 · 유지 권장'
+                          };
+                        }
+                        if (t === 'DIFF_SOLUTION') {
+                          return {
+                            cls: 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800',
+                            text: language === 'en' ? 'Diff Solution (Merge)' : '해결법 다름 · 병합 권장'
+                          };
+                        }
+                        if (t === 'BOTH_DIFF') {
+                          return {
+                            cls: 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800',
+                            text: language === 'en' ? 'Diff Cause & Solution (Keep)' : '원인·해결법 모두 다름 · 유지 권장'
+                          };
+                        }
+                        return {
+                          cls: 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800',
+                          text: language === 'en' ? 'Similar Dup (Delete)' : '유사 중복 · 삭제 권장'
+                        };
+                      };
+                      const applyPreset = (preset: 'RECOMMENDED' | 'SIMILAR_DELETE_ONLY' | 'MERGE_DIFF_SOL' | 'KEEP_ALL' | 'DELETE_FILTERED') => {
+                        if (preset === 'RECOMMENDED') {
+                          const next: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
+                          for (const d of duplicatePreviewItems) next[d.key] = d.recommendedAction;
+                          setDuplicateActions(next);
+                        } else if (preset === 'SIMILAR_DELETE_ONLY') {
+                          const next: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
+                          for (const d of duplicatePreviewItems) next[d.key] = d.diffType === 'EXACT_OR_SIMILAR' ? 'DELETE' : 'KEEP';
+                          setDuplicateActions(next);
+                        } else if (preset === 'MERGE_DIFF_SOL') {
+                          setDuplicateActions((prev) => {
+                            const next = { ...prev };
+                            for (const d of duplicatePreviewItems) {
+                              if (d.diffType === 'DIFF_SOLUTION') next[d.key] = 'MERGE_SOLUTION';
+                            }
+                            return next;
+                          });
+                        } else if (preset === 'KEEP_ALL') {
+                          const next: Record<string, 'DELETE' | 'MERGE_SOLUTION' | 'KEEP'> = {};
+                          for (const d of duplicatePreviewItems) next[d.key] = 'KEEP';
+                          setDuplicateActions(next);
+                        } else if (preset === 'DELETE_FILTERED') {
+                          setDuplicateActions((prev) => {
+                            const next = { ...prev };
+                            for (const d of filteredDups) next[d.key] = 'DELETE';
+                            return next;
+                          });
+                        }
+                      };
+                      return (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-xs">
+                          <div className="w-full max-w-6xl max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+                            {/* Header */}
+                            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+                              <div>
+                                <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                                  <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+                                  <span>{language === 'en' ? 'Confirm Duplicate Resolution' : '중복 데이터 삭제 · 원인/해결법 대응 확인'}</span>
+                                </h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono tabular-nums">
+                                  {language === 'en'
+                                    ? `Scanned ${duplicatePreviewTotalScanned} · ${duplicatePreviewItems.length} pairs (Similar ${similarCount} · Diff Cause ${diffCauseCount} · Diff Solution ${diffSolCount} · Both Diff ${bothDiffCount})`
+                                    : `전체 ${duplicatePreviewTotalScanned}건 검사 · 중복 ${duplicatePreviewItems.length}쌍 (유사 ${similarCount} · 원인 다름 ${diffCauseCount} · 해결법 다름 ${diffSolCount} · 모두 다름 ${bothDiffCount})`}
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => setShowDuplicatePreviewModal(false)}
+                                disabled={isCleaningDuplicates}
+                                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                aria-label={language === 'en' ? 'Close' : '닫기'}
+                              >
+                                <X className="w-5 h-5" />
+                              </button>
+                            </div>
+
+                            {/* Guidance Bar */}
+                            <div className="px-5 py-2.5 bg-blue-50/60 dark:bg-blue-950/25 border-b border-blue-100 dark:border-blue-900/40 text-[11px] text-blue-900 dark:text-blue-200 flex flex-wrap items-center gap-x-4 gap-y-1">
+                              <span>
+                                <strong>{language === 'en' ? 'Diff Cause:' : '원인 다름:'}</strong>{' '}
+                                {language === 'en' ? 'Defaulted to Keep so distinct cases remain searchable.' : '동일 코드라도 발생 원인이 다르면 별도 문서로 유지(기본값)됩니다.'}
+                              </span>
+                              <span>
+                                <strong>{language === 'en' ? 'Diff Solution:' : '해결법 다름:'}</strong>{' '}
+                                {language === 'en' ? 'Defaulted to Merge so extra steps/scripts/links are appended to the newest entry.' : '원인은 비슷하나 명령·절차가 다르면 최신 항목에 대안 해결법으로 병합(기본값)합니다.'}
+                              </span>
+                            </div>
+
+                            {/* Filter & Bulk Preset Toolbar */}
+                            <div className="px-5 py-3 bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-col gap-2.5">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div className="relative flex-1 max-w-sm">
+                                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                  <input
+                                    type="text"
+                                    value={duplicatePreviewSearch}
+                                    onChange={(e) => {
+                                      setDuplicatePreviewSearch(e.target.value);
+                                      setDuplicatePreviewLimit(40);
+                                    }}
+                                    placeholder={language === 'en' ? 'Search code, title, symptoms, category...' : '오류 코드, 제목, 원인, 카테고리 검색...'}
+                                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 outline-none"
+                                  />
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => applyPreset('RECOMMENDED')}
+                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-900 dark:border-slate-200 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
+                                  >
+                                    {language === 'en' ? 'Apply Recommended' : '권장 자동 설정'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => applyPreset('SIMILAR_DELETE_ONLY')}
+                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 cursor-pointer"
+                                  >
+                                    {language === 'en' ? 'Delete Similar Only' : '유사 중복만 삭제'}
+                                  </button>
+                                  {diffSolCount > 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() => applyPreset('MERGE_DIFF_SOL')}
+                                      className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 cursor-pointer"
+                                    >
+                                      {language === 'en' ? 'Merge Diff Solutions' : '해결법 다름 일괄 병합'}
+                                    </button>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => applyPreset('KEEP_ALL')}
+                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                  >
+                                    {language === 'en' ? 'Keep All' : '모두 유지'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => applyPreset('DELETE_FILTERED')}
+                                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
+                                  >
+                                    {language === 'en' ? 'Delete Filtered' : '필터 항목 삭제 지정'}
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {([
+                                  { id: 'ALL', label: language === 'en' ? `All (${duplicatePreviewItems.length})` : `전체 (${duplicatePreviewItems.length})` },
+                                  { id: 'EXACT_OR_SIMILAR', label: language === 'en' ? `Similar (${similarCount})` : `유사 중복 (${similarCount})` },
+                                  { id: 'DIFF_CAUSE', label: language === 'en' ? `Diff Cause (${diffCauseCount})` : `원인 다름 (${diffCauseCount})` },
+                                  { id: 'DIFF_SOLUTION', label: language === 'en' ? `Diff Solution (${diffSolCount})` : `해결법 다름 (${diffSolCount})` },
+                                  { id: 'BOTH_DIFF', label: language === 'en' ? `Both Diff (${bothDiffCount})` : `원인·해결 모두 다름 (${bothDiffCount})` },
+                                  { id: 'DIFF_CAT', label: language === 'en' ? `Diff Category (${diffCatCount})` : `카테고리 다름 (${diffCatCount})` }
+                                ] as const).map((tab) => (
+                                  <button
+                                    key={tab.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setDuplicatePreviewFilter(tab.id);
+                                      setDuplicatePreviewLimit(40);
+                                    }}
+                                    className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors cursor-pointer ${
+                                      duplicatePreviewFilter === tab.id
+                                        ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100'
+                                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                    }`}
+                                  >
+                                    {tab.label}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Duplicate Pairs Comparison List */}
+                            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 custom-scrollbar">
+                              {filteredDups.length === 0 ? (
+                                <div className="py-12 text-center text-xs text-slate-500 dark:text-slate-400">
+                                  {language === 'en' ? 'No duplicate items match the current filter.' : '현재 필터 조건과 일치하는 중복 항목이 없습니다.'}
+                                </div>
+                              ) : (
+                                <>
+                                  {visibleDups.map((entry) => {
+                                    const action = duplicateActions[entry.key] || 'KEEP';
+                                    const isDiffCategory = entry.kept.category !== entry.duplicate.category;
+                                    const isExpanded = expandedDuplicateKeys.has(entry.key);
+                                    const badge = diffBadge(entry.diffType);
+                                    const keptStepsArr = Array.isArray(entry.kept.manualSteps) ? entry.kept.manualSteps : (entry.kept.manualSteps ? [String(entry.kept.manualSteps)] : []);
+                                    const dupStepsArr = Array.isArray(entry.duplicate.manualSteps) ? entry.duplicate.manualSteps : (entry.duplicate.manualSteps ? [String(entry.duplicate.manualSteps)] : []);
+                                    return (
+                                      <div
+                                        key={entry.key}
+                                        className={`rounded-xl border p-3.5 transition-colors ${
+                                          action === 'DELETE'
+                                            ? 'border-rose-200 dark:border-rose-900/60 bg-rose-50/25 dark:bg-rose-950/15'
+                                            : action === 'MERGE_SOLUTION'
+                                              ? 'border-blue-200 dark:border-blue-900/60 bg-blue-50/25 dark:bg-blue-950/15'
+                                              : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/25'
+                                        }`}
+                                      >
+                                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 mb-2.5">
+                                          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${badge.cls}`}>
+                                              {badge.text}
+                                            </span>
+                                            <span className="font-mono text-[11px] font-bold text-slate-800 dark:text-slate-100 break-all">
+                                              {entry.matchedValue}
+                                            </span>
+                                            <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                              {language === 'en'
+                                                ? `Cause ${entry.causeSimilarity}% · Solution ${entry.solutionSimilarity}%`
+                                                : `원인 유사도 ${entry.causeSimilarity}% · 해결법 유사도 ${entry.solutionSimilarity}%`}
+                                            </span>
+                                            {isDiffCategory && (
+                                              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">
+                                                {language === 'en' ? 'Diff Category' : '카테고리 다름'}
+                                              </span>
+                                            )}
+                                          </div>
+
+                                          {/* 3-Way Action Segmented Control */}
+                                          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 shrink-0 self-start lg:self-auto">
+                                            {([
+                                              { id: 'KEEP', label: language === 'en' ? 'Keep Both' : '둘 다 유지', activeCls: 'bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900' },
+                                              { id: 'MERGE_SOLUTION', label: language === 'en' ? 'Merge Sol' : '해결법 병합', activeCls: 'bg-blue-600 text-white' },
+                                              { id: 'DELETE', label: language === 'en' ? 'Delete Dup' : '중복 삭제', activeCls: 'bg-rose-600 text-white' }
+                                            ] as const).map((opt) => (
+                                              <button
+                                                key={opt.id}
+                                                type="button"
+                                                onClick={() => setDuplicateActions((prev) => ({ ...prev, [entry.key]: opt.id }))}
+                                                className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                                                  action === opt.id
+                                                    ? opt.activeCls
+                                                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                                                }`}
+                                              >
+                                                {opt.label}
+                                              </button>
+                                            ))}
+                                          </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                                          {/* Kept (newer) entry */}
+                                          <div className="p-2.5 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/35 dark:bg-emerald-950/20">
+                                            <div className="flex items-center justify-between gap-2 mb-1">
+                                              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                                                {language === 'en' ? 'Keep (Newest)' : '유지 (최신)'}
+                                              </span>
+                                              <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                                {formatShortDate(entry.kept.createdAt)}
+                                              </span>
+                                            </div>
+                                            <p className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                                              {entry.kept.title}
+                                            </p>
+                                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                                              <span>{entry.kept.category || '-'}</span>
+                                              <span>·</span>
+                                              <span>{entry.kept.code || '-'}</span>
+                                              {entry.matchedCommandsKept.length > 0 && (
+                                                <>
+                                                  <span>·</span>
+                                                  <span className="text-emerald-700 dark:text-emerald-400">
+                                                    {entry.matchedCommandsKept.slice(0, 3).join(', ')}
+                                                  </span>
+                                                </>
+                                              )}
+                                            </div>
+                                          </div>
+
+                                          {/* Duplicate (older) entry */}
+                                          <div className={`p-2.5 rounded-lg border ${
+                                            action === 'DELETE'
+                                              ? 'border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-900'
+                                              : action === 'MERGE_SOLUTION'
+                                                ? 'border-blue-200 dark:border-blue-900/60 bg-white dark:bg-slate-900'
+                                                : 'border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70'
+                                          }`}>
+                                            <div className="flex items-center justify-between gap-2 mb-1">
+                                              <span className={`text-[10px] font-bold uppercase tracking-wider ${
+                                                action === 'DELETE'
+                                                  ? 'text-rose-700 dark:text-rose-300'
+                                                  : action === 'MERGE_SOLUTION'
+                                                    ? 'text-blue-700 dark:text-blue-300'
+                                                    : 'text-slate-600 dark:text-slate-300'
+                                              }`}>
+                                                {action === 'DELETE'
+                                                  ? (language === 'en' ? 'Remove (Older)' : '삭제 예정 (구버전)')
+                                                  : action === 'MERGE_SOLUTION'
+                                                    ? (language === 'en' ? 'Merge into Newest & Remove' : '최신 항목에 해결법 병합 후 정리')
+                                                    : (language === 'en' ? 'Keep as Separate Entry' : '별도 항목으로 유지')}
+                                              </span>
+                                              <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                                {formatShortDate(entry.duplicate.createdAt)}
+                                              </span>
+                                            </div>
+                                            <p className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                                              {entry.duplicate.title}
+                                            </p>
+                                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                                              <span>{entry.duplicate.category || '-'}</span>
+                                              <span>·</span>
+                                              <span>{entry.duplicate.code || '-'}</span>
+                                              {entry.matchedCommandsDup.length > 0 && (
+                                                <>
+                                                  <span>·</span>
+                                                  <span className="text-blue-700 dark:text-blue-400">
+                                                    {entry.matchedCommandsDup.slice(0, 3).join(', ')}
+                                                  </span>
+                                                </>
+                                              )}
+                                            </div>
+                                          </div>
+                                        </div>
+
+                                        {/* Expandable Cause & Solution Detail Comparison */}
+                                        <div className="mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between">
+                                          <button
+                                            type="button"
+                                            onClick={() => {
+                                              setExpandedDuplicateKeys((prev) => {
+                                                const next = new Set(prev);
+                                                if (next.has(entry.key)) next.delete(entry.key);
+                                                else next.add(entry.key);
+                                                return next;
+                                              });
+                                            }}
+                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
+                                          >
+                                            {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                                            <span>
+                                              {isExpanded
+                                                ? (language === 'en' ? 'Hide cause & solution diff' : '원인·해결방법 상세 비교 접기')
+                                                : (language === 'en' ? 'Compare cause & solution' : '원인·해결방법 상세 비교')}
+                                            </span>
+                                          </button>
+                                        </div>
+
+                                        {isExpanded && (
+                                          <div className="mt-2.5 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px]">
+                                            <div className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-emerald-200/80 dark:border-emerald-900/50 space-y-2">
+                                              <div>
+                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? 'Cause / Symptoms' : '원인 · 증상'}</div>
+                                                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words line-clamp-4">
+                                                  {entry.kept.symptoms || '-'}
+                                                </p>
+                                              </div>
+                                              <div>
+                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? `Manual Steps (${keptStepsArr.length})` : `수동 해결 절차 (${keptStepsArr.length}단계)`}</div>
+                                                <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300">
+                                                  {keptStepsArr.slice(0, 4).map((s, si) => (
+                                                    <li key={si} className="break-words">{String(s)}</li>
+                                                  ))}
+                                                </ul>
+                                              </div>
+                                              {entry.kept.script && (
+                                                <div>
+                                                  <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">PowerShell</div>
+                                                  <pre className="p-2 rounded bg-slate-900 text-emerald-300 font-mono text-[10px] overflow-x-auto max-h-24">
+                                                    {String(entry.kept.script).slice(0, 320)}
+                                                  </pre>
+                                                </div>
+                                              )}
+                                            </div>
+
+                                            <div className="p-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 space-y-2">
+                                              <div>
+                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? 'Cause / Symptoms' : '원인 · 증상'}</div>
+                                                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words line-clamp-4">
+                                                  {entry.duplicate.symptoms || '-'}
+                                                </p>
+                                              </div>
+                                              <div>
+                                                <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">{language === 'en' ? `Manual Steps (${dupStepsArr.length})` : `수동 해결 절차 (${dupStepsArr.length}단계)`}</div>
+                                                <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-slate-300">
+                                                  {dupStepsArr.slice(0, 4).map((s, si) => (
+                                                    <li key={si} className="break-words">{String(s)}</li>
+                                                  ))}
+                                                </ul>
+                                              </div>
+                                              {entry.duplicate.script && (
+                                                <div>
+                                                  <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">PowerShell</div>
+                                                  <pre className="p-2 rounded bg-slate-900 text-blue-300 font-mono text-[10px] overflow-x-auto max-h-24">
+                                                    {String(entry.duplicate.script).slice(0, 320)}
+                                                  </pre>
+                                                </div>
+                                              )}
+                                            </div>
+                                          </div>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                  {filteredDups.length > duplicatePreviewLimit && (
+                                    <div className="pt-2 text-center">
+                                      <button
+                                        type="button"
+                                        onClick={() => setDuplicatePreviewLimit((prev) => prev + 40)}
+                                        className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
+                                      >
+                                        {language === 'en'
+                                          ? `Show more (${filteredDups.length - duplicatePreviewLimit} remaining)`
+                                          : `더 보기 (${filteredDups.length - duplicatePreviewLimit}건 남음)`}
+                                      </button>
+                                    </div>
+                                  )}
+                                </>
+                              )}
+                            </div>
+
+                            {/* Footer */}
+                            <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex flex-col gap-1">
+                                <div className="text-[11px] font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                                  {language === 'en'
+                                    ? `Delete ${deleteCount} · Merge ${mergeCount} · Keep ${keepCount} (auto-backup created before applying)`
+                                    : `삭제 ${deleteCount}건 · 병합 후 정리 ${mergeCount}건 · 유지 ${keepCount}건 (적용 전 자동 백업 생성)`}
+                                </div>
+                                <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 cursor-pointer select-none w-fit">
+                                  <input
+                                    type="checkbox"
+                                    checked={autoSyncGithubAfterCleanup}
+                                    onChange={(e) => setAutoSyncGithubAfterCleanup(e.target.checked)}
+                                    disabled={isCleaningDuplicates}
+                                    className="rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                  />
+                                  <span>
+                                    {language === 'en'
+                                      ? 'Auto-sync cleaned DB to GitHub (overwrite remote duplicates)'
+                                      : '정리 후 자동으로 GitHub 동기화 (삭제된 중복 원격 반영)'}
+                                  </span>
+                                </label>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => setShowDuplicatePreviewModal(false)}
+                                  disabled={isCleaningDuplicates}
+                                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                                >
+                                  {language === 'en' ? 'Cancel' : '취소'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => void handleConfirmDeleteSelectedDuplicates()}
+                                  disabled={isCleaningDuplicates || (deleteCount + mergeCount) === 0}
+                                  className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                                >
+                                  {isCleaningDuplicates ? (
+                                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                                  ) : (
+                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                  )}
+                                  <span>
+                                    {isCleaningDuplicates
+                                      ? (autoSyncGithubAfterCleanup
+                                          ? (language === 'en' ? 'Applying & Syncing GitHub...' : '정리 · GitHub 동기화 중...')
+                                          : (language === 'en' ? 'Applying...' : '적용 중...'))
+                                      : (language === 'en'
+                                          ? `Apply (Del ${deleteCount} · Merge ${mergeCount})`
+                                          : `적용 실행 (삭제 ${deleteCount} · 병합 ${mergeCount})`)}
+                                  </span>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })()}
 
                     <div className="space-y-3 max-h-[800px] overflow-y-auto pr-1.5 custom-scrollbar">
                       {filteredAdminIssues.length === 0 ? (
@@ -21180,8 +22124,8 @@ export default function App() {
                       </p>
                       <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                         {language === 'en'
-                          ? `Resume at ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('en-US')} · Remaining budget ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}m · Every ${batchResumeCheckpoint.intervalSec}s (${batchResumeCheckpoint.itemsPerBatch}/batch) · Carried +${batchResumeCheckpoint.addedCount}/~${batchResumeCheckpoint.updatedCount} · Attempt ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}`
-                          : `예정 시각 ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('ko-KR')} · 잔여 목표 ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}분 · 간격 ${batchResumeCheckpoint.intervalSec}초 (${batchResumeCheckpoint.itemsPerBatch}건/회) · 누적 신규 ${batchResumeCheckpoint.addedCount}건 / 업데이트 ${batchResumeCheckpoint.updatedCount}건 · 자동재개 ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}회`}
+                          ? `Resume at ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('en-US')} · Remaining budget ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}m · Every ${batchResumeCheckpoint.intervalSec}s (${batchResumeCheckpoint.itemsPerBatch}/batch) · Parts: ${batchResumeCheckpoint.selectedParts && batchResumeCheckpoint.selectedParts.length < BULK_COLLECT_PART_IDS.length ? batchResumeCheckpoint.selectedParts.join(', ') : 'All 12'} · Carried +${batchResumeCheckpoint.addedCount}/~${batchResumeCheckpoint.updatedCount} · Attempt ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}`
+                          : `예정 시각 ${new Date(batchResumeCheckpoint.resumeAt).toLocaleString('ko-KR')} · 잔여 목표 ${Math.ceil(batchResumeCheckpoint.remainingDurationMs / 60000)}분 · 간격 ${batchResumeCheckpoint.intervalSec}초 (${batchResumeCheckpoint.itemsPerBatch}건/회) · 파트: ${batchResumeCheckpoint.selectedParts && batchResumeCheckpoint.selectedParts.length < BULK_COLLECT_PART_IDS.length ? batchResumeCheckpoint.selectedParts.join(', ') : '전체 12개'} · 누적 신규 ${batchResumeCheckpoint.addedCount}건 / 업데이트 ${batchResumeCheckpoint.updatedCount}건 · 자동재개 ${batchResumeCheckpoint.autoResumeCount}/${batchResumeCheckpoint.maxAutoResumes}회`}
                       </p>
                     </div>
 
@@ -21262,16 +22206,136 @@ export default function App() {
                   </div>
                 )}
 
+                {/* Per-Part Collection Selector */}
+                <div className="mb-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                        {language === 'en' ? 'Collection Parts' : '수집 파트 선택'}
+                      </span>
+                      <span className="text-xs font-mono tabular-nums font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        {batchSelectedParts.length}/{BULK_COLLECT_PART_IDS.length}
+                      </span>
+                      {batchSelectedParts.length === BULK_COLLECT_PART_IDS.length ? (
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {language === 'en' ? 'Deficit-weighted across all parts' : '전체 파트 가중 순환 수집'}
+                        </span>
+                      ) : batchSelectedParts.length === 1 ? (
+                        <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                          {language === 'en' ? `Focused solely on ${batchSelectedParts[0]}` : `${batchSelectedParts[0]} 집중 수집 모드`}
+                        </span>
+                      ) : batchSelectedParts.length > 1 ? (
+                        <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                          {language === 'en' ? 'Weighted rotation across selected parts' : '선택 파트 내 가중 순환 수집'}
+                        </span>
+                      ) : (
+                        <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                          {language === 'en' ? 'Select at least 1 part' : '최소 1개 파트를 선택하세요'}
+                        </span>
+                      )}
+                    </div>
+
+                    {!isBatchCollecting && (
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => setBatchSelectedParts([...BULK_COLLECT_PART_IDS])}
+                          className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          {language === 'en' ? 'Select All' : '전체 선택'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const top3 = [...BULK_COLLECT_PART_IDS]
+                              .sort((a, b) => (categoryCounts[a] ?? 0) - (categoryCounts[b] ?? 0))
+                              .slice(0, 3);
+                            setBatchSelectedParts(top3);
+                          }}
+                          className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          {language === 'en' ? 'Top 3 Deficit' : '부족 상위 3개'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setBatchSelectedParts([])}
+                          className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          {language === 'en' ? 'Clear' : '선택 해제'}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+                    {BULK_COLLECT_PARTS.map((part) => {
+                      const isSelected = batchSelectedParts.includes(part.id);
+                      const isCurrentTarget = isBatchCollecting && lastBatchTargetPart === part.id;
+                      const partCount = categoryCounts[part.id] ?? 0;
+                      return (
+                        <button
+                          key={part.id}
+                          type="button"
+                          disabled={isBatchCollecting}
+                          aria-pressed={isSelected}
+                          onClick={() => {
+                            setBatchSelectedParts((prev) =>
+                              prev.includes(part.id)
+                                ? prev.filter((id) => id !== part.id)
+                                : [...prev, part.id]
+                            );
+                          }}
+                          className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-left text-xs font-semibold transition-all ${
+                            isBatchCollecting ? 'cursor-default' : 'cursor-pointer'
+                          } ${
+                            isCurrentTarget
+                              ? 'bg-blue-600 border-blue-600 text-white shadow-xs ring-2 ring-blue-300 dark:ring-blue-800'
+                              : isSelected
+                                ? 'bg-slate-900 dark:bg-slate-100 border-slate-900 dark:border-slate-100 text-white dark:text-slate-900'
+                                : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          } ${isBatchCollecting && !isSelected ? 'opacity-40' : ''}`}
+                        >
+                          <span className="flex items-center gap-1.5 min-w-0">
+                            {isCurrentTarget ? (
+                              <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" />
+                            ) : isSelected ? (
+                              <CheckSquare className="w-3.5 h-3.5 shrink-0" />
+                            ) : (
+                              <Square className="w-3.5 h-3.5 shrink-0 opacity-60" />
+                            )}
+                            <span className="truncate">
+                              {language === 'en' ? part.labelEn : part.labelKo}
+                            </span>
+                          </span>
+                          <span className={`font-mono text-[10px] tabular-nums shrink-0 ${
+                            isCurrentTarget
+                              ? 'text-blue-100'
+                              : isSelected
+                                ? 'text-slate-300 dark:text-slate-600'
+                                : 'text-slate-400 dark:text-slate-500'
+                          }`}>
+                            {partCount}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="flex gap-3">
                   {!isBatchCollecting ? (
                     <button
                       type="button"
-                      disabled={isFlushingBeforeStop}
+                      disabled={isFlushingBeforeStop || batchSelectedParts.length === 0}
                       onClick={() => void handleStartBatchCollection()}
-                      className="flex-1 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold rounded-xl hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99] whitespace-nowrap cursor-pointer"
+                      className="flex-1 py-4 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-[0.99] whitespace-nowrap cursor-pointer"
                     >
                       <Download className="w-5 h-5" />
-                      {language === 'en' ? 'Start Continuous Auto-Collection' : '연속 자동 수집 시작'}
+                      {batchSelectedParts.length === BULK_COLLECT_PART_IDS.length
+                        ? (language === 'en' ? 'Start Continuous Auto-Collection (All Parts)' : '연속 자동 수집 시작 (전체 파트)')
+                        : batchSelectedParts.length === 0
+                          ? (language === 'en' ? 'Select Collection Parts to Start' : '수집할 파트를 선택하세요')
+                          : (language === 'en' ? `Start Auto-Collection (${batchSelectedParts.length} Selected)` : `연속 자동 수집 시작 (${batchSelectedParts.length}개 파트)`)}
                     </button>
                   ) : (
                     <button
@@ -21651,10 +22715,12 @@ export default function App() {
               })()}
 
               {/* Private Repository Operations & Multi-Vault Hub */}
-              <PrivateRepoOpsHub language={language} />
+              <Suspense fallback={<div className="p-6 text-center text-xs text-slate-400">비공개 저장소 및 회원 관리 로딩 중...</div>}>
+                <PrivateRepoOpsHub language={language} />
 
-              {/* Member & User Account Management Panel (Zero Cloud DB) */}
-              <MemberManagementPanel language={language} />
+                {/* Member & User Account Management Panel (Zero Cloud DB) */}
+                <MemberManagementPanel language={language} />
+              </Suspense>
               </>
             )}
     </motion.div>
@@ -21669,7 +22735,9 @@ export default function App() {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6 animate-fade-in"
           >
-            <InteractiveRoadmap language={language} initialScriptRequest={validatorScriptOverride} />
+            <Suspense fallback={<div className="p-10 text-center text-xs text-slate-400">보안 위협 검증기 로딩 중...</div>}>
+              <InteractiveRoadmap language={language} initialScriptRequest={validatorScriptOverride} />
+            </Suspense>
           </motion.div>
         )}
 
@@ -21681,7 +22749,9 @@ export default function App() {
             exit={{ opacity: 0, y: -10 }}
             className="space-y-6 animate-fade-in"
           >
-            <PowerShellSandbox language={language} initialScriptRequest={sandboxScriptOverride} />
+            <Suspense fallback={<div className="p-10 text-center text-xs text-slate-400">PowerShell 샌드박스 로딩 중...</div>}>
+              <PowerShellSandbox language={language} initialScriptRequest={sandboxScriptOverride} />
+            </Suspense>
           </motion.div>
         )}
 
@@ -21784,13 +22854,15 @@ export default function App() {
                   />
                   {editForm.script && (
                     <div className="mt-3">
-                      <PowerShellVerifierPanel
-                        scriptText={editForm.script}
-                        language={language}
-                        onScriptSigned={(newScript) => {
-                          setEditForm(prev => ({ ...prev, script: newScript }));
-                        }}
-                      />
+                      <Suspense fallback={<div className="p-3 text-xs text-slate-400">검증기 로딩 중...</div>}>
+                        <PowerShellVerifierPanel
+                          scriptText={editForm.script}
+                          language={language}
+                          onScriptSigned={(newScript) => {
+                            setEditForm(prev => ({ ...prev, script: newScript }));
+                          }}
+                        />
+                      </Suspense>
                     </div>
                   )}
                 </div>
@@ -21909,7 +22981,7 @@ export default function App() {
                   </button>
                   <button
                     onClick={() => {
-                      const feedbackIssue = [...dbIssues, ...KNOWN_ISSUES].find(i => i.id === showFeedbackModal);
+                      const feedbackIssue = [...dbIssues, ...knownIssuesSeed].find(i => i.id === showFeedbackModal);
                       const feedbackTitle = showFeedbackModal === 'wizard-result' 
                         ? (result?.code || 'Wizard Analysis')
                         : (feedbackIssue?.title || 'Unknown Issue');
@@ -22301,21 +23373,21 @@ export default function App() {
                   <div className={`p-4 rounded-xl border flex items-start gap-3.5 ${
                     apiKeyStatus?.status === 'active'
                       ? 'bg-emerald-500/10 border-emerald-500/30'
-                      : apiKeyStatus?.status === 'throttled'
+                      : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded'
                         ? 'bg-amber-500/10 border-amber-500/30'
                         : 'bg-rose-500/10 border-rose-500/30'
                   }`}>
                     <div className={`p-2 rounded-lg shrink-0 ${
                       apiKeyStatus?.status === 'active'
                         ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
-                        : apiKeyStatus?.status === 'throttled'
+                        : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded'
                           ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400'
                           : 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
                     }`}>
                       {apiKeyStatus?.status === 'active' ? (
                         <CheckCircle2 className="w-6 h-6" />
-                      ) : apiKeyStatus?.status === 'throttled' ? (
-                        <AlertTriangle className="w-6 h-6 animate-pulse" />
+                      ) : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded' ? (
+                        <AlertTriangle className="w-6 h-6" />
                       ) : (
                         <AlertOctagon className="w-6 h-6" />
                       )}
@@ -22324,11 +23396,12 @@ export default function App() {
                       <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
                         apiKeyStatus?.status === 'active'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'
-                          : apiKeyStatus?.status === 'throttled'
+                          : apiKeyStatus?.status === 'throttled' || apiKeyStatus?.status === 'degraded'
                             ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200'
                             : 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200'
                       }`}>
                         {apiKeyStatus?.status === 'active' ? (language === 'en' ? 'Active / 정상' : '정상 활성 (Active)') : 
+                         apiKeyStatus?.status === 'degraded' ? (language === 'en' ? 'Fallback Active' : '폴백 보완 운영 중 (Degraded)') :
                          apiKeyStatus?.status === 'throttled' ? (language === 'en' ? 'Throttled / 쿨다운' : '할당량 초과 쿨다운 (Throttled)') : 
                          (language === 'en' ? 'Invalid / 키 오류' : '키 오류 또는 미설정 (Invalid)')}
                       </span>
@@ -22360,12 +23433,12 @@ export default function App() {
                         {apiKeyStatus?.status === 'invalid' ? (
                           <>
                             <X className="w-3.5 h-3.5" />
-                            {language === 'en' ? 'Invalid (Requires AIza... >=30 chars)' : '형식 오류 (AIza... 30자 이상 필요)'}
+                            {language === 'en' ? 'Invalid (Requires AIza.../AQ.... >=30 chars)' : '형식 오류 (AIza.../AQ.... 30자 이상 필요)'}
                           </>
                         ) : (
                           <>
                             <Check className="w-3.5 h-3.5" />
-                            {language === 'en' ? 'Format Verified (AIza...)' : '형식 검증 완료 (AIza...)'}
+                            {language === 'en' ? 'Format Verified (AIza.../AQ....)' : '형식 검증 완료 (AIza.../AQ....)'}
                           </>
                         )}
                       </span>
@@ -22375,7 +23448,7 @@ export default function App() {
                       <span className="text-slate-500 dark:text-slate-400 font-medium">{language === 'en' ? 'Local DB HA Fallback' : '고가용성 로컬 DB 대체'}</span>
                       <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        {language === 'en' ? `Active (${(dbSourceBreakdown.total || KNOWN_ISSUES.length).toLocaleString()}+ Issues Ready)` : `항상 대기중 (${(dbSourceBreakdown.total || KNOWN_ISSUES.length).toLocaleString()}+ 해결 가이드)`}
+                        {language === 'en' ? `Active (${(dbSourceBreakdown.total || knownIssuesSeed.length).toLocaleString()}+ Issues Ready)` : `항상 대기중 (${(dbSourceBreakdown.total || knownIssuesSeed.length).toLocaleString()}+ 해결 가이드)`}
                       </span>
                     </div>
 
@@ -22400,7 +23473,7 @@ export default function App() {
                 {/* Footer Actions */}
                 <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between gap-3">
                   <button
-                    onClick={fetchApiKeyStatus}
+                    onClick={() => fetchApiKeyStatus()}
                     disabled={isCheckingKeyStatus}
                     className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                   >
@@ -23497,7 +24570,7 @@ export default function App() {
                                1. 구글 클라우드 콘솔(Google Cloud Console) 접속 후 프로젝트 선택<br/>
                                2. [API 및 서비스 &gt; 라이브러리]에서 'Gemini API' 검색 후 [사용(Enable)] 클릭<br/>
                                3. [API 및 서비스 &gt; 사용자 인증 정보] &gt; [+ 사용자 인증 정보 만들기] &gt; <b>'API 키'</b> 선택 (Oauth나 서비스 계정 아님)<br/>
-                               4. 생성된 키(AIza...)를 [Secrets]의 'GEMINI_API_KEY' (또는 'CUSTOM_API_KEY')에 입력하세요.
+                               4. 생성된 키(AIza... 또는 AQ....)를 [Secrets]의 'GEMINI_API_KEY' (또는 'CUSTOM_API_KEY')에 입력하세요.
                              </span>
                           </p>
                       </div>
@@ -23557,13 +24630,15 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        <HiddenLogArchiveModal
-          isOpen={showHiddenArchiveModal}
-          onClose={() => setShowHiddenArchiveModal(false)}
-          language={language}
-          onTriggerArchiveNow={handleCompress30dLogsAndPrune}
-          isArchivingNow={isArchiving30dLogs}
-        />
+        <Suspense fallback={null}>
+          <HiddenLogArchiveModal
+            isOpen={showHiddenArchiveModal}
+            onClose={() => setShowHiddenArchiveModal(false)}
+            language={language}
+            onTriggerArchiveNow={handleCompress30dLogsAndPrune}
+            isArchivingNow={isArchiving30dLogs}
+          />
+        </Suspense>
 
         <AnimatePresence>
           {showReviewModal && (
@@ -24923,16 +25998,18 @@ export default function App() {
       )}
 
       {/* Admin Backup Policy & Emergency Key Rotation Modal (v3.109.0) */}
-      <AdminBackupPolicyModal
-        isOpen={showAdminBackupPolicyModal}
-        initialTab={adminBackupPolicyTab}
-        language={language}
-        onClose={() => setShowAdminBackupPolicyModal(false)}
-        onPolicyUpdated={() => {
-          fetchLastKnownGoodStatus();
-          fetchServerSnapshots();
-        }}
-      />
+      <Suspense fallback={null}>
+        <AdminBackupPolicyModal
+          isOpen={showAdminBackupPolicyModal}
+          initialTab={adminBackupPolicyTab}
+          language={language}
+          onClose={() => setShowAdminBackupPolicyModal(false)}
+          onPolicyUpdated={() => {
+            fetchLastKnownGoodStatus();
+            fetchServerSnapshots();
+          }}
+        />
+      </Suspense>
 
       {/* Scroll Top/Bottom Buttons (positioned safely above mobile Bottom Tab Bar & Safe-Area) */}
       <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-2.5 sm:bottom-24 sm:right-4 md:bottom-8 md:right-6 z-30 flex flex-col items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-lg transition-all duration-200 hover:shadow-xl">
@@ -25311,7 +26388,7 @@ export default function App() {
                             <td className="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">GEMINI_API_KEY</td>
                             <td className="p-3"><span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400">필수 (Required)</span></td>
                             <td className="p-3 text-slate-600 dark:text-slate-400">
-                              Google AI Studio에서 발급받은 Gemini API 키 (<span className="font-mono">AIzaSy...</span>)
+                              Google AI Studio에서 발급받은 Gemini API 키 (<span className="font-mono">AIzaSy...</span> / <span className="font-mono">AQ.Ab8...</span>)
                             </td>
                           </tr>
                           <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">

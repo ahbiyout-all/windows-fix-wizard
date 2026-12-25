@@ -43,7 +43,7 @@ sequenceDiagram
     autonumber
     participant Cron as ⏰ GitHub Actions Scheduler (17 */3 * * * / 수동)
     participant Runner as 🐧 Ubuntu Runner (Node.js 22 LTS)
-    participant Gemini as 🤖 Gemini + 13종 무료/무키 AI 라우터
+    participant Gemini as 🤖 Gemini + 14종 무료/무키 AI 라우터
     participant Git as 📦 GitHub Repo (data/issues.json)
     participant Webhook as 📡 Live App (windows-fix-wizard.ai.studio)
     participant Pages as 🌐 GitHub Pages PWA
@@ -220,7 +220,7 @@ GitHub Actions가 문제 없이 자동 커밋하고 AI API를 호출하려면 **
 
 | Secret 이름 | 설명 | 필수 여부 | 예시 값 |
 | :--- | :--- | :---: | :--- |
-| **`GEMINI_API_KEY`** | Google AI Studio에서 발급받은 Gemini API 키 *(미설정 시에도 13종 무키/무료 AI 풀로 자동 우회 수집)* | 권장 | `AIzaSy...` |
+| **`GEMINI_API_KEY`** | Google AI Studio에서 발급받은 Gemini API 키 *(미설정 시에도 14종 무키/무료 AI 풀로 자동 우회 수집)* | 권장 | `AIzaSy...` / `AQ.Ab8...` |
 | **`APP_WEBHOOK_URL`** | 실서비스 공개 URL *(미입력 또는 만료된 `ais-pre-*`/`ais-dev-*` 설정 시 실서비스 URL로 자동 폴백)* | 선택 (실시간 앱 동기화용) | `https://windows-fix-wizard.ai.studio` |
 | **`CRON_SECRET`** | 웹훅 인증용 비밀 문자열 (앱 환경변수의 `CRON_SECRET`과 일치) | 선택 | 임의의 강력한 난수 문자열 |
 
@@ -232,20 +232,20 @@ GitHub Actions가 문제 없이 자동 커밋하고 AI API를 호출하려면 **
 
 ## 🧠 5. Gemini AI 실시간 웹 그라운딩 수집 엔진 (`scripts/github-collector.ts`)
 
-자율 수집 엔진인 `scripts/github-collector.ts`는 안정적인 수집을 위해 다층 방어 기법을 적용하고 있습니다.
+자율 수집 엔진인 `scripts/github-collector.ts`는 공통 표준 모듈(`lib/issue-generation-standards.ts`)을 기반으로 12개 공식 카테고리(`계정/로그인`·`하드웨어/드라이버`·`성능/프리징`·`파일 시스템/저장소` 포함)와 다층 방어 기법을 적용하고 있습니다.
 
-### 1) 다중 모델 자동 폴백 (13종 AI 프로바이더 + 하이브리드 무키 자동 발굴·6시간 벤치마크 순환)
-`lib/ai-resilience-router.ts` 기반 통합 서킷 브레이커(`isProviderModelCircuitOpen`)와 6시간 주기 한국어 JSON 벤치마크(`15 */6 * * *`)가 동작하며, Gemini 멀티키 페일오버·쿼터 소진·키 부재 시 13종 외부 프로바이더 및 하이브리드 자동 발굴 무키 엔드포인트로 자동 전환됩니다:
+### 1) 다중 모델 자동 폴백 (14종 AI 프로바이더 + 하이브리드 무키 자동 발굴·6시간 벤치마크 순환)
+`lib/ai-resilience-router.ts` 기반 통합 서킷 브레이커(`isProviderModelCircuitOpen`)와 6시간 주기 한국어 JSON 벤치마크(`15 */6 * * *`)가 동작하며, Gemini 멀티키 페일오버·쿼터 소진·키 부재 시 14종 외부 프로바이더 및 하이브리드 자동 발굴 무키 엔드포인트로 자동 전환됩니다:
 1. `gemini-4-hydrogen` / `gemini-3.8-flash` / `gemini-3.1-flash-lite` (Search Grounding · 멀티키 순차 페일오버)
-2. 키 기반 무료 티어 9종 (`Groq`, `Mistral`, `NVIDIA NIM`, `Cohere`, `OpenRouter :free`, `Cloudflare`, `Hugging Face`, `Cerebras`, `DeepInfra`)
-3. 하이브리드 무가입 키리스 통합 풀 (`Pollinations Legacy & Gen v1`, `OVHcloud`, `Duck.ai`, `LLM7` · 공개 디렉터리 및 웹 검색 자동 발굴 `custom:*` HTTPS 엔드포인트) — `GEMINI_API_KEY` 미설정 시에도 서버 백엔드/러너 자동 수집 가능 (`maxTokens: 4096`, 부족분 보충 루프 최대 5패스, 공용 429 쿨다운 및 임베딩 모델 자동 제외)
+2. 키 기반 무료 티어 10종 (`Groq`, `Mistral`, `NVIDIA NIM`, `Cohere`, `OpenRouter :free`, `OpenCode Zen $0`, `Cloudflare`, `Hugging Face`, `Cerebras`, `DeepInfra`)
+3. 하이브리드 무가입 키리스 통합 풀 (`Pollinations`, `OVHcloud`, `Duck.ai`, `Kilo Code` · 공개 디렉터리 및 웹 검색 자동 발굴 `custom:*` HTTPS 엔드포인트) — `GEMINI_API_KEY` 미설정 시에도 서버 백엔드/러너 자동 수집 가능 (`maxTokens: 4096`, 부족분 보충 루프 최대 5패스, 공용 429 쿨다운 및 임베딩 모델 자동 제외)
 
 ### 2) 실시간 웹 그라운딩 (Google Search Grounding)
-`tools: [{ googleSearch: {} }]` 옵션을 활성화하여, 단순 사전 학습된 지식이 아니라 **Microsoft 공식 지원 문서(support.microsoft.com), Windows 11 24H2/23H2 최신 릴리즈 노트, TechNet 포럼**의 실시간 오류 해결책을 검색하고 반영합니다.
+`tools: [{ googleSearch: {} }]` 옵션을 활성화하여, 단순 사전 학습된 지식이 아니라 **Microsoft 공식 지원 문서(learn.microsoft.com / support.microsoft.com), Windows 11 24H2/23H2 최신 릴리즈 노트**의 실시간 오류 해결책을 검색하고 `strict2xx` 검증과 함께 반영합니다.
 
-### 3) 스마트 중복 방지 및 AI 거절 스텁·오매칭 URL 차단 (`Zero-Duplication & Integrity Guard`)
-- 기존 `data/issues.json`에 이미 존재하는 오류 코드(`avoidCodes`)와 최근 제목 목록(`avoidTitles`)을 추출하여 프롬프트의 회피 리스트로 전달합니다.
-- AI가 응답한 후에도 코드/제목 정규화 중복 비교뿐만 아니라, `isInvalidOrRefusalIssue`(제외 목록 오독 거절 스텁 차단) 및 `isGenericMicrosoftLandingUrl`/`isOffTopicMicrosoftUrl`(일반 포털 및 비-Windows 제품·주제 불일치 Microsoft URL 제거)로 2차 필터링을 수행합니다.
+### 3) 원인·해결방법 인식 중복 방지 및 AI 거절 스텁·오매칭 URL 차단 (`Zero-Duplication & Integrity Guard`)
+- 기존 `data/issues.json`에 이미 존재하는 오류 코드(`avoidCodes`)와 최근 제목 목록(`avoidTitles`)을 표준 프롬프트에 전달하되, **동일 오류 코드라도 원인(카테고리/제목/증상)이 다르면 수집을 허용**하고 동일 제목 또는 동일 코드+동일·유사 원인만 차단합니다.
+- AI가 응답한 후에도 `isInvalidOrRefusalIssue`(제외 목록 오독 거절 스텁 차단), `hasDestructivePowerShellCommand`(파괴적 디스크/포맷/섀도 삭제 명령 차단), `isGenericMicrosoftLandingUrl`/`isOffTopicMicrosoftUrl`(일반 포털 및 비-Windows 제품·주제 불일치 Microsoft URL 제거)로 다중 검증을 수행합니다.
 
 ### 4) 안전한 PowerShell 스크립트 검증
 생성된 모든 PowerShell 명령어는 시스템을 파괴하는 위험 명령어(`Format-Volume`, `rm -rf`, 무분별한 파일 삭제 등)가 배제되며, 진단(`sfc`, `dism`, `netsh`, 서비스 재기동 등) 위주의 안전한 명령어로 표준화됩니다.
@@ -288,9 +288,9 @@ INPUT_TOPIC="네트워크" BATCH_SIZE=2 npm run collect:github
 
 ---
 
-## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.124.2 최신)
+## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.125.16 최신)
 
-Windows Fix Wizard 웹 애플리케이션의 **관리자 콘솔 (Admin Console)**은 `GitOps · 수집 제어` · `Pages 배포 로그` · `AI 라우터 · 키 관리` · `모니터링 · 복구` · `이슈 DB · 백업 · 관리자` 5대 상단 서브탭으로 구성되며(관리자 전용 2탭 인증 보호), **`GitOps · 수집 제어`** 탭(`GitHub Actions & GitOps 자율 데이터 수집 센터`)에서 모든 수집·동기화 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
+Windows Fix Wizard 웹 애플리케이션의 **관리자 콘솔 (Admin Console)**은 `GitOps · 수집 제어` · `Pages 배포 로그` · `AI 라우터 · 키 관리` · `모니터링 · 복구` · `이슈 DB · 백업 · 관리자` 5대 상단 서브탭으로 구성되며(관리자 전용 2탭 인증 보호, 파트별 선택 수집·중복 원인/해결법 분석 및 정리 후 자동 GitHub 동기화·연동 준비 상태 요약·실시간 `aud-5` 자아성찰 진단 포함), **`GitOps · 수집 제어`** 탭(`GitHub Actions & GitOps 자율 데이터 수집 센터`)에서 모든 수집·동기화 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
 
 ### 1) 듀얼 인증 모드 · PAT 권한 검증('Test Connection' 자동 저장) · `CRON_SECRET` 웹 설정 · 일일 할당량 자동 보정
 - **PAT 권한 검증 (`POST /api/github/test-connection`)**: 저장된 서버 PAT 또는 입력 토큰의 사용자명, `repo`/`workflow` 스코프, 대상 저장소 쓰기 접근 여부를 즉시 진단하며, 새로 입력한 유효 PAT는 검증 성공 시 서버 설정과 비공개 금고에 자동 저장됩니다.

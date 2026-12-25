@@ -1,6 +1,145 @@
-# Patch Note - System Update (v3.125.7)
+# Patch Note - System Update (v3.125.16)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.125.16] - 2026-12-24 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **초기 마운트 타임아웃(`Mount timeout (stale cache or blocked module)`) 및 Service Worker 충돌 근본 복구 (`index.html`, `src/main.tsx`, `server.ts`, `vite.config.ts`)**:
+  - 기존 `index.html`이 초기 마운트를 `4.5초`로 제한하고 React 마운트 완료 여부 대신 `root.childElementCount === 0`만 검사해 원격 접속/콜드 로드 시 정상 로딩 화면을 강제 덮어쓰던 문제를 수정했습니다.
+  - `window.__WINFIX_MOUNTED__` + `<BootMountSignal />` + `AppErrorBoundary` 마운트 플래그 연동을 도입하고, 프리마운트 로딩 스플래시와 `6초` 지연 안내 버튼, `20초` 안전 타임아웃 및 `unhandledrejection`/모듈 스크립트 로드 실패 필터링을 적용했습니다.
+  - Vite 개발 서버(`NODE_ENV !== "production"`)에서 `/sw.js`, `/workbox-*.js` 요청 시 HTML이 반환되어 구형 프로덕션 Service Worker가 계속 잔류하던 충돌을 방지하기 위해 자동 해제(`self.registration.unregister()` + 캐시 정리) 워커를 반환하고, 개발 진입점(`index.html`)에서도 잔류 SW 컨트롤러를 감지하면 1회 자동 초기화 후 복구되도록 개선했습니다.
+  - `vite.config.ts`의 Workbox 프리캐시에 `globIgnores: ['**/knownIssues-*.js']`를 추가하고, 프로덕션 정적 서빙 시 `index.html`, `sw.js`, `registerSW.js`에 `Cache-Control: no-store` 헤더를 적용했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **초기 번들 대폭 경량화 및 비동기 지연 로딩 아키텍처 전환 (`src/App.tsx`, `src/utils/logArchiveManager.ts`)**:
+  - 앱 진입점에서 동기 정적 import로 함께 로드되던 `src/data/knownIssues.ts`(약 `13.94 MB` 개발 모듈 / `7.1 MB` 단일 프로덕션 번들 원인)를 동적 청크 로더(`loadKnownIssuesSeed()`)로 분리해 서버 모드 초기 로딩 시 다운로드·파싱 차단을 제거하고, GitHub Pages 및 오프라인 폴백에서는 마운트 이후 비동기 하이드레이션되도록 전환했습니다.
+  - 초기 마운트 중 `winfix_db_issues_cache`를 중복 `JSON.parse`하던 병목을 제거하고, `JSZip`과 관리자/보조 패널 16종(`DailyQuotaUsageChart`/`recharts`, `PowerShellSandbox`/`prismjs`, `InteractiveRoadmap`, `MemberManagementPanel`, `PrivateRepoOpsHub`, `LinkRepairWorkbench`, `PagesDeploymentLogMonitor`, `TriangleSyncMonitor`, `SystemEventLogPanel`, `FreeAiExplorerTab`, `AdminBackupPolicyModal`, `HiddenLogArchiveModal` 등)을 `React.lazy` + `<Suspense>` 및 동적 `import('jszip')`로 코드 분할해 초기 마운트 속도를 대폭 단축했습니다.
+
+---
+
+## [v3.125.15] - 2026-12-24 (KST)
+
+### 🛡️ Security Hardening & Authentication
+- **유지보수·설정 응답 시크릿 마스킹 일관화 (`server.ts`)**:
+  - `POST /api/maintenance`가 저장 직후 `maskSystemConfigSecrets(updatedSettings)` 없이 설정 객체를 반환하던 취약점을 수정해 `smtpPass` 등 민감 값이 응답에 포함되지 않도록 차단했습니다.
+  - `GET /api/settings/maintenance` 및 `POST /api/settings/maintenance` 역시 `maskSystemConfigSecrets`와 통합 `buildMaintenanceReadiness(settings)` 헬퍼로 일원화했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **스냅샷·LKG 복원 로그 컬렉션 정합화 (`server.ts`)**:
+  - `/api/admin/snapshots/restore` 및 `/api/admin/last-known-good/restore`의 `allowedCols`에 누락되어 있던 `logs_search`, `logs_error`, `logs_backend`, `logs_visitor`, `logs_script_rating`, `system_event_logs`를 추가해 `allowedRestoreCols`와 완전히 일치시켰습니다.
+- **관리자 연동 준비 상태(`readiness`) 동기화·SMTP 배지·모의 알림 로그 개선 (`server.ts`, `src/App.tsx`)**:
+  - `GET /api/maintenance/status`·`POST /api/maintenance`·`/api/settings/maintenance`가 모두 동일한 `buildMaintenanceReadiness` 요약을 반환하며, `POST /api/maintenance` 및 `handleResetSmtpSettings` 실행 시 화면의 준비 상태(`readiness` / `hasSmtpPass`)가 즉시 동기화됩니다.
+  - 실제 SMTP 활성 배지 조건에 `(smtpPass || hasSmtpPass)` 확인을 추가해 비밀번호 없이 호스트·사용자명만으로 활성 오표기되던 문제를 수정했습니다.
+  - `handleTestAlert`가 `simulated: true` 테스트 알림 후에도 엔진 로그를 즉시 새로고침(`fetchEngineStatus`)하도록 수정했습니다.
+  - 브라우저 커스텀 Gemini 키가 활성화된 상태에서도 서버 AI 키 `degraded` 안내 문구를 숨기지 않고 병행 활성 키 개수를 함께 표시하도록 보완했습니다.
+  - 검색·피드백·앱 오류 로그 조회 시 구조가 다른 `system_event_logs.json`을 읽던 불필요한 정적 폴백 분기를 제거했습니다.
+
+### 🚀 Major New Features & Integrations
+- **자아성찰 API 외부 연동·이벤트 파이프라인 점검(`aud-5`) 확장 (`server.ts`)**:
+  - `POST /api/audit/self-reflection`에 `aud-5`(`외부 연동·SMTP 알림 및 운영 이벤트 파이프라인 점검`) 항목을 추가해 SMTP 실발송/샌드박스 모드, GitHub 웹훅·PAT·로컬 엔진 상태, 링크 교정 대기 건수, 실시간 운영 이벤트 로그 건수를 한 번에 진단할 수 있도록 강화했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **전 코드·`/docs/` 문서 11종 최신 버전(`v3.125.15`) 일괄 동기화**:
+  - `package.json`, `server.ts`, `src/App.tsx`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `src/components/QuickSystemScanUtility.tsx`, `data/ai-model-registry.json`, `README.md` 및 `/docs/` 전체 11개 문서의 버전·데이터셋 규모(`1,680+`)·릴리즈 이력을 `v3.125.15`(`2026-12-24 KST`)로 동기화했습니다.
+
+---
+
+## [v3.125.14] - 2026-12-24 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **시스템 이벤트 로그 무한 정리·가짜 재시드 버그 수정 (`server.ts`, `src/components/SystemEventLogPanel.tsx`, `data/system_event_logs.json`)**:
+  - `readLocalCollection('system_event_logs')` 및 `GET /api/admin/event-logs`에서 빈 배열일 때마다 초기 가짜 Windows XML 샘플 50건(`2026-11-16 ~ 11-17`)을 자동 재생성하던 로직을 제거하고, 기존 50건의 오래된 샘플 파일을 정리했습니다.
+  - `logSyncEvent`가 실행될 때 실제 운영 이벤트(유지보수·GitHub 동기화·AI 로테이션·이메일 알림·워치독)를 `system_event_logs.json`(최대 500건)에 자동 미러링하도록 연결했습니다.
+  - 이벤트 로그 패널이 빈 서버 응답(`[]`)을 받을 때 가짜 참조 샘플 대신 정직한 빈 상태 안내를 표시하도록 개선했습니다.
+- **이메일 알림(SMTP) 시뮬레이션/실발송 상태 정직화 (`server.ts`, `src/App.tsx`)**:
+  - SMTP 미설정 시 `sendEmailAlert`가 `success: true`로 성공처럼 반환하던 문제를 수정해 `success: false, simulated: true, deliveryMode: 'sandbox', reason: 'smtp_unconfigured'`로 명확히 구분했습니다.
+  - 관리자 알림 테스트 결과 배너가 시뮬레이션 상태를 노란색 경고(`시뮬레이션 기록 완료 · 실제 메일 미발송`)로 표시하도록 개선했습니다.
+- **수집 워치독 상태 파일(`collector_watchdog_state.json`) 점검 하트비트 기록 (`server.ts`)**:
+  - GitHub 전담 모드(서버 PAT 없음 & 로컬 엔진 OFF), 쿨다운, 최근 피드, 목표 수량 충족으로 보완 수집을 건너뛸 때도 `lastCheckedAt`, `lastCheckReason`, `lastSkipReason`을 갱신하도록 수정해 상태 파일이 며칠 전 시각에 고정되지 않도록 했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **AI 키 상태(`GET /api/ai/key-status`) 실제 실패 이력 반영 (`server.ts`, `src/App.tsx`)**:
+  - 환경변수 키가 존재하더라도 누적 텔레메트리에서 성공 0건·실패 이력만 존재하는 경우 `status: 'degraded'`(`폴백 보완 운영 중`)를 반환하고, 실제 보완 경로(예: `ovh/qwen3.6-35b-a3b`, `GITHUB_ACTIONS`, 키리스)를 함께 안내하도록 개선했습니다.
+- **관리자 연동 준비 상태(`readiness`) 요약 표시 (`server.ts`, `src/App.tsx`)**:
+  - `GET /api/maintenance/status`에 SMTP·GitHub 웹훅·서버 GitHub 토큰·로컬 수집 엔진·워치독 마지막 점검 시각·링크 교정 대기 건수를 시크릿 노출 없이(`smtpPass` 마스킹 포함) 반환하고, 관리자 알림 설정 화면 상단에 한눈에 확인할 수 있는 상태 요약을 추가했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **`GET /api/maintenance/status` 응답 시크릿 마스킹 강화 (`server.ts`)**:
+  - `settings` 객체 반환 시 `maskSystemConfigSecrets(settings)`를 적용해 설정된 비밀값이 그대로 노출되지 않도록 보호했습니다.
+
+---
+
+## [v3.125.13] - 2026-12-24 (KST)
+
+### 🚀 Major New Features & Integrations
+- **중복 정리 후 자동 GitHub 동기화 연동 (`src/App.tsx`)**:
+  - `데이터베이스 이슈 검색 · 편집/삭제`의 중복 정리 확인 모달 하단에 **`정리 후 자동으로 GitHub 동기화 (삭제된 중복 원격 반영)`** 옵션을 기본 활성(`true`)으로 추가했습니다.
+  - 중복 삭제·병합이 로컬 DB에 반영된 직후 `overwriteRemote: true`로 `POST /api/github/push-to-repo`를 호출해, 삭제된 중복 항목이 원격과 재병합되어 살아나지 않도록 GitHub 저장소(`data/issues.json` 및 시드 번들)에 그대로 반영합니다.
+  - 실행 중 버튼 상태 표시(`정리 · GitHub 동기화 중...`), 커밋 SHA 결과 안내, 감사 로그 기록을 추가했으며, GitHub 토큰 미설정·일시 오류 시에도 로컬 정리 결과는 안전하게 유지되고 `warning` 상태로 안내됩니다.
+
+---
+
+## [v3.125.12] - 2026-12-24 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **GitHub 자동 통합(`github-auto-integrate`) 부팅 시 중복 갱신 로그·텔레메트리 과집계 수정 (`server.ts`)**:
+  - `localById`·`localByCodeTitle` 매칭에 정규화 제목(`localByTitle`) 조회를 추가해 ID/코드 표기 차이로 기존 문서가 반복 동기화되던 문제를 방지했습니다.
+  - `sourceUrls`·`brokenLinks`·`hasBrokenLinks`·`updatedAt`·`lastLinkCheckAt`이 기존 문서와 동일한 no-op 갱신은 건너뛰도록 개선했습니다.
+  - 실제 반영 건수(`added > 0 || updated > 0`)가 있을 때만 백엔드 성공 로그와 `GITHUB_ACTIONS` 동기화 성공/쿼터 통계를 기록하도록 수정했습니다.
+- **링크 교정 제안(`link_repair_proposals.json`) 중복 정리 및 재발 방지 (`lib/link-repair-engine.ts`)**:
+  - `sanitizeAndDeduplicateLinkProposals`가 `issueId::proposedUrl`뿐 아니라 동일 `issueId::originalUrl` 기준으로도 중복을 제거하도록 강화해 기존 중복 제안 3건을 정리했습니다(202건 → 199건).
+- **수집 워치독 상태 저장 오류 로깅 보완 (`server.ts`)**:
+  - `persistWatchdogState` 저장 실패 시 조용히 무시하던 `catch` 블록에 경고 로그를 추가했습니다.
+
+---
+
+## [v3.125.11] - 2026-12-24 (KST)
+
+### 🚀 Major New Features & Integrations
+- **AI 데이터 생성 표준 규칙 단일 모듈 통합 (`lib/issue-generation-standards.ts`)**:
+  - 앱(대량/수동 수집), 서버 자동 수집기(`server.ts`), GitHub Actions 수집기(`scripts/github-collector.ts`) 3곳에 분리되어 있던 12개 공식 카테고리, 부족 카테고리 서브토픽 힌트(`DEFICIT_SUB_TOPICS`), 프롬프트 생성기(`buildStandardIssueGenerationPrompt`), 제외 코드 샘플링(`selectAvoidCodesForPrompt`), 카테고리 정규화(`normalizeStandardCategory`), 원인·해결방법 유사도 엔진을 공통 모듈로 통합했습니다.
+  - 동일 오류 코드라도 **원인(카테고리/제목/증상)이 다르면 수집을 허용**하고, 동일 제목 또는 **동일 코드 + 동일/유사 원인**만 중복으로 차단하도록 3개 수집기와 `saveIssuesToServer` 중복 판별 기준을 통일했습니다.
+- **필수 품질·안전성 기준 및 링크 실시간 검증 일원화 (`src/App.tsx`, `server.ts`, `scripts/github-collector.ts`)**:
+  - `searchKeywords` 4~6개, `manualSteps`/`manualSteps_en` 3~5단계, 거부/플레이스홀더 출력 금지, `/en-us/`·`/ko-kr/` 로케일 포함 Microsoft 공식 URL 규칙 및 일치하는 JSON 예시, 동적 연도 범위를 3개 수집기 프롬프트에 공통 적용했습니다.
+  - 앱 수집 경로(`/api/issues/sync`)에 `verifyLinks: true` 옵션을 추가해 서버·GitHub 수집기와 동일하게 공식 Microsoft URL의 실제 2xx 응답 검증 및 대체 링크 탐색을 수행합니다.
+
+### 🛡️ Security Hardening & Authentication
+- **파괴적 PowerShell 스크립트 자동 차단 (`hasDestructivePowerShellCommand`)**:
+  - `Format-Volume`, `Clear-Disk`, `diskpart clean`, 시스템 드라이브 삭제, `vssadmin delete shadows /all`, `bcdedit /delete` 등 위험 명령이 포함된 AI 생성 스크립트를 3개 수집기 모두에서 차단하고, 저장 단계(`saveIssuesToServer`)에서도 비파괴 기본 복구 스크립트로 안전하게 치환합니다.
+
+---
+
+## [v3.125.10] - 2026-12-24 (KST)
+
+### 🚀 Major New Features & Integrations
+- **중복 데이터 원인·해결방법 자동 판별 및 3가지 대응 방식 추가 (`src/App.tsx`)**:
+  - 동일 오류 코드 중복 항목에 대해 한국어 키워드·바이그램 유사도와 Windows CLI/PowerShell 명령(`sfc`, `dism`, `netsh`, `wsreset`, `slmgr`, `dsregcmd` 등) 비교를 수행해 `유사 중복`, `원인 다름`, `해결법 다름`, `원인·해결법 모두 다름` 4종으로 자동 분류합니다.
+  - 항목별로 **`둘 다 유지` / `해결법 병합` / `중복 삭제`** 3가지 대응 방식을 선택할 수 있으며, 기본값으로 `유사 중복`은 삭제, `해결법 다름`은 최신 항목에 대안 해결 절차·스크립트·참고 URL·지원 OS를 병합 후 정리, `원인 다름`/`모두 다름`은 별도 문서로 유지하도록 설정해 오삭제를 방지합니다.
+  - 각 카드에 `원인 유사도`, `해결법 유사도`, 검출된 주요 명령, `원인·해결방법 상세 비교` 펼치기/접기 UI와 `권장 자동 설정`, `유사 중복만 삭제`, `해결법 다름 일괄 병합`, `모두 유지` 프리셋을 추가하고 버전을 `v3.125.10`으로 동기화했습니다.
+
+---
+
+## [v3.125.9] - 2026-12-24 (KST)
+
+### 📈 UI/UX & Performance Optimizations
+- **데이터베이스 중복 삭제 확인 미리보기 모달 추가 (`src/App.tsx`)**:
+  - `데이터베이스 이슈 검색 · 편집/삭제`의 중복 정리 버튼 클릭 시 바로 일괄 삭제하던 방식 대신, 중복으로 감지된 항목의 **유지(최신)** 내용과 **삭제 대상(중복)** 내용을 나란히 비교할 수 있는 확인 모달을 표시하도록 개선했습니다.
+  - 중복 사유별 필터(`전체`, `ID 중복`, `코드 중복`, `제목 중복`, `카테고리 다름`), 검색어 필터, 개별 체크박스 선택, `카테고리 다른 항목 제외` 일괄 해제 버튼, 40건 단위 `더 보기` 페이징을 지원해 오삭제를 방지합니다.
+  - 삭제 실행 시 최신 서버 목록을 다시 조회한 뒤 선택한 항목만 안전하게 제거(자동 백업 스냅샷 유지)하고 버전을 `v3.125.9`로 동기화했습니다.
+
+---
+
+## [v3.125.8] - 2026-12-24 (KST)
+
+### 🚀 Major New Features & Integrations
+- **대량 데이터 수집 모드 파트별 선택 수집 기능 추가 (`src/App.tsx`)**:
+  - 12개 공식 카테고리(`업데이트`, `네트워크`, `시스템/블루스크린`, `스토어/앱`, `정품인증`, `보안/백신`, `오디오/사운드`, `디스플레이/그래픽`, `하드웨어/드라이버`, `성능/프리징`, `파일 시스템/저장소`, `계정/로그인`)별 토글 선택 UI와 보유 건수 표시를 추가했습니다.
+  - `전체 선택`, `부족 상위 3개`, `선택 해제` 빠른 프리셋과 단일 파트 집중 / 복수 파트 가중 순환 수집 모드를 지원하며, 실행 중 현재 수집 대상 파트를 실시간으로 강조 표시합니다.
+  - 선택한 파트는 브라우저 `localStorage` 및 한도 소진 자동 재개 체크포인트(`BatchResumeCheckpoint.selectedParts`)에 함께 저장되어 중단 후 이어받기 시에도 동일한 파트 구성으로 재개됩니다.
+  - 수집 프롬프트의 허용 카테고리 목록과 가중 선택 범위를 선택된 파트로 엄격히 제한하고, 시스템 버전을 `v3.125.8`로 동기화했습니다.
 
 ---
 

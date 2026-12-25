@@ -1,27 +1,48 @@
-import React, {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import React, { StrictMode, Suspense, useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 import App from './App';
 import './index.css';
+
+declare global {
+  interface Window {
+    __WINFIX_MOUNTED__?: boolean;
+  }
+}
+
+function BootMountSignal() {
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.__WINFIX_MOUNTED__ = true;
+    }
+  }, []);
+  return null;
+}
 
 interface ErrorBoundaryState {
   hasError: boolean;
   error: Error | null;
 }
 
-class AppErrorBoundary extends React.Component<{children: React.ReactNode}, ErrorBoundaryState> {
+class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, ErrorBoundaryState> {
   declare state: ErrorBoundaryState;
-  declare props: {children: React.ReactNode};
+  declare props: { children: React.ReactNode };
 
-  constructor(props: {children: React.ReactNode}) {
+  constructor(props: { children: React.ReactNode }) {
     super(props);
     this.state = { hasError: false, error: null };
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    if (typeof window !== 'undefined') {
+      window.__WINFIX_MOUNTED__ = true;
+    }
     return { hasError: true, error };
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    if (typeof window !== 'undefined') {
+      window.__WINFIX_MOUNTED__ = true;
+    }
     console.error('AppErrorBoundary caught runtime error:', error, errorInfo);
   }
 
@@ -31,6 +52,7 @@ class AppErrorBoundary extends React.Component<{children: React.ReactNode}, Erro
       localStorage.removeItem('cached_category_counts');
       localStorage.removeItem('winfix_db_issues_cache');
       localStorage.removeItem('winfix_github_pages_merged_issues');
+      localStorage.removeItem('winfix_dataset_breakdown_cache');
       if ('serviceWorker' in navigator) {
         const regs = await navigator.serviceWorker.getRegistrations();
         await Promise.all(regs.map(r => r.unregister()));
@@ -40,7 +62,7 @@ class AppErrorBoundary extends React.Component<{children: React.ReactNode}, Erro
         await Promise.all(keys.map(k => caches.delete(k)));
       }
     } catch (_) {}
-    window.location.reload();
+    window.location.replace(window.location.pathname + '?v=' + Date.now());
   };
 
   render() {
@@ -83,8 +105,10 @@ class AppErrorBoundary extends React.Component<{children: React.ReactNode}, Erro
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppErrorBoundary>
-      <App />
+      <BootMountSignal />
+      <Suspense fallback={null}>
+        <App />
+      </Suspense>
     </AppErrorBoundary>
   </StrictMode>,
 );
-

@@ -7,7 +7,6 @@
  * runtime performance by pruning large log datasets from active memory.
  */
 
-import JSZip from 'jszip';
 import { idbSet, idbGet, idbRemove } from './idbStorage';
 
 export interface HiddenLogArchiveMeta {
@@ -146,7 +145,8 @@ export async function compressLogsToHiddenZip(
   const cutoffDateIso = new Date(Date.now() - cutoffDays * 24 * 60 * 60 * 1000).toISOString();
   const fileName = `winfix_hidden_archive_${timestampStr}.zip`;
 
-  // Build JSZip package
+  // Build JSZip package dynamically on demand
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const folderName = `winfix_logs_archive_${now.toISOString().split('T')[0]}`;
   const folder = zip.folder(folderName) || zip;

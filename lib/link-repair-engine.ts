@@ -11,6 +11,7 @@ import {
   classifyAiError,
   getHealthyGeminiCandidates,
   isPublicHostnameLiteral,
+  isValidGeminiKeyFormat,
   loadAiModelRegistry,
   recordRegistryUsage,
   resolveProviderCredentials,
@@ -34,7 +35,7 @@ function getLinkRepairAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.125.7';
+  return '3.125.16';
 }
 const LINK_REPAIR_APP_VERSION = getLinkRepairAppVersion();
 
@@ -682,12 +683,17 @@ export function sanitizeAndDeduplicateLinkProposals(
     .sort((a, b) => getTime(b) - getTime(a));
 
   const seenPair = new Set<string>();
+  const seenOriginalPair = new Set<string>();
   const deduped: LinkRepairProposal[] = [];
   for (const p of sorted) {
     const normProp = String(p.proposedUrl || '').trim().replace(/\/+$/, '').toLowerCase();
+    const normOrig = String(p.originalUrl || (p as any).brokenUrl || '').trim().replace(/\/+$/, '').toLowerCase();
     const pairKey = `${String(p.issueId)}::${normProp}`;
+    const origKey = normOrig ? `${String(p.issueId)}::orig::${normOrig}` : '';
     if (seenPair.has(pairKey)) continue;
+    if (origKey && seenOriginalPair.has(origKey)) continue;
     seenPair.add(pairKey);
+    if (origKey) seenOriginalPair.add(origKey);
     deduped.push(p);
   }
   return deduped.slice(0, 500);
@@ -1692,7 +1698,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
     process.env.GOOGLE_API_KEY ||
     ''
   ).trim();
-  if (effectiveGeminiKey.startsWith('AIza') && effectiveGeminiKey.length >= 30) {
+  if (isValidGeminiKeyFormat(effectiveGeminiKey)) {
     const ai = new GoogleGenAI({
       apiKey: effectiveGeminiKey,
       httpOptions: { timeout: 14000, headers: { 'User-Agent': 'aistudio-build' } }

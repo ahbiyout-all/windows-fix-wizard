@@ -1,6 +1,70 @@
-# Patch Note - System Update (v3.124.2)
+# Patch Note - System Update (v3.125.16)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.124.2`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.125.16`.)
+
+---
+
+## [v3.125.16] - 2026-12-24 (KST)
+
+### 🔧 초기 마운트 타임아웃 복구 · 번들 지연 로딩 코드 분할 · 개발 모드 Service Worker 자가 치유
+- **대용량 동기 번들 차단 제거 & 복구 스크립트 정비 (`index.html`, `src/main.tsx`, `src/App.tsx`, `src/utils/logArchiveManager.ts`, `server.ts`, `vite.config.ts`)**: `src/data/knownIssues.ts`, `JSZip`, 관리자·보조 패널 16종(`recharts`/`prismjs` 포함)을 `React.lazy` 및 동적 `import()` 청크로 분리하고 `winfix_db_issues_cache` 중복 파싱을 제거해 초기 페이로드를 대폭 축소했습니다. `index.html`의 성급한 `4.5초` 강제 덮어쓰기를 `__WINFIX_MOUNTED__` 신호 연동, 로딩 스플래시, `20초` 안전 타임아웃 및 개발 모드 잔류 Service Worker 자동 해제 워커(`server.ts`)로 교체했습니다.
+
+---
+
+## [v3.125.15] - 2026-12-24 (KST)
+
+### 🔍 자아성찰 심층 감사 · 보안 마스킹/복원 정합화 & 전 문서 `v3.125.15` 동기화
+- **시크릿 마스킹·스냅샷 복원 컬렉션·SMTP 배지/모의 알림·`aud-5` 연동 감사 강화 (`server.ts`, `src/App.tsx`, `docs/*`)**: `POST /api/maintenance` 및 `/api/settings/maintenance` 응답에 `maskSystemConfigSecrets`와 공통 `buildMaintenanceReadiness` 요약을 일괄 적용하고, 스냅샷·LKG 복원 `allowedCols`에 6대 로그 컬렉션(`logs_script_rating`·`system_event_logs` 포함)을 일치시켰습니다. SMTP 활성 배지의 비밀번호(`hasSmtpPass`) 검증·`simulated` 테스트 알림 로그 갱신·검색/피드/오류 로그의 불필요한 정적 폴백 제거·자아성찰 API `aud-5` 점검 항목 추가와 `/docs/` 11종·전체 코드 `v3.125.15` 동기화를 완료했습니다.
+
+---
+
+## [v3.125.14] - 2026-12-24 (KST)
+
+### 🔧 운영 로그·SMTP 알림·워치독 하트비트·AI 키 상태 & 관리자 준비 상태 점검
+- **가짜 이벤트 로그 재시드 제거 & 실제 운영 이벤트 미러링 (`server.ts`, `src/components/SystemEventLogPanel.tsx`, `data/system_event_logs.json`)**: `2026-11-16~17` 초기 샘플 50건 자동 재시드를 제거·초기화하고 `logSyncEvent` 실행 시 실제 운영 이벤트를 `system_event_logs.json`에 미러링(XML 이스케이프)하도록 전환했습니다.
+- **SMTP 샌드박스 상태 정직화 · 워치독 하트비트 · AI `degraded` 안내 (`server.ts`, `src/App.tsx`)**: SMTP 미설정 시 `sendEmailAlert`가 `success: false, simulated: true`를 반환하고 경고 배너로 안내하며, `runCollectorCadenceWatchdog`가 스킵 시에도 `lastCheckedAt` 하트비트를 기록하고 `GET /api/ai/key-status`가 실패 이력만 남은 경우 `degraded`와 활성 폴백을 표시합니다.
+
+---
+
+## [v3.125.13] - 2026-12-24 (KST)
+
+### 🚀 중복 정리 후 자동 GitHub 동기화 연동 (`v3.125.13`)
+- **원격 재병합 복원 방지 (`src/App.tsx`)**: `데이터베이스 이슈 검색 · 편집/삭제` 중복 정리 모달에 **`정리 후 자동으로 GitHub 동기화`** 기본 활성 옵션을 추가해 삭제·병합 반영 직후 `overwriteRemote: true`로 `POST /api/github/push-to-repo`를 자동 호출합니다.
+
+---
+
+## [v3.125.12] - 2026-12-24 (KST)
+
+### 🔧 GitHub 자동 통합 no-op 방지 & 링크 제안 중복 정리 (`v3.125.12`)
+- **부팅 자동 통합 정규화 · 제안 199건 정합화 (`server.ts`, `lib/link-repair-engine.ts`)**: `localByTitle` 조회 및 no-op 변경 감지로 부팅 시 반복 갱신/과집계 로그를 제거하고, `sanitizeAndDeduplicateLinkProposals`의 `issueId::originalUrl` 중복 제거 및 `persistWatchdogState` 오류 로깅을 보강했습니다.
+
+---
+
+## [v3.125.11] - 2026-12-24 (KST)
+
+### 🚀 AI 데이터 생성 표준 규칙 통합 · 동일 코드 상이 원인 수집 허용 & 파괴적 스크립트 차단 (`v3.125.11`)
+- **`lib/issue-generation-standards.ts` 신설 및 3개 수집기 일원화 (`src/App.tsx`, `server.ts`, `scripts/github-collector.ts`)**: 앱·서버·GitHub 수집기의 12개 공식 카테고리, 부족 서브토픽 힌트, 표준 프롬프트, `strict2xx` 링크 검증, 동일 코드라도 원인/해결법이 다르면 허용하는 중복 판별, `hasDestructivePowerShellCommand` 비파괴 보안 가드를 단일 모듈로 통합했습니다.
+
+---
+
+## [v3.125.8 ~ v3.125.10] - 2026-12-24 (KST)
+
+### 🚀 파트별 선택 수집 · 중복 미리보기 모달 · 원인/해결법 유사도 기반 3가지 대응 방식
+- **파트별 수집 & 중복 정밀 정리 (`src/App.tsx`)**: `v3.125.8`에서 12개 카테고리 토글/우선 프리셋/체크포인트 연동을 추가했고, `v3.125.9`에서 유지(최신) vs 삭제 대상 나란히 비교 미리보기 모달을 구현했으며, `v3.125.10`에서 키워드·바이그램·명령어 비교 기반 4종 분류(`유사 중복`/`원인 다름`/`해결법 다름`/`모두 다름`)와 **`둘 다 유지` / `해결법 병합` / `중복 삭제`** 3가지 대응 방식을 지원합니다.
+
+---
+
+## [v3.125.5 ~ v3.125.7] - 2026-12-22 ~ 2026-12-23 (KST)
+
+### 🔧 감사 로그/루프백 오탐 해소 · 12개 카테고리 일괄 동기화 · 모델 레지스트리 버전 동적 참조
+- **관리자 로그·보안·카테고리 안정화 (`server.ts`, `src/App.tsx`, `lib/ai-resilience-router.ts`, `scripts/github-collector.ts`)**: `logs/summary`·`export-all-zip` 라우트 순서 충돌 및 7번째 로그(`script_rating`) 버튼 무반응 수정, 루프백 자동 차단 오탐 해소, 감사 로그 스키마 통일, `계정/로그인` 포함 12종 카테고리 일원화, `package.json` 동적 버전 참조를 적용했습니다.
+
+---
+
+## [v3.125.0 ~ v3.125.4] - 2026-12-21 (KST)
+
+### 🚀 백업 복원 GitHub 자동 푸시 · 레거시 타임스탬프/카테고리 일괄 정규화 · 가이드북 분할 렌더링
+- **복원·데이터 정합화·성능 최적화 (`server.ts`, `src/App.tsx`, `data/issues.json`)**: `Dry-Run` 복원 직후 안전 병합/이중 확인 원격 덮어쓰기 GitHub 푸시(`v3.125.0`), 873개 레거시 Timestamp ISO 정규화(`v3.125.1`), 중복 카테고리 134건 12종 통합(`v3.125.2`), `Windows Server` 접두사 OS 필터(`v3.125.3`), 20건 분할 렌더링 및 초기 CPU 병목 제거(`v3.125.4`)를 완료했습니다.
 
 ---
 

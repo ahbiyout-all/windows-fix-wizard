@@ -1,4 +1,4 @@
-# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.124.2)
+# 📝 구글 블로거 [작성 모드 (서식 있는 텍스트)] 전용 포스팅 문서 (v3.125.16)
 
 > **안내**: 본 문서는 구글 블로거(Blogger / Blogspot)의 **[작성 모드 (서식 있는 텍스트)]** 에디터에 그대로 드래그하여 복사/붙여넣기(`Ctrl+C` → `Ctrl+V`)하여 바로 발행할 수 있도록 최적화된 서식 텍스트 포스팅 문서입니다.  
 > 지정된 순서: **1.제목 → 2.본문 → 3.업데이트 → 4.앱 그림 → 5.다운로드 → 6.버전정보 → 7.시스템 요구 사항 → 8.제작자 및 공식 채널 안내 → 9.전체 업데이트 → 10.추천 태그**를 엄격히 준수합니다.
@@ -6,7 +6,7 @@
 ---
 
 # [1. 제목]
-[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.124.2)
+[윈도우 오류 해결] 블루스크린·업데이트 오류 AI 4단계 마법사로 안전하게 자가치료하는 방법 (Windows Fix Wizard v3.125.16)
 
 ---
 
@@ -22,13 +22,17 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 2. **복구 스크립트 사전 안전 검증 & 자동 롤백 래퍼**: 실행 전 AST 보안 분석과 17종 품질 린트(`Pre-Flight`)를 통과한 스크립트만 제공하며, **자동 롤백 옵션**을 켜면 실행 직전 `Checkpoint-Computer` 복원 지점과 수정 대상 레지스트리 백업(`Restore_Registry.cmd`)을 스크립트 상단에 자동으로 결합합니다.
 3. **WebAssembly PowerShell 샌드박스 & 실행 기록 사이드바**: 내 PC에 스크립트를 바로 실행하기 전에 브라우저 격리 샌드박스에서 동작을 미리 시험해 보고, 성공한 진단 명령을 `localStorage` 실행 기록 사이드바에서 언제든 1-클릭 재실행·편집할 수 있습니다.
 4. **Google Gemini AI 실시간 검색 그라운딩 & 하이브리드 무가입·무키 자동 발굴 풀**: 최신 Windows 11(24H2/23H2)·Windows 10 패치 이슈까지 실시간 검색 그라운딩과 하이브리드 무키 자동 발굴·자동 교체 라우터로 끊김 없이 진단합니다.
-5. **220+ 공인 데이터베이스 & 3시간 주기 GitOps 자율 수집**: 검증된 내장 가이드북과 3시간마다(`17 */3 * * *`) 자동 업데이트되는 GitHub Actions 기반 해결책 피드를 IndexedDB 오프라인 캐시로 빠르게 검색할 수 있습니다.
+5. **1,680+ 공인 데이터베이스 & 3시간 주기 GitOps 자율 수집**: 검증된 내장 가이드북(12대 공식 카테고리)과 3시간마다(`17 */3 * * *`) 자동 업데이트되는 GitHub Actions 기반 해결책 피드를 IndexedDB 오프라인 캐시로 빠르게 검색할 수 있습니다.
 6. **100% 무료·무가입·무설치 오픈소스 웹 앱**: 별도 회원가입이나 로그인, 클라우드 DB 과금 없이 브라우저에서 즉시 모든 진단·추천·보관함 기능을 사용 가능하며, 바탕화면 바로가기 및 PWA 앱 설치도 지원합니다.
 
 ---
 
 # [3. 업데이트]
-### 🚀 이번 v3.124.2 최신 버전 주요 업데이트 안내
+### 🚀 이번 v3.125.16 최신 버전 주요 업데이트 안내
+- **페이지 마운트 복구 · 초대형 번들 지연 로딩 코드 분할 & Service Worker 자가 치유 (v3.125.16)**: 정적 import 되던 `knownIssues.ts`(`13.94 MB`)·`jszip`·16종 관리자/보조 패널을 `React.lazy` 및 동적 청크로 분리하고 초기 동기 `localStorage` 다중 파싱을 제거해 초기 로딩 지연을 근본 해소했습니다. 또한 `index.html` 부팅 스플래시(20초 워치독 · 스크립트/모듈 에러 캡처)와 개발 서버 `/sw.js`·`/workbox-*.js` 자가 등록 해제 미들웨어·정적 HTML/SW `Cache-Control: no-store` 및 `knownIssues` Workbox 프리캐시 제외(`globIgnores`)를 적용해 `Mount timeout` 화면 멈춤을 방지합니다.
+- **자아성찰 심층 감사 · 보안 시크릿 마스킹 · SMTP 준비 상태 & 실시간 운영 이벤트 파이프라인 정비 (v3.125.14 ~ v3.125.15)**: 유지보수·설정 API(`POST /api/maintenance`, `/api/settings/maintenance`) 응답에 `maskSystemConfigSecrets`와 공통 `buildMaintenanceReadiness` 요약을 적용하고, 스냅샷·LKG 복원에 6대 로그 컬렉션(`logs_script_rating`, `system_event_logs` 포함)을 일원화했습니다. 가짜 이벤트 샘플 재시드 제거 및 실시간 운영 이벤트 미러링(XML 이스케이프), SMTP 미설정 시 `simulated: true` 샌드박스 정직 표기·비밀번호 검증 배지, `runCollectorCadenceWatchdog` 점검 하트비트 기록, `GET /api/ai/key-status` `degraded` 폴백 진단 및 `aud-5` 연동 감사 항목을 추가했습니다.
+- **중복 정리 후 자동 GitHub 동기화 · 원인/해결법 분석 3가지 대응 & 공통 AI 생성 표준 통합 (v3.125.8 ~ v3.125.13)**: `lib/issue-generation-standards.ts`로 앱·서버·GitHub 수집기의 12개 공식 카테고리, 파괴적 PowerShell 차단(`hasDestructivePowerShellCommand`), `strict2xx` 링크 검증, **동일 오류 코드라도 원인·해결법이 다르면 수집 허용** 기준을 통일했습니다. 또한 파트별 선택 수집과 유지/삭제 나란히 비교 미리보기 모달, 원인·해결법·명령어 유사도 기반 **`둘 다 유지` / `해결법 병합` / `중복 삭제`** 3가지 대응 및 정리 직후 GitHub `overwriteRemote` 자동 동기화를 지원합니다.
+- **가이드북 20건 분할 렌더링 · 레거시 타임스탬프/카테고리 정합화 · 백업 복원 GitHub 푸시 (v3.125.0 ~ v3.125.7)**: 초기 20건 분할 렌더링(`더 보기` 페이징)으로 로딩 병목을 제거하고, 873개 레거시 타임스탬프 ISO 정규화 및 134건 카테고리 12종 통합, `Windows Server` 접두사 OS 필터, `Dry-Run` 백업 복원 직후 안전 병합/원격 덮어쓰기 GitHub 푸시, 7번째 로그(`script_rating`) 버튼과 `logs/summary` 라우트 순서 충돌·루프백 오탐 차단을 완료했습니다.
 - **깨진 참고 링크 워크벤치 동작 고도화 & 단일 계층 플랫 UI 개선 (v3.124.2)**: 자가 복구 판정·수동 스캔에 잘못된 Learn 경로 및 차단 출처 패턴 검사를 통합하고, `blocked-sources`·`clear-cooldowns`·실시간 `verify-url` 관리자 API를 추가했습니다. 중첩 박스를 제거한 4-메트릭 진행률/비중 요약, `차단 출처` 관리 탭 포함 5탭 구성, 검색·엔진 필터·`20건씩` 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사 및 자연어 상태 표기를 적용했습니다.
 - **부족 카테고리 가중 우선 수집 · 반복 깨진 링크 출처 차단 · 격리 AI 모델 정리 & 관리자/모바일 UX 고도화 (v3.124.0)**: `파일 시스템/저장소`·`성능/프리징` 등 부족 카테고리와 하위 주제를 부족도 제곱 가중치로 우선 수집하고 `ko-kr`/`en-us` 로케일 URL 규칙과 `protectedBroadPrefixes` 안전 가드를 적용한 `data/blocked_link_sources.json`(8건 차단)을 도입했습니다. `pruneAndRebalanceRegistryModels()`로 격리된 무키 모델 4종과 고아 벤치마크 2건을 정리해 실사용 검증 모델 순으로 재정렬하고, 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(`X`)·단일 행 가로 스냅 스크롤 필터·`필터 초기화` 버튼을 추가했습니다.
 - **대량 데이터 수집 모드 전 AI 한도 소진 시 안전 저장/동기화 자동 중지 · 최단 복구 시각 자동 예약 & 체크포인트 이어받기 (v3.123.23)**: 장시간 대량 수집 중 모든 AI 프로바이더의 일일 한도(RPD)·분당 쿨다운이 소진되면 `handleQuotaExhaustionAutoStopAndSchedule`가 기존 `stagedIssues`와 `pendingGitOpsCommit`을 무경고(`auto-stop`) 방식으로 안전 저장·GitOps 동기화한 뒤 수집을 중지합니다. 동시에 서버 `GET /api/ai/recovery-window`가 Gemini 일일 리셋(PT 자정+5분)·429 쿨다운·OpenCode/HuggingFace/무키 풀 서킷 중 가장 빠른 복구 시각을 보안 마스킹 없이 산출해 `localStorage`(`winfix_batch_resume_checkpoint`)에 체크포인트를 보존하며, `HH:MM:SS` 실시간 카운트다운, `visibilitychange`/타이머 자동 이어받기(최대 6회), `지금 즉시 재개`·`예약 취소` 제어 및 관리자 감사 로그 기록을 제공합니다.
@@ -56,7 +60,7 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  🛠️ Windows Fix Wizard                                  v3.124.2 [Online] │
+│  🛠️ Windows Fix Wizard                                 v3.125.16 [Online] │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  모드: [🎯 4단계 증상 진단 마법사]  |  [🔍 오류코드 · 🎤 음성 직접 검색]    │
 │  Step 1 영역 선택 ─► Step 2 세부 증상 ─► Step 3 Win11/10·롤백 ─► Step 4 결과 │
@@ -71,8 +75,8 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 │    └────────────────────────────────────────────────────────────────────┘  │
 │    [📋 안전 복사]  [⚡ 샌드박스 시험(실행기록)]  [⭐ 추천]  [📄 PDF 리포트] │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  📚 220+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD]   │
-│  [네트워크] [성능/프리징] [파일시스템/SSD] [드라이버] [보안/스토어]         │
+│  📚 1,680+ 공인 가이드북 + 3시간 주기 GitOps 피드: [전체] [업데이트] [BSOD] │
+│  [네트워크] [성능/프리징] [파일시스템/저장소] [드라이버] [계정/로그인]       │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -101,23 +105,23 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 # [6. 버전정보]
 | 항목 | 사양 및 정보 |
 | :--- | :--- |
-| **소프트웨어 버전** | **v3.124.2 (Official Stable Release)** |
-| **최신 업데이트 일자** | 2026년 12월 20일 (KST) |
+| **소프트웨어 버전** | **v3.125.16 (Official Stable Release)** |
+| **최신 업데이트 일자** | 2026년 12월 24일 (KST) |
 | **소프트웨어 라이선스** | MIT License (개인 및 기업 무상 무료 이용 가능) |
 | **기술 스택** | React 19, TypeScript, Express Node.js, Tailwind CSS v4, Motion |
 | **AI 진단 엔진** | Google Gemini API (Search Grounding · 멀티키 페일오버) + 14종 무료/무키 AI(OpenCode Zen $0 포함) 및 하이브리드 자동 발굴 라우터 (`keyless-auto`) |
-| **데이터 및 보안 아키텍처** | Zero Cloud DB (`220+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
+| **데이터 및 보안 아키텍처** | Zero Cloud DB (`1,680+` 공인 DB + 3시간 주기 GitOps 피드 + IndexedDB) · AES-256-GCM 비공개 관리자 금고 |
 
 ---
 
 # [7. 시스템 요구 사항]
 | 구성 요소 | 최소 및 권장 사양 |
 | :--- | :--- |
-| **지원 운영체제** | Windows 11 (24H2, 23H2 등 전 빌드), Windows 10 |
+| **지원 운영체제** | Windows 11 (24H2, 23H2 등 전 빌드), Windows 10, Windows Server |
 | **지원 웹 브라우저** | Google Chrome, Microsoft Edge, Mozilla Firefox, Naver Whale, Safari 최신 버전 |
 | **음성 인식 (STT)** | Chrome 또는 Edge 브라우저 (Web Speech API 지원) 권장 |
 | **스크립트 실행 권한** | Windows PowerShell 관리자 권한 (`Run as Administrator`) |
-| **오프라인 지원** | 최초 접속 후 220+ 내장 가이드북 및 IndexedDB 캐시 오프라인 검색 지원 |
+| **오프라인 지원** | 최초 접속 후 1,680+ 내장 가이드북 및 IndexedDB 캐시 오프라인 검색 지원 |
 
 ---
 
@@ -131,8 +135,17 @@ Windows 11이나 Windows 10 PC를 업무, 학업, 게임으로 사용하다 보�
 ---
 
 # [9. 전체 업데이트]
-*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.124.2`까지의 **주요 기능 개선 히스토리**입니다)*
+*(Windows Fix Wizard `v3.0.0`부터 현재 `v3.125.16`까지의 **주요 기능 개선 히스토리**입니다)*
 
+- **v3.125.16 (2026-12-24)**: 페이지 마운트 복구 — `knownIssues.ts`·`jszip`·16개 패널 `React.lazy` 지연 로딩 분할, 초기 동기 `localStorage` 파싱 최소화, `index.html` 20초 워치독·부팅 스플래시, 개발 서버 `/sw.js`·`/workbox-*.js` 자가 해제 미들웨어 및 `Cache-Control: no-store`·Workbox `globIgnores` 적용
+- **v3.125.15 (2026-12-24)**: 자아성찰 심층 감사 — `POST /api/maintenance` 및 `/api/settings/maintenance` 시크릿 마스킹 일관화·공통 `buildMaintenanceReadiness` 적용, 스냅샷/LKG 복원에 6대 로그 컬렉션 일원화, SMTP 비밀번호 검증 배지·`simulated` 모의 알림 로그 갱신·`aud-5` 연동 감사 추가 및 전체 코드·`/docs/` 11종 `v3.125.15` 동기화
+- **v3.125.14 (2026-12-24)**: 가짜 이벤트 로그 샘플 50건 자동 재시드 제거 및 실제 운영 이벤트 미러링(XML 이스케이프), SMTP 미설정 시 `simulated: true` 샌드박스 정직 표기, 워치독 점검 하트비트 기록, AI 키 `degraded` 폴백 진단 및 관리자 연동 준비 상태 요약 추가
+- **v3.125.13 (2026-12-24)**: 중복 정리 모달에 `정리 후 자동으로 GitHub 동기화` 기본 활성 옵션(`overwriteRemote: true`)을 추가해 삭제·병합 결과가 원격 재병합 시 되살아나지 않도록 차단
+- **v3.125.12 (2026-12-24)**: GitHub 부팅 자동 통합 `localByTitle` 정규화·no-op 갱신 차단 및 `link_repair_proposals.json` `issueId::originalUrl` 중복 정리(202→199건)
+- **v3.125.11 (2026-12-24)**: `lib/issue-generation-standards.ts`로 앱·서버·GitHub 수집기 12개 카테고리·프롬프트·`strict2xx` 링크 검증·파괴적 PowerShell 차단(`hasDestructivePowerShellCommand`) 통합 및 동일 코드 상이 원인 수집 허용
+- **v3.125.8 ~ v3.125.10 (2026-12-24)**: 대량 수집 파트별 선택 수집·체크포인트 연동, 중복 삭제 나란히 비교 미리보기 모달, 원인·해결법·명령어 유사도 기반 **`둘 다 유지` / `해결법 병합` / `중복 삭제`** 3가지 대응 방식 추가
+- **v3.125.5 ~ v3.125.7 (2026-12-22 ~ 2026-12-23)**: 관리자 로그 `script_rating` 버튼 및 `logs/summary`·`export-all-zip` 라우트 순서 수정, 루프백 자동 차단 오탐 해소, 12종 카테고리 일원화, `package.json` 동적 버전 참조 적용
+- **v3.125.0 ~ v3.125.4 (2026-12-21)**: `Dry-Run` 백업 복원 직후 GitHub 자동 푸시, 873개 레거시 Timestamp ISO 정규화, 중복 카테고리 134건 12종 통합, `Windows Server` 접두사 OS 필터 및 가이드북 20건 분할 렌더링 최적화
 - **v3.124.2 (2026-12-20)**: 깨진 참고 링크 워크벤치 동작 고도화(`blocked-sources`·`clear-cooldowns`·실시간 `verify-url` API, 자가 복구/수동 스캔 차단 패턴 통합, URL별 실패 원인 분류) 및 단일 계층 플랫 UI(5탭, 검색·엔진 필터, 페이지네이션, 배치 정책 인라인 편집, 건너뜀 사유 펼침, 원클릭 복사, 자연어 상태 표기) 개선
 - **v3.124.0 (2026-12-20)**: 부족 카테고리 가중 우선 수집(`파일 시스템/저장소`·`성능/프리징`), 반복 깨진 링크 출처 차단 레지스트리(`data/blocked_link_sources.json`, 8건 차단) 및 정상 문서 접두사 보호, 격리 무키 AI 모델 4종 정리·재정렬(`pruneAndRebalanceRegistryModels`), 관리자 4-메트릭 요약 스트립 및 모바일 검색 지우기(`X`)·단일 행 가로 스냅 스크롤 필터·`필터 초기화` 개선
 - **v3.123.23 (2026-12-17)**: 대량 데이터 수집 모드 전 AI 한도 소진 대응 — `stagedIssues`·`pendingGitOpsCommit` 무경고(`auto-stop`) 안전 저장/GitOps 동기화 후 자동 중지, `GET /api/ai/recovery-window` 최단 한도 리셋·쿨다운 해제 시각 계산 및 `localStorage` 체크포인트(`winfix_batch_resume_checkpoint`) 영속화, `HH:MM:SS` 실시간 카운트다운·`visibilitychange`/타이머 자동 이어받기(최대 6회)·`지금 즉시 재개`/`예약 취소` 제어 및 관리자 로그 기록 구현
