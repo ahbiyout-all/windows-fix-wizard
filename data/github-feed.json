@@ -3,7 +3,7 @@
   "modelUsed": "Pollinations (gpt-oss) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 1702,
+  "totalIssuesCount": 1703,
   "source": "watchdog-catchup",
   "newIssues": [
     {
@@ -25,5 +25,5 @@
       "category": "디스플레이/그래픽"
     }
   ],
-  "updatedAt": "2026-12-25T10:35:38.357Z"
+  "updatedAt": "2026-12-25T10:37:43.267Z"
 }
