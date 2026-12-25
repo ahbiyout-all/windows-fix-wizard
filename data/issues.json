@@ -65309,5 +65309,50 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-25T18:40:03.742+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890018",
+    "title": "Windows 11/10 오디오 끝점 초기화 실패: AUDCLNT_E_NOT_INITIALIZED (0x88890018) — WASAPI 독점 모드/오디오 엔진 세션 데드락 진단 및 복구",
+    "title_en": "Windows 11/10 audio endpoint initialization failure: AUDCLNT_E_NOT_INITIALIZED (0x88890018) — WASAPI exclusive-mode and audio engine session deadlock diagnosis and recovery",
+    "symptoms": "음악/영상 재생 시 '오디오 장치를 사용할 수 없습니다' 또는 무음이 발생하고, 이벤트 뷰어에 AUDCLNT_E_NOT_INITIALIZED(0x88890018)가 반복 기록됩니다. 특정 앱이 WASAPI 독점 모드(exclusive mode)로 스트림을 열 때 오디오 엔진(audiosrv)과 오디오 엔드포인트 빌더(AudioEndpointBuilder)가 서로 세션을 잡고 있어 새 스트림이 초기화되지 않는 경우가 대표적입니다. 다른 앱은 정상인데 특정 앱(게임/녹음/가상 오디오 케이블 경유 앱)에서만 실패하거나, 독점 모드 해제 후 정상으로 돌아오면 이 원인일 가능성이 높습니다. 재부팅 후 잠시 정상이다가 부하가 걸리면 다시 실패하는 패턴도 흔합니다.",
+    "symptoms_en": "Playback produces 'audio device unavailable' or silence, and Event Viewer repeatedly logs AUDCLNT_E_NOT_INITIALIZED (0x88890018). This often occurs when an app opens a WASAPI exclusive-mode stream while the audio engine (audiosrv) and AudioEndpointBuilder hold conflicting session/endpoint state, so new streams cannot initialize. Other apps may work fine while a specific app (games, recording apps, or apps routed through virtual audio cables) fails; releasing exclusive mode may temporarily restore audio. A pattern where the system is fine after reboot but fails under load is common.",
+    "script": "# Requires Administrator\n# Diagnose audio service/device state and check for exclusive-mode related failures (read-only)\nWrite-Host 'Checking Windows audio services and endpoint state...'\nGet-Service audiosrv, AudioEndpointBuilder, AudioSrv -ErrorAction SilentlyContinue | Select-Object Name, Status, StartType\nWrite-Host '--- Audio endpoints ---'\nGet-PnpDevice -Class AudioEndpoint -ErrorAction SilentlyContinue | Select-Object Status, FriendlyName, InstanceId\nWrite-Host '--- Recent audio-related Event Viewer entries ---'\nGet-WinEvent -FilterHashtable @{LogName='System'; ProviderName=@('Microsoft-Windows-Audio','Microsoft-Windows-AudioEndpointBuilder')} -MaxEvents 30 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List\nWrite-Host '--- Check for active audio sessions (requires AudioDeviceCmdlets or similar; fallback) ---'\nGet-Process | Where-Object { $_.ProcessName -match 'audio|sound|player|cable' } | Select-Object Name, Id, CPU\nWrite-Host 'If a specific app fails only in exclusive mode, test shared mode in that app or disable exclusive mode for the device.'",
+    "manualSteps": [
+      "1단계: 문제가 특정 앱에서만 발생하는지 확인합니다. 해당 앱의 설정에서 '독점 모드(Exclusive mode)' 또는 'WASAPI 독점 모드'를 해제하고 공유 모드로 재생해 증상이 사라지는지 확인합니다.",
+      "2단계: 서비스(services.msc)에서 Windows 오디오(audiosrv), 오디오 엔드포인트 빌더(AudioEndpointBuilder) 상태를 확인하고, 필요 시 Windows 오디오 서비스를 재시작한 뒤 앱을 다시 실행합니다.",
+      "3단계: 설정 > 시스템 > 소리에서 출력 장치를 기본 장치로 지정하고, 장치 속성에서 고급 탭의 샘플레이트/비트 깊이를 앱과 호환되는 값(예: 16비트 44.1kHz)으로 낮춰 테스트합니다.",
+      "4단계: 이벤트 뷰어 > 시스템 로그에서 0x88890018 발생 시각과 함께 오디오 관련 드라이버/장치 이벤트를 확인하고, 문제가 지속되는 오디오 드라이버를 제조사 최신 버전으로 업데이트하거나 이전 버전으로 롤백합니다.",
+      "5단계: 재부팅 후 부하가 걸리는 작업(다중 앱 재생, 가상 오디오 케이블 사용 등)에서 재발 여부를 확인하고, 재발하면 오디오 장치 재열거(장치 관리자에서 오디오 장치 제거 후 스캔) 및 오디오 스택 재설치(필요 시) 순으로 진행합니다."
+    ],
+    "manualSteps_en": [
+      "Step 1: Determine whether the failure is app-specific. In the affected app's settings, disable exclusive mode (WASAPI exclusive) and test shared-mode playback to see if symptoms resolve.",
+      "Step 2: Open Services (services.msc), verify Windows Audio (audiosrv) and Audio Endpoint Builder are running, restart the Windows Audio service if needed, then relaunch the app.",
+      "Step 3: In Settings > System > Sound, set the correct output as default, and in device properties > Advanced set a compatible sample rate/bit depth (e.g., 16-bit 44.1 kHz) and retest.",
+      "Step 4: Check Event Viewer > System for 0x88890018 timestamps and related audio driver/device events; update the active audio driver to the latest vendor version or roll back if the issue started after an update.",
+      "Step 5: Reboot and retest under load (multiple apps, virtual audio cable use). If it recurs, re-enumerate the audio device in Device Manager (remove and rescan) and, if needed, repair/reinstall the audio stack."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/audclnt-streamflags-xxx-constants"
+    ],
+    "searchKeywords": [
+      "AUDCLNT_E_NOT_INITIALIZED",
+      "0x88890018",
+      "WASAPI exclusive mode",
+      "audiosrv deadlock",
+      "오디오 끝점 초기화"
+    ],
+    "isLatest": true,
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T18:40:07.405+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-25T18:40:07.405+09:00",
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798191607482-0"
   }
 ]
