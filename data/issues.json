@@ -65202,5 +65202,134 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-25T19:33:20.487+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED",
+    "title": "WASAPI 독점 모드 오디오 끊김 및 초기화 실패 — 레거시 앱의 공유 모드 폴백 문제",
+    "title_en": "WASAPI Exclusive Mode Audio Glitches and Initialization Failure — Legacy App Fallback to Shared Mode",
+    "symptoms": "레거시 오디오 앱이나 구형 게임/인코더가 WASAPI 독점 모드(exclusive mode)로 출력을 시도할 때 샘플 레이트·채널 협상이 실패하거나 간헐적 끊김, 무음, 장치 재열거가 발생합니다. 원인은 최신 Windows 11/10의 오디오 엔진과 레거시 드라이버 간 독점 모드 협상 불일치이며, 공유 모드로 전환하면 정상 동작하는 경우가 많습니다.",
+    "symptoms_en": "Legacy audio apps, older games, or encoders attempt WASAPI exclusive mode output and encounter sample-rate/channel negotiation failures, intermittent crackling, silence, or endpoint re-enumeration. The cause is an exclusive-mode negotiation mismatch between the modern Windows audio engine and legacy drivers; switching to shared mode often restores audio.",
+    "script": "$ErrorActionPreference='Continue'; $p='HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render'; Get-ChildItem $p -ErrorAction SilentlyContinue | ForEach-Object { $props=(Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue); if ($props) { [PSCustomObject]@{ Id=$_.PSChildName; FriendlyName=$props.FriendlyName; State=$props.State } } } | Format-Table -AutoSize",
+    "manualSteps": [
+      "문제 앱과 오디오 장치를 확인한 뒤, 해당 앱의 사운드 출력 설정에서 독점 모드(Exclusive Mode) 옵션을 끄고 공유 모드로 전환합니다.",
+      "설정 > 시스템 > 소리에서 출력 장치를 선택하고 장치 속성에서 고급 > 기본 형식(샘플 레이트/비트)을 앱과 동일하게 맞춘 뒤 테스트합니다.",
+      "오디오 서비스(Windows Audio, Windows Audio Endpoint Builder)를 재시작하고 장치를 다시 연결한 다음 앱을 재실행합니다.",
+      "문제가 지속되면 Realtek/Intel SST 등 오디오 드라이버를 제조사 공식 버전으로 재설치하고 Windows 업데이트를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Identify the affected app and audio device, then in the app's sound output settings disable exclusive mode and switch to shared mode.",
+      "In Settings > System > Sound, select the output device, open device properties, set the advanced default format (sample rate/bit depth) to match the app, and test.",
+      "Restart the Windows Audio and Windows Audio Endpoint Builder services, reconnect the device, and relaunch the app.",
+      "If the issue persists, reinstall the audio driver (such as Realtek/Intel SST) from the manufacturer's official source and check Windows Update."
+    ],
+    "searchKeywords": [
+      "WASAPI exclusive mode",
+      "오디오 독점 모드",
+      "오디오 끊김",
+      "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED",
+      "공유 모드"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audiosessiontypes/ne-audiosessiontypes-audclnt_sharemode"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194926206-0",
+    "createdAt": "2026-12-25T19:34:18.805+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:35:31.267+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x80070103",
+    "title": "그래픽 드라이버 패키지 설치 후 다중 모니터 재열거와 DPI 배율 불일치 진단 (0x80070103)",
+    "title_en": "Graphics Driver Package Installation Causing Multi-Monitor Re-enumeration and DPI Scaling Mismatch (0x80070103)",
+    "symptoms": "그래픽 드라이버 패키지를 업데이트한 뒤 일부 모니터가 재열거되면서 창 위치가 바뀌거나, 앱마다 DPI 배율이 달라져 흐릿하게 표시되거나 깜빡임이 발생합니다. 0x80070103은 설치 가능한 드라이버 업데이트/패키지 처리 문제와 관련될 수 있으며, 기존 드라이버 패키지와 새 패키지가 공존할 때 디스플레이 재열거가 반복될 수 있습니다.",
+    "symptoms_en": "After updating a graphics driver package, some monitors re-enumerate and window positions change, or apps display blurry content or flicker because DPI scaling differs per app. 0x80070103 can relate to driver update/package installation processing issues, and repeated display re-enumeration may occur when old and new driver packages coexist.",
+    "script": "Get-WindowsDriver -Online | Where-Object { $_.ClassName -eq 'Display' } | Select-Object Driver, ProviderName, OriginalFileName, Version | Format-Table -AutoSize; Get-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' -ErrorAction SilentlyContinue | Select-Object *",
+    "manualSteps": [
+      "드라이버 설치 전후 모니터 수와 배치, 앱별 DPI 설정, 증상 발생 시간을 기록합니다.",
+      "설정 > 디스플레이 > 배율에서 각 모니터의 배율을 확인하고, 앱별 고대비/배율 재정의가 필요한지 점검합니다.",
+      "장치 관리자의 디스플레이 어댑터 및 모니터 항목을 확인해 재열거가 반복되는지 관찰하고, 가능하면 이전 드라이버 버전으로 롤백합니다.",
+      "설치 로그와 이벤트 뷰어 기록을 수집해 0x80070103 발생 시점과 드라이버 패키지 처리 순서를 대조합니다."
+    ],
+    "manualSteps_en": [
+      "Record monitor count and layout before/after driver installation, per-app DPI settings, and when symptoms occur.",
+      "Check scaling per display under Settings > Display > Scale and review whether per-app DPI overrides are needed.",
+      "Observe Display adapters and Monitors in Device Manager for repeated re-enumeration and roll back to a previous driver version if possible.",
+      "Collect installation logs and Event Viewer records to correlate 0x80070103 with driver package processing order."
+    ],
+    "searchKeywords": [
+      "0x80070103",
+      "graphics driver package",
+      "multi-monitor re-enumeration",
+      "DPI scaling mismatch",
+      "display driver update"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194931287-1",
+    "createdAt": "2026-12-25T19:35:24.870+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:35:34.467+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0005",
+    "title": "DXGI_ERROR_DEVICE_REMOVED (0x887A0005) 기업 환경에서 GPU 제거 오류와 드라이버/전원 상태 진단",
+    "title_en": "DXGI_ERROR_DEVICE_REMOVED (0x887A0005): Diagnosing GPU Removal Errors in Enterprise Environments",
+    "symptoms": "기업 환경의 다중 GPU/가상 디스플레이/전원 관리 구성에서 그래픽 앱이 DXGI_ERROR_DEVICE_REMOVED(0x887A0005)로 종료되거나 장치가 제거된 것처럼 동작합니다. 드라이버가 장치를 복구 불가로 제거하거나, 전원/열 관리, 드라이버 충돌, GPU 스케줄러 문제가 겹칠 때 발생할 수 있으며, 단순 재시작으로 반복되면 하드웨어/드라이버/전원 정책을 함께 점검해야 합니다.",
+    "symptoms_en": "In enterprise environments with multi-GPU, virtual displays, or power management, a graphics app may exit with DXGI_ERROR_DEVICE_REMOVED (0x887A0005) or the device may appear removed. This can occur when the driver removes the device as unrecoverable, or when power/thermal management, driver conflicts, or GPU scheduler issues overlap; repeated recurrence after a simple restart requires checking hardware, drivers, and power policy together.",
+    "script": "Get-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status, AdapterCompatibility | Format-Table -AutoSize; Get-CimInstance -ClassName Win32_PowerSetting | Where-Object { $_.Group -like '*Power*' } | Select-Object Name, GUID | Format-Table -AutoSize",
+    "manualSteps": [
+      "증상이 발생하는 앱과 GPU 구성(내장/외장, 가상 디스플레이, 원격 세션 여부)을 기록합니다.",
+      "장치 관리자에서 디스플레이 어댑터 상태와 드라이버 버전을 확인하고, 공식 드라이버로 재설치 또는 롤백합니다.",
+      "전원 관리 옵션과 GPU 전원/열 관련 설정을 확인하고, 노트북이면 전원 연결 상태와 발열 조건을 점검합니다.",
+      "이벤트 뷰어와 드라이버/애플리케이션 로그를 수집해 장치 제거 시점과 반복 패턴을 분석합니다."
+    ],
+    "manualSteps_en": [
+      "Record the app and GPU configuration (integrated/discrete, virtual displays, remote session status) when symptoms occur.",
+      "Check Display adapter status and driver version in Device Manager, then reinstall or roll back to the official driver.",
+      "Review power management options and GPU power/thermal settings, and on laptops check power connection and thermal conditions.",
+      "Collect Event Viewer and driver/application logs to analyze device removal timing and recurrence patterns."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_REMOVED",
+      "0x887A0005",
+      "GPU device removed",
+      "enterprise graphics driver",
+      "power management GPU"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/ai/directml/dml-errors"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798194934474-2",
+    "createdAt": "2026-12-25T19:35:24.870+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T19:35:38.221+09:00",
+    "verificationStatus": "verified"
   }
 ]
