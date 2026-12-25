@@ -3,7 +3,7 @@
   "modelUsed": "Pollinations (gpt-oss) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 1689,
+  "totalIssuesCount": 1697,
   "source": "watchdog-catchup",
   "newIssues": [
     {
@@ -24,5 +24,6 @@
       "title": "TDR GPU 재설정: nvlddmkm/amdkmdag 응답 지연",
       "category": "디스플레이/그래픽"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-25T10:31:19.278Z"
 }
