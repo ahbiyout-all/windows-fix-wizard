@@ -1,21 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-24T18:49:38.445Z",
+  "lastCollectedAt": "2026-12-25T01:23:28.894Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "성능/프리징",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 1690,
+  "targetCategory": "오디오/사운드",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 1693,
   "newIssues": [
     {
-      "id": "gh-0x000001c2-my1x3ejs-1",
-      "code": "0x000001C2",
-      "title": "핸들/메모리 누수로 인한 파일 탐색기 응답 없음 및 프리징 진단·해결 (0x000001C2)",
-      "category": "성능/프리징"
+      "id": "gh-0x8889002c-my2b5eaa-1",
+      "code": "0x8889002C",
+      "title": "Windows 10/11 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889002C) — 오디오 엔진과 엔드포인트 생성/초기화 불일치 진단 및 복구",
+      "category": "오디오/사운드"
     },
     {
-      "id": "gh-0x000001c3-my1x3hks-2",
-      "code": "0x000001C3",
-      "title": "대기 메모리(Standby Memory) 압박과 캐시 축소로 인한 Windows 10/11 프리징 및 성능 저하 진단·해결 (0x000001C3)",
-      "category": "성능/프리징"
+      "id": "gh-0x8889002d-my2b5jtt-2",
+      "code": "0x8889002D",
+      "title": "Windows 10/11 오디오 스트림 시작 실패: AUDCLNT_E_DEVICE_INVALIDATED (0x8889002D) — 오디오 장치 재열거/출력 경로 변경 후 스트림 복구 진단",
+      "category": "오디오/사운드"
+    },
+    {
+      "id": "gh-0x8889002e-my2b5mi8-3",
+      "code": "0x8889002E",
+      "title": "Windows 10/11 오디오 장치 접근/포맷 협상 실패: AUDCLNT_E_UNSUPPORTED_FORMAT (0x8889002E) — 앱·샘플레이트·채널 구성 불일치 진단 및 복구",
+      "category": "오디오/사운드"
     }
   ]
 }

@@ -16174,7 +16174,7 @@
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17327,7 +17327,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17613,8 +17613,8 @@
       "7. Restart your PC. (Note: The permanent solution is updating your SSD firmware to the latest version via the WD Dashboard utility.)"
     ],
     "sourceUrls": [
-      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update",
-      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
+      "https://learn.microsoft.com/ko-kr/windows/release-health/resolved-issues-windows-11-24h2",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/nvme-features-supported-by-stornvme"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17622,13 +17622,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:14:06.048+09:00",
-    "updatedAt": "2026-08-10T16:55:15.682+09:00",
-    "brokenLinks": [
-      "https://www.tomshardware.com/pc-components/ssds/sandisk-and-wd-ssds-are-causing-windows-11-24h2-bluescreens-issue-can-be-resolved-with-a-registry-tweak-or-firmware-update",
-      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "updatedAt": "2026-12-25T10:24:43.706+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17687,8 +17684,8 @@
       "Restart your computer to apply the changes."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
-      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/windows-security/event-id-5719-when-netlogon-service-restarts"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17697,13 +17694,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.289+09:00",
-    "updatedAt": "2026-08-10T16:55:15.933+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
-      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "updatedAt": "2026-12-25T10:24:43.706+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1776684674068-1",
@@ -17741,7 +17735,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1783162530055-1",
@@ -17816,7 +17810,7 @@
       "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1783165855829-0",
@@ -17858,7 +17852,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17901,7 +17895,7 @@
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17941,7 +17935,7 @@
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17982,7 +17976,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -18023,7 +18017,7 @@
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18065,7 +18059,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18107,7 +18101,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/50416"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18142,7 +18136,7 @@
       "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18230,7 +18224,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18270,7 +18264,7 @@
       "https://forum.avast.com/index.php?topic=327618.0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1782465545544-0",
@@ -18310,7 +18304,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/51469"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18353,7 +18347,7 @@
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18393,7 +18387,7 @@
       "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18469,7 +18463,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18507,7 +18501,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18547,7 +18541,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1776685929523-0",
@@ -18586,7 +18580,7 @@
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1776610381157-0",
@@ -18626,7 +18620,7 @@
       "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1783164865707-0",
@@ -18664,7 +18658,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-cron-1780390849745-0",
@@ -18701,7 +18695,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1778397145185-4",
@@ -18738,7 +18732,7 @@
       "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T03:51:06.089+09:00"
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1777880436260-1",
@@ -18770,8 +18764,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-04T07:40:36.260Z",
     "updatedAt": "2026-08-10T16:55:19.013+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/731352/windows-11-file-explorer-hangs-and-freezes",
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1777801961867-43",
@@ -18809,8 +18807,12 @@
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.813Z",
     "updatedAt": "2026-08-10T16:55:19.126+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-pl2303-driver-on-windows-11/8404a081-306c-4876-805c-05ec7692e70e",
+      "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -18844,8 +18846,11 @@
     "source": "AI Staging (Local)",
     "createdAt": "2026-04-23T09:28:07.339Z",
     "updatedAt": "2026-08-10T16:55:19.246+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-25T10:24:43.706+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -64891,6 +64896,156 @@
     "createdAt": "2026-12-24T18:49:38.445Z",
     "updatedAt": "2026-12-24T18:49:38.445Z",
     "verifiedAt": "2026-12-24T18:49:38.445Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8889002c-my2b5eaa-1",
+    "category": "오디오/사운드",
+    "code": "0x8889002C",
+    "title": "Windows 10/11 오디오 끝점 초기화 실패: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889002C) — 오디오 엔진과 엔드포인트 생성/초기화 불일치 진단 및 복구",
+    "title_en": "Windows 10/11 Audio Endpoint Initialization Failure: AUDCLNT_E_ENDPOINT_CREATE_FAILED (0x8889002C) — Diagnosing and Recovering Audio Engine/Endpoint Creation Mismatch",
+    "symptoms": "오디오 장치를 연결하거나 재부팅 후 특정 앱(브라우저, 화상회의, 게임)에서만 소리가 나지 않거나 '출력 장치를 찾을 수 없음'이 표시됩니다. 작업 표시줄 볼륨 아이콘에 경고 표시가 뜨고, 사운드 설정에서 엔드포인트가 회색/비활성으로 보일 수 있습니다. 이벤트 뷰어에 오디오 엔드포인트 생성 실패 관련 오류가 반복 기록되며, 다른 앱은 정상인데 특정 앱만 실패하는 경우가 많습니다. 원인은 오디오 엔진(audiosrv)과 엔드포인트 드라이버/포트 드라이버 간 초기화 순서 불일치, 독점 모드 충돌, 또는 엔드포인트 재열거 실패인 경우가 흔합니다.",
+    "symptoms_en": "After connecting an audio device or rebooting, some apps (browsers, video conferencing, games) produce no sound or report 'no output device found'. The volume icon may show a warning, and the endpoint may appear grayed out or inactive in Sound settings. Event Viewer may repeatedly log audio endpoint creation failures. Other apps may work fine while only specific apps fail. Common causes include audio engine (audiosrv) vs. endpoint/port driver initialization order mismatches, exclusive-mode conflicts, or failed endpoint re-enumeration.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media -Status Error, Unknown, Degraded -ErrorAction SilentlyContinue | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize\nGet-Service audiosrv, AudioEndpointBuilder | Select-Object Name, Status, StartType\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | Select-Object -First 1\nRestart-Service AudioEndpointBuilder -Force\nRestart-Service audiosrv -Force",
+    "manualSteps": [
+      "사운드 설정에서 문제 출력 장치를 사용 안 함으로 설정한 뒤 다시 사용 함으로 전환하여 엔드포인트를 재초기화합니다.",
+      "서비스(services.msc)에서 '오디오 엔드포인트 빌더'와 'Windows 오디오' 서비스를 재시작하고, 시작 유형이 '자동'인지 확인합니다.",
+      "이벤트 뷰어에서 시스템/응용 프로그램 로그의 오디오 관련 오류를 확인해 실패한 장치 인스턴스 ID를 파악합니다.",
+      "문제 장치의 드라이버를 제거(장치 관리자에서 '드라이버 소프트웨어 삭제' 체크) 후 재부팅하여 Windows가 엔드포인트를 다시 설치하도록 합니다.",
+      "재부팅 후에도 지속되면 오디오 드라이버를 제조사 공식 버전으로 업데이트하고, 독점 모드/향상된 오디오 기능을 잠시 끄어 앱 충돌을 배제합니다."
+    ],
+    "manualSteps_en": [
+      "In Sound settings, disable the affected output device, then re-enable it to reinitialize the endpoint.",
+      "Restart the 'Windows Audio Endpoint Builder' and 'Windows Audio' services (services.msc) and verify their startup type is Automatic.",
+      "Check Event Viewer (System and Application logs) for audio-related errors to identify the failing device instance ID.",
+      "If needed, remove the problematic device in Device Manager (check 'Delete the driver software for this device') and reboot so Windows reinstalls the endpoint.",
+      "If the issue persists, update the audio driver from the manufacturer's official source and temporarily disable exclusive mode / audio enhancements to rule out app conflicts."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/usb-audio-video-devices-malfunction"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T01:23:28.894Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 끝점 초기화 실패",
+      "AUDCLNT_E_ENDPOINT_CREATE_FAILED",
+      "오디오 엔드포인트 재시작",
+      "Windows 오디오 서비스 재시작",
+      "audio endpoint create failed"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-25T01:23:28.894Z",
+    "updatedAt": "2026-12-25T01:23:28.894Z",
+    "verifiedAt": "2026-12-25T01:23:28.894Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8889002d-my2b5jtt-2",
+    "category": "오디오/사운드",
+    "code": "0x8889002D",
+    "title": "Windows 10/11 오디오 스트림 시작 실패: AUDCLNT_E_DEVICE_INVALIDATED (0x8889002D) — 오디오 장치 재열거/출력 경로 변경 후 스트림 복구 진단",
+    "title_en": "Windows 10/11 Audio Stream Start Failure: AUDCLNT_E_DEVICE_INVALIDATED (0x8889002D) — Diagnosing Stream Recovery After Audio Device Re-enumeration or Output Path Change",
+    "symptoms": "오디오 장치를 뽑았다 다시 연결하거나 출력 장치(헤드폰/스피커/Bluetooth/USB DAC)를 전환할 때 특정 앱에서 '오디오 스트림을 시작할 수 없음' 오류가 발생하고 소리가 끊깁니다. 앱은 재생 중 크래시하거나 무음으로 남고, Windows 설정에서는 장치가 정상으로 보일 수 있습니다. 이벤트 로그에 오디오 클라이언트/엔드포인트 무효화 관련 항목이 나타날 수 있으며, 여러 앱을 동시에 사용할 때 더 자주 발생합니다.",
+    "symptoms_en": "When unplugging/reconnecting an audio device or switching output devices (headphones/speakers/Bluetooth/USB DAC), specific apps throw an 'unable to start audio stream' error and audio cuts out. The app may crash or remain silent, while Windows Settings shows the device as working. Event logs may show audio client/endpoint invalidation entries, often more frequent when multiple apps play audio simultaneously.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media -Status Error, Unknown, Degraded -ErrorAction SilentlyContinue | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize\nGet-ChildItem 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | ForEach-Object { Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue | Select-Object PSChildName, @{n='State';e={$_.Properties['{b3f8fa53-0004-438e-9003-51a46e139bfc},6'].Value}} }\nRestart-Service AudioEndpointBuilder -Force\nRestart-Service audiosrv -Force",
+    "manualSteps": [
+      "문제 출력 장치를 사운드 설정에서 사용 안 함으로 전환했다가 다시 사용 함으로 설정하여 출력 경로를 재협상합니다.",
+      "오디오 서비스와 오디오 엔드포인트 빌더 서비스를 재시작하여 오디오 엔진을 재초기화합니다.",
+      "문제가 발생한 앱을 완전히 종료 후 다시 실행하고, 다른 앱의 동시 재생을 잠시 중단해 독점 모드 충돌을 배제합니다.",
+      "장치 관리자에서 오디오/사운드 및 미디어 장치와 오디오 엔드포인트 장치의 상태를 확인하고, 오류/알 수 없는 장치는 드라이버를 재설치합니다.",
+      "재발 시 USB/Bluetooth 포트를 변경하고, 절전 후 장치 재열거 문제가 있는지 이벤트 로그를 확인한 뒤 드라이버를 최신 버전으로 업데이트합니다."
+    ],
+    "manualSteps_en": [
+      "In Sound settings, disable and re-enable the affected output device to renegotiate the output path.",
+      "Restart the Windows Audio and Windows Audio Endpoint Builder services to reinitialize the audio engine.",
+      "Fully close and reopen the affected app, and temporarily stop other apps from playing audio to rule out exclusive-mode conflicts.",
+      "Check Device Manager for Audio/Sound and video, and Audio endpoint devices; reinstall drivers for any error/unknown devices.",
+      "If it recurs, try a different USB/Bluetooth port, check Event Viewer for post-sleep re-enumeration issues, and update the driver to the latest version."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/recovering-from-an-invalid-device-error"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T01:23:28.894Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 스트림 시작 실패",
+      "AUDCLNT_E_DEVICE_INVALIDATED",
+      "오디오 장치 재열거",
+      "출력 장치 전환 소리 끊김",
+      "audio stream start failed"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-25T01:23:28.894Z",
+    "updatedAt": "2026-12-25T01:23:28.894Z",
+    "verifiedAt": "2026-12-25T01:23:28.894Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8889002e-my2b5mi8-3",
+    "category": "오디오/사운드",
+    "code": "0x8889002E",
+    "title": "Windows 10/11 오디오 장치 접근/포맷 협상 실패: AUDCLNT_E_UNSUPPORTED_FORMAT (0x8889002E) — 앱·샘플레이트·채널 구성 불일치 진단 및 복구",
+    "title_en": "Windows 10/11 Audio Device Access/Format Negotiation Failure: AUDCLNT_E_UNSUPPORTED_FORMAT (0x8889002E) — Diagnosing App/Sample Rate/Channel Mismatch and Recovery",
+    "symptoms": "특정 앱(게임, 스트리밍, 화상회의, 구형 미디어 플레이어)에서만 소리가 나지 않거나 '지원되지 않는 오디오 형식' 오류가 표시됩니다. 시스템 전체 소리는 정상일 수 있으며, 앱의 샘플 레이트/채널 설정이 장치 지원 범위와 맞지 않을 때 발생합니다. 블루투스/USB 오디오 장치에서 코덱/샘플레이트 협상 실패나 독점 모드 충돌과 함께 나타나는 경우가 많고, 이벤트 로그에 오디오 형식 관련 경고가 남을 수 있습니다.",
+    "symptoms_en": "Only specific apps (games, streaming, video conferencing, older media players) produce no sound or an 'unsupported audio format' error. System audio may be normal, and the issue often occurs when the app's sample rate/channel settings fall outside the device's supported range. It frequently appears with Bluetooth/USB audio devices due to codec/sample-rate negotiation failures or exclusive-mode conflicts, and Event Viewer may retain audio format-related warnings.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media -Status Error, Unknown, Degraded -ErrorAction SilentlyContinue | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize\nGet-ChildItem 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | ForEach-Object { Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue | Select-Object PSChildName, @{n='State';e={$_.Properties['{b3f8fa53-0004-438e-9003-51a46e139bfc},6'].Value}} }\nRestart-Service AudioEndpointBuilder -Force\nRestart-Service audiosrv -Force",
+    "manualSteps": [
+      "사운드 설정에서 문제 장치의 속성 > 고급 탭에서 기본 형식(샘플레이트/채널)을 장치가 지원하는 일반 값(예: 16비트 44.1kHz 또는 48kHz)으로 변경합니다.",
+      "앱의 오디오 설정에서 출력 형식/샘플레이트를 수동으로 맞추고, 가능하면 독점 모드(배타적 모드)를 해제합니다.",
+      "블루투스/USB 장치의 경우 페어링 또는 연결을 해제 후 다시 연결하고, 코덱/샘플레이트 협상 옵션을 확인합니다.",
+      "오디오 서비스와 오디오 엔드포인트 빌더 서비스를 재시작하여 형식 협상 상태를 초기화합니다.",
+      "계속 실패하면 장치 드라이버를 재설치하고, 앱의 오디오 출력 장치를 다른 장치(예: 내장 스피커)로 바꿔 장치별 형식 지원 문제를 분리합니다."
+    ],
+    "manualSteps_en": [
+      "In Sound settings, open the affected device's Properties > Advanced tab and set the default format to a common supported value (e.g., 16-bit 44.1 kHz or 48 kHz).",
+      "In the app's audio settings, manually match the output format/sample rate and disable exclusive mode if possible.",
+      "For Bluetooth/USB devices, unpair/relink and check codec/sample-rate negotiation options.",
+      "Restart the Windows Audio and Windows Audio Endpoint Builder services to reset format negotiation state.",
+      "If it persists, reinstall the device driver and try a different output device (e.g., built-in speakers) to isolate device-specific format support issues."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/device-formats"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-25T01:23:28.894Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 형식 미지원",
+      "AUDCLNT_E_UNSUPPORTED_FORMAT",
+      "샘플레이트 채널 설정",
+      "오디오 장치 형식 협상",
+      "unsupported audio format"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-25T01:23:28.894Z",
+    "updatedAt": "2026-12-25T01:23:28.894Z",
+    "verifiedAt": "2026-12-25T01:23:28.894Z",
     "verificationStatus": "verified"
   }
 ]
