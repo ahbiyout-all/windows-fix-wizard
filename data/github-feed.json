@@ -2,14 +2,26 @@
   "lastCollectedAt": "2026-12-26T10:09:06.490Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "성능/프리징",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 1705,
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 1690,
   "newIssues": [
     {
       "id": "gh-audclnt-e-exclusive-mode-not-supported--0x8889001b--my49dr2z-1",
       "code": "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED (0x8889001B)",
       "title": "Windows 11/10 WASAPI 독점 모드 오디오 초기화 실패(AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED, 0x8889001B) — 독점 모드 앱 무음/초기화 오류 진단 및 복구",
       "category": "오디오/사운드"
+    },
+    {
+      "id": "ai-1782461829600-0",
+      "code": "0x803F6101",
+      "title": "엔터프라이즈 하이브리드 Entra ID 환경에서 Intune 및 회사 포털 앱 라이선스 동기화 실패",
+      "category": "스토어/앱"
+    },
+    {
+      "id": "ai-1783165855829-0",
+      "code": "0x80073D05",
+      "title": "Windows 스토어 앱 설치/업데이트 중 0x80073D05 에러 발생 및 시스템 프리징",
+      "category": "스토어/앱"
     }
   ]
 }
