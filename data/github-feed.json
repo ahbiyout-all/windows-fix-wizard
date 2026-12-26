@@ -1,29 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-25T10:17:40.271Z",
-  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 1703,
-  "source": "watchdog-catchup",
+  "lastCollectedAt": "2026-12-26T01:15:03.289Z",
+  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+  "targetCategory": "성능/프리징",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 1704,
   "newIssues": [
     {
-      "id": "ai-cron-1798193845744-0",
-      "code": "VIDEO_TDR_FAILURE",
-      "title": "Windows 11/10 화면 깜빡임과 GPU 드라이버 복구(TDR) 반복: nvlddmkm/amdkmdag 응답 지연 진단 및 복구",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798193845748-1",
-      "code": "0x88890031",
-      "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림/깜빡임 및 디스플레이 재열거 문제 진단",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798193860045-0",
-      "code": "0x887A0005",
-      "title": "TDR GPU 재설정: nvlddmkm/amdkmdag 응답 지연",
+      "id": "gh-0x8024002c-my3qbrzk-1",
+      "code": "0x8024002C",
+      "title": "WU_E_SERVICE_NOT_ACTIVE(0x8024002C): 그래픽 드라이버/디스플레이 관련 Windows Update 설치 실패 진단",
       "category": "디스플레이/그래픽"
     }
-  ],
-  "updatedAt": "2026-12-25T10:37:43.267Z"
+  ]
 }

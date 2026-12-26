@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17299,7 +17299,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17586,7 +17586,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/ko-kr/windows/release-health/resolved-issues-windows-11-24h2",
-      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/nvme-features-supported-by-stornvme"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17594,12 +17594,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:14:06.048+09:00",
-    "updatedAt": "2026-12-26T03:46:53.608+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/san-disk-wd-ssd-causing-bsod-after-update-to/cf646bf2-45df-4d37-814e-9d042918809e"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "updatedAt": "2026-12-26T10:17:46.267+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -17658,8 +17656,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart your computer to apply the changes."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
-      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/windows-security/event-id-5719-when-netlogon-service-restarts"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17668,13 +17666,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:24.289+09:00",
-    "updatedAt": "2026-08-10T16:55:15.933+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/1548684/event-id-201-and-202-devicesetupmanager",
-      "https://www.thewindowsclub.com/event-id-200-201-202-devicesetupmanager"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "updatedAt": "2026-12-26T10:17:46.267+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1776684674068-1",
@@ -17698,7 +17693,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the device and retry adding the account."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
+      "https://learn.microsoft.com/en-us/autopilot/windows-autopilot-hybrid"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -17707,12 +17702,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:31:14.068Z",
-    "updatedAt": "2026-08-10T16:55:16.053+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/enrollment/device-already-enrolled-error-8018000a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "updatedAt": "2026-12-26T10:17:46.267+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1783162530055-1",
@@ -17787,7 +17780,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1783165855829-0",
@@ -17829,7 +17822,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17872,7 +17865,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17912,7 +17905,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17953,7 +17946,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -17994,7 +17987,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18036,7 +18029,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18078,7 +18071,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/50416"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18113,7 +18106,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18193,7 +18186,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18233,7 +18226,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://forum.avast.com/index.php?topic=327618.0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1782465545544-0",
@@ -18273,7 +18266,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/51469"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18316,7 +18309,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18356,7 +18349,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18432,7 +18425,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18470,7 +18463,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18510,7 +18503,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1776685929523-0",
@@ -18549,7 +18542,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1776610381157-0",
@@ -18589,7 +18582,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1783164865707-0",
@@ -18627,7 +18620,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-cron-1780390849745-0",
@@ -18664,7 +18657,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1778397145185-4",
@@ -18701,7 +18694,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1777880436260-1",
@@ -18738,7 +18731,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T03:46:53.608+09:00"
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1777801961867-43",
@@ -18776,8 +18769,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.813Z",
     "updatedAt": "2026-08-10T16:55:19.126+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-pl2303-driver-on-windows-11/8404a081-306c-4876-805c-05ec7692e70e",
+      "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -18811,8 +18808,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Staging (Local)",
     "createdAt": "2026-04-23T09:28:07.339Z",
     "updatedAt": "2026-08-10T16:55:19.246+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -65394,6 +65394,56 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-25T19:37:43.104+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x8024002c-my3qbrzk-1",
+    "category": "디스플레이/그래픽",
+    "code": "0x8024002C",
+    "title": "WU_E_SERVICE_NOT_ACTIVE(0x8024002C): 그래픽 드라이버/디스플레이 관련 Windows Update 설치 실패 진단",
+    "title_en": "WU_E_SERVICE_NOT_ACTIVE (0x8024002C): Diagnosing Windows Update Failure for Graphics Driver/Display Updates",
+    "symptoms": "Windows 11/10에서 그래픽 드라이버나 디스플레이 관련 업데이트를 설치할 때 0x8024002C(WU_E_SERVICE_NOT_ACTIVE)가 발생하며, 업데이트 확인/설치 단계에서 멈추거나 드라이버 설치가 롤백될 수 있습니다. Windows Update 서비스 또는 관련 업데이트 서비스가 중지되었거나, 다른 업데이트 작업이 진행 중이거나, 시스템 복원/보안 소프트웨어와 충돌할 때 나타납니다.",
+    "symptoms_en": "On Windows 11/10, installing a graphics driver or display-related update may fail with 0x8024002C (WU_E_SERVICE_NOT_ACTIVE), stalling at check/install or rolling back the driver. This often occurs when the Windows Update or related update service is stopped, another update is in progress, or a system restore/security tool conflicts.",
+    "script": "Get-Service wuauserv, bits, cryptsvc, msiserver | Select-Object Name, Status, StartType\nnet start wuauserv\nnet start bits\nnet start cryptsvc\nDISM /Online /Cleanup-Image /RestoreHealth",
+    "manualSteps": [
+      "Windows Update, BITS, Cryptographic Services 서비스가 실행 중인지 확인하고 중지 상태면 시작합니다.",
+      "다른 업데이트 설치/백그라운드 작업이 진행 중인지 확인한 뒤 잠시 대기하고 다시 업데이트를 시도합니다.",
+      "관리자 권한 PowerShell에서 DISM /Online /Cleanup-Image /RestoreHealth로 시스템 구성 요소를 복구합니다.",
+      "그래픽 드라이버는 Windows Update 대신 제조사 공식 설치 프로그램으로 클린 설치하고, 설치 중 다른 업데이트를 모두 중지합니다.",
+      "반복되면 업데이트 기록에서 실패한 항목을 확인하고, 필요 시 시스템 복원 또는 안전 모드에서 재설치합니다."
+    ],
+    "manualSteps_en": [
+      "Check that Windows Update, BITS, and Cryptographic Services are running, and start them if stopped.",
+      "Wait for any other update or background installation to finish, then retry the update.",
+      "Run DISM /Online /Cleanup-Image /RestoreHealth in an elevated PowerShell to repair system components.",
+      "Install the graphics driver with the vendor's official installer instead of Windows Update, and pause other updates during installation.",
+      "If it recurs, check the failed item in update history and use System Restore or Safe Mode reinstall if needed."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T01:15:03.289Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x8024002C",
+      "WU_E_SERVICE_NOT_ACTIVE",
+      "Windows Update 그래픽 드라이버",
+      "디스플레이 업데이트 실패",
+      "Windows Update 서비스"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-26T01:15:03.289Z",
+    "updatedAt": "2026-12-26T01:15:03.289Z",
+    "verifiedAt": "2026-12-26T01:15:03.289Z",
     "verificationStatus": "verified"
   }
 ];
