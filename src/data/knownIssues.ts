@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17299,7 +17299,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17764,8 +17764,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Go to Windows 'Settings > Accounts > Access work or school', select the corporate account, click 'Info', and click the 'Sync' button to force Intune MDM policy and license synchronization."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-install/troubleshoot-app-install-windows-store",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
+      "https://learn.microsoft.com/en-us/intune/user-help/company-portal/",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17774,13 +17774,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T08:17:09.600Z",
-    "updatedAt": "2026-08-10T16:55:16.308+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-install/troubleshoot-app-install-windows-store",
-      "https://learn.microsoft.com/en-us/windows/deployment/volume-licensing/subscription-activation"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "updatedAt": "2026-12-26T19:11:17.107+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1783165855829-0",
@@ -17806,8 +17803,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart your PC and relaunch the Microsoft Store to try the installation again."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d05-when-downloading-apps-from-the/7521501e-c247-4950-8919-ff37eb084920",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/media-dynamic-update",
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17816,13 +17813,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:50:55.829Z",
-    "updatedAt": "2026-08-10T16:55:16.452+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d05-when-downloading-apps-from-the/7521501e-c247-4950-8919-ff37eb084920",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/appx-packaging-deployment-troubleshooting"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "updatedAt": "2026-12-26T19:11:17.107+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1779273623590-0",
@@ -17865,7 +17859,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17905,7 +17899,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17946,7 +17940,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -17987,7 +17981,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18029,7 +18023,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18071,7 +18065,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/50416"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18106,7 +18100,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18186,7 +18180,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18226,7 +18220,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://forum.avast.com/index.php?topic=327618.0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1782465545544-0",
@@ -18266,7 +18260,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/51469"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18309,7 +18303,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18349,7 +18343,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18425,7 +18419,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18463,7 +18457,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18503,7 +18497,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1776685929523-0",
@@ -18542,7 +18536,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1776610381157-0",
@@ -18582,7 +18576,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1783164865707-0",
@@ -18620,7 +18614,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1780390849745-0",
@@ -18657,7 +18651,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1778397145185-4",
@@ -18694,7 +18688,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1777880436260-1",
@@ -18731,7 +18725,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1777801961867-43",
@@ -18774,7 +18768,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -18812,7 +18806,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-26T10:17:46.267+09:00"
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -18844,7 +18838,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-21T09:15:34.083Z",
     "updatedAt": "2026-08-10T16:55:19.369+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1782466188188-1",
@@ -18879,8 +18874,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:29:48.188Z",
     "updatedAt": "2026-08-10T16:55:19.492+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://devicepartner.microsoft.com/en-us/communications/comm-windows-ends-installation-path-for-free-windows-7-8-upgrade",
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x803fa067-windows-11-activation/bf3f94bd-12d8-4eb1-9988-82554743454b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-1780819863153-1",
@@ -18915,8 +18914,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-07T08:11:03.153Z",
     "updatedAt": "2026-08-10T16:55:19.609+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-black-sn770-sn580-blue-bsod-on-windows-11-24h2/294951"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-26T19:11:17.107+09:00"
   },
   {
     "id": "ai-cron-1780552915121-3",
@@ -65444,6 +65446,57 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-12-26T01:15:03.289Z",
     "updatedAt": "2026-12-26T01:15:03.289Z",
     "verifiedAt": "2026-12-26T01:15:03.289Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-audclnt-e-exclusive-mode-not-supported--0x8889001b--my49dr2z-1",
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED (0x8889001B)",
+    "title": "Windows 11/10 WASAPI 독점 모드 오디오 초기화 실패(AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED, 0x8889001B) — 독점 모드 앱 무음/초기화 오류 진단 및 복구",
+    "title_en": "Windows 11/10 WASAPI Exclusive-Mode Audio Initialization Failure (AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED, 0x8889001B) — Diagnosing and Repairing Exclusive-Mode App Silence/Initialization Errors",
+    "symptoms": "음악/영상 플레이어 또는 오디오 편집 앱이 독점 모드(WASAPI exclusive mode)로 열면 소리가 나지 않거나 초기화 오류가 발생하며, 공유 모드에서는 정상일 수 있습니다. 다른 앱이 장치를 점유 중이거나, 오디오 드라이버가 독점 모드를 지원하지 않거나, 샘플 형식/샘플레이트가 장치와 맞지 않을 때 발생합니다.",
+    "symptoms_en": "A music/video player or audio editor may produce no sound or an initialization error when using WASAPI exclusive mode, while shared mode works. This often happens when another app holds the device, the audio driver does not support exclusive mode, or the sample format/rate does not match the device.",
+    "script": "$ErrorActionPreference='Continue'\nWrite-Host '=== WASAPI exclusive mode compatibility diagnostic (0x8889001B) ==='\nGet-PnpDevice -Class AudioEndpoint | Format-Table Status,FriendlyName,InstanceId -AutoSize\nWrite-Host '--- Active audio sessions (requires audio device; may be empty) ---'\ntry { Get-Process | Where-Object { $_.Modules.FileName -like '*audiodg*' } | Select-Object Name,Id -ErrorAction SilentlyContinue } catch { $_.Exception.Message }\nWrite-Host '--- Check audio service and endpoint builder state ---'\nGet-Service -Name Audiosrv, AudioEndpointBuilder | Select-Object Name,Status,StartType\nWrite-Host '--- Disable exclusive-mode attempts for testing via audio endpoint properties (read-only) ---'\nGet-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | Select-Object -First 5\nWrite-Host 'Tip: close other audio apps, test shared mode, then retry exclusive mode.'",
+    "manualSteps": [
+      "다른 음악/영상/통신 앱을 모두 종료하여 오디오 장치를 점유한 프로세스를 해제합니다.",
+      "설정 > 시스템 > 소리에서 출력 장치를 선택하고, 앱의 오디오 설정을 공유 모드로 바꿔 정상 동작하는지 확인합니다.",
+      "문제가 독점 모드에서만 발생하면 앱의 오디오 설정에서 독점 모드/향상된 오디오 기능을 끄고 다시 테스트합니다.",
+      "장치 관리자에서 오디오 드라이버를 최신 버전으로 업데이트하거나, 제조사 드라이버로 롤백하여 독점 모드 지원 여부를 확인합니다.",
+      "계속 실패하면 오디오 서비스를 재시작하고, 장치 제거 후 재부팅하여 엔드포인트를 다시 등록한 뒤 독점 모드를 재시도합니다."
+    ],
+    "manualSteps_en": [
+      "Close all other music, video, and communication apps so they release the audio device.",
+      "In Settings > System > Sound, select the output device and switch the app's audio setting to shared mode to confirm whether it works.",
+      "If the issue occurs only in exclusive mode, disable exclusive mode or audio enhancements in the app settings and test again.",
+      "Update the audio driver in Device Manager, or roll back to the manufacturer driver, to check exclusive-mode support.",
+      "If it still fails, restart the audio service, remove and re-enable the audio device after rebooting, then retry exclusive mode."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/exclusive-mode-streams"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-26T10:09:06.490Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "WASAPI 독점 모드 오류",
+      "0x8889001B",
+      "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED",
+      "오디오 독점 모드 무음",
+      "exclusive mode audio not supported",
+      "WASAPI initialization error"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-26T10:09:06.490Z",
+    "updatedAt": "2026-12-26T10:09:06.490Z",
+    "verifiedAt": "2026-12-26T10:09:06.490Z",
     "verificationStatus": "verified"
   }
 ];
