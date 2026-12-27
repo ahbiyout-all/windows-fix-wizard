@@ -1,6 +1,20 @@
-# Patch Note - System Update (v3.125.17)
+# Patch Note - System Update (v3.126.1)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.125.17`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.126.1`.)
+
+---
+
+## [v3.126.1] - 2026-12-27 (KST)
+
+### 🔧 퍼널 오류 코드 라벨·공유 URL 제외 필터·차단 KPI 즉시 갱신·버전 및 `githubSynced` 정합화
+- **분석·버전·링크 동기화 점검 후속 수정 (`src/App.tsx`, `lib/visitor-analytics-engine.ts`, `lib/ai-resilience-router.ts`, `data/link_repair_proposals.json`)**: `issue_view`/`script_copy` 라벨에 `issue.code` 반영, `ais-pre-` 공유 URL 프리뷰 오분류 제거, 방문자 차단 토글 시 상단 KPI 및 분석 차트 즉시 갱신, 잔존 User-Agent 버전(`3.125.17`) 4곳 동기화, 반영 확인된 수동 링크 교정 10건 `githubSynced: true` 정합화(`242/242`)를 완료했습니다.
+
+---
+
+## [v3.126.0] - 2026-12-27 (KST)
+
+### 🚀 자체 서버 접속 자료 수집 엔진 · 관리자 분석 대시보드 고도화 · 개인정보 보호(IP 마스킹·봇 제외·Opt-out)
+- **일별·주별 집계, 유입/UTM, 검색·조회·복사 퍼널, 환경 분포, GitHub 볼트 백업 (`lib/visitor-analytics-engine.ts`, `server.ts`, `src/components/VisitorAnalyticsDashboard.tsx`, `src/App.tsx`)**: 외부 분석 서비스 없이 자체 서버에서 IP 마스킹, 봇·HeadlessChrome·개발 프리뷰 제외, 하단 개인정보 안내 및 수집 거부(Opt-out) 토글, 체류시간 Beacon 계측, 관리자 전용 분석 API(`/api/visitor/analytics`) 및 CSV 내보내기, 기존 AES-256-GCM GitHub 비공개 볼트(`security`) 백업·복원 통합을 완료했습니다.
 
 ---
 

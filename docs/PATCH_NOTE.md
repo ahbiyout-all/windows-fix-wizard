@@ -1,6 +1,43 @@
-# Patch Note - System Update (v3.125.17)
+# Patch Note - System Update (v3.126.1)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.126.1] - 2026-12-27 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **퍼널 계측 이슈 오류 코드 누락 수정 (`src/App.tsx`)**: `issue_view`·`script_copy` 이벤트 라벨 생성 시 실제 필드명 `code`를 우선 참조해(`code || errorCode`) 분석 대시보드 순위에 오류 코드가 정상 표기되도록 수정했습니다.
+- **공유 앱 URL(`ais-pre-`) 프리뷰 오분류 수정 (`lib/visitor-analytics-engine.ts`, `src/App.tsx`)**: 프리뷰 제외 정규식에서 공유 URL 접두사 `ais-pre-`를 제거하고 개발/로컬 프리뷰(`localhost`, `127.0.0.1`, `[::1]`, `ais-dev-`, `.local`)만 제외하도록 수정했습니다.
+- **방문자 차단/해제 시 KPI 카운터 즉시 갱신 (`src/App.tsx`)**: `handleToggleBlockVisitor` 완료 시 `visitorStats.autoBlockedCount` 및 `analyticsRefreshSignal`을 즉시 갱신하도록 보완했습니다.
+- **`lib/ai-resilience-router.ts` User-Agent 버전 불일치 정리**: 잔존 `3.125.17` 헤더 4곳을 포함해 전체 버전을 `3.126.1`로 동기화했습니다.
+- **수동 링크 교정 10건 `githubSynced` 정합성 복구 (`data/link_repair_proposals.json`)**: `data/issues.json`의 `sourceUrls` 반영이 확인된 `15:45:25 KST` 수동 교정 10건을 `githubSynced: true`로 정합화했습니다(`true: 242, false: 0`).
+
+---
+
+## [v3.126.0] - 2026-12-27 (KST)
+
+### 🚀 Major New Features & Integrations
+- **자체 서버 기반 접속 통계 수집 엔진 추가 (`lib/visitor-analytics-engine.ts`, `server.ts`)**:
+  - 외부 분석 도구 없이 일별·주별 순방문자, 신규/재방문율, 페이지뷰, 평균 체류시간, 방문 경로(Referrer) 도메인, UTM(source/medium/campaign), 핵심 이용 퍼널(오류 검색 → 이슈 상세 조회 → 스크립트 복사), 접속 환경(브라우저·OS·기기·언어) 분포를 집계해 `analytics_daily` 컬렉션에 최대 365일 장기 보관합니다.
+  - 기존 AES-256-GCM 암호화 GitHub 비공개 볼트(`security` 스코프)에 `analyticsDaily`를 통합해 디바운스 자동 백업 및 병합/교체 복원을 지원합니다.
+- **관리자 접속 분석 대시보드 고도화 (`src/components/VisitorAnalyticsDashboard.tsx`, `src/App.tsx`)**:
+  - 기간 필터(`오늘 / 7일 / 14일 / 30일 / 전체`), `일별 / 주별` 전환, Recharts 기반 추이·재방문·체류시간 복합 차트, 유입 경로 막대 차트, UTM 캠페인 표, 이용 퍼널 및 상위 검색·조회·복사 순위, 환경 분포 차트, CSV 내보내기(수식 인젝션 방어 포함)를 제공합니다.
+- **클라이언트 체류시간·퍼널 계측 및 수집 거부(Opt-out) 토글 (`src/App.tsx`)**:
+  - 화면 활성 시간 기반 60초 주기 하트비트와 `pagehide`/`visibilitychange` Beacon 전송, 검색·이슈 조회·스크립트 복사 자동 계측, 하단 푸터 개인정보 안내 및 즉시 전환 가능한 `접속 통계 수집` Opt-out 스위치를 추가했습니다.
+
+### 🛡️ Security Hardening & Authentication
+- **IP 익명화(마스킹) 및 기존 로그 자동 정제 (`lib/visitor-analytics-engine.ts`, `server.ts`)**:
+  - 저장되는 모든 방문자 IP와 자동 차단 감사 로그를 IPv4 마지막 옥텟(`x.x.x.x`)·IPv6 프리픽스(`::x`)로 마스킹하고, 서버 시작 시 과거 원문 IP 기록도 일괄 익명화합니다.
+  - 검색어 집계 전 이메일·IP·API 키·장문 숫자열을 자동 마스킹합니다.
+- **봇·HeadlessChrome·개발 프리뷰 제외 필터 (`lib/visitor-analytics-engine.ts`)**:
+  - 자동화 브라우저(`HeadlessChrome`, Playwright, Puppeteer 등), 크롤러/봇, 로컬 루프백 및 프리뷰 호스트 접속을 분석 지표에서 분리해 제외 건수 카운터에만 기록합니다.
+- **관리자 전용 분석 API 분리 (`server.ts`)**:
+  - `GET /api/visitor/analytics` 및 `POST /api/visitor/analytics/clear`에 관리자 인증(`requireAdmin`)을 적용했습니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **단일 평면 대시보드 레이아웃 및 접근성 정비 (`src/components/VisitorAnalyticsDashboard.tsx`, `src/App.tsx`)**:
+  - 중첩 그림자 카드와 장식용 깜빡임(`animate-ping`) 점을 제거하고, 모든 수치 지표에 고정폭 숫자 정렬(`tabular-nums font-mono`), 라이트·다크 대비, 빈 상태·로딩 스켈레톤·GitHub Pages 정적 환경 안내 상태를 구현했습니다.
 
 ---
 

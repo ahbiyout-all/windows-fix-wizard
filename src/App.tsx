@@ -62,6 +62,7 @@ const AdminBackupPolicyModal = lazyNamed(() => import('./components/AdminBackupP
 const InteractiveRoadmap = lazyNamed(() => import('./components/InteractiveRoadmap'), 'InteractiveRoadmap');
 import { DashboardWidget } from './components/DashboardWidget';
 const DailyQuotaUsageChart = lazyNamed(() => import('./components/DailyQuotaUsageChart'), 'DailyQuotaUsageChart');
+const VisitorAnalyticsDashboard = lazyNamed(() => import('./components/VisitorAnalyticsDashboard'), 'VisitorAnalyticsDashboard');
 import { SystemInfoWidget } from './components/SystemInfoWidget';
 const GitHubPagesDeployDoc = lazyNamed(() => import('./components/GitHubPagesDeployDoc'), 'GitHubPagesDeployDoc');
 const GitHubWorkflowStatus = lazyNamed(() => import('./components/GitHubWorkflowStatus'), 'GitHubWorkflowStatus');
@@ -849,7 +850,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.125.17";
+const APP_VERSION = "3.126.1";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -2462,14 +2463,44 @@ export default function App() {
   const expandedIssueRef = useRef<HTMLDivElement>(null);
 
   // Visitor Management States
+  const [isNewVisitorSession] = useState<boolean>(() => {
+    try {
+      return !localStorage.getItem('winfix_visitor_id');
+    } catch {
+      return false;
+    }
+  });
   const [visitorId] = useState<string>(() => {
-    let vid = localStorage.getItem('winfix_visitor_id');
-    if (!vid) {
+    let vid = '';
+    try {
+      vid = localStorage.getItem('winfix_visitor_id') || '';
+      if (!vid) {
+        vid = `v_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+        localStorage.setItem('winfix_visitor_id', vid);
+      }
+    } catch {
       vid = `v_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
-      localStorage.setItem('winfix_visitor_id', vid);
     }
     return vid;
   });
+
+  const [analyticsOptOut, setAnalyticsOptOut] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('winfix_analytics_opt_out') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [analyticsRefreshSignal, setAnalyticsRefreshSignal] = useState<number>(0);
+  const lastVisibleTickRef = useRef<number>(Date.now());
+  const lastViewedIssueRef = useRef<string | null>(null);
+  const sessionAttributionRef = useRef<{
+    referrer: string;
+    utmSource: string;
+    utmMedium: string;
+    utmCampaign: string;
+    isDevPreview: boolean;
+  } | null>(null);
 
   const [visitorLogs, setVisitorLogs] = useState<VisitorLog[]>([]);
   const [visitorStats, setVisitorStats] = useState<{
@@ -2479,13 +2510,15 @@ export default function App() {
     memberCount: number;
     guestCount: number;
     autoBlockedCount?: number;
+    excludedVisitorsCount?: number;
   }>({
     totalVisitors: 0,
     todayVisitors: 0,
     activeNowCount: 0,
     memberCount: 0,
     guestCount: 0,
-    autoBlockedCount: 0
+    autoBlockedCount: 0,
+    excludedVisitorsCount: 0
   });
 
   const [isCurrentVisitorBlocked, setIsCurrentVisitorBlocked] = useState(false);
@@ -6232,6 +6265,8 @@ export default function App() {
       console.warn("Local API search logging failed:", err);
     }
 
+    void logVisitorSession(activeTab, 'search', { query: searchQuery });
+
     // 2. Log to Firestore if working
     const path = 'search_logs';
     try {
@@ -6367,19 +6402,74 @@ export default function App() {
     }
   };
 
-  const logVisitorSession = useCallback(async (currentTab?: string, actionType?: string) => {
+  const getSessionAttribution = useCallback(() => {
+    if (sessionAttributionRef.current) return sessionAttributionRef.current;
+    const host = (typeof window !== 'undefined' ? window.location.hostname : '').toLowerCase();
+    const isDevPreview = /^(localhost|127\.0\.0\.1|\[::1\]|ais-dev-)/i.test(host);
+    let referrer = '';
+    let utmSource = '';
+    let utmMedium = '';
+    let utmCampaign = '';
     try {
+      const saved = sessionStorage.getItem('winfix_session_attribution');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        referrer = String(parsed?.referrer || '');
+        utmSource = String(parsed?.utmSource || '');
+        utmMedium = String(parsed?.utmMedium || '');
+        utmCampaign = String(parsed?.utmCampaign || '');
+      } else if (typeof window !== 'undefined') {
+        referrer = document.referrer || '';
+        const params = new URLSearchParams(window.location.search);
+        utmSource = (params.get('utm_source') || '').slice(0, 64);
+        utmMedium = (params.get('utm_medium') || '').slice(0, 64);
+        utmCampaign = (params.get('utm_campaign') || '').slice(0, 64);
+        sessionStorage.setItem('winfix_session_attribution', JSON.stringify({ referrer, utmSource, utmMedium, utmCampaign }));
+      }
+    } catch {}
+    const info = { referrer, utmSource, utmMedium, utmCampaign, isDevPreview };
+    sessionAttributionRef.current = info;
+    return info;
+  }, []);
+
+  const logVisitorSession = useCallback(async (
+    currentTab?: string,
+    actionType?: string,
+    eventMeta?: Record<string, string>,
+    extraDwellMs?: number,
+    useBeacon?: boolean
+  ) => {
+    try {
+      if (analyticsOptOut) return;
       const activeTabName = currentTab || activeTab;
-      const payload = {
+      const attr = getSessionAttribution();
+      const payload: Record<string, any> = {
         visitorId,
         userId: user?.uid || null,
         userEmail: user?.email || null,
         activeTab: activeTabName,
         entryUrl: window.location.pathname,
-        action: actionType || 'heartbeat'
+        action: actionType || 'heartbeat',
+        referrer: attr.referrer,
+        utmSource: attr.utmSource,
+        utmMedium: attr.utmMedium,
+        utmCampaign: attr.utmCampaign,
+        isNewVisitor: isNewVisitorSession,
+        isDevPreview: attr.isDevPreview
       };
+      if (typeof extraDwellMs === 'number' && extraDwellMs >= 1000) {
+        payload.dwellMs = Math.min(Math.round(extraDwellMs), 5 * 60 * 1000);
+      }
+      if (eventMeta && Object.keys(eventMeta).length > 0) {
+        payload.eventMeta = eventMeta;
+      }
 
       if (!IS_GITHUB_PAGES) {
+        if (useBeacon && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+          const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+          navigator.sendBeacon('/api/visitor/log', blob);
+          return;
+        }
         const resp = await fetch('/api/visitor/log', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -6414,11 +6504,76 @@ export default function App() {
     } catch (e) {
       // Silent catch
     }
-  }, [visitorId, user, activeTab, language]);
+  }, [visitorId, user, activeTab, language, analyticsOptOut, getSessionAttribution, isNewVisitorSession]);
+
+  const handleToggleAnalyticsOptOut = useCallback(() => {
+    setAnalyticsOptOut(prev => {
+      const next = !prev;
+      try {
+        localStorage.setItem('winfix_analytics_opt_out', next ? '1' : '0');
+      } catch {}
+      if (next && !IS_GITHUB_PAGES) {
+        void fetch('/api/visitor/log', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ optOut: true })
+        }).catch(() => {});
+      }
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
-    logVisitorSession(activeTab, 'pageview');
-  }, [activeTab]);
+    if (analyticsOptOut) return;
+    void logVisitorSession(activeTab, 'pageview');
+  }, [activeTab, analyticsOptOut]);
+
+  // Foreground dwell-time heartbeat (60s) & pagehide/visibility flush
+  useEffect(() => {
+    if (analyticsOptOut || IS_GITHUB_PAGES) return;
+    lastVisibleTickRef.current = Date.now();
+    const flushDwell = (useBeacon: boolean) => {
+      const now = Date.now();
+      const delta = now - lastVisibleTickRef.current;
+      lastVisibleTickRef.current = now;
+      if (delta >= 5000) {
+        void logVisitorSession(activeTab, 'dwell', undefined, delta, useBeacon);
+      }
+    };
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        flushDwell(false);
+      }
+    }, 60000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        flushDwell(true);
+      } else {
+        lastVisibleTickRef.current = Date.now();
+      }
+    };
+    const onPageHide = () => flushDwell(true);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [analyticsOptOut, activeTab, logVisitorSession]);
+
+  // Track issue detail views for diagnostic funnel
+  useEffect(() => {
+    if (!expandedIssue || analyticsOptOut || lastViewedIssueRef.current === expandedIssue) return;
+    lastViewedIssueRef.current = expandedIssue;
+    const found = (dbIssues || []).find((i: any) => i?.id === expandedIssue);
+    const issueCode = String(found?.code || found?.errorCode || '').trim();
+    const issueLabel = found ? (issueCode ? `${issueCode} ${found.title || ''}`.trim() : String(found.title || expandedIssue)) : expandedIssue;
+    void logVisitorSession(activeTab, 'issue_view', {
+      issueId: String(expandedIssue).slice(0, 80),
+      issueTitle: String(issueLabel).slice(0, 96)
+    });
+  }, [expandedIssue, dbIssues, activeTab, analyticsOptOut, logVisitorSession]);
 
   const fetchAutoBlockSettings = async () => {
     if (IS_GITHUB_PAGES) return;
@@ -6474,6 +6629,7 @@ export default function App() {
         if (data.success) {
           setVisitorLogs(data.logs || []);
           if (data.stats) setVisitorStats(data.stats);
+          setAnalyticsRefreshSignal(s => s + 1);
           setLoadingLogs(false);
           return;
         }
@@ -6510,11 +6666,17 @@ export default function App() {
         body: JSON.stringify({ visitorId: targetVisitorId, block: !currentBlocked })
       });
       if (resp.ok) {
-        setVisitorLogs(prev => prev.map(v => v.visitorId === targetVisitorId ? { ...v, isBlocked: !currentBlocked } : v));
+        const nextBlocked = !currentBlocked;
+        setVisitorLogs(prev => prev.map(v => v.visitorId === targetVisitorId ? { ...v, isBlocked: nextBlocked } : v));
+        setVisitorStats(prev => ({
+          ...prev,
+          autoBlockedCount: Math.max(0, (prev.autoBlockedCount || 0) + (nextBlocked ? 1 : -1))
+        }));
+        setAnalyticsRefreshSignal(s => s + 1);
         customAlert(
           language === 'en'
-            ? (!currentBlocked ? "Visitor blocked successfully." : "Visitor unblocked.")
-            : (!currentBlocked ? "해당 방문자가 차단 등록되었습니다." : "해당 방문자의 차단이 해제되었습니다.")
+            ? (nextBlocked ? "Visitor blocked successfully." : "Visitor unblocked.")
+            : (nextBlocked ? "해당 방문자가 차단 등록되었습니다." : "해당 방문자의 차단이 해제되었습니다.")
         );
       }
     } catch (err: any) {
@@ -6552,7 +6714,8 @@ export default function App() {
             }
           }
           setVisitorLogs([]);
-          setVisitorStats({ totalVisitors: 0, todayVisitors: 0, activeNowCount: 0, memberCount: 0, guestCount: 0 });
+          setVisitorStats({ totalVisitors: 0, todayVisitors: 0, activeNowCount: 0, memberCount: 0, guestCount: 0, autoBlockedCount: 0, excludedVisitorsCount: 0 });
+          setAnalyticsRefreshSignal(s => s + 1);
           await logAdminAction('delete', 'visitor_logs', '방문자 정보 기록 전체 삭제', 'warning', user?.email || 'ADMIN');
           customAlert(language === 'en' ? "Visitor logs cleared successfully." : "방문자 로그가 성공적으로 초기화되었습니다.");
         } catch (e: any) {
@@ -13658,6 +13821,13 @@ export default function App() {
     (window as any).__lastCopiedScript = text;
     setCopiedScript(id);
     setTimeout(() => setCopiedScript(null), 2000);
+    const matchedIssue = (dbIssues || []).find((i: any) => i?.id && id.includes(String(i.id)));
+    const issueId = matchedIssue?.id || String(id || 'script').slice(0, 80);
+    const matchedCode = String(matchedIssue?.code || (matchedIssue as any)?.errorCode || '').trim();
+    const issueTitle = matchedIssue
+      ? (matchedCode ? `${matchedCode} ${matchedIssue.title || ''}`.trim() : String(matchedIssue.title || issueId))
+      : String(id || 'PowerShell Script').slice(0, 96);
+    void logVisitorSession(activeTab, 'script_copy', { issueId, issueTitle });
   };
 
   const getIssueTime = useCallback((issue: KnownIssue): number => {
@@ -23610,49 +23780,20 @@ export default function App() {
                 <div ref={logsContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6">
                   {showLogsModal === 'visitor' ? (
                     <div className="space-y-6">
-                      {/* Visitor Quick Overview Banner */}
-                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-                        <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm">
-                          <p className="text-[11px] font-medium text-slate-400">{language === 'en' ? "Today's Visitors" : "오늘 방문자수"}</p>
-                          <p className="text-xl font-bold text-blue-600 dark:text-blue-400 mt-0.5">{visitorStats.todayVisitors} <span className="text-xs font-normal text-slate-400">{language === 'en' ? 'visitors' : '명'}</span></p>
-                        </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm">
-                          <p className="text-[11px] font-medium text-slate-400">{language === 'en' ? "Active Now" : "현재 실시간 접속자"}</p>
-                          <div className="flex items-center gap-1.5 mt-0.5">
-                            <span className="relative flex h-2.5 w-2.5">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                            </span>
-                            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{visitorStats.activeNowCount} <span className="text-xs font-normal text-slate-400">{language === 'en' ? 'active' : '명'}</span></p>
-                          </div>
-                        </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm">
-                          <p className="text-[11px] font-medium text-slate-400">{language === 'en' ? "Total Visitors" : "총 누적 방문자"}</p>
-                          <p className="text-xl font-bold text-slate-800 dark:text-slate-100 mt-0.5">{visitorStats.totalVisitors} <span className="text-xs font-normal text-slate-400">{language === 'en' ? 'total' : '명'}</span></p>
-                        </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-800 shadow-sm">
-                          <p className="text-[11px] font-medium text-slate-400">{language === 'en' ? "Members / Guests" : "회원 / 비회원"}</p>
-                          <p className="text-sm font-bold text-purple-600 dark:text-purple-400 mt-1">
-                            {visitorStats.memberCount} <span className="text-xs font-normal text-slate-400">회원</span> / {visitorStats.guestCount} <span className="text-xs font-normal text-slate-400">비회원</span>
-                          </p>
-                        </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 rounded-lg border border-rose-100 dark:border-rose-900/50 shadow-sm flex flex-col justify-between">
-                          <div className="flex items-center justify-between">
-                            <p className="text-[11px] font-medium text-rose-500 dark:text-rose-400">{language === 'en' ? "Auto Blocked" : "자동 차단 현황"}</p>
-                            <ShieldAlert className="w-4 h-4 text-rose-500" />
-                          </div>
-                          <div className="flex items-center justify-between mt-1">
-                            <p className="text-lg font-bold text-rose-600 dark:text-rose-400">{visitorStats.autoBlockedCount || 0} <span className="text-xs font-normal text-slate-400">{language === 'en' ? 'blocked' : '건'}</span></p>
-                            <button
-                              onClick={() => setShowAutoBlockSettingsModal(true)}
-                              className="px-2 py-1 bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 dark:hover:bg-rose-900 text-rose-700 dark:text-rose-300 rounded text-[11px] font-bold transition-colors flex items-center gap-1"
-                            >
-                              <ShieldCheck className="w-3 h-3" />
-                              {language === 'en' ? 'Rules' : '규칙설정'}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
+                      <React.Suspense fallback={<div className="h-[320px] rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-800/40 animate-pulse" />}>
+                        <VisitorAnalyticsDashboard
+                          language={language}
+                          isGithubPages={IS_GITHUB_PAGES}
+                          getAuthHeaders={getAuthHeaders}
+                          onOpenAutoBlockSettings={() => setShowAutoBlockSettingsModal(true)}
+                          refreshSignal={analyticsRefreshSignal}
+                          fallbackStats={visitorStats}
+                          onClearAnalytics={() => {
+                            setAnalyticsRefreshSignal(s => s + 1);
+                            customAlert(language === 'en' ? 'Daily analytics rollups cleared.' : '일별 접속 통계 집계가 초기화되었습니다.');
+                          }}
+                          sessionLogContent={
+                            <div className="space-y-4">
 
                       {/* Filter Toolbar */}
                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-100/70 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
@@ -23765,11 +23906,8 @@ export default function App() {
                                     {vis.deviceType === 'mobile' ? <Smartphone className="w-5 h-5" /> :
                                      vis.deviceType === 'tablet' ? <Tablet className="w-5 h-5" /> :
                                      <Laptop className="w-5 h-5" />}
-                                    {isOnline && !vis.isBlocked && (
-                                      <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                        <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
-                                      </span>
+                                    {isOnline && !vis.isBlocked && !vis.isExcludedTraffic && (
+                                      <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" />
                                     )}
                                   </div>
 
@@ -23816,20 +23954,31 @@ export default function App() {
                                       </div>
                                     )}
 
-                                    <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
-                                      <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                        💻 {vis.os || 'Windows 11'} · {vis.browser || 'Chrome'}
-                                      </span>
-                                      <span>IP: {vis.ip || '127.0.0.1'}</span>
-                                      <span>🌐 {vis.language || 'ko-KR'}</span>
-                                      <span>📍 현재 탭: <strong className="text-blue-600 dark:text-blue-400">{vis.activeTab || 'guidebook'}</strong></span>
-                                    </div>
+                                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+                                        <span className="font-semibold text-slate-700 dark:text-slate-300">
+                                          {vis.os || 'Windows 11'} · {vis.browser || 'Chrome'}
+                                        </span>
+                                        <span className="font-mono tabular-nums">IP: {vis.ip || 'masked'}</span>
+                                        <span>{vis.language || 'ko-kr'}</span>
+                                        <span>{language === 'en' ? 'Tab:' : '현재 탭:'} <strong className="text-blue-600 dark:text-blue-400">{vis.activeTab || 'guidebook'}</strong></span>
+                                        {vis.initialReferrer && (
+                                          <span className="font-mono text-[11px]">{language === 'en' ? 'Ref:' : '유입:'} {vis.initialReferrer}</span>
+                                        )}
+                                        {vis.isExcludedTraffic && (
+                                          <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400">
+                                            [{language === 'en' ? 'Excluded' : '통계제외'}: {vis.excludedReason || 'bot'}]
+                                          </span>
+                                        )}
+                                      </div>
 
-                                    <div className="flex items-center gap-4 text-[11px] text-slate-400 pt-1">
-                                      <span>최근 활동: {vis.lastActiveAt ? new Date(vis.lastActiveAt).toLocaleString() : 'N/A'}</span>
-                                      <span>총 방문: <strong>{vis.visitCount || 1}회</strong></span>
-                                      <span>세션 상호작용: <strong>{vis.activityCount || 1}회</strong></span>
-                                    </div>
+                                      <div className="flex items-center gap-4 text-[11px] text-slate-400 pt-1 tabular-nums">
+                                        <span>{language === 'en' ? 'Last active:' : '최근 활동:'} {vis.lastActiveAt ? new Date(vis.lastActiveAt).toLocaleString() : 'N/A'}</span>
+                                        <span>{language === 'en' ? 'Visits:' : '총 방문:'} <strong>{vis.visitCount || 1}회</strong></span>
+                                        <span>{language === 'en' ? 'Actions:' : '상호작용:'} <strong>{vis.activityCount || 1}회</strong></span>
+                                        {typeof vis.totalDwellMs === 'number' && vis.totalDwellMs > 0 && (
+                                          <span>{language === 'en' ? 'Dwell:' : '체류:'} <strong>{Math.round(vis.totalDwellMs / 1000)}s</strong></span>
+                                        )}
+                                      </div>
                                   </div>
                                 </div>
 
@@ -23861,6 +24010,10 @@ export default function App() {
                           })
                         )}
                       </div>
+                            </div>
+                          }
+                        />
+                      </React.Suspense>
 
                       {/* Selected Visitor Detail Popover Modal */}
                       {selectedVisitorDetail && (
@@ -24823,6 +24976,28 @@ export default function App() {
               >
                 <Smartphone className="w-3 h-3 text-blue-500" />
                 <span>{language === 'en' ? 'Mobile UX Study' : '모바일 UX 연구'}</span>
+              </button>
+            </div>
+
+            <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>
+                {language === 'en'
+                  ? 'Anonymous usage analytics (masked IP, referrer, search/copy counts) are collected only to improve diagnostics.'
+                  : '진단 품질 개선을 위해 IP를 마스킹한 익명 접속 통계(유입 경로·검색·조회·복사 현황)를 최소 수집합니다.'}
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={!analyticsOptOut}
+                onClick={handleToggleAnalyticsOptOut}
+                className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 font-medium"
+              >
+                <span className={`w-2 h-2 rounded-full ${analyticsOptOut ? 'bg-slate-400' : 'bg-emerald-500'}`} />
+                <span>
+                  {language === 'en'
+                    ? (analyticsOptOut ? 'Analytics: Opted Out' : 'Analytics: On')
+                    : (analyticsOptOut ? '접속 통계 수집: 거부됨' : '접속 통계 수집: 허용')}
+                </span>
               </button>
             </div>
 

@@ -1,5 +1,33 @@
 [
   {
+    "id": "evt-1798354450513-65ae6f",
+    "eventId": 2000,
+    "level": "Info",
+    "provider": "saveIssuesToServer",
+    "channel": "System",
+    "source": "saveIssuesToServer",
+    "taskCategory": "Operational Event",
+    "computer": "WINFIX-SERVER",
+    "user": "SYSTEM",
+    "timestamp": "2026-12-27T15:54:10.512+09:00",
+    "message": "서버측 파일-DB 동기화 완료: 0개 추가, 4개 업데이트, 0개 제외 (중복 스킵: 0개)",
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='saveIssuesToServer' />\n    <EventID>2000</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-12-27T15:54:10.512+09:00' />\n    <Channel>System</Channel>\n  </System>\n  <EventData>\n    <Data Name='Message'>서버측 파일-DB 동기화 완료: 0개 추가, 4개 업데이트, 0개 제외 (중복 스킵: 0개)</Data>\n  </EventData>\n</Event>"
+  },
+  {
+    "id": "evt-1798354450227-7b9102",
+    "eventId": 1000,
+    "level": "Info",
+    "provider": "saveIssuesToServer",
+    "channel": "System",
+    "source": "saveIssuesToServer",
+    "taskCategory": "Operational Event",
+    "computer": "WINFIX-SERVER",
+    "user": "SYSTEM",
+    "timestamp": "2026-12-27T15:54:10.226+09:00",
+    "message": "동기화 데이터 처리 시작 (항목: 4개)",
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='saveIssuesToServer' />\n    <EventID>1000</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-12-27T15:54:10.226+09:00' />\n    <Channel>System</Channel>\n  </System>\n  <EventData>\n    <Data Name='Message'>동기화 데이터 처리 시작 (항목: 4개)</Data>\n  </EventData>\n</Event>"
+  },
+  {
     "id": "evt-1798353966831-fa9e0c",
     "eventId": 1000,
     "level": "Info",

@@ -86,6 +86,24 @@ import {
   normalizeStandardCategory,
   selectAvoidCodesForPrompt
 } from "./lib/issue-generation-standards";
+import {
+  ALLOWED_ANALYTICS_ACTIONS,
+  type AnalyticsEventAction,
+  type AnalyticsGranularity,
+  type AnalyticsRange,
+  applyVisitorAnalyticsEvent,
+  buildAnalyticsReport,
+  detectExcludedTraffic,
+  getKstDateKey,
+  maskIpAddress,
+  mergeAnalyticsBuckets,
+  sanitizeExistingVisitorLogs,
+  sanitizeIssueLabel,
+  sanitizeLanguageTag,
+  sanitizeReferrerHost,
+  sanitizeSearchQueryForAnalytics,
+  sanitizeUtmValue
+} from "./lib/visitor-analytics-engine";
 
 const getKSTISOString = (ts: number = Date.now()) => {
   const kst = new Date(ts + 9 * 3600000);
@@ -353,7 +371,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.125.17';
+  return '3.126.1';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -7315,9 +7333,130 @@ async function startServer() {
     return { isAbnormal: false, reason: "" };
   }
 
+  const ANALYTICS_SALT_FILE = path.join(DATA_DIR, 'analytics_salt.json');
+  const getAnalyticsDailySalt = (): string => {
+    try {
+      if (fs.existsSync(ANALYTICS_SALT_FILE)) {
+        const parsed = JSON.parse(fs.readFileSync(ANALYTICS_SALT_FILE, 'utf8'));
+        if (parsed && typeof parsed.salt === 'string' && parsed.salt.length >= 16) {
+          return parsed.salt;
+        }
+      }
+      const salt = crypto.randomBytes(24).toString('hex');
+      if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+      fs.writeFileSync(ANALYTICS_SALT_FILE, JSON.stringify({ salt, createdAt: getKSTISOString() }), 'utf8');
+      return salt;
+    } catch {
+      return process.env.SESSION_SECRET || 'winfix-local-analytics-salt';
+    }
+  };
+  const ANALYTICS_DAILY_SALT = getAnalyticsDailySalt();
+
+  // One-time startup sanitization: mask any legacy raw IPs & tag HeadlessChrome/bot/loopback rows
+  try {
+    const legacyVisitors = readLocalCollection("logs_visitor");
+    if (legacyVisitors.length > 0) {
+      const migrated = sanitizeExistingVisitorLogs(legacyVisitors);
+      if (migrated.changed) {
+        writeLocalCollection("logs_visitor", migrated.logs);
+        console.log(`[Analytics Privacy] Legacy visitor logs sanitized (IP masking & bot tagging applied to ${migrated.logs.length} rows).`);
+      }
+    }
+  } catch (e: any) {
+    console.warn("[Analytics Privacy] Startup migration skipped:", e?.message || e);
+  }
+
+  let analyticsVaultSyncTimer: NodeJS.Timeout | null = null;
+  let lastAnalyticsVaultSyncAt = 0;
+  const scheduleAnalyticsVaultSync = () => {
+    const nowMs = Date.now();
+    const minIntervalMs = 10 * 60 * 1000; // debounce GitHub Private Vault sync to at most once per 10 min
+    if (analyticsVaultSyncTimer) return;
+    const waitMs = Math.max(15000, minIntervalMs - (nowMs - lastAnalyticsVaultSyncAt));
+    analyticsVaultSyncTimer = setTimeout(() => {
+      analyticsVaultSyncTimer = null;
+      lastAnalyticsVaultSyncAt = Date.now();
+      void schedulePrivateVaultSync('security', 'analytics-daily-rollup');
+    }, Math.min(waitMs, minIntervalMs));
+  };
+
+  const computeVisitorSummaryStats = (logs: any[]) => {
+    const todayKey = getKstDateKey();
+    const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const realLogs = logs.filter((l: any) => l && !l.isExcludedTraffic);
+    const totalVisitors = realLogs.length;
+    const todayVisitors = realLogs.filter((l: any) => {
+      if (!l.lastActiveAt) return false;
+      return getKstDateKey(l.lastActiveAt) === todayKey;
+    }).length;
+    const activeNowCount = realLogs.filter((l: any) => (l.lastActiveAt || '') >= tenMinsAgo && !l.isBlocked).length;
+    const memberCount = realLogs.filter((l: any) => l.userEmail && l.userEmail !== 'anonymous').length;
+    const guestCount = Math.max(0, totalVisitors - memberCount);
+    const autoBlockedCount = logs.filter((l: any) => l && l.isBlocked).length;
+    const excludedVisitorsCount = logs.filter((l: any) => l && l.isExcludedTraffic).length;
+    return {
+      totalVisitors,
+      todayVisitors,
+      activeNowCount,
+      memberCount,
+      guestCount,
+      autoBlockedCount,
+      excludedVisitorsCount,
+      rawTotalVisitors: logs.length
+    };
+  };
+
   app.post("/api/visitor/log", rateLimitVisitorLog, (req, res) => {
     try {
-      const { visitorId, userId, userEmail, activeTab, entryUrl, action } = req.body || {};
+      const {
+        visitorId,
+        userId,
+        userEmail,
+        activeTab,
+        entryUrl,
+        action,
+        referrer,
+        utmSource,
+        utmMedium,
+        utmCampaign,
+        dwellMs,
+        isNewVisitor,
+        isDevPreview,
+        optOut,
+        eventMeta
+      } = req.body || {};
+
+      const ua = String(req.headers["user-agent"] || "").slice(0, 512);
+      const rawIp = (req.headers["x-forwarded-for"] as string) || req.ip || "127.0.0.1";
+      const clientIp = rawIp.split(',')[0].trim().slice(0, 64);
+      const maskedIp = maskIpAddress(clientIp);
+      const hostHeader = String(req.headers["x-forwarded-host"] || req.headers["host"] || "").slice(0, 128);
+      const now = new Date().toISOString();
+      const nowMs = Date.now();
+
+      // Opt-out privacy compliance: record only anonymous opt-out counter without visitor ID or IP
+      if (optOut === true) {
+        try {
+          const currentBuckets = readLocalCollection("analytics_daily");
+          const updatedBuckets = applyVisitorAnalyticsEvent(
+            currentBuckets,
+            {
+              visitorId: 'opt_out',
+              action: 'heartbeat',
+              browser: 'Other',
+              os: 'Other',
+              deviceType: 'desktop',
+              language: 'unknown',
+              excludedReason: 'opt_out'
+            },
+            now,
+            ANALYTICS_DAILY_SALT
+          );
+          writeLocalCollection("analytics_daily", updatedBuckets);
+        } catch {}
+        return res.json({ success: true, optOut: true, isBlocked: false });
+      }
+
       if (!visitorId || typeof visitorId !== 'string' || !visitorId.trim()) {
         return res.status(400).json({ success: false, error: "visitorId required" });
       }
@@ -7326,47 +7465,87 @@ async function startServer() {
       if (!/^[a-zA-Z0-9_\-:.]{3,120}$/.test(safeVisitorId)) {
         return res.status(400).json({ success: false, error: "Invalid visitorId format" });
       }
+      const rawAction = typeof action === 'string' ? action.trim().toLowerCase() : 'heartbeat';
+      const safeAction: AnalyticsEventAction = ALLOWED_ANALYTICS_ACTIONS.has(rawAction as AnalyticsEventAction)
+        ? (rawAction as AnalyticsEventAction)
+        : 'heartbeat';
+
       const safeUserId = typeof userId === 'string' ? userId.trim().slice(0, 120) : null;
       const safeUserEmail = typeof userEmail === 'string' ? userEmail.trim().slice(0, 160) : null;
       const safeActiveTab = typeof activeTab === 'string' && activeTab.trim() ? activeTab.trim().slice(0, 40) : 'guidebook';
       const safeEntryUrl = typeof entryUrl === 'string' && entryUrl.trim() ? entryUrl.trim().slice(0, 200) : '/';
+      const safeReferrerHost = sanitizeReferrerHost(referrer, hostHeader);
+      const safeUtmSource = sanitizeUtmValue(utmSource);
+      const safeUtmMedium = sanitizeUtmValue(utmMedium);
+      const safeUtmCampaign = sanitizeUtmValue(utmCampaign);
+      const safeDwellMs = typeof dwellMs === 'number' && Number.isFinite(dwellMs) && dwellMs > 0
+        ? Math.min(Math.round(dwellMs), 5 * 60 * 1000)
+        : 0;
+      const safeMeta = eventMeta && typeof eventMeta === 'object' && !Array.isArray(eventMeta) ? eventMeta : {};
+      const safeSearchQuery = safeAction === 'search' ? sanitizeSearchQueryForAnalytics((safeMeta as any).query) : '';
+      const safeIssueId = (safeAction === 'issue_view' || safeAction === 'script_copy') && typeof (safeMeta as any).issueId === 'string'
+        ? (safeMeta as any).issueId.trim().slice(0, 80)
+        : '';
+      const safeIssueLabel = (safeAction === 'issue_view' || safeAction === 'script_copy')
+        ? sanitizeIssueLabel((safeMeta as any).issueTitle || (safeMeta as any).issueLabel || safeIssueId)
+        : '';
 
-      const ua = String(req.headers["user-agent"] || "").slice(0, 512);
-      const rawIp = (req.headers["x-forwarded-for"] as string) || req.ip || "127.0.0.1";
-      const ip = rawIp.split(',')[0].trim().slice(0, 64);
-      const language = String(req.headers["accept-language"] || "").split(",")[0].slice(0, 32) || "ko-KR";
+      const language = sanitizeLanguageTag(req.headers["accept-language"] || "ko-KR");
       const { os, browser, deviceType } = parseUserAgent(ua);
+      const exclusion = detectExcludedTraffic({
+        userAgent: ua,
+        ip: clientIp,
+        host: hostHeader,
+        referrer: typeof referrer === 'string' ? referrer : '',
+        isDevPreview: Boolean(isDevPreview)
+      });
 
       const logs = readLocalCollection("logs_visitor");
       const existingIdx = logs.findIndex((item: any) => item.visitorId === safeVisitorId);
-      const now = new Date().toISOString();
-      const nowMs = Date.now();
-
+      const isNewRecord = existingIdx < 0;
       let currentRecord: any;
 
       if (existingIdx >= 0) {
         currentRecord = logs[existingIdx];
         currentRecord.lastActiveAt = now;
-        if (action === 'pageview') {
+        if (safeAction === 'pageview') {
           currentRecord.visitCount = (currentRecord.visitCount || 1) + 1;
         }
         currentRecord.activityCount = (currentRecord.activityCount || 1) + 1;
+        if (safeAction === 'search') {
+          currentRecord.searchCount = (currentRecord.searchCount || 0) + 1;
+        } else if (safeAction === 'issue_view') {
+          currentRecord.issueViewCount = (currentRecord.issueViewCount || 0) + 1;
+        } else if (safeAction === 'script_copy') {
+          currentRecord.scriptCopyCount = (currentRecord.scriptCopyCount || 0) + 1;
+        }
+        if (safeDwellMs > 0) {
+          currentRecord.totalDwellMs = (currentRecord.totalDwellMs || 0) + safeDwellMs;
+        }
         if (safeUserId) currentRecord.userId = safeUserId;
         if (safeUserEmail) currentRecord.userEmail = safeUserEmail;
         if (activeTab) currentRecord.activeTab = safeActiveTab;
-        currentRecord.ip = ip;
+        if (!currentRecord.initialReferrer && safeReferrerHost && safeReferrerHost !== 'internal') {
+          currentRecord.initialReferrer = safeReferrerHost;
+        }
+        if (safeUtmSource && !currentRecord.utmSource) currentRecord.utmSource = safeUtmSource;
+        if (safeUtmMedium && !currentRecord.utmMedium) currentRecord.utmMedium = safeUtmMedium;
+        if (safeUtmCampaign && !currentRecord.utmCampaign) currentRecord.utmCampaign = safeUtmCampaign;
+        currentRecord.ip = maskedIp;
         currentRecord.userAgent = ua;
         currentRecord.browser = browser;
         currentRecord.os = os;
         currentRecord.deviceType = deviceType;
         currentRecord.language = language;
+        currentRecord.isExcludedTraffic = exclusion.excluded;
+        currentRecord.excludedReason = exclusion.reason;
       } else {
         currentRecord = {
           id: `vis_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
           visitorId: safeVisitorId,
           userId: safeUserId,
           userEmail: safeUserEmail,
-          ip,
+          ip: maskedIp,
           userAgent: ua,
           browser,
           os,
@@ -7375,7 +7554,17 @@ async function startServer() {
           activeTab: safeActiveTab,
           visitCount: 1,
           activityCount: 1,
+          searchCount: safeAction === 'search' ? 1 : 0,
+          issueViewCount: safeAction === 'issue_view' ? 1 : 0,
+          scriptCopyCount: safeAction === 'script_copy' ? 1 : 0,
+          totalDwellMs: safeDwellMs,
+          initialReferrer: safeReferrerHost === 'internal' ? 'direct' : safeReferrerHost,
+          utmSource: safeUtmSource || '',
+          utmMedium: safeUtmMedium || '',
+          utmCampaign: safeUtmCampaign || '',
           entryUrl: safeEntryUrl,
+          isExcludedTraffic: exclusion.excluded,
+          excludedReason: exclusion.reason,
           firstVisitedAt: now,
           lastActiveAt: now,
           isBlocked: false,
@@ -7387,20 +7576,20 @@ async function startServer() {
 
       // Check for automatic abnormal visitor detection if not already manually blocked
       if (!currentRecord.isBlocked) {
-        const abnormalCheck = checkAbnormalVisitor(safeVisitorId, ip, ua, currentRecord.activityCount, nowMs);
+        const abnormalCheck = checkAbnormalVisitor(safeVisitorId, clientIp, ua, currentRecord.activityCount, nowMs);
         if (abnormalCheck.isAbnormal) {
           currentRecord.isBlocked = true;
           currentRecord.autoBlocked = true;
           currentRecord.blockReason = abnormalCheck.reason;
           currentRecord.blockedAt = now;
 
-          // Record security warning in admin log
+          // Record security warning in admin log with masked IP only
           addLocalLog("logs_admin", {
             action: 'autoblock',
             category: 'SECURITY',
             target: safeVisitorId,
             targetId: safeVisitorId,
-            details: `[비정상 방문자 자동 차단] IP: ${ip} | ${abnormalCheck.reason}`,
+            details: `[비정상 방문자 자동 차단] IP: ${maskedIp} | ${abnormalCheck.reason}`,
             severity: 'warning',
             timestamp: now,
             admin: 'SECURITY_SHIELD',
@@ -7415,28 +7604,46 @@ async function startServer() {
 
       writeLocalCollection("logs_visitor", logs.slice(0, 1000));
 
-      const todayStr = new Date().toISOString().split('T')[0];
-      const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
-
-      const totalVisitors = logs.length;
-      const todayVisitors = logs.filter((l: any) => (l.lastActiveAt || '').startsWith(todayStr)).length;
-      const activeNowCount = logs.filter((l: any) => (l.lastActiveAt || '') >= tenMinsAgo).length;
-      const memberCount = logs.filter((l: any) => l.userEmail && l.userEmail !== 'anonymous').length;
-      const guestCount = totalVisitors - memberCount;
-      const autoBlockedCount = logs.filter((l: any) => l.isBlocked).length;
+      // Update long-term privacy-safe daily analytics rollup
+      try {
+        const currentBuckets = readLocalCollection("analytics_daily");
+        const updatedBuckets = applyVisitorAnalyticsEvent(
+          currentBuckets,
+          {
+            visitorId: safeVisitorId,
+            action: safeAction,
+            browser,
+            os,
+            deviceType,
+            language,
+            referrerHost: safeReferrerHost,
+            utmSource: safeUtmSource,
+            utmMedium: safeUtmMedium,
+            utmCampaign: safeUtmCampaign,
+            dwellMs: safeDwellMs,
+            isNewVisitor: typeof isNewVisitor === 'boolean' ? isNewVisitor : isNewRecord,
+            searchQuery: safeSearchQuery,
+            issueId: safeIssueId,
+            issueLabel: safeIssueLabel,
+            excludedReason: exclusion.excluded ? exclusion.reason : ''
+          },
+          now,
+          ANALYTICS_DAILY_SALT
+        );
+        writeLocalCollection("analytics_daily", updatedBuckets);
+        if (!exclusion.excluded) {
+          scheduleAnalyticsVaultSync();
+        }
+      } catch (rollupErr: any) {
+        console.warn("[Analytics Rollup] Failed to update daily bucket:", rollupErr?.message || rollupErr);
+      }
 
       res.json({
         success: true,
         isBlocked: !!currentRecord.isBlocked,
         blockReason: currentRecord.blockReason || "",
-        stats: {
-          totalVisitors,
-          todayVisitors,
-          activeNowCount,
-          memberCount,
-          guestCount,
-          autoBlockedCount
-        }
+        excluded: exclusion.excluded,
+        stats: computeVisitorSummaryStats(logs)
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -8481,6 +8688,7 @@ async function startServer() {
     const autoBlockSettings = getAutoBlockSettings();
     const visitorLogs = readLocalCollection('logs_visitor');
     const blockedVisitors = visitorLogs.filter((v: any) => v && v.isBlocked === true);
+    const analyticsDaily = readLocalCollection('analytics_daily').slice(-365);
     const adminLogs = readLocalCollection('logs_admin').slice(0, 200);
     return {
       payload: {
@@ -8489,10 +8697,12 @@ async function startServer() {
         exportedAt,
         autoBlockSettings,
         blockedVisitors,
+        analyticsDaily,
         adminLogs
       },
       counts: {
         blockedVisitors: blockedVisitors.length,
+        analyticsDays: analyticsDaily.length,
         adminLogs: adminLogs.length
       },
       exportedAt
@@ -8883,9 +9093,18 @@ async function startServer() {
       writeLocalCollection('logs_visitor', currentVisitors.slice(0, 1000));
     }
 
+    let analyticsDaysRestored = 0;
+    if (Array.isArray(payload.analyticsDaily)) {
+      const currentBuckets = readLocalCollection('analytics_daily');
+      const mergedBuckets = mergeAnalyticsBuckets(currentBuckets, payload.analyticsDaily, mode);
+      writeLocalCollection('analytics_daily', mergedBuckets);
+      analyticsDaysRestored = mergedBuckets.length;
+    }
+
     return {
       updatedAutoBlock,
       blockedRestored,
+      analyticsDaysRestored,
       mode
     };
   };
@@ -10526,28 +10745,67 @@ jobs:
   app.get("/api/visitor/list", requireAdmin, (req, res) => {
     try {
       const logs = readLocalCollection("logs_visitor");
-      const todayStr = new Date().toISOString().split('T')[0];
-      const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
-
-      const totalVisitors = logs.length;
-      const todayVisitors = logs.filter((l: any) => (l.lastActiveAt || '').startsWith(todayStr)).length;
-      const activeNowCount = logs.filter((l: any) => (l.lastActiveAt || '') >= tenMinsAgo).length;
-      const memberCount = logs.filter((l: any) => l.userEmail && l.userEmail !== 'anonymous').length;
-      const guestCount = totalVisitors - memberCount;
-      const autoBlockedCount = logs.filter((l: any) => l.isBlocked).length;
+      const sanitized = sanitizeExistingVisitorLogs(logs);
+      if (sanitized.changed) {
+        writeLocalCollection("logs_visitor", sanitized.logs);
+      }
 
       res.json({
         success: true,
-        logs,
-        stats: {
-          totalVisitors,
-          todayVisitors,
-          activeNowCount,
-          memberCount,
-          guestCount,
-          autoBlockedCount
+        logs: sanitized.logs,
+        stats: computeVisitorSummaryStats(sanitized.logs)
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  app.get("/api/visitor/analytics", requireAdmin, (req, res) => {
+    try {
+      const rawRange = String(req.query.range || '14d');
+      const range: AnalyticsRange = (['today', '7d', '14d', '30d', 'all'].includes(rawRange) ? rawRange : '14d') as AnalyticsRange;
+      const rawGran = String(req.query.granularity || 'daily');
+      const granularity: AnalyticsGranularity = rawGran === 'weekly' ? 'weekly' : 'daily';
+
+      const buckets = readLocalCollection("analytics_daily");
+      const visitorLogs = readLocalCollection("logs_visitor");
+      const sanitized = sanitizeExistingVisitorLogs(visitorLogs);
+      if (sanitized.changed) {
+        writeLocalCollection("logs_visitor", sanitized.logs);
+      }
+
+      const report = buildAnalyticsReport(buckets, sanitized.logs, range, granularity);
+      const vaultCfg = loadPrivateBackupConfig();
+      res.json({
+        success: true,
+        report,
+        privacyPolicy: {
+          ipMasking: true,
+          botFiltering: true,
+          previewFiltering: true,
+          optOutSupported: true,
+          githubVaultSyncEnabled: Boolean(vaultCfg?.autoSyncSecurityOnChange)
         }
       });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  app.post("/api/visitor/analytics/clear", requireAdmin, (req, res) => {
+    try {
+      writeLocalCollection("analytics_daily", []);
+      addLocalLog("logs_admin", {
+        action: "ANALYTICS_CLEAR",
+        category: "ANALYTICS",
+        target: "analytics_daily",
+        details: "[접속 통계 초기화] 일별 집계 데이터 전체 삭제",
+        severity: "warning",
+        timestamp: getKSTISOString(),
+        admin: (req as any).adminUser?.email || "ADMIN"
+      });
+      void schedulePrivateVaultSync('security', 'analytics-daily-clear');
+      res.json({ success: true });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
     }

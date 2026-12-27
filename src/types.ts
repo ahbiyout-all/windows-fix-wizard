@@ -270,7 +270,17 @@ export interface VisitorLog {
   activeTab?: string;
   visitCount?: number;
   activityCount?: number;
+  searchCount?: number;
+  issueViewCount?: number;
+  scriptCopyCount?: number;
+  totalDwellMs?: number;
+  initialReferrer?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
   entryUrl?: string;
+  isExcludedTraffic?: boolean;
+  excludedReason?: '' | 'bot' | 'headless' | 'loopback' | 'preview' | 'opt_out';
   firstVisitedAt?: any;
   lastActiveAt: any;
   isBlocked?: boolean;
