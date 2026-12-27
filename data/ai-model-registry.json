@@ -1,13 +1,13 @@
 {
   "version": "3.125.16",
-  "updatedAt": "2026-12-26T21:58:19.883Z",
-  "lastDiscoveryAt": "2026-12-26T17:43:56.616Z",
+  "updatedAt": "2026-12-27T05:54:29.478Z",
+  "lastDiscoveryAt": "2026-12-27T05:54:27.484Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
   "autoRotateEnabled": true,
   "rotationIntervalHours": 6,
-  "lastRotationAt": "2026-12-26T17:43:58.722Z",
-  "nextRotationAt": "2026-12-26T23:43:58.722Z",
+  "lastRotationAt": "2026-12-27T05:54:29.477Z",
+  "nextRotationAt": "2026-12-27T11:54:29.477Z",
   "activePrimaryProvider": "pollinations",
   "activePrimaryModel": "gpt-oss",
   "providerOrder": [
@@ -202,9 +202,9 @@
     "Qwen3.6-27B",
     "Meta-Llama-3_3-70B-Instruct",
     "DeepSeek-V4.1-Flash-1017",
+    "clef-flash",
     "solaria-3",
-    "nemotron3-nano-30b",
-    "gpt-oss-120b"
+    "gpt-oss-20b"
   ],
   "duckaiModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
@@ -214,15 +214,15 @@
   ],
   "deepinfraModels": [
     "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "deepseek-ai/DeepSeek-V4-Pro",
-    "deepseek-ai/DeepSeek-R1-0528",
-    "deepseek-ai/DeepSeek-V3.1",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "deepseek-ai/DeepSeek-V4.1-Flash",
     "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "deepseek-ai/DeepSeek-V4-Pro",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "deepseek-ai/DeepSeek-V3",
-    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-    "deepseek-ai/DeepSeek-V4-Pro-0813"
+    "deepseek-ai/DeepSeek-V3.1",
+    "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
   ],
   "opencodeModels": [
     "deepseek-v4.1-flash-free",
@@ -294,15 +294,15 @@
     ],
     "deepinfra": [
       "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "deepseek-ai/DeepSeek-V4-Pro",
-      "deepseek-ai/DeepSeek-R1-0528",
-      "deepseek-ai/DeepSeek-V3.1",
-      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "deepseek-ai/DeepSeek-V4.1-Flash",
       "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "deepseek-ai/DeepSeek-V4.1-Flash",
+      "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "deepseek-ai/DeepSeek-V4-Pro",
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "deepseek-ai/DeepSeek-V3",
-      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-      "deepseek-ai/DeepSeek-V4-Pro-0813"
+      "deepseek-ai/DeepSeek-V3.1",
+      "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
     ],
     "opencode": [
       "deepseek-v4.1-flash-free",
@@ -323,9 +323,9 @@
       "Qwen3.6-27B",
       "Meta-Llama-3_3-70B-Instruct",
       "DeepSeek-V4.1-Flash-1017",
+      "clef-flash",
       "solaria-3",
-      "nemotron3-nano-30b",
-      "gpt-oss-120b"
+      "gpt-oss-20b"
     ],
     "pollinations": [
       "gpt-oss"
@@ -576,13 +576,13 @@
       "modelId": "upstage/solar-mini-4-5-free",
       "isKeyless": true,
       "koreanJsonScore": 100,
-      "latencyMs": 1005,
+      "latencyMs": 795,
       "jsonPassRate": 100,
-      "attempts": 20,
-      "successes": 20,
+      "attempts": 21,
+      "successes": 21,
       "consecutiveFailures": 0,
       "status": "verified",
-      "lastBenchmarkedAt": "2026-12-26T17:43:58.722Z"
+      "lastBenchmarkedAt": "2026-12-27T05:54:29.476Z"
     },
     "pollinations:openai": {
       "key": "pollinations:openai",
@@ -643,6 +643,19 @@
     }
   },
   "rotationHistory": [
+    {
+      "id": "rot-my5fobmt",
+      "rotatedAt": "2026-12-27T05:54:29.477Z",
+      "trigger": "github-actions",
+      "provider": "pollinations",
+      "fromModel": "gpt-oss",
+      "toModel": "gpt-oss",
+      "score": 100,
+      "latencyMs": 211,
+      "discoveredActivated": 0,
+      "quarantinedCount": 0,
+      "reason": "6h benchmark verification completed (1 probed, top keyless: pollinations:gpt-oss)"
+    },
     {
       "id": "rot-my4pkvlu",
       "rotatedAt": "2026-12-26T17:43:58.722Z",
@@ -954,19 +967,6 @@
       "discoveredActivated": 0,
       "quarantinedCount": 1,
       "reason": "6h benchmark verification completed (4 probed, top keyless: pollinations:openai-fast)"
-    },
-    {
-      "id": "rot-mxk5mujf",
-      "rotatedAt": "2026-12-12T08:30:14.811Z",
-      "trigger": "schedule-6h",
-      "provider": "pollinations",
-      "fromModel": "openai-fast",
-      "toModel": "openai-fast",
-      "score": 100,
-      "latencyMs": 350,
-      "discoveredActivated": 0,
-      "quarantinedCount": 0,
-      "reason": "6h benchmark verification completed (2 probed, top keyless: pollinations:openai-fast)"
     }
   ],
   "customKeylessEndpoints": [
@@ -990,15 +990,15 @@
       "origin": "auto-catalog",
       "discoverySource": "catalog:kilo-gateway",
       "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-26T21:58:19.881Z",
-      "lastLatencyMs": 10293,
+      "lastVerifiedAt": "2026-12-27T05:54:29.476Z",
+      "lastLatencyMs": 795,
       "lastScore": 100,
       "lastAutoPromotedAt": "2026-12-23T08:30:39.497Z",
       "modelsUrl": "https://api.kilo.ai/api/gateway/models"
     }
   ],
   "keylessDiscoverySummary": {
-    "lastRunAt": "2026-12-26T17:43:56.616Z",
+    "lastRunAt": "2026-12-27T05:54:27.484Z",
     "catalogCandidatesFound": 3,
     "webSearchCandidatesFound": 0,
     "securityRejectedCount": 0,
@@ -1017,15 +1017,15 @@
   },
   "circuitBreakers": {},
   "telemetry": {
-    "totalRequests": 210,
+    "totalRequests": 216,
     "geminiRequests": 3,
-    "freeProviderRequests": 207,
-    "keylessRequests": 207,
+    "freeProviderRequests": 213,
+    "keylessRequests": 213,
     "failoverSaves": 26,
     "circuitTrips404": 81,
     "lastProviderUsed": "custom",
-    "lastModelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
-    "lastUpdatedAt": "2026-12-26T21:58:19.883Z",
+    "lastModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "lastUpdatedAt": "2026-12-27T05:54:25.783Z",
     "perProviderUsage": {
       "gemini": 3,
       "groq": 0,
@@ -1039,9 +1039,9 @@
       "deepinfra": 0,
       "opencode": 0,
       "ovh": 1,
-      "pollinations": 20,
+      "pollinations": 21,
       "duckai": 0,
-      "custom": 186
+      "custom": 191
     }
   }
 }

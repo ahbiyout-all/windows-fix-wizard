@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17299,7 +17299,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17874,16 +17874,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "시스템/블루스크린",
     "script": "$RegistryPath = \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\StorPort\"\nif (-not (Test-Path $RegistryPath)) {\n    New-Item -Path $RegistryPath -Force | Out-Null\n}\nNew-ItemProperty -Path $RegistryPath -Name \"HmbAllocationPolicy\" -Value 0 -PropertyType DWord -Force\nWrite-Host \"HmbAllocationPolicy set to 0. Please reboot to apply changes.\"",
     "sourceUrls": [
-      "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-blue-sn580-wd-black-sn770-unusable-on-win11-24h2/295555",
-      "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0xe6--driver-verifier-dma-violation",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/performance/stop-code-driver-verifier-dma-violation"
     ],
-    "updatedAt": "2026-09-02T03:38:29.484Z",
-    "brokenLinks": [
-      "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-blue-sn580-wd-black-sn770-unusable-on-win11-24h2/295555",
-      "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "updatedAt": "2026-12-27T14:53:40.201+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1780729239601-0",
@@ -17909,7 +17906,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "5. Once successfully booted back to the desktop, you can explicitly re-enable BitLocker protection using: manage-bde -protectors -enable C:"
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/bitlocker-recovery-known-issues"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -17918,12 +17915,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:39.981+09:00",
-    "updatedAt": "2026-08-10T16:55:16.694+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-security-update-description-july-9-2024-e6533036-749e-4076-9289-49cfb6cf8375"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "updatedAt": "2026-12-27T14:53:40.201+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1777699202501-3",
@@ -17957,14 +17952,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "script": "# Reset Winsock, TCP/IP stack, and optimize Autotuning to prevent fragmented HTTP headers\nnetsh winsock reset\nnetsh int ip reset\nnetsh int tcp set global autotuninglevel=normal\n# Reset WinHTTP proxy configuration\nnetsh winhttp reset proxy\n# Force restart of Network Store Interface service\nRestart-Service -Name nsi -Force -ErrorAction SilentlyContinue",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/win32/winhttp/error-messages",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
+      "https://learn.microsoft.com/en-us/answers/questions/2513812/app-isnt-installing-error-code-0x80072f78-why"
     ],
-    "updatedAt": "2026-08-10T16:55:16.834+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-0x80072f78/02b28ec4-5bb7-4b71-b258-392ee950bdf7"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "updatedAt": "2026-12-27T14:53:40.201+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1790731324308-1",
@@ -18005,7 +17998,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-memory-integrity"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1780726190963-3",
@@ -18047,7 +18040,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/performance-issue-due-to-memory-leak"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1783164280331-1",
@@ -18089,7 +18082,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/50416"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776936059630-1",
@@ -18124,7 +18117,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3d-a51b-72d0-5521237f5255"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18204,7 +18197,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073cf6-when-reinstalling-windows-store-app"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18244,7 +18237,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://forum.avast.com/index.php?topic=327618.0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1782465545544-0",
@@ -18281,11 +18274,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-06-26T09:19:05.544Z",
     "updatedAt": "2026-08-10T16:55:17.701+09:00",
     "brokenLinks": [
-      "https://support-en.wd.com/app/answers/detail/a_id/51469",
-      "https://techcommunity.microsoft.com/t5/windows-11/windows-11-24h2-wd-ssd-issue/td-p/4264632"
+      "https://support-en.wd.com/app/answers/detail/a_id/51469"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18328,7 +18320,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18368,7 +18360,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18444,7 +18436,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18482,7 +18474,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18522,7 +18514,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776685929523-0",
@@ -18561,7 +18553,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776610381157-0",
@@ -18601,7 +18593,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1783164865707-0",
@@ -18639,7 +18631,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1780390849745-0",
@@ -18676,7 +18668,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1778397145185-4",
@@ -18713,7 +18705,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1777880436260-1",
@@ -18750,7 +18742,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1777801961867-43",
@@ -18793,7 +18785,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -18831,7 +18823,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -18904,7 +18896,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x803fa067-windows-11-activation/bf3f94bd-12d8-4eb1-9988-82554743454b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00"
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1780819863153-1",
@@ -18939,8 +18931,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-07T08:11:03.153Z",
     "updatedAt": "2026-08-10T16:55:19.609+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-black-sn770-sn580-blue-bsod-on-windows-11-24h2/294951"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1780552915121-3",
@@ -18976,8 +18971,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-04T15:01:58.221+09:00",
     "updatedAt": "2026-08-10T16:55:19.722+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-863-gb-windows-update-cleanup-bug/fdf6e9ba-c3aa-43ff-bf30-4e4bfca6bd83"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776762601299-1",
@@ -19012,8 +19010,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:10:01.299Z",
     "updatedAt": "2026-08-10T16:55:19.848+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/troubleshoot-onboarding?view=o365-worldwide"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-1776762934701-1",
@@ -19045,7 +19046,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-21T09:15:34.701Z",
     "updatedAt": "2026-08-10T16:55:19.961+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00"
   },
   {
     "id": "ai-cron-1786086147048-1",
