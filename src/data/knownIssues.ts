@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17257,7 +17257,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:19:31.994+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:19:31.994+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:19:31.994+09:00",
+    "searchKeywords": [
+      "0x80070520",
+      "계정/로그인",
+      "Windows 11 KB5036893 업데이트 후 Windows Hello for Business PIN 생",
+      "kb5036893",
+      "업데이트",
+      "hello",
+      "business",
+      "pin",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1786526215749-31",
@@ -17299,7 +17311,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -17335,7 +17347,18 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:19:31.994+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:19:31.994+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:19:31.994+09:00",
+    "searchKeywords": [
+      "BAD_SYSTEM_CONFIG_INFO (0x00000074)",
+      "시스템/블루스크린",
+      "BCD 데이터와 레지스트리 설정 불일치",
+      "bcd",
+      "데이터와",
+      "레지스트리",
+      "불일치",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776684728147-0",
@@ -17368,7 +17391,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:19:31.994+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:19:31.994+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:19:31.994+09:00",
+    "searchKeywords": [
+      "0x800f0984",
+      "시스템/블루스크린",
+      "Windows 11 하드웨어 가속 GPU 스케줄링 충돌",
+      "하드웨어",
+      "가속",
+      "gpu",
+      "스케줄링",
+      "충돌",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776686221756-1",
@@ -17439,7 +17474,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:53.192+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "0xC004F074",
+      "정품인증",
+      "레거시 KMS 호스트 서버와 최신 Windows 10/11 클라이언트 간 정품 인증 실패 오류 (0xC004",
+      "레거시",
+      "kms",
+      "호스트",
+      "서버와",
+      "최신",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776763699904-0",
@@ -17480,7 +17527,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:53.192+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "0x8009002d",
+      "보안/백신",
+      "Windows Hello PIN 절전 모드 해제 후 로그인 오류 0x8009002d 해결 방법",
+      "hello",
+      "pin",
+      "절전",
+      "모드",
+      "해제",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1780725640238-1",
@@ -17517,7 +17576,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:53.192+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "0x0000007F",
+      "시스템/블루스크린",
+      "인텔 13/14세대 CPU 전압 이상(Vmin Shift) 결함으로 인한 게임 중 BSOD 및 비정상 종료",
+      "인텔",
+      "13",
+      "14세대",
+      "cpu",
+      "전압",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1784856849753-0",
@@ -17597,7 +17668,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:53.192+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "HMB-WD-24H2",
+      "시스템/블루스크린",
+      "Windows 11 24H2 업데이트 후 WD/SanDisk NVMe SSD 블루스크린 (stornvme 오",
+      "24h2",
+      "업데이트",
+      "wd",
+      "sandisk",
+      "nvme",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1781146897102-0",
@@ -18055,7 +18138,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
-    "updatedAt": "2026-12-27T15:15:53.525+09:00"
+    "updatedAt": "2026-12-27T15:15:53.525+09:00",
+    "searchKeywords": [
+      "CoreIsolation_IncompatibleDriver",
+      "보안/백신",
+      "Windows 11 코어 격리(메모리 무결성) 활성화 불가 및 호환되지 않는 드라이버 오류",
+      "코어",
+      "격리",
+      "메모리",
+      "무결성",
+      "활성화",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1780726190963-3",
@@ -18094,7 +18189,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:15:53.525+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "NDU_MEMORY_LEAK",
+      "성능/프리징",
+      "Ndu.sys 비페이지 풀 메모리 누수로 인한 시스템 느려짐 및 마우스 프리징",
+      "ndu",
+      "sys",
+      "비페이지",
+      "메모리",
+      "누수로",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1783164280331-1",
@@ -18133,7 +18240,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:00.206+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "HVCI-WDCSAM64",
+      "하드웨어/드라이버",
+      "윈도우 11 코어 격리(메모리 무결성) 활성화 불가 오류 (wdcsam64.sys 호환되지 않는 드라이버)",
+      "코어",
+      "격리",
+      "메모리",
+      "무결성",
+      "활성화",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776936059630-1",
@@ -18166,7 +18285,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:00.206+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "DNS-over-HTTPS (DoH)",
+      "네트워크",
+      "Windows 11 DNS over HTTPS 연동 실패 및 인터넷 끊김",
+      "dns",
+      "over",
+      "https",
+      "연동",
+      "실패",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1779275478840-0",
@@ -18244,7 +18375,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:00.206+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "0x80073CF6",
+      "스토어/앱",
+      "레거시 AppX 레지스트리/사용자 상태 충돌로 인한 패키지 등록 실패 (0x80073CF6)",
+      "레거시",
+      "appx",
+      "레지스트리",
+      "사용자",
+      "상태",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1785394838116-1",
@@ -18282,7 +18425,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:00.206+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "DRIVER_VERIFIER_DETECTED_VIOLATION (0x000000C4)",
+      "시스템/블루스크린",
+      "구버전 Avast/AVG 백신 드라이버 호환성 오류로 인한 블루스크린",
+      "구버전",
+      "avast",
+      "avg",
+      "백신",
+      "드라이버",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1782465545544-0",
@@ -18320,7 +18475,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:30:00.206+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00",
+    "searchKeywords": [
+      "stornvme (Event 129 / BSOD)",
+      "하드웨어/드라이버",
+      "Windows 11 24H2에서 Western Digital NVMe SSD 호스트 메모리 버퍼(HMB) 호",
+      "24h2에서",
+      "western",
+      "digital",
+      "nvme",
+      "ssd",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1785837669994-0",
@@ -18348,8 +18515,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Set its Value data to 0, click OK, and reboot your computer."
     ],
     "sourceUrls": [
-      "https://support-en.wd.com/app/answers/detail/a_id/51466",
-      "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -18357,13 +18524,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-04T19:01:10.378+09:00",
-    "updatedAt": "2026-08-10T16:55:17.819+09:00",
-    "brokenLinks": [
-      "https://support-en.wd.com/app/answers/detail/a_id/51466",
-      "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-1777797660753-1",
@@ -18395,15 +18559,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "Windows 11 24H2에서 WD NVMe SSD 호환성으로 인한 KERNEL_SECURITY_CHECK_FAILURE 블루스크린 오류",
     "script": "$registryPath = \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\StorageTransports\\NVMe\\Parameters\"\nif (-not (Test-Path $registryPath)) {\n    New-Item -Path $registryPath -Force | Out-Null\n}\nNew-ItemProperty -Path $registryPath -Name \"HmbAllocationPolicy\" -PropertyType DWord -Value 0 -Force | Out-Null\nWrite-Output \"HmbAllocationPolicy set to 0 (Disabled). Please restart your PC.\"",
     "sourceUrls": [
-      "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139--kernel-security-check-failure",
       "https://learn.microsoft.com/en-us/answers/questions/2101340/windows-11-24h2-bsod-kernel-security-check-failure"
     ],
-    "updatedAt": "2026-08-10T16:55:17.936+09:00",
-    "brokenLinks": [
-      "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-1786697654836-0",
@@ -18475,8 +18637,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Change your DNS server settings to 8.8.8.8 or 1.1.1.1 to bypass potential ISP DNS resolution issues."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/windows/fix-connection-errors-in-microsoft-store-163273c7-466d-1510-4100-349f2b8a7c29",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/access-denied-access-smb-file-share"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -18485,13 +18647,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:41.107Z",
-    "updatedAt": "2026-08-10T16:55:18.065+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/windows/fix-connection-errors-in-microsoft-store-163273c7-466d-1510-4100-349f2b8a7c29",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-1777801958984-33",
@@ -18522,14 +18681,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "시스템/블루스크린",
     "script": "# Disable Driver Signature Enforcement in Boot Configuration Data\nbcdedit /set nointegritychecks on\nWrite-Host \"Driver integrity verification has been temporarily bypassed. Please reboot your PC to resolve the boot block.\"",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/code-signing-reqs"
     ],
-    "updatedAt": "2026-07-04T10:37:14.719Z",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-cron-1785294193124-1",
@@ -18556,7 +18713,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2#3431ms",
-      "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -18564,12 +18721,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-29T12:03:18.725+09:00",
-    "updatedAt": "2026-08-10T16:55:18.294+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-1776685929523-0",
@@ -18601,14 +18756,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "script": "Stop-Service RasMan -Force; Restart-Service RasMan; New-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\RasMan\\Parameters' -Name 'AllowL2TPWeakCrypto' -Value 1 -PropertyType DWord -Force",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/answers/questions/1659929/vpn-connection-failed-with-error-0x80070050-after-k",
-      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/media-dynamic-update"
     ],
-    "updatedAt": "2026-08-10T16:55:18.411+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-1776610381157-0",
@@ -18632,7 +18785,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Change 'MSISupported' value to 0 and restart your computer."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -18643,12 +18796,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "aiFeedback": "The manual steps are still fully valid and accurate for Windows 10/11 environments experiencing this legacy SATA AHCI issue (Microsoft KB3083595). However, the PowerShell script is flawed and dangerous. \n\n1. Path Depth Error: The script only checks one level deep under 'Enum\\PCI' (the Device ID level). The 'Device Parameters' key actually resides two levels down, under the Instance ID subkey ('PCI\\<DeviceID>\\<InstanceID>\\Device Parameters'). As written, the script will find nothing and fail silently.\n2. Safety Risk: If the script is modified to search recursively, it blindly disables MSI ('MSISupported' = 0) for *all* PCI devices on the system (including GPUs, NICs, and NVMe drives). This will cause severe system instability and performance degradation. The script must be updated to target only the device using the 'storahci' service.\n\nHere is a corrected, safe PowerShell script:\n\n```powershell\n# Target only the controller using the storahci driver\n$devices = Get-ChildItem -Path 'HKLM:\\System\\CurrentControlSet\\Enum\\PCI' -Recurse\nforeach ($device in $devices) {\n    if ($device.Name -match 'Device Parameters\\\\Interrupt Management\\\\MessageSignaledInterruptProperties$') {\n        # Go up to the Instance ID level to check the driver service\n        $instancePath = $device.PSPath -replace '\\\\Device Parameters\\\\Interrupt Management\\\\MessageSignaledInterruptProperties$', ''\n        $service = Get-ItemProperty -Path $instancePath -Name 'Service' -ErrorAction SilentlyContinue\n        if ($service -and $service.Service -eq 'storahci') {\n            Set-ItemProperty -Path $device.PSPath -Name 'MSISupported' -Value 0\n            Write-Host 'Disabled MSI for StorAHCI device at:' $device.PSPath\n        }\n    }\n}\n```",
     "verifiedAt": "2026-07-23T18:11:07.752+09:00",
     "createdAt": "2026-04-19T14:53:01.157Z",
-    "updatedAt": "2026-08-10T16:55:18.528+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-1783164865707-0",
@@ -18672,7 +18823,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart your computer and check if the Windows Security app opens normally."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows",
       "https://learn.microsoft.com/en-us/answers/questions/1381284/windows-security-is-blank-in-windows-11"
     ],
     "isLatest": true,
@@ -18681,12 +18832,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:34:25.708Z",
-    "updatedAt": "2026-08-10T16:55:18.666+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "updatedAt": "2026-12-27T15:45:25.707+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:45:25.707+09:00"
   },
   {
     "id": "ai-cron-1780390849745-0",
@@ -18723,7 +18872,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:43.077+09:00"
   },
   {
     "id": "ai-1778397145185-4",
@@ -18760,7 +18909,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:30:53.192+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:44.081+09:00"
   },
   {
     "id": "ai-1777880436260-1",
@@ -18792,8 +18941,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-04T07:40:36.260Z",
     "updatedAt": "2026-08-10T16:55:19.013+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/731352/windows-11-file-explorer-hangs-and-freezes",
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:43.982+09:00"
   },
   {
     "id": "ai-1777801961867-43",
@@ -18831,8 +18984,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.813Z",
     "updatedAt": "2026-08-10T16:55:19.126+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-pl2303-driver-on-windows-11/8404a081-306c-4876-805c-05ec7692e70e",
+      "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:44.852+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -18866,8 +19023,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Staging (Local)",
     "createdAt": "2026-04-23T09:28:07.339Z",
     "updatedAt": "2026-08-10T16:55:19.246+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:44.478+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -18899,7 +19059,20 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-21T09:15:34.083Z",
     "updatedAt": "2026-08-10T16:55:19.369+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T06:57:31.202+09:00",
+    "searchKeywords": [
+      "KB5063878",
+      "파일 시스템/저장소",
+      "Windows 11 24H2 SSD 인식 불가 및 데이터 손상 오류",
+      "24h2",
+      "ssd",
+      "인식",
+      "불가",
+      "데이터",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1782466188188-1",
@@ -18934,8 +19107,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:29:48.188Z",
     "updatedAt": "2026-08-10T16:55:19.492+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://devicepartner.microsoft.com/en-us/communications/comm-windows-ends-installation-path-for-free-windows-7-8-upgrade",
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x803fa067-windows-11-activation/bf3f94bd-12d8-4eb1-9988-82554743454b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:45.278+09:00"
   },
   {
     "id": "ai-1780819863153-1",
@@ -18970,8 +19147,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-07T08:11:03.153Z",
     "updatedAt": "2026-08-10T16:55:19.609+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-black-sn770-sn580-blue-bsod-on-windows-11-24h2/294951"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:45.441+09:00"
   },
   {
     "id": "ai-cron-1780552915121-3",
@@ -19007,8 +19187,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-04T15:01:58.221+09:00",
     "updatedAt": "2026-08-10T16:55:19.722+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-863-gb-windows-update-cleanup-bug/fdf6e9ba-c3aa-43ff-bf30-4e4bfca6bd83"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:45.859+09:00"
   },
   {
     "id": "ai-1776762601299-1",
@@ -19043,8 +19226,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:10:01.299Z",
     "updatedAt": "2026-08-10T16:55:19.848+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/troubleshoot-onboarding?view=o365-worldwide"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:45.642+09:00"
   },
   {
     "id": "ai-1776762934701-1",
@@ -19076,7 +19262,20 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-21T09:15:34.701Z",
     "updatedAt": "2026-08-10T16:55:19.961+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T14:53:40.201+09:00",
+    "searchKeywords": [
+      "24H2 Cleanup Bug",
+      "파일 시스템/저장소",
+      "Windows 11 24H2 디스크 정리 8.63GB 유령 파일 오류",
+      "24h2",
+      "디스크",
+      "정리",
+      "63gb",
+      "유령",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1786086147048-1",
@@ -19110,8 +19309,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-07T16:02:32.048+09:00",
     "updatedAt": "2026-08-10T16:55:20.079+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/sfc-scannow-finds-corrupt-files-every-time-on/0d0b8f04-c5b5-4127-9bf1-766a014902a7"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:46.301+09:00"
   },
   {
     "id": "ai-1776763523417-1",
@@ -19145,8 +19347,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:25:23.417Z",
     "updatedAt": "2026-08-10T16:55:20.195+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/988000/cannot-enable-core-isolation-in-windows-11-due-to-incompatible-drivers"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:46.619+09:00"
   },
   {
     "id": "ai-1776939293944-31",
@@ -19180,8 +19385,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Staging (Local)",
     "createdAt": "2026-04-23T09:32:00.049Z",
     "updatedAt": "2026-08-10T16:55:20.315+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5040442-bitlocker-recovery-screen-issue-6d43e5c7-95c5-430b-9c76-56360c70d473"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:47.326+09:00"
   },
   {
     "id": "ai-1783165156809-0",
@@ -19218,8 +19426,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x800704cf-when-logging-into-microsoft/a82ea61f-ce0a-42fc-b952-4a00b659c0f9"
     ],
     "updatedAt": "2026-09-02T05:08:23.997Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x800704cf-when-logging-into-microsoft/a82ea61f-ce0a-42fc-b952-4a00b659c0f9"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:47.029+09:00"
   },
   {
     "id": "ai-1777610831067-2",
@@ -19257,8 +19468,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "파일 시스템/저장소",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:20.555+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-csv-events",
+      "https://learn.microsoft.com/en-us/windows-server/failover-clustering/deploy-two-node-clustered-storage-spaces-direct"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:47.856+09:00"
   },
   {
     "id": "ai-cron-1779364824559-0",
@@ -19294,7 +19509,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "updatedAt": "2026-08-12T07:10:07.168Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:15:49.168+09:00"
   },
   {
     "id": "ai-cron-1784700049255-2",
@@ -19329,8 +19545,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-22T15:00:49.760+09:00",
     "updatedAt": "2026-08-10T16:55:20.803+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-disk-cleanup-bug-863gb/876c76db-9080-4966-8809-51a82f3c09b8"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:49.554+09:00"
   },
   {
     "id": "ai-1783166265433-2",
@@ -19368,8 +19587,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:57:45.433Z",
     "updatedAt": "2026-08-10T16:55:20.917+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/wmi-activity-event-5858-logged-frequently",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/high-cpu-temp-wmiprvse-process"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:49.696+09:00"
   },
   {
     "id": "ai-1780818339141-1",
@@ -19406,7 +19629,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-06-07T07:45:39.141Z",
     "updatedAt": "2026-08-10T16:55:21.037+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:15:50.064+09:00"
   },
   {
     "id": "ai-1776685561080-2",
@@ -19438,8 +19662,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:46:01.080Z",
     "updatedAt": "2026-08-10T16:55:21.149+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/event-10-is-logged-in-application-log"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:50.068+09:00"
   },
   {
     "id": "ai-1777801954323-20",
@@ -19473,8 +19700,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-error-0x8027025a-when-you-try-to-start-an-app-in-windows-f376518a-f379-4674-8998-05230303079a"
     ],
     "updatedAt": "2026-08-10T16:55:21.273+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/fix-error-0x8027025a-when-you-try-to-start-an-app-in-windows-f376518a-f379-4674-8998-05230303079a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:50.565+09:00"
   },
   {
     "id": "ai-1787555350143-1",
@@ -19509,8 +19739,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-24T07:09:10.143Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/directaccess-broken-after-windows-11-24h2-upgrade/fc73c880-b2ef-4c60-a2de-bc054b03945f"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:50.522+09:00"
   },
   {
     "id": "ai-cron-1784005423601-0",
@@ -19544,8 +19777,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-14T14:03:49.581+09:00",
     "updatedAt": "2026-08-10T16:55:21.389+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-980753f2-bc27-4645-a922-263a69a5fc85"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:51.252+09:00"
   },
   {
     "id": "ai-1777699216364-21",
@@ -19581,8 +19817,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "네트워크",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.813Z",
     "updatedAt": "2026-08-10T16:55:21.509+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-issues"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:15:50.973+09:00"
   },
   {
     "id": "ai-cron-1785740443384-3",

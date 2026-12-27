@@ -35,7 +35,7 @@ function getLinkRepairAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.125.16';
+  return '3.125.17';
 }
 const LINK_REPAIR_APP_VERSION = getLinkRepairAppVersion();
 

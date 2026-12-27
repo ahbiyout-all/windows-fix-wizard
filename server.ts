@@ -353,7 +353,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.125.16';
+  return '3.125.17';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -3498,7 +3498,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
             fileSha: remoteRepairInfo.fileSha,
             changed: proposalsChanged,
             onAfterMerge: () => {
-              if (mergedProposals.length !== localProposals.length) {
+              if (JSON.stringify(mergedProposals) !== JSON.stringify(localProposals)) {
                 writeLinkRepairProposals(mergedProposals);
               }
             }
@@ -3734,6 +3734,19 @@ async function runServerLinkAutoRepair(options: {
 
     let githubSyncNote = '';
     if (result.report.autoAppliedCount > 0 && cfg.autoSyncGithub !== false) {
+      const newlyAppliedIds = new Set(
+        result.newlyCreated.filter((n) => n && n.autoApplied).map((n) => String(n.id))
+      );
+      const optimisticProposals = result.proposals.map((p) =>
+        newlyAppliedIds.has(String(p.id)) && p.autoApplied
+          ? { ...p, githubSynced: true }
+          : p
+      );
+      if (newlyAppliedIds.size > 0) {
+        writeLinkRepairProposals(optimisticProposals);
+        result.proposals = optimisticProposals;
+      }
+
       const syncRes = await pushUpdatedIssuesToGithubIfConfigured(
         `🔗 [Auto-Repair] Replaced ${result.report.autoAppliedCount} broken reference link(s) with verified Microsoft docs`
       );
@@ -3742,14 +3755,16 @@ async function runServerLinkAutoRepair(options: {
         githubSyncNote = syncRes.commitSha
           ? `GitHub 동기화 완료 (${String(syncRes.commitSha).slice(0, 7)})`
           : 'GitHub 동기화 완료';
-        const updatedProposals = result.proposals.map((p) =>
-          result.newlyCreated.some((n) => n.id === p.id && p.autoApplied)
-            ? { ...p, githubSynced: true }
-            : p
-        );
-        writeLinkRepairProposals(updatedProposals);
-        result.proposals = updatedProposals;
       } else {
+        if (newlyAppliedIds.size > 0) {
+          const revertedProposals = result.proposals.map((p) =>
+            newlyAppliedIds.has(String(p.id)) && p.autoApplied
+              ? { ...p, githubSynced: false }
+              : p
+          );
+          writeLinkRepairProposals(revertedProposals);
+          result.proposals = revertedProposals;
+        }
         githubSyncNote = syncRes.skippedReason === 'github_unconfigured'
           ? 'GitHub 미연동(로컬만 반영)'
           : `GitHub 동기화 보류 (${syncRes.skippedReason})`;
@@ -5927,20 +5942,11 @@ async function startServer() {
     let message = "Gemini API 정상 작동 중";
     let messageEn = "Gemini API Active and Ready";
 
-    if (isPlaceholder || allKeys.length === 0 || !maskedKey || maskedKey === 'NONE' || validKeys.length === 0) {
-      if (isThrottled) {
-        status = 'throttled';
-        message = `Google 할당량 초과로 쿨다운 대기 중 (${remainingThrottleSeconds}초 남음)`;
-        messageEn = `Rate limit throttled. Cooling down (${remainingThrottleSeconds}s remaining)`;
-      } else if (isCooldown) {
-        status = 'invalid';
-        message = `API 키 오류로 인한 재시도 쿨다운 중 (${remainingCooldownSeconds}초 남음)`;
-        messageEn = `API key in retry cooldown (${remainingCooldownSeconds}s remaining)`;
-      } else {
-        status = 'invalid';
-        message = placeholderReason || "API 키가 미설정되었거나 유효하지 않습니다.";
-        messageEn = placeholderReason || "API key not set or invalid format.";
-      }
+    const hasNoValidServerKey = isPlaceholder || allKeys.length === 0 || !maskedKey || maskedKey === 'NONE' || validKeys.length === 0;
+    if (hasNoValidServerKey) {
+      status = 'invalid';
+      message = placeholderReason || "API 키가 미설정되었거나 유효하지 않습니다.";
+      messageEn = placeholderReason || "API key not set or invalid format.";
     } else if (!hasHealthyActiveBackup && isThrottled) {
       status = 'throttled';
       message = `Google 할당량 초과로 쿨다운 대기 중 (${remainingThrottleSeconds}초 남음)`;
@@ -5979,8 +5985,8 @@ async function startServer() {
                 ? 'Rate limit cooling down.'
                 : 'Server AI key requires configuration.'),
       isPlaceholder,
-      isThrottled: hasHealthyActiveBackup ? false : isThrottled,
-      isCooldown: hasHealthyActiveBackup ? false : isCooldown
+      isThrottled: (hasNoValidServerKey || hasHealthyActiveBackup) ? false : isThrottled,
+      isCooldown: (hasNoValidServerKey || hasHealthyActiveBackup) ? false : isCooldown
     };
 
     if (!isAdminCaller) {
@@ -12834,12 +12840,16 @@ jobs:
 
       let appliedCount = 0;
       let rejectedCount = 0;
+      const appliedProposalIds = new Set<string>();
       const issueIndexById = new Map<string, number>();
       issues.forEach((it: any, idx: number) => {
         if (it?.id) issueIndexById.set(String(it.id), idx);
       });
 
-      const updatedProposals = proposals.map((prop: any) => {
+      const cfg = readLinkAutoRepairConfig(DATA_DIR);
+      const shouldSyncGithub = cfg.autoSyncGithub !== false;
+
+      let updatedProposals = proposals.map((prop: any) => {
         if (!targetIds.includes(prop.id)) return prop;
         if (action === 'reject') {
           rejectedCount++;
@@ -12864,11 +12874,13 @@ jobs:
             updatedAt: nowIso
           };
           appliedCount++;
+          appliedProposalIds.add(String(prop.id));
         }
         return {
           ...prop,
           proposedUrl: replacementUrl,
           status: 'approved',
+          ...(shouldSyncGithub && issueIdx !== undefined ? { githubSynced: true } : {}),
           ...(overrideUrl && !approveAllPending ? { aiTier: 'manual', aiProviderUsed: 'admin-override' } : {}),
           resolvedAt: nowIso
         };
@@ -12880,12 +12892,19 @@ jobs:
       writeLinkRepairProposals(updatedProposals);
 
       let githubSynced = false;
-      const cfg = readLinkAutoRepairConfig(DATA_DIR);
-      if (appliedCount > 0 && cfg.autoSyncGithub !== false) {
+      if (appliedCount > 0 && shouldSyncGithub) {
         const syncRes = await pushUpdatedIssuesToGithubIfConfigured(
           `🔗 [Link Repair] Applied ${appliedCount} official Microsoft URL fix(es)`
         );
         githubSynced = syncRes.synced;
+        if (!githubSynced) {
+          updatedProposals = updatedProposals.map((prop: any) =>
+            appliedProposalIds.has(String(prop.id))
+              ? { ...prop, githubSynced: false }
+              : prop
+          );
+          writeLinkRepairProposals(updatedProposals);
+        }
       }
 
       addLocalLog("logs_admin", {

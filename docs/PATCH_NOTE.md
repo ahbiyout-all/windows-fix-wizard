@@ -1,6 +1,32 @@
-# Patch Note - System Update (v3.125.16)
+# Patch Note - System Update (v3.125.17)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.125.17] - 2026-12-27 (KST)
+
+### 🚀 Major New Features & Integrations
+- **Google 최신 `AQ.` 인증 키 지원 (`src/App.tsx`, `server.ts`, `lib/ai-resilience-router.ts`, `lib/link-repair-engine.ts`, `scripts/github-collector.ts`, `docs/GITHUB_ACTIONS_GUIDE.md`)**:
+  - 기존 `AIza...` 키와 더불어 `AQ.`(예: `AQ.Ab8...`) 형식의 Google Gemini / Vertex AI Express 인증 키를 형식 검증, 프롬프트 민감 정보 마스킹, 링크 교정 폴백, GitHub 수집기에서 모두 지원합니다.
+  - `POST /api/ai/validate-key`에서 `AQ.` 키가 기본 Gemini API 호출에 실패하면 `enterprise: true`(Vertex AI Express 모드)로 자동 재시도하고 성공 키 해시를 캐시해 후속 호출에도 동일 모드를 적용합니다.
+
+### 🛡️ Security Hardening & Authentication
+- **`AQ.` 키 프롬프트 유출 방지 마스킹 (`lib/ai-resilience-router.ts`)**:
+  - `sanitizePromptForKeylessEndpoint()`에 `AQ.` 접두사 키 정규식(`[REDACTED_GEMINI_KEY]`)을 추가해 무키 외부 엔드포인트 전송 전 차단을 강화했습니다.
+
+### 🔧 Bug Fixes & Stability Improvements
+- **링크 교정 `githubSynced` 저장 순서·병합 비교·수동 적용 누락 수정 (`server.ts`)**:
+  - `runServerLinkAutoRepair`와 `POST /api/admin/links/apply`에서 GitHub 푸시 전에 신규 반영 제안에 `githubSynced: true`를 먼저 기록해 원격에도 정상 상태로 저장되도록 수정하고, 푸시 실패/스킵 시 자동으로 `false`로 롤백합니다.
+  - `pushUpdatedIssuesToGithubIfConfigured`의 `onAfterMerge`가 길이 비교 대신 직렬화된 본문 비교를 수행해 동일 길이 필드 갱신 누락을 방지합니다.
+- **승인된 링크 교정 미반영(`0x0000007F`) 적용 (`data/issues.json`, `src/data/knownIssues.ts`)**:
+  - `lrp-1798224443273-0qko`(`ai-cron-1780725640238-1`)의 깨진 404 Support URL을 검증된 Microsoft Learn 문서로 교체하고 `brokenLinks`/`hasBrokenLinks`를 정합화했습니다.
+- **`GET /api/ai/key-status` 상태 판정 우선순위 수정 (`server.ts`)**:
+  - 유효한 서버 Gemini 키가 없는 경우(`isPlaceholder` / `validKeys.length === 0`) 이전 제한 이력 때문에 `throttled`로 오표시되던 문제를 수정해 `invalid` 및 실제 상태 플래그(`isThrottled: false`, `isCooldown: false`)를 정확히 반환합니다.
+- **AI 모델 레지스트리 고아 벤치마크 자동 정리 (`lib/ai-resilience-router.ts`, `data/ai-model-registry.json`)**:
+  - 삭제된 커스텀 엔드포인트를 참조하던 고아 벤치마크 2건(`ckep-auto-mx7fn32n-ldgc`, `ckep-auto-mxn035lo-xnqm`)을 정리하고 `pruneOrphanCustomBenchmarks()`로 재발을 방지했습니다.
+- **초기 UI 오류 복구 (`src/App.tsx`, `lib/issue-generation-standards.ts`)**:
+  - `onClick={fetchApiKeyStatus}` 직접 전달로 `checkLocalOnly`에서 발생하던 `TypeError` 크래시를 수정하고, 외부 세션에서 삭제된 공통 표준 모듈 `lib/issue-generation-standards.ts`를 복구했습니다.
 
 ---
 

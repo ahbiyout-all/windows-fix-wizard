@@ -1,6 +1,13 @@
-# Patch Note - System Update (v3.125.16)
+# Patch Note - System Update (v3.125.17)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.125.16`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.125.17`.)
+
+---
+
+## [v3.125.17] - 2026-12-27 (KST)
+
+### 🔧 링크 교정 GitHub 동기화·AI 키 상태 판정·고아 벤치마크 정리·`AQ.` 키 지원
+- **동기화·상태·데이터 정합성 및 `AQ.` 키 호환 수정 (`server.ts`, `lib/ai-resilience-router.ts`, `src/App.tsx`, `lib/issue-generation-standards.ts`, `data/issues.json`, `data/ai-model-registry.json`)**: 자동/수동 링크 교정의 `githubSynced` 선기록 및 실패 롤백, `onAfterMerge` 본문 비교, 승인 미반영(`0x0000007F`) 교정 적용, `/api/ai/key-status` 무키 시 `invalid` 우선 반환, 고아 커스텀 벤치마크 2건 정리 및 자동 정리(`pruneOrphanCustomBenchmarks`), `AQ.` 인증 키 검증·Vertex AI Express 자동 폴백, `fetchApiKeyStatus` 이벤트 인자 가드 및 `lib/issue-generation-standards.ts` 복구를 완료했습니다.
 
 ---
 

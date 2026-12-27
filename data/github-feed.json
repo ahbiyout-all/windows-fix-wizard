@@ -1,28 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-27T06:42:03.592Z",
+  "lastCollectedAt": "2026-12-26T10:09:06.490Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
+  "targetCategory": "성능/프리징",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 1693,
+  "totalIssuesCount": 1690,
   "newIssues": [
     {
-      "id": "ai-cron-1798353706093-0",
-      "code": "0x887A0006",
-      "title": "Windows 11/10 HDR·VRR 사용 중 모니터 깜빡임 및 검은 화면 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-audclnt-e-exclusive-mode-not-supported--0x8889001b--my49dr2z-1",
+      "code": "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED (0x8889001B)",
+      "title": "Windows 11/10 WASAPI 독점 모드 오디오 초기화 실패(AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED, 0x8889001B) — 독점 모드 앱 무음/초기화 오류 진단 및 복구",
+      "category": "오디오/사운드"
     },
     {
-      "id": "ai-cron-1798353707793-1",
-      "code": "0x00000116",
-      "title": "Windows 11/10 TDR 재설정 반복과 nvlddmkm/amdkmdag 응답 지연 진단",
-      "category": "하드웨어/드라이버"
+      "id": "ai-1782461829600-0",
+      "code": "0x803F6101",
+      "title": "엔터프라이즈 하이브리드 Entra ID 환경에서 Intune 및 회사 포털 앱 라이선스 동기화 실패",
+      "category": "스토어/앱"
     },
     {
-      "id": "ai-cron-1798353708193-2",
-      "code": "0x887A0005",
-      "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림 및 재열거 문제 진단",
-      "category": "디스플레이/그래픽"
+      "id": "ai-1783165855829-0",
+      "code": "0x80073D05",
+      "title": "Windows 스토어 앱 설치/업데이트 중 0x80073D05 에러 발생 및 시스템 프리징",
+      "category": "스토어/앱"
     }
-  ],
-  "source": "watchdog-catchup"
+  ]
 }

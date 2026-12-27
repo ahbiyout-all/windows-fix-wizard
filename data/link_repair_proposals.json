@@ -1,5 +1,225 @@
 [
   {
+    "id": "lrp-1798353934395-nsle",
+    "issueId": "ai-cron-1785837669994-0",
+    "issueCode": "stornvme.sys (DRIVER_POWER_STATE_FAILURE)",
+    "issueTitle": "Western Digital NVMe SSD 호환성 오류로 인한 블루스크린(stornvme.sys)",
+    "originalUrl": "https://support-en.wd.com/app/answers/detail/a_id/51466",
+    "originalHttpStatus": 401,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
+    "proposedTitle": "Bug Check 0x9F DRIVER_POWER_STATE_FAILURE - Windows drivers",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "0x9F DRIVER_POWER_STATE_FAILURE 블루스크린의 원인과 진단 방법을 설명하는 공식 Microsoft 문서입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353937937-x8l8",
+    "issueId": "ai-cron-1785837669994-0",
+    "issueCode": "stornvme.sys (DRIVER_POWER_STATE_FAILURE)",
+    "issueTitle": "Western Digital NVMe SSD 호환성 오류로 인한 블루스크린(stornvme.sys)",
+    "originalUrl": "https://www.tomshardware.com/pc-components/ssds/western-digital-issues-fix-for-ssds-causing-windows-11-24h2-bsods",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure",
+    "proposedTitle": "버그 확인 0x9F DRIVER_POWER_STATE_FAILURE - Windows drivers",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "0x9F DRIVER_POWER_STATE_FAILURE 블루스크린의 원인과 드라이버 관련 문제 해결 방법을 설명하는 공식 Microsoft 문서입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353942394-imqh",
+    "issueId": "ai-1777797660753-1",
+    "issueCode": "0x00000139 (KERNEL_SECURITY_CHECK_FAILURE)",
+    "issueTitle": "Windows 11 24H2에서 WD NVMe SSD 호환성으로 인한 KERNEL_SECURITY_CHECK_FAILURE 블루스크린 오류",
+    "originalUrl": "https://community.wd.com/t/san-disk-wd-addresses-windows-11-24h2-bsod-issue/295982",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x139--kernel-security-check-failure",
+    "proposedTitle": "Bug Check 0x139 KERNEL_SECURITY_CHECK_FAILURE",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "0x139 블루스크린의 원인과 해결 방법을 설명하는 공식 Microsoft 드라이버 문서입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353947811-65bf",
+    "issueId": "ai-1777801961107-39",
+    "issueCode": "0x80072efd",
+    "issueTitle": "스토어 서버 연결 시간 초과 오류",
+    "originalUrl": "https://support.microsoft.com/en-us/windows/fix-connection-errors-in-microsoft-store-163273c7-466d-1510-4100-349f2b8a7c29",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
+    "proposedTitle": "Can't access shared folders from File Explorer - Windows Client",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Microsoft Learn 공식 검색(en-us) 기반 대체 문서 검증 통과",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353950475-rbxh",
+    "issueId": "ai-1777801961107-39",
+    "issueCode": "0x80072efd",
+    "issueTitle": "스토어 서버 연결 시간 초과 오류",
+    "originalUrl": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80072efd-when-opening-store",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/access-denied-access-smb-file-share",
+    "proposedTitle": "Access Denied when you access Server Message Block (SMB) file share - Windows Client",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Microsoft Learn 공식 검색(en-us) 기반 대체 문서 검증 통과",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353955223-j6es",
+    "issueId": "ai-1777801958984-33",
+    "issueCode": "0xC0000428",
+    "issueTitle": "드라이버 디지털 서명 확인 실패 오류 (0xC0000428) 해결 방법",
+    "originalUrl": "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0xc0000428-digital-signature-could-not/b78bf0ea-fa7b-4886-905c-dfb788099859",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/code-signing-reqs",
+    "proposedTitle": "Driver signature enforcement",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Windows 드라이버의 디지털 서명 요구 사항과 서명 강제 적용 방식을 설명하는 공식 문서입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353961502-z8tk",
+    "issueId": "ai-cron-1785294193124-1",
+    "issueCode": "8.63 GB Windows Update Cleanup Bug",
+    "issueTitle": "Windows 11 24H2 디스크 정리 8.63GB 캐시 삭제 불가 오류",
+    "originalUrl": "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-shows-863gb-under-windows-update/87740b2f-2d3b-488b-a7e8-b7eb47b06883",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors",
+    "proposedTitle": "일반적인 Windows 업데이트 오류",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Windows 업데이트 관련 오류와 정리/문제 해결 절차를 다루는 공식 문서로, 디스크 정리의 Windows 업데이트 정리 항목 문제를 확인할 때 참고할 수 있는 가장 적합한 Microsoft Learn 문서입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353967160-u36v",
+    "issueId": "ai-1776685929523-0",
+    "issueCode": "0x80070050",
+    "issueTitle": "2024년 업데이트 이후 VPN 연결 실패 오류 (0x80070050)",
+    "originalUrl": "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-29d91cb6-3475-4993-b69a-36069903930b",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/windows/deployment/update/media-dynamic-update",
+    "proposedTitle": "Update Windows installation media with Dynamic Update",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Microsoft Learn 공식 검색(en-us) 기반 대체 문서 검증 통과",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353974292-6g2e",
+    "issueId": "ai-1776610381157-0",
+    "issueCode": "StorAHCI.sys 100% Disk",
+    "issueTitle": "StorAHCI.sys MSI 모드 충돌로 인한 디스크 점유율 100% 및 프리징",
+    "originalUrl": "https://support.microsoft.com/en-us/topic/task-manager-might-show-100-disk-utilization-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63e82c-cca9-15ad-dbcc-16833950577a",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
+    "proposedTitle": "Windows-based computer freeze troubleshooting",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Windows 시스템 프리징 및 성능 문제 해결을 위한 공식 문서로, 디스크 사용률 100%와 간헐적 멈춤 증상 진단에 참고할 수 있습니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
+    "id": "lrp-1798353979718-obzb",
+    "issueId": "ai-1783164865707-0",
+    "issueCode": "SecHealthUI-Blank",
+    "issueTitle": "윈도우 11 보안 센터 실행 시 빈 화면(또는 '페이지를 사용할 수 없음') 오류 해결",
+    "originalUrl": "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-page-not-available-windows-11/86d649d2-970f-4310-9076-778df011b65e",
+    "originalHttpStatus": 404,
+    "proposedUrl": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows",
+    "proposedTitle": "Microsoft Defender Antivirus in Windows",
+    "verifiedHttpStatus": 200,
+    "groundingDomain": "learn.microsoft.com",
+    "reason": "Windows 보안 앱과 Microsoft Defender Antivirus의 기본 동작 및 관련 구성 정보를 확인할 수 있는 공식 Microsoft 문서입니다.",
+    "status": "approved",
+    "autoApplied": true,
+    "aiProviderUsed": "custom",
+    "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+    "aiTier": "keyless",
+    "triggerSource": "manual",
+    "githubSynced": false,
+    "checkedAt": "2026-12-27T15:45:25.707+09:00",
+    "resolvedAt": "2026-12-27T15:45:25.707+09:00"
+  },
+  {
     "id": "lrp-1798353131194-1pse",
     "issueId": "ai-1783166932994-1",
     "issueCode": "0xC004F074",
@@ -17,7 +237,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:30:53.192+09:00",
     "resolvedAt": "2026-12-27T15:30:53.192+09:00"
   },
@@ -39,7 +259,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:30:53.192+09:00",
     "resolvedAt": "2026-12-27T15:30:53.192+09:00"
   },
@@ -61,7 +281,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:30:53.192+09:00",
     "resolvedAt": "2026-12-27T15:30:53.192+09:00"
   },
@@ -83,7 +303,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:30:53.192+09:00",
     "resolvedAt": "2026-12-27T15:30:53.192+09:00"
   },
@@ -105,7 +325,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:30:53.192+09:00",
     "resolvedAt": "2026-12-27T15:30:53.192+09:00"
   },
@@ -127,7 +347,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:30:53.192+09:00",
     "resolvedAt": "2026-12-27T15:30:53.192+09:00"
   },
@@ -347,7 +567,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:15:53.525+09:00",
     "resolvedAt": "2026-12-27T15:15:53.525+09:00"
   },
@@ -369,7 +589,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:15:53.525+09:00",
     "resolvedAt": "2026-12-27T15:15:53.525+09:00"
   },
@@ -391,7 +611,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:15:53.525+09:00",
     "resolvedAt": "2026-12-27T15:15:53.525+09:00"
   },
@@ -413,7 +633,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-27T15:15:53.525+09:00",
     "resolvedAt": "2026-12-27T15:15:53.525+09:00"
   },
@@ -787,7 +1007,7 @@
     "aiModelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T18:59:00.197+09:00",
     "resolvedAt": "2026-12-24T18:59:00.197+09:00"
   },
@@ -809,7 +1029,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T18:59:00.197+09:00",
     "resolvedAt": "2026-12-24T18:59:00.197+09:00"
   },
@@ -831,7 +1051,7 @@
     "aiModelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T18:59:00.197+09:00",
     "resolvedAt": "2026-12-24T18:59:00.197+09:00"
   },
@@ -853,7 +1073,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T18:59:00.197+09:00",
     "resolvedAt": "2026-12-24T18:59:00.197+09:00"
   },
@@ -875,7 +1095,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T18:59:00.197+09:00",
     "resolvedAt": "2026-12-24T18:59:00.197+09:00"
   },
@@ -897,7 +1117,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T10:37:27.840+09:00",
     "resolvedAt": "2026-12-24T10:37:27.840+09:00"
   },
@@ -919,7 +1139,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T10:37:27.840+09:00",
     "resolvedAt": "2026-12-24T10:37:27.840+09:00"
   },
@@ -941,7 +1161,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T10:37:27.840+09:00",
     "resolvedAt": "2026-12-24T10:37:27.840+09:00"
   },
@@ -963,7 +1183,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T10:37:27.840+09:00",
     "resolvedAt": "2026-12-24T10:37:27.840+09:00"
   },
@@ -985,7 +1205,7 @@
     "aiModelUsed": "Pollinations (gpt-oss) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T10:37:27.840+09:00",
     "resolvedAt": "2026-12-24T10:37:27.840+09:00"
   },
@@ -1007,7 +1227,7 @@
     "aiModelUsed": "Kilo Free Gateway (openrouter/free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-24T10:37:27.840+09:00",
     "resolvedAt": "2026-12-24T10:37:27.840+09:00"
   },
@@ -1095,7 +1315,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:20:39.705+09:00",
     "resolvedAt": "2026-12-23T17:20:39.705+09:00"
   },
@@ -1117,7 +1337,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:20:39.705+09:00",
     "resolvedAt": "2026-12-23T17:20:39.705+09:00"
   },
@@ -1139,7 +1359,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:20:39.705+09:00",
     "resolvedAt": "2026-12-23T17:20:39.705+09:00"
   },
@@ -1161,7 +1381,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:20:39.705+09:00",
     "resolvedAt": "2026-12-23T17:20:39.705+09:00"
   },
@@ -1183,7 +1403,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:20:39.705+09:00",
     "resolvedAt": "2026-12-23T17:20:39.705+09:00"
   },
@@ -1205,7 +1425,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:20:39.705+09:00",
     "resolvedAt": "2026-12-23T17:20:39.705+09:00"
   },
@@ -1227,7 +1447,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:15:54.015+09:00",
     "resolvedAt": "2026-12-23T17:15:54.015+09:00"
   },
@@ -1249,7 +1469,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:15:54.015+09:00",
     "resolvedAt": "2026-12-23T17:15:54.015+09:00"
   },
@@ -1271,7 +1491,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:15:54.015+09:00",
     "resolvedAt": "2026-12-23T17:15:54.015+09:00"
   },
@@ -1293,7 +1513,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:15:54.015+09:00",
     "resolvedAt": "2026-12-23T17:15:54.015+09:00"
   },
@@ -1315,7 +1535,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-23T17:15:54.015+09:00",
     "resolvedAt": "2026-12-23T17:15:54.015+09:00"
   },
@@ -1557,7 +1777,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-22T18:31:56.703+09:00",
     "resolvedAt": "2026-12-22T18:31:56.703+09:00"
   },
@@ -1579,7 +1799,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-22T18:31:56.703+09:00",
     "resolvedAt": "2026-12-22T18:31:56.703+09:00"
   },
@@ -1601,7 +1821,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-22T18:31:56.703+09:00",
     "resolvedAt": "2026-12-22T18:31:56.703+09:00"
   },
@@ -1623,7 +1843,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-22T18:31:56.703+09:00",
     "resolvedAt": "2026-12-22T18:31:56.703+09:00"
   },
@@ -1645,7 +1865,7 @@
     "aiModelUsed": "learn.microsoft.com/api/search",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-22T18:31:56.703+09:00",
     "resolvedAt": "2026-12-22T18:31:56.703+09:00"
   },
@@ -1667,7 +1887,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-22T18:31:56.703+09:00",
     "resolvedAt": "2026-12-22T18:31:56.703+09:00"
   },
@@ -2041,7 +2261,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:59.631+09:00",
     "resolvedAt": "2026-12-20T15:49:59.631+09:00"
   },
@@ -2063,7 +2283,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:59.631+09:00",
     "resolvedAt": "2026-12-20T15:49:59.631+09:00"
   },
@@ -2085,7 +2305,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2107,7 +2327,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2129,7 +2349,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2151,7 +2371,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2173,7 +2393,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2195,7 +2415,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2217,7 +2437,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2239,7 +2459,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2261,7 +2481,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2283,7 +2503,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2305,7 +2525,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2327,7 +2547,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2349,7 +2569,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2371,7 +2591,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2393,7 +2613,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "manual",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-20T15:49:28.913+09:00",
     "resolvedAt": "2026-12-20T15:49:28.913+09:00"
   },
@@ -2547,7 +2767,7 @@
     "aiModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-17T21:30:02.460+09:00",
     "resolvedAt": "2026-12-17T21:30:02.460+09:00"
   },
@@ -2613,7 +2833,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-13T17:56:04.682+09:00",
     "resolvedAt": "2026-12-13T17:56:04.682+09:00"
   },
@@ -2635,7 +2855,7 @@
     "aiModelUsed": "learn.microsoft.com/api/search",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-13T17:56:04.682+09:00",
     "resolvedAt": "2026-12-13T17:56:04.682+09:00"
   },
@@ -2654,7 +2874,8 @@
     "reviewedAt": "2026-12-13T08:37:09.430Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:37:09.430Z",
-    "resolvedAt": "2026-12-13T08:37:09.430Z"
+    "resolvedAt": "2026-12-13T08:37:09.430Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796636539582-0-v312313-1797150914577",
@@ -2671,7 +2892,8 @@
     "reviewedAt": "2026-12-13T08:35:14.542Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:35:14.542Z",
-    "resolvedAt": "2026-12-13T08:35:14.542Z"
+    "resolvedAt": "2026-12-13T08:35:14.542Z",
+    "githubSynced": true
   },
   {
     "id": "repair-kb-network-0x800704cf-v312313-1797150862670",
@@ -2688,7 +2910,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x803f7001-mvuxnj5c-v312313-1797150862671",
@@ -2705,7 +2928,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80508002-mvvw3ejs-v312313-1797150862671",
@@ -2722,7 +2946,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80073cf9-mw0qmi1q-v312313-1797150862671",
@@ -2739,7 +2964,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x00000124--whea-uncorrectable-error--mw1af634-v312313-1797150862671",
@@ -2756,7 +2982,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80073d02-mw1nd94q-v312313-1797150862671",
@@ -2773,7 +3000,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80244017-mw1nd94q-v312313-1797150862671",
@@ -2790,7 +3018,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-critical-process-died--0x000000ef--mw2qj4dl-v312313-1797150862671",
@@ -2807,7 +3036,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-code-43--graphics-device-error--mw33jiv7-v312313-1797150862671",
@@ -2824,7 +3054,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x800f081f-mw3m9k8k-v312313-1797150862671",
@@ -2841,7 +3072,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80246007-mw4iyvuz-v312313-1797150862671",
@@ -2858,7 +3090,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x0000007b-mw4uenly-v312313-1797150862671",
@@ -2875,7 +3108,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007001f-mw5160ms-v312313-1797150862671",
@@ -2892,7 +3126,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-error-1068-mw5160ms-v312313-1797150862671",
@@ -2909,7 +3144,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x800704cf-mw6du650-v312313-1797150862671",
@@ -2926,7 +3162,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x800704cf-mw6x1z5b-v312313-1797150862671",
@@ -2943,7 +3180,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80073d02-mw7cfs5c-v312313-1797150862671",
@@ -2960,7 +3198,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80072f8f-mw9eppew-v312313-1797150862671",
@@ -2977,7 +3216,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80072ee7-mwc27fme-v312313-1797150862671",
@@ -2994,7 +3234,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80070103-mwc5zvb2-v312313-1797150862671",
@@ -3011,7 +3252,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-dwm-exe-crash-mwc5zvb2-v312313-1797150862671",
@@ -3028,7 +3270,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x800f0922-mwcskvaj-v312313-1797150862671",
@@ -3045,7 +3288,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x800f0922-mwdnpls9-v312313-1797150862671",
@@ -3062,7 +3306,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80070005-mwe67gvt-v312313-1797150862671",
@@ -3079,7 +3324,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80070002-mwej41k4-v312313-1797150862671",
@@ -3096,7 +3342,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x800f0922-mwflk30d-v312313-1797150862671",
@@ -3113,7 +3360,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-code-43-mwfy4w3n-v312313-1797150862671",
@@ -3130,7 +3378,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80070643-mwgyegq5-v312313-1797150862671",
@@ -3147,7 +3396,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007000e-mwnz4n1u-v312313-1797150862671",
@@ -3164,7 +3414,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8024402f-mwp3rfp5-v312313-1797150862671",
@@ -3181,7 +3432,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8024402e-mwqmysvd-v312313-1797150862671",
@@ -3198,7 +3450,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8024402d-mwqmysvd-v312313-1797150862671",
@@ -3215,7 +3468,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007000d-mwr0eafl-v312313-1797150862671",
@@ -3232,7 +3486,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80070032-mwtr9xyz-v312313-1797150862671",
@@ -3249,7 +3504,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8024403e-mwtr9xyz-v312313-1797150862671",
@@ -3266,7 +3522,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007000a-mwuhr1x8-v312313-1797150862671",
@@ -3283,7 +3540,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007000c-mwuhr1x8-v312313-1797150862671",
@@ -3300,7 +3558,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007000f-mwvu0wgq-v312313-1797150862671",
@@ -3317,7 +3576,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0xc00d36b4-mx0onppj-v312313-1797150862671",
@@ -3334,7 +3594,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0xc0210000-mx11oty6-v312313-1797150862671",
@@ -3351,7 +3612,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8024001e-mx5iy68u-3-v312313-1797150862671",
@@ -3368,7 +3630,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007045d-mx6xrva7-1-v312313-1797150862671",
@@ -3385,7 +3648,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796289271300-0-v312313-1797150862671",
@@ -3402,7 +3666,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796289271300-1-v312313-1797150862671",
@@ -3419,7 +3684,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796289318828-0-v312313-1797150862671",
@@ -3436,7 +3702,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796289318828-1-v312313-1797150862671",
@@ -3453,7 +3720,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796545786173-1-v312313-1797150862671",
@@ -3470,7 +3738,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80042306-mxb3775e-3-v312313-1797150862671",
@@ -3487,7 +3756,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8007001f-0x20006-mxbj8pj5-1-v312313-1797150862671",
@@ -3504,7 +3774,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x887a0006--dxgi-error-device-hung--mxbjcwi8-3-v312313-1797150862671",
@@ -3521,7 +3792,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0xc00d36fa-mxf1kn8z-1-v312313-1797150862671",
@@ -3538,7 +3810,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0xc0000142--status-dll-init-failed--mxf1q3vm-2-v312313-1797150862671",
@@ -3555,7 +3828,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8889000b-mxdblk58-2-v312313-1797150862671",
@@ -3572,7 +3846,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8889000d-mxdblk59-3-v312313-1797150862671",
@@ -3589,7 +3864,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796635009162-2-v312313-1797150862671",
@@ -3606,7 +3882,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-driver-power-state-failure--0x0000009f--mxcixzgj-1-v312313-1797150862671",
@@ -3623,7 +3900,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8889000f-mxcj1xje-2-v312313-1797150862671",
@@ -3640,7 +3918,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796632920407-0-v312313-1797150862671",
@@ -3657,7 +3936,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796632920409-1-v312313-1797150862671",
@@ -3674,7 +3954,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80070015-mxfpotsu-2-v312313-1797150862671",
@@ -3691,7 +3972,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x8889000c-mxfppmz4-3-v312313-1797150862671",
@@ -3708,7 +3990,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1796892504474-0-v312313-1797150862671",
@@ -3725,7 +4008,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x800706ba-mvuh9k8w-v312313-1797150862671",
@@ -3742,7 +4026,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0xc004e003-mxkjajub-1-v312313-1797150862671",
@@ -3759,7 +4044,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0xc004f009-mxkjajuc-2-v312313-1797150862671",
@@ -3776,7 +4062,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-gh-0x80071771-mxkjc2pv-3-v312313-1797150862671",
@@ -3793,7 +4080,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "repair-ai-cron-1797065192646-0-v312313-1797150862671",
@@ -3810,7 +4098,8 @@
     "reviewedAt": "2026-12-13T08:34:22.658Z",
     "verifiedHttpStatus": 200,
     "checkedAt": "2026-12-13T08:34:22.658Z",
-    "resolvedAt": "2026-12-13T08:34:22.658Z"
+    "resolvedAt": "2026-12-13T08:34:22.658Z",
+    "githubSynced": true
   },
   {
     "id": "lrp-1797150937949-dejl",
@@ -3830,7 +4119,7 @@
     "aiModelUsed": "learn.microsoft.com/api/search",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-13T17:32:47.236+09:00",
     "resolvedAt": "2026-12-13T17:32:47.236+09:00"
   },
@@ -3852,7 +4141,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-13T17:29:12.213+09:00",
     "resolvedAt": "2026-12-13T17:29:12.213+09:00"
   },
@@ -3874,7 +4163,7 @@
     "aiModelUsed": "OVHcloud (qwen3.6-35b-a3b) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-13T17:29:12.213+09:00",
     "resolvedAt": "2026-12-13T17:29:12.213+09:00"
   },
@@ -3984,7 +4273,7 @@
     "aiModelUsed": "v3.123.12-link-guard",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T17:36:00.000+09:00",
     "resolvedAt": "2026-12-12T17:36:00.000+09:00"
   },
@@ -4006,7 +4295,7 @@
     "aiModelUsed": "learn.microsoft.com/api/search",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T17:36:00.000+09:00",
     "resolvedAt": "2026-12-12T17:36:00.000+09:00"
   },
@@ -4028,7 +4317,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T17:18:27.053+09:00",
     "resolvedAt": "2026-12-12T17:18:27.053+09:00"
   },
@@ -4050,7 +4339,7 @@
     "aiModelUsed": "OVHcloud (gemma-4-26b-a4b) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T17:18:27.053+09:00",
     "resolvedAt": "2026-12-12T17:18:27.053+09:00"
   },
@@ -4072,7 +4361,7 @@
     "aiModelUsed": "learn.microsoft.com/api/search",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T17:18:27.053+09:00",
     "resolvedAt": "2026-12-12T17:18:27.053+09:00"
   },
@@ -4094,7 +4383,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T08:45:51.366+09:00",
     "resolvedAt": "2026-12-12T08:45:51.366+09:00"
   },
@@ -4116,7 +4405,7 @@
     "aiModelUsed": "learn.microsoft.com/api/search",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T08:45:51.366+09:00",
     "resolvedAt": "2026-12-12T08:45:51.366+09:00"
   },
@@ -4138,7 +4427,7 @@
     "aiModelUsed": "learn.microsoft.com/api/search",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-12T08:45:51.366+09:00",
     "resolvedAt": "2026-12-12T08:45:51.366+09:00"
   },
@@ -4160,7 +4449,7 @@
     "aiModelUsed": "v3.123.11-link-guard",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-11T18:15:00.000+09:00",
     "resolvedAt": "2026-12-11T18:15:00.000+09:00"
   },
@@ -4182,7 +4471,7 @@
     "aiModelUsed": "v3.123.11-link-guard",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-11T18:15:00.000+09:00",
     "resolvedAt": "2026-12-11T18:15:00.000+09:00"
   },
@@ -4204,7 +4493,7 @@
     "aiModelUsed": "v3.123.11-link-guard",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-11T18:15:00.000+09:00",
     "resolvedAt": "2026-12-11T18:15:00.000+09:00"
   },
@@ -4226,7 +4515,7 @@
     "aiModelUsed": "v3.123.11-link-guard",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-11T18:15:00.000+09:00",
     "resolvedAt": "2026-12-11T18:15:00.000+09:00"
   },
@@ -4248,7 +4537,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-11T15:03:28.523+09:00",
     "resolvedAt": "2026-12-11T15:03:28.523+09:00"
   },
@@ -4270,7 +4559,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-09T18:16:34.681+09:00",
     "resolvedAt": "2026-12-09T18:16:34.681+09:00"
   },
@@ -4292,7 +4581,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-09T18:16:34.681+09:00",
     "resolvedAt": "2026-12-09T18:16:34.681+09:00"
   },
@@ -4336,7 +4625,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "maintenance",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T17:37:55.681+09:00",
     "resolvedAt": "2026-12-07T17:37:55.681+09:00"
   },
@@ -4358,7 +4647,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T09:30:25.708+09:00",
     "resolvedAt": "2026-12-07T09:30:25.708+09:00"
   },
@@ -4380,7 +4669,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T09:30:25.708+09:00",
     "resolvedAt": "2026-12-07T09:30:25.708+09:00"
   },
@@ -4402,7 +4691,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T09:26:47.506+09:00",
     "resolvedAt": "2026-12-07T09:26:47.506+09:00"
   },
@@ -4424,7 +4713,7 @@
     "aiModelUsed": "Kilo Code (kilo-auto/free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T09:26:47.506+09:00",
     "resolvedAt": "2026-12-07T09:26:47.506+09:00"
   },
@@ -4446,7 +4735,7 @@
     "aiModelUsed": "Kilo Code (nvidia/nemotron-3-ultra-550b-a55b:free) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T09:26:47.506+09:00",
     "resolvedAt": "2026-12-07T09:26:47.506+09:00"
   },
@@ -4468,7 +4757,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T03:03:01.548+09:00",
     "resolvedAt": "2026-12-07T03:03:01.548+09:00"
   },
@@ -4490,7 +4779,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-07T03:03:01.548+09:00",
     "resolvedAt": "2026-12-07T03:03:01.548+09:00"
   },
@@ -4512,7 +4801,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-06T17:11:04.972+09:00",
     "resolvedAt": "2026-12-06T17:11:04.972+09:00"
   },
@@ -4534,7 +4823,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-06T17:11:04.972+09:00",
     "resolvedAt": "2026-12-06T17:11:04.972+09:00"
   },
@@ -4556,7 +4845,7 @@
     "aiModelUsed": "Pollinations (openai-fast) [Keyless]",
     "aiTier": "keyless",
     "triggerSource": "scheduler-6h",
-    "githubSynced": false,
+    "githubSynced": true,
     "checkedAt": "2026-12-06T17:11:04.972+09:00",
     "resolvedAt": "2026-12-06T17:11:04.972+09:00"
   },
