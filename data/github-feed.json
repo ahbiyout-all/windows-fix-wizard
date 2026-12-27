@@ -1,29 +1,27 @@
 {
-  "lastCollectedAt": "2026-12-27T06:42:03.592Z",
-  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
+  "lastCollectedAt": "2026-12-27T13:27:09.134Z",
+  "modelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
+  "targetCategory": "오디오/사운드",
   "newlyAddedCount": 3,
-  "totalIssuesCount": 1694,
+  "totalIssuesCount": 1697,
   "newIssues": [
     {
-      "id": "ai-cron-1798353706093-0",
-      "code": "0x887A0006",
-      "title": "Windows 11/10 HDR·VRR 사용 중 모니터 깜빡임 및 검은 화면 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0xc004f061-my5vvuno-1",
+      "code": "0xC004F061",
+      "title": "업그레이드 전용 제품 키를 클린 설치에 사용할 때 발생하는 Windows 정품 인증 오류",
+      "category": "정품인증"
     },
     {
-      "id": "ai-cron-1798353707793-1",
-      "code": "0x00000116",
-      "title": "Windows 11/10 TDR 재설정 반복과 nvlddmkm/amdkmdag 응답 지연 진단",
-      "category": "하드웨어/드라이버"
+      "id": "gh-0x88890009-my5vwlhl-2",
+      "code": "0x88890009",
+      "title": "Windows 10/11 WASAPI 오디오 버퍼 크기 오류 (AUDCLNT_E_INVALID_SIZE): 앱별 무음·재생 실패 진단 및 복구",
+      "category": "오디오/사운드"
     },
     {
-      "id": "ai-cron-1798353708193-2",
-      "code": "0x887A0005",
-      "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림 및 재열거 문제 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x88890017-my5vwx95-3",
+      "code": "0x88890017",
+      "title": "Windows 10/11 WASAPI CPU 사용량 초과 오류 (AUDCLNT_E_CPUUSAGE_EXCEEDED): 오디오 스트림 중단 및 지연 진단",
+      "category": "오디오/사운드"
     }
-  ],
-  "source": "watchdog-catchup",
-  "updatedAt": "2026-12-27T07:01:49.637Z"
+  ]
 }

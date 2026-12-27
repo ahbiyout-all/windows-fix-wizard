@@ -16160,7 +16160,7 @@
       "2. Locate 'KB5037771' (or the respective May 2024 update) and click 'Uninstall'."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
+      "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -16169,12 +16169,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:31.563+09:00",
-    "updatedAt": "2026-08-10T16:55:11.627+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "updatedAt": "2026-12-27T22:29:47.541+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17309,7 +17307,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -18995,8 +18993,8 @@
       "Change Device Installation Settings to 'No' in System Properties to prevent Windows from auto-updating the driver again."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-pl2303-driver-on-windows-11/8404a081-306c-4876-805c-05ec7692e70e",
-      "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19007,13 +19005,10 @@
     "createdAt": "2026-05-03T09:52:41.867Z",
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.813Z",
-    "updatedAt": "2026-08-10T16:55:19.126+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/prolific-pl2303-driver-on-windows-11/8404a081-306c-4876-805c-05ec7692e70e",
-      "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:44.852+09:00"
+    "updatedAt": "2026-12-27T22:29:47.541+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -19036,7 +19031,7 @@
     ],
     "script": "Get-AppxPackage Microsoft.SecHealthUI -AllUsers | Reset-AppxPackage",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
     ],
     "symptoms_en": "When opening the Windows Security app, a message saying 'You'll need a new app to open this windowsdefender link' appears, or the app opens to a completely blank screen.",
     "title_en": "Fix Windows Security App Not Opening or Blank Screen in Windows 11",
@@ -19046,12 +19041,10 @@
     ],
     "source": "AI Staging (Local)",
     "createdAt": "2026-04-23T09:28:07.339Z",
-    "updatedAt": "2026-08-10T16:55:19.246+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:44.478+09:00"
+    "updatedAt": "2026-12-27T22:29:47.541+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -19120,7 +19113,7 @@
       "In the Activation Settings, click the 'Troubleshoot' button to sync the proper Windows 10/11 digital license linked to your Microsoft Account (MSA), or enter a valid retail key."
     ],
     "sourceUrls": [
-      "https://devicepartner.microsoft.com/en-us/communications/comm-windows-ends-installation-path-for-free-windows-7-8-upgrade",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes",
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x803fa067-windows-11-activation/bf3f94bd-12d8-4eb1-9988-82554743454b"
     ],
     "isLatest": true,
@@ -19130,13 +19123,12 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:29:48.188Z",
-    "updatedAt": "2026-08-10T16:55:19.492+09:00",
+    "updatedAt": "2026-12-27T22:29:47.541+09:00",
     "brokenLinks": [
-      "https://devicepartner.microsoft.com/en-us/communications/comm-windows-ends-installation-path-for-free-windows-7-8-upgrade",
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x803fa067-windows-11-activation/bf3f94bd-12d8-4eb1-9988-82554743454b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.278+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1780819863153-1",
@@ -19175,7 +19167,7 @@
       "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-black-sn770-sn580-blue-bsod-on-windows-11-24h2/294951"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.441+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-cron-1780552915121-3",
@@ -19215,7 +19207,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-863-gb-windows-update-cleanup-bug/fdf6e9ba-c3aa-43ff-bf30-4e4bfca6bd83"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.859+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776762601299-1",
@@ -19254,7 +19246,7 @@
       "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/troubleshoot-onboarding?view=o365-worldwide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.642+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776762934701-1",
@@ -19337,7 +19329,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/sfc-scannow-finds-corrupt-files-every-time-on/0d0b8f04-c5b5-4127-9bf1-766a014902a7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:46.301+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776763523417-1",
@@ -19375,7 +19367,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/988000/cannot-enable-core-isolation-in-windows-11-due-to-incompatible-drivers"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:46.619+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776939293944-31",
@@ -19413,7 +19405,7 @@
       "https://support.microsoft.com/en-us/topic/kb5040442-bitlocker-recovery-screen-issue-6d43e5c7-95c5-430b-9c76-56360c70d473"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:47.326+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1783165156809-0",
@@ -19454,7 +19446,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x800704cf-when-logging-into-microsoft/a82ea61f-ce0a-42fc-b952-4a00b659c0f9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:47.029+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1777610831067-2",
@@ -19497,7 +19489,7 @@
       "https://learn.microsoft.com/en-us/windows-server/failover-clustering/deploy-two-node-clustered-storage-spaces-direct"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:47.856+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-cron-1779364824559-0",
@@ -19573,7 +19565,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-disk-cleanup-bug-863gb/876c76db-9080-4966-8809-51a82f3c09b8"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:49.554+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1783166265433-2",
@@ -19616,7 +19608,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/high-cpu-temp-wmiprvse-process"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:49.696+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1780818339141-1",
@@ -19690,7 +19682,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/event-10-is-logged-in-application-log"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.068+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1777801954323-20",
@@ -19728,7 +19720,7 @@
       "https://support.microsoft.com/en-us/topic/fix-error-0x8027025a-when-you-try-to-start-an-app-in-windows-f376518a-f379-4674-8998-05230303079a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.565+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1787555350143-1",
@@ -19767,7 +19759,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/directaccess-broken-after-windows-11-24h2-upgrade/fc73c880-b2ef-4c60-a2de-bc054b03945f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.522+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-cron-1784005423601-0",
@@ -19805,7 +19797,7 @@
       "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-980753f2-bc27-4645-a922-263a69a5fc85"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:51.252+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1777699216364-21",
@@ -19845,7 +19837,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.973+09:00"
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-cron-1785740443384-3",
@@ -19884,8 +19876,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-03T16:00:43.600+09:00",
     "updatedAt": "2026-08-10T16:55:21.742+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/intel-wi-fi-6e-ax211-160mhz-driver-error-code-10/727a20c3-f0fa-40ea-a4b0-fb5404ee5fc0"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776939302503-57",
@@ -19920,8 +19915,11 @@
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:21.858+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-codes-in-device-manager"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1785489366867-0",
@@ -20010,8 +20008,12 @@
     ],
     "createdAt": "2026-04-21T09:17:21.572Z",
     "updatedAt": "2026-08-10T16:55:22.082+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.forbes.com/sites/barrycollins/2025/10/24/unusablemicrosoft-issues-emergency-update-for-all-windows-11-users/",
+      "https://www.windowslatest.com/2025/08/14/microsoft-fixes-windows-11-24h2-updates-failing-with-0x80240069-error/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-cron-1780729241051-3",
@@ -20048,8 +20050,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:41.386+09:00",
     "updatedAt": "2026-08-10T16:55:22.202+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/local-security-authority-protection-is-off-warning/98a964cb-ebdf-422f-b4b6-eeff69b2ef18"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776854644483-20",
@@ -20082,8 +20087,11 @@
       "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
     ],
     "updatedAt": "2026-08-10T16:55:22.325+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-cron-1780048816805-1",
@@ -20114,8 +20122,11 @@
     ],
     "category": "시스템/블루스크린",
     "updatedAt": "2026-08-10T16:55:22.451+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/WindowsHelp/comments/1g8z59a/windows_11_24h2_random_reboots_kernel_power_41/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-cron-1785139234809-3",
@@ -20151,8 +20162,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-27T17:00:35.146+09:00",
     "updatedAt": "2026-08-10T16:55:22.569+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-secure-signing-default"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1777699207353-9",
@@ -20189,8 +20203,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-02T05:20:07.353Z",
     "updatedAt": "2026-08-10T16:55:22.684+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/100-disk-usage-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63a100-5d55-60a3-69d0-456225540c17"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1783164676606-0",
@@ -20243,8 +20260,11 @@
       "https://learn.microsoft.com/en-us/answers/questions/1164805/windows-defender-not-opening-error-0x80073afc"
     ],
     "updatedAt": "2026-12-21T19:42:01.261+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/protect/forum/all/windows-defender-error-code-0x80073afc/9079a405-b3e6-4293-b60b-85764d26fdf9"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1776683500865-2",
@@ -20278,8 +20298,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:11:40.865Z",
     "updatedAt": "2026-08-10T16:55:22.937+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-mode-hardware-enforced-stack-protection",
+      "https://support.microsoft.com/en-us/windows/core-isolation-e30e2859-1f0e-d784-279c-7d928d390dc2"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T22:29:47.541+09:00"
   },
   {
     "id": "ai-1777879302530-0",
@@ -65354,6 +65378,159 @@
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-27T16:01:49.505+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc004f061-my5vvuno-1",
+    "category": "정품인증",
+    "code": "0xC004F061",
+    "title": "업그레이드 전용 제품 키를 클린 설치에 사용할 때 발생하는 Windows 정품 인증 오류",
+    "title_en": "Windows Activation Error When an Upgrade-Only Product Key Is Used on a Clean Installation",
+    "symptoms": "Windows 10/11 클린 설치 후 정품 인증이 실패하며, 입력한 제품 키가 업그레이드용으로만 허용된다는 메시지가 표시됩니다. 디지털 라이선스가 없는 환경에서 이전 버전 Windows 키로 직접 정품 인증을 시도할 때 자주 발생합니다.",
+    "symptoms_en": "Activation fails after a clean installation of Windows 10/11 and reports that the entered product key is valid only for upgrades. This commonly occurs when attempting to activate directly with an older Windows key on a system without a matching digital license.",
+    "script": "Get-Service sppsvc | Select-Object Name,Status,StartType; slmgr /xpr; slmgr /dlv",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 라이선스 상태와 오류 코드를 확인합니다.",
+      "업그레이드 전용 키 대신 현재 Windows 버전과 일치하는 정품 제품 키를 입력합니다.",
+      "이전 Windows 정품 인증이 연결된 동일 Microsoft 계정으로 로그인한 뒤 디지털 라이선스 복구를 시도합니다.",
+      "하드웨어 변경이 있었다면 정품 인증 문제 해결사를 실행해 디지털 라이선스를 다시 연결합니다.",
+      "변경 후 관리자 PowerShell에서 slmgr /ato를 실행해 정품 인증을 다시 시도합니다."
+    ],
+    "manualSteps_en": [
+      "Check the current license status and error code in Settings > System > Activation.",
+      "Enter a genuine product key that matches the currently installed Windows edition instead of an upgrade-only key.",
+      "Sign in with the same Microsoft account previously linked to the digital license and retry digital license recovery.",
+      "If hardware changed, run the Activation troubleshooter to relink the digital license.",
+      "After changes, run slmgr /ato from an elevated PowerShell session to retry activation."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T13:27:09.134Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0xC004F061",
+      "Windows 정품 인증",
+      "업그레이드 제품 키",
+      "클린 설치",
+      "digital license",
+      "activation troubleshooter"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-27T13:27:09.134Z",
+    "updatedAt": "2026-12-27T13:27:09.134Z",
+    "verifiedAt": "2026-12-27T13:27:09.134Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890009-my5vwlhl-2",
+    "category": "오디오/사운드",
+    "code": "0x88890009",
+    "title": "Windows 10/11 WASAPI 오디오 버퍼 크기 오류 (AUDCLNT_E_INVALID_SIZE): 앱별 무음·재생 실패 진단 및 복구",
+    "title_en": "Windows 10/11 WASAPI Audio Buffer Size Error (AUDCLNT_E_INVALID_SIZE): App-Specific No-Sound and Playback Failure Diagnosis and Recovery",
+    "symptoms": "특정 앱에서만 오디오가 재생되지 않거나 녹음이 시작되지 않으며, WASAPI 클라이언트가 잘못된 버퍼 크기 또는 프레임 수를 전달할 때 발생합니다. 시스템 전체 소리는 정상일 수 있으나 해당 앱의 오디오 스트림 초기화가 실패합니다.",
+    "symptoms_en": "Audio fails only in a specific app while system-wide sound may remain normal. The WASAPI client passes an invalid buffer size or frame count, causing that app's audio stream initialization to fail.",
+    "script": "Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name, Status, StartType; Get-PnpDevice -Class AudioEndpoint -Status OK | Select-Object FriendlyName, InstanceId, Status; Restart-Service Audiosrv -Force",
+    "manualSteps": [
+      "문제 앱을 완전히 종료한 뒤 다시 실행하여 일시적인 WASAPI 버퍼 상태를 초기화합니다.",
+      "Windows 설정 > 시스템 > 소리에서 기본 출력/입력 장치가 올바르게 선택되어 있는지 확인합니다.",
+      "장치 관리자에서 오디오 입력 및 출력 장치를 제거한 뒤 '하드웨어 변경 사항 검색'으로 재설치합니다.",
+      "오디오 서비스를 다시 시작하고 앱의 샘플 레이트·버퍼 설정을 장치 기본값과 일치시킵니다.",
+      "앱과 오디오 드라이버를 최신 버전으로 업데이트한 뒤 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Fully close and reopen the affected app to reset its temporary WASAPI buffer state.",
+      "Verify the correct default output and input devices in Settings > System > Sound.",
+      "Uninstall the audio input and output devices in Device Manager, then select Scan for hardware changes to reinstall them.",
+      "Restart the audio services and align the app's sample rate and buffer settings with the device defaults.",
+      "Update the affected app and audio driver to the latest versions, then reboot."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-releasebuffer"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T13:27:09.134Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x88890009",
+      "AUDCLNT_E_INVALID_SIZE",
+      "WASAPI 버퍼 크기 오류",
+      "오디오 앱 무음",
+      "Windows 11 오디오 재생 실패",
+      "Windows 10 WASAPI 오류"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-27T13:27:09.134Z",
+    "updatedAt": "2026-12-27T13:27:09.134Z",
+    "verifiedAt": "2026-12-27T13:27:09.134Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890017-my5vwx95-3",
+    "category": "오디오/사운드",
+    "code": "0x88890017",
+    "title": "Windows 10/11 WASAPI CPU 사용량 초과 오류 (AUDCLNT_E_CPUUSAGE_EXCEEDED): 오디오 스트림 중단 및 지연 진단",
+    "title_en": "Windows 10/11 WASAPI CPU Usage Exceeded Error (AUDCLNT_E_CPUUSAGE_EXCEEDED): Audio Stream Interruption and Latency Diagnosis",
+    "symptoms": "오디오 스트림 처리 중 CPU 사용량이 허용 임계값을 초과하여 WASAPI가 스트림을 중단하거나 지연시킵니다. 게임, DAW, 실시간 통화 앱에서 끊김, 지연, 무음이 반복될 수 있습니다.",
+    "symptoms_en": "WASAPI interrupts or delays an audio stream because CPU usage exceeds the allowed threshold during stream processing. Games, DAWs, and real-time communication apps may experience repeated dropouts, latency, or silence.",
+    "script": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, Id, CPU; Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name, Status; Restart-Service Audiosrv -Force",
+    "manualSteps": [
+      "작업 관리자에서 CPU 사용률이 높은 프로세스를 확인하고 불필요한 백그라운드 앱을 종료합니다.",
+      "오디오 앱의 버퍼 크기 또는 지연 시간 설정을 늘려 CPU 부하를 줄입니다.",
+      "Windows 전원 계획을 고성능으로 변경하고 CPU 코어 파킹/절전 설정을 점검합니다.",
+      "오디오 드라이버와 칩셋 드라이버를 최신 버전으로 업데이트합니다.",
+      "문제가 지속되면 오디오 장치를 제거 후 재설치하고 시스템을 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Use Task Manager to identify high-CPU processes and close unnecessary background apps.",
+      "Increase the audio app's buffer size or latency setting to reduce CPU load.",
+      "Switch the Windows power plan to High performance and review CPU core parking or power-saving settings.",
+      "Update the audio and chipset drivers to their latest versions.",
+      "If the issue persists, remove and reinstall the audio device, then reboot."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient3-initializesharedaudiostream"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T13:27:09.134Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "0x88890017",
+      "AUDCLNT_E_CPUUSAGE_EXCEEDED",
+      "WASAPI CPU 사용량 초과",
+      "오디오 끊김 지연",
+      "Windows 11 오디오 스트림 중단",
+      "Windows 10 실시간 오디오 오류"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-27T13:27:09.134Z",
+    "updatedAt": "2026-12-27T13:27:09.134Z",
+    "verifiedAt": "2026-12-27T13:27:09.134Z",
     "verificationStatus": "verified"
   }
 ]
