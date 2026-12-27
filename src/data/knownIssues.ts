@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17311,7 +17311,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -18859,7 +18859,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the system."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -18867,12 +18867,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-02T18:00:50.127+09:00",
-    "updatedAt": "2026-08-10T16:55:18.777+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/kb5046633-bsod-loop-issues/a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:43.077+09:00"
+    "updatedAt": "2026-12-27T15:51:33.027+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1778397145185-4",
@@ -18894,8 +18892,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Check if the app supports ARM64 natively; if not, configure x64 emulation settings for the specific package."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-architecture",
-      "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -18903,13 +18900,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-10T16:12:25.185+09:00",
-    "updatedAt": "2026-08-10T16:55:18.894+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-architecture",
-      "https://support.microsoft.com/en-us/windows/windows-arm-based-pcs-faq-477f51df-2e3b-f686-59b2-615df3e5481f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:44.081+09:00"
+    "updatedAt": "2026-12-27T15:51:33.027+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1777880436260-1",
@@ -18931,7 +18925,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Use third-party tools like ShellExView to disable third-party context menu entries (highlighted in pink) to identify the culprit."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/731352/windows-11-file-explorer-hangs-and-freezes",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
     ],
     "isLatest": true,
@@ -18940,13 +18934,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-04T07:40:36.260Z",
-    "updatedAt": "2026-08-10T16:55:19.013+09:00",
+    "updatedAt": "2026-12-27T15:51:33.027+09:00",
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/731352/windows-11-file-explorer-hangs-and-freezes",
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:43.982+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1777801961867-43",
@@ -18989,7 +18982,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:44.852+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -19027,7 +19020,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:44.478+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -19112,7 +19105,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x803fa067-windows-11-activation/bf3f94bd-12d8-4eb1-9988-82554743454b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.278+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1780819863153-1",
@@ -19151,7 +19144,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-black-sn770-sn580-blue-bsod-on-windows-11-24h2/294951"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.441+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-cron-1780552915121-3",
@@ -19191,7 +19184,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-863-gb-windows-update-cleanup-bug/fdf6e9ba-c3aa-43ff-bf30-4e4bfca6bd83"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.859+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776762601299-1",
@@ -19230,7 +19223,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/troubleshoot-onboarding?view=o365-worldwide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:45.642+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776762934701-1",
@@ -19313,7 +19306,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/sfc-scannow-finds-corrupt-files-every-time-on/0d0b8f04-c5b5-4127-9bf1-766a014902a7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:46.301+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776763523417-1",
@@ -19351,7 +19344,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/988000/cannot-enable-core-isolation-in-windows-11-due-to-incompatible-drivers"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:46.619+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776939293944-31",
@@ -19389,7 +19382,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-bitlocker-recovery-screen-issue-6d43e5c7-95c5-430b-9c76-56360c70d473"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:47.326+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1783165156809-0",
@@ -19430,7 +19423,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x800704cf-when-logging-into-microsoft/a82ea61f-ce0a-42fc-b952-4a00b659c0f9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:47.029+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1777610831067-2",
@@ -19473,7 +19466,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/failover-clustering/deploy-two-node-clustered-storage-spaces-direct"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:47.856+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-cron-1779364824559-0",
@@ -19549,7 +19542,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-disk-cleanup-bug-863gb/876c76db-9080-4966-8809-51a82f3c09b8"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:49.554+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1783166265433-2",
@@ -19592,7 +19585,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/high-cpu-temp-wmiprvse-process"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:49.696+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1780818339141-1",
@@ -19666,7 +19659,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/event-10-is-logged-in-application-log"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.068+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1777801954323-20",
@@ -19704,7 +19697,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-error-0x8027025a-when-you-try-to-start-an-app-in-windows-f376518a-f379-4674-8998-05230303079a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.565+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1787555350143-1",
@@ -19743,7 +19736,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/directaccess-broken-after-windows-11-24h2-upgrade/fc73c880-b2ef-4c60-a2de-bc054b03945f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.522+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-cron-1784005423601-0",
@@ -19781,7 +19774,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-980753f2-bc27-4645-a922-263a69a5fc85"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:51.252+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1777699216364-21",
@@ -19821,7 +19814,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.973+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-cron-1785740443384-3",
@@ -19860,8 +19853,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-03T16:00:43.600+09:00",
     "updatedAt": "2026-08-10T16:55:21.742+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/intel-wi-fi-6e-ax211-160mhz-driver-error-code-10/727a20c3-f0fa-40ea-a4b0-fb5404ee5fc0"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776939302503-57",
@@ -19896,8 +19892,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:21.858+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-codes-in-device-manager"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1785489366867-0",
@@ -19931,7 +19930,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-07-31T09:16:06.867Z",
     "updatedAt": "2026-08-10T16:55:21.972+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776763041572-0",
@@ -19973,8 +19973,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "createdAt": "2026-04-21T09:17:21.572Z",
     "updatedAt": "2026-08-10T16:55:22.082+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.forbes.com/sites/barrycollins/2025/10/24/unusablemicrosoft-issues-emergency-update-for-all-windows-11-users/",
+      "https://www.windowslatest.com/2025/08/14/microsoft-fixes-windows-11-24h2-updates-failing-with-0x80240069-error/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-cron-1780729241051-3",
@@ -20011,8 +20015,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:41.386+09:00",
     "updatedAt": "2026-08-10T16:55:22.202+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/local-security-authority-protection-is-off-warning/98a964cb-ebdf-422f-b4b6-eeff69b2ef18"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-1776854644483-20",
@@ -20045,8 +20052,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
     ],
     "updatedAt": "2026-08-10T16:55:22.325+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-cron-1780048816805-1",
@@ -20077,8 +20087,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "category": "시스템/블루스크린",
     "updatedAt": "2026-08-10T16:55:22.451+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/WindowsHelp/comments/1g8z59a/windows_11_24h2_random_reboots_kernel_power_41/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
   },
   {
     "id": "ai-cron-1785139234809-3",
