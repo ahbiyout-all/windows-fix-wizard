@@ -16176,7 +16176,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3593-and-22631-3593-27aa3b02-79ee-474c-83b7-e2343900dc6b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
   },
   {
     "id": "ai-1776854646555-27",
@@ -17311,7 +17311,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-25T18:40:38.391+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -18870,7 +18870,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:51:33.027+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00",
+    "searchKeywords": [
+      "0x00000000, 0x00000000 (CRITICAL_PROCESS_DIED)",
+      "시스템/블루스크린",
+      "KB5046633 업데이트 이후 특정 보안 소프트웨어와의 충돌로 인한 블루스크린",
+      "kb5046633",
+      "업데이트",
+      "이후",
+      "특정",
+      "보안",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1778397145185-4",
@@ -18903,7 +18915,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T15:51:33.027+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00",
+    "searchKeywords": [
+      "0x80073D23",
+      "스토어/앱",
+      "프로세서 아키텍처 불일치로 인한 스토어 앱 설치 실패",
+      "프로세서",
+      "아키텍처",
+      "불일치로",
+      "인한",
+      "스토어",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1777880436260-1",
@@ -18925,8 +18949,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Use third-party tools like ShellExView to disable third-party context menu entries (highlighted in pink) to identify the culprit."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -18935,11 +18958,21 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-04T07:40:36.260Z",
     "updatedAt": "2026-12-27T15:51:33.027+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-explorer-crashing-with-error-code/6b856a23-863a-4933-8a9d-64860098f98d"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00",
+    "searchKeywords": [
+      "0x80010108",
+      "시스템/블루스크린",
+      "레거시 셸 확장 프로그램으로 인한 파일 탐색기 프리징 및 RPC 오류",
+      "레거시",
+      "확장",
+      "프로그램으로",
+      "인한",
+      "파일",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1777801961867-43",
@@ -18982,7 +19015,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://prolificusa.com/wp-content/uploads/2021/01/PL2303_Windows_Driver_User_Manual_v1.21.pdf"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:44.852+09:00"
   },
   {
     "id": "ai-1776939285409-7",
@@ -19020,7 +19053,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-security-app-not-opening-in-windows-11/8788f28d-1756-4293-9c8a-eb6999a463c6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:44.478+09:00"
   },
   {
     "id": "ai-1776762934083-0",
@@ -19105,7 +19138,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x803fa067-windows-11-activation/bf3f94bd-12d8-4eb1-9988-82554743454b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:45.278+09:00"
   },
   {
     "id": "ai-1780819863153-1",
@@ -19144,7 +19177,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-extreme-m-2-nvme-wd-black-sn770-sn580-blue-bsod-on-windows-11-24h2/294951"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:45.441+09:00"
   },
   {
     "id": "ai-cron-1780552915121-3",
@@ -19184,7 +19217,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-863-gb-windows-update-cleanup-bug/fdf6e9ba-c3aa-43ff-bf30-4e4bfca6bd83"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:45.859+09:00"
   },
   {
     "id": "ai-1776762601299-1",
@@ -19223,7 +19256,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/troubleshoot-onboarding?view=o365-worldwide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:45.642+09:00"
   },
   {
     "id": "ai-1776762934701-1",
@@ -19306,7 +19339,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/sfc-scannow-finds-corrupt-files-every-time-on/0d0b8f04-c5b5-4127-9bf1-766a014902a7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:46.301+09:00"
   },
   {
     "id": "ai-1776763523417-1",
@@ -19344,7 +19377,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/988000/cannot-enable-core-isolation-in-windows-11-due-to-incompatible-drivers"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:46.619+09:00"
   },
   {
     "id": "ai-1776939293944-31",
@@ -19382,7 +19415,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-bitlocker-recovery-screen-issue-6d43e5c7-95c5-430b-9c76-56360c70d473"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:47.326+09:00"
   },
   {
     "id": "ai-1783165156809-0",
@@ -19423,7 +19456,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x800704cf-when-logging-into-microsoft/a82ea61f-ce0a-42fc-b952-4a00b659c0f9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:47.029+09:00"
   },
   {
     "id": "ai-1777610831067-2",
@@ -19466,7 +19499,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/failover-clustering/deploy-two-node-clustered-storage-spaces-direct"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:47.856+09:00"
   },
   {
     "id": "ai-cron-1779364824559-0",
@@ -19542,7 +19575,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-disk-cleanup-bug-863gb/876c76db-9080-4966-8809-51a82f3c09b8"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:49.554+09:00"
   },
   {
     "id": "ai-1783166265433-2",
@@ -19585,7 +19618,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/high-cpu-temp-wmiprvse-process"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:49.696+09:00"
   },
   {
     "id": "ai-1780818339141-1",
@@ -19659,7 +19692,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/event-10-is-logged-in-application-log"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:50.068+09:00"
   },
   {
     "id": "ai-1777801954323-20",
@@ -19697,7 +19730,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-error-0x8027025a-when-you-try-to-start-an-app-in-windows-f376518a-f379-4674-8998-05230303079a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:50.565+09:00"
   },
   {
     "id": "ai-1787555350143-1",
@@ -19736,7 +19769,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/directaccess-broken-after-windows-11-24h2-upgrade/fc73c880-b2ef-4c60-a2de-bc054b03945f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:50.522+09:00"
   },
   {
     "id": "ai-cron-1784005423601-0",
@@ -19774,7 +19807,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-980753f2-bc27-4645-a922-263a69a5fc85"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:51.252+09:00"
   },
   {
     "id": "ai-1777699216364-21",
@@ -19814,7 +19847,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:15:50.973+09:00"
   },
   {
     "id": "ai-cron-1785740443384-3",
@@ -19853,11 +19886,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-03T16:00:43.600+09:00",
     "updatedAt": "2026-08-10T16:55:21.742+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/intel-wi-fi-6e-ax211-160mhz-driver-error-code-10/727a20c3-f0fa-40ea-a4b0-fb5404ee5fc0"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776939302503-57",
@@ -19892,11 +19922,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:21.858+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-codes-in-device-manager"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1785489366867-0",
@@ -19931,7 +19958,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-08-10T16:55:21.972+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00",
+    "searchKeywords": [
+      "REGISTRY_ERROR (0x00000051)",
+      "시스템/블루스크린",
+      "레지스트리 쓰기 오류 및 하드웨어 가상화 충돌",
+      "레지스트리",
+      "쓰기",
+      "하드웨어",
+      "가상화",
+      "충돌",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776763041572-0",
@@ -19973,12 +20012,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "createdAt": "2026-04-21T09:17:21.572Z",
     "updatedAt": "2026-08-10T16:55:22.082+09:00",
-    "brokenLinks": [
-      "https://www.forbes.com/sites/barrycollins/2025/10/24/unusablemicrosoft-issues-emergency-update-for-all-windows-11-users/",
-      "https://www.windowslatest.com/2025/08/14/microsoft-fixes-windows-11-24h2-updates-failing-with-0x80240069-error/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1780729241051-3",
@@ -20015,11 +20050,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:41.386+09:00",
     "updatedAt": "2026-08-10T16:55:22.202+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/local-security-authority-protection-is-off-warning/98a964cb-ebdf-422f-b4b6-eeff69b2ef18"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-1776854644483-20",
@@ -20052,11 +20084,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
     ],
     "updatedAt": "2026-08-10T16:55:22.325+09:00",
-    "brokenLinks": [
-      "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1780048816805-1",
@@ -20087,11 +20116,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "category": "시스템/블루스크린",
     "updatedAt": "2026-08-10T16:55:22.451+09:00",
-    "brokenLinks": [
-      "https://www.reddit.com/r/WindowsHelp/comments/1g8z59a/windows_11_24h2_random_reboots_kernel_power_41/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:51:33.027+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false
   },
   {
     "id": "ai-cron-1785139234809-3",
@@ -65289,5 +65315,47 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798353708193-2"
+  },
+  {
+    "category": "시스템/블루스크린",
+    "code": "0x109",
+    "title": "CRITICAL_STRUCTURE_CORRUPTION(0x109) 부팅 실패",
+    "title_en": "CRITICAL_STRUCTURE_CORRUPTION (0x109) boot failure",
+    "symptoms": "부팅 중 블루스크린에 CRITICAL_STRUCTURE_CORRUPTION(0x109)이 표시되며 자동 복구 또는 안전 모드로 진입하지 못하는 경우가 있습니다. 이는 부팅 구성 데이터나 시스템 파일 구조가 손상되었거나 디스크/펌웨어 수준의 무결성 문제가 있을 때 발생할 수 있습니다. 안전 모드에서 시스템 파일 검사와 부팅 구성 확인을 통해 원인을 좁혀야 합니다.",
+    "symptoms_en": "A blue screen may show CRITICAL_STRUCTURE_CORRUPTION (0x109) during boot, and the device may fail to reach normal startup or safe mode. This can occur when boot configuration data, system files, or storage/firmware integrity is compromised. Use safe mode to run system file and boot configuration checks to narrow down the cause.",
+    "script": "sfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth\nbcdedit /enum",
+    "manualSteps": [
+      "안전 모드(네트워크 불필요)로 진입한 뒤 관리자 권한 PowerShell에서 sfc /scannow를 실행합니다.",
+      "같은 환경에서 DISM /Online /Cleanup-Image /RestoreHealth를 실행해 시스템 이미지 손상을 복구합니다.",
+      "bcdedit /enum으로 부팅 구성 항목이 비정상적으로 변경되지 않았는지 확인하고, 변경이 의심되면 Microsoft 공식 복구 절차를 따릅니다."
+    ],
+    "manualSteps_en": [
+      "Enter Safe Mode without networking, then run sfc /scannow in an elevated PowerShell window.",
+      "Run DISM /Online /Cleanup-Image /RestoreHealth in the same environment to repair system image corruption.",
+      "Use bcdedit /enum to check whether boot configuration entries were altered unexpectedly; if changes are suspected, follow Microsoft's official recovery procedure."
+    ],
+    "searchKeywords": [
+      "CRITICAL_STRUCTURE_CORRUPTION",
+      "0x109",
+      "블루스크린",
+      "부팅 실패",
+      "sfc",
+      "DISM"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x109---critical-structure-corruption"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798354903748-0",
+    "createdAt": "2026-12-27T15:15:25.789+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T16:01:49.505+09:00",
+    "verificationStatus": "verified"
   }
 ];
