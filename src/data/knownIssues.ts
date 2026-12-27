@@ -64908,5 +64908,134 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-26T10:09:06.490Z",
     "verifiedAt": "2026-12-26T10:09:06.490Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "Windows 11/10 HDR·VRR 사용 중 모니터 깜빡임 및 검은 화면 진단",
+    "title_en": "Windows 11/10 HDR/VRR monitor flicker and black screen diagnosis",
+    "symptoms": "HDR을 켜거나 가변 주사율(VRR)을 활성화한 뒤 특정 콘텐츠나 전체 화면에서 화면이 순간적으로 깜빡이거나 검은 화면으로 바뀌었다가 복구되는 현상. 원인은 HDR 메타데이터/색 심도 협상과 VRR 전환 타이밍이 디스플레이·GPU 드라이버·모니터 EDID 간에 어긋날 때 발생하며, 다중 모니터에서 주사율이 서로 다르면 전환 시 깜빡임이 두드러질 수 있음.",
+    "symptoms_en": "With HDR or variable refresh rate (VRR) enabled, the screen flickers or briefly goes black and recovers, especially during content or mode changes. This can occur when HDR metadata/color-depth negotiation and VRR transition timing are mismatched among the display, GPU driver, and monitor EDID; mixed refresh rates across multiple monitors can make flicker more noticeable.",
+    "script": "Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | ForEach-Object { $name = -join ($_.UserFriendlyName | Where-Object { $_ -ne 0 } | ForEach-Object { [char]$_ }); $year = $_.YearOfManufacture; [pscustomobject]@{ InstanceName=$_.InstanceName; Monitor=$name; ManufactureYear=$year } } | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 HDR과 VRR(가변 주사율) 상태를 확인하고, 문제가 발생하는 콘텐츠 유형(게임, 동영상, 전체 화면 앱)을 기록합니다.",
+      "모니터 OSD에서 HDR, VRR/FreeSync/G-Sync, 오버드라이브 설정을 확인하고, 가능하면 케이블과 포트를 바꿔 단일 모니터 구성으로 테스트합니다.",
+      "그래픽 드라이버를 제조사 공식 드라이버로 업데이트하거나 롤백한 뒤 재부팅하고, HDR/VRR을 하나씩 켜며 증상 변화를 확인합니다.",
+      "설정 > 시스템 > 디스플레이 > 그래픽에서 문제 앱의 전원 관리 모드를 조정하고, 필요 시 해당 앱의 HDR 사용을 해제해 원인을 좁힙니다."
+    ],
+    "manualSteps_en": [
+      "Check HDR and VRR (variable refresh rate) status in Settings > System > Display, and record which content types (games, video, full-screen apps) trigger the issue.",
+      "Check HDR, VRR/FreeSync/G-Sync, and overdrive settings in the monitor OSD; try a different cable/port and a single-monitor configuration.",
+      "Update or roll back the graphics driver to the manufacturer's official driver, reboot, and toggle HDR/VRR separately to observe changes.",
+      "In Settings > System > Display > Graphics, adjust the power management mode for the affected app and, if needed, disable HDR for that app to isolate the cause."
+    ],
+    "searchKeywords": [
+      "HDR 깜빡임",
+      "VRR 깜빡임",
+      "모니터 검은 화면",
+      "가변 주사율",
+      "디스플레이/그래픽"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/scenario-guide-black-screen-after-sign-in"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:41:23.392+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-27T15:41:23.392+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798353706093-0"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000116",
+    "title": "Windows 11/10 TDR 재설정 반복과 nvlddmkm/amdkmdag 응답 지연 진단",
+    "title_en": "Windows 11/10 repeated TDR resets and nvlddmkm/amdkmdag response delay diagnosis",
+    "symptoms": "게임이나 3D 작업 중 화면이 잠시 멈췄다가 복구되거나 드라이버가 응답을 중단했다는 메시지와 함께 앱이 종료되는 현상. GPU 드라이버가 일정 시간 내 응답하지 않아 Windows가 디스플레이 드라이버를 재설정(TDR)하는 상황이며, 드라이버 버전, 전원 관리, 오버클럭/언더볼트, 시스템 부하가 관련될 수 있음.",
+    "symptoms_en": "During gaming or 3D work, the screen may freeze briefly and recover, or an app may close with a message that the driver stopped responding. This occurs when the GPU driver does not respond within the TDR timeout and Windows resets the display driver; driver version, power management, overclocking/undervolting, and system load can be involved.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "이벤트 뷰어 > 시스템 로그에서 디스플레이 드라이버 오류(TDR 관련 이벤트)와 발생 시각, 실행 중이던 앱을 확인합니다.",
+      "제조사 공식 그래픽 드라이버로 업데이트하거나 문제가 시작된 이전 버전으로 롤백하고, 오버클럭/언더볼트 설정을 기본값으로 되돌립니다.",
+      "전원 옵션에서 고성능/최고 성능 모드를 시험하고, 노트북은 전원 연결 상태와 GPU 전환 설정을 확인합니다.",
+      "재부팅 후 증상이 반복되는지 확인하고, 반복되면 드라이버 클린 설치 절차와 하드웨어 온도/전원 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer > System log, check display driver errors (TDR-related events) with timestamps and the app that was running.",
+      "Update to the manufacturer's official graphics driver or roll back to the previous version before the issue started, and reset overclocking/undervolting to defaults.",
+      "Test High Performance/Ultimate Performance power plans and, on laptops, check power connection and GPU switching settings.",
+      "Reboot and confirm whether the issue recurs; if it does, follow a clean driver installation procedure and check hardware temperatures and power state."
+    ],
+    "searchKeywords": [
+      "TDR",
+      "nvlddmkm",
+      "amdkmdag",
+      "드라이버 응답 중단",
+      "하드웨어/드라이버"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/timeout-detection-and-recovery"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:41:25.344+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-27T15:41:25.344+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798353707793-1"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0005",
+    "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림 및 재열거 문제 진단",
+    "title_en": "Windows 11/10 multi-monitor DPI scaling mismatch causing blurry apps and enumeration issues",
+    "symptoms": "해상도가 다른 모니터를 함께 사용할 때 일부 앱이 흐리게 보이거나, 모니터 연결/해제 후 창 위치가 어긋나고 앱이 다시 열리지 않거나 디스플레이 재열거가 지연되는 현상. 각 모니터의 배율(DPI) 설정과 앱 호환성 모드, 드라이버의 다중 모니터 지원이 서로 맞지 않을 때 발생할 수 있음.",
+    "symptoms_en": "When using monitors with different resolutions, some apps may look blurry, window positions may shift after connecting/disconnecting displays, and apps may fail to reopen or display re-enumeration may be delayed. This can occur when per-monitor DPI scaling settings, app compatibility mode, and driver multi-monitor support are not aligned.",
+    "script": "Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | ForEach-Object { $name = -join ($_.UserFriendlyName | Where-Object { $_ -ne 0 } | ForEach-Object { [char]$_ }); [pscustomobject]@{ InstanceName=$_.InstanceName; Monitor=$name } } | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 각 모니터의 배율(100%, 125%, 150% 등)과 해상도를 확인하고, 문제 앱이 어느 모니터에서 흐려지는지 기록합니다.",
+      "해당 앱의 속성 > 호환성 탭에서 높은 DPI 설정 변경 > 응용 프로그램/시스템/시스템(고급) 중 하나를 시험해 표시 변화를 확인합니다.",
+      "모니터를 하나씩 연결/해제하며 재열거 시간과 창 위치 변화를 확인하고, 필요 시 디스플레이 배치를 다시 설정합니다.",
+      "그래픽 드라이버를 최신 공식 버전으로 업데이트한 뒤 재부팅하고, 다중 모니터 구성에서 HDR/VRR/주사율 설정을 조정합니다."
+    ],
+    "manualSteps_en": [
+      "Check each monitor's scale (100%, 125%, 150%, etc.) and resolution in Settings > System > Display, and record which monitor makes the affected app blurry.",
+      "For the app, open Properties > Compatibility > Change high DPI settings and try Application / System / System (Advanced) to observe display changes.",
+      "Connect/disconnect monitors one at a time to check re-enumeration time and window position changes, and rearrange display layout if needed.",
+      "Update to the latest official graphics driver, reboot, and adjust HDR/VRR/refresh-rate settings in the multi-monitor configuration."
+    ],
+    "searchKeywords": [
+      "DPI 스케일링",
+      "다중 모니터",
+      "앱 흐림",
+      "디스플레이 재열거",
+      "디스플레이/그래픽"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-27T15:41:34.358+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-27T15:41:34.358+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798353708193-2"
   }
 ];
