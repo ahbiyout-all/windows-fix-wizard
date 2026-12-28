@@ -1,6 +1,6 @@
 {
   "version": "3.126.1",
-  "updatedAt": "2026-12-27T19:53:02.639Z",
+  "updatedAt": "2026-12-28T01:18:02.299Z",
   "lastDiscoveryAt": "2026-12-27T19:53:00.804Z",
   "routingPolicy": "quota-split",
   "keylessFallbackEnabled": true,
@@ -962,8 +962,8 @@
       "origin": "auto-catalog",
       "discoverySource": "catalog:kilo-gateway",
       "consecutiveFailures": 0,
-      "lastVerifiedAt": "2026-12-27T19:53:02.638Z",
-      "lastLatencyMs": 796,
+      "lastVerifiedAt": "2026-12-28T01:18:02.296Z",
+      "lastLatencyMs": 1200,
       "lastScore": 100,
       "lastAutoPromotedAt": "2026-12-23T08:30:39.497Z",
       "modelsUrl": "https://api.kilo.ai/api/gateway/models"
@@ -989,15 +989,15 @@
   },
   "circuitBreakers": {},
   "telemetry": {
-    "totalRequests": 203,
+    "totalRequests": 209,
     "geminiRequests": 3,
-    "freeProviderRequests": 200,
-    "keylessRequests": 200,
+    "freeProviderRequests": 206,
+    "keylessRequests": 206,
     "failoverSaves": 27,
     "circuitTrips404": 87,
     "lastProviderUsed": "custom",
     "lastModelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-    "lastUpdatedAt": "2026-12-27T19:53:00.725Z",
+    "lastUpdatedAt": "2026-12-28T01:18:02.298Z",
     "perProviderUsage": {
       "gemini": 3,
       "groq": 0,
@@ -1013,7 +1013,7 @@
       "ovh": 1,
       "pollinations": 18,
       "duckai": 0,
-      "custom": 181
+      "custom": 187
     }
   }
 }

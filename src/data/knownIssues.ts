@@ -17309,7 +17309,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/mediatek-wi-fi-6-mt7921-wireless-lan-card-not/0cf9d75b-43fb-464a-9774-d4b9bfcc8e09"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1785489366992-1",
@@ -19345,7 +19345,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://support.microsoft.com/en-us/windows/core-isolation-e30ed737-17d8-42f3-a2a9-87521df09b78",
-      "https://learn.microsoft.com/en-us/answers/questions/988000/cannot-enable-core-isolation-in-windows-11-due-to-incompatible-drivers"
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19353,12 +19353,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:25:23.417Z",
-    "updatedAt": "2026-08-10T16:55:20.195+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/988000/cannot-enable-core-isolation-in-windows-11-due-to-incompatible-drivers"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "updatedAt": "2026-12-28T10:17:24.154+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1776939293944-31",
@@ -19381,7 +19379,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "manage-bde -protectors -disable C: -rebootcount 1",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-bitlocker-recovery-screen-issue-6d43e5c7-95c5-430b-9c76-56360c70d473"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/windows-security/bitlocker-recovery-known-issues"
     ],
     "symptoms_en": "After installing the July 2024 security update (KB5040442), devices may unexpectedly boot into the BitLocker recovery screen. This blue screen interface asks for a 48-digit recovery key that users might not have readily available.",
     "title_en": "BitLocker Recovery Screen Loop after July 2024 Update",
@@ -19391,12 +19389,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Staging (Local)",
     "createdAt": "2026-04-23T09:32:00.049Z",
-    "updatedAt": "2026-08-10T16:55:20.315+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-bitlocker-recovery-screen-issue-6d43e5c7-95c5-430b-9c76-56360c70d473"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "updatedAt": "2026-12-28T10:17:24.154+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1783165156809-0",
@@ -19430,14 +19426,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "마이크로소프트 계정 로그인 오류 0x800704cf",
     "script": "ipconfig /flushdns; nbtstat -R; nbtstat -RR; netsh int ip reset; netsh winsock reset",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x800704cf-when-logging-into-microsoft/a82ea61f-ce0a-42fc-b952-4a00b659c0f9"
+      "https://learn.microsoft.com/en-us/answers/questions/3778943/onenote-error-0x800704cf"
     ],
-    "updatedAt": "2026-09-02T05:08:23.997Z",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x800704cf-when-logging-into-microsoft/a82ea61f-ce0a-42fc-b952-4a00b659c0f9"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "updatedAt": "2026-12-28T10:17:24.154+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1777610831067-2",
@@ -19461,8 +19455,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "Get-ClusterResource | Where-Object {$_.ResourceType -eq 'Physical Disk'} | Get-ClusterParameter; Get-EventLog -LogName System -Source 'Microsoft-Windows-FailoverClustering' -InstanceId 111",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-csv-events",
-      "https://learn.microsoft.com/en-us/windows-server/failover-clustering/deploy-two-node-clustered-storage-spaces-direct"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs",
+      "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"
     ],
     "symptoms_en": "In failover clusters using NVMe-oF storage, Cluster Shared Volumes (CSV) go offline during ownership transfers between nodes. Volumes fail to mount due to Persistent Reservation (PR) command failures, triggering Event ID 111.",
     "title_en": "Cluster Shared Volume (CSV) Reservation Failures in NVMe-oF Environments",
@@ -19474,13 +19468,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-05-01T04:47:11.067Z",
     "category": "파일 시스템/저장소",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-08-10T16:55:20.555+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/high-availability/troubleshoot-csv-events",
-      "https://learn.microsoft.com/en-us/windows-server/failover-clustering/deploy-two-node-clustered-storage-spaces-direct"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "updatedAt": "2026-12-28T10:17:24.154+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1779364824559-0",
@@ -19556,7 +19547,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-disk-cleanup-bug-863gb/876c76db-9080-4966-8809-51a82f3c09b8"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1783166265433-2",
@@ -19599,7 +19590,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/high-cpu-temp-wmiprvse-process"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1780818339141-1",
@@ -19673,7 +19664,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/event-10-is-logged-in-application-log"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1777801954323-20",
@@ -19711,7 +19702,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-error-0x8027025a-when-you-try-to-start-an-app-in-windows-f376518a-f379-4674-8998-05230303079a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1787555350143-1",
@@ -19750,7 +19741,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/directaccess-broken-after-windows-11-24h2-upgrade/fc73c880-b2ef-4c60-a2de-bc054b03945f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1784005423601-0",
@@ -19788,7 +19779,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-980753f2-bc27-4645-a922-263a69a5fc85"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1777699216364-21",
@@ -19828,7 +19819,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1785740443384-3",
@@ -19871,7 +19862,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/intel-wi-fi-6e-ax211-160mhz-driver-error-code-10/727a20c3-f0fa-40ea-a4b0-fb5404ee5fc0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1776939302503-57",
@@ -19910,7 +19901,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-codes-in-device-manager"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1785489366867-0",
@@ -20004,7 +19995,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2025/08/14/microsoft-fixes-windows-11-24h2-updates-failing-with-0x80240069-error/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1780729241051-3",
@@ -20045,7 +20036,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/local-security-authority-protection-is-off-warning/98a964cb-ebdf-422f-b4b6-eeff69b2ef18"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1776854644483-20",
@@ -20082,7 +20073,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1780048816805-1",
@@ -20117,7 +20108,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1g8z59a/windows_11_24h2_random_reboots_kernel_power_41/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1785139234809-3",
@@ -20157,7 +20148,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-secure-signing-default"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1777699207353-9",
@@ -20198,7 +20189,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/100-disk-usage-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63a100-5d55-60a3-69d0-456225540c17"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1783164676606-0",
@@ -20255,7 +20246,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/protect/forum/all/windows-defender-error-code-0x80073afc/9079a405-b3e6-4293-b60b-85764d26fdf9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1776683500865-2",
@@ -20294,7 +20285,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/core-isolation-e30e2859-1f0e-d784-279c-7d928d390dc2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1777879302530-0",
@@ -20335,7 +20326,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0xc0000006-instruction-at-referenced-memory/d140b991-8173-4f01-8f51-240173f9f68d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1776609069641-1",
@@ -20391,7 +20382,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-lsa-protection"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1782466702807-2",
@@ -20435,7 +20426,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-readiness-tool-51e49073-afc6-d481-ac61-1c39075753b2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T04:52:23.693+09:00"
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1782466188040-0",
@@ -20474,8 +20465,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
     ],
     "updatedAt": "2026-07-04T10:50:00.996Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/error-0xc004f074-activate-operating-system",
+      "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1783396940419-3",
@@ -20511,8 +20506,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-07T13:02:25.618+09:00",
     "updatedAt": "2026-08-10T16:55:23.521+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-23h224h2-kb5045934-searchindexer-high/daef1a35-2cde-479c-9f88-466d11f6cba2",
+      "https://learn.microsoft.com/en-us/answers/questions/2130452/kb5045934-causes-search-indexer-to-loop-continuously"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1776686401142-0",
@@ -20547,8 +20546,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
     ],
     "updatedAt": "2026-06-06T15:09:51.782+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/rpc-sealing-errors-event-ids-3165-3166-3167",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-cron-1782446506294-2",
@@ -20581,8 +20584,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-26T13:01:51.993+09:00",
     "updatedAt": "2026-08-10T16:55:23.753+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/Windows11/comments/1f4s06l/network_connection_issues_after_latest_update/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1776683756894-1",
@@ -20615,8 +20621,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:15:56.894Z",
     "updatedAt": "2026-08-10T16:55:23.870+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/542484/windows-11-taskbar-and-start-menu-not-working"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T10:17:24.154+09:00"
   },
   {
     "id": "ai-1781322744694-0",
