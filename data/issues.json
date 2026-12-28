@@ -16174,7 +16174,7 @@
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T17:12:38.832+09:00",
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -16596,8 +16596,7 @@
       "To prevent Windows Update from automatically overwriting this driver in the future, use the 'Show or hide updates' troubleshooter tool (wushowhide) to block Prolific driver updates."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -16606,12 +16605,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-14T09:12:11.684Z",
-    "updatedAt": "2026-12-24T10:37:27.840+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T17:12:38.832+09:00"
+    "updatedAt": "2026-12-28T20:42:09.959+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1783166642163-0",
@@ -17309,7 +17306,7 @@
       "Go to Power Options > Change advanced power settings > PCI Express > Link State Power Management, and set it to 'Off' to prevent the device from shutting down to save power."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/ko-kr/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows",
+      "https://learn.microsoft.com/en-us/windows/deployment/update/media-dynamic-update",
       "https://www.asus.com/support/faq/1015073/"
     ],
     "isLatest": true,
@@ -17319,12 +17316,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:55.749+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/ko-kr/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T17:12:38.832+09:00",
-    "updatedAt": "2026-12-28T16:49:33.580+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00",
+    "updatedAt": "2026-12-28T20:42:09.959+09:00",
     "searchKeywords": [
       "Code 10 (MediaTek MT7921/MT7922)",
       "하드웨어/드라이버",
@@ -19877,14 +19872,12 @@
     "title": "앱 실행 지연 및 시간 초과 오류 0x8027025A",
     "script": "Get-Service -Name 'AppXSvc', 'WpnService', 'ClipSVC' | Restart-Service -Force",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
     ],
-    "updatedAt": "2026-12-28T16:49:33.580+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-28T17:12:38.832+09:00",
+    "updatedAt": "2026-12-28T20:42:09.959+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00",
     "searchKeywords": [
       "0x8027025A",
       "스토어/앱",
@@ -19921,7 +19914,7 @@
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2",
-      "https://answers.microsoft.com/en-us/windows/forum/all/directaccess-broken-after-windows-11-24h2-upgrade/fc73c880-b2ef-4c60-a2de-bc054b03945f"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/networking/directaccess-clients-connection-error-0x800b0109"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19929,11 +19922,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-24T07:09:10.143Z",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/directaccess-broken-after-windows-11-24h2-upgrade/fc73c880-b2ef-4c60-a2de-bc054b03945f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.522+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00",
+    "updatedAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1784005423601-0",
@@ -19957,7 +19949,7 @@
       "For best performance, make sure to also update your BIOS and AMD Chipset Drivers to their latest versions."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-980753f2-bc27-4645-a922-263a69a5fc85",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting",
       "https://community.amd.com/t5/gaming/amd-ryzen-9000-series-gaming-performance-update/ba-p/704054"
     ],
     "isLatest": true,
@@ -19966,12 +19958,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-14T14:03:49.581+09:00",
-    "updatedAt": "2026-08-10T16:55:21.389+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-980753f2-bc27-4645-a922-263a69a5fc85"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:51.252+09:00"
+    "updatedAt": "2026-12-28T20:42:09.959+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1777699216364-21",
@@ -20011,7 +20001,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-27T15:15:50.973+09:00"
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1785740443384-3",
@@ -20050,8 +20040,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-03T16:00:43.600+09:00",
     "updatedAt": "2026-08-10T16:55:21.742+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/intel-wi-fi-6e-ax211-160mhz-driver-error-code-10/727a20c3-f0fa-40ea-a4b0-fb5404ee5fc0"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776939302503-57",
@@ -20086,8 +20079,11 @@
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
     "updatedAt": "2026-08-10T16:55:21.858+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-codes-in-device-manager"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1785489366867-0",
@@ -20176,8 +20172,12 @@
     ],
     "createdAt": "2026-04-21T09:17:21.572Z",
     "updatedAt": "2026-08-10T16:55:22.082+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.forbes.com/sites/barrycollins/2025/10/24/unusablemicrosoft-issues-emergency-update-for-all-windows-11-users/",
+      "https://www.windowslatest.com/2025/08/14/microsoft-fixes-windows-11-24h2-updates-failing-with-0x80240069-error/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1780729241051-3",
@@ -20214,8 +20214,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:41.386+09:00",
     "updatedAt": "2026-08-10T16:55:22.202+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/local-security-authority-protection-is-off-warning/98a964cb-ebdf-422f-b4b6-eeff69b2ef18"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776854644483-20",
@@ -20248,8 +20251,11 @@
       "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
     ],
     "updatedAt": "2026-08-10T16:55:22.325+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1780048816805-1",
@@ -20280,8 +20286,11 @@
     ],
     "category": "시스템/블루스크린",
     "updatedAt": "2026-08-10T16:55:22.451+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/WindowsHelp/comments/1g8z59a/windows_11_24h2_random_reboots_kernel_power_41/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1785139234809-3",
@@ -20317,8 +20326,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-27T17:00:35.146+09:00",
     "updatedAt": "2026-08-10T16:55:22.569+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-secure-signing-default"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1777699207353-9",
@@ -20355,8 +20367,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-02T05:20:07.353Z",
     "updatedAt": "2026-08-10T16:55:22.684+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/100-disk-usage-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63a100-5d55-60a3-69d0-456225540c17"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1783164676606-0",
@@ -20409,8 +20424,11 @@
       "https://learn.microsoft.com/en-us/answers/questions/1164805/windows-defender-not-opening-error-0x80073afc"
     ],
     "updatedAt": "2026-12-21T19:42:01.261+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/protect/forum/all/windows-defender-error-code-0x80073afc/9079a405-b3e6-4293-b60b-85764d26fdf9"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776683500865-2",
@@ -20444,8 +20462,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:11:40.865Z",
     "updatedAt": "2026-08-10T16:55:22.937+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-mode-hardware-enforced-stack-protection",
+      "https://support.microsoft.com/en-us/windows/core-isolation-e30e2859-1f0e-d784-279c-7d928d390dc2"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1777879302530-0",
@@ -20481,8 +20503,12 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-05-04T07:21:42.530Z",
     "updatedAt": "2026-08-10T16:55:23.052+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/status-in-page-error-c0000006",
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0xc0000006-instruction-at-referenced-memory/d140b991-8173-4f01-8f51-240173f9f68d"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776609069641-1",
@@ -20534,8 +20560,11 @@
     "verifiedAt": "2026-07-27T17:27:40.710+09:00",
     "createdAt": "2026-04-19T14:31:09.641Z",
     "updatedAt": "2026-08-10T16:55:23.172+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-lsa-protection"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1782466702807-2",
@@ -20575,8 +20604,11 @@
     ],
     "createdAt": "2026-06-26T09:38:22.807Z",
     "updatedAt": "2026-08-10T16:55:23.286+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-readiness-tool-51e49073-afc6-d481-ac61-1c39075753b2"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1782466188040-0",
@@ -20615,8 +20647,12 @@
       "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
     ],
     "updatedAt": "2026-07-04T10:50:00.996Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/error-0xc004f074-activate-operating-system",
+      "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1783396940419-3",
@@ -20652,8 +20688,12 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-07T13:02:25.618+09:00",
     "updatedAt": "2026-08-10T16:55:23.521+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-23h224h2-kb5045934-searchindexer-high/daef1a35-2cde-479c-9f88-466d11f6cba2",
+      "https://learn.microsoft.com/en-us/answers/questions/2130452/kb5045934-causes-search-indexer-to-loop-continuously"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776686401142-0",
@@ -20688,8 +20728,12 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
     ],
     "updatedAt": "2026-06-06T15:09:51.782+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/rpc-sealing-errors-event-ids-3165-3166-3167",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1782446506294-2",
@@ -20722,8 +20766,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-26T13:01:51.993+09:00",
     "updatedAt": "2026-08-10T16:55:23.753+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/Windows11/comments/1f4s06l/network_connection_issues_after_latest_update/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776683756894-1",
@@ -20756,8 +20803,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:15:56.894Z",
     "updatedAt": "2026-08-10T16:55:23.870+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/542484/windows-11-taskbar-and-start-menu-not-working"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1781322744694-0",
@@ -20794,8 +20844,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-13T03:52:24.694Z",
     "updatedAt": "2026-08-10T16:55:23.991+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/november-12-2024-kb5046617-os-build-26100-2314-8898b1b5-3168-45b6-bc4d-862295b9270e"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776683500249-0",
@@ -20829,8 +20882,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:11:40.249Z",
     "updatedAt": "2026-08-10T16:55:24.103+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-kb5007651-7667623a-f116-43d9-9524-7da48937996f"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-cron-1780819246011-1",
@@ -20864,8 +20920,12 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T17:00:46.348+09:00",
     "updatedAt": "2026-08-10T16:55:24.220+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/sfc-scannow-finds-corrupt-files-every-time/7b32cb6f-d890-4c31-b0e7-817bf5ef5862",
+      "https://www.windowslatest.com/2024/10/10/microsoft-is-fixing-windows-11-24h2-sfc-scannow-bug-that-breaks-file-scans/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -20934,8 +20994,11 @@
     "verifiedAt": "2026-07-27T17:27:40.710+09:00",
     "createdAt": "2026-04-19T14:31:10.164Z",
     "updatedAt": "2026-08-10T16:55:24.340+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/logon-screen-blank-after-logon"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1776855303235-0",
@@ -20969,8 +21032,11 @@
       "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-update-readiness-tool-ca605cfc-4148-de0c-b26a-4e2098679d63"
     ],
     "updatedAt": "2026-08-10T16:55:24.461+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-update-readiness-tool-ca605cfc-4148-de0c-b26a-4e2098679d63"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-28T20:42:09.959+09:00"
   },
   {
     "id": "ai-1783164082625-0",
