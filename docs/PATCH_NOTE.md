@@ -1,6 +1,17 @@
-# Patch Note - System Update (v3.126.1)
+# Patch Note - System Update (v3.126.2)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.126.2] - 2026-12-28 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **링크 검증 상태 동기화 유실 수정 (`server.ts`)**: `syncGithubDatasetIntoMainData`에서 `!remoteFlaggedBroken` 조건 때문에 `updatedAt`이 동일한 상태에서 원격에 새로 기록된 `hasBrokenLinks`/`lastLinkCheckAt`이 누락되던 버그를 수정하고, `mergeRemoteIssuesSafe`도 동일한 `sourceUrls`에 대해 더 최신 `lastLinkCheckAt` 검증 결과를 병합하도록 보강했습니다.
+- **유지보수 링크 교정 우선순위 및 잔여 건수 표기 정확화 (`server.ts`, `lib/link-repair-engine.ts`)**: `runAutonomousLinkRepairCycle`·`runServerLinkAutoRepair`에 `priorityIssueIds`를 추가해 유지보수가 방금 검출한 배치 이슈를 우선 교정하도록 개선하고, 관리자 로그의 잔여 건수를 `이번 배치 잔여 X건 · 전체 미해결 Y건`으로 명확히 구분해 표기했습니다.
+- **GitHub 수동 푸시 동시성 경쟁 수정 (`server.ts`)**: `POST /api/github/push-to-repo`가 원격 API 대기 중 발생한 `watchdog-catchup` 등의 신규 이슈를 누락하지 않도록, `fetch` 직후 로컬 `issues`를 다시 읽어 병합한 뒤 푸시하도록 수정했습니다.
+- **워치독 쿨다운 타임스탬프 자동 정합화 (`server.ts`)**: `collector_watchdog_state.json`의 `lastCatchupAt`이 스냅샷 등으로 과거 값(`2026-12-20`)에 머물러 있더라도 부팅 및 점검 시 `github-feed.json`(`watchdog-*`)·`logs_backend.json`의 최신 실행 시각과 대조해 복구·저장하도록 수정했습니다.
+- **오주제 공식 문서 자동 교정 필터 강화 (`lib/link-repair-engine.ts`, `data/issues.json`)**: `isOffTopicMicrosoftUrl`에 `officeupdates/teams`, 비-업데이트 드라이버 이슈의 `troubleshoot-problems-updating-windows`, 비-부팅 이슈의 `windows-boot-issues-troubleshooting` 차단 규칙을 추가하고, 기존에 오주제 링크가 반영된 4건(`ai-cron-1784448031145-0`, `ai-1786526215749-31`, `ai-1777801954323-20`, `ai-1781428331684-0`)을 재교정 대상으로 재표시했습니다.
 
 ---
 

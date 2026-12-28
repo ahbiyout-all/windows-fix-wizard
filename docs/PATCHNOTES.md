@@ -1,6 +1,13 @@
-# Patch Note - System Update (v3.126.1)
+# Patch Note - System Update (v3.126.2)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.126.1`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.126.2`.)
+
+---
+
+## [v3.126.2] - 2026-12-28 (KST)
+
+### 🔧 관리자 기록 점검 기반 링크 검증 동기화·잔여 집계·워치독·푸시 경쟁·오주제 필터 수정
+- **백엔드·링크 교정 엔진·데이터 정합성 보강 (`server.ts`, `lib/link-repair-engine.ts`, `data/issues.json`)**: `syncGithubDatasetIntoMainData`·`mergeRemoteIssuesSafe`의 최신 `lastLinkCheckAt` 병합 누락 수정, 유지보수 배치 우선 교정(`priorityIssueIds`) 및 잔여 건수 구분 표기, `POST /api/github/push-to-repo` 비동기 대기 후 재조회로 동시성 유실 방지, `collector_watchdog_state.json` `lastCatchupAt` 자동 정합화, `isOffTopicMicrosoftUrl` 오주제 규칙 강화 및 해당 4건 재교정 대상 표시를 완료했습니다.
 
 ---
 

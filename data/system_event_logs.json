@@ -1,5 +1,47 @@
 [
   {
+    "id": "evt-1798445228841-1b3636",
+    "eventId": 2000,
+    "level": "Info",
+    "provider": "github-auto-integrate",
+    "channel": "GitOps",
+    "source": "github-auto-integrate",
+    "taskCategory": "Operational Event",
+    "computer": "WINFIX-SERVER",
+    "user": "SYSTEM",
+    "timestamp": "2026-12-28T17:07:08.841+09:00",
+    "message": "GitHub 자동 수집 데이터 8건 신규 · 17건 갱신 통합 완료 (원인: boot, 총 1702건)",
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='github-auto-integrate' />\n    <EventID>2000</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-12-28T17:07:08.841+09:00' />\n    <Channel>GitOps</Channel>\n  </System>\n  <EventData>\n    <Data Name='Message'>GitHub 자동 수집 데이터 8건 신규 · 17건 갱신 통합 완료 (원인: boot, 총 1702건)</Data>\n  </EventData>\n</Event>"
+  },
+  {
+    "id": "evt-1798445228755-321659",
+    "eventId": 2000,
+    "level": "Info",
+    "provider": "saveIssuesToServer",
+    "channel": "System",
+    "source": "saveIssuesToServer",
+    "taskCategory": "Operational Event",
+    "computer": "WINFIX-SERVER",
+    "user": "SYSTEM",
+    "timestamp": "2026-12-28T17:07:08.754+09:00",
+    "message": "서버측 파일-DB 동기화 완료: 8개 추가, 17개 업데이트, 0개 제외 (중복 스킵: 0개)",
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='saveIssuesToServer' />\n    <EventID>2000</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-12-28T17:07:08.754+09:00' />\n    <Channel>System</Channel>\n  </System>\n  <EventData>\n    <Data Name='Message'>서버측 파일-DB 동기화 완료: 8개 추가, 17개 업데이트, 0개 제외 (중복 스킵: 0개)</Data>\n  </EventData>\n</Event>"
+  },
+  {
+    "id": "evt-1798445228476-e54463",
+    "eventId": 1000,
+    "level": "Info",
+    "provider": "saveIssuesToServer",
+    "channel": "System",
+    "source": "saveIssuesToServer",
+    "taskCategory": "Operational Event",
+    "computer": "WINFIX-SERVER",
+    "user": "SYSTEM",
+    "timestamp": "2026-12-28T17:07:08.474+09:00",
+    "message": "동기화 데이터 처리 시작 (항목: 25개)",
+    "detailsXml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'>\n  <System>\n    <Provider Name='saveIssuesToServer' />\n    <EventID>1000</EventID>\n    <Level>4</Level>\n    <TimeCreated SystemTime='2026-12-28T17:07:08.474+09:00' />\n    <Channel>System</Channel>\n  </System>\n  <EventData>\n    <Data Name='Message'>동기화 데이터 처리 시작 (항목: 25개)</Data>\n  </EventData>\n</Event>"
+  },
+  {
     "id": "evt-1798354450513-65ae6f",
     "eventId": 2000,
     "level": "Info",

@@ -35,7 +35,7 @@ function getLinkRepairAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.126.1';
+  return '3.126.2';
 }
 const LINK_REPAIR_APP_VERSION = getLinkRepairAppVersion();
 
@@ -1004,7 +1004,7 @@ export function isOffTopicMicrosoftUrl(
       { pathRe: /^\/(?:troubleshoot\/)?exchange(?:\/|$)/, allowIfRe: /\bexchange\b/ },
       { pathRe: /^\/(?:troubleshoot\/)?dynamics/, allowIfRe: /\bdynamics\b/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:power-(?:bi|apps|automate)|power-platform)(?:\/|$)/, allowIfRe: /power\s?(?:bi|apps|automate|platform)/ },
-      { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|microsoft-365-apps|m365|sharepoint|teams|microsoftteams|onedrive|office)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
+      { pathRe: /^\/(?:troubleshoot\/)?(?:microsoft-365|microsoft-365-apps|m365|sharepoint|teams|microsoftteams|onedrive|office|officeupdates)(?:\/|$)/, allowIfRe: /office|microsoft\s?365|teams|sharepoint|onedrive|outlook|excel|word/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:defender-office-365|microsoft-defender-office-365|purview|sentinel|windows-365)(?:\/|$)/, allowIfRe: /office\s?365|exchange|purview|sentinel|windows\s?365|cloud\s?pc/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:intune|mem|configmgr)(?:\/|$)/, allowIfRe: /\bintune\b|\bsccm\b|configmgr/ },
       { pathRe: /^\/(?:troubleshoot\/)?(?:developer\/)?(?:dotnet|cpp|visualstudio|vs|copilot|developer)(?:\/|$)/, allowIfRe: /\.net|dotnet|c\+\+|visual studio|copilot/ },
@@ -1016,10 +1016,10 @@ export function isOffTopicMicrosoftUrl(
       }
     }
 
-    // Prevent Windows Update generic fixers from being attached to non-Update issues (e.g. Activation, Network Share, Audio, BSOD, Store App Updates)
+    // Prevent Windows Update generic fixers from being attached to non-Update issues (e.g. Activation, Network Share, Audio, BSOD, Store App Updates, Hardware Drivers)
     if (issue && (issue.category || issue.title || issue.title_en || issue.code)) {
       const isUpdateArticle =
-        /fix-windows-update-errors|windows-update-issues-troubleshooting|additional-resources-for-windows-update|troubleshoot-windows-update|common-windows-update-errors|windows-update-fails|windows-update-logs/.test(
+        /fix-windows-update-errors|windows-update-issues-troubleshooting|additional-resources-for-windows-update|troubleshoot-windows-update|troubleshoot-problems-updating-windows|common-windows-update-errors|windows-update-fails|windows-update-logs/.test(
           noLocale
         );
       if (isUpdateArticle) {
@@ -1027,12 +1027,22 @@ export function isOffTopicMicrosoftUrl(
           /0x80073d|0x80073cf|microsoft\s*store|스토어|appx|msix|auinstallagent/i.test(contextText) &&
           !/업데이트/.test(String(issue.category || ''));
         const hasWindowsOsUpdateContext =
-          /windows\s*update|윈도우\s*업데이트|누적\s*업데이트|보안\s*업데이트|wuauserv|\bbits\b|\bwsus\b|\bkb\d{6,}\b|0x8024|0x800f0|0x80072ee2|0x80072efe|0x80070002|0x80070003|0x80070020|0x80070422|0x800705b4|winre/i.test(
+          /windows\s*update|윈도우\s*업데이트|누적\s*업데이트|보안\s*업데이트|wuauserv|\bbits\b|\bwsus\b|\bkb\d{6,}\b|0x8024|0x800f0|0xc1900101|0x80072ee2|0x80072efe|0x80070002|0x80070003|0x80070020|0x80070422|0x800705b4|winre/i.test(
             contextText
           ) || /업데이트/.test(String(issue.category || ''));
         if (isStoreOrAppxContext || !hasWindowsOsUpdateContext) {
           return true;
         }
+      }
+
+      // Prevent Windows boot troubleshooting pages from being attached to unrelated app-launch/device-manager issues
+      if (
+        /windows-boot-issues-troubleshooting|advanced-troubleshooting-boot-problems/i.test(noLocale) &&
+        !/boot|startup|winre|bcd|ntldr|bootmgr|bitlocker|0xc000021a|0xc000000f|0xc0000098|0x0000007b|0x000000ed|inaccessible_boot|부팅|시동|시작\s*복구|블루스크린|bsod/i.test(
+          contextText
+        )
+      ) {
+        return true;
       }
 
       // Prevent unrelated subsystem docs (Windows Search, Windows Sandbox, USMT, generic Release Health status hubs) from matching unrelated errors
@@ -1768,6 +1778,7 @@ export async function runAutonomousLinkRepairCycle(options: {
   skipScan?: boolean;
   scannedCountHint?: number;
   targetIssueId?: string;
+  priorityIssueIds?: string[];
   forceRetryCooldown?: boolean;
 }): Promise<{
   changedIssues: boolean;
@@ -1900,6 +1911,15 @@ export async function runAutonomousLinkRepairCycle(options: {
       brokenPairs.push({ issueIdx: idx, brokenUrl });
     }
   });
+
+  if (Array.isArray(options.priorityIssueIds) && options.priorityIssueIds.length > 0) {
+    const prioritySet = new Set(options.priorityIssueIds.map((id) => String(id)));
+    brokenPairs.sort((a, b) => {
+      const aPri = prioritySet.has(String(workingIssues[a.issueIdx]?.id || '')) ? 0 : 1;
+      const bPri = prioritySet.has(String(workingIssues[b.issueIdx]?.id || '')) ? 0 : 1;
+      return aPri - bPri;
+    });
+  }
 
   const brokenDetectedCount = workingIssues.filter(
     (i) => Boolean(i?.hasBrokenLinks) && Array.isArray(i?.brokenLinks) && i.brokenLinks.length > 0

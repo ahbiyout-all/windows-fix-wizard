@@ -371,7 +371,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.126.1';
+  return '3.126.2';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -3297,9 +3297,17 @@ function mergeRemoteIssuesSafe(
       const existing = safeLocal[matchedIdx];
       const remoteTime = cleanRemote.updatedAt ? new Date(cleanRemote.updatedAt).getTime() : 0;
       const localTime = existing?.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
+      const remoteUrlsRaw = Array.isArray(cleanRemote.sourceUrls) ? cleanRemote.sourceUrls : [];
+      const existingUrlsRaw = Array.isArray(existing?.sourceUrls) ? existing.sourceUrls : [];
+      const sameUrls = JSON.stringify(existingUrlsRaw) === JSON.stringify(remoteUrlsRaw);
+      const localCheckMs = existing?.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
+      const remoteCheckMs = cleanRemote?.lastLinkCheckAt ? new Date(cleanRemote.lastLinkCheckAt).getTime() : 0;
+      const remoteHasNewerLinkScan =
+        sameUrls &&
+        Number.isFinite(remoteCheckMs) &&
+        remoteCheckMs > (Number.isFinite(localCheckMs) ? localCheckMs : 0);
+
       if (Number.isFinite(remoteTime) && remoteTime > (Number.isFinite(localTime) ? localTime : 0)) {
-        const remoteUrlsRaw = Array.isArray(cleanRemote.sourceUrls) ? cleanRemote.sourceUrls : [];
-        const existingUrlsRaw = Array.isArray(existing?.sourceUrls) ? existing.sourceUrls : [];
         const remoteSpecific = remoteUrlsRaw.filter(
           (u: any) => typeof u === 'string' && !isGenericMicrosoftLandingUrl(u) && !isOffTopicMicrosoftUrl(u, cleanRemote)
         );
@@ -3310,8 +3318,6 @@ function mergeRemoteIssuesSafe(
           remoteSpecific.length > 0
             ? remoteSpecific
             : (existingSpecific.length > 0 ? existingSpecific : remoteUrlsRaw);
-        const localCheckMs = existing?.lastLinkCheckAt ? new Date(existing.lastLinkCheckAt).getTime() : 0;
-        const remoteCheckMs = cleanRemote?.lastLinkCheckAt ? new Date(cleanRemote.lastLinkCheckAt).getTime() : 0;
         const preserveLocalLinkCheck =
           (remoteSpecific.length === 0 && existingSpecific.length > 0) ||
           (Number.isFinite(localCheckMs) && localCheckMs > (Number.isFinite(remoteCheckMs) ? remoteCheckMs : 0));
@@ -3327,6 +3333,17 @@ function mergeRemoteIssuesSafe(
           hasBrokenLinks: reconciledBroken.length > 0,
           ...(preserveLocalLinkCheck && existing?.lastLinkCheckAt ? { lastLinkCheckAt: existing.lastLinkCheckAt } : {}),
           id: existing?.id || cleanRemote.id
+        };
+        updatedFromRemote++;
+      } else if (remoteHasNewerLinkScan) {
+        const reconciledBroken = (Array.isArray(cleanRemote?.brokenLinks) ? cleanRemote.brokenLinks : []).filter(
+          (u: any) => typeof u === 'string' && existingUrlsRaw.includes(u)
+        );
+        safeLocal[matchedIdx] = {
+          ...existing,
+          brokenLinks: reconciledBroken,
+          hasBrokenLinks: reconciledBroken.length > 0,
+          lastLinkCheckAt: cleanRemote.lastLinkCheckAt
         };
         updatedFromRemote++;
       }
@@ -3708,6 +3725,7 @@ async function runServerLinkAutoRepair(options: {
   scanLimit?: number;
   maxRepairs?: number;
   targetIssueId?: string;
+  priorityIssueIds?: string[];
   autoApply?: boolean;
   forceRetryCooldown?: boolean;
 }) {
@@ -3743,6 +3761,7 @@ async function runServerLinkAutoRepair(options: {
       skipScan: options.skipScan,
       scannedCountHint: options.scannedCountHint,
       targetIssueId: options.targetIssueId,
+      priorityIssueIds: options.priorityIssueIds,
       forceRetryCooldown: options.forceRetryCooldown
     });
 
@@ -4158,25 +4177,33 @@ async function runMaintenance(options: {
             const repairRes = await runServerLinkAutoRepair({
               triggeredBy: 'maintenance',
               skipScan: true,
-              scannedCountHint: checkedCount
+              scannedCountHint: checkedCount,
+              priorityIssueIds: [...brokenIssueIds]
             });
             if (!repairRes.lockSkipped && repairRes.report) {
               linkResult += ` · 무료 AI 자동 교정 ${repairRes.report.autoAppliedCount}건 반영`;
               if (repairRes.changedIssues) {
                 const checkedIdSet = new Set(issuesToCheck.map((item: any) => String(item?.id || '')));
                 const refreshedIssues = readLocalCollection('issues');
-                const remainingBroken = refreshedIssues.filter(
+                const remainingInBatch = refreshedIssues.filter(
                   (item: any) =>
                     item?.id &&
                     checkedIdSet.has(String(item.id)) &&
                     (item.hasBrokenLinks === true || (Array.isArray(item.brokenLinks) && item.brokenLinks.length > 0))
                 );
-                brokenLinksCount = remainingBroken.length;
+                const totalRemainingBroken = refreshedIssues.filter(
+                  (item: any) =>
+                    item?.hasBrokenLinks === true || (Array.isArray(item?.brokenLinks) && item.brokenLinks.length > 0)
+                ).length;
+                brokenLinksCount = remainingInBatch.length;
                 brokenIssueIds.length = 0;
-                for (const item of remainingBroken.slice(0, 20)) {
+                for (const item of remainingInBatch.slice(0, 20)) {
                   brokenIssueIds.push(String(item.id));
                 }
-                linkResult += ` (잔여 ${brokenLinksCount}건)`;
+                linkResult +=
+                  totalRemainingBroken !== remainingInBatch.length
+                    ? ` (이번 배치 잔여 ${remainingInBatch.length}건 · 전체 미해결 ${totalRemainingBroken}건)`
+                    : ` (잔여 ${remainingInBatch.length}건)`;
               }
             }
           } catch (repErr: any) {
@@ -4357,10 +4384,46 @@ setTimeout(async () => {
 }, 45000); // 45 seconds after boot
 
 // 3-Hour Collection Cadence Watchdog (guarantees e.g. 3 issues / 3 hours even if GitHub Actions drops or yields < batchSize)
+function resolveLatestWatchdogCatchupMs(savedMs: number): number {
+  let latest = Number.isFinite(savedMs) && savedMs > 0 ? savedMs : 0;
+  try {
+    const feed = readJsonFileSafe<Record<string, any>>(path.join(DATA_DIR, 'github-feed.json'), {});
+    if (typeof feed?.source === 'string' && /^watchdog-/.test(feed.source) && feed?.lastCollectedAt) {
+      const t = new Date(feed.lastCollectedAt).getTime();
+      if (Number.isFinite(t) && t > latest) latest = t;
+    }
+  } catch {}
+  try {
+    const backendLogs = readLocalCollection('logs_backend');
+    for (const log of backendLogs.slice(0, 50)) {
+      if (
+        (log?.source === 'watchdog-catchup' || log?.source === 'watchdog-topup') &&
+        log?.timestamp
+      ) {
+        const t = new Date(log.timestamp).getTime();
+        if (Number.isFinite(t) && t > latest) latest = t;
+        break;
+      }
+    }
+  } catch {}
+  return latest;
+}
+
 const WATCHDOG_STATE_PATH = path.join(DATA_DIR, 'collector_watchdog_state.json');
 let lastWatchdogCatchupAt = (() => {
   const saved = readJsonFileSafe<{ lastCatchupAt?: number }>(WATCHDOG_STATE_PATH, {});
-  return typeof saved?.lastCatchupAt === 'number' && Number.isFinite(saved.lastCatchupAt) ? saved.lastCatchupAt : 0;
+  const savedMs = typeof saved?.lastCatchupAt === 'number' && Number.isFinite(saved.lastCatchupAt) ? saved.lastCatchupAt : 0;
+  const reconciled = resolveLatestWatchdogCatchupMs(savedMs);
+  if (reconciled > savedMs) {
+    try {
+      writeJsonFileAtomic(WATCHDOG_STATE_PATH, {
+        ...saved,
+        lastCatchupAt: reconciled,
+        updatedAt: getKSTISOString()
+      });
+    } catch {}
+  }
+  return reconciled;
 })();
 let isCadenceWatchdogRunning = false;
 
@@ -4445,7 +4508,10 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
     // Re-read disk-persisted cooldown so server restarts cannot double-fire within 40 minutes
     const persistedState = readJsonFileSafe<{ lastCatchupAt?: number }>(WATCHDOG_STATE_PATH, {});
     const persistedLastAt = typeof persistedState?.lastCatchupAt === 'number' ? persistedState.lastCatchupAt : 0;
-    const effectiveLastCatchupAt = Math.max(lastWatchdogCatchupAt, persistedLastAt);
+    const effectiveLastCatchupAt = resolveLatestWatchdogCatchupMs(Math.max(lastWatchdogCatchupAt, persistedLastAt));
+    if (effectiveLastCatchupAt > persistedLastAt) {
+      persistWatchdogState({ lastCatchupAt: effectiveLastCatchupAt });
+    }
     lastWatchdogCatchupAt = effectiveLastCatchupAt;
     if (effectiveLastCatchupAt > 0 && nowMs - effectiveLastCatchupAt < 40 * 60 * 1000) {
       persistWatchdogState({ lastCheckedAt: getKSTISOString(), lastCheckReason: reason, lastSkipReason: 'cooldown-40m' });
@@ -4796,8 +4862,11 @@ async function syncGithubDatasetIntoMainData(options: { force?: boolean; reason?
           const sameSourceUrls =
             JSON.stringify(existingUrlsRaw) === JSON.stringify(effectiveRemoteUrls);
           const remoteCheckMs = remote.lastLinkCheckAt ? new Date(remote.lastLinkCheckAt).getTime() : 0;
-          const remoteHasNewerLinkCheck = sameSourceUrls && !remoteFlaggedBroken && remoteCheckMs > localCheckMs;
-          const keepLocalLinkState = preserveLocalUrls || (localIsVerifiedClean && remoteFlaggedBroken) || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
+          const remoteHasNewerLinkCheck =
+            sameSourceUrls &&
+            remoteCheckMs > localCheckMs &&
+            !localVerifiedCleanAfterRemote;
+          const keepLocalLinkState = preserveLocalUrls || (localIsVerifiedClean && remoteFlaggedBroken && localCheckMs >= remoteCheckMs) || (sameSourceUrls && localCheckMs > 0 && localCheckMs >= remoteCheckMs);
 
           if ((remoteTime > localTime && !localVerifiedCleanAfterRemote) || (remoteHasNewerLinkCheck && !keepLocalLinkState)) {
             const rawBroken = keepLocalLinkState
@@ -13745,6 +13814,8 @@ jobs:
           if (!overwriteRemote) {
             const remoteParsed = await decodeGithubFileJson(fileInfo, headers, targetRepo, targetBranch, filePath);
             const remoteArr = Array.isArray(remoteParsed) ? remoteParsed : (Array.isArray(remoteParsed?.issues) ? remoteParsed.issues : []);
+            // Re-read local collection immediately after async network I/O so concurrent watchdog/sync writes are never overwritten
+            issues = readLocalCollection('issues');
             if (remoteArr.length > 0) {
               const mergeRes = mergeRemoteIssuesSafe(issues, remoteArr);
               issues = mergeRes.merged;
@@ -13752,10 +13823,13 @@ jobs:
                 writeLocalCollection('issues', issues);
               }
             }
+          } else {
+            issues = readLocalCollection('issues');
           }
         }
       } catch (e: any) {
         if (e.message?.includes('GitHub 인증')) throw e;
+        issues = readLocalCollection('issues');
         // file might not exist yet
       }
 
