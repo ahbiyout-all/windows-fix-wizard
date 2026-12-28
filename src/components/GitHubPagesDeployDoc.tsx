@@ -63,9 +63,12 @@ jobs:
           # 3. Disable Jekyll to ensure Vite chunks & assets are served correctly
           touch dist/.nojekyll
           
-          # 4. Embed accumulated Windows fix database for offline/standalone operation
-          mkdir -p dist/data
+          # 4. Embed accumulated Windows fix database & category shards for offline/standalone operation
+          mkdir -p dist/data dist/data/issues-shards
           cp data/issues.json dist/data/issues.json 2>/dev/null || true
+          cp data/issues-manifest.json dist/data/issues-manifest.json 2>/dev/null || true
+          cp data/issues-search-index.json dist/data/issues-search-index.json 2>/dev/null || true
+          cp -r data/issues-shards/. dist/data/issues-shards/ 2>/dev/null || true
           cp data/github-feed.json dist/data/github-feed.json 2>/dev/null || true
           cp data/ai-model-registry.json dist/data/ai-model-registry.json 2>/dev/null || true
           cp data/github-collector-options.json dist/data/github-collector-options.json 2>/dev/null || true
@@ -257,47 +260,65 @@ export const GitHubPagesDeployDoc: React.FC<GitHubPagesDeployDocProps> = ({
       if (isMountedRef.current) setChecks([...updatedChecks]);
       const startTime = performance.now();
       try {
-        const res = await fetch('./data/issues.json?t=' + Date.now(), { cache: 'no-cache' });
-        const latency = Math.round(performance.now() - startTime);
-        if (res.ok) {
-          const contentType = res.headers.get('content-type') || '';
-          if (contentType.includes('text/html')) {
+        const manifestRes = await fetch('./data/issues-manifest.json?t=' + Date.now(), { cache: 'no-cache' });
+        const manifestCt = manifestRes.headers.get('content-type') || '';
+        if (manifestRes.ok && !manifestCt.includes('text/html')) {
+          const manifestJson = await parseJsonResponse(manifestRes);
+          if (manifestJson && Array.isArray(manifestJson.shards) && typeof manifestJson.totalCount === 'number') {
+            const latency = Math.round(performance.now() - startTime);
+            updatedChecks[feedIdx] = {
+              ...updatedChecks[feedIdx],
+              status: 'pass',
+              latencyMs: latency,
+              messageEn: `Shard manifest verified (${manifestJson.shardCount} shards, ${manifestJson.totalCount} items, hash=${manifestJson.datasetHash}, ${latency}ms).`,
+              messageKo: `카테고리 샤드 매니페스트 검증 완료 (${manifestJson.shardCount}개 샤드 · 총 ${manifestJson.totalCount}건 · 해시 ${manifestJson.datasetHash}, ${latency}ms).`
+            };
+          } else {
+            throw new Error('Invalid manifest payload');
+          }
+        } else {
+          const res = await fetch('./data/issues.json?t=' + Date.now(), { cache: 'no-cache' });
+          const latency = Math.round(performance.now() - startTime);
+          if (res.ok) {
+            const contentType = res.headers.get('content-type') || '';
+            if (contentType.includes('text/html')) {
+              updatedChecks[feedIdx] = {
+                ...updatedChecks[feedIdx],
+                status: 'warn',
+                latencyMs: latency,
+                messageEn: `Static feed returned HTML instead of JSON (${latency}ms). Copy data/issues.json into dist/data/ during build.`,
+                messageKo: `/data/issues.json 요청이 JSON 대신 HTML을 반환했습니다. 빌드 시 data/issues.json 복사가 필요합니다.`
+              };
+            } else {
+              const json = await parseJsonResponse(res);
+              const list = Array.isArray(json) ? json : (Array.isArray(json?.issues) ? json.issues : null);
+              if (!list) {
+                updatedChecks[feedIdx] = {
+                  ...updatedChecks[feedIdx],
+                  status: 'fail',
+                  latencyMs: latency,
+                  messageEn: `data/issues.json returned invalid payload structure.`,
+                  messageKo: `data/issues.json 응답 형식이 올바른 이슈 배열이 아닙니다.`
+                };
+              } else {
+                updatedChecks[feedIdx] = {
+                  ...updatedChecks[feedIdx],
+                  status: 'pass',
+                  latencyMs: latency,
+                  messageEn: `data/issues.json verified (${list.length} items loaded in ${latency}ms).`,
+                  messageKo: `data/issues.json 정적 데이터셋 검증 완료 (총 ${list.length}개 항목, ${latency}ms 소요).`
+                };
+              }
+            }
+          } else {
             updatedChecks[feedIdx] = {
               ...updatedChecks[feedIdx],
               status: 'warn',
               latencyMs: latency,
-              messageEn: `Static feed returned HTML instead of JSON (${latency}ms). Copy data/issues.json into dist/data/ during build.`,
-              messageKo: `/data/issues.json 요청이 JSON 대신 HTML을 반환했습니다. 빌드 시 data/issues.json 복사가 필요합니다.`
+              messageEn: `Static feed file missing at /data/issues.json (HTTP ${res.status}).`,
+              messageKo: `/data/issues.json 정적 피드를 찾을 수 없습니다 (HTTP ${res.status}).`
             };
-          } else {
-            const json = await parseJsonResponse(res);
-            const list = Array.isArray(json) ? json : (Array.isArray(json?.issues) ? json.issues : null);
-            if (!list) {
-              updatedChecks[feedIdx] = {
-                ...updatedChecks[feedIdx],
-                status: 'fail',
-                latencyMs: latency,
-                messageEn: `data/issues.json returned invalid payload structure.`,
-                messageKo: `data/issues.json 응답 형식이 올바른 이슈 배열이 아닙니다.`
-              };
-            } else {
-              updatedChecks[feedIdx] = {
-                ...updatedChecks[feedIdx],
-                status: 'pass',
-                latencyMs: latency,
-                messageEn: `data/issues.json verified (${list.length} items loaded in ${latency}ms).`,
-                messageKo: `data/issues.json 정적 데이터셋 검증 완료 (총 ${list.length}개 항목, ${latency}ms 소요).`
-              };
-            }
           }
-        } else {
-          updatedChecks[feedIdx] = {
-            ...updatedChecks[feedIdx],
-            status: 'warn',
-            latencyMs: latency,
-            messageEn: `Static feed file missing at /data/issues.json (HTTP ${res.status}).`,
-            messageKo: `/data/issues.json 정적 피드를 찾을 수 없습니다 (HTTP ${res.status}).`
-          };
         }
       } catch (err: any) {
         updatedChecks[feedIdx] = {

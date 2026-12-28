@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T17:31:08.835+09:00",
+  "totalCount": 1702,
+  "maxShardCount": 1000,
+  "maxShardBytes": 2621440,
+  "datasetHash": "f9d2d4d7c8d4",
+  "mirrorBytes": 5409838,
+  "searchIndexBytes": 1126302,
+  "totalShardBytes": 5008401,
+  "shardCount": 12,
+  "largestShardBytes": 1236625,
+  "largestShardSlug": "system-bsod.json",
+  "exceedsThreshold": false,
+  "counts": {
+    "전체": 1702,
+    "시스템/블루스크린": 436,
+    "네트워크": 219,
+    "보안/백신": 198,
+    "업데이트": 147,
+    "스토어/앱": 135,
+    "하드웨어/드라이버": 121,
+    "성능/프리징": 116,
+    "정품인증": 100,
+    "파일 시스템/저장소": 92,
+    "계정/로그인": 58,
+    "오디오/사운드": 41,
+    "디스플레이/그래픽": 39
+  },
+  "categories": [
+    "전체",
+    "시스템/블루스크린",
+    "네트워크",
+    "보안/백신",
+    "업데이트",
+    "스토어/앱",
+    "하드웨어/드라이버",
+    "성능/프리징",
+    "정품인증",
+    "파일 시스템/저장소",
+    "계정/로그인",
+    "오디오/사운드",
+    "디스플레이/그래픽"
+  ],
+  "sourceBreakdown": {
+    "total": 1702,
+    "githubCollected": 642,
+    "coreSeed": 15,
+    "localEngine": 1045
+  },
+  "harvestStats": {
+    "todayCount": 5,
+    "rolling24hCount": 8,
+    "latestAt": "2026-12-28 16:52",
+    "firstAt": "2026-04-19 22:44",
+    "dailyHistory": [
+      {
+        "date": "2026-12-13",
+        "count": 4
+      },
+      {
+        "date": "2026-12-14",
+        "count": 12
+      },
+      {
+        "date": "2026-12-17",
+        "count": 31
+      },
+      {
+        "date": "2026-12-18",
+        "count": 16
+      },
+      {
+        "date": "2026-12-19",
+        "count": 29
+      },
+      {
+        "date": "2026-12-20",
+        "count": 2
+      },
+      {
+        "date": "2026-12-21",
+        "count": 4
+      },
+      {
+        "date": "2026-12-22",
+        "count": 2
+      },
+      {
+        "date": "2026-12-23",
+        "count": 7
+      },
+      {
+        "date": "2026-12-24",
+        "count": 2
+      },
+      {
+        "date": "2026-12-25",
+        "count": 3
+      },
+      {
+        "date": "2026-12-26",
+        "count": 1
+      },
+      {
+        "date": "2026-12-27",
+        "count": 7
+      },
+      {
+        "date": "2026-12-28",
+        "count": 5
+      }
+    ]
+  },
+  "shards": [
+    {
+      "category": "시스템/블루스크린",
+      "slug": "system-bsod",
+      "totalCount": 436,
+      "totalBytes": 1236625,
+      "parts": [
+        {
+          "file": "system-bsod.json",
+          "count": 436,
+          "bytes": 1236625,
+          "hash": "a7cabda14fac"
+        }
+      ]
+    },
+    {
+      "category": "네트워크",
+      "slug": "network",
+      "totalCount": 219,
+      "totalBytes": 584558,
+      "parts": [
+        {
+          "file": "network.json",
+          "count": 219,
+          "bytes": 584558,
+          "hash": "04b2484daf54"
+        }
+      ]
+    },
+    {
+      "category": "보안/백신",
+      "slug": "security-av",
+      "totalCount": 198,
+      "totalBytes": 606144,
+      "parts": [
+        {
+          "file": "security-av.json",
+          "count": 198,
+          "bytes": 606144,
+          "hash": "c14318c3f8aa"
+        }
+      ]
+    },
+    {
+      "category": "업데이트",
+      "slug": "update",
+      "totalCount": 147,
+      "totalBytes": 429596,
+      "parts": [
+        {
+          "file": "update.json",
+          "count": 147,
+          "bytes": 429596,
+          "hash": "4bbbf7eee0b1"
+        }
+      ]
+    },
+    {
+      "category": "스토어/앱",
+      "slug": "store-app",
+      "totalCount": 135,
+      "totalBytes": 375978,
+      "parts": [
+        {
+          "file": "store-app.json",
+          "count": 135,
+          "bytes": 375978,
+          "hash": "ac0189af74a6"
+        }
+      ]
+    },
+    {
+      "category": "하드웨어/드라이버",
+      "slug": "hardware-driver",
+      "totalCount": 121,
+      "totalBytes": 365041,
+      "parts": [
+        {
+          "file": "hardware-driver.json",
+          "count": 121,
+          "bytes": 365041,
+          "hash": "143c1a936aec"
+        }
+      ]
+    },
+    {
+      "category": "성능/프리징",
+      "slug": "performance",
+      "totalCount": 116,
+      "totalBytes": 349800,
+      "parts": [
+        {
+          "file": "performance.json",
+          "count": 116,
+          "bytes": 349800,
+          "hash": "4112c4b5da62"
+        }
+      ]
+    },
+    {
+      "category": "정품인증",
+      "slug": "activation",
+      "totalCount": 100,
+      "totalBytes": 299509,
+      "parts": [
+        {
+          "file": "activation.json",
+          "count": 100,
+          "bytes": 299509,
+          "hash": "8938ef460faa"
+        }
+      ]
+    },
+    {
+      "category": "파일 시스템/저장소",
+      "slug": "storage-fs",
+      "totalCount": 92,
+      "totalBytes": 255361,
+      "parts": [
+        {
+          "file": "storage-fs.json",
+          "count": 92,
+          "bytes": 255361,
+          "hash": "7ed3ea0bab07"
+        }
+      ]
+    },
+    {
+      "category": "계정/로그인",
+      "slug": "account-login",
+      "totalCount": 58,
+      "totalBytes": 221515,
+      "parts": [
+        {
+          "file": "account-login.json",
+          "count": 58,
+          "bytes": 221515,
+          "hash": "a9be009a358b"
+        }
+      ]
+    },
+    {
+      "category": "오디오/사운드",
+      "slug": "audio",
+      "totalCount": 41,
+      "totalBytes": 153669,
+      "parts": [
+        {
+          "file": "audio.json",
+          "count": 41,
+          "bytes": 153669,
+          "hash": "872f32d4e887"
+        }
+      ]
+    },
+    {
+      "category": "디스플레이/그래픽",
+      "slug": "display-graphics",
+      "totalCount": 39,
+      "totalBytes": 130605,
+      "parts": [
+        {
+          "file": "display-graphics.json",
+          "count": 39,
+          "bytes": 130605,
+          "hash": "44614307b199"
+        }
+      ]
+    }
+  ]
+}

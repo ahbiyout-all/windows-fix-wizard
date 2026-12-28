@@ -87,6 +87,19 @@ import {
   selectAvoidCodesForPrompt
 } from "./lib/issue-generation-standards";
 import {
+  ISSUES_MANIFEST_FILENAME,
+  ISSUES_SEARCH_INDEX_FILENAME,
+  ISSUES_SHARDS_DIRNAME,
+  ensureIssuesShardsUpToDate,
+  isValidShardFilename,
+  isValidShardSlug,
+  readAllIssuesFromShards,
+  readIssuesManifest,
+  readIssuesSearchIndex,
+  readIssuesShardBySlug,
+  writeIssuesShardsAtomic
+} from "./lib/issues-shard-engine";
+import {
   ALLOWED_ANALYTICS_ACTIONS,
   type AnalyticsEventAction,
   type AnalyticsGranularity,
@@ -371,7 +384,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.126.2';
+  return '3.127.1';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -812,6 +825,11 @@ function writeLocalCollection(collection: string, data: any[]) {
     }
     if (collection === 'issues' && Array.isArray(data)) {
       syncKnownIssuesTsIfEnabled(data);
+      try {
+        writeIssuesShardsAtomic(DATA_DIR, data);
+      } catch (shardErr) {
+        console.warn('Failed to update issues shards:', shardErr);
+      }
     }
   } catch (e) {
     console.error(`Error writing File DB collection ${collection}:`, e);
@@ -3517,6 +3535,55 @@ async function pushUpdatedIssuesToGithubIfConfigured(
         } catch (_) {}
       }
 
+      // 2b. Stage category JSON shards, manifest, and lightweight search index (only changed files)
+      if (Array.isArray(finalIssues) && finalIssues.length > 0) {
+        try {
+          const shardBuild = writeIssuesShardsAtomic(DATA_DIR, finalIssues);
+          const remoteManifestInfo = await readRemoteFileInfo(`data/${ISSUES_MANIFEST_FILENAME}`);
+          const prevRemoteParts = new Map<string, string>();
+          if (remoteManifestInfo.remoteParsed && Array.isArray(remoteManifestInfo.remoteParsed.shards)) {
+            for (const s of remoteManifestInfo.remoteParsed.shards) {
+              for (const p of (s.parts || [])) {
+                if (p?.file && p?.hash) prevRemoteParts.set(String(p.file), String(p.hash));
+              }
+            }
+          }
+          const manifestText = fs.readFileSync(path.join(DATA_DIR, ISSUES_MANIFEST_FILENAME), 'utf8');
+          const manifestHashRemote = remoteManifestInfo.remoteParsed?.datasetHash || '';
+          const manifestChanged = !remoteManifestInfo.fileSha || manifestHashRemote !== shardBuild.manifest.datasetHash;
+          stagedFiles.push({
+            path: `data/${ISSUES_MANIFEST_FILENAME}`,
+            contentText: manifestText,
+            fileSha: remoteManifestInfo.fileSha,
+            changed: manifestChanged
+          });
+
+          if (manifestChanged) {
+            const indexText = fs.readFileSync(path.join(DATA_DIR, ISSUES_SEARCH_INDEX_FILENAME), 'utf8');
+            stagedFiles.push({
+              path: `data/${ISSUES_SEARCH_INDEX_FILENAME}`,
+              contentText: indexText,
+              changed: true
+            });
+
+            for (const entry of shardBuild.manifest.shards) {
+              for (const part of entry.parts) {
+                if (prevRemoteParts.get(part.file) !== part.hash && isValidShardFilename(part.file)) {
+                  const shardPath = path.join(DATA_DIR, ISSUES_SHARDS_DIRNAME, part.file);
+                  if (fs.existsSync(shardPath)) {
+                    stagedFiles.push({
+                      path: `data/${ISSUES_SHARDS_DIRNAME}/${part.file}`,
+                      contentText: fs.readFileSync(shardPath, 'utf8'),
+                      changed: true
+                    });
+                  }
+                }
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
       // 3. Stage data/link_repair_proposals.json if requested
       if (includeRepairLog) {
         try {
@@ -5249,6 +5316,130 @@ async function startServer() {
       return res.status(401).json({ success: false, error: "관리자 마스터 패스키가 일치하지 않습니다. 다시 확인해주세요." });
     } catch (e: any) {
       return res.status(500).json({ success: false, error: e.message || "Passkey verification failed" });
+    }
+  });
+
+  // --- CATEGORY SHARDING & LIGHTWEIGHT INDEX ENDPOINTS ---
+  app.get("/api/issues/manifest", async (_req, res) => {
+    try {
+      await ensureIssuesSeeded();
+      const ensured = ensureIssuesShardsUpToDate(DATA_DIR);
+      const manifest = ensured.manifest || readIssuesManifest(DATA_DIR);
+      if (!manifest) {
+        return res.status(404).json({ success: false, error: "Issues manifest not found" });
+      }
+      res.setHeader('Cache-Control', 'no-cache');
+      return res.json({ success: true, manifest });
+    } catch (err: any) {
+      return res.status(500).json({ success: false, error: err?.message || "Failed to read manifest" });
+    }
+  });
+
+  app.get("/api/issues/search-index", async (req, res) => {
+    try {
+      await ensureIssuesSeeded();
+      ensureIssuesShardsUpToDate(DATA_DIR);
+      const idx = readIssuesSearchIndex(DATA_DIR);
+      if (!idx) {
+        return res.status(404).json({ success: false, error: "Search index not found" });
+      }
+      const etag = `"${idx.datasetHash}"`;
+      res.setHeader('ETag', etag);
+      res.setHeader('Cache-Control', 'no-cache');
+      if (req.headers['if-none-match'] === etag) {
+        return res.status(304).end();
+      }
+      return res.json(idx);
+    } catch (err: any) {
+      return res.status(500).json({ success: false, error: err?.message || "Failed to read search index" });
+    }
+  });
+
+  app.get("/api/issues/shards/:slug", async (req, res) => {
+    try {
+      const slug = String(req.params.slug || '').trim();
+      if (!isValidShardSlug(slug)) {
+        return res.status(400).json({ success: false, error: "Invalid shard slug" });
+      }
+      await ensureIssuesSeeded();
+      ensureIssuesShardsUpToDate(DATA_DIR);
+      const shard = readIssuesShardBySlug(DATA_DIR, slug);
+      if (!shard) {
+        return res.status(404).json({ success: false, error: "Shard not found" });
+      }
+      const etag = `"${shard.parts.map((p) => p.hash).join('-')}"`;
+      res.setHeader('ETag', etag);
+      res.setHeader('Cache-Control', 'public, max-age=60, must-revalidate');
+      if (req.headers['if-none-match'] === etag) {
+        return res.status(304).end();
+      }
+      return res.json({ success: true, ...shard });
+    } catch (err: any) {
+      return res.status(500).json({ success: false, error: err?.message || "Failed to read shard" });
+    }
+  });
+
+  app.get(`/data/${ISSUES_MANIFEST_FILENAME}`, (_req, res) => {
+    ensureIssuesShardsUpToDate(DATA_DIR);
+    const p = path.join(DATA_DIR, ISSUES_MANIFEST_FILENAME);
+    if (!fs.existsSync(p)) return res.status(404).json({ error: "Not found" });
+    res.setHeader('Cache-Control', 'no-cache');
+    res.type('application/json').sendFile(p);
+  });
+
+  app.get(`/data/${ISSUES_SEARCH_INDEX_FILENAME}`, (_req, res) => {
+    ensureIssuesShardsUpToDate(DATA_DIR);
+    const p = path.join(DATA_DIR, ISSUES_SEARCH_INDEX_FILENAME);
+    if (!fs.existsSync(p)) return res.status(404).json({ error: "Not found" });
+    res.setHeader('Cache-Control', 'no-cache');
+    res.type('application/json').sendFile(p);
+  });
+
+  app.get(`/data/${ISSUES_SHARDS_DIRNAME}/:file`, (req, res) => {
+    const file = String(req.params.file || '').trim();
+    if (!isValidShardFilename(file)) {
+      return res.status(400).json({ error: "Invalid shard filename" });
+    }
+    const p = path.join(DATA_DIR, ISSUES_SHARDS_DIRNAME, file);
+    if (!fs.existsSync(p)) return res.status(404).json({ error: "Not found" });
+    res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+    res.type('application/json').sendFile(p);
+  });
+
+  app.get("/api/admin/issues/shards/status", requireAdmin, async (_req, res) => {
+    try {
+      const mirrorPath = path.join(DATA_DIR, 'issues.json');
+      const issues = readLocalCollection('issues');
+      const ensured = ensureIssuesShardsUpToDate(DATA_DIR, issues);
+      const manifest = ensured.manifest || readIssuesManifest(DATA_DIR);
+      const rebuilt = readAllIssuesFromShards(DATA_DIR);
+      const mirrorStatBytes = fs.existsSync(mirrorPath) ? fs.statSync(mirrorPath).size : 0;
+      const parityOk = Boolean(manifest && rebuilt && rebuilt.length === issues.length && manifest.totalCount === issues.length);
+      return res.json({
+        success: true,
+        parityOk,
+        mirrorCount: issues.length,
+        mirrorBytes: mirrorStatBytes,
+        manifest
+      });
+    } catch (err: any) {
+      return res.status(500).json({ success: false, error: err?.message || "Failed to inspect shard status" });
+    }
+  });
+
+  app.post("/api/admin/issues/shards/rebuild", requireAdmin, async (_req, res) => {
+    try {
+      const issues = readLocalCollection('issues');
+      const result = writeIssuesShardsAtomic(DATA_DIR, issues, { forceRewrite: true });
+      return res.json({
+        success: true,
+        manifest: result.manifest,
+        changedFiles: result.changedFiles,
+        removedFiles: result.removedFiles,
+        writtenCount: result.writtenCount
+      });
+    } catch (err: any) {
+      return res.status(500).json({ success: false, error: err?.message || "Failed to rebuild shards" });
     }
   });
 
@@ -13899,6 +14090,89 @@ jobs:
         }
       } catch (_) {}
 
+      // Best-effort sync of category JSON shards, manifest, and lightweight search index
+      try {
+        if (Array.isArray(issues) && issues.length > 0) {
+          const shardBuild = writeIssuesShardsAtomic(DATA_DIR, issues);
+          const remoteManifestUrl = `https://api.github.com/repos/${targetRepo}/contents/data/${ISSUES_MANIFEST_FILENAME}?ref=${encodeURIComponent(targetBranch)}`;
+          let remoteManifestSha: string | undefined;
+          let remoteManifestParsed: any = null;
+          const mGetRes = await fetch(remoteManifestUrl, { headers, signal: AbortSignal.timeout(8000) });
+          if (mGetRes.ok) {
+            const mInfo: any = await mGetRes.json();
+            remoteManifestSha = mInfo.sha;
+            remoteManifestParsed = await decodeGithubFileJson(mInfo, headers, targetRepo, targetBranch, `data/${ISSUES_MANIFEST_FILENAME}`);
+          }
+          const prevParts = new Map<string, string>();
+          if (remoteManifestParsed && Array.isArray(remoteManifestParsed.shards)) {
+            for (const s of remoteManifestParsed.shards) {
+              for (const p of (s.parts || [])) {
+                if (p?.file && p?.hash) prevParts.set(String(p.file), String(p.hash));
+              }
+            }
+          }
+          if (!remoteManifestSha || remoteManifestParsed?.datasetHash !== shardBuild.manifest.datasetHash) {
+            for (const entry of shardBuild.manifest.shards) {
+              for (const part of entry.parts) {
+                if (prevParts.get(part.file) !== part.hash && isValidShardFilename(part.file)) {
+                  const shardFileRel = `data/${ISSUES_SHARDS_DIRNAME}/${part.file}`;
+                  const shardAbs = path.join(DATA_DIR, ISSUES_SHARDS_DIRNAME, part.file);
+                  if (!fs.existsSync(shardAbs)) continue;
+                  let partSha: string | undefined;
+                  const pGet = await fetch(`https://api.github.com/repos/${targetRepo}/contents/${shardFileRel}?ref=${encodeURIComponent(targetBranch)}`, { headers, signal: AbortSignal.timeout(8000) });
+                  if (pGet.ok) {
+                    const pInfo: any = await pGet.json();
+                    partSha = pInfo.sha;
+                  }
+                  await fetch(`https://api.github.com/repos/${targetRepo}/contents/${shardFileRel}`, {
+                    method: 'PUT',
+                    headers: { ...headers, 'Content-Type': 'application/json' },
+                    signal: AbortSignal.timeout(12000),
+                    body: JSON.stringify({
+                      message: `🗂️ [GitOps] Sync shard ${part.file} (${part.count} issues)`,
+                      content: Buffer.from(fs.readFileSync(shardAbs, 'utf8'), 'utf8').toString('base64'),
+                      branch: targetBranch,
+                      ...(partSha ? { sha: partSha } : {})
+                    })
+                  });
+                }
+              }
+            }
+            const idxAbs = path.join(DATA_DIR, ISSUES_SEARCH_INDEX_FILENAME);
+            if (fs.existsSync(idxAbs)) {
+              let idxSha: string | undefined;
+              const iGet = await fetch(`https://api.github.com/repos/${targetRepo}/contents/data/${ISSUES_SEARCH_INDEX_FILENAME}?ref=${encodeURIComponent(targetBranch)}`, { headers, signal: AbortSignal.timeout(8000) });
+              if (iGet.ok) idxSha = ((await iGet.json()) as any)?.sha;
+              await fetch(`https://api.github.com/repos/${targetRepo}/contents/data/${ISSUES_SEARCH_INDEX_FILENAME}`, {
+                method: 'PUT',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                signal: AbortSignal.timeout(12000),
+                body: JSON.stringify({
+                  message: `🔎 [GitOps] Sync ${ISSUES_SEARCH_INDEX_FILENAME} (${issues.length} issues)`,
+                  content: Buffer.from(fs.readFileSync(idxAbs, 'utf8'), 'utf8').toString('base64'),
+                  branch: targetBranch,
+                  ...(idxSha ? { sha: idxSha } : {})
+                })
+              });
+            }
+            const manAbs = path.join(DATA_DIR, ISSUES_MANIFEST_FILENAME);
+            if (fs.existsSync(manAbs)) {
+              await fetch(`https://api.github.com/repos/${targetRepo}/contents/data/${ISSUES_MANIFEST_FILENAME}`, {
+                method: 'PUT',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                signal: AbortSignal.timeout(10000),
+                body: JSON.stringify({
+                  message: `🧭 [GitOps] Sync ${ISSUES_MANIFEST_FILENAME} (hash=${shardBuild.manifest.datasetHash})`,
+                  content: Buffer.from(fs.readFileSync(manAbs, 'utf8'), 'utf8').toString('base64'),
+                  branch: targetBranch,
+                  ...(remoteManifestSha ? { sha: remoteManifestSha } : {})
+                })
+              });
+            }
+          }
+        }
+      } catch (_) {}
+
       // Best-effort sync of local data/github-feed.json (aligned totalIssuesCount) if changed
       try {
         const localFeedPath = path.join(DATA_DIR, 'github-feed.json');
@@ -15866,6 +16140,7 @@ jobs:
     console.log(`Server running on http://localhost:${PORT}`);
     setImmediate(() => {
       void ensureIssuesSeeded();
+      try { ensureIssuesShardsUpToDate(DATA_DIR); } catch (_) {}
       try { ensureDailyQuotaStatsUpToToday(); } catch (_) {}
       try {
         // Ensure system_config.json preserves newest maintenance telemetry from maintenance_config.json on boot

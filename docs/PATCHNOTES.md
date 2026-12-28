@@ -1,6 +1,20 @@
-# Patch Note - System Update (v3.126.2)
+# Patch Note - System Update (v3.127.1)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.126.2`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.1`.)
+
+---
+
+## [v3.127.1] - 2026-12-28 (KST)
+
+### 🔧 수동 푸시 샤드 동기화 · `localStorage` 전수 전환 · Pages 점검 및 E2E `[10/10]` 샤드 검증 추가
+- **샤드 통합 마감 및 검증 강화 (`server.ts`, `src/App.tsx`, `src/components/GitHubPagesDeployDoc.tsx`, `scripts/verify-sync-pipeline.sh`)**: `POST /api/github/push-to-repo`에 샤드/매니페스트/인덱스 동기화를 보완하고, 내장 수집기·배포 문서 템플릿 및 정적 피드 점검을 `issues-manifest.json` 우선으로 갱신했으며, 잔여 `winfix_github_pages_merged_issues` 쓰기 지점을 모두 `safePersistIssuesCache`로 전환하고 E2E 검증 `[10/10]`(매니페스트·검색 인덱스 `ETag`/`304`·슬러그 조회·`400`/`401` 가드)를 추가했습니다.
+
+---
+
+## [v3.127.0] - 2026-12-28 (KST)
+
+### 🚀 카테고리별 JSON 샤드 분할 · 경량 인덱스 매니페스트 · 지연 로딩 및 IndexedDB 해시 캐시
+- **대용량 확장 대비 점진 전환 (`lib/issues-shard-engine.ts`, `src/utils/shardLoader.ts`, `src/components/IssuesShardHealthCard.tsx`, `server.ts`, `src/App.tsx`, `scripts/github-collector.ts`, `.github/workflows/*`)**: 12개 카테고리 영문 슬러그 샤드 분할(1,000건/2.5MB 초과 시 자동 청크 분할), `issues-manifest.json`·`issues-search-index.json` 분리, `issues.json` 호환 미러 병행 유지, 서버 공개/관리자 샤드 API 및 화이트리스트 가드, GitHub Actions/Pages 연동, 클라이언트 해시 기반 IndexedDB 지연 로더 및 관리자 샤드 상태 카드를 추가했습니다.
 
 ---
 

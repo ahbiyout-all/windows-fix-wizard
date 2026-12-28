@@ -28,27 +28,27 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798445639430
+    "cachedAt": 1798447217384
   },
   "wf-status:ahbiyout-all/windows-fix-wizard:deploy-pages.yml:auth": {
     "payload": {
       "success": true,
       "run": {
-        "id": 52251499774,
+        "id": 52255637754,
         "name": "Deploy Windows Fix Wizard to GitHub Pages",
-        "display_title": "🤖 [Cadence Watchdog] Auto-synced 3 top-up solution(s) [atomic 3 files]",
-        "run_number": 590,
+        "display_title": "chore: bump version to v3.126.2 and update telemetry data",
+        "run_number": 591,
         "event": "push",
         "status": "completed",
         "conclusion": "success",
         "workflow_id": 391474343,
         "path": ".github/workflows/deploy-pages.yml",
         "head_branch": "main",
-        "head_sha": "138497112f5acde865b993e53987e01662684c87",
-        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52251499774",
-        "created_at": "2026-12-28T07:52:25Z",
-        "updated_at": "2026-12-28T07:53:57Z",
-        "run_started_at": "2026-12-28T07:52:25Z",
+        "head_sha": "a20e9608e120f0402ebaf28c799f8dfb77af0e31",
+        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52255637754",
+        "created_at": "2026-12-28T08:20:21Z",
+        "updated_at": "2026-12-28T08:21:13Z",
+        "run_started_at": "2026-12-28T08:20:21Z",
         "actor": {
           "login": "ahbiyout-all",
           "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
@@ -59,12 +59,33 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798445640031
+    "cachedAt": 1798447218009
   },
   "wf-runs:ahbiyout-all/windows-fix-wizard:all:5:auth": {
     "payload": {
       "success": true,
       "runs": [
+        {
+          "id": 52255637754,
+          "name": "Deploy Windows Fix Wizard to GitHub Pages",
+          "display_title": "chore: bump version to v3.126.2 and update telemetry data",
+          "run_number": 591,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_id": 391474343,
+          "path": ".github/workflows/deploy-pages.yml",
+          "head_branch": "main",
+          "head_sha": "a20e9608e120f0402ebaf28c799f8dfb77af0e31",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52255637754",
+          "created_at": "2026-12-28T08:20:21Z",
+          "updated_at": "2026-12-28T08:21:13Z",
+          "run_started_at": "2026-12-28T08:20:21Z",
+          "actor": {
+            "login": "ahbiyout-all",
+            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
+          }
+        },
         {
           "id": 52251499774,
           "name": "Deploy Windows Fix Wizard to GitHub Pages",
@@ -148,27 +169,6 @@
             "login": "ahbiyout-all",
             "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
           }
-        },
-        {
-          "id": 52251462561,
-          "name": "Deploy Windows Fix Wizard to GitHub Pages",
-          "display_title": "⚡ [Instant Sync & GitOps] Manual push data/issues.json (1699 issues) …",
-          "run_number": 586,
-          "event": "push",
-          "status": "completed",
-          "conclusion": "success",
-          "workflow_id": 391474343,
-          "path": ".github/workflows/deploy-pages.yml",
-          "head_branch": "main",
-          "head_sha": "9872e2d04ef71f05498de752560117873d99f118",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52251462561",
-          "created_at": "2026-12-28T07:52:09Z",
-          "updated_at": "2026-12-28T07:53:09Z",
-          "run_started_at": "2026-12-28T07:52:09Z",
-          "actor": {
-            "login": "ahbiyout-all",
-            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
-          }
         }
       ],
       "rateLimited": false,
@@ -176,6 +176,6 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798445640653
+    "cachedAt": 1798447218667
   }
 }

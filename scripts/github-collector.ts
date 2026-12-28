@@ -44,6 +44,7 @@ import {
   writeLinkAutoRepairConfig,
   writeLinkRepairProposals
 } from '../lib/link-repair-engine';
+import { writeIssuesShardsAtomic } from '../lib/issues-shard-engine';
 import { parseAiJson } from '../src/utils/safeFetch';
 
 interface KnownIssue {
@@ -876,9 +877,17 @@ JSON Schema:
 
   const datasetChanged = newIssues.length > 0 || prunedInvalidCount > 0 || Boolean(linkRepairRes?.changedIssues);
   if (datasetChanged) {
-    // Save updated issues.json
+    // Save updated issues.json (compatibility mirror)
     fs.writeFileSync(issuesFilePath, JSON.stringify(combinedIssues, null, 2), 'utf-8');
     console.log(`💾 Saved updated dataset (${combinedIssues.length} total) to ${issuesFilePath}`);
+
+    // Regenerate category JSON shards, manifest, and lightweight search index
+    try {
+      const shardRes = writeIssuesShardsAtomic(dataDir, combinedIssues);
+      console.log(`🗂️ Synced ${shardRes.manifest.shardCount} category shard(s) (${shardRes.writtenCount} updated, hash=${shardRes.manifest.datasetHash})`);
+    } catch (shardErr: any) {
+      console.warn(`⚠️ Failed to sync category shards:`, shardErr?.message || shardErr);
+    }
 
     // Automatically synchronize bundled main seed (src/data/knownIssues.ts) if enabled
     if (autoIntegrateSeed) {

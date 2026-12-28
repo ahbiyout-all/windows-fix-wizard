@@ -325,6 +325,8 @@ if [[ "$CHECK_REMOTE" == "1" ]]; then
   echo "[Remote Probe] GitHub Pages Runtime JSONs (${PAGES_URL})"
   for asset in \
     "data/issues.json" \
+    "data/issues-manifest.json" \
+    "data/issues-search-index.json" \
     "data/github-feed.json" \
     "data/ai-model-registry.json" \
     "data/github-collector-options.json"
@@ -406,7 +408,9 @@ for route in \
   "GET:/api/admin/links/proposals" \
   "POST:/api/admin/links/scan" \
   "POST:/api/admin/links/propose-repairs" \
-  "POST:/api/admin/links/apply"
+  "POST:/api/admin/links/apply" \
+  "GET:/api/admin/issues/shards/status" \
+  "POST:/api/admin/issues/shards/rebuild"
 do
   method="${route%%:*}"
   path="${route#*:}"
@@ -431,6 +435,59 @@ if [[ "$HB_BAD_CODE" == "401" ]] && assert_json_expr "$HB_BAD_BODY" 'd.success =
   pass "POST /api/github/webhook/heartbeat rejects invalid HMAC signature with HTTP 401"
 else
   fail "POST /api/github/webhook/heartbeat invalid HMAC expected 401, got HTTP ${HB_BAD_CODE}"
+fi
+
+echo ""
+echo "[10/10] Public Sharded Issues API, Search Index ETag & Slug Guards"
+SM_BODY="$TMP_DIR/shard_manifest.body"
+SM_HDR="$TMP_DIR/shard_manifest.hdr"
+SM_CODE="$(http_req GET "${BASE_URL}/api/issues/manifest" "$SM_BODY" "$SM_HDR")"
+if [[ "$SM_CODE" == "200" ]] && assert_json_expr "$SM_BODY" 'd.success === true && d.manifest && Array.isArray(d.manifest.shards) && d.manifest.shards.length >= 1 && d.manifest.totalCount >= 1 && typeof d.manifest.datasetHash === "string"'; then
+  SM_INFO="$(node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log(`${d.manifest.shards.length} shards / ${d.manifest.totalCount} issues / hash=${d.manifest.datasetHash}`);' "$SM_BODY")"
+  pass "GET /api/issues/manifest healthy (${SM_INFO})"
+else
+  fail "GET /api/issues/manifest failed assertions (HTTP ${SM_CODE})"
+fi
+
+SI_BODY="$TMP_DIR/shard_index.body"
+SI_HDR="$TMP_DIR/shard_index.hdr"
+SI_CODE="$(http_req GET "${BASE_URL}/api/issues/search-index" "$SI_BODY" "$SI_HDR")"
+if [[ "$SI_CODE" == "200" ]] && assert_json_expr "$SI_BODY" 'd.schemaVersion === 1 && typeof d.datasetHash === "string" && Array.isArray(d.items) && d.items.length >= 1'; then
+  SI_ETAG="$(awk 'tolower($1)=="etag:"{sub(/\r$/,""); print $2}' "$SI_HDR" | tail -n 1)"
+  pass "GET /api/issues/search-index healthy (ETag=${SI_ETAG:-none})"
+  if [[ -n "$SI_ETAG" ]]; then
+    SI304_BODY="$TMP_DIR/shard_index_304.body"
+    SI304_HDR="$TMP_DIR/shard_index_304.hdr"
+    SI304_CODE="$(http_req GET "${BASE_URL}/api/issues/search-index" "$SI304_BODY" "$SI304_HDR" -H "If-None-Match: ${SI_ETAG}")"
+    if [[ "$SI304_CODE" == "304" ]]; then
+      pass "GET /api/issues/search-index conditional If-None-Match -> HTTP 304"
+    else
+      fail "GET /api/issues/search-index conditional request expected HTTP 304, got HTTP ${SI304_CODE}"
+    fi
+  else
+    warn "GET /api/issues/search-index response missing ETag header"
+  fi
+else
+  fail "GET /api/issues/search-index failed assertions (HTTP ${SI_CODE})"
+fi
+
+SC_BODY="$TMP_DIR/shard_network.body"
+SC_HDR="$TMP_DIR/shard_network.hdr"
+SC_CODE="$(http_req GET "${BASE_URL}/api/issues/shards/network" "$SC_BODY" "$SC_HDR")"
+if [[ "$SC_CODE" == "200" ]] && assert_json_expr "$SC_BODY" 'd.success === true && d.slug === "network" && Array.isArray(d.issues) && d.issues.length >= 1'; then
+  SC_COUNT="$(node -e 'const fs=require("fs");const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));console.log(d.issues.length);' "$SC_BODY")"
+  pass "GET /api/issues/shards/network returned ${SC_COUNT} issues"
+else
+  fail "GET /api/issues/shards/network failed assertions (HTTP ${SC_CODE})"
+fi
+
+SB_BODY="$TMP_DIR/shard_bad.body"
+SB_HDR="$TMP_DIR/shard_bad.hdr"
+SB_CODE="$(http_req GET "${BASE_URL}/api/issues/shards/invalid_slug_guard" "$SB_BODY" "$SB_HDR")"
+if [[ "$SB_CODE" == "400" ]] && assert_json_expr "$SB_BODY" 'd.success === false'; then
+  pass "GET /api/issues/shards/invalid_slug_guard rejected with HTTP 400"
+else
+  fail "GET /api/issues/shards/invalid_slug_guard expected HTTP 400, got HTTP ${SB_CODE}"
 fi
 
 echo ""

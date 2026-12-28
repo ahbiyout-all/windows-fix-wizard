@@ -1,6 +1,35 @@
-# Patch Note - System Update (v3.126.2)
+# Patch Note - System Update (v3.127.1)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.1] - 2026-12-28 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **수동 GitHub 푸시 경로 샤드 파일 동기화 보완 (`server.ts`)**: `POST /api/github/push-to-repo`에서 `knownIssues.ts` 동기화 직후 변경된 `data/issues-shards/*.json`, `data/issues-search-index.json`, `data/issues-manifest.json`을 GitHub Contents API로 함께 반영(best-effort)하도록 보완했습니다.
+- **내장 GitHub Actions 템플릿 샤드 커밋 반영 (`src/App.tsx`, `src/components/GitHubPagesDeployDoc.tsx`)**: 앱 내 내장 수집기 워크플로 YAML 템플릿이 매니페스트·검색 인덱스·샤드 디렉터리를 함께 스테이징하도록 맞추고, Pages 배포 문서의 워크플로 복사 목록 및 정적 피드 점검(`static_feed`)이 `issues-manifest.json`을 우선 검증(`issues.json` 폴백 유지)하도록 갱신했습니다.
+- **잔여 `localStorage` 대용량 쓰기 지점 전수 전환 (`src/App.tsx`)**: `winfix_github_pages_merged_issues`에 대한 잔여 `localStorage.setItem` 호출 6곳(사전 4곳 + 이번 ZIP 병합/복원 2곳)을 IndexedDB + 120건 상한 미리보기 캐시(`safePersistIssuesCache`)로 전환해 5MB 쿼터 초과 오류를 원천 차단했습니다.
+
+### 🛡️ Security Hardening & Verification
+- **동기화 검증 스크립트 샤드 API·가드 테스트 추가 (`scripts/verify-sync-pipeline.sh`)**: 원격 Pages 점검에 `issues-manifest.json`·`issues-search-index.json`을 추가하고, 관리자 샤드 상태/재생성 라우트의 비인증 `401` 가드 및 섹션 `[10/10]` 공개 샤드 엔드포인트(`/api/issues/manifest`, `/api/issues/search-index` `ETag`/`304`, `/api/issues/shards/network`, 잘못된 슬러그 `400`) 검증을 편입했습니다.
+
+---
+
+## [v3.127.0] - 2026-12-28 (KST)
+
+### 🚀 Major New Features & Integrations
+- **카테고리별 JSON 샤드 분할 + 경량 인덱스 매니페스트 아키텍처 (`lib/issues-shard-engine.ts`, `data/issues-manifest.json`, `data/issues-search-index.json`, `data/issues-shards/*.json`)**:
+  - 단일 5.16MB(1,702건) `issues.json`의 장기 비대화·초기 전송량·Git diff 부담을 해결하기 위해 12개 카테고리 고정 영문 슬러그 기반 샤드 분할(임계치 1,000건 / 2.5MB 초과 시 자동 `-p2` 청크 분할)과 호환 미러(`issues.json`) 병행 유지를 도입했습니다.
+  - 초기 메타 로딩 전용 매니페스트(`issues-manifest.json`, 약 5.8KB)와 경량 검색 인덱스(`issues-search-index.json`)를 분리해 초기 전송량을 대폭 절감했으며, 모든 쓰기·동기화 경로에서 변경된 샤드만 원자적(tmp → rename)으로 갱신합니다.
+- **서버 샤드 API 및 관리자 건전성 카드 (`server.ts`, `src/components/IssuesShardHealthCard.tsx`)**:
+  - 공개 조회(`/api/issues/manifest`, `/api/issues/search-index`, `/api/issues/shards/:slug`, 정적 `/data/issues-*`)에 슬러그·파일명 화이트리스트 및 `ETag` 검증을 적용하고, 관리자 전용 상태 조회·수동 재생성(`/api/admin/issues/shards/status`, `/api/admin/issues/shards/rebuild`)과 관리자 UI 카드를 추가했습니다.
+- **GitHub Actions·Pages 파이프라인 연동 (`scripts/github-collector.ts`, `.github/workflows/windows-fix-collector.yml`, `.github/workflows/deploy-pages.yml`)**:
+  - 자동 수집기 완료 및 충돌 병합 폴백 시 샤드/매니페스트/검색 인덱스를 함께 재생성·커밋하며, GitHub Pages 빌드 산출물(`dist/data/`)에 호환 미러와 함께 복사합니다.
+
+### 📈 UI/UX & Performance Optimizations
+- **인덱스 선로드 + 지연 샤드 로딩 및 IndexedDB 해시 캐시 (`src/utils/shardLoader.ts`, `src/App.tsx`)**:
+  - 정적/GitHub Pages 모드에서 `issues-manifest.json` 선로드 후 필요한 카테고리 샤드만 지연 로드하고, 콘텐츠 해시 기반으로 IndexedDB에 캐싱해 5MB `localStorage` 한도 초과 문제를 해소했습니다. 기존 `issues.json` 및 `knownIssues.ts`는 하위 호환 폴백으로 유지됩니다.
 
 ---
 

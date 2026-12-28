@@ -77,8 +77,17 @@ const FreeAiExplorerTab = lazyNamed(() => import('./components/FreeAiExplorerAnd
 const SecondaryFreeAiKeysPanel = lazyNamed(() => import('./components/FreeAiExplorerAndKeyPanel'), 'SecondaryFreeAiKeysPanel');
 import { SymptomDiagnosticWizard } from './components/SymptomDiagnosticWizard';
 const TriangleSyncMonitor = lazyNamed(() => import('./components/TriangleSyncMonitor'), 'TriangleSyncMonitor');
+const IssuesShardHealthCard = lazyNamed(() => import('./components/IssuesShardHealthCard'), 'IssuesShardHealthCard');
 const LinkRepairWorkbench = lazyNamed(() => import('./components/LinkRepairWorkbench'), 'LinkRepairWorkbench');
 const PagesDeploymentLogMonitor = lazyNamed(() => import('./components/PagesDeploymentLogMonitor'), 'PagesDeploymentLogMonitor');
+import {
+  fetchShardManifest,
+  fetchShardSearchIndex,
+  fetchCategoryShardIssues,
+  loadShardsForSearch,
+  getClientCategorySlug,
+  safePersistIssuesCache
+} from './utils/shardLoader';
 import { compileScriptWithRollback, stripRollbackPreamble, evaluatePreFlightSafety } from './utils/psRollback';
 import { getAdminAuthHeaders, clearStoredAdminSession } from './utils/adminAuth';
 import {
@@ -850,7 +859,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.126.2";
+const APP_VERSION = "3.127.1";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -1413,8 +1422,17 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           
-          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json src/data/knownIssues.ts)" ]; then
+          if [ -n "$(git status --porcelain data/issues.json data/issues-manifest.json data/issues-search-index.json data/issues-shards data/github-feed.json data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json src/data/knownIssues.ts)" ]; then
             git add data/issues.json data/github-feed.json
+            if [ -f data/issues-manifest.json ]; then
+              git add data/issues-manifest.json || true
+            fi
+            if [ -f data/issues-search-index.json ]; then
+              git add data/issues-search-index.json || true
+            fi
+            if [ -d data/issues-shards ]; then
+              git add data/issues-shards || true
+            fi
             if [ -f data/ai-model-registry.json ]; then
               git add data/ai-model-registry.json || true
             fi
@@ -4857,9 +4875,8 @@ export default function App() {
 
         if (Array.isArray(fetchedIssues) && fetchedIssues.length > 0) {
           // Save directly into IndexedDB & localStorage for static SPA
-          await idbSet('winfix_merged_issues', fetchedIssues);
+          await safePersistIssuesCache(fetchedIssues);
           try {
-            localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(fetchedIssues));
             localStorage.setItem('winfix_github_pages_merged_time', Date.now().toString());
             localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(fetchedIssues.slice(0, 100)));
             localStorage.setItem(ISSUES_CACHE_KEY + '_time', Date.now().toString());
@@ -5517,6 +5534,47 @@ export default function App() {
     try {
       if (activeDbMode === 'server_file') {
         if (IS_GITHUB_PAGES) {
+          const { repo: targetRepo, branch: targetBranch } = getEffectiveGithubRepoAndBranch();
+          // Manifest-first fast path: loads ~6KB metadata instead of 5MB+ single JSON file
+          const shardManifest = await fetchShardManifest({
+            isStaticPages: true,
+            repo: targetRepo,
+            branch: targetBranch
+          });
+          if (shardManifest && shardManifest.totalCount > 0 && shardManifest.counts) {
+            setCategoryCounts(shardManifest.counts);
+            setCategories(shardManifest.categories);
+            if (shardManifest.sourceBreakdown && shardManifest.harvestStats) {
+              const manifestBreakdown = {
+                sourceBreakdown: shardManifest.sourceBreakdown,
+                harvestStats: shardManifest.harvestStats
+              };
+              setFullDatasetBreakdown(manifestBreakdown);
+              try {
+                localStorage.setItem('winfix_dataset_breakdown_cache', JSON.stringify(manifestBreakdown));
+              } catch (_) {}
+            }
+            try {
+              localStorage.setItem('cached_category_counts', JSON.stringify(shardManifest.counts));
+              localStorage.setItem('cached_category_counts_time', Date.now().toString());
+            } catch (_) {}
+            setGithubLastSync({
+              at: shardManifest.generatedAt || githubLastSync?.at || null,
+              count: shardManifest.totalCount,
+              status: 'GitHub Pages Shard Sync'
+            });
+            // Warm lightweight search index in IndexedDB in the background (hash-invalidated)
+            void fetchShardSearchIndex({
+              manifest: shardManifest,
+              isStaticPages: true,
+              repo: targetRepo,
+              branch: targetBranch
+            });
+            setDbStatus('connected');
+            setLoadingDb(false);
+            return;
+          }
+
           const seedIssues = await loadKnownIssuesSeed();
           if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
           let mergedIssues: KnownIssue[] = [...seedIssues];
@@ -5545,7 +5603,6 @@ export default function App() {
               }
             }
           } catch(e) {}
-          const { repo: targetRepo, branch: targetBranch } = getEffectiveGithubRepoAndBranch();
           let effectiveSyncAt: string | null = githubLastSync?.at || null;
           let latestFeedCount: number | undefined = undefined;
           try {
@@ -5588,15 +5645,7 @@ export default function App() {
           }
 
           if (mergedIssues.length > 0) {
-            await idbSet('winfix_merged_issues', mergedIssues);
-            try {
-              localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(mergedIssues));
-              localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergedIssues));
-            } catch (_) {
-              try {
-                localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergedIssues.slice(0, 200)));
-              } catch (_) {}
-            }
+            await safePersistIssuesCache(mergedIssues);
 
             const counts: Record<string, number> = { '전체': mergedIssues.length };
             officialNames.forEach(c => { counts[c] = 0; });
@@ -6074,10 +6123,9 @@ export default function App() {
             }
             const { merged, addedCount, updatedCount } = mergeIssuesDeduplicated(baseList, remoteList);
             if (addedCount > 0 || updatedCount > 0) {
-              await idbSet('winfix_merged_issues', merged);
+              await safePersistIssuesCache(merged);
               try {
-                localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(merged));
-                localStorage.setItem('winfix_db_issues_cache', JSON.stringify(merged.slice(0, 200)));
+                localStorage.setItem('winfix_db_issues_cache', JSON.stringify(merged.slice(0, 120)));
               } catch (_) {
                 try {
                   localStorage.setItem('winfix_db_issues_cache', JSON.stringify(merged.slice(0, 100)));
@@ -9040,7 +9088,70 @@ export default function App() {
     try {
       if (activeDbMode === 'server_file') {
         if (IS_GITHUB_PAGES) {
-          // On GitHub Pages, continuously merge KNOWN_ISSUES + IndexedDB + ./data/issues.json + GitHub CDN
+          const { repo: targetRepo, branch: targetBranch } = getEffectiveGithubRepoAndBranch();
+          // Shard-first lazy loading: fetch manifest + search index, then only matching category shard(s)
+          const shardManifest = await fetchShardManifest({
+            isStaticPages: true,
+            repo: targetRepo,
+            branch: targetBranch
+          });
+          if (shardManifest && shardManifest.shards.length > 0) {
+            let shardIssues: KnownIssue[] | null = null;
+            try {
+              if (selectedCategory !== '전체' && selectedVersionFilter === '전체' && !searchQuery) {
+                const slug = getClientCategorySlug(selectedCategory);
+                shardIssues = await fetchCategoryShardIssues({
+                  slug,
+                  manifest: shardManifest,
+                  isStaticPages: true,
+                  repo: targetRepo,
+                  branch: targetBranch
+                });
+              } else {
+                const searchIdx = await fetchShardSearchIndex({
+                  manifest: shardManifest,
+                  isStaticPages: true,
+                  repo: targetRepo,
+                  branch: targetBranch
+                });
+                if (searchIdx) {
+                  shardIssues = await loadShardsForSearch({
+                    manifest: shardManifest,
+                    searchIndex: searchIdx,
+                    category: selectedCategory,
+                    version: selectedVersionFilter,
+                    query: searchQuery,
+                    isStaticPages: true,
+                    repo: targetRepo,
+                    branch: targetBranch
+                  });
+                }
+              }
+            } catch (shardErr) {
+              console.warn('[ShardLoader] Falling back to legacy issues.json:', shardErr);
+              shardIssues = null;
+            }
+
+            if (shardIssues !== null) {
+              setDbIssues(shardIssues);
+              if (selectedCategory === '전체' && selectedVersionFilter === '전체' && !searchQuery) {
+                setFullIssuesPool(shardIssues);
+                setHasLiveFullPool(true);
+                void safePersistIssuesCache(shardIssues);
+              }
+              setHasMore(false);
+              setDbStatus('connected');
+              setSearchCache(prev => ({
+                ...prev,
+                [cacheKey]: { data: shardIssues!, timestamp: Date.now() }
+              }));
+              setLoadingDb(false);
+              setLoadingMore(false);
+              return;
+            }
+          }
+
+          // Fallback: merge KNOWN_ISSUES + IndexedDB + ./data/issues.json + GitHub CDN
           const seedIssues = await loadKnownIssuesSeed();
           if (seedIssues.length > 0) setKnownIssuesSeed(seedIssues);
           let mergedIssues: KnownIssue[] = [...seedIssues];
@@ -9085,11 +9196,7 @@ export default function App() {
           } catch(e) {}
 
           if (mergedIssues.length > 0) {
-            await idbSet('winfix_merged_issues', mergedIssues);
-            try {
-              localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(mergedIssues));
-              localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergedIssues.slice(0, 200)));
-            } catch (_) {}
+            await safePersistIssuesCache(mergedIssues);
 
             let filtered = mergedIssues;
             if (selectedCategory !== '전체') {
@@ -10175,11 +10282,7 @@ export default function App() {
         updatedCount = mergeResult.updatedCount;
         setFullIssuesPool(mergeResult.merged);
         setDbIssues(mergeResult.merged);
-        await idbSet('winfix_merged_issues', mergeResult.merged);
-        try {
-          localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(mergeResult.merged));
-          localStorage.setItem('winfix_db_issues_cache', JSON.stringify(mergeResult.merged.slice(0, 200)));
-        } catch (_) {}
+        await safePersistIssuesCache(mergeResult.merged);
       }
 
       if (!isAuto) {
@@ -10685,11 +10788,7 @@ export default function App() {
 
             setFullIssuesPool(latestIssuesForCommit);
             setDbIssues(latestIssuesForCommit);
-            await idbSet('winfix_merged_issues', latestIssuesForCommit);
-            try {
-              localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(latestIssuesForCommit));
-              localStorage.setItem('winfix_db_issues_cache', JSON.stringify(latestIssuesForCommit.slice(0, 200)));
-            } catch (_) {}
+            await safePersistIssuesCache(latestIssuesForCommit);
             setSyncProgress(uniqueCandidates.length);
           } catch (staticErr: any) {
             failedItems.push(...uniqueCandidates);
@@ -12365,11 +12464,10 @@ export default function App() {
         }
       }
 
-      // Safe LocalStorage Cache Update (catch quota errors gracefully)
+      // Safe IndexedDB + bounded LocalStorage Cache Update (avoid 5MB quota overflow)
       try {
-        localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(finalMerged.slice(0, 300)));
+        await safePersistIssuesCache(finalMerged);
         localStorage.setItem('winfix_github_pages_merged_time', Date.now().toString());
-        localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(finalMerged.slice(0, 50)));
         localStorage.setItem(ISSUES_CACHE_KEY + '_time', Date.now().toString());
       } catch (quotaErr) {
         console.warn("LocalStorage quota limit reached, relying on IndexedDB:", quotaErr);
@@ -12659,12 +12757,10 @@ export default function App() {
 
           totalCount = finalIssues.length;
 
-          // Save to browser storages
-          await idbSet('winfix_merged_issues', finalIssues);
+          // Save to browser storages (IndexedDB + bounded LocalStorage preview)
+          await safePersistIssuesCache(finalIssues);
           try {
-            localStorage.setItem('winfix_github_pages_merged_issues', JSON.stringify(finalIssues.slice(0, 300)));
             localStorage.setItem('winfix_github_pages_merged_time', Date.now().toString());
-            localStorage.setItem(ISSUES_CACHE_KEY, JSON.stringify(finalIssues.slice(0, 100)));
             localStorage.setItem(ISSUES_CACHE_KEY + '_time', Date.now().toString());
           } catch (_) {}
 
@@ -18302,6 +18398,14 @@ export default function App() {
                     repo={githubRepo || `${GITHUB_USERNAME}/${GITHUB_REPO_NAME}`}
                     branch={githubBranch || 'main'}
                     getAuthHeaders={getAuthHeaders}
+                  />
+                </Suspense>
+
+                {/* Category JSON Shard Storage Health & Rebuild Card */}
+                <Suspense fallback={<div className="p-4 text-center text-xs text-slate-400">샤드 상태 로딩 중...</div>}>
+                  <IssuesShardHealthCard
+                    language={language}
+                    isStaticPages={IS_GITHUB_PAGES}
                   />
                 </Suspense>
 

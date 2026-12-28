@@ -42,8 +42,11 @@ jobs:
           npm run build:pages || npx vite build
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
-          mkdir -p dist/data
+          mkdir -p dist/data dist/data/issues-shards
           cp data/issues.json dist/data/issues.json 2>/dev/null || true
+          cp data/issues-manifest.json dist/data/issues-manifest.json 2>/dev/null || true
+          cp data/issues-search-index.json dist/data/issues-search-index.json 2>/dev/null || true
+          cp -r data/issues-shards/. dist/data/issues-shards/ 2>/dev/null || true
           cp data/github-feed.json dist/data/github-feed.json 2>/dev/null || true
           cp data/ai-model-registry.json dist/data/ai-model-registry.json 2>/dev/null || true
           cp data/github-collector-options.json dist/data/github-collector-options.json 2>/dev/null || true
