@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T20:42:56.420+09:00",
+  "generatedAt": "2026-12-29T07:38:09.204+09:00",
   "totalCount": 1702,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "b6e77c5122c8",
-  "mirrorBytes": 5414271,
-  "searchIndexBytes": 1126742,
-  "totalShardBytes": 5012432,
+  "datasetHash": "6f0d5d5212d5",
+  "mirrorBytes": 5414684,
+  "searchIndexBytes": 1126764,
+  "totalShardBytes": 5012803,
   "shardCount": 12,
   "largestShardBytes": 1237208,
   "largestShardSlug": "system-bsod.json",
@@ -49,8 +49,8 @@
     "localEngine": 1045
   },
   "harvestStats": {
-    "todayCount": 5,
-    "rolling24hCount": 8,
+    "todayCount": 0,
+    "rolling24hCount": 3,
     "latestAt": "2026-12-28 16:52",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
@@ -123,7 +123,7 @@
           "file": "system-bsod.json",
           "count": 436,
           "bytes": 1237208,
-          "hash": "62d1a86a2176"
+          "hash": "4f9ea4393845"
         }
       ]
     },
@@ -131,13 +131,13 @@
       "category": "네트워크",
       "slug": "network",
       "totalCount": 219,
-      "totalBytes": 584927,
+      "totalBytes": 585450,
       "parts": [
         {
           "file": "network.json",
           "count": 219,
-          "bytes": 584927,
-          "hash": "518690d73e53"
+          "bytes": 585450,
+          "hash": "ae6d51fabfb0"
         }
       ]
     },
@@ -145,13 +145,13 @@
       "category": "보안/백신",
       "slug": "security-av",
       "totalCount": 198,
-      "totalBytes": 607123,
+      "totalBytes": 607310,
       "parts": [
         {
           "file": "security-av.json",
           "count": 198,
-          "bytes": 607123,
-          "hash": "5973161166fc"
+          "bytes": 607310,
+          "hash": "9fdedb8eadc4"
         }
       ]
     },
@@ -159,13 +159,13 @@
       "category": "업데이트",
       "slug": "update",
       "totalCount": 147,
-      "totalBytes": 430765,
+      "totalBytes": 430555,
       "parts": [
         {
           "file": "update.json",
           "count": 147,
-          "bytes": 430765,
-          "hash": "6292006fec93"
+          "bytes": 430555,
+          "hash": "e187aadfb7c3"
         }
       ]
     },
@@ -187,13 +187,13 @@
       "category": "하드웨어/드라이버",
       "slug": "hardware-driver",
       "totalCount": 121,
-      "totalBytes": 364829,
+      "totalBytes": 364700,
       "parts": [
         {
           "file": "hardware-driver.json",
           "count": 121,
-          "bytes": 364829,
-          "hash": "ebe8613ad1d6"
+          "bytes": 364700,
+          "hash": "61b44ca43ae1"
         }
       ]
     },
@@ -207,7 +207,7 @@
           "file": "performance.json",
           "count": 116,
           "bytes": 350170,
-          "hash": "c438f8716967"
+          "hash": "f9648d6613ca"
         }
       ]
     },
@@ -221,7 +221,7 @@
           "file": "activation.json",
           "count": 100,
           "bytes": 300071,
-          "hash": "0bb50a1c8821"
+          "hash": "19109e54e2e5"
         }
       ]
     },
@@ -249,7 +249,7 @@
           "file": "account-login.json",
           "count": 58,
           "bytes": 221852,
-          "hash": "98a3b049c9e0"
+          "hash": "3034d5fc542b"
         }
       ]
     },
