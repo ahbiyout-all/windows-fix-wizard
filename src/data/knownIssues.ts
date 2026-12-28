@@ -65811,5 +65811,91 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-27T19:50:36.322Z",
     "verifiedAt": "2026-12-27T19:50:36.322Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000116",
+    "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림 및 디스플레이 재열거 문제",
+    "title_en": "Windows 11/10 multi-monitor DPI scaling mismatch causing blurry apps and display re-enumeration",
+    "symptoms": "해상도나 DPI 배율이 다른 모니터를 함께 사용할 때 일부 앱이 흐리게 표시되거나, 모니터 연결/해제 또는 절전 복귀 후 창이 엉뚱한 위치로 이동하거나 사라지며 디스플레이 재열거가 반복될 수 있습니다. 원인은 모니터별 배율 설정 불일치, 앱의 DPI 인식 방식 차이, 다중 모니터 환경에서 드라이버가 디스플레이 구성을 다시 적용하는 과정의 지연/실패입니다.",
+    "symptoms_en": "When using monitors with different resolutions or DPI scaling, some apps appear blurry, or windows may move/disappear or display re-enumeration may repeat after connecting/disconnecting a monitor or resuming from sleep. Causes include mismatched per-monitor scaling settings, differences in app DPI awareness, and delays or failures while the driver reapplies the display configuration in multi-monitor setups.",
+    "script": "Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | ForEach-Object { $name = ($_.UserFriendlyName | ForEach-Object { [char]$_ }) -join ''; [PSCustomObject]@{ Instance = $_.InstanceName; Monitor = $name; Active = $_.Active } } | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 각 모니터별로 배율(100%, 125%, 150% 등)을 확인하고, 사용하는 앱 기준으로 일관된 배율 또는 '배율 변경' 옵션을 적용합니다.",
+      "문제가 있는 앱의 실행 파일 속성 > 호환성 > 높은 DPI 설정 변경에서 '배율 조정 재정의'를 시도하고, 앱별 동작을 비교합니다.",
+      "모니터를 하나씩 연결해 재열거 문제를 재현하고, 케이블/포트와 그래픽 드라이버 버전을 확인해 특정 조합에서만 발생하는지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 버전으로 업데이트하거나 롤백한 뒤, 재부팅하여 앱 선명도와 창 위치 문제를 다시 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Display, check scaling per monitor (100%, 125%, 150%, etc.) and apply consistent scaling or change scaling for the apps you use.",
+      "For a problematic app, use executable Properties > Compatibility > Change high DPI settings and try 'Override high DPI scaling behavior', then compare app behavior.",
+      "Reproduce re-enumeration issues by connecting monitors one at a time, and check cable/port and graphics driver version to see whether a specific combination is involved.",
+      "Update or roll back the graphics driver to the manufacturer's official version, reboot, and recheck app sharpness and window placement."
+    ],
+    "searchKeywords": [
+      "다중 모니터 DPI",
+      "앱 흐림",
+      "디스플레이 재열거",
+      "배율 스케일링",
+      "모니터 연결"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T16:51:20.722+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-28T16:51:20.722+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798444285760-0"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0005",
+    "title": "Windows 11/10 DirectX/DXGI 셰이더 컴파일 중 GPU 장치 제거 및 앱 종료 진단",
+    "title_en": "Windows 11/10 DirectX/DXGI shader compilation GPU device removal and app exit diagnosis",
+    "symptoms": "DirectX 기반 게임이나 그래픽 앱에서 셰이더 컴파일/로딩 중 화면이 멈추거나 앱이 갑자기 종료되고, 그래픽 장치가 제거됨(device removed)으로 보고되며 DXGI_ERROR_DEVICE_REMOVED(0x887A0005) 계열 오류가 기록될 수 있습니다. 원인은 GPU 드라이버와 앱/게임의 그래픽 API 버전 불일치, 과열/전원 공급 불안정, 드라이버 손상 또는 시스템 메모리/전원 관련 불안정이 겹치는 경우이며, 단순 앱 오류인지 하드웨어/드라이버 문제인지 구분이 필요합니다.",
+    "symptoms_en": "DirectX-based games or graphics apps may freeze during shader compilation/loading and then exit unexpectedly, with the graphics device reported as removed and DXGI_ERROR_DEVICE_REMOVED (0x887A0005)-related errors logged. Causes can include graphics driver vs app/game API mismatch, overheating or unstable power delivery, corrupted drivers, or system memory/power instability; it is important to distinguish an app-specific issue from a hardware/driver problem.",
+    "script": "Get-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, VideoProcessor, AdapterRAM | Format-Table -AutoSize\nGet-WinEvent -FilterHashtable @{LogName='System'; Level=1,2; StartTime=(Get-Date).AddDays(-7)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'display|GPU|video|dxgi|driver' } | Select-Object -First 20 TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "문제가 발생하는 앱/게임을 확인하고, 그래픽 드라이버를 제조사 공식 설치 프로그램으로 클린 설치(가능한 경우 기존 드라이버 제거 후 재설치)합니다.",
+      "GPU 온도와 전원 상태를 확인하고, 케이스 통풍/전원 케이블/파워 서플라이 상태를 점검합니다. 오버클럭이나 언더볼팅 설정이 있다면 기본값으로 되돌립니다.",
+      "안전 모드에서 문제가 재현되는지 확인하고, 재현되지 않으면 시작 프로그램/백그라운드 그래픽 앱과 게임 설정(셰이더 캐시, 해상도, 렌더링 옵션)을 조정합니다.",
+      "이벤트 뷰어의 시스템 로그와 응용 프로그램 로그에서 장치 제거/드라이버 오류와 앱 크래시 시각을 대조해 원인을 좁힙니다."
+    ],
+    "manualSteps_en": [
+      "Identify the app/game that fails, then use the graphics manufacturer's official installer for a clean install (remove and reinstall the driver when supported).",
+      "Check GPU temperature and power delivery, including case airflow, power cables, and PSU condition; reset any overclocking/undervolting to defaults.",
+      "Check whether the issue reproduces in Safe Mode; if not, adjust background graphics apps and game settings (shader cache, resolution, rendering options).",
+      "Compare Event Viewer System and Application logs around the device removal/driver error and app crash timestamps to narrow the cause."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_REMOVED",
+      "셰이더 컴파일 오류",
+      "GPU 장치 제거",
+      "DirectX 앱 종료",
+      "그래픽 드라이버 클린 설치"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/idd-evtiddcxmonitorassignswapchain-error-handling"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T16:51:25.672+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-28T16:51:25.672+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798444285780-1"
   }
 ];
