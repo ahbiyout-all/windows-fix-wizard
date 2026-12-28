@@ -65897,5 +65897,48 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798444285780-1"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "Windows 11/10 HDR·VRR 동시 사용 시 모니터 깜빡임 및 GPU 리셋 반복 진단",
+    "title_en": "Windows 11/10 HDR/VRR flicker with repeated GPU reset (DXGI_ERROR_DEVICE_HUNG 0x887A0006) diagnosis",
+    "symptoms": "HDR과 가변 주사율(VRR)을 함께 켠 다중 모니터 환경에서 화면이 간헐적으로 깜빡이거나 검은 화면으로 전환되고, 특정 게임/영상 재생 중 GPU가 잠시 응답하지 않아 DXGI_ERROR_DEVICE_HUNG(0x887A0006) 또는 TDR(VIDEO_TDR_FAILURE) 이벤트가 기록되는 증상입니다. 원인은 HDR 메타데이터/플리커 방지와 VRR 전환, 다중 스트림 전송(MPO) 경로가 겹칠 때 드라이버와 디스플레이 스택의 타이밍이 어긋나는 경우가 많습니다. 기존 TDR/장치 제거 오류와 달리 여기서는 HDR/VRR 조합과 디스플레이 모드 전환 시점을 중심으로 진단합니다.",
+    "symptoms_en": "With HDR and variable refresh rate (VRR) enabled on a multi-monitor setup, the screen intermittently flickers or goes black, and during certain games or video playback the GPU briefly stops responding, producing DXGI_ERROR_DEVICE_HUNG (0x887A0006) or a TDR (VIDEO_TDR_FAILURE) event. The cause is often a timing mismatch between the driver and display stack when HDR metadata/flicker-reduction features, VRR transitions, and multi-plane overlay (MPO) paths overlap. Unlike prior TDR/device-removal issues, this guide focuses on the HDR/VRR combination and display-mode switch timing.",
+    "script": "$ErrorActionPreference='Continue'\nWrite-Host 'Checking display/GPU driver and HDR/VRR-related event history...'\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, VideoProcessorMode, CurrentRefreshRate | Format-Table -AutoSize\nGet-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' -ErrorAction SilentlyContinue | Select-Object *",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 HDR과 VRR(가변 주사율)을 각각 끄고 증상이 사라지는지 확인해 문제 조합을 특정합니다.",
+      "모니터 OSD에서 주사율/오버드라이브 설정을 기본값 또는 안정값으로 바꾸고, 케이블과 포트를 교체해 HDR/VRR 조합에서의 깜빡임인지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 도구로 클린 재설치한 뒤 HDR/VRR을 다시 켜고, 이벤트 뷰어의 시스템 로그에서 4101/4102 및 TDR 관련 이벤트가 반복되는지 확인합니다.",
+      "문제가 지속되면 HDR 또는 VRR 중 하나만 켠 상태로 사용해 원인을 분리하고, 디스플레이 모드 전환(해상도/주사율 변경) 시 발생하는지 기록합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Display, turn off HDR and VRR (variable refresh rate) separately to identify which combination triggers the flicker.",
+      "Set the monitor OSD refresh rate/overdrive to a default or stable value, and swap cables/ports to confirm whether the flicker occurs with HDR/VRR enabled.",
+      "Perform a clean GPU driver reinstall using the vendor's official tool, then re-enable HDR/VRR and check Event Viewer System log for repeated 4101/4102 and TDR-related events.",
+      "If the issue persists, test with only HDR or only VRR enabled to isolate the cause, and note whether it occurs during display mode changes (resolution/refresh rate)."
+    ],
+    "searchKeywords": [
+      "HDR VRR flicker",
+      "DXGI_ERROR_DEVICE_HUNG 0x887A0006",
+      "TDR display flicker",
+      "multi-monitor VRR black screen",
+      "Windows 11 display flicker"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/dxgi-error"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-28T16:52:06.494+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-28T16:52:06.494+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798444326561-0"
   }
 ];
