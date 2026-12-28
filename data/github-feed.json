@@ -1,21 +1,28 @@
 {
-  "lastCollectedAt": "2026-12-27T19:50:36.322Z",
+  "lastCollectedAt": "2026-12-28T07:52:06.757Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "성능/프리징",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 1699,
+  "targetCategory": "디스플레이/그래픽",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 1701,
+  "source": "watchdog-catchup",
   "newIssues": [
     {
-      "id": "gh-0x88890028-my69jpgu-1",
-      "code": "0x88890028",
-      "title": "Windows 11/10 오디오 끝점 초기화 실패: AUDCLNT_E_DEVICE_INVALIDATED 계열(0x88890028) — USB/블루투스 오디오 재연결 후 무음 및 스트림 중단 진단",
-      "category": "오디오/사운드"
+      "id": "ai-cron-1798444285760-0",
+      "code": "0x00000116",
+      "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림 및 디스플레이 재열거 문제",
+      "category": "하드웨어/드라이버"
     },
     {
-      "id": "gh-0x88890027-my69jsr2-2",
-      "code": "0x88890027",
-      "title": "Windows 11/10 오디오 드라이버 설치 실패: 0x88890027 (오디오 엔드포인트/드라이버 초기화 중 오류) — 사운드 카드 인식 후 무음 지속 진단",
-      "category": "오디오/사운드"
+      "id": "ai-cron-1798444285780-1",
+      "code": "0x887A0005",
+      "title": "Windows 11/10 DirectX/DXGI 셰이더 컴파일 중 GPU 장치 제거 및 앱 종료 진단",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "ai-cron-1798444326561-0",
+      "code": "0x887A0006",
+      "title": "Windows 11/10 HDR·VRR 동시 사용 시 모니터 깜빡임 및 GPU 리셋 반복 진단",
+      "category": "디스플레이/그래픽"
     }
   ]
 }
