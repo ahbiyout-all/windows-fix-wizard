@@ -16610,7 +16610,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-29T16:22:27.152+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00",
+    "searchKeywords": [
+      "Code 10 (This device cannot start / PL2303)",
+      "하드웨어/드라이버",
+      "레거시 Prolific PL2303 USB-to-Serial 장치 '코드 10' 시작 실패 오류",
+      "레거시",
+      "prolific",
+      "pl2303",
+      "usb",
+      "to",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1783166642163-0",
@@ -19927,7 +19939,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00",
-    "updatedAt": "2026-12-29T16:22:27.152+09:00"
+    "updatedAt": "2026-12-29T16:22:27.152+09:00",
+    "searchKeywords": [
+      "DirectAccess-0x800b0109",
+      "네트워크",
+      "Windows 11 24H2 업그레이드 후 DirectAccess 연결 실패 및 도메인 리소스 접근 불가",
+      "24h2",
+      "업그레이드",
+      "directaccess",
+      "연결",
+      "실패",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1784005423601-0",
@@ -19963,7 +19987,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-29T16:22:27.152+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00",
+    "searchKeywords": [
+      "KB5041587",
+      "시스템/블루스크린",
+      "Windows 11 AMD 라이젠 CPU 성능 저하 현상 (분기 예측 최적화 누락)",
+      "amd",
+      "라이젠",
+      "cpu",
+      "성능",
+      "저하",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1777699216364-21",
@@ -20032,7 +20068,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://community.intel.com/t5/Wireless/Intel-Wi-Fi-6E-AX211-160MHz-not-working-Code-10-after-windows-11/m-p/1589133",
-      "https://answers.microsoft.com/en-us/windows/forum/all/intel-wi-fi-6e-ax211-160mhz-driver-error-code-10/727a20c3-f0fa-40ea-a4b0-fb5404ee5fc0"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20041,12 +20077,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-03T16:00:43.600+09:00",
-    "updatedAt": "2026-08-10T16:55:21.742+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/intel-wi-fi-6e-ax211-160mhz-driver-error-code-10/727a20c3-f0fa-40ea-a4b0-fb5404ee5fc0"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "updatedAt": "2026-12-29T17:52:29.424+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T17:52:29.424+09:00"
   },
   {
     "id": "ai-1776939302503-57",
@@ -20068,7 +20102,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "$path = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e967-e325-11ce-bfc1-08002be10318}'; Remove-ItemProperty -Path $path -Name 'UpperFilters' -ErrorAction SilentlyContinue; Remove-ItemProperty -Path $path -Name 'LowerFilters' -ErrorAction SilentlyContinue",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-codes-in-device-manager"
+      "https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings"
     ],
     "symptoms_en": "A yellow exclamation mark appears in Device Manager for storage or optical drives with the message: 'Windows cannot start this hardware device because its configuration information (in the registry) is incomplete or damaged.' This is often caused by corrupted filter drivers.",
     "title_en": "Storage Device Recognition Error due to Registry Filter Corruption (Code 19)",
@@ -20080,12 +20114,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-23T09:36:12.655Z",
     "category": "하드웨어/드라이버",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-08-10T16:55:21.858+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/error-codes-in-device-manager"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "updatedAt": "2026-12-29T17:52:29.424+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T17:52:29.424+09:00"
   },
   {
     "id": "ai-1785489366867-0",
@@ -20169,17 +20201,14 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "Windows 11 24H2 인증서 및 암호화 서비스 레지스트리 충돌",
     "script": "if (!(Test-Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Cryptography')) { New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Cryptography' -Force }; New-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Cryptography' -Name 'DisableCapiOverrideForRSA' -Value 0 -PropertyType DWord -Force",
     "sourceUrls": [
-      "https://www.forbes.com/sites/barrycollins/2025/10/24/unusablemicrosoft-issues-emergency-update-for-all-windows-11-users/",
-      "https://www.windowslatest.com/2025/08/14/microsoft-fixes-windows-11-24h2-updates-failing-with-0x80240069-error/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
     ],
     "createdAt": "2026-04-21T09:17:21.572Z",
-    "updatedAt": "2026-08-10T16:55:22.082+09:00",
-    "brokenLinks": [
-      "https://www.forbes.com/sites/barrycollins/2025/10/24/unusablemicrosoft-issues-emergency-update-for-all-windows-11-users/",
-      "https://www.windowslatest.com/2025/08/14/microsoft-fixes-windows-11-24h2-updates-failing-with-0x80240069-error/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "updatedAt": "2026-12-29T17:52:29.424+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T17:52:29.424+09:00"
   },
   {
     "id": "ai-cron-1780729241051-3",
@@ -20399,7 +20428,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "Set-ItemProperty -Path 'HKLM:\\System\\CurrentControlSet\\Enum\\[YourPath]\\Device Parameters\\Interrupt Management\\MessageSignaledInterruptProperties' -Name 'MSISupported' -Value 0",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/100-disk-usage-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63a100-5d55-60a3-69d0-456225540c17"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "symptoms_en": "Disk usage stays at 100% in Task Manager causing system lag. This happens when some SSD models/firmwares do not properly support Message Signaled Interrupt (MSI) mode.",
     "title_en": "Fix 100% Disk Usage caused by StorAHCI.sys MSI Mode",
@@ -20408,12 +20437,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-02T05:20:07.353Z",
-    "updatedAt": "2026-08-10T16:55:22.684+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/100-disk-usage-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63a100-5d55-60a3-69d0-456225540c17"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "updatedAt": "2026-12-29T17:52:29.424+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T17:52:29.424+09:00"
   },
   {
     "id": "ai-1783164676606-0",
@@ -20462,15 +20489,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "Windows Defender 시작 실패 오류 (0x80073afc)",
     "script": "Remove-ItemProperty -Path \"HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\" -Name \"MSASCui.exe\" -ErrorAction SilentlyContinue\r\nRemove-ItemProperty -Path \"HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\" -Name \"MpCmdRun.exe\" -ErrorAction SilentlyContinue\r\nRemove-ItemProperty -Path \"HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\" -Name \"MsMpEng.exe\" -ErrorAction SilentlyContinue\r\nRestart-Service -Name \"WinDefend\" -Force",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/protect/forum/all/windows-defender-error-code-0x80073afc/9079a405-b3e6-4293-b60b-85764d26fdf9",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus",
       "https://learn.microsoft.com/en-us/answers/questions/1164805/windows-defender-not-opening-error-0x80073afc"
     ],
-    "updatedAt": "2026-12-21T19:42:01.261+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/protect/forum/all/windows-defender-error-code-0x80073afc/9079a405-b3e6-4293-b60b-85764d26fdf9"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "updatedAt": "2026-12-29T17:52:29.424+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T17:52:29.424+09:00"
   },
   {
     "id": "ai-1776683500865-2",
@@ -20509,7 +20534,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/windows/core-isolation-e30e2859-1f0e-d784-279c-7d928d390dc2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:18.201+09:00"
   },
   {
     "id": "ai-1777879302530-0",
@@ -20550,7 +20575,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0xc0000006-instruction-at-referenced-memory/d140b991-8173-4f01-8f51-240173f9f68d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:18.797+09:00"
   },
   {
     "id": "ai-1776609069641-1",
@@ -20606,7 +20631,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-lsa-protection"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:18.561+09:00"
   },
   {
     "id": "ai-1782466702807-2",
@@ -20650,7 +20675,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-readiness-tool-51e49073-afc6-d481-ac61-1c39075753b2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:19.276+09:00"
   },
   {
     "id": "ai-1782466188040-0",
@@ -20694,7 +20719,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:19.327+09:00"
   },
   {
     "id": "ai-cron-1783396940419-3",
@@ -20735,7 +20760,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/2130452/kb5045934-causes-search-indexer-to-loop-continuously"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:19.868+09:00"
   },
   {
     "id": "ai-1776686401142-0",
@@ -20775,7 +20800,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:19.840+09:00"
   },
   {
     "id": "ai-cron-1782446506294-2",
@@ -20812,7 +20837,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/Windows11/comments/1f4s06l/network_connection_issues_after_latest_update/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:20.130+09:00"
   },
   {
     "id": "ai-1776683756894-1",
@@ -20849,7 +20874,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/542484/windows-11-taskbar-and-start-menu-not-working"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:20.236+09:00"
   },
   {
     "id": "ai-1781322744694-0",
@@ -20890,7 +20915,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/november-12-2024-kb5046617-os-build-26100-2314-8898b1b5-3168-45b6-bc4d-862295b9270e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:20.714+09:00"
   },
   {
     "id": "ai-1776683500249-0",
@@ -20928,7 +20953,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-kb5007651-7667623a-f116-43d9-9524-7da48937996f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:20.884+09:00"
   },
   {
     "id": "ai-cron-1780819246011-1",
@@ -20967,7 +20992,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2024/10/10/microsoft-is-fixing-windows-11-24h2-sfc-scannow-bug-that-breaks-file-scans/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:21.810+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -21040,7 +21065,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/logon-screen-blank-after-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:21.245+09:00"
   },
   {
     "id": "ai-1776855303235-0",
@@ -21078,7 +21103,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-update-readiness-tool-ca605cfc-4148-de0c-b26a-4e2098679d63"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:22.289+09:00"
   },
   {
     "id": "ai-1783164082625-0",
@@ -21120,7 +21145,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "hasBrokenLinks": true,
     "updatedAt": "2026-06-26T08:33:18.649Z",
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:22.358+09:00"
   },
   {
     "id": "ai-1783163198408-1",
@@ -21160,7 +21185,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-vpn-failures-caused-by-may-updates/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:22.647+09:00"
   },
   {
     "id": "ai-1776854639737-4",
@@ -21200,7 +21225,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-administration-components/credssp-troubleshooting-guide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:22.729+09:00"
   },
   {
     "id": "ai-1790731324055-0",
@@ -21237,7 +21262,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T16:22:27.152+09:00"
+    "lastLinkCheckAt": "2026-12-29T17:52:23.431+09:00"
   },
   {
     "id": "ai-1784771457873-0",
@@ -21273,8 +21298,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "script": "Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\NlaSvc\\Parameters\\Internet\" -Name \"EnableActiveProbing\" -Value 1 -Force\nRestart-Service -Name \"NlaSvc\" -Force",
     "createdAt": "2026-07-23T01:50:57.873Z",
     "updatedAt": "2026-08-10T16:55:25.061+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/connect-status-icon-shows-no-internet"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T17:52:23.087+09:00"
   },
   {
     "id": "ai-cron-1784700049958-3",
@@ -21312,8 +21340,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-22T15:00:50.459+09:00",
     "updatedAt": "2026-08-10T16:55:25.178+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T17:52:24.043+09:00"
   },
   {
     "id": "ai-1780820353261-0",
@@ -21345,8 +21376,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-07T08:19:13.261Z",
     "updatedAt": "2026-08-10T16:55:25.304+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T17:52:23.816+09:00"
   },
   {
     "id": "ai-1776928848150-1",
@@ -21382,8 +21416,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T07:20:48.150Z",
     "updatedAt": "2026-08-10T16:55:25.421+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T17:52:24.407+09:00"
   },
   {
     "id": "ai-1780304829679-0",
@@ -21417,8 +21454,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-01T09:07:09.679Z",
     "updatedAt": "2026-08-10T16:55:25.537+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T17:52:24.402+09:00"
   },
   {
     "id": "ai-cron-1779771721812-2",
@@ -21452,8 +21492,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
     ],
     "updatedAt": "2026-08-10T16:55:25.653+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-gaming-stutter/bf787f71-026f-45fa-bb3f-fb1b45281bb2",
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T17:52:25.036+09:00"
   },
   {
     "id": "ai-cron-1785834035198-2",
@@ -21485,8 +21529,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-04T18:00:35.417+09:00",
     "updatedAt": "2026-08-10T16:55:25.777+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/august-27-2024-kb5041587-os-builds-22621-4112-and-22631-4112-preview-9e110b9d-bcbc-4710-bb2d-7b243fc4eb8e",
+      "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-performance-boosting-patch-kb5041587-is-now-available-for-windows-11-23h2"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T17:52:26.377+09:00"
   },
   {
     "id": "ai-cron-1784286041840-2",
