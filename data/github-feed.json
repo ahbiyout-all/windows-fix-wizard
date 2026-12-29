@@ -2,7 +2,7 @@
   "lastCollectedAt": "2026-12-29T07:15:27.625Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "성능/프리징",
-  "newlyAddedCount": 2,
+  "newlyAddedCount": 6,
   "totalIssuesCount": 1704,
   "newIssues": [
     {
@@ -16,6 +16,30 @@
       "code": "0x000001C2",
       "title": "핸들/메모리 누수로 인한 파일 탐색기 및 시스템 응답 없음 진단·해결 (Windows 10/11)",
       "category": "성능/프리징"
+    },
+    {
+      "id": "ai-cron-1780729241051-3",
+      "code": "LSA-0x00000001 (LSA Protection Bug)",
+      "title": "로컬 보안 기관(LSA) 보호가 활성화되어 있음에도 'LSA 보호가 꺼져 있습니다' 오경보 발생 오류",
+      "category": "보안/백신"
+    },
+    {
+      "id": "ai-1776854644483-20",
+      "code": "0x80040154",
+      "title": "Windows 11 24H2 사용자 계정 제어(UAC) 보안 프롬프트 오류",
+      "category": "보안/백신"
+    },
+    {
+      "id": "ai-cron-1780048816805-1",
+      "code": "Kernel-Power 41",
+      "title": "Windows 11 24H2 시스템 대기 모드 해제 시 프리징 및 랜덤 재부팅",
+      "category": "시스템/블루스크린"
+    },
+    {
+      "id": "ai-cron-1785139234809-3",
+      "code": "0x80070035 / 0x80070043 (SMB Signing)",
+      "title": "Windows 11 24H2 업그레이드 후 NAS 및 삼바 공유 폴더 접속 실패 오류",
+      "category": "네트워크"
     }
   ]
 }
