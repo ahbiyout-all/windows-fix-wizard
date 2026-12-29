@@ -1,6 +1,13 @@
-# Patch Note - System Update (v3.127.1)
+# Patch Note - System Update (v3.127.2)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.1`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.2`.)
+
+---
+
+## [v3.127.2] - 2026-12-29 (KST)
+
+### 🔧 `TriangleSyncMonitor` React 중복 인스턴스(`useState` null) 근본 수정 및 자동 복구 가드 추가
+- **Vite 사전 번들 단일화 및 `AppErrorBoundary` 1회 자동 새로고침 (`vite.config.ts`, `src/main.tsx`)**: `resolve.dedupe: ['react', 'react-dom']` 및 전체 클라이언트/지연 의존성 `optimizeDeps.include`로 런타임 `browserHash` 분기를 방지하고, 구버전 해시 탭 진입 시 1회 자동 복구 새로고침을 적용했습니다.
 
 ---
 

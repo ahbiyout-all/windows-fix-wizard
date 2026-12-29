@@ -1,6 +1,14 @@
-# Patch Note - System Update (v3.127.1)
+# Patch Note - System Update (v3.127.2)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.2] - 2026-12-29 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **지연 로드 컴포넌트 React 중복 인스턴스(`Invalid hook call` / `useState` null) 근본 수정 (`vite.config.ts`)**: `TriangleSyncMonitor` 등 `React.lazy` 지연 로드 컴포넌트 호출 시 Vite 개발 서버가 온디맨드 의존성 재번들링으로 `browserHash`를 변경하면서 기존 `react-dom_client.js`와 다른 React 청크를 로드해 발생하던 `TypeError: Cannot read properties of null (reading 'useState')` 오류를 해결했습니다. `resolve.dedupe: ['react', 'react-dom']`과 `optimizeDeps.include`(React/ReactDOM 엔트리·`lucide-react`·`motion/react`·`recharts`·`jszip`·`prismjs`)를 추가해 초기 구동 시 단일 해시로 일괄 사전 번들링합니다.
+- **오래된 Vite 청크/React 훅 불일치 1회 자동 복구 가드 추가 (`src/main.tsx`)**: 서버 재시작 후 기존 열린 탭이 구버전 해시 모듈을 유지하고 있을 때 `AppErrorBoundary`가 중복 React·동적 모듈 불일치 오류를 감지하면 `sessionStorage` 루프 방지 가드와 함께 캐시 무효화 쿼리(`_sync`)로 1회 자동 새로고침해 즉시 복구하도록 보강했습니다.
 
 ---
 

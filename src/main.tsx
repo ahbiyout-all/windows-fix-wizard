@@ -9,10 +9,27 @@ declare global {
   }
 }
 
+const STALE_CHUNK_RETRY_KEY = 'winfix_stale_chunk_retry_v1';
+
+function isStaleModuleOrHookMismatchError(error: Error | null): boolean {
+  const msg = String(error?.message || '');
+  return (
+    /Cannot read properties of null \(reading 'use(State|Effect|Context|Ref|Memo|Callback|Reducer|LayoutEffect|Id|Transition)'\)/i.test(msg) ||
+    /Invalid hook call/i.test(msg) ||
+    /Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(msg)
+  );
+}
+
 function BootMountSignal() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       window.__WINFIX_MOUNTED__ = true;
+      const timer = window.setTimeout(() => {
+        try {
+          sessionStorage.removeItem(STALE_CHUNK_RETRY_KEY);
+        } catch (_) {}
+      }, 5000);
+      return () => window.clearTimeout(timer);
     }
   }, []);
   return null;
@@ -44,6 +61,16 @@ class AppErrorBoundary extends React.Component<{ children: React.ReactNode }, Er
       window.__WINFIX_MOUNTED__ = true;
     }
     console.error('AppErrorBoundary caught runtime error:', error, errorInfo);
+    if (typeof window !== 'undefined' && isStaleModuleOrHookMismatchError(error)) {
+      try {
+        if (sessionStorage.getItem(STALE_CHUNK_RETRY_KEY) !== '1') {
+          sessionStorage.setItem(STALE_CHUNK_RETRY_KEY, '1');
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set('_sync', String(Date.now()));
+          window.location.replace(nextUrl.toString());
+        }
+      } catch (_) {}
+    }
   }
 
   handleRecover = async () => {
