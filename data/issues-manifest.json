@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:53:07.417+09:00",
-  "totalCount": 1704,
+  "generatedAt": "2026-12-29T17:54:15.808+09:00",
+  "totalCount": 1705,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "ccedfe5e5b34",
-  "mirrorBytes": 5426765,
-  "searchIndexBytes": 1130027,
-  "totalShardBytes": 5023641,
+  "datasetHash": "ef8788954e2b",
+  "mirrorBytes": 5431066,
+  "searchIndexBytes": 1130882,
+  "totalShardBytes": 5027651,
   "shardCount": 12,
   "largestShardBytes": 1238553,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1704,
+    "전체": 1705,
     "시스템/블루스크린": 436,
     "네트워크": 219,
     "보안/백신": 198,
@@ -25,7 +25,7 @@
     "파일 시스템/저장소": 92,
     "계정/로그인": 58,
     "오디오/사운드": 41,
-    "디스플레이/그래픽": 39
+    "디스플레이/그래픽": 40
   },
   "categories": [
     "전체",
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1704,
-    "githubCollected": 644,
+    "total": 1705,
+    "githubCollected": 645,
     "coreSeed": 15,
     "localEngine": 1045
   },
   "harvestStats": {
-    "todayCount": 2,
-    "rolling24hCount": 2,
-    "latestAt": "2026-12-29 16:15",
+    "todayCount": 3,
+    "rolling24hCount": 3,
+    "latestAt": "2026-12-29 17:54",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 2
+        "count": 3
       }
     ]
   },
@@ -270,14 +270,14 @@
     {
       "category": "디스플레이/그래픽",
       "slug": "display-graphics",
-      "totalCount": 39,
-      "totalBytes": 130605,
+      "totalCount": 40,
+      "totalBytes": 134615,
       "parts": [
         {
           "file": "display-graphics.json",
-          "count": 39,
-          "bytes": 130605,
-          "hash": "44614307b199"
+          "count": 40,
+          "bytes": 134615,
+          "hash": "505476f3dfc2"
         }
       ]
     }

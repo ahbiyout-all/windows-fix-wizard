@@ -66172,5 +66172,52 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-29T07:15:27.625Z",
     "verifiedAt": "2026-12-29T07:15:27.625Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "DirectX 셰이더 컴파일 중 DXGI_ERROR_DEVICE_HUNG(0x887A0006) 반복: GPU 드라이버 TDR과 셰이더 캐시 진단",
+    "title_en": "Repeated DXGI_ERROR_DEVICE_HUNG (0x887A0006) during DirectX shader compilation: GPU driver TDR and shader cache diagnosis",
+    "symptoms": "게임이나 3D 애플리케이션이 셰이더 컴파일 단계에서 멈추거나 '장치 응답이 없습니다' 메시지와 함께 종료되고, 이벤트 뷰어에 디스플레이 드라이버가 응답하지 않아 복구됨(TDR) 기록이 남습니다. 원인은 GPU 드라이버의 장시간 대기(셰이더 컴파일 부하, 드라이버 버그, 오버클럭/전원 관리 설정, 손상된 그래픽 캐시)일 수 있으며, 기존 0x887A0004/0x887A0005/0x887A0007과 달리 셰이더 컴파일 경로에서 장치 행이 발생하는 상황을 다룹니다.",
+    "symptoms_en": "A game or 3D application freezes during shader compilation or exits with a 'device stopped responding' message, and Event Viewer shows a display driver recovery (TDR) event. Causes may include prolonged GPU driver waits (shader compilation load, driver bugs, overclocking/power management settings, or corrupted graphics caches); unlike the existing 0x887A0004/0x887A0005/0x887A0007 cases, this focuses on device hangs in the shader compilation path.",
+    "script": "$ErrorActionPreference = 'Continue'\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\n$dx = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\DXGADK' -ErrorAction SilentlyContinue\nWrite-Output 'DXGADK registry check complete'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-Table -AutoSize",
+    "manualSteps": [
+      "이벤트 뷰어 → 시스템 로그에서 TDR(디스플레이 드라이버 응답 없음) 이벤트와 발생 시각, 애플리케이션 이름을 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 사이트에서 최신 또는 이전 안정 버전으로 재설치하고, 설치 전 시스템 복원 지점을 만듭니다.",
+      "오버클럭/언더볼트 설정과 GPU 전원 관리 모드를 기본값으로 되돌린 뒤 재현 여부를 확인합니다.",
+      "그래픽 드라이버 관련 임시 캐시를 정리하고(가능하면 제조사 도구 사용) 애플리케이션을 다시 실행해 셰이더 컴파일 단계에서 반복되는지 확인합니다.",
+      "반복되면 드라이버 롤백, 하드웨어 온도/전원 확인, 필요 시 Windows 업데이트 및 그래픽 드라이버 업데이트를 순차적으로 적용합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer, check the System log for TDR (display driver stopped responding) events, including timestamps and the affected application.",
+      "Reinstall the graphics driver from the manufacturer's official site as the latest or a previous stable version, and create a system restore point beforehand.",
+      "Reset overclocking/undervolting settings and GPU power management modes to defaults, then test for reproduction.",
+      "Clear temporary graphics driver-related caches (using the manufacturer's tool if available) and rerun the application to see whether shader compilation still hangs.",
+      "If it persists, roll back the driver, check hardware temperature and power, and apply Windows and graphics driver updates sequentially as needed."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_HUNG",
+      "0x887A0006",
+      "TDR",
+      "shader compilation",
+      "GPU driver hang",
+      "nvlddmkm",
+      "amdkmdag"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/com/com-error-codes-10"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T17:54:15.595+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-29T17:54:15.595+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798534455665-0"
   }
 ];
