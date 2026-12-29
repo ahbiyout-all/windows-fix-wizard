@@ -15165,7 +15165,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00",
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -19495,7 +19495,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the computer and verify if the warning in Windows Security is resolved."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-lsa-protection"
+      "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19530,12 +19530,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "script": "#Requires -RunAsAdministrator\n\n# Check for administrative privileges explicitly\nif (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {\n    Write-Error \"This script must be run as an Administrator. Please relaunch PowerShell as Administrator.\"\n    Exit\n}\n\n$path = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa'\n\n# Ensure the path exists safely without creating duplicate structures\nif (-not (Test-Path $path)) {\n    New-Item -Path $path -Force | Out-Null\n}\n\n# RunAsPPL = 2 enables LSA protection without UEFI Lock (Standard for modern Windows 11/10)\nSet-ItemProperty -Path $path -Name 'RunAsPPL' -Value 2 -Type DWord -Force\n\n# Remove the obsolete 'RunAsPPLBoot' key which was part of the legacy buggy workaround\nif (Get-ItemProperty -Path $path -Name 'RunAsPPLBoot' -ErrorAction SilentlyContinue) {\n    Remove-ItemProperty -Path $path -Name 'RunAsPPLBoot' -Force\n    Write-Host \"Removed obsolete 'RunAsPPLBoot' configuration.\"\n}\n\nWrite-Host 'LSA Protection has been successfully configured to \"Enabled without UEFI Lock\" (RunAsPPL = 2).'\nWrite-Host 'Please restart your computer to apply the changes.'",
     "verifiedAt": "2026-07-27T17:27:40.710+09:00",
     "createdAt": "2026-04-19T14:31:09.641Z",
-    "updatedAt": "2026-08-10T16:55:23.172+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-lsa-protection"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "updatedAt": "2026-12-30T08:51:00.714+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1782466702807-2",
@@ -19571,15 +19569,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "Windows 11 누적 업데이트 중 0x800f081f 소스 파일 누락 및 구성 요소 저장소 손상 오류",
     "script": "Stop-Service -Name wuauserv -Force\nStop-Service -Name cryptSvc -Force\nStop-Service -Name bits -Force\nStop-Service -Name msiserver -Force\nRename-Item -Path 'C:\\Windows\\SoftwareDistribution' -NewName 'SoftwareDistribution.old' -Force -ErrorAction SilentlyContinue\nRename-Item -Path 'C:\\Windows\\System32\\catroot2' -NewName 'catroot2.old' -Force -ErrorAction SilentlyContinue\nStart-Service -Name wuauserv\nStart-Service -Name cryptSvc\nStart-Service -Name bits\nStart-Service -Name msiserver\ndism.exe /online /cleanup-image /restorehealth\nsfc /scannow",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-readiness-tool-51e49073-afc6-d481-ac61-1c39075753b2"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/application-management/dotnet-framework-35-installation-error"
     ],
     "createdAt": "2026-06-26T09:38:22.807Z",
-    "updatedAt": "2026-08-10T16:55:23.286+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-readiness-tool-51e49073-afc6-d481-ac61-1c39075753b2"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "updatedAt": "2026-12-30T08:51:00.714+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1782466188040-0",
@@ -19614,16 +19610,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "RPC 암호화 제약 강화로 인한 레거시 KMS 서버 정품 인증 오류 (0xC004F074)",
     "script": "# Adjust RPC policy temporarily to allow legacy authentication with outdated KMS hosts\n$rpcRegistryPath = \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Rpc\"\nif (-not (Test-Path $rpcRegistryPath)) {\n    New-Item -Path $rpcRegistryPath -Force | Out-Null\n}\n\nWrite-Host \"Setting EnableAuthEpResolution registry key to override legacy RPC blocks...\" -ForegroundColor Cyan\nNew-ItemProperty -Path $rpcRegistryPath -Name \"EnableAuthEpResolution\" -Value 1 -PropertyType DWord -Force | Out-Null\n\nWrite-Host \"Restarting Software Protection service to reload policy...\" -ForegroundColor Yellow\nRestart-Service -Name sppsvc -Force\n\nWrite-Host \"Attempting Windows KMS Activation...\" -ForegroundColor Cyan\ncscript //nologo c:\\windows\\system32\\slmgr.vbs /ato",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/error-0xc004f074-activate-operating-system",
-      "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows"
     ],
-    "updatedAt": "2026-07-04T10:50:00.996Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/error-0xc004f074-activate-operating-system",
-      "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "updatedAt": "2026-12-30T08:51:00.714+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1783396940419-3",
@@ -19649,7 +19642,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Leave the computer idle to finish rebuilding the index. If the high CPU usage persists, temporarily stop the 'WSearch' service or uninstall KB5045934."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-23h224h2-kb5045934-searchindexer-high/daef1a35-2cde-479c-9f88-466d11f6cba2",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues",
       "https://learn.microsoft.com/en-us/answers/questions/2130452/kb5045934-causes-search-indexer-to-loop-continuously"
     ],
     "isLatest": true,
@@ -19658,13 +19651,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-07T13:02:25.618+09:00",
-    "updatedAt": "2026-08-10T16:55:23.521+09:00",
+    "updatedAt": "2026-12-30T08:51:00.714+09:00",
     "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-23h224h2-kb5045934-searchindexer-high/daef1a35-2cde-479c-9f88-466d11f6cba2",
       "https://learn.microsoft.com/en-us/answers/questions/2130452/kb5045934-causes-search-indexer-to-loop-continuously"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1776686401142-0",
@@ -19704,7 +19696,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1782446506294-2",
@@ -19741,7 +19733,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/Windows11/comments/1f4s06l/network_connection_issues_after_latest_update/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1776683756894-1",
@@ -19778,7 +19770,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/542484/windows-11-taskbar-and-start-menu-not-working"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1781322744694-0",
@@ -19819,7 +19811,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/november-12-2024-kb5046617-os-build-26100-2314-8898b1b5-3168-45b6-bc4d-862295b9270e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1776683500249-0",
@@ -19854,10 +19846,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-20T11:11:40.249Z",
     "updatedAt": "2026-08-10T16:55:24.103+09:00",
     "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-22h2#3048msgdesc",
       "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-kb5007651-7667623a-f116-43d9-9524-7da48937996f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1780819246011-1",
@@ -19896,7 +19889,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2024/10/10/microsoft-is-fixing-windows-11-24h2-sfc-scannow-bug-that-breaks-file-scans/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -19969,7 +19962,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/logon-screen-blank-after-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1783164082625-0",
@@ -20011,7 +20004,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "hasBrokenLinks": true,
     "updatedAt": "2026-06-26T08:33:18.649Z",
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1783163198408-1",
@@ -20051,7 +20044,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-vpn-failures-caused-by-may-updates/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1776854639737-4",
@@ -20091,7 +20084,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-administration-components/credssp-troubleshooting-guide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1790731324055-0",
@@ -20128,7 +20121,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1784771457873-0",
@@ -20168,7 +20161,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/connect-status-icon-shows-no-internet"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1784700049958-3",
@@ -20210,7 +20203,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1780820353261-0",
@@ -20246,7 +20239,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1776928848150-1",
@@ -20286,7 +20279,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1780304829679-0",
@@ -20324,7 +20317,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1779771721812-2",
@@ -20363,7 +20356,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1785834035198-2",
@@ -20400,7 +20393,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-performance-boosting-patch-kb5041587-is-now-available-for-windows-11-23h2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1784286041840-2",
@@ -20441,7 +20434,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/kb5001716-fails-with-error-0x80070643/e7be877f-5d07-449e-b552-3fb628285516"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1779958846826-3",
@@ -20481,7 +20474,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1ga04m5/wsl_broken_after_24h2_update/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1777614489232-1",
@@ -20516,7 +20509,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/error-0x8007017c-access-onedrive-files"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T02:22:15.659+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1785403113789-0",
@@ -20591,8 +20584,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-04T17:02:02.554+09:00",
     "updatedAt": "2026-08-10T16:55:26.386+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/lsassexe-losing-memory-windows-11/be104c99-106d-472b-be21-12503282f14c"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1786161634482-0",
@@ -20630,8 +20626,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-08T13:00:34.819+09:00",
     "updatedAt": "2026-08-10T16:55:26.506+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://community.wd.com/t/san-disk-wd-nvme-sdd-causing-bsod-on-windows-11-24h2/296568"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1783164968944-1",
@@ -20668,7 +20667,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-07-04T11:36:08.944Z",
     "updatedAt": "2026-08-10T16:55:26.631+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-1785403113902-1",
@@ -20705,8 +20705,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-07-30T09:18:33.902Z",
     "updatedAt": "2026-08-10T16:55:26.749+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events-with-advanced-hunting"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T08:51:00.714+09:00"
   },
   {
     "id": "ai-cron-1780819245448-0",

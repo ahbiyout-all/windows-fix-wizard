@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T02:23:03.991+09:00",
+  "generatedAt": "2026-12-30T08:51:57.674+09:00",
   "totalCount": 1627,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "4a55cbe31c23",
-  "mirrorBytes": 5254499,
-  "searchIndexBytes": 1079917,
-  "totalShardBytes": 4867971,
+  "datasetHash": "6f81dcee9843",
+  "mirrorBytes": 5254522,
+  "searchIndexBytes": 1079922,
+  "totalShardBytes": 4867977,
   "shardCount": 12,
-  "largestShardBytes": 1214354,
+  "largestShardBytes": 1214716,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
@@ -117,13 +117,13 @@
       "category": "시스템/블루스크린",
       "slug": "system-bsod",
       "totalCount": 424,
-      "totalBytes": 1214354,
+      "totalBytes": 1214716,
       "parts": [
         {
           "file": "system-bsod.json",
           "count": 424,
-          "bytes": 1214354,
-          "hash": "f5ed06caf1e2"
+          "bytes": 1214716,
+          "hash": "2dcfe5ec27fb"
         }
       ]
     },
@@ -137,7 +137,7 @@
           "file": "network.json",
           "count": 210,
           "bytes": 567817,
-          "hash": "1b854d1875d2"
+          "hash": "0e05ef8e7c2c"
         }
       ]
     },
@@ -145,13 +145,13 @@
       "category": "보안/백신",
       "slug": "security-av",
       "totalCount": 185,
-      "totalBytes": 581429,
+      "totalBytes": 581759,
       "parts": [
         {
           "file": "security-av.json",
           "count": 185,
-          "bytes": 581429,
-          "hash": "ba19d78a9b73"
+          "bytes": 581759,
+          "hash": "09dffc0f9019"
         }
       ]
     },
@@ -159,13 +159,13 @@
       "category": "업데이트",
       "slug": "update",
       "totalCount": 138,
-      "totalBytes": 410700,
+      "totalBytes": 410359,
       "parts": [
         {
           "file": "update.json",
           "count": 138,
-          "bytes": 410700,
-          "hash": "24b19152a33b"
+          "bytes": 410359,
+          "hash": "fa06d25cb53f"
         }
       ]
     },
@@ -207,7 +207,7 @@
           "file": "performance.json",
           "count": 117,
           "bytes": 355238,
-          "hash": "930e8f3b1bdc"
+          "hash": "c41eff2751b0"
         }
       ]
     },
@@ -221,7 +221,7 @@
           "file": "storage-fs.json",
           "count": 90,
           "bytes": 252330,
-          "hash": "dd2c1d8f3d4e"
+          "hash": "f3ace86ad49d"
         }
       ]
     },
@@ -229,13 +229,13 @@
       "category": "정품인증",
       "slug": "activation",
       "totalCount": 87,
-      "totalBytes": 272920,
+      "totalBytes": 272717,
       "parts": [
         {
           "file": "activation.json",
           "count": 87,
-          "bytes": 272920,
-          "hash": "2a0cde9ab760"
+          "bytes": 272717,
+          "hash": "74d393621fad"
         }
       ]
     },
@@ -243,13 +243,13 @@
       "category": "계정/로그인",
       "slug": "account-login",
       "totalCount": 57,
-      "totalBytes": 220317,
+      "totalBytes": 220175,
       "parts": [
         {
           "file": "account-login.json",
           "count": 57,
-          "bytes": 220317,
-          "hash": "b249d5f855ba"
+          "bytes": 220175,
+          "hash": "06a95b4558fc"
         }
       ]
     },
