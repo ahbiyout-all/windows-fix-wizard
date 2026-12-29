@@ -1,28 +1,21 @@
 {
-  "lastCollectedAt": "2026-12-28T07:52:06.757Z",
+  "lastCollectedAt": "2026-12-29T07:15:27.625Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 1702,
-  "source": "watchdog-catchup",
+  "targetCategory": "성능/프리징",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 1704,
   "newIssues": [
     {
-      "id": "ai-cron-1798444285760-0",
-      "code": "0x00000116",
-      "title": "Windows 11/10 다중 모니터 DPI 스케일링 불일치로 인한 앱 흐림 및 디스플레이 재열거 문제",
-      "category": "하드웨어/드라이버"
+      "id": "gh-0xc004f070-my8dki68-1",
+      "code": "0xC004F070",
+      "title": "Windows 정품 인증 오류 0xC004F070 — KMS/볼륨 라이선스 서버 응답 지연으로 인한 인증 실패 및 라이선스 갱신 실패",
+      "category": "정품인증"
     },
     {
-      "id": "ai-cron-1798444285780-1",
-      "code": "0x887A0005",
-      "title": "Windows 11/10 DirectX/DXGI 셰이더 컴파일 중 GPU 장치 제거 및 앱 종료 진단",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798444326561-0",
-      "code": "0x887A0006",
-      "title": "Windows 11/10 HDR·VRR 동시 사용 시 모니터 깜빡임 및 GPU 리셋 반복 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x000001c2-my8dkxx9-2",
+      "code": "0x000001C2",
+      "title": "핸들/메모리 누수로 인한 파일 탐색기 및 시스템 응답 없음 진단·해결 (Windows 10/11)",
+      "category": "성능/프리징"
     }
   ]
 }

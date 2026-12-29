@@ -16174,7 +16174,7 @@
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00",
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -20195,7 +20195,7 @@
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage",
-      "https://answers.microsoft.com/en-us/windows/forum/all/local-security-authority-protection-is-off-warning/98a964cb-ebdf-422f-b4b6-eeff69b2ef18"
+      "https://learn.microsoft.com/en-us/windows/security/identity-protection/lsa-protection"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20204,12 +20204,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-06T16:00:41.386+09:00",
-    "updatedAt": "2026-08-10T16:55:22.202+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/local-security-authority-protection-is-off-warning/98a964cb-ebdf-422f-b4b6-eeff69b2ef18"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "updatedAt": "2026-12-29T16:19:15.074+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776854644483-20",
@@ -20239,14 +20237,12 @@
     "category": "보안/백신",
     "script": "sfc /scannow; Dism /Online /Cleanup-Image /RestoreHealth",
     "sourceUrls": [
-      "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2"
     ],
-    "updatedAt": "2026-08-10T16:55:22.325+09:00",
-    "brokenLinks": [
-      "https://www.reddit.com/r/Windows11/comments/1fuvdps/uac_prompt_not_appearing_after_24h2_update/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "updatedAt": "2026-12-29T16:19:15.074+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-cron-1780048816805-1",
@@ -20260,7 +20256,7 @@
     ],
     "symptoms": "시스템이 절전 모드에서 복귀할 때 멈추거나 커널 전원 41 오류와 함께 강제 재부팅됨.",
     "sourceUrls": [
-      "https://www.reddit.com/r/WindowsHelp/comments/1g8z59a/windows_11_24h2_random_reboots_kernel_power_41/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart"
     ],
     "title": "Windows 11 24H2 시스템 대기 모드 해제 시 프리징 및 랜덤 재부팅",
     "manualSteps": [
@@ -20276,12 +20272,10 @@
       "Disable USB selective suspend in Advanced Power settings"
     ],
     "category": "시스템/블루스크린",
-    "updatedAt": "2026-08-10T16:55:22.451+09:00",
-    "brokenLinks": [
-      "https://www.reddit.com/r/WindowsHelp/comments/1g8z59a/windows_11_24h2_random_reboots_kernel_power_41/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "updatedAt": "2026-12-29T16:19:15.074+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-cron-1785139234809-3",
@@ -20307,7 +20301,7 @@
       "Restart your computer and attempt to connect to your NAS or Samba shared folder again."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-secure-signing-default",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/networking/access-denied-access-smb-file-share",
       "https://techcommunity.microsoft.com/t5/storage-at-microsoft/smb-signing-required-by-default-in-windows-11/ba-p/3840744"
     ],
     "isLatest": true,
@@ -20316,12 +20310,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-27T17:00:35.146+09:00",
-    "updatedAt": "2026-08-10T16:55:22.569+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-secure-signing-default"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "updatedAt": "2026-12-29T16:19:15.074+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1777699207353-9",
@@ -20362,7 +20354,7 @@
       "https://support.microsoft.com/en-us/topic/100-disk-usage-on-windows-10-devices-with-message-signaled-interrupt-msi-mode-enabled-2e63a100-5d55-60a3-69d0-456225540c17"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1783164676606-0",
@@ -20419,7 +20411,7 @@
       "https://answers.microsoft.com/en-us/protect/forum/all/windows-defender-error-code-0x80073afc/9079a405-b3e6-4293-b60b-85764d26fdf9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776683500865-2",
@@ -20458,7 +20450,7 @@
       "https://support.microsoft.com/en-us/windows/core-isolation-e30e2859-1f0e-d784-279c-7d928d390dc2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1777879302530-0",
@@ -20499,7 +20491,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0xc0000006-instruction-at-referenced-memory/d140b991-8173-4f01-8f51-240173f9f68d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776609069641-1",
@@ -20555,7 +20547,7 @@
       "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-lsa-protection"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1782466702807-2",
@@ -20599,7 +20591,7 @@
       "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-readiness-tool-51e49073-afc6-d481-ac61-1c39075753b2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1782466188040-0",
@@ -20643,7 +20635,7 @@
       "https://learn.microsoft.com/en-us/windows-server/volume-activation/troubleshoot-kms-activation-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-cron-1783396940419-3",
@@ -20684,7 +20676,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/2130452/kb5045934-causes-search-indexer-to-loop-continuously"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776686401142-0",
@@ -20724,7 +20716,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-cron-1782446506294-2",
@@ -20761,7 +20753,7 @@
       "https://www.reddit.com/r/Windows11/comments/1f4s06l/network_connection_issues_after_latest_update/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776683756894-1",
@@ -20798,7 +20790,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/542484/windows-11-taskbar-and-start-menu-not-working"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1781322744694-0",
@@ -20839,7 +20831,7 @@
       "https://support.microsoft.com/en-us/topic/november-12-2024-kb5046617-os-build-26100-2314-8898b1b5-3168-45b6-bc4d-862295b9270e"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776683500249-0",
@@ -20877,7 +20869,7 @@
       "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-kb5007651-7667623a-f116-43d9-9524-7da48937996f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-cron-1780819246011-1",
@@ -20916,7 +20908,7 @@
       "https://www.windowslatest.com/2024/10/10/microsoft-is-fixing-windows-11-24h2-sfc-scannow-bug-that-breaks-file-scans/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -20989,7 +20981,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/logon-screen-blank-after-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776855303235-0",
@@ -21027,7 +21019,7 @@
       "https://support.microsoft.com/en-us/topic/fix-windows-update-errors-by-using-the-dism-or-system-update-readiness-tool-ca605cfc-4148-de0c-b26a-4e2098679d63"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1783164082625-0",
@@ -21069,7 +21061,7 @@
     ],
     "hasBrokenLinks": true,
     "updatedAt": "2026-06-26T08:33:18.649Z",
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1783163198408-1",
@@ -21109,7 +21101,7 @@
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-vpn-failures-caused-by-may-updates/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776854639737-4",
@@ -21149,7 +21141,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-administration-components/credssp-troubleshooting-guide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1790731324055-0",
@@ -21186,7 +21178,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1784771457873-0",
@@ -21226,7 +21218,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/connect-status-icon-shows-no-internet"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-29T07:37:32.576+09:00"
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-cron-1784700049958-3",
@@ -21264,8 +21256,11 @@
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-22T15:00:50.459+09:00",
     "updatedAt": "2026-08-10T16:55:25.178+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1780820353261-0",
@@ -21297,8 +21292,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-07T08:19:13.261Z",
     "updatedAt": "2026-08-10T16:55:25.304+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1776928848150-1",
@@ -21334,8 +21332,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T07:20:48.150Z",
     "updatedAt": "2026-08-10T16:55:25.421+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-1780304829679-0",
@@ -21369,8 +21370,11 @@
     "source": "AI Auto-Search",
     "createdAt": "2026-06-01T09:07:09.679Z",
     "updatedAt": "2026-08-10T16:55:25.537+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-29T16:19:15.074+09:00"
   },
   {
     "id": "ai-cron-1779771721812-2",
@@ -65976,5 +65980,105 @@
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798444326561-0"
+  },
+  {
+    "id": "gh-0xc004f070-my8dki68-1",
+    "category": "정품인증",
+    "code": "0xC004F070",
+    "title": "Windows 정품 인증 오류 0xC004F070 — KMS/볼륨 라이선스 서버 응답 지연으로 인한 인증 실패 및 라이선스 갱신 실패",
+    "title_en": "Windows Activation Error 0xC004F070: KMS/Volume License Server Response Timeout and Activation Failure",
+    "symptoms": "KMS 또는 볼륨 라이선스 환경에서 정품 인증 시 0xC004F070이 표시되며 '인증 서버에 연결할 수 없음' 또는 '라이선스 갱신 실패' 메시지가 나타납니다. 사내 KMS 호스트가 방화벽/프록시 뒤에 있거나, KMS 포트(1688) 통신이 지연되거나, DNS SRV 레코드(_vlmcs._tcp)가 잘못 조회될 때 발생합니다. Windows 10/11 모두 해당되지만 볼륨 라이선스 클라이언트에서 특히 흔합니다.",
+    "symptoms_en": "Activation fails with 0xC004F070, showing 'cannot connect to activation server' or 'license renewal failed'. Common in KMS/volume licensing when the KMS host is behind a firewall/proxy, KMS port 1688 is slow or blocked, or DNS SRV record (_vlmcs._tcp) is misconfigured. Affects Windows 10/11, especially volume-license clients.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, GracePeriodRemaining | Format-List\ntry { $k = Get-CimInstance -ClassName SoftwareLicensingService; Write-Host \"KMS machine name: $($k.KeyManagementServiceMachine)\"; Write-Host \"KMS port: $($k.KeyManagementServicePort)\" } catch { Write-Host \"SoftwareLicensingService query failed\" }\nResolve-DnsName -Type SRV _vlmcs._tcp -ErrorAction SilentlyContinue | Select-Object Name, NameTarget, Port\nTest-NetConnection -ComputerName (Get-CimInstance -ClassName SoftwareLicensingService).KeyManagementServiceMachine -Port 1688 -InformationLevel Detailed",
+    "manualSteps": [
+      "관리자 PowerShell에서 SoftwareLicensingProduct/SoftwareLicensingService 상태를 조회해 현재 라이선스 상태와 KMS 호스트/포트를 확인합니다.",
+      "DNS에서 _vlmcs._tcp SRV 레코드를 확인하고, 사내 KMS 호스트의 호스트명/포트가 올바른지 점검합니다.",
+      "KMS 호스트의 1688/TCP 및 1688/UDP가 방화벽·프록시에서 허용되는지 확인하고, 필요 시 netsh advfirewall 또는 프록시 설정을 조정합니다.",
+      "slmgr /ato로 수동 재인증을 시도하고, 실패하면 slmgr /dlv로 상세 로그를 확인한 뒤 KMS 호스트 상태를 점검합니다.",
+      "재인증 후에도 실패하면 KMS 호스트의 라이선스 상태(활성/만료)와 클라이언트 그룹 정책(KMS 서버 지정)을 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Run an elevated PowerShell and query SoftwareLicensingProduct/SoftwareLicensingService to check license state and KMS host/port.",
+      "Verify the _vlmcs._tcp SRV DNS record and confirm the KMS host name/port is correct.",
+      "Ensure TCP/UDP 1688 to the KMS host is allowed through firewalls/proxies; adjust netsh advfirewall or proxy settings if needed.",
+      "Try slmgr /ato for manual reactivation; if it fails, run slmgr /dlv and inspect detailed logs and KMS host health.",
+      "If reactivation still fails, check the KMS host license status (active/expired) and client Group Policy KMS server settings."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T07:15:27.625Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "KMS 정품 인증 오류",
+      "0xC004F070",
+      "볼륨 라이선스 활성화 실패",
+      "KMS 서버 연결 실패",
+      "Windows 정품 인증 서버 응답"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-29T07:15:27.625Z",
+    "updatedAt": "2026-12-29T07:15:27.625Z",
+    "verifiedAt": "2026-12-29T07:15:27.625Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x000001c2-my8dkxx9-2",
+    "category": "성능/프리징",
+    "code": "0x000001C2",
+    "title": "핸들/메모리 누수로 인한 파일 탐색기 및 시스템 응답 없음 진단·해결 (Windows 10/11)",
+    "title_en": "Handle/Memory Leak Causing File Explorer and System Unresponsiveness: Diagnosis and Repair (Windows 10/11)",
+    "symptoms": "파일 탐색기를 여러 번 열거나 폴더 옵션·미리 보기·썸네일 작업을 반복한 뒤 탐색기 프로세스가 비정상적으로 많은 핸들과 메모리를 점유하며 창이 응답하지 않거나 프리징된다. 작업 관리자에서 Explorer.exe의 메모리/핸들 수가 계속 증가하고, 시스템 전체 디스크/메모리 압박으로 다른 앱도 느려질 수 있다. Windows 10/11 모두에서 발생하며, 셸 확장(셸 확장/서드파티 컨텍스트 메뉴)과 썸네일 캐시가 악화 요인인 경우가 많다.",
+    "symptoms_en": "After opening File Explorer repeatedly or using folder options, previews, and thumbnail operations, Explorer.exe may accumulate an abnormal number of handles and memory, causing the window to become unresponsive or freeze. Task Manager shows rising memory/handle counts for Explorer.exe, and overall disk/memory pressure can slow other apps. Occurs on Windows 10 and 11, often aggravated by shell extensions (third-party context-menu handlers) and thumbnail caches.",
+    "script": "$target = 'explorer.exe'\n$proc = Get-Process -Name $target -ErrorAction SilentlyContinue\nif ($proc) {\n  $p = Get-Process -Id $proc.Id\n  Write-Host (\"Explorer PID={0} WS={1} MB Handles={2}\" -f $p.Id, [math]::Round($p.WorkingSet64/1MB,1), (Get-Process -Id $p.Id).HandleCount)\n} else { Write-Host \"Explorer is not running.\" }\nGet-Process | Where-Object { $_.Name -match 'explorer|sihost|dwm' } | Select-Object Name, Id, @{n='WS_MB';e={[math]::Round($_.WorkingSet64/1MB,1)}}, HandleCount | Sort-Object WS_MB -Descending | Format-Table -AutoSize\n$log = \"$env:USERPROFILE\\Desktop\\explorer_handle_check.csv\"\nGet-Process | Where-Object { $_.Name -match 'explorer|sihost|dwm' } | Select-Object Name, Id, @{n='WS_MB';e={[math]::Round($_.WorkingSet64/1MB,1)}}, HandleCount | Export-Csv -Path $log -NoTypeInformation -Encoding UTF8\nWrite-Host \"Exported to $log\"",
+    "manualSteps": [
+      "작업 관리자에서 Explorer.exe의 메모리와 핸들 수를 확인하고, 증상이 반복될 때 다시 측정해 증가 추세를 기록한다.",
+      "파일 탐색기 옵션에서 '폴더 및 검색 옵션'의 썸네일/미리 보기 관련 설정을 조정하고, 디스크 정리 또는 스토리지 센스로 썸네일 캐시를 정리한다.",
+      "서드파티 셸 확장/컨텍스트 메뉴 도구를 점검·제거하거나 클린 부팅으로 영향을 배제하여 탐색기 응답 없음 원인을 좁힌다.",
+      "필요 시 탐색기 재시작(작업 관리자에서 Windows 탐색기 다시 시작) 또는 로그오프/재부팅으로 누수를 해제하고, 지속되면 시스템 파일 검사(sfc /scannow)와 DISM 복구로 시스템 무결성을 확인한다.",
+      "반복되면 셸 확장 및 탐색기 관련 업데이트를 확인하고, 문제 발생 시점의 앱/드라이버 변경 이력을 롤백하여 원인을 특정한다."
+    ],
+    "manualSteps_en": [
+      "Check Explorer.exe memory and handle counts in Task Manager, then re-measure when the issue recurs to document the growth trend.",
+      "Adjust thumbnail/preview-related settings in File Explorer options and clear the thumbnail cache via Disk Cleanup or Storage Sense.",
+      "Review or remove third-party shell extensions/context-menu tools, or use a clean boot to isolate their impact on Explorer unresponsiveness.",
+      "If needed, restart Explorer (Task Manager > Restart Windows Explorer) or sign out/reboot to clear the leak, then run sfc /scannow and DISM repair to verify system integrity.",
+      "If it persists, check Explorer-related updates and roll back recent app/driver changes around the first occurrence to pinpoint the cause."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-29T07:15:27.625Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "탐색기 프리징",
+      "Explorer handle leak",
+      "파일 탐색기 응답 없음",
+      "핸들 누수 진단",
+      "셸 확장 프리징"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-29T07:15:27.625Z",
+    "updatedAt": "2026-12-29T07:15:27.625Z",
+    "verifiedAt": "2026-12-29T07:15:27.625Z",
+    "verificationStatus": "verified"
   }
 ]
