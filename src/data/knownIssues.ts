@@ -64283,5 +64283,43 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:53:54.683+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890005",
+    "title": "Realtek SST 드라이버 누락",
+    "title_en": "Realtek SST Driver Missing",
+    "symptoms": "인텔 SST(사운드 스트림 기술) 드라이버가 누락되어 기본 오디오 장치가 인식되지 않음. 사운드 카드 관리자에서 Code 10 또는 Code 39 오류와 함께 표시됨.",
+    "symptoms_en": "Intel SST (Sound Stream Technology) driver is missing, causing the default audio device to not be recognized. Shown in Device Manager with Code 10 or Code 39 errors.",
+    "script": "Get-ChildItem 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Drivers32' | Where-Object { $_.Name -match 'sst' } | ForEach-Object { Remove-Item -Path $_.PsPath -Force } ; Restart-Computer",
+    "manualSteps": [
+      "장치 관리자에서 소리, 비디오 및 게임 컨트롤러를 확장합니다.",
+      "Realtek High Definition Audio 장치를 마우스 오른쪽 버튼으로 클릭하고 '드라이버 삭제'를 선택한 후 컴퓨터를 재부팅합니다. Windows가 자동으로 드라이버를 다시 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Expand Sound, video and game controllers in Device Manager.",
+      "Right-click the Realtek High Definition Audio device and select 'Uninstall device', then restart the computer. Windows will reinstall the driver automatically."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "SST",
+      "0x88890005",
+      "사운드 스트림 기술"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624508691-0",
+    "createdAt": "2026-12-30T18:55:08.494+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:55:13.754+09:00",
+    "verificationStatus": "verified"
   }
 ];
