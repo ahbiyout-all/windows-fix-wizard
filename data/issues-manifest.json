@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T08:51:57.674+09:00",
+  "generatedAt": "2026-12-30T09:04:29.276+09:00",
   "totalCount": 1627,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "6f81dcee9843",
-  "mirrorBytes": 5254522,
-  "searchIndexBytes": 1079922,
-  "totalShardBytes": 4867977,
+  "datasetHash": "924e457fcd44",
+  "mirrorBytes": 5255371,
+  "searchIndexBytes": 1080645,
+  "totalShardBytes": 4868542,
   "shardCount": 12,
   "largestShardBytes": 1214716,
   "largestShardSlug": "system-bsod.json",
@@ -123,7 +123,7 @@
           "file": "system-bsod.json",
           "count": 424,
           "bytes": 1214716,
-          "hash": "2dcfe5ec27fb"
+          "hash": "038db0ebe4e1"
         }
       ]
     },
@@ -137,7 +137,7 @@
           "file": "network.json",
           "count": 210,
           "bytes": 567817,
-          "hash": "0e05ef8e7c2c"
+          "hash": "47e823f543a1"
         }
       ]
     },
@@ -145,13 +145,13 @@
       "category": "보안/백신",
       "slug": "security-av",
       "totalCount": 185,
-      "totalBytes": 581759,
+      "totalBytes": 581727,
       "parts": [
         {
           "file": "security-av.json",
           "count": 185,
-          "bytes": 581759,
-          "hash": "09dffc0f9019"
+          "bytes": 581727,
+          "hash": "4ddf82820056"
         }
       ]
     },
@@ -159,13 +159,13 @@
       "category": "업데이트",
       "slug": "update",
       "totalCount": 138,
-      "totalBytes": 410359,
+      "totalBytes": 410539,
       "parts": [
         {
           "file": "update.json",
           "count": 138,
-          "bytes": 410359,
-          "hash": "fa06d25cb53f"
+          "bytes": 410539,
+          "hash": "d33b43258011"
         }
       ]
     },
@@ -207,7 +207,7 @@
           "file": "performance.json",
           "count": 117,
           "bytes": 355238,
-          "hash": "c41eff2751b0"
+          "hash": "47f5ed107088"
         }
       ]
     },
@@ -221,7 +221,7 @@
           "file": "storage-fs.json",
           "count": 90,
           "bytes": 252330,
-          "hash": "f3ace86ad49d"
+          "hash": "a2f5dd983ca5"
         }
       ]
     },
@@ -229,13 +229,13 @@
       "category": "정품인증",
       "slug": "activation",
       "totalCount": 87,
-      "totalBytes": 272717,
+      "totalBytes": 272933,
       "parts": [
         {
           "file": "activation.json",
           "count": 87,
-          "bytes": 272717,
-          "hash": "74d393621fad"
+          "bytes": 272933,
+          "hash": "dbd470971cd0"
         }
       ]
     },
@@ -243,13 +243,13 @@
       "category": "계정/로그인",
       "slug": "account-login",
       "totalCount": 57,
-      "totalBytes": 220175,
+      "totalBytes": 220376,
       "parts": [
         {
           "file": "account-login.json",
           "count": 57,
-          "bytes": 220175,
-          "hash": "06a95b4558fc"
+          "bytes": 220376,
+          "hash": "7b8f5851fad0"
         }
       ]
     },

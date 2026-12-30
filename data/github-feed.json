@@ -1,16 +1,28 @@
 {
-  "lastCollectedAt": "2026-12-29T08:54:16.042Z",
-  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+  "lastCollectedAt": "2026-12-30T00:02:01.877Z",
+  "modelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
   "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 1,
+  "newlyAddedCount": 3,
   "totalIssuesCount": 1627,
   "newIssues": [
     {
-      "id": "ai-cron-1798534455665-0",
-      "code": "0x887A0006",
-      "title": "DirectX 셰이더 컴파일 중 DXGI_ERROR_DEVICE_HUNG(0x887A0006) 반복: GPU 드라이버 TDR과 셰이더 캐시 진단",
+      "id": "ai-cron-1798588607676-0",
+      "code": "0x88890031 (AUDCLNT_E_DEVICE_INVALIDATED)",
+      "title": "오디오 끝점 재열거 실패: HDR/VRR과 연계된 사운드 끊김",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "ai-cron-1798588742778-0",
+      "code": "Exact Windows/Hex/Stop error code",
+      "title": "Korean concise issue title",
+      "category": "디스플레이/그래픽"
+    },
+    {
+      "id": "ai-cron-1798588880976-0",
+      "code": "0x887A0005",
+      "title": "Windows 11/10 DirectX 12 앱 실행 중 DXGI_ERROR_DEVICE_REMOVED (0x887A0005) 반복: GPU 전원 관리 및 PCIe 링크 상태 진단",
       "category": "디스플레이/그래픽"
     }
   ],
-  "source": "watchdog-topup"
+  "source": "watchdog-catchup"
 }
