@@ -64688,5 +64688,85 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:00:25.336+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "반복된 DXGI_ERROR_DEVICE_HUNG으로 인한 DirectX shader 컴파일 실패",
+    "title_en": "Repeated DXGI_ERROR_DEVICE_HUNG causing DirectX shader compilation failure",
+    "symptoms": "DirectX 애플리케이션 또는 게임이 시작 시 강제 종료되며, 이벤트 뷰어에 DXGI_ERROR_DEVICE_HUNG (0x887A0006) 오류가 반복적으로 기록됩니다. GPU가 응답하지 않음 상태(nvlddmkm.sys/amdkmdag)로 전환되어 TDR(Timeout Detection and Recovery)이 트리거됩니다.",
+    "symptoms_en": "DirectX applications or games crash to desktop on launch. Event Viewer repeatedly logs DXGI_ERROR_DEVICE_HUNG (0x887A0006). The GPU transitions to a not-responding state (nvlddmkm.sys/amdkmdag), triggering a TDR (Timeout Detection and Recovery).",
+    "script": "Get-MpPreference | Set-MpPreference -DisableRealtimeMonitoring $false\nGet-ChildItem \"$env:USERPROFILE\\AppData\\Local\\Microsoft\\VisualStudio\\*\\ShaderCache\" -Force | Remove-Item -Recurse -ErrorAction SilentlyContinue\n",
+    "manualSteps": [
+      "1. NVIDIA/AMD 그래픽 드라이버를 완전히 제거하고 최신 버전으로 재설치합니다 (DDU 유틸리티 권장).",
+      "2. 레지스트리 편집기(regedit)에서 HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Configuration에 있는 'TdrDelay' 값을 8(초)에서 2로 낮춥니다.",
+      "3. DirectX 끝점 진단 도구(dxdiag)를 실행하여 디바이스 상태를 확인하고, 사용하지 않는 오디오 디바이스를 비활성화합니다."
+    ],
+    "manualSteps_en": [
+      "1. Completely uninstall and reinstall NVIDIA/AMD graphics drivers with the latest version (DDU utility recommended).",
+      "2. In Registry Editor (regedit), lower the 'TdrDelay' value from 8 seconds to 2 under HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Configuration.",
+      "3. Run the DirectX Endpoint Diagnosis tool (dxdiag) to check device status and disable unused audio devices."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_HUNG",
+      "0x887A0006",
+      "TDR GPU reset",
+      "DirectX shader crash",
+      "nvlddmkm"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/uwp/gaming/handling-device-lost-scenarios"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625019602-0",
+    "createdAt": "2026-12-30T19:01:23.824+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:03:43.732+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890031",
+    "title": "오디오 끝점 재열거 실패",
+    "title_en": "Audio Endpoint Reenumeration Failure",
+    "symptoms": "시스템 부팅 후 또는 USB 오디오 장치 연결 시 사운드가 전혀 나오지 않음. 장치 관리자에서 오디오 장치가 사라지거나 '장치 사용 안 함' 상태로 전환됨. Realtek 오디오 드라이버와 충돌하여 끝점 재인식 실패.",
+    "symptoms_en": "No audio after system boot or USB audio device connection. Audio device disappears from Device Manager or switches to 'Disabled' state. Conflict with Realtek audio drivers causes endpoint reenumeration failure.",
+    "script": "pnputil /enum-drivers | Select-String 'Realtek' | ForEach-Object { pnputil /delete-driver /uninstall /force $_.Substring($_.Index) } ; restart-computer",
+    "manualSteps": [
+      "장치 관리자 > 사운드, 비디오 및 게임 컨트롤러 확장",
+      "Realtek High Definition Audio 장치 우클릭 > 드라이버 > 드라이버 재설치 선택",
+      "컴퓨터 재부팅 후 사운드 테스트"
+    ],
+    "manualSteps_en": [
+      "Expand Sound, video and game controllers in Device Manager",
+      "Right-click Realtek High Definition Audio > Driver > Update driver > Browse my computer for drivers",
+      "Restart computer and test audio"
+    ],
+    "searchKeywords": [
+      "0x88890031",
+      "audio endpoint reenumeration",
+      "Realtek audio driver"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-2-0-audio-drivers"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625023739-1",
+    "createdAt": "2026-12-30T19:02:39.939+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:03:47.034+09:00",
+    "verificationStatus": "verified"
   }
 ]
