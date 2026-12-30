@@ -66226,5 +66226,255 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:58:21.050+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F074",
+    "title": "KMS 호스트 연결 실패로 인한 정품 인증 오류 (0xC004F074)",
+    "title_en": "Windows Activation Error 0xC004F074: KMS Host Not Reachable",
+    "symptoms": "볼륨 라이선스(KMS) 환경에서 정품 인증 시 0xC004F074가 표시되며 인증에 실패합니다. 원인은 KMS 호스트 이름/포트 설정 오류, 네트워크 또는 방화벽으로 인한 KMS 서버(1688/TCP) 통신 차단, 또는 KMS 호스트의 정품 인증 상태 만료입니다. slmgr /dlv로 KMS 관련 상태를 확인할 수 있습니다.",
+    "symptoms_en": "Volume (KMS) activation fails with 0xC004F074. Common causes are an incorrect KMS host name or port, network/firewall blocking the KMS endpoint (TCP 1688), or the KMS host itself being unactivated/expired. Check KMS-related state with slmgr /dlv.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, GracePeriodRemaining | Format-List",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 slmgr /dlv를 실행해 KMS 호스트 이름, 포트, 라이선스 상태를 확인합니다.",
+      "KMS 호스트의 호스트 이름과 포트가 올바른지 확인하고, 방화벽에서 대상 KMS 서버로의 TCP 1688 통신이 허용되는지 확인합니다.",
+      "KMS 호스트가 정품 인증되어 있고 유효 기간이 남아 있는지 관리자에게 확인한 뒤, 필요 시 slmgr /ato로 다시 인증을 시도합니다."
+    ],
+    "manualSteps_en": [
+      "Run slmgr /dlv in an elevated PowerShell to check the KMS host name, port, and license status.",
+      "Verify the KMS host name and port are correct and confirm the firewall allows TCP 1688 to the KMS server.",
+      "Confirm the KMS host is activated and has remaining validity with your administrator, then retry activation with slmgr /ato if needed."
+    ],
+    "searchKeywords": [
+      "KMS",
+      "0xC004F074",
+      "정품 인증",
+      "볼륨 라이선스",
+      "slmgr"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628569545-0",
+    "createdAt": "2026-12-30T19:58:57.760+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:02:55.478+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F034",
+    "title": "하드웨어 변경으로 디지털 라이선스 불일치 정품 인증 실패 (0xC004F034)",
+    "title_en": "Windows Activation Error 0xC004F034: Digital License Hardware Mismatch",
+    "symptoms": "메인보드 교체, CPU/메모리 등 주요 하드웨어 변경 후 디지털 라이선스 기반 정품 인증이 실패하며 0xC004F034가 표시될 수 있습니다. 디지털 라이선스는 하드웨어 지문에 연결되므로, 하드웨어 변경 후 Microsoft 계정에 연결된 라이선스인지 확인하고 문제 해결 또는 지원 절차를 통해 재인증을 진행해야 합니다.",
+    "symptoms_en": "After major hardware changes such as a motherboard replacement, digital license activation may fail with 0xC004F034. A digital license is tied to a hardware fingerprint, so verify it is linked to your Microsoft account and use activation troubleshooting or support to re-activate.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, GracePeriodRemaining | Format-List",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 활성화 상태와 오류 코드를 확인합니다.",
+      "Microsoft 계정에 디지털 라이선스가 연결되어 있는지 확인하고, 설정에서 문제 해결을 실행해 하드웨어 변경 후 재인증을 시도합니다.",
+      "문제 해결로 해결되지 않으면 Microsoft 지원 또는 정품 인증 지원 절차에 따라 라이선스 재연결을 요청합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Activation and check the current activation status and error code.",
+      "Confirm the digital license is linked to your Microsoft account, then run activation troubleshooting to re-activate after the hardware change.",
+      "If troubleshooting fails, contact Microsoft support or follow the activation support process to re-link the license."
+    ],
+    "searchKeywords": [
+      "디지털 라이선스",
+      "하드웨어 변경",
+      "0xC004F034",
+      "정품 인증 문제 해결"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628575482-1",
+    "createdAt": "2026-12-30T19:58:57.760+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:03:03.919+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0x80070422",
+    "title": "소프트웨어 보호 서비스(sppsvc) 문제로 인한 정품 인증 실패 (0x80070422)",
+    "title_en": "Windows Activation Error 0x80070422: Software Protection Service Issue",
+    "symptoms": "정품 인증 또는 Store 앱 라이선스 확인 시 0x80070422가 발생하며, 소프트웨어 보호 서비스(sppsvc)가 중지되었거나 시작 유형이 잘못 설정된 경우 나타날 수 있습니다. 서비스 상태와 관련 레지스트리 구성을 확인한 뒤 서비스를 정상 상태로 복구해야 합니다.",
+    "symptoms_en": "Activation or Store app license checks may fail with 0x80070422 when the Software Protection service (sppsvc) is stopped or misconfigured. Check the service state and related registry configuration, then restore the service to a normal state.",
+    "script": "Get-Service -Name sppsvc | Select-Object Name, Status, StartType",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 Get-Service sppsvc로 서비스 상태와 시작 유형을 확인합니다.",
+      "서비스가 중지되어 있으면 Start-Service sppsvc로 시작하고, 시작 유형이 잘못된 경우 서비스 관리 콘솔에서 자동으로 설정합니다.",
+      "설정 > 시스템 > 정품 인증에서 다시 인증을 시도하고, 계속 실패하면 관련 서비스 및 라이선스 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "Run Get-Service sppsvc in an elevated PowerShell to check the service status and startup type.",
+      "If the service is stopped, start it with Start-Service sppsvc; if the startup type is incorrect, set it to Automatic in Services.",
+      "Retry activation in Settings > System > Activation and, if it still fails, check the related service and license state."
+    ],
+    "searchKeywords": [
+      "sppsvc",
+      "0x80070422",
+      "소프트웨어 보호 서비스",
+      "정품 인증"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628583925-2",
+    "createdAt": "2026-12-30T19:58:57.760+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:03:09.423+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890020",
+    "title": "WASAPI 공유 모드 오디오 끝점 초기화 실패(0x88890020) 및 앱 무음",
+    "title_en": "WASAPI shared-mode audio endpoint initialization failure (0x88890020) with app silence",
+    "symptoms": "음악·영상 앱이 재생 시작 시 무음이 되거나 '오디오 장치를 사용할 수 없음' 오류를 표시하며, 이벤트 로그에 0x88890020이 기록됩니다. 원인은 오디오 끝점(렌더링/캡처) 서비스가 비정상 상태이거나, 오디오 드라이버·엔드포인트 재열거 후 WASAPI 공유 모드 클라이언트 초기화 핸들이 유효하지 않게 된 경우입니다. 특정 앱에서만 발생하고 시스템 소리는 정상이면 앱별 오디오 장치 선택 문제일 수 있습니다.",
+    "symptoms_en": "Music or video apps go silent when playback starts or report that the audio device is unavailable, and Event Viewer logs 0x88890020. This occurs when the audio endpoint (render/capture) service is in a bad state or the WASAPI shared-mode client initialization handle becomes invalid after an audio driver or endpoint reenumeration. If only one app is affected and system sound is normal, the app's selected output device may be the cause.",
+    "script": "Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name, Status, StartType; Get-PnpDevice -Class AudioEndpoint | Select-Object FriendlyName, Status, InstanceId",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 문제가 있는 앱을 닫은 뒤 다른 출력 장치를 선택해 테스트합니다.",
+      "services.msc에서 Windows 오디오(Audiosrv)와 오디오 엔드포인트 빌더(AudioEndpointBuilder) 서비스가 자동/실행 중인지 확인하고, 필요하면 Windows 오디오를 재시작합니다.",
+      "설정 > 시스템 > 소리 > 고급 소리 옵션에서 문제 있는 출력 장치를 사용 안 함으로 설정한 뒤 다시 켜고, 재부팅 후 앱을 테스트합니다.",
+      "오디오 드라이버를 제조사 또는 Windows Update로 최신 상태로 업데이트하고, 최근 드라이버 변경 이력이 있으면 이전 버전으로 되돌립니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Sound, check the output device, close the affected app, select a different output device, and test.",
+      "Open services.msc and verify that Windows Audio (Audiosrv) and Audio Endpoint Builder (AudioEndpointBuilder) are set to Automatic and running; restart Windows Audio if needed.",
+      "In Settings > System > Sound > More sound settings, disable the problematic output device, re-enable it, reboot, and test the app.",
+      "Update the audio driver via the manufacturer or Windows Update; if the driver was recently changed, roll back to the previous version."
+    ],
+    "searchKeywords": [
+      "0x88890020",
+      "WASAPI 공유 모드",
+      "오디오 끝점 초기화",
+      "앱 무음",
+      "Windows 오디오 서비스"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628589443-3",
+    "createdAt": "2026-12-30T20:01:30.468+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:03:09.699+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x8007001D",
+    "title": "HDMI/DisplayPort 모니터 오디오 장치 사라짐(0x8007001D) 및 재연결 후 무음",
+    "title_en": "HDMI/DisplayPort monitor audio device disappears (0x8007001D) and silence after reconnect",
+    "symptoms": "HDMI 또는 DisplayPort로 연결된 모니터/스피커의 오디오 장치가 소리 설정에서 사라지거나, 케이블 재연결·절전 해제 후 무음이 됩니다. 그래픽 드라이버의 오디오 스트리밍 엔드포인트 재열거가 실패하거나 모니터 오디오 입력이 비활성화되면 발생하며, 내장 스피커는 정상일 수 있습니다. 코드 0x8007001D는 매개변수/장치 상태 관련 오류로, 오디오 끝점 열거 실패와 함께 나타나는 경우가 많습니다.",
+    "symptoms_en": "The audio device on an HDMI or DisplayPort-connected monitor/speaker disappears from Sound settings, or silence occurs after reconnecting the cable or resuming from sleep. This often happens when the graphics driver's audio streaming endpoint reenumeration fails or the monitor audio input is disabled; internal speakers may still work. Code 0x8007001D is a parameter/device-state error and often appears with audio endpoint enumeration failure.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, MEDIA | Select-Object FriendlyName, Status, Class, InstanceId; Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | Select-Object InstanceName, ManufacturerName, ProductCodeID",
+    "manualSteps": [
+      "모니터 입력 소스가 HDMI/DisplayPort 오디오로 설정되어 있는지 확인하고, 케이블을 다른 포트나 다른 케이블로 바꿔 테스트합니다.",
+      "장치 관리자에서 디스플레이 어댑터 및 오디오 입력/출력 장치의 오류 상태를 확인하고, 그래픽 드라이버를 클린 재설치 또는 제조사 최신 버전으로 업데이트합니다.",
+      "설정 > 시스템 > 소리에서 모니터를 기본 출력 장치로 다시 선택하고, '사용 안 함' 상태인 오디오 장치를 사용 설정으로 변경합니다.",
+      "재부팅 후 모니터 케이블을 다시 연결하고, 절전 해제 시에도 오디오 장치가 유지되는지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Confirm the monitor input source is set to HDMI/DisplayPort audio, then try another port or cable to test.",
+      "In Device Manager, check for error states on the display adapter and audio input/output devices; clean-reinstall or update the graphics driver to the latest manufacturer version.",
+      "In Settings > System > Sound, select the monitor as the default output device and enable any audio device shown as disabled.",
+      "Reboot, reconnect the monitor cable, and verify the audio device remains available after sleep/resume."
+    ],
+    "searchKeywords": [
+      "0x8007001D",
+      "HDMI 오디오",
+      "DisplayPort 오디오",
+      "모니터 오디오 장치 사라짐",
+      "그래픽 드라이버"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628589703-4",
+    "createdAt": "2026-12-30T20:01:30.468+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:03:15.205+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x80070005",
+    "title": "마이크 프라이버시 잠금 및 액세스 거부(0x80070005)로 녹음 실패",
+    "title_en": "Microphone privacy lock and access denied (0x80070005) preventing recording",
+    "symptoms": "마이크를 사용하는 앱(회의, 녹음, 음성 입력)이 '마이크 액세스가 거부되었습니다' 또는 장치 액세스 오류를 표시하며 녹음이 시작되지 않습니다. Windows 설정에서 마이크 권한이 꺼져 있거나, 앱별 마이크 권한이 차단되었거나, 보안 정책/계정 권한 문제로 오디오 캡처 장치에 접근할 수 없을 때 발생합니다. 시스템 소리는 정상이지만 입력 장치만 사용 불가한 경우가 많습니다.",
+    "symptoms_en": "Apps that use the microphone (meetings, recording, voice input) show a microphone access denied or device access error and cannot start recording. This occurs when the microphone privacy setting is off, per-app microphone permission is blocked, or a security policy/account permission prevents access to the audio capture device. System sound is usually normal while input remains unavailable.",
+    "script": "Get-PnpDevice -Class AudioEndpoint | Select-Object FriendlyName, Status, InstanceId; Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PermissionManager' -ErrorAction SilentlyContinue",
+    "manualSteps": [
+      "설정 > 개인 정보 및 보안 > 마이크에서 '마이크 액세스'와 '앱이 마이크에 액세스하도록 허용'을 켜고, 문제가 있는 앱의 권한을 개별적으로 확인합니다.",
+      "설정 > 시스템 > 소리 > 입력에서 마이크 장치를 선택하고, 테스트 녹음 또는 음성 검색으로 입력 레벨을 확인합니다.",
+      "장치 관리자에서 오디오 입력 및 출력 장치의 오류 상태를 확인하고, 마이크 드라이버를 업데이트하거나 제거합니다(필요 시 재부팅 후 자동 재설치).",
+      "회사/학교 계정이나 그룹 정책으로 마이크 액세스가 제한되었는지 관리자 또는 정책 담당자에게 확인하고, 정책 해제 후 앱을 재시작합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > Privacy & security > Microphone, enable Microphone access and Let apps access your microphone, then check the affected app's individual permission.",
+      "Go to Settings > System > Sound > Input, select the microphone, and test input level with test recording or voice search.",
+      "In Device Manager, check for error states on audio input/output devices; update or remove the microphone driver and reboot for automatic reinstall if needed.",
+      "Check whether microphone access is restricted by a work/school account or group policy; contact an administrator or policy owner to allow it, then restart the app."
+    ],
+    "searchKeywords": [
+      "0x80070005",
+      "마이크 권한",
+      "마이크 액세스 거부",
+      "녹음 안 됨",
+      "프라이버시 설정"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0x80070005-access-denied"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628595211-5",
+    "createdAt": "2026-12-30T20:01:30.468+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:03:19.621+09:00",
+    "verificationStatus": "verified"
   }
 ]
