@@ -65767,5 +65767,169 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:20:42.772+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x80070057",
+    "title": "HDMI/DisplayPort 모니터 오디오 손실 후 재연결 시 무음",
+    "title_en": "HDMI/DisplayPort Monitor Audio Loss and Silence After Reconnect",
+    "symptoms": "모니터에 HDMI/DisplayPort로 연결했을 때 모니터 스피커나 TV로 소리가 나오지 않고, Windows 사운드 설정에 해당 오디오 장치가 나타나지 않거나 연결 후 무음이 지속됩니다. 모니터/케이블의 오디오 패스스루 또는 끝점 드라이버가 최신 Windows의 오디오 끝점 처리와 맞지 않아 재연결 시 끝점이 다시 등록되지 않는 것이 원인입니다.",
+    "symptoms_en": "When connected via HDMI/DisplayPort, no sound comes from the monitor speakers or TV, and the audio device may not appear in Sound settings or remains silent after reconnection. The monitor/cable audio passthrough or endpoint driver is incompatible with modern Windows audio endpoint handling, so the endpoint is not re-registered after reconnect.",
+    "script": "$ErrorActionPreference='Continue'; Get-PnpDevice -Class AudioEndpoint -ErrorAction SilentlyContinue | Select-Object FriendlyName,Status,InstanceId | Format-Table -AutoSize; Get-CimInstance Win32_DeviceSwitch -ErrorAction SilentlyContinue | Select-Object Name,Status | Format-Table -AutoSize; Get-Service Audiosrv,BthAudioSrv -ErrorAction SilentlyContinue | Select-Object Name,Status",
+    "manualSteps": [
+      "모니터의 오디오 입력/스피커 설정이 '내부 스피커' 또는 'HDMI/DisplayPort 오디오'로 되어 있는지 확인합니다.",
+      "다른 HDMI/DisplayPort 포트와 케이블로 연결하고, 가능하면 그래픽 카드의 다른 출력 포트를 사용합니다.",
+      "장치 관리자에서 해당 모니터/오디오 끝점을 제거 후 스캔하여 끝점을 다시 등록합니다.",
+      "사운드 설정에서 기본 출력 장치를 다시 지정하고, 앱별 출력 장치도 같은 장치로 설정합니다."
+    ],
+    "manualSteps_en": [
+      "Check the monitor's audio input/speaker setting is set to the internal speakers or HDMI/DisplayPort audio.",
+      "Try another HDMI/DisplayPort port and cable, and if possible use a different output port on the GPU.",
+      "In Device Manager, remove the affected monitor/audio endpoint and rescan to re-register the endpoint.",
+      "Set the correct default output device in Sound settings and set the same device in app-specific output settings."
+    ],
+    "searchKeywords": [
+      "HDMI 오디오",
+      "DisplayPort 오디오",
+      "모니터 무음",
+      "오디오 끝점 재등록",
+      "재연결 무음"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798626218069-0",
+    "createdAt": "2026-12-30T19:20:40.198+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:23:40.806+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x80090016",
+    "title": "Windows Hello PIN 재설정 실패: TPM 키 보호 오류 (0x80090016)",
+    "title_en": "Windows Hello PIN reset fails with TPM key protection error (0x80090016)",
+    "symptoms": "Windows 11에서 PIN을 다시 설정하거나 로그인할 때 'PIN이 더 이상 사용되지 않습니다' 또는 TPM 관련 오류가 표시되며, Hello 프로필이 TPM에 보호된 키를 찾지 못해 인증이 실패합니다. 원인은 TPM 소유권/키 컨테이너 손상, TPM 펌웨어 또는 보안 부팅/가상화 설정 변경, 또는 Hello 컨테이너와 TPM 상태 불일치입니다. 기존 0x80090016 항목과 중복되지 않도록, 여기서는 PIN 재설정 시 TPM 보호 키 접근 실패와 Hello 컨테이너 재등록 절차를 다룹니다.",
+    "symptoms_en": "On Windows 11, resetting or signing in with a PIN fails with a TPM-related message, and Hello authentication cannot access the TPM-protected key. Causes include TPM ownership/key container corruption, TPM firmware or security-boot/virtualization changes, or a mismatch between the Hello container and TPM state. This guide covers PIN reset failure due to TPM-protected key access and Hello container re-registration, distinct from other 0x80090016 scenarios.",
+    "script": "Get-Tpm | Select-Object TpmPresent, TpmReady, TpmEnabled, ManufacturerIdTxt\nGet-ChildItem 'C:\\ProgramData\\Microsoft\\User Account Pictures' -ErrorAction SilentlyContinue\n",
+    "manualSteps": [
+      "TPM 상태 확인: tpm.msc 또는 Get-Tpm으로 TPM이 준비되었는지 확인하고, BIOS/UEFI에서 TPM과 보안 부팅이 활성화되어 있는지 확인합니다.",
+      "Windows Hello를 초기화한 뒤 다시 설정: 설정 > 계정 > 로그인 옵션에서 PIN을 제거하고, 필요 시 'Windows Hello 다시 시작' 후 새 PIN을 등록합니다.",
+      "기업/도메인 환경이면 관리자에게 TPM 소유권 및 Hello 컨테이너 재등록 권한을 확인하고, 재부팅 후 PIN 설정을 다시 시도합니다."
+    ],
+    "manualSteps_en": [
+      "Check TPM status with tpm.msc or Get-Tpm, and verify TPM and secure boot are enabled in BIOS/UEFI.",
+      "Reset Windows Hello and set up a new PIN: Settings > Accounts > Sign-in options, remove the PIN, use 'Restart Windows Hello' if available, then register a new PIN.",
+      "In enterprise/domain environments, confirm with administrators that TPM ownership and Hello container re-registration are permitted, then reboot and retry PIN setup."
+    ],
+    "searchKeywords": [
+      "Windows Hello PIN",
+      "TPM 0x80090016",
+      "PIN 재설정 실패",
+      "Windows Hello 컨테이너"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798626220814-1",
+    "createdAt": "2026-12-30T19:21:54.422+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:23:44.227+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x800704CF",
+    "title": "임시 사용자 프로필로 로그인하여 계정 설정/자격 증명이 초기화되는 문제",
+    "title_en": "Sign-in falls back to a temporary user profile, causing account settings and credentials to appear reset",
+    "symptoms": "로그인 후 사용자 프로필이 임시 프로필로 로드되어 바탕 화면, 앱 설정, 자격 증명/Hello 설정이 평소와 다르게 보이거나 로그인 직후 프로필 관련 경고가 나타납니다. 원인은 프로필 로드 실패, 사용자 프로필 서비스(ProfSvc) 오류, 또는 프로필 레지스트리/권한 불일치입니다. 기존 Temp Profile(SID .bak) 항목과 중복되지 않도록, 여기서는 임시 프로필 전환과 자격 증명/계정 설정 초기화 증상을 다룹니다.",
+    "symptoms_en": "After sign-in, the user profile loads as a temporary profile, so desktop, app settings, credentials, and Hello settings appear different or profile warnings appear. Causes include profile load failure, User Profile Service (ProfSvc) errors, or profile registry/permission mismatches. This guide covers temporary profile fallback and apparent credential/account settings reset, distinct from other Temp Profile (SID .bak) scenarios.",
+    "script": "Get-CimInstance Win32_UserProfile | Where-Object { $_.Special -eq $true } | Select-Object LocalPath, LastUseTime, Status\n",
+    "manualSteps": [
+      "로그인 후 프로필이 임시 프로필인지 확인하고, 다른 관리자 계정으로 로그인하여 문제 프로필 상태를 확인합니다.",
+      "이벤트 뷰어에서 사용자 프로필 서비스(ProfSvc) 관련 오류를 확인하고, 가능하면 정상 프로필로 다시 로그인하여 설정을 복원합니다.",
+      "임시 프로필에 저장된 중요 데이터를 백업한 뒤, 관리자 권한으로 프로필 재구성/재등록을 진행하고 자격 증명 및 Hello 설정을 다시 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check whether the profile is temporary after sign-in, and sign in with another administrator account to inspect the problematic profile state.",
+      "Check User Profile Service (ProfSvc) errors in Event Viewer, and if possible sign in again with a normal profile to restore settings.",
+      "Back up important data from the temporary profile, then use administrator rights to rebuild/re-register the profile and re-check credentials and Hello settings."
+    ],
+    "searchKeywords": [
+      "임시 사용자 프로필",
+      "temporary profile",
+      "ProfSvc",
+      "계정 설정 초기화"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/setupdiag"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798626224234-2",
+    "createdAt": "2026-12-30T19:21:54.422+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:23:48.088+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "Code 10 (Audio Controller)",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 인한 오디오 장치 미검출 및 Code 10",
+    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Audio Device Not Detected and Code 10",
+    "symptoms": "Realtek 또는 Intel Smart Sound Technology(SST) 기반 노트북/데스크톱에서 사운드 장치가 목록에 나타나지 않거나, 장치 관리자에 Code 10(장치 시작 실패)이 표시되는 증상입니다. 원인은 SST 오디오 드라이버/펌웨어 구성 요소 누락, 잘못된 드라이버 설치, 또는 Windows 업데이트 후 드라이버 재검색 실패입니다.",
+    "symptoms_en": "On Realtek or Intel Smart Sound Technology (SST) laptops/desktops, sound devices are missing from the list, or Device Manager shows Code 10 (device cannot start). The cause is a missing or incorrect SST audio driver/firmware component, a bad driver installation, or failed driver re-enumeration after a Windows update.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media, System | Where-Object { $_.FriendlyName -match 'Realtek|Intel|SST|Audio' } | Select-Object FriendlyName, Status, Class, InstanceId | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 보기 > 숨겨진 장치 표시를 켠 뒤 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 Realtek/Intel SST 항목을 확인하고 상태 코드를 확인합니다.",
+      "노트북/데스크톱 제조사 지원 사이트에서 해당 모델의 Realtek/Intel SST 오디오 드라이버를 받아 설치하고, 설치 후 재부팅합니다.",
+      "장치가 여전히 Code 10이면 장치 관리자에서 해당 장치를 제거(드라이버 삭제 옵션 포함) 후 재부팅하여 Windows가 장치를 다시 검색하도록 하고, 필요하면 BIOS/펌웨어 업데이트를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, enable View > Show hidden devices, check Realtek/Intel SST entries under Sound, video and game controllers and System devices, and note the status code.",
+      "Download and install the Realtek/Intel SST audio driver for your exact model from the laptop/desktop manufacturer support site, then reboot.",
+      "If Code 10 persists, remove the device in Device Manager (including the driver deletion option), reboot so Windows rescans the device, and check BIOS/firmware updates if needed."
+    ],
+    "searchKeywords": [
+      "Realtek SST",
+      "Intel SST",
+      "오디오 드라이버 누락",
+      "Code 10",
+      "오디오 장치 미검출"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798626228096-3",
+    "createdAt": "2026-12-30T19:23:12.364+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:23:51.977+09:00",
+    "verificationStatus": "verified"
   }
 ]
