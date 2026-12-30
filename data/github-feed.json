@@ -3,7 +3,7 @@
   "modelUsed": "Pollinations (gpt-oss) [Keyless]",
   "targetCategory": "오디오/사운드",
   "newlyAddedCount": 2,
-  "totalIssuesCount": 1712,
+  "totalIssuesCount": 1716,
   "newIssues": [
     {
       "id": "ai-cron-1798621317034-0",
@@ -19,5 +19,5 @@
     }
   ],
   "source": "watchdog-topup",
-  "updatedAt": "2026-12-30T11:23:57.097Z"
+  "updatedAt": "2026-12-30T11:29:30.461Z"
 }
