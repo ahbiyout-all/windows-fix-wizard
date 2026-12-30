@@ -28,27 +28,27 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798622515091
+    "cachedAt": 1798623192205
   },
   "wf-status:ahbiyout-all/windows-fix-wizard:deploy-pages.yml:auth": {
     "payload": {
       "success": true,
       "run": {
-        "id": 52719185685,
+        "id": 52720655344,
         "name": "Deploy Windows Fix Wizard to GitHub Pages",
-        "display_title": "🔗 [Auto-Repair] Replaced 5 broken reference link(s) with verified Mic…",
-        "run_number": 623,
+        "display_title": "chore(release): bump version to v3.127.4 and update docs",
+        "run_number": 624,
         "event": "push",
         "status": "completed",
         "conclusion": "success",
         "workflow_id": 391474343,
         "path": ".github/workflows/deploy-pages.yml",
         "head_branch": "main",
-        "head_sha": "b63ab3f3a51ecdc19f7ac90e9c51a649237aeb07",
-        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52719185685",
-        "created_at": "2026-12-30T09:15:11Z",
-        "updated_at": "2026-12-30T09:16:12Z",
-        "run_started_at": "2026-12-30T09:15:11Z",
+        "head_sha": "cf85b52f836e9bc410bee5d95398bad79b9940d8",
+        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52720655344",
+        "created_at": "2026-12-30T09:24:18Z",
+        "updated_at": "2026-12-30T09:25:14Z",
+        "run_started_at": "2026-12-30T09:24:18Z",
         "actor": {
           "login": "ahbiyout-all",
           "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
@@ -59,12 +59,33 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798622515685
+    "cachedAt": 1798623192835
   },
   "wf-runs:ahbiyout-all/windows-fix-wizard:all:5:auth": {
     "payload": {
       "success": true,
       "runs": [
+        {
+          "id": 52720655344,
+          "name": "Deploy Windows Fix Wizard to GitHub Pages",
+          "display_title": "chore(release): bump version to v3.127.4 and update docs",
+          "run_number": 624,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_id": 391474343,
+          "path": ".github/workflows/deploy-pages.yml",
+          "head_branch": "main",
+          "head_sha": "cf85b52f836e9bc410bee5d95398bad79b9940d8",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52720655344",
+          "created_at": "2026-12-30T09:24:18Z",
+          "updated_at": "2026-12-30T09:25:14Z",
+          "run_started_at": "2026-12-30T09:24:18Z",
+          "actor": {
+            "login": "ahbiyout-all",
+            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
+          }
+        },
         {
           "id": 52719185685,
           "name": "Deploy Windows Fix Wizard to GitHub Pages",
@@ -148,27 +169,6 @@
             "login": "github-actions[bot]",
             "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
           }
-        },
-        {
-          "id": 52696200598,
-          "name": "Windows Fix Autonomous Collector & GitOps Sync",
-          "display_title": "Windows Fix Autonomous Collector & GitOps Sync",
-          "run_number": 189,
-          "event": "schedule",
-          "status": "completed",
-          "conclusion": "success",
-          "workflow_id": 391474348,
-          "path": ".github/workflows/windows-fix-collector.yml",
-          "head_branch": "main",
-          "head_sha": "e6b5f539604ee1229c8d08490a271a144035cb7a",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52696200598",
-          "created_at": "2026-12-30T06:38:00Z",
-          "updated_at": "2026-12-30T06:43:37Z",
-          "run_started_at": "2026-12-30T06:38:00Z",
-          "actor": {
-            "login": "ahbiyout-all",
-            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
-          }
         }
       ],
       "rateLimited": false,
@@ -176,6 +176,6 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798622516309
+    "cachedAt": 1798623193472
   }
 }

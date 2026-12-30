@@ -384,7 +384,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.127.4';
+  return '3.127.5';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -6735,7 +6735,8 @@ async function startServer() {
           success: true,
           ...d,
           rotation: result.rotation,
-          ...buildResilienceStatusFields(d.registry)
+          ...buildResilienceStatusFields(d.registry),
+          strategyCatalog: PROVIDER_STRATEGY_CATALOG
         });
       }
 
@@ -6751,7 +6752,8 @@ async function startServer() {
       res.json({
         success: true,
         ...discovery,
-        ...buildResilienceStatusFields(discovery.registry)
+        ...buildResilienceStatusFields(discovery.registry),
+        strategyCatalog: PROVIDER_STRATEGY_CATALOG
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -6824,6 +6826,17 @@ async function startServer() {
         } else if (pid === 'opencode') {
           registry.opencodeModels = moveModelFirst(registry.opencodeModels);
           registry.providerModels.opencode = [...registry.opencodeModels];
+        } else if (pid === 'gemini') {
+          const existingIdx = (registry.geminiModels || []).findIndex((m) => m.id === mid);
+          if (existingIdx >= 0) {
+            const picked = { ...registry.geminiModels[existingIdx], enabled: true };
+            const rest = registry.geminiModels.filter((_, i) => i !== existingIdx);
+            registry.geminiModels = [picked, ...rest].map((m, i) => ({ ...m, priority: i + 1 }));
+          }
+          if (registry.routingPolicy === 'keyless-auto') {
+            registry.routingPolicy = 'gemini-first';
+          }
+          registry.providerOrder = normalizeProviderOrder(['gemini', ...registry.providerOrder], registry.routingPolicy);
         } else if (ALL_EXTERNAL_PROVIDER_IDS.includes(pid as Exclude<ProviderId, 'gemini'>)) {
           const k = pid as Exclude<ProviderId, 'gemini'>;
           registry.providerModels[k] = moveModelFirst(registry.providerModels[k]);
@@ -6905,7 +6918,8 @@ async function startServer() {
           discovery: result.discovery,
           rotation: result.rotation,
           registry: result.discovery.registry,
-          ...buildResilienceStatusFields(result.discovery.registry)
+          ...buildResilienceStatusFields(result.discovery.registry),
+          strategyCatalog: PROVIDER_STRATEGY_CATALOG
         });
       }
 
@@ -6925,7 +6939,8 @@ async function startServer() {
         success: true,
         rotation,
         registry: rotation.registry,
-        ...buildResilienceStatusFields(rotation.registry)
+        ...buildResilienceStatusFields(rotation.registry),
+        strategyCatalog: PROVIDER_STRATEGY_CATALOG
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -6974,7 +6989,7 @@ async function startServer() {
         };
         registry.customKeylessEndpoints.push(newEp);
         saveAiModelRegistry(registry);
-        return res.json({ success: true, endpoint: newEp, registry });
+        return res.json({ success: true, endpoint: newEp, registry, ...buildResilienceStatusFields(registry) });
       }
 
       if (action === 'toggle') {
@@ -6982,7 +6997,7 @@ async function startServer() {
         if (!target) return res.status(404).json({ success: false, error: "엔드포인트를 찾을 수 없습니다." });
         target.enabled = !target.enabled;
         saveAiModelRegistry(registry);
-        return res.json({ success: true, endpoint: target, registry });
+        return res.json({ success: true, endpoint: target, registry, ...buildResilienceStatusFields(registry) });
       }
 
       if (action === 'delete') {
@@ -6991,8 +7006,26 @@ async function startServer() {
         if (registry.customKeylessEndpoints.length === before) {
           return res.status(404).json({ success: false, error: "엔드포인트를 찾을 수 없습니다." });
         }
-        saveAiModelRegistry(registry);
-        return res.json({ success: true, registry });
+        const prefix = `custom:${id}:`;
+        for (const cbKey of Object.keys(registry.circuitBreakers || {})) {
+          if (cbKey.startsWith(prefix)) delete registry.circuitBreakers[cbKey];
+        }
+        for (const bmKey of Object.keys(registry.modelBenchmarks || {})) {
+          if (bmKey.startsWith(prefix)) delete registry.modelBenchmarks[bmKey];
+        }
+        if (registry.activePrimaryProvider === `custom:${id}`) {
+          const nextPool = getRankedKeylessPool(registry, { includeCooldownProviders: true });
+          const nextTop = nextPool[0];
+          if (nextTop) {
+            registry.activePrimaryProvider = nextTop.kind === 'custom' ? `custom:${nextTop.endpointId}` : nextTop.provider;
+            registry.activePrimaryModel = nextTop.modelId;
+          } else {
+            registry.activePrimaryProvider = registry.providerOrder[0] || 'gemini';
+            registry.activePrimaryModel = null;
+          }
+        }
+        saveAiModelRegistry(registry, { skipCircuitMerge: true });
+        return res.json({ success: true, registry, ...buildResilienceStatusFields(registry) });
       }
 
       if (action === 'test') {
@@ -7005,13 +7038,18 @@ async function startServer() {
         target.lastLatencyMs = probe.latencyMs;
         target.lastScore = evalScore ? evalScore.score : 0;
         target.lastError = probe.isValid ? undefined : probe.reason;
+        if (probe.isValid) {
+          target.consecutiveFailures = 0;
+          target.cooldownUntil = undefined;
+        }
         saveAiModelRegistry(registry);
         return res.json({
           success: probe.isValid,
           probe,
           score: evalScore?.score ?? 0,
           jsonValid: evalScore?.jsonValid ?? false,
-          registry
+          registry,
+          ...buildResilienceStatusFields(registry)
         });
       }
 
@@ -7087,16 +7125,18 @@ async function startServer() {
       const { modelId } = req.body || {};
       const registry = loadAiModelRegistry();
       if (modelId && typeof modelId === 'string') {
-        const bareModelId = modelId.includes(':') ? modelId.slice(modelId.indexOf(':') + 1) : modelId;
-        const keysToReset = new Set<string>([modelId, bareModelId]);
-        for (const existingKey of Object.keys(registry.circuitBreakers || {})) {
-          if (existingKey === modelId || existingKey === bareModelId || existingKey.endsWith(`:${bareModelId}`)) {
-            keysToReset.add(existingKey);
+        const hasProviderPrefix = modelId.includes(':');
+        const keysToReset = new Set<string>([modelId]);
+        if (!hasProviderPrefix) {
+          for (const existingKey of Object.keys(registry.circuitBreakers || {})) {
+            if (existingKey === modelId || existingKey.endsWith(`:${modelId}`)) {
+              keysToReset.add(existingKey);
+            }
           }
-        }
-        for (const existingKey of Object.keys(registry.modelBenchmarks || {})) {
-          if (existingKey === modelId || existingKey === bareModelId || existingKey.endsWith(`:${bareModelId}`)) {
-            keysToReset.add(existingKey);
+          for (const existingKey of Object.keys(registry.modelBenchmarks || {})) {
+            if (existingKey === modelId || existingKey.endsWith(`:${modelId}`)) {
+              keysToReset.add(existingKey);
+            }
           }
         }
         for (const k of keysToReset) {
@@ -7112,6 +7152,7 @@ async function startServer() {
           if (matchedEp) {
             matchedEp.enabled = true;
             matchedEp.consecutiveFailures = 0;
+            matchedEp.cooldownUntil = undefined;
             matchedEp.lastError = undefined;
           }
         }
@@ -7128,11 +7169,12 @@ async function startServer() {
         for (const ep of registry.customKeylessEndpoints || []) {
           ep.enabled = true;
           ep.consecutiveFailures = 0;
+          ep.cooldownUntil = undefined;
           ep.lastError = undefined;
         }
       }
       saveAiModelRegistry(registry, { skipCircuitMerge: true });
-      res.json({ success: true, registry });
+      res.json({ success: true, registry, ...buildResilienceStatusFields(registry) });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
     }
@@ -7198,12 +7240,30 @@ async function startServer() {
         workloadType: 'heavy-grounded',
         config: { maxOutputTokens: testMode === 'korean-json' ? 320 : 16 }
       });
+      const latencyMs = Date.now() - started;
+      let jsonValid: boolean | undefined;
+      let preview: string | undefined;
+      if (testMode === 'korean-json') {
+        try {
+          const parsed = parseAiJson(result.text || '');
+          jsonValid = Boolean(parsed && typeof parsed === 'object' && (parsed.code || parsed.title));
+          preview = jsonValid ? JSON.stringify(parsed).substring(0, 180) : (result.text || '').substring(0, 120);
+        } catch {
+          jsonValid = false;
+          preview = (result.text || '').substring(0, 120);
+        }
+      }
       res.json({
         success: true,
         provider: result.keyUsed,
+        mode: testMode,
         modelUsed: result.modelUsed,
-        latencyMs: Date.now() - started,
-        message: `${result.modelUsed} 체인 응답 정상 (${Date.now() - started}ms)`
+        latencyMs,
+        jsonValid,
+        preview,
+        message: testMode === 'korean-json'
+          ? `${result.modelUsed} 한국어 JSON 검증 ${jsonValid ? '통과' : '보완 필요'} (${latencyMs}ms)`
+          : `${result.modelUsed} 체인 응답 정상 (${latencyMs}ms)`
       });
     } catch (err: any) {
       res.json({ success: false, error: getCleanErrorMessage(err) });
@@ -12356,8 +12416,12 @@ jobs:
           isActive: k.isActive !== false,
           isCustom: Boolean(k.isCustom)
         }));
+      const cleanMode = (config.mode === 'load-balance' || config.mode === 'single' || config.mode === 'priority')
+        ? config.mode
+        : 'priority';
       const cleanConfig = {
         keys: sanitizedKeys,
+        mode: cleanMode,
         updatedAt: getKSTISOString()
       };
       const localPath = path.join(DATA_DIR, 'api_keys_config.json');

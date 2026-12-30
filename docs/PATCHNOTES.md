@@ -1,6 +1,13 @@
-# Patch Note - System Update (v3.127.4)
+# Patch Note - System Update (v3.127.5)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.4`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.5`.)
+
+---
+
+## [v3.127.5] - 2026-12-30 (KST)
+
+### 🔧 AI 라우터 · 키 관리 전수 점검 및 오류 8건 수정
+- **격리 카운트·승격·삭제·리셋·JSON 검증·모드 저장 정합화 (`lib/ai-resilience-router.ts`, `server.ts`, `src/App.tsx`)**: `saveAiModelRegistry`의 `quarantinedCount` 덮어쓰기 버그, 커스텀 엔드포인트 삭제 시 고아 데이터/주력 모델 잔존 및 테스트 성공 후 쿨다운 잔존, 서킷 리셋 과잉 매칭, `gemini` 수동 승격 누락, `korean-json` Gemini 검증 누락, `/api/settings/api-keys` `mode` 유실, API 키 핸들러 상태 직접 변이, 프로바이더 분모(`13`→`14`) 및 목록 키 충돌을 수정했습니다.
 
 ---
 

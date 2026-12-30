@@ -859,7 +859,7 @@ const StagingCountdownBadge: React.FC<{
   );
 };
 
-const APP_VERSION = "3.127.4";
+const APP_VERSION = "3.127.5";
 const DEVELOPER_NAME = "AhBiYout";
 const GITHUB_USERNAME = "AhBiYout-all";
 const GITHUB_REPO_NAME = "windows-fix-wizard";
@@ -3054,13 +3054,18 @@ export default function App() {
       );
       return;
     }
-    const newConfig = { ...apiKeyConfig };
-    newConfig.keys.push({
-      name: `Custom Key ${newConfig.keys.length + 1}`,
-      key: cleanKey,
-      isActive: true,
-      isCustom: true
-    });
+    const newConfig = {
+      ...apiKeyConfig,
+      keys: [
+        ...apiKeyConfig.keys,
+        {
+          name: `Custom Key ${apiKeyConfig.keys.length + 1}`,
+          key: cleanKey,
+          isActive: true,
+          isCustom: true
+        }
+      ]
+    };
     
     await saveApiKeyConfig(newConfig);
     setApiKeyConfigState(newConfig);
@@ -3082,16 +3087,20 @@ export default function App() {
   };
 
   const handleToggleKey = async (index: number) => {
-    const newConfig = { ...apiKeyConfig };
-    newConfig.keys[index].isActive = !newConfig.keys[index].isActive;
+    const newConfig = {
+      ...apiKeyConfig,
+      keys: apiKeyConfig.keys.map((item, i) => (i === index ? { ...item, isActive: !item.isActive } : item))
+    };
     setApiKeyConfigState(newConfig);
     await saveApiKeyConfig(newConfig);
     setTimeout(fetchApiKeyStatus, 300);
   };
 
   const handleRemoveKey = async (index: number) => {
-    const newConfig = { ...apiKeyConfig };
-    newConfig.keys.splice(index, 1);
+    const newConfig = {
+      ...apiKeyConfig,
+      keys: apiKeyConfig.keys.filter((_, i) => i !== index)
+    };
     setApiKeyConfigState(newConfig);
     await saveApiKeyConfig(newConfig);
     setTimeout(fetchApiKeyStatus, 300);
@@ -3104,7 +3113,7 @@ export default function App() {
   };
 
   const handleSaveAllApiKeySettings = async () => {
-    let configToSave = { ...apiKeyConfig };
+    let configToSave = { ...apiKeyConfig, keys: [...apiKeyConfig.keys] };
     const cleanKey = newKeyInput.trim();
     if (cleanKey) {
       if (isValidApiKeyFormat(cleanKey)) {
@@ -4407,7 +4416,7 @@ export default function App() {
         effectivePrimaryModel: data.effectivePrimaryModel ?? prev?.effectivePrimaryModel ?? null,
         fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev?.fallbackOverridden,
         geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev?.geminiConfigured,
-        strategyCatalog: prev?.strategyCatalog || []
+        strategyCatalog: Array.isArray(data.strategyCatalog) && data.strategyCatalog.length > 0 ? data.strategyCatalog : (prev?.strategyCatalog || [])
       }));
       window.dispatchEvent(new CustomEvent('winfix:quota-refresh'));
       setResilienceNotice({
@@ -4447,7 +4456,7 @@ export default function App() {
         effectivePrimaryModel: data.effectivePrimaryModel ?? prev?.effectivePrimaryModel ?? null,
         fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev?.fallbackOverridden,
         geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev?.geminiConfigured,
-        strategyCatalog: prev?.strategyCatalog || []
+        strategyCatalog: Array.isArray(data.strategyCatalog) && data.strategyCatalog.length > 0 ? data.strategyCatalog : (prev?.strategyCatalog || [])
       }));
       window.dispatchEvent(new CustomEvent('winfix:quota-refresh'));
       const rot = data.rotation;
@@ -4520,7 +4529,15 @@ export default function App() {
       });
       const data = await parseJsonResponse(resp);
       if (data.registry) {
-        setResilienceStatus((prev) => (prev ? { ...prev, registry: data.registry } : prev));
+        setResilienceStatus((prev) => (prev ? {
+          ...prev,
+          registry: data.registry,
+          readiness: data.readiness || prev.readiness,
+          effectivePrimaryProvider: data.effectivePrimaryProvider ?? prev.effectivePrimaryProvider ?? null,
+          effectivePrimaryModel: data.effectivePrimaryModel ?? prev.effectivePrimaryModel ?? null,
+          fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev.fallbackOverridden,
+          geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev.geminiConfigured
+        } : prev));
       }
       if (!resp.ok || (payload.action !== 'test' && !data.success)) {
         throw new Error(data.error || `HTTP ${resp.status}`);
@@ -4702,7 +4719,15 @@ export default function App() {
       if (!resp.ok || !data.success) {
         throw new Error(data.error || `HTTP ${resp.status}`);
       }
-      setResilienceStatus((prev) => (prev ? { ...prev, registry: data.registry } : prev));
+      setResilienceStatus((prev) => (prev ? {
+        ...prev,
+        registry: data.registry,
+        readiness: data.readiness || prev.readiness,
+        effectivePrimaryProvider: data.effectivePrimaryProvider ?? prev.effectivePrimaryProvider ?? null,
+        effectivePrimaryModel: data.effectivePrimaryModel ?? prev.effectivePrimaryModel ?? null,
+        fallbackOverridden: typeof data.fallbackOverridden === 'boolean' ? data.fallbackOverridden : prev.fallbackOverridden,
+        geminiConfigured: typeof data.geminiConfigured === 'boolean' ? data.geminiConfigured : prev.geminiConfigured
+      } : prev));
       setResilienceNotice({
         type: 'success',
         message: modelId ? `'${modelId}' 404 서킷 브레이커 격리를 해제했습니다.` : '모든 404 서킷 브레이커 격리를 초기화했습니다.'
@@ -19544,7 +19569,7 @@ export default function App() {
                               {language === 'en' ? 'Server Free & Keyless Pool' : '서버 무료 · 키리스 프로바이더'}
                             </div>
                             <div className="mt-1.5 font-mono text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-                              {configuredCount} / {Object.keys(resilienceStatus?.readiness || {}).length || 13} Ready
+                              {configuredCount} / {Object.keys(resilienceStatus?.readiness || {}).length || 14} Ready
                             </div>
                             <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums truncate">
                               {`내장 ${reg?.keylessFallbackEnabled !== false ? 'ON' : 'OFF'} · 자동발굴 ${autoActiveCount}종 · 수동 ${manualActiveCount}종`}
@@ -20401,12 +20426,12 @@ export default function App() {
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {[
-                            ...(resilienceStatus.registry.openrouterFreeModels || []).slice(0, 3),
-                            ...(resilienceStatus.registry.opencodeModels || resilienceStatus.registry.providerModels?.opencode || []).slice(0, 3),
-                            ...(resilienceStatus.registry.providerModels?.nvidia || []).slice(0, 2),
-                            ...(resilienceStatus.registry.deepinfraModels || resilienceStatus.registry.providerModels?.deepinfra || []).slice(0, 2)
-                          ].map((slug) => (
-                            <code key={slug} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+                            ...(resilienceStatus.registry.openrouterFreeModels || []).slice(0, 3).map((slug) => ({ provider: 'openrouter', slug })),
+                            ...(resilienceStatus.registry.opencodeModels || resilienceStatus.registry.providerModels?.opencode || []).slice(0, 3).map((slug) => ({ provider: 'opencode', slug })),
+                            ...(resilienceStatus.registry.providerModels?.nvidia || []).slice(0, 2).map((slug) => ({ provider: 'nvidia', slug })),
+                            ...(resilienceStatus.registry.deepinfraModels || resilienceStatus.registry.providerModels?.deepinfra || []).slice(0, 2).map((slug) => ({ provider: 'deepinfra', slug }))
+                          ].map(({ provider, slug }) => (
+                            <code key={`${provider}:${slug}`} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                               {slug}
                             </code>
                           ))}
@@ -20419,11 +20444,11 @@ export default function App() {
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {[
-                            ...(resilienceStatus.registry.pollinationsModels || resilienceStatus.registry.providerModels?.pollinations || ['openai', 'openai-fast']).slice(0, 3),
-                            ...(resilienceStatus.registry.ovhModels || resilienceStatus.registry.providerModels?.ovh || ['Meta-Llama-3_3-70B-Instruct']).slice(0, 2),
-                            ...(resilienceStatus.registry.duckaiModels || resilienceStatus.registry.providerModels?.duckai || ['gpt-4o-mini']).slice(0, 2)
-                          ].map((slug) => (
-                            <code key={slug} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
+                            ...(resilienceStatus.registry.pollinationsModels || resilienceStatus.registry.providerModels?.pollinations || ['openai', 'openai-fast']).slice(0, 3).map((slug) => ({ provider: 'pollinations', slug })),
+                            ...(resilienceStatus.registry.ovhModels || resilienceStatus.registry.providerModels?.ovh || ['Meta-Llama-3_3-70B-Instruct']).slice(0, 2).map((slug) => ({ provider: 'ovh', slug })),
+                            ...(resilienceStatus.registry.duckaiModels || resilienceStatus.registry.providerModels?.duckai || ['gpt-4o-mini']).slice(0, 2).map((slug) => ({ provider: 'duckai', slug }))
+                          ].map(({ provider, slug }) => (
+                            <code key={`${provider}:${slug}`} className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                               {slug}
                             </code>
                           ))}

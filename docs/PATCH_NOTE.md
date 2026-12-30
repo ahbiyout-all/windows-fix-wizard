@@ -1,6 +1,21 @@
-# Patch Note - System Update (v3.127.4)
+# Patch Note - System Update (v3.127.5)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.5] - 2026-12-30 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **AI 라우터 격리 카운트 덮어쓰기 수정 (`lib/ai-resilience-router.ts`)**: `saveAiModelRegistry`가 `keylessDiscoverySummary.quarantinedCount`를 만료되지 않은 `circuitBreakers` 개수로만 덮어써 `pruneAndRebalanceRegistryModels`가 계산한 벤치마크 격리 모델 수와 어긋나던(`0 ↔ 7 ↔ 8` 변동) 문제를 수정해 `Math.max(activeCircuitCount, quarantinedBenchCount)`로 일관화했습니다.
+- **커스텀 키리스 엔드포인트 삭제·테스트 정합성 및 서킷 리셋 범위 보완 (`server.ts`)**:
+  - `POST /api/ai/custom-keyless-endpoint`의 `delete`가 고아 `circuitBreakers`/`modelBenchmarks`와 삭제된 `activePrimaryProvider`를 정리하고, `test` 성공 시 `consecutiveFailures`/`cooldownUntil`을 초기화하며, 모든 액션이 최신 `buildResilienceStatusFields`를 반환하도록 수정했습니다.
+  - `POST /api/ai/circuit-breaker/reset`이 `provider:model` 지정 시 타 프로바이더의 동일 모델명까지 함께 해제하던 과잉 매칭을 제거하고 `cooldownUntil` 초기화 및 최신 라우팅 상태 반환을 추가했습니다.
+  - `POST /api/ai/rotate-models` 수동 승격에서 `gemini` 후보 모델 승격을 지원하고, `POST /api/ai/discover-models`/`rotate-models` 응답에 `strategyCatalog`를 포함했으며, `POST /api/ai/test-chain`의 Gemini `korean-json` 모드에도 JSON 파싱 검증(`jsonValid`/`preview`)을 적용했습니다.
+- **Gemini API 키 설정 저장 버그 및 상태 관리 개선 (`server.ts`, `src/App.tsx`)**:
+  - `POST /api/settings/api-keys`가 라우팅 모드(`mode`)를 누락해 버리던 문제를 수정해 `priority` / `load-balance` / `single` 설정이 서버에도 유지되도록 했습니다.
+  - `handleAddKey`·`handleToggleKey`·`handleRemoveKey`·`handleSaveAllApiKeySettings`의 React 상태 직접 변이(in-place mutation)를 불변 복사로 수정하고, `handleCustomKeylessAction`·`handleResetCircuitBreaker`가 서버가 돌려주는 `readiness`/`effectivePrimary*`를 즉시 반영하도록 동기화했습니다.
+- **UI 소소한 표기/키 충돌 수정 (`src/App.tsx`)**: 프로바이더 준비 상태 기본 분모를 `13`에서 `14`(`gemini` + 외부 13종)로 정정하고, 동적 모델 풀 슬러그 목록의 React `key`에 프로바이더 접두어를 부여했습니다.
 
 ---
 
