@@ -68291,5 +68291,95 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:54:17.055+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F038",
+    "title": "KMS/MAK 정품인증 실패: KMS 서버 포트 및 DNS 접미사 조회 문제",
+    "title_en": "KMS/MAK Activation Failure: KMS Port and DNS Suffix Resolution Issues",
+    "symptoms": "도메인 조인된 기업 환경에서 slmgr /ato 실행 시 0xC004F038이 발생하며 정품인증이 완료되지 않습니다. 원인은 KMS 호스트의 TCP 1688 포트 차단, 방화벽/프록시로 인한 KMS 트래픽 차단, 또는 KMS 호스트를 찾는 DNS SRV 레코드(_vlmcs._tcp) 조회 실패입니다. MAK 키 사용 시에도 동일한 네트워크 경로 문제로 인증 요청이 실패할 수 있습니다.",
+    "symptoms_en": "In a domain-joined enterprise environment, running slmgr /ato fails with 0xC004F038 and activation does not complete. Causes include TCP 1688 blocking to the KMS host, firewall or proxy interference with KMS traffic, or failure to resolve the KMS host via DNS SRV record (_vlmcs._tcp). MAK activation can also fail over the same network path.",
+    "script": "$ErrorActionPreference='Continue'\nWrite-Output '=== KMS/MAK network and activation diagnostics ==='\nGet-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, PartialProductKey\nWrite-Output '--- KMS/MAK configuration ---'\nslmgr /dlv\nWrite-Output '--- DNS SRV lookup for KMS ---'\ntry { Resolve-DnsName -Name '_vlmcs._tcp' -Type SRV -ErrorAction Stop } catch { Write-Output \"SRV lookup failed: $($_.Exception.Message)\" }\nWrite-Output '--- TCP 1688 reachability test ---'\n$tcp = New-Object System.Net.Sockets.TcpClient\ntry { $iar = $tcp.BeginConnect('kms.contoso.com',1688,$null,$null); $ok = $iar.AsyncWaitHandle.WaitOne(5000); if ($ok) { $tcp.EndConnect($iar); 'TCP 1688 reachable' } else { 'TCP 1688 timed out' } } catch { Write-Output \"TCP test failed: $($_.Exception.Message)\" } finally { $tcp.Close() }\nWrite-Output '--- Software Protection service state ---'\nGet-Service -Name sppsvc -ErrorAction SilentlyContinue | Select-Object Name, Status, StartType",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 slmgr /dlv로 현재 KMS/MAK 구성과 라이선스 상태를 확인합니다.",
+      "DNS 관리자에게 _vlmcs._tcp SRV 레코드와 KMS 호스트 이름이 올바른지 확인하고, 클라이언트 DNS 접미사가 KMS 도메인과 일치하는지 점검합니다.",
+      "KMS 호스트의 TCP 1688 포트가 방화벽과 프록시에서 허용되는지 확인하고, 필요 시 승인된 프록시 경로를 사용합니다.",
+      "네트워크가 정상이면 slmgr /ato를 다시 실행하고, MAK 환경이면 slmgr /ipk <제품키> 후 slmgr /ato로 재시도합니다.",
+      "반복 실패 시 slmgr /dlv의 KMS 호스트와 라이선스 만료/갱신 상태를 확인하고 Microsoft 지원 또는 라이선스 관리자에게 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Run slmgr /dlv in an elevated PowerShell to review the current KMS/MAK configuration and license status.",
+      "Ask the DNS administrator to verify the _vlmcs._tcp SRV record and KMS host name, and confirm the client DNS suffix matches the KMS domain.",
+      "Verify that TCP 1688 to the KMS host is allowed through firewalls and proxies, and use an approved proxy path if required.",
+      "If the network is healthy, rerun slmgr /ato; for MAK, run slmgr /ipk <product key> followed by slmgr /ato.",
+      "If failures persist, review the KMS host and license expiration/renewal state from slmgr /dlv and contact Microsoft support or the license administrator."
+    ],
+    "searchKeywords": [
+      "KMS activation 0xC004F038",
+      "KMS port 1688 firewall",
+      "SLVMS DNS SRV record",
+      "MAK activation network failure",
+      "slmgr /ato enterprise"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/activation-error-0xc004cf038-insufficient-kms-host-pool-count"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798631983369-0",
+    "createdAt": "2026-12-30T20:57:55.067+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:59:47.372+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F031",
+    "title": "디지털 라이선스 하드웨어 변경 후 정품인증 실패: 하드웨어 지문 및 라이선스 재연결",
+    "title_en": "Digital License Activation Failure After Hardware Change: Hardware Fingerprint and License Re-link",
+    "symptoms": "마더보드 교체, CPU/메모리 추가, 또는 대규모 하드웨어 구성 변경 후 Windows 11/10에서 디지털 라이선스 정품인증이 실패하고 0xC004F031이 표시됩니다. 원인은 하드웨어 지문이 기존 디지털 라이선스와 충분히 일치하지 않아 자동 재연결이 차단되는 것이며, Microsoft 계정 연결 여부나 OEM/볼륨 라이선스 유형에 따라 해결 경로가 달라집니다.",
+    "symptoms_en": "After a motherboard replacement, CPU/memory changes, or other major hardware changes, Windows 11/10 fails digital license activation with 0xC004F031. The cause is that the hardware fingerprint no longer sufficiently matches the existing digital license, preventing automatic re-link; the correct path depends on Microsoft account linkage and whether the license is OEM or volume.",
+    "script": "$ErrorActionPreference='Continue'\nWrite-Output '=== Digital license and hardware fingerprint diagnostics ==='\nGet-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, PartialProductKey\nWrite-Output '--- Activation ID and license status ---'\ntry { slmgr /dlv } catch { Write-Output \"slmgr /dlv failed: $($_.Exception.Message)\" }\nWrite-Output '--- Microsoft account sign-in state (read-only) ---'\ntry { Get-CimInstance -ClassName Win32_UserAccount -Filter \"LocalAccount=True\" | Select-Object Name, Domain, Disabled } catch { Write-Output \"Account query failed: $($_.Exception.Message)\" }\nWrite-Output '--- Hardware identifiers (read-only) ---'\nGet-CimInstance -ClassName Win32_BaseBoard | Select-Object Manufacturer, Product, SerialNumber\nGet-CimInstance -ClassName Win32_Processor | Select-Object Name, ProcessorId",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 slmgr /dlv로 라이선스 유형과 현재 인증 상태를 확인합니다.",
+      "설정 > 시스템 > 정품 인증에서 Microsoft 계정 연결 여부와 문제 해결 옵션을 확인합니다.",
+      "하드웨어 변경 후 정품 인증 문제 해결을 실행하고, 디지털 라이선스 재연결 또는 지원 요청 옵션을 선택합니다.",
+      "OEM 라이선스인 경우 제조사 지원 또는 Microsoft 지원에 하드웨어 변경 증빙을 제출하고, 볼륨 라이선스인 경우 조직 라이선스 관리자에게 문의합니다.",
+      "재연결 후에도 실패하면 slmgr /dlv의 라이선스 상태와 하드웨어 변경 내역을 기록해 지원팀에 전달합니다."
+    ],
+    "manualSteps_en": [
+      "Run slmgr /dlv in an elevated PowerShell to check the license type and current activation status.",
+      "In Settings > System > Activation, check Microsoft account linkage and use the Troubleshoot option.",
+      "Run Activation Troubleshooting after the hardware change and select the digital license re-link or support request option.",
+      "For OEM licenses, contact the manufacturer or Microsoft support with hardware change evidence; for volume licenses, contact the organization's license administrator.",
+      "If re-link still fails, record the license status from slmgr /dlv and the hardware change details for support."
+    ],
+    "searchKeywords": [
+      "digital license hardware change 0xC004F031",
+      "Windows activation troubleshooting hardware",
+      "OEM license motherboard replacement",
+      "Microsoft account digital license",
+      "slmgr /dlv hardware fingerprint"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798631987377-1",
+    "createdAt": "2026-12-30T20:57:55.067+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:59:49.308+09:00",
+    "verificationStatus": "verified"
   }
 ]
