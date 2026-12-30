@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T19:20:42.915+09:00",
-  "totalCount": 1677,
+  "generatedAt": "2026-12-30T19:23:52.132+09:00",
+  "totalCount": 1681,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "58ce4ee49e64",
-  "mirrorBytes": 5397182,
-  "searchIndexBytes": 1118424,
-  "totalShardBytes": 4996100,
+  "datasetHash": "a5ac8e2725b6",
+  "mirrorBytes": 5409904,
+  "searchIndexBytes": 1121288,
+  "totalShardBytes": 5007826,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1677,
+    "전체": 1681,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -23,8 +23,8 @@
     "성능/프리징": 117,
     "정품인증": 87,
     "파일 시스템/저장소": 91,
-    "계정/로그인": 61,
-    "오디오/사운드": 61,
+    "계정/로그인": 63,
+    "오디오/사운드": 63,
     "디스플레이/그래픽": 63
   },
   "categories": [
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1677,
-    "githubCollected": 670,
+    "total": 1681,
+    "githubCollected": 674,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 50,
-    "rolling24hCount": 50,
-    "latestAt": "2026-12-30 19:19",
+    "todayCount": 54,
+    "rolling24hCount": 54,
+    "latestAt": "2026-12-30 19:23",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 50
+        "count": 54
       }
     ]
   },
@@ -240,6 +240,20 @@
       ]
     },
     {
+      "category": "오디오/사운드",
+      "slug": "audio",
+      "totalCount": 63,
+      "totalBytes": 202085,
+      "parts": [
+        {
+          "file": "audio.json",
+          "count": 63,
+          "bytes": 202085,
+          "hash": "37f593cd97dd"
+        }
+      ]
+    },
+    {
       "category": "디스플레이/그래픽",
       "slug": "display-graphics",
       "totalCount": 63,
@@ -254,30 +268,16 @@
       ]
     },
     {
-      "category": "오디오/사운드",
-      "slug": "audio",
-      "totalCount": 61,
-      "totalBytes": 196220,
-      "parts": [
-        {
-          "file": "audio.json",
-          "count": 61,
-          "bytes": 196220,
-          "hash": "5acde36f2a6e"
-        }
-      ]
-    },
-    {
       "category": "계정/로그인",
       "slug": "account-login",
-      "totalCount": 61,
-      "totalBytes": 231190,
+      "totalCount": 63,
+      "totalBytes": 237051,
       "parts": [
         {
           "file": "account-login.json",
-          "count": 61,
-          "bytes": 231190,
-          "hash": "28ad6d8d0abd"
+          "count": 63,
+          "bytes": 237051,
+          "hash": "1c1aff995e10"
         }
       ]
     }
