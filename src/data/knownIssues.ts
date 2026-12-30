@@ -65933,5 +65933,93 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:23:51.977+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "Code 28",
+    "title": "Realtek/Intel SST 오디오 드라이버 미설치로 사운드 장치 없음 해결",
+    "title_en": "Fix Missing Realtek/Intel SST Audio Driver and No Sound Device",
+    "symptoms": "사운드 설정에 출력 장치가 없거나 '알 수 없는 장치'/드라이버 오류(Code 28: 드라이버가 설치되지 않음)가 표시됩니다. Realtek/Intel Smart Sound Technology(SST) 오디오 드라이버 또는 하위 오디오 코덱 드라이버가 누락되었거나, Windows 업데이트/제조사 드라이버가 설치되지 않아 오디오 엔드포인트가 생성되지 않은 경우입니다. 장치 관리자 상태와 드라이버 설치 여부를 확인해 재설치합니다.",
+    "symptoms_en": "No output devices appear in Sound settings, or Device Manager shows an unknown device or Code 28 (driver not installed). The Realtek/Intel Smart Sound Technology (SST) driver or the underlying audio codec driver is missing, or Windows/manufacturer drivers were not installed, so audio endpoints are not created. Check Device Manager state and reinstall the driver.",
+    "script": "$ErrorActionPreference='Stop'; Get-PnpDevice -PresentOnly | Where-Object { $_.Class -in @('AudioEndpoint','MEDIA','HDAUDIO','USB') } | Select-Object FriendlyName,Status,Class,InstanceId; Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -in @('AudioEndpoint','MEDIA') } | Select-Object DeviceName,DriverVersion,DriverProviderName",
+    "manualSteps": [
+      "장치 관리자에서 보기 > 숨겨진 장치 표시를 켜고, 사운드, 비디오 및 게임 컨트롤러와 오디오 입력/출력의 오류 장치를 확인합니다.",
+      "노트북/메인보드 제조사 공식 지원 사이트에서 Realtek/Intel SST 및 오디오 코덱 드라이버를 받아 설치합니다(윈도우 업데이트 드라이버만 의존하지 않음).",
+      "드라이버 설치 후 재부팅하고, 사운드 설정에서 출력/입력 장치가 나타나는지 확인합니다.",
+      "장치가 여전히 없으면 장치 제거(드라이버 삭제 옵션 포함) 후 재검색하거나, BIOS/펌웨어에서 오디오 관련 설정이 비활성화되지 않았는지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, enable View > Show hidden devices and check Sound, video and game controllers and Audio inputs and outputs for error devices.",
+      "Download and install the Realtek/Intel SST and audio codec drivers from your laptop/motherboard manufacturer's official support site (do not rely only on Windows Update drivers).",
+      "Reboot after installation and verify that output/input devices appear in Sound settings.",
+      "If the device is still missing, uninstall the device (with delete driver option if offered), rescan, and check BIOS/firmware settings to ensure audio is not disabled."
+    ],
+    "searchKeywords": [
+      "Realtek SST 드라이버",
+      "Intel SST",
+      "오디오 장치 없음",
+      "Code 28",
+      "사운드 드라이버 설치"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-audio-class-system-driver--usbaudio-sys-"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798626825827-0",
+    "createdAt": "2026-12-30T19:24:34.173+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:33:49.330+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "레거시 DirectX 앱 DXGI_ERROR_DEVICE_HUNG 반복과 GPU 드라이버 재초기화",
+    "title_en": "Legacy DirectX App Repeated DXGI_ERROR_DEVICE_HUNG and GPU Driver Reinitialization",
+    "symptoms": "오래된 DirectX 9/11 기반 앱이나 구형 게임을 실행할 때 화면이 잠시 멈추거나 창이 사라지고, 이벤트 뷰어에 DXGI_ERROR_DEVICE_HUNG(0x887A0006) 또는 D3D_DEVICE_LOST가 반복 기록됩니다. 원인은 최신 Windows의 WDDM 3.x 드라이버 모델과 레거시 앱의 고정 파이프라인/구형 셰이더 모델 사용 간 호환성 문제, 그리고 오래된 GPU 드라이버의 TDR(Timeout Detection and Recovery) 동작이 겹치는 경우입니다. 드라이버 재초기화 후 앱은 복구되지 않고 재시작을 요구하는 경우가 많습니다.",
+    "symptoms_en": "When running older DirectX 9/11 apps or legacy games, the screen may freeze briefly or a window may disappear, and Event Viewer repeatedly logs DXGI_ERROR_DEVICE_HUNG (0x887A0006) or D3D_DEVICE_LOST. The cause is often compatibility between the modern Windows WDDM 3.x driver model and legacy apps using fixed-function pipelines or older shader models, combined with TDR behavior in outdated GPU drivers. The app often is not recovered after driver reinitialization and must be restarted.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status, VideoProcessorMode | Format-List",
+    "manualSteps": [
+      "이벤트 뷰어에서 시스템 로그의 4101/4102(Display driver nvlddmkm/amdkmdag stopped responding and has recovered) 항목과 0x887A0006 발생 시각을 확인합니다.",
+      "GPU 제조사 공식 사이트에서 Windows 11/10용 최신 드라이버를 설치하기 전에 현재 드라이버 버전을 기록하고, 가능하면 이전 안정 버전으로 롤백해 재현 여부를 비교합니다.",
+      "레거시 앱을 실행할 때 전체 화면 대신 창 모드 또는 호환성 모드(호환성 설정에서 DPI 및 디스플레이 동작 조정)로 실행해 TDR 발생 여부를 확인합니다.",
+      "재현되면 그래픽 설정에서 해당 앱의 하드웨어 가속 GPU 스케줄링을 끄고, 전원 관리 모드를 '최고 성능'으로 바꾼 뒤 다시 테스트합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer, check System log events 4101/4102 (Display driver nvlddmkm/amdkmdag stopped responding and has recovered) and note timestamps around 0x887A0006.",
+      "Record the current GPU driver version, then install the latest Windows 11/10 driver from the GPU vendor official site; if the issue persists, roll back to a previously stable driver and compare reproduction.",
+      "Run the legacy app in windowed mode or compatibility mode (adjust DPI and display behavior in compatibility settings) instead of full screen to see whether TDR still occurs.",
+      "If it reproduces, disable Hardware-accelerated GPU scheduling for that app in Graphics settings, set the power management mode to Best performance, and test again."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_HUNG",
+      "0x887A0006",
+      "legacy DirectX",
+      "TDR",
+      "nvlddmkm",
+      "amdkmdag",
+      "GPU driver rollback"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/uwp/gaming/handling-device-lost-scenarios"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798626829342-1",
+    "createdAt": "2026-12-30T19:25:45.050+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:33:51.375+09:00",
+    "verificationStatus": "verified"
   }
 ];
