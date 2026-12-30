@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:29:30.279+09:00",
-  "totalCount": 1716,
+  "generatedAt": "2026-12-30T20:34:41.833+09:00",
+  "totalCount": 1720,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "18782d4ed162",
-  "mirrorBytes": 5529750,
-  "searchIndexBytes": 1146865,
-  "totalShardBytes": 5118719,
+  "datasetHash": "af78c895e17c",
+  "mirrorBytes": 5543086,
+  "searchIndexBytes": 1149797,
+  "totalShardBytes": 5131003,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1716,
+    "전체": 1720,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -22,8 +22,8 @@
     "하드웨어/드라이버": 127,
     "성능/프리징": 118,
     "정품인증": 92,
-    "파일 시스템/저장소": 94,
-    "계정/로그인": 65,
+    "파일 시스템/저장소": 97,
+    "계정/로그인": 66,
     "오디오/사운드": 67,
     "디스플레이/그래픽": 77
   },
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1716,
-    "githubCollected": 709,
+    "total": 1720,
+    "githubCollected": 713,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 89,
-    "rolling24hCount": 89,
-    "latestAt": "2026-12-30 20:29",
+    "todayCount": 93,
+    "rolling24hCount": 93,
+    "latestAt": "2026-12-30 20:34",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 89
+        "count": 93
       }
     ]
   },
@@ -214,14 +214,14 @@
     {
       "category": "파일 시스템/저장소",
       "slug": "storage-fs",
-      "totalCount": 94,
-      "totalBytes": 265091,
+      "totalCount": 97,
+      "totalBytes": 273852,
       "parts": [
         {
           "file": "storage-fs.json",
-          "count": 94,
-          "bytes": 265091,
-          "hash": "cec428577c38"
+          "count": 97,
+          "bytes": 273852,
+          "hash": "af5d6ec3cfb3"
         }
       ]
     },
@@ -270,14 +270,14 @@
     {
       "category": "계정/로그인",
       "slug": "account-login",
-      "totalCount": 65,
-      "totalBytes": 244098,
+      "totalCount": 66,
+      "totalBytes": 247621,
       "parts": [
         {
           "file": "account-login.json",
-          "count": 65,
-          "bytes": 244098,
-          "hash": "f1979e37cd22"
+          "count": 66,
+          "bytes": 247621,
+          "hash": "aff9cdb4175f"
         }
       ]
     }
