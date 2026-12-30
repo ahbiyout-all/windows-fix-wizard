@@ -63965,5 +63965,132 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:46:20.695+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED",
+    "title": "WASAPI 전용 모드 지원되지 않음",
+    "title_en": "WASAPI Exclusive Mode Not Supported",
+    "symptoms": "특정 앱이 전용 모드를 요청하면 오디오가 끊기거나 소리가 나지 않음. 오류 로그에 AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED(0x8889001B) 표시됨.",
+    "symptoms_en": "Audio cuts out or no sound when an app requests exclusive mode. Error code AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED(0x8889001B) appears in logs.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\AudioEngine' -Name 'DisableExclusiveMode' -ErrorAction SilentlyContinue | Set-ItemProperty -Value 1 -Force",
+    "manualSteps": [
+      "레지스트리 편집기(regedit)를 엽니다.",
+      "다음 경로로 이동합니다: HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\AudioEngine",
+      "DisableExclusiveMode DWORD 값을 생성하거나 수정하여 데이터로 1을 설정합니다.",
+      "컴퓨터를 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Open Registry Editor (regedit).",
+      "Navigate to: HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\AudioEngine",
+      "Create or modify the DisableExclusiveMode DWORD and set its value data to 1.",
+      "Restart the computer."
+    ],
+    "searchKeywords": [
+      "WASAPI",
+      "exclusive mode",
+      "0x8889001B",
+      "오디오 끊김"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audiosessiontypes/ne-audiosessiontypes-audclnt_sharemode"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624118729-0",
+    "createdAt": "2026-12-30T18:47:23.177+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:48:43.111+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0012",
+    "title": "TDR GPU 재설정 지연: nvlddmkm/amdkmdag 응답 없음",
+    "title_en": "TDR GPU Reset Delay: nvlddmkm/amdkmdag Not Responding",
+    "symptoms": "그래픽 카드 드라이버가 TDR 타임아웃(약 2초) 내에 응답하지 않아 화면이 검은색으로 전환되거나 'Windows가 그래픽 드라이버를 다시 시작했습니다' 메시지가 반복 표시됨. 게임이나 3D 애플리케이션 실행 중 발생하며, nvlddmkm(NVIDIA) 또는 amdkmdag(AMD) 관련 로그에 기록됨.",
+    "symptoms_en": "Graphics card driver does not respond within the TDR timeout (approx. 2 seconds), causing the screen to turn black or repeatedly display 'Windows has recovered your graphics driver' message. Occurs when running games or 3D applications, recorded in logs related to nvlddmkm (NVIDIA) or amdkmdag (AMD).",
+    "script": "Get-WmiObject -Namespace root\\cimv2 -Class Win32_PnPSignedDriver -Filter 'DeviceName like \"%NVIDIA%\" or DeviceName like \"%AMD%\"' | Select-Object DeviceName, DriverVersion, Status | Format-Table -AutoSize",
+    "manualSteps": [
+      "1. 디스플레이 어댑터를 마우스 오른쪽 버튼으로 클릭하고 '드라이버 삭제'를 선택합니다.",
+      "2. 재부팅 후 Windows가 기본 드라이버를 자동으로 다시 설치하도록 기다립니다.",
+      "3. NVIDIA/AMD 공식 웹사이트에서 최신 WHQL 드라이버를 다운로드하여 설치합니다."
+    ],
+    "manualSteps_en": [
+      "1. Right-click the display adapter and select 'Uninstall device'.",
+      "2. After reboot, wait for Windows to automatically reinstall the basic driver.",
+      "3. Download and install the latest WHQL driver from the NVIDIA/AMD official website."
+    ],
+    "searchKeywords": [
+      "TDR",
+      "GPU 재설정",
+      "nvlddmkm",
+      "amdkmdag",
+      "그래픽 드라이버 타임아웃"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624123115-1",
+    "createdAt": "2026-12-30T18:48:36.323+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T18:48:47.196+09:00"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "HDR/VRR 플리커 및 블랙 스크린: DXGI_ERROR_DEVICE_HUNG",
+    "title_en": "HDR/VRR Flicker and Black Screen: DXGI_ERROR_DEVICE_HUNG",
+    "symptoms": "High Dynamic Range(HDR) 또는 가변 리프레시 레이트(VRR) 모드 활성화 시 모니터가 주기적으로 플리커하거나 블랙 스크린이 발생함. 특히 Dolby Vision, HDR10+ 콘텐츠 재생 시 발생하며, DXGI_ERROR_DEVICE_HUNG(0x887A0006) 오류가 이벤트 뷰어에 기록됨. 멀티모니터 설정 시 더 빈번하게 발생.",
+    "symptoms_en": "Monitor flickers or goes black screen periodically when High Dynamic Range(HDR) or variable refresh rate(VRR) mode is enabled. Especially occurs when playing Dolby Vision, HDR10+ content, and DXGI_ERROR_DEVICE_HUNG(0x887A0006) error is recorded in Event Viewer. Occurs more frequently with multi-monitor settings.",
+    "script": "Get-ItemPropertyPath -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\DXG\\Diagnostics' | Select-Object *",
+    "manualSteps": [
+      "1. Windows 키 + R을 누르고 'regedit'를 입력하여 레지스트리 편집기를 엽니다.",
+      "2. HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\DXG로 이동합니다.",
+      "3. 'EnableHDR' 값이 1로 설정되어 있으면 0으로 변경하거나 삭제합니다.",
+      "4. 시스템을 재부팅하여 HDR 설정이 초기화되는지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "1. Press Windows Key + R, type 'regedit', and press Enter to open Registry Editor.",
+      "2. Navigate to HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\DXG.",
+      "3. If 'EnableHDR' value is set to 1, change it to 0 or delete it.",
+      "4. Reboot the system to verify HDR settings are reset."
+    ],
+    "searchKeywords": [
+      "HDR",
+      "VRR",
+      "DXGI_ERROR_DEVICE_HUNG",
+      "모니터 플리커",
+      "고동적범위"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/scenario-guide-black-screen-after-sign-in"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624127203-2",
+    "createdAt": "2026-12-30T18:48:36.323+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:48:52.139+09:00",
+    "verificationStatus": "verified"
   }
 ]
