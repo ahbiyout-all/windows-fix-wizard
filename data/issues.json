@@ -15163,7 +15163,7 @@
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00",
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -20282,7 +20282,7 @@
       "6. Leave your PC idle for some time to allow Windows Search to completely rebuild the database without interruptions."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20291,12 +20291,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-22T15:00:50.459+09:00",
-    "updatedAt": "2026-08-10T16:55:25.178+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "updatedAt": "2026-12-31T08:42:28.475+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1780820353261-0",
@@ -20318,7 +20316,7 @@
       "Open NVIDIA Control Panel or AMD Software and change the Power Management Mode to 'Prefer maximum performance'."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20327,12 +20325,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-07T08:19:13.261Z",
-    "updatedAt": "2026-08-10T16:55:25.304+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "updatedAt": "2026-12-31T08:42:28.475+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776928848150-1",
@@ -20358,7 +20354,7 @@
       "Reset the computer account in Active Directory if necessary."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20367,12 +20363,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T07:20:48.150Z",
-    "updatedAt": "2026-08-10T16:55:25.421+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "updatedAt": "2026-12-31T08:42:28.475+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1780304829679-0",
@@ -20396,7 +20390,7 @@
       "To avoid security vulnerabilities, we strongly recommend downloading the latest HVCI-compliant driver from the hardware manufacturer and re-enabling Memory Integrity."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20405,12 +20399,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-01T09:07:09.679Z",
-    "updatedAt": "2026-08-10T16:55:25.537+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "updatedAt": "2026-12-31T08:42:28.475+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1779771721812-2",
@@ -20440,16 +20432,15 @@
     "isLatest": true,
     "title_en": "Windows 11 24H2 Virtualization-Based Security (VBS) Game Stuttering and Lag",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-gaming-stutter/bf787f71-026f-45fa-bb3f-fb1b45281bb2",
+      "https://learn.microsoft.com/ko-kr/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity",
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
     ],
-    "updatedAt": "2026-08-10T16:55:25.653+09:00",
+    "updatedAt": "2026-12-31T08:42:28.475+09:00",
     "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-gaming-stutter/bf787f71-026f-45fa-bb3f-fb1b45281bb2",
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1785834035198-2",
@@ -20486,7 +20477,7 @@
       "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-performance-boosting-patch-kb5041587-is-now-available-for-windows-11-23h2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1784286041840-2",
@@ -20874,7 +20865,7 @@
       "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events-with-advanced-hunting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780819245448-0",
@@ -20914,7 +20905,7 @@
       "https://www.windowslatest.com/2024/10/11/microsoft-confirms-windows-11-24h2-8-63gb-cleanup-bug-promises-a-fix/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1783167400929-1",
@@ -20954,7 +20945,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1784711043280-1",
@@ -20992,7 +20983,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -21072,7 +21063,7 @@
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -21157,7 +21148,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21194,7 +21185,7 @@
       "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21282,7 +21273,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21326,7 +21317,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21367,7 +21358,7 @@
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21408,7 +21399,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21449,7 +21440,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21486,7 +21477,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21521,7 +21512,7 @@
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21565,7 +21556,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21656,7 +21647,7 @@
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21696,7 +21687,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21736,7 +21727,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -64039,7 +64030,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:48:47.196+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64234,7 +64225,7 @@
       "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:53:50.137+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64392,7 +64383,7 @@
       "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:58:53.353+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -64887,7 +64878,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hdr-vrr-flicker"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T19:06:37.789+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -67854,7 +67845,7 @@
       "https://support.microsoft.com/help/4026810"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T20:44:58.749+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
