@@ -67572,5 +67572,132 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:34:41.695+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F012",
+    "title": "KMS/MAK 정품인증 실패: 소프트웨어 보호 서비스(Sppsvc) 및 라이선스 저장소 손상 복구",
+    "title_en": "KMS/MAK Activation Failure: Repair Software Protection Service (Sppsvc) and License Store Corruption",
+    "symptoms": "KMS/MAK 정품인증 시도 시 0xC004F012 등 인증 오류가 반복되고, 설정 > 정품 인증에서 '정품 인증 문제 해결'이 실패하거나 slmgr /dlv에서 라이선스 상태가 비정상(초기화/미확인)으로 표시됩니다. 원인은 Sppsvc 서비스 비정상 종료, 라이선스 저장소(라이선스 파일/캐시) 손상, 또는 KMS/MAK 클라이언트 구성 갱신 실패인 경우가 많습니다. 레지스트리 관련 서비스 시작 유형과 SPP 관련 키를 점검하되, 라이선스 키를 직접 삭제하거나 레지스트리를 임의로 편집하지 않습니다.",
+    "symptoms_en": "KMS/MAK activation repeatedly fails with errors such as 0xC004F012; Settings > Activation > Troubleshoot fails or slmgr /dlv shows an abnormal/unconfirmed license state. Common causes include Sppsvc service instability, corruption of the licensing store/cache, or failure to refresh KMS/MAK client configuration. Check service startup type and SPP-related keys, but do not delete license keys or manually edit the registry.",
+    "script": "Get-Service sppsvc, LicenseManager, SoftwareProtection | Select-Object Name,Status,StartType\nGet-CimInstance -Namespace root\\SecurityCenter2 -ClassName AntiVirusProduct -ErrorAction SilentlyContinue | Select-Object displayName,productState\n",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 Sppsvc, LicenseManager, SoftwareProtection 서비스의 상태와 시작 유형을 확인합니다.",
+      "설정 > 시스템 > 정품 인증에서 문제 해결을 실행하고, 실패 시 slmgr /dlv로 라이선스 상태와 오류 코드를 확인합니다.",
+      "Windows 업데이트에서 최신 누적 업데이트를 설치한 후 다시 정품 인증을 시도합니다.",
+      "문제가 지속되면 Microsoft 지원에 디지털 라이선스/제품 키 정보를 문의합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, check the status and startup type of the Sppsvc, LicenseManager, and SoftwareProtection services.",
+      "Run Settings > System > Activation > Troubleshoot, and if it fails, run slmgr /dlv to check license state and error code.",
+      "Install the latest cumulative update via Windows Update, then retry activation.",
+      "If the issue persists, contact Microsoft support with digital license/product key details."
+    ],
+    "searchKeywords": [
+      "정품인증 실패",
+      "KMS MAK 활성화 오류",
+      "Sppsvc",
+      "0xC004F012",
+      "slmgr /dlv"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630776595-0",
+    "createdAt": "2026-12-30T20:38:17.719+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:39:42.384+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0x80070422",
+    "title": "정품인증 중 소프트웨어 보호 서비스 시작 실패 및 SPP 관련 레지스트리 서비스 구성 점검",
+    "title_en": "Activation Failure Due to Software Protection Service Start Failure and SPP Registry Service Configuration Check",
+    "symptoms": "정품 인증 또는 slmgr /ato 실행 시 0x80070422가 표시되고, 서비스 목록에서 Software Protection(sppsvc) 서비스가 중지되었거나 시작에 실패한 것으로 나타납니다. 원인은 SPP 서비스 시작 유형/의존성 구성 문제, 그룹 정책 또는 보안 소프트웨어와의 충돌, 또는 라이선스 저장소 접근 문제일 수 있습니다. 서비스를 임의로 비활성화하거나 레지스트리 값을 삭제하지 않고, 서비스 상태와 관련 정책/업데이트를 점검합니다.",
+    "symptoms_en": "During activation or when running slmgr /ato, error 0x80070422 appears and the Software Protection (sppsvc) service may be stopped or fail to start. Causes include SPP service startup/dependency configuration issues, conflicts with group policy or security software, or licensing store access problems. Do not disable the service or delete registry values; check service state and related policies/updates.",
+    "script": "Get-Service sppsvc, LicenseManager, SoftwareProtection | Select-Object Name,Status,StartType\nGet-CimInstance -ClassName Win32_Service -Filter \"Name='sppsvc'\" | Select-Object Name,State,StartMode,PathName\n",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 sppsvc 서비스의 상태, 시작 유형, 실행 경로를 확인합니다.",
+      "services.msc에서 Software Protection 서비스를 찾아 시작 유형이 '사용 안 함'으로 설정되어 있지 않은지 확인합니다.",
+      "그룹 정책 또는 보안 소프트웨어가 서비스/라이선스 접근을 차단하지 않는지 확인하고, Windows 업데이트 최신 상태를 적용합니다.",
+      "서비스 상태를 확인한 후 설정 > 정품 인증에서 문제 해결을 다시 실행하고 slmgr /ato로 재시도를 시도합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, check the status, startup type, and executable path of the sppsvc service.",
+      "In services.msc, find Software Protection and verify the startup type is not set to 'Disabled'.",
+      "Check whether group policy or security software blocks the service/licensing access, and apply the latest Windows Update.",
+      "After checking service state, run Activation Troubleshoot again and retry with slmgr /ato."
+    ],
+    "searchKeywords": [
+      "정품인증 0x80070422",
+      "sppsvc 서비스",
+      "소프트웨어 보호 서비스",
+      "정품 인증 문제 해결",
+      "Windows 활성화 오류"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630782398-1",
+    "createdAt": "2026-12-30T20:38:17.719+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:39:44.600+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000116",
+    "title": "레거시 DirectX 앱의 GPU 리셋 후 창 생성 실패",
+    "title_en": "Legacy DirectX app window creation failure after GPU reset",
+    "symptoms": "오래된 DirectX 기반 앱이나 게임을 실행하면 GPU 리셋(TDR) 직후 창이 생성되지 않거나 즉시 종료되고, 이벤트 로그에 0x00000116 또는 D3D_DEVICE_LOST 관련 항목이 남습니다. 원인은 구형 앱이 최신 WDDM의 디바이스 리셋/재초기화 흐름을 완전히 처리하지 못해 그래픽 리소스 상태가 어긋나는 레거시 호환성 문제입니다.",
+    "symptoms_en": "Older DirectX-based apps or games fail to create a window or exit immediately after a GPU reset (TDR), and Event Viewer entries referencing 0x00000116 or D3D_DEVICE_LOST appear. The root cause is legacy compatibility: older apps do not fully handle the modern WDDM device reset/reinitialization flow, leaving graphics resource state inconsistent.",
+    "script": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "이벤트 뷰어 > 시스템 로그에서 4101/4102 및 0x00000116 발생 시각과 함께 실행된 앱 이름을 확인합니다.",
+      "해당 앱의 그래픽 설정을 호환 모드로 실행하거나, 가능하면 최신 버전/대체 빌드로 업데이트해 레거시 렌더링 경로를 줄입니다.",
+      "그래픽 드라이버를 클린 재설치하고, 문제가 특정 앱에서만 나타나는지 확인해 앱 업데이트와 드라이버 문제를 구분합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer > System log, check events 4101/4102 and 0x00000116 timestamps along with the app name that was running.",
+      "Run the app in compatibility mode for its graphics settings, or update to a newer build/build variant if available to reduce legacy rendering paths.",
+      "Perform a clean graphics driver reinstall and determine whether the issue is app-specific by testing another application."
+    ],
+    "searchKeywords": [
+      "0x00000116",
+      "D3D_DEVICE_LOST",
+      "레거시 DirectX",
+      "GPU 리셋",
+      "드라이버 재설치"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630784609-2",
+    "createdAt": "2026-12-30T20:39:36.025+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:39:48.412+09:00",
+    "verificationStatus": "verified"
   }
 ]
