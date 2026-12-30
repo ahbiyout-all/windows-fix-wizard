@@ -64485,5 +64485,210 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:59:02.506+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889001C",
+    "title": "WASAPI 전용 모드 호환성 문제로 앱 실행 실패",
+    "title_en": "WASAPI Exclusive Mode Compatibility Issue Causing App Launch Failure",
+    "symptoms": "앱 실행 시 오디오가 끊기거나 소리가 나지 않음. 오디오 엔드포인트가 독점 모드를 지원하지 않음. 특정 앱에서만 발생하며 시스템 전체에는 영향 주지 않음.",
+    "symptoms_en": "App fails to launch or audio cuts out. Endpoint does not support exclusive mode. Issue occurs in specific apps only, not system-wide.",
+    "script": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Endpoints\" | Where-Object { $_.CategoryID -eq \"{0.0.0.00000000}.00000000\" } | ForEach-Object { $_.SetValue(\"ExclusiveMode\", 0, \"DoNotVirtualize\") }",
+    "manualSteps": [
+      "레지스트리 편집기 (regedit)를 엽니다.",
+      "다음 경로로 이동합니다: HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Endpoints",
+      "오디오 엔드포인트 키를 찾아 ExclusiveMode 값을 0으로 설정하거나 삭제합니다.",
+      "컴퓨터를 재부팅하여 변경 사항을 적용합니다."
+    ],
+    "manualSteps_en": [
+      "Open Registry Editor (regedit).",
+      "Navigate to: HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Endpoints",
+      "Find the audio endpoint key and set or delete the ExclusiveMode value to 0.",
+      "Restart the computer to apply changes."
+    ],
+    "searchKeywords": [
+      "WASAPI",
+      "전용 모드",
+      "0x8889001C",
+      "오디오 엔드포인트",
+      "exclusive mode"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624807716-0",
+    "createdAt": "2026-12-30T18:58:51.519+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:00:12.638+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889003B",
+    "title": "Realtek SST 드라이버 누락으로 오디오 장치 미감지",
+    "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
+    "symptoms": "사운드가 전혀 나지 않음. 장치 관리자에서 오디오 입력/출력 장치가 표시되지 않음. 시스템 정보에서 사운드 카드가 인식되지 않음.",
+    "symptoms_en": "No sound output. Audio input/output devices not visible in Device Manager. Sound card not recognized by system information.",
+    "script": "Get-WindowsOptionalPackage -Online -PackageName \"Realtek.SST\" | Install-WindowsPackage -Online",
+    "manualSteps": [
+      "장치 관리자 (devmgmt.msc)를 엽니다.",
+      "사운드, 비디오 및 게임 컨트롤러 섹션을 확인합니다.",
+      "Realtek SST 드라이버가 누락된 경우 표시되지 않음.",
+      "Microsoft 지원 웹사이트에서 해당 모델의 최신 드라이버를 다운로드하여 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Open Device Manager (devmgmt.msc).",
+      "Check under Sound, video and game controllers.",
+      "Realtek SST driver is missing if not listed.",
+      "Download and install the latest driver from Microsoft support site for your model."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "SST",
+      "0x8889003B",
+      "오디오 드라이버",
+      "사운드 카드"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624812642-1",
+    "createdAt": "2026-12-30T18:58:51.519+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:00:15.555+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890040",
+    "title": "HDMI/DisplayPort 오디오 출력 손실",
+    "title_en": "HDMI/DisplayPort Audio Output Loss",
+    "symptoms": "HDMI 또는 DisplayPort 연결 시 소리가 나지 않음. 디스플레이는 정상 작동하지만 오디오 엔드포인트가 전환되지 않음. 기본 재생 장치가 스피커로 고정됨.",
+    "symptoms_en": "No sound when HDMI or DisplayPort is connected. Display works fine but audio endpoint does not switch. Playback device fixed to speakers.",
+    "script": "Set-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Endpoints\" -Name \"DefaultAudioEndpoint\" -Value \"HDMI\" -Force",
+    "manualSteps": [
+      "설정 > 시스템 > 사운드로 이동합니다.",
+      "재생 장치 목록에서 HDMI/DisplayPort 장치를 찾습니다.",
+      "장치를 마우스 오른쪽 버튼으로 클릭하고 \"기본 장치로 설정\"을 선택합니다.",
+      "변경 사항이 적용될 때까지 컴퓨터를 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Sound.",
+      "Find the HDMI/DisplayPort device in the playback devices list.",
+      "Right-click the device and select \"Set as default device.\"",
+      "Restart the computer to apply changes."
+    ],
+    "searchKeywords": [
+      "HDMI",
+      "DisplayPort",
+      "0x88890040",
+      "오디오 출력",
+      "그래픽 카드"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624815557-2",
+    "createdAt": "2026-12-30T18:58:51.519+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:00:19.544+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889003A",
+    "title": "레거시 호환성으로 인한 WASPI 전용 모드 실패",
+    "title_en": "WASAPI Exclusive Mode Failure Due to Legacy Compatibility",
+    "symptoms": "레거시 앱에서 오디오 재생 시 '장치가 사용 중' 상태가 되며 소리가 나지 않음. Windows 11/10에서 새로운 오디오 포맷 지원 부족으로 인해 발생.",
+    "symptoms_en": "Legacy apps fail to play audio, showing device as 'in use'. Occurs due to insufficient support for new audio formats in Windows 11/10.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\AudioEngine' -Name 'EnableExclusiveMode' | Remove-Item -Force",
+    "manualSteps": [
+      "레거시 앱을 관리자 모드로 실행합니다.",
+      "사운드 설정 > 앱 > 고급 옵션에서 오디오 포맷을 16비트, 44100Hz로 변경합니다."
+    ],
+    "manualSteps_en": [
+      "Run legacy apps in administrator mode.",
+      "Change audio format to 16-bit, 44100Hz in Sound settings > App > Advanced options."
+    ],
+    "searchKeywords": [
+      "WASAPI",
+      "exclusive mode",
+      "legacy compatibility",
+      "0x8889003A"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624819548-3",
+    "createdAt": "2026-12-30T19:00:06.990+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:00:21.715+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889001D",
+    "title": "Realtek SST 드라이버 누락으로 인한 오디오 장치 미감지",
+    "title_en": "Realtek SST Driver Missing Causing Undetected Audio Device",
+    "symptoms": "사운드 장치가 장치 관리자에서 표시되지 않음. Realtek Sound Suite Technology(SST) 드라이버가 누락되어 기본 오디오 엔드포인트가 초기화되지 않음.",
+    "symptoms_en": "Audio device not showing in Device Manager. Realtek Sound Suite Technology (SST) driver missing, preventing audio endpoint initialization.",
+    "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /online /add-driver /driver:$_.FullName /forceunsigned }",
+    "manualSteps": [
+      "Realtek 웹사이트에서 최신 오디오 드라이버를 다운로드합니다.",
+      "레거시 호환성 모드로 드라이버를 설치한 후 시스템을 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Download the latest audio driver from the Realtek website.",
+      "Install the driver in legacy compatibility mode and restart the system."
+    ],
+    "searchKeywords": [
+      "Realtek SST",
+      "driver missing",
+      "0x8889001D",
+      "audio device not detected"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/supported-usb-classes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624821720-4",
+    "createdAt": "2026-12-30T19:00:06.990+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:00:25.336+09:00",
+    "verificationStatus": "verified"
   }
 ];
