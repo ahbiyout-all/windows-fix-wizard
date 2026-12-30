@@ -18950,7 +18950,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T08:55:44.477+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00",
+    "searchKeywords": [
+      "0x8009030E",
+      "네트워크",
+      "Kerberos 보안 패키지 내 사용 가능한 자격 증명 없음",
+      "kerberos",
+      "보안",
+      "패키지",
+      "사용",
+      "가능한",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1785740443384-3",
@@ -19442,7 +19454,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T08:55:44.477+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00",
+    "searchKeywords": [
+      "KSHP_OFF_CONFLICT",
+      "보안/백신",
+      "커널 모드 하드웨어 강제 스택 보호 비활성화 및 드라이버 충돌",
+      "커널",
+      "모드",
+      "하드웨어",
+      "강제",
+      "스택",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1777879302530-0",
@@ -19479,7 +19503,17 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T08:55:44.477+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00",
+    "searchKeywords": [
+      "0xC0000006",
+      "시스템/블루스크린",
+      "0xC0000006: In-page I/O 오류 (Status In Page Error)",
+      "in",
+      "page",
+      "status",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776609069641-1",
@@ -19735,7 +19769,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T15:42:48.696+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00",
+    "searchKeywords": [
+      "0xC004F074",
+      "정품인증",
+      "최신 Windows 11의 RPC 보안 강화로 인한 레거시 KMS 호스트 정품 인증 실패",
+      "최신",
+      "11의",
+      "rpc",
+      "보안",
+      "강화로",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1782446506294-2",
@@ -19770,7 +19816,18 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T15:42:48.696+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00",
+    "searchKeywords": [
+      "0x800704c7",
+      "네트워크",
+      "네트워크 프록시 및 연결 시간 초과 오류",
+      "프록시",
+      "연결",
+      "시간",
+      "초과",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776683756894-1",
@@ -19805,7 +19862,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T15:42:48.696+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00",
+    "searchKeywords": [
+      "IrisService-UI-Freeze",
+      "성능/프리징",
+      "IrisService 클라우드 데이터 동기화 오류로 인한 작업 표시줄 및 시작 메뉴 프리징",
+      "irisservice",
+      "클라우드",
+      "데이터",
+      "동기화",
+      "오류로",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1781322744694-0",
@@ -19844,7 +19913,18 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T15:42:48.696+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00",
+    "searchKeywords": [
+      "0x800f0991",
+      "업데이트",
+      "Windows 11 24H2 누적 업데이트 설치 실패 및 멈춤 오류 (KB5046617)",
+      "24h2",
+      "누적",
+      "설치",
+      "실패",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776683500249-0",
@@ -20451,8 +20531,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "5. Restart your computer completely, then navigate back to [Settings] > [Update & Security] and click 'Check for updates' to successfully install the package."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-10-update-kb5001716-error-0x80070643/be6b6b79-87a3-4811-9a7c-4740b2efd488",
-      "https://answers.microsoft.com/en-us/windows/forum/all/kb5001716-fails-with-error-0x80070643/e7be877f-5d07-449e-b552-3fb628285516"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20460,13 +20540,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-17T20:00:42.137+09:00",
-    "updatedAt": "2026-08-10T16:55:25.891+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-10-update-kb5001716-error-0x80070643/be6b6b79-87a3-4811-9a7c-4740b2efd488",
-      "https://answers.microsoft.com/en-us/windows/forum/all/kb5001716-fails-with-error-0x80070643/e7be877f-5d07-449e-b552-3fb628285516"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T17:59:55.905+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
   },
   {
     "id": "ai-cron-1779958846826-3",
@@ -20486,7 +20563,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-05-28T18:00:47.177+09:00",
     "sourceUrls": [
       "https://github.com/microsoft/WSL/issues/11261",
-      "https://www.reddit.com/r/WindowsHelp/comments/1ga04m5/wsl_broken_after_24h2_update/"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2"
     ],
     "manualSteps": [
       "1. Windows 바탕화면에서 '메모장'을 검색하여 실행합니다.",
@@ -20501,12 +20578,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Windows 11"
     ],
     "title_en": "Windows 11 24H2 WSL2 Internet and DNS Resolution Failure",
-    "updatedAt": "2026-08-10T16:55:26.024+09:00",
-    "brokenLinks": [
-      "https://www.reddit.com/r/WindowsHelp/comments/1ga04m5/wsl_broken_after_24h2_update/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T17:59:55.905+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
   },
   {
     "id": "ai-1777614489232-1",
@@ -20527,7 +20602,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\CldFlt\\Instances\\CldFlt\" -Name \"Altitude\" -Value \"180451\"; Restart-Service -Name \"CldFlt\" -Force",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/error-0x8007017c-access-onedrive-files"
+      "https://learn.microsoft.com/en-us/answers/questions/5774719/error-0x8007017c-the-cloud-operation-is-invalid-is"
     ],
     "symptoms_en": "Failure to download or open files when using the 'Files On-Demand' feature in Windows 11 due to conflicts between the NTFS file system and the cloud filter driver.",
     "title_en": "Cloud Operation Unsuccessful Error (0x8007017c)",
@@ -20536,12 +20611,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-01T05:48:09.233Z",
-    "updatedAt": "2026-08-10T16:55:26.147+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/error-0x8007017c-access-onedrive-files"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T17:59:55.905+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
   },
   {
     "id": "ai-1785403113789-0",
@@ -20580,7 +20653,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-08-10T16:55:26.263+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00",
+    "searchKeywords": [
+      "MDE-Onboarding-0x80070005",
+      "보안/백신",
+      "GPO 제한 환경에서 Microsoft Defender for Endpoint(MDE) 온보딩 실패 (오류",
+      "gpo",
+      "제한",
+      "환경에서",
+      "defender",
+      "endpoint",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1783152117949-2",
@@ -20606,7 +20691,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Once Microsoft rolls out the stable hotfixed cumulative package (KB5043178 or newer), resume and install updates to ensure system stability."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/lsassexe-losing-memory-windows-11/be104c99-106d-472b-be21-12503282f14c"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/troubleshoot-high-lsass.exe-cpu-utilization"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20615,12 +20700,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-04T17:02:02.554+09:00",
-    "updatedAt": "2026-08-10T16:55:26.386+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/lsassexe-losing-memory-windows-11/be104c99-106d-472b-be21-12503282f14c"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T17:59:55.905+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
   },
   {
     "id": "ai-cron-1786161634482-0",
@@ -20649,7 +20732,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2#3450edd",
-      "https://community.wd.com/t/san-disk-wd-nvme-sdd-causing-bsod-on-windows-11-24h2/296568"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20657,12 +20740,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-08T13:00:34.819+09:00",
-    "updatedAt": "2026-08-10T16:55:26.506+09:00",
-    "brokenLinks": [
-      "https://community.wd.com/t/san-disk-wd-nvme-sdd-causing-bsod-on-windows-11-24h2/296568"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T17:59:55.905+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
   },
   {
     "id": "ai-1783164968944-1",
@@ -20700,7 +20781,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-08-10T16:55:26.631+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00",
+    "searchKeywords": [
+      "vbaudio_vmvaio64_win10.sys",
+      "시스템/블루스크린",
+      "Windows 11 24H2 업데이트 후 Voicemeeter 드라이버 MEMORY_MANAGEMENT 블루",
+      "24h2",
+      "업데이트",
+      "voicemeeter",
+      "드라이버",
+      "memory",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1785403113902-1",
@@ -20741,7 +20834,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events-with-advanced-hunting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:40.883+09:00"
   },
   {
     "id": "ai-cron-1780819245448-0",
@@ -20781,7 +20874,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2024/10/11/microsoft-confirms-windows-11-24h2-8-63gb-cleanup-bug-promises-a-fix/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:41.866+09:00"
   },
   {
     "id": "ai-1783167400929-1",
@@ -20821,7 +20914,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:41.576+09:00"
   },
   {
     "id": "ai-cron-1784711043280-1",
@@ -20859,7 +20952,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:42.293+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -20939,7 +21032,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:44.563+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -20975,7 +21068,20 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-09-14T03:14:22.703Z",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00",
+    "searchKeywords": [
+      "LSA-RunAsPPL",
+      "보안/백신",
+      "로컬 보안 기관(LSA) 보호 '장치가 취약할 수 있음' 경고 오류",
+      "로컬",
+      "보안",
+      "기관",
+      "lsa",
+      "보호",
+      "Windows 11",
+      "Windows 10"
+    ],
+    "updatedAt": "2026-12-30T17:59:19.880+09:00"
   },
   {
     "id": "ai-1776854644207-19",
@@ -21007,8 +21113,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "_aiReclassifiedAt": "2026-05-04T10:29:02.813Z",
     "updatedAt": "2026-08-10T16:55:27.354+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:44.971+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21041,8 +21150,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-02T18:00:50.759+09:00",
     "updatedAt": "2026-08-10T16:55:27.471+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:44.812+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21077,7 +21189,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-05-03T08:19:04.973Z",
     "updatedAt": "2026-08-10T16:55:27.613+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:45.489+09:00"
   },
   {
     "id": "ai-1776928491337-0",
@@ -21113,8 +21226,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T07:14:51.337Z",
     "updatedAt": "2026-08-10T16:55:27.725+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:45.326+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21153,8 +21269,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:05:15.995Z",
     "updatedAt": "2026-08-10T16:55:27.959+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/lvbflt64sys-prevents-core-isolation/2cf452ec-8422-4a57-b08e-17ca50a9c849",
+      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:46.350+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21191,8 +21311,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3377msgdesc"
     ],
     "updatedAt": "2026-08-10T16:55:28.076+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:46.134+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21228,8 +21351,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T16:02:43.213+09:00",
     "updatedAt": "2026-08-10T16:55:28.199+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro",
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:48.156+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21265,8 +21392,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "createdAt": "2026-07-04T12:01:05.811Z",
     "updatedAt": "2026-08-10T16:55:28.314+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://borncity.com/win/2024/10/24/windows-11-24h2-directaccess-is-broken/",
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:47.696+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21299,8 +21430,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "updatedAt": "2026-08-10T16:55:28.438+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:48.508+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21331,8 +21465,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "테마 설정에서 투명도 효과 끄기"
     ],
     "updatedAt": "2026-08-10T16:55:28.567+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:48.524+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21371,8 +21508,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "updatedAt": "2026-08-12T18:16:43.232+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/usbstor-registry-trigger-unexpected-write-protection",
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:49.103+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21407,7 +21548,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "updatedAt": "2026-08-10T16:55:28.813+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:48.905+09:00"
   },
   {
     "id": "ai-cron-1779358819259-0",
@@ -21445,8 +21587,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "updatedAt": "2026-08-10T16:55:28.929+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/crossdeviceserviceexe-high-cpu-usage-win-11/ccfcfeb6-e5c9-467b-b0b1-9f939e0eb897",
+      "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:49.571+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21481,8 +21627,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:15:34.654Z",
     "updatedAt": "2026-08-10T16:55:29.055+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-sysprep-deployment/image-management-fails-0x8024002e",
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:49.650+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21518,8 +21668,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "updatedAt": "2026-09-20T01:08:13.648Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:50.005+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21556,8 +21709,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "updatedAt": "2026-08-10T16:55:29.311+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/stornvme-event-id-129-reset-to-device/6beea1aa-1a3b-48c9-8408-0bf4bfdbb4d0",
+      "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:50.122+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -21598,8 +21755,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:49.721+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:50.497+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -21634,8 +21794,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-30T18:02:35.015+09:00",
     "updatedAt": "2026-08-10T16:55:29.433+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:50.894+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -21668,7 +21831,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "updatedAt": "2026-10-01T05:01:26.658Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:59:51.264+09:00"
   },
   {
     "id": "ai-1778054078196-1",
@@ -21703,8 +21867,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-06T07:54:38.196Z",
     "updatedAt": "2026-08-10T16:55:29.683+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T17:59:53.284+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
