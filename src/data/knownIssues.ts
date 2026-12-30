@@ -66601,5 +66601,427 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:04:51.941+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000116",
+    "title": "기업용 GPU 드라이버 업데이트 후 nvlddmkm/amdkmdag 복구 지연으로 인한 화면 멈춤",
+    "title_en": "Screen Freeze From nvlddmkm/amdkmdag Recovery Delay After Enterprise GPU Driver Update",
+    "symptoms": "그래픽 드라이버 업데이트 또는 절전 복귀 후 nvlddmkm.sys 또는 amdkmdag.sys가 응답하지 않아 화면이 수 초간 멈추고, 이후 디스플레이 드라이버가 복구되거나 앱이 종료됩니다. 다수 사용자가 같은 워크스테이션 이미지를 쓰는 환경에서 드라이버 버전과 GPU 모델이 혼재할 때 복구 시간 초과가 반복됩니다.",
+    "symptoms_en": "After a graphics driver update or resume from sleep, nvlddmkm.sys or amdkmdag.sys stops responding, the screen freezes for several seconds, and then the display driver recovers or apps terminate. In environments mixing driver versions and GPU models across shared workstation images, recovery timeouts repeat.",
+    "script": "Get-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, DriverDate | Format-Table -AutoSize\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, Message",
+    "manualSteps": [
+      "현재 GPU 드라이버 버전과 이벤트 로그의 디스플레이 드라이버 응답 없음 이벤트를 기록해 기준선을 만듭니다.",
+      "기업 표준 드라이버로 롤백하거나 동일 버전의 드라이버를 모든 대상 기기에 배포하고, 배포 전 테스트 기기에서 절전/복귀와 부하 작업을 검증합니다.",
+      "복구 지연이 계속되면 전원 관리 설정과 GPU 관련 전원 옵션을 표준 구성으로 맞추고, 드라이버 제거 도구는 기업 승인 절차에 따라 사용합니다."
+    ],
+    "manualSteps_en": [
+      "Record the current GPU driver version and display driver non-responsiveness events in the event log to establish a baseline.",
+      "Roll back to the enterprise-standard driver or deploy the same driver version to all target devices, validating sleep/resume and load tests on a pilot device first.",
+      "If recovery delays persist, align power management settings and GPU-related power options to the standard configuration, and use driver removal tools only under the approved enterprise procedure."
+    ],
+    "searchKeywords": [
+      "nvlddmkm.sys",
+      "amdkmdag.sys",
+      "TDR",
+      "graphics driver freeze"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628960621-0",
+    "createdAt": "2026-12-30T20:05:27.119+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:26.094+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "성능/프리징",
+    "code": "0x00000133",
+    "title": "다중 모니터 DPI 혼합 환경에서 DPC 워치독 위반과 시스템 프리징",
+    "title_en": "System Freezing With DPC Watchdog Violation (0x00000133) in Mixed-DPI Multi-Monitor Environments",
+    "symptoms": "여러 모니터를 서로 다른 배율(DPI)로 설정한 상태에서 창 이동, 앱 전환, 고해상도 콘텐츠 표시 시 시스템이 일시적으로 멈추거나 0x00000133(DPC_WATCHDOG_VIOLATION) 블루 스크린이 발생합니다. 디스플레이 드라이버와 입력/스토리지 드라이버의 지연된 DPC 처리가 겹치면서 전체 시스템이 응답하지 않는 것이 특징입니다.",
+    "symptoms_en": "With multiple monitors set to different DPI scaling, moving windows, switching apps, or displaying high-resolution content can temporarily freeze the system or trigger a blue screen with 0x00000133 (DPC_WATCHDOG_VIOLATION). Delayed DPC handling from display and input/storage drivers overlaps, causing the whole system to become unresponsive.",
+    "script": "Get-CimInstance -ClassName Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -in @('Display','Net','SCSIAdapter') } | Select-Object DeviceName, DriverVersion, DriverDate | Format-Table -AutoSize\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, Message",
+    "manualSteps": [
+      "모니터 배율을 표준 값(예: 100% 또는 기업 표준 배율)으로 통일한 뒤 재현 여부를 확인해 DPI 혼합이 원인인지 분리합니다.",
+      "디스플레이, 칩셋, 스토리지 드라이버를 제조사 공식 버전으로 맞추고, 서로 다른 버전의 드라이버가 혼재하지 않도록 이미지 표준을 점검합니다.",
+      "재현 시 이벤트 뷰어와 드라이버 검증 도구 사용 여부를 기업 정책에 따라 확인하고, 반복 프리징이면 하드웨어 진단 및 메모리/저장장치 점검을 병행합니다."
+    ],
+    "manualSteps_en": [
+      "Set monitor scaling to a standard value (for example 100% or the enterprise standard scaling) and retest to isolate whether mixed DPI is the cause.",
+      "Align display, chipset, and storage drivers to vendor official versions, and check image standards to prevent mixed driver versions.",
+      "When reproduction occurs, check Event Viewer and whether Driver Verifier is enabled according to enterprise policy; if freezing repeats, perform hardware diagnostics and memory/storage checks."
+    ],
+    "searchKeywords": [
+      "0x00000133",
+      "DPC_WATCHDOG_VIOLATION",
+      "multi-monitor DPI",
+      "system freeze"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x133-dpc-watchdog-violation"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628966100-1",
+    "createdAt": "2026-12-30T20:05:27.119+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:32.893+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F038",
+    "title": "KMS/MAK 정품인증 실패: KMS 호스트 응답 지연 및 라이선스 갱신 실패",
+    "title_en": "KMS/MAK Activation Failure: KMS Host Response Delay and License Renewal Failure",
+    "symptoms": "기업 환경에서 KMS 호스트 또는 MAK 서버에 연결은 되지만 인증 요청이 반복적으로 실패하고 slmgr /dlv에서 남은 활성화 횟수나 만료 상태가 갱신되지 않는 경우. 원인은 KMS 호스트의 시간 동기화 불일치, 방화벽/프록시로 인한 포트 1688 통신 지연, 또는 MAK 키의 활성화 한도 소진/서버 측 라이선스 정책 불일치인 경우가 많습니다. 기존 0xC004F074(호스트 도달 불가)와 달리 연결은 성립하나 응답/갱신 단계에서 실패하는 점이 특징입니다.",
+    "symptoms_en": "In enterprise environments, activation requests to a KMS host or MAK server connect but repeatedly fail, and slmgr /dlv does not refresh remaining activation counts or expiration state. Common causes include KMS host time synchronization issues, firewall/proxy delays on TCP 1688, or MAK key activation limits/license policy mismatch on the server. Unlike 0xC004F074 (host unreachable), connectivity succeeds but the response/renewal step fails.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, GracePeriodRemaining | Format-List; Get-CimInstance -ClassName SoftwareLicensingService | Select-Object KeyManagementServiceMachine, KeyManagementServicePort, OA3xOriginalProductKey | Format-List",
+    "manualSteps": [
+      "관리자 PowerShell에서 slmgr /dlv와 slmgr /dli로 현재 라이선스 상태, KMS 호스트, 남은 활성화 횟수를 확인합니다.",
+      "KMS 사용 시 호스트와 포트(일반적으로 1688) 통신 및 클라이언트-호스트 간 시간 동기화를 확인하고, 프록시/방화벽 정책을 점검합니다.",
+      "MAK 사용 시 Microsoft 활성화 포털 또는 사내 관리 도구에서 키의 활성화 한도와 잔여 횟수를 확인하고 필요 시 관리자에게 한도 확인을 요청합니다.",
+      "상태가 갱신되지 않으면 정품인증 문제 해결사를 실행한 뒤 slmgr /ato로 재활성화를 시도하고 결과를 기록합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, run slmgr /dlv and slmgr /dli to check current license status, KMS host, and remaining activation count.",
+      "For KMS, verify host/port connectivity (typically TCP 1688) and time synchronization between client and host, and check firewall/proxy policy.",
+      "For MAK, check the key's activation limit and remaining count in the Microsoft activation portal or your management tooling, and request admin verification if needed.",
+      "If status does not refresh, run the Activation Troubleshooter and then try reactivation with slmgr /ato, recording the result."
+    ],
+    "searchKeywords": [
+      "KMS activation failure",
+      "MAK activation limit",
+      "slmgr /dlv",
+      "0xC004F038",
+      "volume activation"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/activation-error-0xc004cf038-insufficient-kms-host-pool-count"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628972902-2",
+    "createdAt": "2026-12-30T20:06:47.810+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:38.539+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "정품인증",
+    "code": "0xC004F069",
+    "title": "디지털 라이선스 하드웨어 변경 후 정품인증 실패: 하드웨어 지문 불일치",
+    "title_en": "Digital License Activation Failure After Hardware Change: Hardware Fingerprint Mismatch",
+    "symptoms": "마더보드 교체, CPU/메모리 구성 변경, 또는 가상화 환경 이동 후 디지털 라이선스 기반 정품인증이 실패하고 0xC004F069가 표시되는 경우. Windows는 하드웨어 구성 요소(지문)를 기준으로 라이선스를 연결하므로 주요 구성 변경 시 기존 라이선스와 현재 하드웨어가 일치하지 않을 수 있습니다. 특히 기업 이미지/재배포 환경에서 하드웨어 인벤토리 변경 후 자동 재인증이 실패하는 사례가 많습니다.",
+    "symptoms_en": "After a motherboard replacement, CPU/memory configuration change, or movement to a virtualized environment, digital license activation fails with 0xC004F069. Windows ties digital licenses to a hardware fingerprint, so major component changes can make the existing license and current hardware mismatch. This is common in enterprise imaging/redeployment scenarios after hardware inventory changes.",
+    "script": "Get-CimInstance -ClassName SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, Description, LicenseStatus, GracePeriodRemaining | Format-List; Get-CimInstance -ClassName SoftwareLicensingService | Select-Object OA3xOriginalProductKey | Format-List",
+    "manualSteps": [
+      "설정 > 시스템 > 정품 인증에서 현재 라이선스 상태와 오류 코드를 확인하고, 디지털 라이선스 연결 여부를 확인합니다.",
+      "하드웨어 변경 전후 제품 키/디지털 라이선스 연결 정보를 확인하고, Microsoft 계정 또는 조직 관리 포털에서 라이선스 연결 상태를 점검합니다.",
+      "필요 시 정품 인증 문제 해결사를 실행하여 하드웨어 변경 후 재연결 옵션을 시도하고, 조직 정책상 허용되면 관리자가 지원 복구 절차를 안내합니다.",
+      "재활성화 후에도 실패하면 하드웨어 변경 내역과 라이선스 유형을 기록해 Microsoft 지원 또는 조직 라이선스 담당자에게 문의합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > System > Activation for the current license status and error code, and confirm digital license linkage.",
+      "Compare product key/digital license linkage before and after the hardware change, and check license linkage in the Microsoft account or organization management portal.",
+      "If needed, run the Activation Troubleshooter and try the reactivation-after-hardware-change option; follow admin guidance if organizational policy applies.",
+      "If reactivation still fails, record the hardware change details and license type, then contact Microsoft support or your organization's licensing administrator."
+    ],
+    "searchKeywords": [
+      "digital license hardware change",
+      "0xC004F069",
+      "activation troubleshooter",
+      "hardware fingerprint",
+      "Windows reactivation"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628978545-3",
+    "createdAt": "2026-12-30T20:06:47.810+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:43.969+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A002B",
+    "title": "DXGI_ERROR_DEVICE_REMOVED로 인한 Store 앱 창 생성 실패와 GPU 드라이버 재초기화",
+    "title_en": "Store App Window Creation Failure With DXGI_ERROR_DEVICE_REMOVED and GPU Driver Reinitialization",
+    "symptoms": "Microsoft Store 앱이나 UWP 그래픽 앱이 창을 만들 때 0x887A002B(DXGI_ERROR_DEVICE_REMOVED)가 반복되고, 앱 창이 생성되지 않거나 즉시 종료됩니다. 원인은 GPU 드라이버가 응용 프로그램 사용 중 장치를 제거/재초기화하면서 기존 스왑체인 핸들이 무효화되는 경우로, 드라이버 버전 불일치, 다중 모니터에서의 리프레시 레이트/해상도 변경, 또는 그래픽 자원 과다 사용이 겹칠 때 발생합니다.",
+    "symptoms_en": "Microsoft Store or UWP graphics apps fail to create a window and repeatedly return 0x887A002B (DXGI_ERROR_DEVICE_REMOVED), closing immediately or showing no window. This occurs when the GPU driver removes and reinitializes the device during app use, invalidating existing swapchain handles; driver version mismatch, resolution/refresh-rate changes across multiple monitors, or excessive graphics resource use can contribute.",
+    "script": "Get-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-Table -AutoSize\nGet-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' -ErrorAction SilentlyContinue | Select-Object * | Format-List",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 다중 모니터의 해상도, 배율, HDR 및 동적 새로 고침 설정을 한 번에 하나씩 기본값으로 되돌려 앱 실행 여부를 확인합니다.",
+      "장치 관리자 > 디스플레이 어댑터에서 그래픽 드라이버를 제거하고 제조사 공식 사이트의 Windows 11/10용 드라이버로 다시 설치한 뒤 재부팅합니다.",
+      "문제가 발생한 Store 앱을 닫고 Microsoft Store > 라이브러리 > 업데이트 받기를 실행한 다음 앱을 다시 설치합니다.",
+      "이벤트 뷰어 > Windows 로그 > 시스템에서 디스플레이/그래픽 관련 오류와 드라이버 시각을 확인하고, 재현 시점의 앱 및 모니터 구성 정보를 기록합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Display, change one setting at a time on multi-monitor setups (resolution, scale, HDR, dynamic refresh rate) back to defaults and test whether the app launches.",
+      "In Device Manager > Display adapters, remove the graphics driver, reinstall the manufacturer's official Windows 11/10 driver, and reboot.",
+      "Close the affected Store app, run Microsoft Store > Library > Get updates, then reinstall the app.",
+      "Check Event Viewer > Windows Logs > System for display/graphics errors and driver timestamps, and record the app and monitor configuration at the time of reproduction."
+    ],
+    "searchKeywords": [
+      "0x887A002B",
+      "DXGI_ERROR_DEVICE_REMOVED",
+      "Store 앱 창 생성 실패",
+      "그래픽 드라이버 재초기화",
+      "multi-monitor display reset"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/ai/directml/dml-errors"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628983979-4",
+    "createdAt": "2026-12-30T20:08:07.846+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:49.845+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x80073CF9",
+    "title": "Microsoft Store 앱 배포/설치 실패와 그래픽 드라이버 자원 충돌",
+    "title_en": "Microsoft Store App Deployment/Installation Failure With Graphics Driver Resource Conflict",
+    "symptoms": "Store 앱 설치 또는 업데이트 중 0x80073CF9가 표시되고 앱이 배포되지 않거나 설치 후 실행되지 않습니다. Store 배포 서비스가 앱 패키지/의존성을 처리하는 동안 그래픽 드라이버 초기화나 디스플레이 모드 전환과 겹치면 자원 예약이 실패해 설치가 중단될 수 있으며, 기존 손상된 앱 캐시나 중단된 설치 상태도 원인이 됩니다.",
+    "symptoms_en": "Store app installation or update fails with 0x80073CF9, and the app is not deployed or does not launch after installation. When Store deployment services handle app packages/dependencies while graphics driver initialization or display mode changes occur, resource reservation can fail and abort installation; corrupted app cache or a previous interrupted install can also contribute.",
+    "script": "Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Status -ne 'Ok' } | Select-Object Name, PackageFullName, Status | Format-Table -AutoSize\nGet-Service -Name 'AppXSvc','InstallService','StateRepository' | Select-Object Name, Status, StartType | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 앱 > 설치된 앱에서 문제가 되는 앱을 제거하고 Microsoft Store에서 다시 설치합니다.",
+      "Windows 설정 > 시스템 > 문제 해결 > 기타 문제 해결사에서 Windows 스토어 앱을 실행한 뒤 재부팅합니다.",
+      "그래픽 드라이버를 제조사 공식 버전으로 안정화한 다음, Store 앱 설치를 다시 시도합니다.",
+      "설치 실패 시 이벤트 뷰어 > 응용 프로그램 및 서비스 로그 > Microsoft > Windows > AppXDeployment-Server에서 실패 단계와 오류 세부 정보를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > Apps > Installed apps, remove the affected app and reinstall it from Microsoft Store.",
+      "Run the Windows Store Apps troubleshooter in Settings > System > Troubleshoot > Other troubleshooters, then reboot.",
+      "Stabilize the graphics driver with the manufacturer's official version, then retry installing the Store app.",
+      "If installation still fails, check Event Viewer > Applications and Services Logs > Microsoft > Windows > AppXDeployment-Server for the failure stage and error details."
+    ],
+    "searchKeywords": [
+      "0x80073CF9",
+      "Microsoft Store app install failure",
+      "Store app deployment error",
+      "appx deployment",
+      "그래픽 드라이버 자원"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628989853-5",
+    "createdAt": "2026-12-30T20:08:07.846+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:54.208+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "Code 28",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 사운드 장치 미검출",
+    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Audio Device Not Detected (Code 28)",
+    "symptoms": "소리 설정에 출력/입력 장치가 나타나지 않거나 장치 관리자에 오디오 장치가 코드 28(드라이버 없음)으로 표시됩니다. 원인은 Intel Smart Sound Technology(SST) 또는 Realtek 오디오 드라이버가 설치되지 않았거나 손상된 것으로, 드라이버 재설치와 장치 재검색이 필요합니다.",
+    "symptoms_en": "No output or input devices appear in Sound settings, or Device Manager shows an audio device with Code 28 (drivers not installed). The Intel Smart Sound Technology (SST) or Realtek audio driver is missing or corrupted; reinstalling the driver and rescanning devices is required.",
+    "script": "$ErrorActionPreference='Continue'; $dev = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Class -eq 'AudioEndpoint' -or $_.FriendlyName -match 'Audio|Realtek|Intel Smart Sound' }; $dev | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 오디오 관련 항목을 확인하고 코드 28 장치가 있는지 봅니다.",
+      "제조사 공식 지원 사이트에서 Realtek/Intel SST 오디오 드라이버를 받아 설치하고, 필요하면 장치를 제거 후 재검색합니다.",
+      "소리 설정에서 장치가 표시되는지 확인하고, 표시되지 않으면 Windows 업데이트와 칩셋 드라이버를 함께 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check Sound, video and game controllers and System devices for Code 28 audio devices.",
+      "Install the Realtek/Intel SST audio driver from the manufacturer's official support site; if needed, remove the device and rescan.",
+      "Verify devices appear in Sound settings; if not, check Windows Update and the chipset driver as well."
+    ],
+    "searchKeywords": [
+      "Realtek SST 드라이버",
+      "코드 28",
+      "오디오 장치 없음",
+      "Intel Smart Sound",
+      "driver missing"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-quick-fixes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628994216-6",
+    "createdAt": "2026-12-30T20:09:19.542+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:56.690+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070570",
+    "title": "NTFS 더티 비트로 인한 chkdsk 반복 및 파일 접근 오류 해결",
+    "title_en": "Fix NTFS Dirty Bit chkdsk Loop and File Access Errors (0x80070570)",
+    "symptoms": "Windows 11/10에서 NTFS 볼륨에 더티 비트가 설정되면 부팅 또는 디스크 검사 시 chkdsk가 반복 실행되고, 파일 복사·열기 시 '파일 또는 디렉터리가 손상되었기 때문에 읽을 수 없습니다(0x80070570)' 오류가 발생할 수 있습니다. 원인은 비정상 종료, 전원 차단, 스토리지 드라이버/펌웨어 문제 또는 볼륨 메타데이터 손상입니다.",
+    "symptoms_en": "On Windows 11/10, an NTFS dirty bit can cause chkdsk to run repeatedly at boot or during disk checks, and file copy/open operations may fail with 'The file or directory is corrupted and unreadable (0x80070570)'. Causes include unexpected shutdowns, power loss, storage driver/firmware issues, or volume metadata corruption.",
+    "script": "Get-Volume | Where-Object { $_.FileSystem -eq 'NTFS' } | Select-Object DriveLetter, FileSystemLabel, FileSystem, HealthStatus, SizeRemaining\nchkdsk C: /scan",
+    "manualSteps": [
+      "중요 데이터를 백업한 뒤 관리자 권한 PowerShell에서 Get-Volume으로 NTFS 볼륨 상태와 여유 공간을 확인합니다.",
+      "chkdsk C: /scan으로 온라인 스캔을 실행해 손상 여부를 확인하고, 결과가 수정 필요이면 재부팅 전 백업 후 chkdsk C: /spotfix를 실행합니다.",
+      "반복 루프가 계속되면 스토리지 드라이버와 펌웨어를 최신 상태로 업데이트하고, 다른 드라이브/케이블에서 증상이 재현되는지 확인합니다.",
+      "수정 후에도 더티 비트가 남으면 Microsoft 공식 문서와 이벤트 로그를 확인해 볼륨 손상 원인을 추가로 진단합니다."
+    ],
+    "manualSteps_en": [
+      "Back up important data, then in an elevated PowerShell check NTFS volume status and free space with Get-Volume.",
+      "Run chkdsk C: /scan for an online scan; if repairs are required, back up before reboot and run chkdsk C: /spotfix.",
+      "If the loop continues, update storage drivers and firmware, and test whether the issue reproduces on another drive or cable.",
+      "If the dirty bit persists, consult Microsoft documentation and event logs to further diagnose volume corruption."
+    ],
+    "searchKeywords": [
+      "NTFS dirty bit",
+      "chkdsk loop",
+      "0x80070570",
+      "파일 시스템 손상",
+      "Windows 11 디스크 검사"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798629108847-0",
+    "createdAt": "2026-12-30T20:10:49.153+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:11:49.039+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070185",
+    "title": "OneDrive 자리 표시자 동기화 오류와 파일 접근 실패 해결",
+    "title_en": "Fix OneDrive Placeholder Sync Errors and File Access Failures (0x80070185)",
+    "symptoms": "OneDrive 자리 표시자(Files On-Demand) 파일이 로컬에 완전히 다운로드되지 않았거나 클라우드 연결이 불안정하면 파일 열기/동기화 시 0x80070185 또는 '현재 작업을 수행할 수 없습니다' 오류가 발생할 수 있습니다. 원인은 클라우드 파일 공급자 상태, 네트워크 끊김, 디스크 공간 부족 또는 자리 표시자 메타데이터 손상입니다.",
+    "symptoms_en": "When OneDrive Files On-Demand placeholders are not fully downloaded or cloud connectivity is unstable, opening or syncing a file may fail with 0x80070185 or a generic 'current operation cannot be performed' error. Causes include cloud file provider state, network interruptions, low disk space, or corrupted placeholder metadata.",
+    "script": "Get-Process OneDrive -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, StartTime\nGet-ChildItem \"$env:USERPROFILE\\OneDrive\" -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Attributes -band [IO.FileAttributes]::Offline } | Select-Object FullName, Length, Attributes",
+    "manualSteps": [
+      "OneDrive 설정에서 동기화 상태를 확인하고, 파일이 '온라인 전용'인지 '항상 이 장치에 유지'인지 확인합니다.",
+      "관리자 권한 PowerShell에서 OneDrive 프로세스를 확인한 뒤 작업 관리자에서 OneDrive를 종료하고 다시 시작해 재동기화를 유도합니다.",
+      "디스크 여유 공간과 네트워크 연결을 확인하고, 문제가 지속되는 특정 파일의 자리 표시자를 '항상 이 장치에 유지'로 변경한 뒤 다시 동기화합니다.",
+      "반복되면 OneDrive 로그와 이벤트 뷰어를 확인하고 Microsoft 지원 문서의 OneDrive 문제 해결 절차를 따릅니다."
+    ],
+    "manualSteps_en": [
+      "Check sync status in OneDrive settings and see whether files are 'Online-only' or 'Always keep on this device'.",
+      "In an elevated PowerShell check the OneDrive process, then use Task Manager to end OneDrive and restart it to resync.",
+      "Check free disk space and network connectivity; for a persistent file, change the placeholder to 'Always keep on this device' and resync.",
+      "If it persists, review OneDrive logs and Event Viewer and follow Microsoft support OneDrive troubleshooting guidance."
+    ],
+    "searchKeywords": [
+      "OneDrive placeholder",
+      "Files On-Demand",
+      "0x80070185",
+      "동기화 오류",
+      "자리 표시자"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/sharepoint/sync/upload-blocked-error-in-o365"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798629109045-1",
+    "createdAt": "2026-12-30T20:10:49.153+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:11:56.064+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x8007139F",
+    "title": "VSS 스냅샷 생성 실패와 그림자 복사본 오류 해결",
+    "title_en": "Fix VSS Snapshot Creation Failure and Shadow Copy Errors (0x8007139F)",
+    "symptoms": "VSS(볼륨 섀도 복사본) 서비스가 응답하지 않거나 공급자가 충돌하면 백업, 이전 버전 복원, 그림자 복사본 생성 시 0x8007139F 또는 '스냅샷을 만들 수 없습니다' 오류가 발생할 수 있습니다. 원인은 VSS 공급자 손상, 디스크 공간 부족, 스토리지/백업 소프트웨어 호환성 또는 서비스 구성 문제입니다.",
+    "symptoms_en": "When the VSS (Volume Shadow Copy Service) is unresponsive or a provider fails, backup, Previous Versions restore, or shadow copy creation may fail with 0x8007139F or 'The snapshot cannot be created' errors. Causes include VSS provider corruption, low disk space, storage/backup software incompatibility, or service configuration issues.",
+    "script": "Get-Service vss, swprv, windefend | Select-Object Name, Status, StartType\nGet-CimInstance -Namespace root\\storage -ClassName MSFT_StorageSetting | Select-Object -First 1",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 vss, swprv 및 관련 백업 서비스 상태를 확인하고 중지/시작이 가능한지 확인합니다.",
+      "디스크 여유 공간을 확인하고 백업 대상 볼륨과 시스템 볼륨의 공간 부족 여부를 점검합니다.",
+      "VSS 이벤트 로그와 백업 소프트웨어 로그를 확인해 공급자 오류나 호환성 문제를 식별한 뒤, 백업 소프트웨어를 최신 버전으로 업데이트합니다.",
+      "반복 실패 시 Microsoft 공식 VSS/그림자 복사본 문제 해결 문서를 참고해 서비스 및 공급자 구성을 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell check the status of vss, swprv, and related backup services and whether they can be stopped/started.",
+      "Check free disk space and inspect whether the backup target or system volume is low on space.",
+      "Review VSS and backup software event logs to identify provider errors or compatibility issues, then update the backup software.",
+      "If failures persist, consult Microsoft official VSS/shadow copy troubleshooting guidance and check service and provider configuration."
+    ],
+    "searchKeywords": [
+      "VSS",
+      "shadow copy",
+      "0x8007139F",
+      "snapshot failure",
+      "백업 오류"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798629116070-2",
+    "createdAt": "2026-12-30T20:10:49.153+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:12:03.648+09:00",
+    "verificationStatus": "verified"
   }
 ];
