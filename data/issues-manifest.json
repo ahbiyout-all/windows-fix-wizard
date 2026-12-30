@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:03:19.794+09:00",
-  "totalCount": 1694,
+  "generatedAt": "2026-12-30T20:04:52.080+09:00",
+  "totalCount": 1697,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "a3f1b34ea9cd",
-  "mirrorBytes": 5454637,
-  "searchIndexBytes": 1130774,
-  "totalShardBytes": 5049238,
+  "datasetHash": "d720a2bd17d5",
+  "mirrorBytes": 5464808,
+  "searchIndexBytes": 1132955,
+  "totalShardBytes": 5058662,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1694,
+    "전체": 1697,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -25,7 +25,7 @@
     "파일 시스템/저장소": 91,
     "계정/로그인": 64,
     "오디오/사운드": 67,
-    "디스플레이/그래픽": 67
+    "디스플레이/그래픽": 70
   },
   "categories": [
     "전체",
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1694,
-    "githubCollected": 687,
+    "total": 1697,
+    "githubCollected": 690,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 67,
-    "rolling24hCount": 67,
-    "latestAt": "2026-12-30 20:01",
+    "todayCount": 70,
+    "rolling24hCount": 70,
+    "latestAt": "2026-12-30 20:04",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 67
+        "count": 70
       }
     ]
   },
@@ -240,6 +240,20 @@
       ]
     },
     {
+      "category": "디스플레이/그래픽",
+      "slug": "display-graphics",
+      "totalCount": 70,
+      "totalBytes": 215210,
+      "parts": [
+        {
+          "file": "display-graphics.json",
+          "count": 70,
+          "bytes": 215210,
+          "hash": "9817f8453c27"
+        }
+      ]
+    },
+    {
       "category": "오디오/사운드",
       "slug": "audio",
       "totalCount": 67,
@@ -250,20 +264,6 @@
           "count": 67,
           "bytes": 215496,
           "hash": "3deb86ed0a13"
-        }
-      ]
-    },
-    {
-      "category": "디스플레이/그래픽",
-      "slug": "display-graphics",
-      "totalCount": 67,
-      "totalBytes": 205786,
-      "parts": [
-        {
-          "file": "display-graphics.json",
-          "count": 67,
-          "bytes": 205786,
-          "hash": "eac803123923"
         }
       ]
     },
