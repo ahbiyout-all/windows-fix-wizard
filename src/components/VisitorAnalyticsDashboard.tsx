@@ -608,8 +608,8 @@ export const VisitorAnalyticsDashboard: React.FC<VisitorAnalyticsDashboardProps>
                 </span>
               </div>
             </div>
-            <div className="h-[260px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="h-[260px] w-full min-w-0">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={260} initialDimension={{ width: 640, height: 260 }}>
                 <ComposedChart data={report.series} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                   <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} />
@@ -684,8 +684,8 @@ export const VisitorAnalyticsDashboard: React.FC<VisitorAnalyticsDashboardProps>
             {report.acquisition.referrers.length === 0 ? (
               <p className="text-xs text-slate-500 py-8 text-center">{isEn ? 'No referrer records yet.' : '수집된 유입 도메인 기록이 없습니다.'}</p>
             ) : (
-              <div className="h-[250px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-[250px] w-full min-w-0">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={250} initialDimension={{ width: 360, height: 250 }}>
                   <BarChart
                     data={report.acquisition.referrers.slice(0, 8)}
                     layout="vertical"
@@ -847,8 +847,8 @@ export const VisitorAnalyticsDashboard: React.FC<VisitorAnalyticsDashboardProps>
             <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
               {isEn ? 'Device Type Share' : '기기 유형 분포'}
             </h4>
-            <div className="h-[230px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="h-[230px] w-full min-w-0">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={230} initialDimension={{ width: 360, height: 230 }}>
                 <PieChart>
                   <Pie
                     data={report.distributions.devices}

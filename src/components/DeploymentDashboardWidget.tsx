@@ -580,8 +580,8 @@ export const DeploymentDashboardWidget: React.FC<DeploymentDashboardWidgetProps>
             </div>
           </div>
 
-          <div className="h-56 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-56 w-full min-w-0">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={224} initialDimension={{ width: 480, height: 224 }}>
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.15} />
                 <XAxis 
@@ -663,8 +663,8 @@ export const DeploymentDashboardWidget: React.FC<DeploymentDashboardWidgetProps>
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
             </div>
 
-            <div className="h-44 w-full relative flex items-center justify-center">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="h-44 w-full min-w-0 relative flex items-center justify-center">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={176} initialDimension={{ width: 280, height: 176 }}>
                 <PieChart>
                   <Pie
                     data={donutData}

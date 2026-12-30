@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.127.2)
+# Patch Note - System Update (v3.127.4)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.4] - 2026-12-30 (KST)
+
+### 📈 UI/UX & Performance Optimizations
+- **Recharts `width(-1)/height(-1)` 콘솔 경고 전면 제거 (`src/components/DashboardWidget.tsx`, `VisitorAnalyticsDashboard.tsx`, `DailyQuotaUsageChart.tsx`, `DeploymentDashboardWidget.tsx`)**: 관리자 탭 초기 진입 및 레이아웃 측정 전 프레임에서 반복 출력되던 Recharts `ResponsiveContainer` 크기 경고를 해결하기 위해 11개 차트 래퍼 모두에 `min-w-0` 클래스와 `minWidth`·`minHeight`·`initialDimension`을 명시했습니다.
+
+---
+
+## [v3.127.3] - 2026-12-30 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **워치독 상태 정합화 시 `lastAddedCount`/`lastMode` 유실 수정 (`server.ts`)**: `resolveLatestWatchdogCatchupMs`를 `resolveLatestWatchdogCatchupMeta`로 확장해 서버 재시작·정합화 시 `github-feed.json`(`newlyAddedCount`, `source`) 및 `logs_backend.json`(`N건 신규 추가`)에서 모드와 추가 건수를 함께 복원하도록 수정했습니다. (`watchdog-topup` 2건 추가 후에도 `lastAddedCount: 0`으로 남던 문제 해결)
+- **유지보수 링크 검증·교정 로그 수치 구분 명확화 (`server.ts`)**: 오류 문서 수와 교정 URL 수가 혼용되어 `오류 링크 27건 검출 · 무료 AI 자동 교정 6건 반영 (이번 배치 잔여 22건)`처럼 오해되던 문제를 수정해 `오류 문서 X건 검출 · 무료 AI URL 교정 Y건 반영 (배치 해결 Z건 · 잔여 W건 · 전체 미해결 T건)`으로 명확히 분리 표기했습니다.
+- **관리자 로그 타임스탬프 KST(`+09:00`) 일관화 (`server.ts`, `data/logs_admin.json`)**: `POST /api/visitor/autoblock-settings` 로그 타임스탬프를 `getKSTISOString()`으로 교체하고, `addLocalLog`가 `logs_admin`의 UTC(`Z`) 타임스탬프를 KST(`+09:00`)로 자동 정규화하도록 보강했으며 기존 UTC 1건을 변환했습니다.
 
 ---
 

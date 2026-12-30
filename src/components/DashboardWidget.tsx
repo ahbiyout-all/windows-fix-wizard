@@ -301,8 +301,8 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
             </div>
             
-            <div className="h-48 w-full relative flex items-center justify-center">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="h-48 w-full min-w-0 relative flex items-center justify-center">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={192} initialDimension={{ width: 280, height: 192 }}>
                 <PieChart>
                   <Pie
                     data={donutData}
@@ -370,13 +370,13 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
               <Key className="w-4 h-4 text-indigo-500" />
             </div>
             
-            <div className="h-48 w-full">
+            <div className="h-48 w-full min-w-0">
               {apiKeysData.length === 0 ? (
                 <div className="h-full flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-700 rounded-lg">
                   {language === 'en' ? 'No API provider runs recorded in this window yet.' : '아직 누적된 API 키/라우터 호출 기록이 없습니다.'}
                 </div>
               ) : (
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={192} initialDimension={{ width: 480, height: 192 }}>
                   <BarChart data={apiKeysData} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.15} />
                     <XAxis dataKey="name" stroke="#94a3b8" fontSize={10} tickLine={false} />
@@ -422,13 +422,13 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
           </span>
         </div>
 
-        <div className="h-64 w-full">
+        <div className="h-64 w-full min-w-0">
           {trendsData.length === 0 ? (
             <div className="h-full flex items-center justify-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-700 rounded-lg">
               {language === 'en' ? 'Waiting for live sync execution records.' : '실행 이력 수집 대기 중입니다 (동기화 실행 시 실시간 추이가 표시됩니다).'}
             </div>
           ) : (
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={256} initialDimension={{ width: 640, height: 256 }}>
               <ComposedChart data={trendsData.slice(-10)} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
                 <defs>
                   <linearGradient id="colorDuration" x1="0" y1="0" x2="0" y2="1">
@@ -474,8 +474,8 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({
           </span>
         </div>
 
-        <div className="h-64 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div className="h-64 w-full min-w-0">
+          <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={256} initialDimension={{ width: 640, height: 256 }}>
             <LineChart data={last24HoursData} margin={{ top: 10, right: 10, left: -20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.15} />
               <XAxis dataKey="time" stroke="#94a3b8" fontSize={8} tickLine={false} interval="preserveStartEnd" />

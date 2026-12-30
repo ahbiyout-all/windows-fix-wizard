@@ -397,8 +397,8 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
             {/* Efficiency Pie Chart */}
-            <div className="w-32 h-32 shrink-0">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="w-32 h-32 min-w-0 shrink-0">
+              <ResponsiveContainer width="100%" height="100%" minWidth={128} minHeight={128} initialDimension={{ width: 128, height: 128 }}>
                 <PieChart>
                   <Pie
                     data={[
@@ -751,8 +751,8 @@ export const DailyQuotaUsageChart: React.FC<DailyQuotaUsageChartProps> = ({ lang
         </div>
 
         {/* Recharts Container */}
-        <div className="h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div className="h-72 w-full min-w-0">
+          <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={288} initialDimension={{ width: 640, height: 288 }}>
             {(() => {
               const showJamstack = serviceView === 'all' || serviceView === 'jamstack';
               const showDatabase = serviceView === 'all' || serviceView === 'database';

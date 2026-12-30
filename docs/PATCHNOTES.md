@@ -1,6 +1,20 @@
-# Patch Note - System Update (v3.127.2)
+# Patch Note - System Update (v3.127.4)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.2`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.4`.)
+
+---
+
+## [v3.127.4] - 2026-12-30 (KST)
+
+### 📈 Recharts `ResponsiveContainer` `width(-1)/height(-1)` 콘솔 경고 전면 제거
+- **관리자 차트 11곳 초기 크기 안정화 (`DashboardWidget.tsx`, `VisitorAnalyticsDashboard.tsx`, `DailyQuotaUsageChart.tsx`, `DeploymentDashboardWidget.tsx`)**: 모든 `ResponsiveContainer` 래퍼에 `min-w-0`과 `minWidth`/`minHeight`/`initialDimension`을 적용해 탭 전환·초기 마운트 시 발생하던 대량 크기 경고를 제거했습니다.
+
+---
+
+## [v3.127.3] - 2026-12-30 (KST)
+
+### 🔧 관리자 로그 점검 기반 워치독 추가 건수 복원 · 유지보수 로그 수치 분리 · KST 타임스탬프 통일
+- **로그 정합성 및 표기 정확도 개선 (`server.ts`, `data/logs_admin.json`)**: `resolveLatestWatchdogCatchupMeta`로 재시작 후 `lastAddedCount`/`lastMode` 유실을 수정하고, 유지보수 링크 검증/교정 로그에서 오류 문서 수·URL 교정 수·배치 해결 수를 명확히 구분했으며, `logs_admin` UTC(`Z`) 타임스탬프를 KST(`+09:00`)로 통일했습니다.
 
 ---
 

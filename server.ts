@@ -384,7 +384,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.127.2';
+  return '3.127.4';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1336,9 +1336,15 @@ function addLocalLog(collection: string, logData: any) {
       ? cleanLog.id.trim().slice(0, 100)
       : `log-${Date.now()}`;
     const uniqueId = rawBaseId.includes(suffix) ? rawBaseId : `${rawBaseId}-${suffix}`;
-    const ts = typeof cleanLog.timestamp === 'string' && cleanLog.timestamp.trim()
-      ? cleanLog.timestamp
+    let ts = typeof cleanLog.timestamp === 'string' && cleanLog.timestamp.trim()
+      ? cleanLog.timestamp.trim()
       : getKSTISOString();
+    if (collection === 'logs_admin' && /Z$/i.test(ts)) {
+      const parsedMs = new Date(ts).getTime();
+      if (Number.isFinite(parsedMs)) {
+        ts = getKSTISOString(parsedMs);
+      }
+    }
     logs.unshift({
       ...cleanLog,
       timestamp: ts,
@@ -4236,7 +4242,8 @@ async function runMaintenance(options: {
           writeLocalCollection('issues', localIssues);
         }
         updatedLastLinkVerifyAt = getKSTISOString();
-        linkResult = `문서 ${checkedCount}건 링크 검증 완료 (오류 링크 ${brokenLinksCount}건 검출)`;
+        const detectedBrokenIssuesCount = brokenLinksCount;
+        linkResult = `문서 ${checkedCount}건 링크 검증 완료 (오류 문서 ${detectedBrokenIssuesCount}건 검출)`;
         console.log(`[MAINTENANCE] ${linkResult}`);
 
         if (brokenLinksCount > 0 && readLinkAutoRepairConfig(DATA_DIR).enabled !== false) {
@@ -4248,7 +4255,7 @@ async function runMaintenance(options: {
               priorityIssueIds: [...brokenIssueIds]
             });
             if (!repairRes.lockSkipped && repairRes.report) {
-              linkResult += ` · 무료 AI 자동 교정 ${repairRes.report.autoAppliedCount}건 반영`;
+              linkResult += ` · 무료 AI URL 교정 ${repairRes.report.autoAppliedCount}건 반영`;
               if (repairRes.changedIssues) {
                 const checkedIdSet = new Set(issuesToCheck.map((item: any) => String(item?.id || '')));
                 const refreshedIssues = readLocalCollection('issues');
@@ -4262,6 +4269,7 @@ async function runMaintenance(options: {
                   (item: any) =>
                     item?.hasBrokenLinks === true || (Array.isArray(item?.brokenLinks) && item.brokenLinks.length > 0)
                 ).length;
+                const resolvedInBatchCount = Math.max(0, detectedBrokenIssuesCount - remainingInBatch.length);
                 brokenLinksCount = remainingInBatch.length;
                 brokenIssueIds.length = 0;
                 for (const item of remainingInBatch.slice(0, 20)) {
@@ -4269,8 +4277,8 @@ async function runMaintenance(options: {
                 }
                 linkResult +=
                   totalRemainingBroken !== remainingInBatch.length
-                    ? ` (이번 배치 잔여 ${remainingInBatch.length}건 · 전체 미해결 ${totalRemainingBroken}건)`
-                    : ` (잔여 ${remainingInBatch.length}건)`;
+                    ? ` (배치 해결 ${resolvedInBatchCount}건 · 잔여 ${remainingInBatch.length}건 · 전체 미해결 ${totalRemainingBroken}건)`
+                    : ` (배치 해결 ${resolvedInBatchCount}건 · 잔여 ${remainingInBatch.length}건)`;
               }
             }
           } catch (repErr: any) {
@@ -4451,13 +4459,49 @@ setTimeout(async () => {
 }, 45000); // 45 seconds after boot
 
 // 3-Hour Collection Cadence Watchdog (guarantees e.g. 3 issues / 3 hours even if GitHub Actions drops or yields < batchSize)
-function resolveLatestWatchdogCatchupMs(savedMs: number): number {
-  let latest = Number.isFinite(savedMs) && savedMs > 0 ? savedMs : 0;
+function resolveLatestWatchdogCatchupMeta(
+  saved: { lastCatchupAt?: number; lastMode?: string; lastAddedCount?: number } = {}
+): { lastCatchupAt: number; lastMode?: string; lastAddedCount?: number; changed: boolean } {
+  const savedMs = typeof saved?.lastCatchupAt === 'number' && Number.isFinite(saved.lastCatchupAt) && saved.lastCatchupAt > 0
+    ? saved.lastCatchupAt
+    : 0;
+  let latestMs = savedMs;
+  let bestMode = typeof saved?.lastMode === 'string' && saved.lastMode.trim() ? saved.lastMode.trim() : undefined;
+  let bestAdded = typeof saved?.lastAddedCount === 'number' && Number.isFinite(saved.lastAddedCount)
+    ? saved.lastAddedCount
+    : undefined;
+  let changed = false;
+
+  const consider = (ms: number, mode?: string, added?: number) => {
+    if (!Number.isFinite(ms) || ms <= 0) return;
+    if (ms > latestMs) {
+      latestMs = ms;
+      if (mode) bestMode = mode;
+      if (typeof added === 'number' && Number.isFinite(added) && added >= 0) bestAdded = added;
+      changed = true;
+    } else if (ms === latestMs) {
+      if (mode && !bestMode) {
+        bestMode = mode;
+        changed = true;
+      }
+      if (
+        typeof added === 'number' &&
+        Number.isFinite(added) &&
+        added > 0 &&
+        (bestAdded === undefined || bestAdded === 0)
+      ) {
+        bestAdded = added;
+        changed = true;
+      }
+    }
+  };
+
   try {
     const feed = readJsonFileSafe<Record<string, any>>(path.join(DATA_DIR, 'github-feed.json'), {});
     if (typeof feed?.source === 'string' && /^watchdog-/.test(feed.source) && feed?.lastCollectedAt) {
       const t = new Date(feed.lastCollectedAt).getTime();
-      if (Number.isFinite(t) && t > latest) latest = t;
+      const added = Number.isFinite(Number(feed?.newlyAddedCount)) ? Number(feed.newlyAddedCount) : undefined;
+      consider(t, feed.source, added);
     }
   } catch {}
   try {
@@ -4468,29 +4512,32 @@ function resolveLatestWatchdogCatchupMs(savedMs: number): number {
         log?.timestamp
       ) {
         const t = new Date(log.timestamp).getTime();
-        if (Number.isFinite(t) && t > latest) latest = t;
+        const match = String(log?.message || '').match(/(\d+)\s*건\s*신규\s*추가/);
+        const parsedAdded = match ? Number(match[1]) : undefined;
+        consider(t, String(log.source), parsedAdded);
         break;
       }
     }
   } catch {}
-  return latest;
+  return { lastCatchupAt: latestMs, lastMode: bestMode, lastAddedCount: bestAdded, changed };
 }
 
 const WATCHDOG_STATE_PATH = path.join(DATA_DIR, 'collector_watchdog_state.json');
 let lastWatchdogCatchupAt = (() => {
-  const saved = readJsonFileSafe<{ lastCatchupAt?: number }>(WATCHDOG_STATE_PATH, {});
-  const savedMs = typeof saved?.lastCatchupAt === 'number' && Number.isFinite(saved.lastCatchupAt) ? saved.lastCatchupAt : 0;
-  const reconciled = resolveLatestWatchdogCatchupMs(savedMs);
-  if (reconciled > savedMs) {
+  const saved = readJsonFileSafe<{ lastCatchupAt?: number; lastMode?: string; lastAddedCount?: number }>(WATCHDOG_STATE_PATH, {});
+  const meta = resolveLatestWatchdogCatchupMeta(saved);
+  if (meta.changed) {
     try {
       writeJsonFileAtomic(WATCHDOG_STATE_PATH, {
         ...saved,
-        lastCatchupAt: reconciled,
+        lastCatchupAt: meta.lastCatchupAt,
+        ...(meta.lastMode ? { lastMode: meta.lastMode } : {}),
+        ...(typeof meta.lastAddedCount === 'number' ? { lastAddedCount: meta.lastAddedCount } : {}),
         updatedAt: getKSTISOString()
       });
     } catch {}
   }
-  return reconciled;
+  return meta.lastCatchupAt;
 })();
 let isCadenceWatchdogRunning = false;
 
@@ -4573,12 +4620,21 @@ async function runCollectorCadenceWatchdog(reason: string = 'cron-30m') {
 
     const nowMs = Date.now();
     // Re-read disk-persisted cooldown so server restarts cannot double-fire within 40 minutes
-    const persistedState = readJsonFileSafe<{ lastCatchupAt?: number }>(WATCHDOG_STATE_PATH, {});
+    const persistedState = readJsonFileSafe<{ lastCatchupAt?: number; lastMode?: string; lastAddedCount?: number }>(WATCHDOG_STATE_PATH, {});
     const persistedLastAt = typeof persistedState?.lastCatchupAt === 'number' ? persistedState.lastCatchupAt : 0;
-    const effectiveLastCatchupAt = resolveLatestWatchdogCatchupMs(Math.max(lastWatchdogCatchupAt, persistedLastAt));
-    if (effectiveLastCatchupAt > persistedLastAt) {
-      persistWatchdogState({ lastCatchupAt: effectiveLastCatchupAt });
+    const baseState = {
+      ...persistedState,
+      lastCatchupAt: Math.max(lastWatchdogCatchupAt, persistedLastAt)
+    };
+    const reconciledMeta = resolveLatestWatchdogCatchupMeta(baseState);
+    if (reconciledMeta.changed || reconciledMeta.lastCatchupAt > persistedLastAt) {
+      persistWatchdogState({
+        lastCatchupAt: reconciledMeta.lastCatchupAt,
+        ...(reconciledMeta.lastMode ? { lastMode: reconciledMeta.lastMode } : {}),
+        ...(typeof reconciledMeta.lastAddedCount === 'number' ? { lastAddedCount: reconciledMeta.lastAddedCount } : {})
+      });
     }
+    const effectiveLastCatchupAt = reconciledMeta.lastCatchupAt;
     lastWatchdogCatchupAt = effectiveLastCatchupAt;
     if (effectiveLastCatchupAt > 0 && nowMs - effectiveLastCatchupAt < 40 * 60 * 1000) {
       persistWatchdogState({ lastCheckedAt: getKSTISOString(), lastCheckReason: reason, lastSkipReason: 'cooldown-40m' });
@@ -7935,7 +7991,7 @@ async function startServer() {
         target: 'autoblock_settings',
         details: `[자동차단 설정 변경] BotFilter: ${settings.enableBotFilter}, BurstFilter: ${settings.enableBurstFilter}, MaxReq: ${settings.maxRequestsPerMinute}`,
         severity: 'info',
-        timestamp: new Date().toISOString(),
+        timestamp: getKSTISOString(),
         admin: 'ADMIN'
       });
 
