@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:04:52.080+09:00",
-  "totalCount": 1697,
+  "generatedAt": "2026-12-30T20:12:03.799+09:00",
+  "totalCount": 1707,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "d720a2bd17d5",
-  "mirrorBytes": 5464808,
-  "searchIndexBytes": 1132955,
-  "totalShardBytes": 5058662,
+  "datasetHash": "184440dd1c92",
+  "mirrorBytes": 5497904,
+  "searchIndexBytes": 1140195,
+  "totalShardBytes": 5089184,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1697,
+    "전체": 1707,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
     "업데이트": 138,
     "스토어/앱": 119,
-    "하드웨어/드라이버": 122,
-    "성능/프리징": 117,
-    "정품인증": 90,
-    "파일 시스템/저장소": 91,
+    "하드웨어/드라이버": 124,
+    "성능/프리징": 118,
+    "정품인증": 92,
+    "파일 시스템/저장소": 94,
     "계정/로그인": 64,
     "오디오/사운드": 67,
-    "디스플레이/그래픽": 70
+    "디스플레이/그래픽": 72
   },
   "categories": [
     "전체",
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1697,
-    "githubCollected": 690,
+    "total": 1707,
+    "githubCollected": 700,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 70,
-    "rolling24hCount": 70,
-    "latestAt": "2026-12-30 20:04",
+    "todayCount": 80,
+    "rolling24hCount": 80,
+    "latestAt": "2026-12-30 20:10",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 70
+        "count": 80
       }
     ]
   },
@@ -172,14 +172,14 @@
     {
       "category": "하드웨어/드라이버",
       "slug": "hardware-driver",
-      "totalCount": 122,
-      "totalBytes": 368420,
+      "totalCount": 124,
+      "totalBytes": 373893,
       "parts": [
         {
           "file": "hardware-driver.json",
-          "count": 122,
-          "bytes": 368420,
-          "hash": "758c5efbe60a"
+          "count": 124,
+          "bytes": 373893,
+          "hash": "2f55f162d6fa"
         }
       ]
     },
@@ -200,56 +200,56 @@
     {
       "category": "성능/프리징",
       "slug": "performance",
-      "totalCount": 117,
-      "totalBytes": 355400,
+      "totalCount": 118,
+      "totalBytes": 358391,
       "parts": [
         {
           "file": "performance.json",
-          "count": 117,
-          "bytes": 355400,
-          "hash": "248ce5e00f93"
+          "count": 118,
+          "bytes": 358391,
+          "hash": "e95b56f79edc"
         }
       ]
     },
     {
       "category": "파일 시스템/저장소",
       "slug": "storage-fs",
-      "totalCount": 91,
-      "totalBytes": 256434,
+      "totalCount": 94,
+      "totalBytes": 265091,
       "parts": [
         {
           "file": "storage-fs.json",
-          "count": 91,
-          "bytes": 256434,
-          "hash": "6bfc912ed89c"
+          "count": 94,
+          "bytes": 265091,
+          "hash": "cec428577c38"
         }
       ]
     },
     {
       "category": "정품인증",
       "slug": "activation",
-      "totalCount": 90,
-      "totalBytes": 280232,
+      "totalCount": 92,
+      "totalBytes": 287167,
       "parts": [
         {
           "file": "activation.json",
-          "count": 90,
-          "bytes": 280232,
-          "hash": "d7318332dede"
+          "count": 92,
+          "bytes": 287167,
+          "hash": "25ae93decd2b"
         }
       ]
     },
     {
       "category": "디스플레이/그래픽",
       "slug": "display-graphics",
-      "totalCount": 70,
-      "totalBytes": 215210,
+      "totalCount": 72,
+      "totalBytes": 221676,
       "parts": [
         {
           "file": "display-graphics.json",
-          "count": 70,
-          "bytes": 215210,
-          "hash": "9817f8453c27"
+          "count": 72,
+          "bytes": 221676,
+          "hash": "105de18596ac"
         }
       ]
     },
