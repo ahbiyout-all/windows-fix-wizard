@@ -67232,5 +67232,175 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:23:56.749+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0015",
+    "title": "다중 모니터 DPI 배율 불일치에서 DXGI_ERROR_DEVICE_REMOVED와 앱 창 생성 실패",
+    "title_en": "DXGI_ERROR_DEVICE_REMOVED and App Window Creation Failure From Multi-Monitor DPI Scaling Mismatch",
+    "symptoms": "배율이 다른 모니터(예: 100%와 150/175%)를 오갈 때 일부 DirectX/데스크톱 앱이 창 생성 또는 화면 갱신 중 DXGI_ERROR_DEVICE_REMOVED(0x887A0015)로 종료되고, 다른 앱은 흐릿하거나 크기가 어긋난 창을 만듭니다. 원인은 앱과 디스플레이 간 DPI 인식/배율 컨텍스트가 모니터별로 달라져 리소스 할당과 스왑체인 재생성이 반복되며 GPU 디바이스가 제거되는 상태입니다. 기존 DPI 관련 사례와 달리 여기서는 창 생성 실패와 디바이스 제거가 함께 나타나는 점에 초점을 둡니다.",
+    "symptoms_en": "When moving between monitors with different scaling (for example 100% and 150%/175%), some DirectX/desktop apps exit with DXGI_ERROR_DEVICE_REMOVED (0x887A0015) during window creation or screen updates, while other apps produce blurry or mis-sized windows. The cause is DPI awareness/scaling-context mismatch between the app and each display, leading to repeated resource allocation and swapchain recreation until the GPU device is removed. Unlike prior DPI-related cases, this focuses on window-creation failure combined with device removal.",
+    "script": "$ErrorActionPreference='Stop'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, VideoModeDescription | Format-List\nGet-ItemProperty 'HKCU:\\Control Panel\\Desktop' -ErrorAction SilentlyContinue | Select-Object LogPixels, Win8DpiScaling, DesktopDPIOverride\nGet-Process | Where-Object { $_.MainWindowTitle -ne '' } | Select-Object Id, ProcessName, MainWindowTitle | Sort-Object ProcessName",
+    "manualSteps": [
+      "문제 앱을 DPI 인식 모드로 실행해 보고, 속성 > 호환성 > 높은 DPI 설정 변경에서 배율 재정의 동작을 앱별로 비교해 어느 모니터 조합에서 실패하는지 확인합니다.",
+      "모니터 배율을 동일한 값으로 임시 통일해 증상이 사라지는지 확인하고, 사라지면 그래픽 드라이버 재설치와 앱 호환성 설정을 조정한 뒤 원래 배율로 되돌려 재현 범위를 좁힙니다.",
+      "이벤트 뷰어와 앱 로그를 확인해 디바이스 제거 시각, 모니터 구성 변경, 앱 시작 시점을 대조하고, 반복되면 드라이버 벤더에 모니터/배율/드라이버 버전 정보를 함께 전달합니다."
+    ],
+    "manualSteps_en": [
+      "Run the problematic app with DPI awareness and compare per-app high-DPI override behavior under Properties > Compatibility > Change high DPI settings to identify which monitor combination fails.",
+      "Temporarily unify monitor scaling to the same value to see whether the symptom disappears; if it does, reinstall the graphics driver and adjust app compatibility settings, then restore the original scaling to narrow the scope.",
+      "Check Event Viewer and app logs to correlate device-removal times, monitor configuration changes, and app startup; if it repeats, provide monitor, scaling, and driver version details to the driver vendor."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_REMOVED",
+      "0x887A0015",
+      "DPI scaling multi-monitor",
+      "app window creation failure",
+      "graphics device removed"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/ai/directml/dml-errors"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630149088-0",
+    "createdAt": "2026-12-30T20:26:23.080+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:29:13.375+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000116",
+    "title": "nvlddmkm/amdkmdag TDR 반복과 HDR 전환 중 화면 깜빡임·복구 지연",
+    "title_en": "Repeated nvlddmkm/amdkmdag TDR With HDR Switching, Screen Flicker, and Slow Recovery",
+    "symptoms": "게임, 영상 재생, HDR 전환, 절전 복귀 시 화면이 일시적으로 검게 변하거나 깜빡이고, 이벤트 로그에 디스플레이 드라이버 응답 중지(TDR)와 0x00000116 관련 복구 기록이 남습니다. 원인은 GPU 드라이버가 특정 디스플레이 모드/리프레시/색 상태 전환 중 응답 시간을 초과해 드라이버가 강제 재설정되는 것으로, 다중 모니터나 외장/내장 GPU 조합에서 더 자주 나타날 수 있습니다. 기존 VIDEO_TDR_FAILURE 항목과 달리 여기서는 HDR 전환 트리거와 드라이버 모듈별(nvlddmkm/amdkmdag) 반복 재설정을 구분합니다.",
+    "symptoms_en": "During games, video playback, HDR switching, or sleep/resume, the screen briefly goes black or flickers, and Event Viewer records display driver response-timeout (TDR) and recovery entries related to 0x00000116. The cause is the GPU driver exceeding its response-time limit during specific display mode, refresh, or color-state transitions and forcing a driver reset, which can be more frequent with multi-monitor or integrated/discrete GPU combinations. Unlike prior VIDEO_TDR_FAILURE entries, this distinguishes HDR-switch triggers and repeated resets by driver module (nvlddmkm/amdkmdag).",
+    "script": "$ErrorActionPreference='Stop'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, DriverDate, Status | Format-List\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message | Format-List\nGet-ItemProperty 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers' -ErrorAction SilentlyContinue | Select-Object *",
+    "manualSteps": [
+      "이벤트 뷰어에서 TDR 발생 시각과 함께 HDR/VRR, 절전 복귀, 게임/영상 재생 중 어느 작업에서 반복되는지 기록하고, 단일 모니터와 고정 주사율 설정에서 재현 여부를 비교합니다.",
+      "그래픽 드라이버를 클린 설치 방식으로 최신 정상 버전으로 업데이트하거나 문제 발생 직전 버전으로 되돌린 뒤, 드라이버 설정에서 오버클럭/언더볼트 등 비기본 설정을 해제해 테스트합니다.",
+      "반복되면 케이블/포트/모니터 조합을 바꾸고, 복구 지연이 심한 경우 절전 및 디스플레이 전원 관리 설정을 조정해 TDR 후 화면 복구 시간을 측정합니다."
+    ],
+    "manualSteps_en": [
+      "In Event Viewer, record TDR times and whether they repeat during HDR/VRR, sleep/resume, or game/video playback, and compare reproduction with a single monitor and fixed refresh rate.",
+      "Perform a clean install of the graphics driver to a known-good latest version or roll back to the version before failures, then disable non-default settings such as overclocking/undervolting for testing.",
+      "If it persists, change cable/port/monitor combinations and, when recovery is slow, adjust sleep and display power-management settings to measure TDR recovery time."
+    ],
+    "searchKeywords": [
+      "VIDEO_TDR_FAILURE",
+      "0x00000116",
+      "nvlddmkm",
+      "amdkmdag",
+      "display driver reset flicker"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630153381-1",
+    "createdAt": "2026-12-30T20:26:23.080+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:29:17.217+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0004",
+    "title": "다중 모니터 DPI 배율 불일치 후 Store 앱 창 생성 실패와 그래픽 리소스 고갈",
+    "title_en": "Store App Window Creation Failure and Graphics Resource Exhaustion After Multi-Monitor DPI Scaling Mismatch",
+    "symptoms": "배율이 다른 다중 모니터에서 Store 앱을 실행하면 창 생성 실패나 그래픽 리소스 고갈이 발생하고, 앱이 표시되지 않거나 빠르게 종료됩니다. 원인은 모니터별 DPI 배율 차이로 인한 창/리소스 생성 충돌과 그래픽 메모리/디바이스 리소스 압박입니다. 기존 DXGI_ERROR_DEVICE_REMOVED 다중 모니터 DPI 항목과 달리 이 가이드는 창 생성 실패와 리소스 고갈 증상에 초점을 둡니다.",
+    "symptoms_en": "On a multi-monitor setup with different scaling levels, launching a Store app causes window creation failure or graphics resource exhaustion; the app may not appear or closes quickly. Causes include window/resource creation conflicts from per-monitor DPI scaling differences and graphics memory/device resource pressure. Unlike existing DXGI_ERROR_DEVICE_REMOVED multi-monitor DPI entries, this guide focuses on window creation failure and resource exhaustion symptoms.",
+    "script": "Get-CimInstance -ClassName Win32_DesktopMonitor | Select-Object Name, Status, ScreenWidth, ScreenHeight | Format-Table -AutoSize\nGet-Process | Where-Object { $_.MainWindowTitle -ne '' } | Select-Object ProcessName, MainWindowTitle, WorkingSet64 | Sort-Object WorkingSet64 -Descending | Select-Object -First 10",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이 > 배율에서 각 모니터의 배율을 확인하고, 문제가 되는 앱과 같은 배율 또는 일관된 배율로 임시 조정해 재현 여부를 확인합니다.",
+      "설정 > 시스템 > 디스플레이 > 그래픽에서 문제 앱의 그래픽 기본 설정을 확인하고, 필요 시 고성능 GPU로 지정합니다.",
+      "Store 앱을 종료한 뒤 Microsoft Store > 라이브러리 > 업데이트 받기에서 앱 업데이트를 적용하고, 필요하면 재설치합니다.",
+      "재부팅 후 단일 모니터에서 앱을 실행해 다중 모니터 구성과의 연관성을 확인합니다.",
+      "반복되면 모니터 케이블/포트를 교체하고, 그래픽 드라이버를 최신 공식 버전으로 업데이트한 뒤 다시 테스트합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Display > Scale, check each monitor's scaling level, and temporarily set the affected app to a matching or consistent scale to test reproducibility.",
+      "Go to Settings > System > Display > Graphics, check the graphics preference for the affected app, and set High performance GPU if needed.",
+      "Close the Store app, then open Microsoft Store > Library > Get updates, update the app, and reinstall it if needed.",
+      "After rebooting, run the app with a single monitor to determine whether the multi-monitor configuration is involved.",
+      "If it repeats, replace monitor cables/ports, update the graphics driver to the latest official version, and test again."
+    ],
+    "searchKeywords": [
+      "0x887A0004",
+      "multi-monitor DPI scaling",
+      "Store app window creation failure",
+      "graphics resource exhaustion",
+      "Windows 11 display scaling"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-when-dda-capable-app-is-against-gpu"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630157236-2",
+    "createdAt": "2026-12-30T20:27:41.212+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:29:22.820+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x80070103",
+    "title": "디스플레이 드라이버 업데이트 후 새 하드웨어 검색 실패 (0x80070103)",
+    "title_en": "Display Driver Update Fails With New Hardware Not Found (0x80070103)",
+    "symptoms": "그래픽 드라이버 업데이트나 장치 관리자에서 드라이버 재설치 후 '새 하드웨어 검색 실패(0x80070103)'가 표시되고, 디스플레이 어댑터가 정상 인식되지 않거나 일부 기능이 비활성화되는 증상이 나타납니다. 원인은 드라이버 패키지와 하드웨어 ID/펌웨어 상태 간 불일치 또는 업데이트 적용 전 기존 드라이버 구성 잔여물입니다. 기존 코드 43/코드 28 가이드와 달리 본 가이드는 드라이버 패키지 설치 단계에서의 검색 실패와 롤백 절차를 다룹니다.",
+    "symptoms_en": "After a graphics driver update or driver reinstall in Device Manager, 'New hardware not found (0x80070103)' appears, and the display adapter is not recognized properly or some features are disabled. The cause is a mismatch between the driver package and hardware ID/firmware state, or leftover configuration from the previous driver before the update is applied. Unlike existing Code 43/Code 28 guides, this guide covers installation-stage search failure and rollback procedures.",
+    "script": "Get-PnpDevice -Class Display | Where-Object { $_.Status -ne 'OK' } | Select-Object FriendlyName, InstanceId, Status, Problem | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 디스플레이 어댑터의 속성 > 드라이버 탭에서 '드라이버 롤백'을 시도하고, 실패 시 제조사 공식 드라이버를 이전 버전으로 설치합니다.",
+      "업데이트 전 시스템 복원 지점을 만들고, 설치 후 문제가 지속되면 해당 업데이트를 제거해 이전 드라이버 구성으로 되돌립니다.",
+      "하드웨어 ID와 펌웨어 버전을 확인한 뒤, 노트북이면 제조사 지원 사이트의 그래픽 드라이버를 우선 적용합니다.",
+      "재부팅 후 장치 관리자에서 상태가 '정상'인지 확인하고, 이벤트 뷰어 시스템 로그의 설치 관련 오류를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, try 'Roll Back Driver' under Properties > Driver for the display adapter; if it fails, install the previous version of the manufacturer's official driver.",
+      "Create a system restore point before updating, and if the issue persists afterward, uninstall the update to revert to the previous driver configuration.",
+      "Check the hardware ID and firmware version, and on laptops prefer the graphics driver from the manufacturer's support site.",
+      "After rebooting, confirm the device status is 'OK' in Device Manager and check installation-related errors in the Event Viewer System log."
+    ],
+    "searchKeywords": [
+      "0x80070103",
+      "new hardware not found",
+      "display driver update",
+      "driver rollback",
+      "Device Manager"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/3968013/how-to-correct-error-instalaci-n-0x80070103"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630162838-3",
+    "createdAt": "2026-12-30T20:29:07.877+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:29:30.118+09:00",
+    "verificationStatus": "verified"
   }
 ];
