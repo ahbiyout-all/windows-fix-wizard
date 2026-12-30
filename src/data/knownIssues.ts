@@ -15165,7 +15165,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00",
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -19729,16 +19729,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "최신 Windows 11의 RPC 보안 강화로 인한 레거시 KMS 호스트 정품 인증 실패",
     "script": "# Verify connection to KMS host on port 1688\n$KmsServer = (Resolve-DnsName -Name _vlmcs._tcp -ErrorAction SilentlyContinue).NameTarget\nif ($KmsServer) {\n    Write-Host \"KMS Host detected via DNS: $KmsServer\"\n    $TestResult = Test-NetConnection -ComputerName $KmsServer -Port 1688\n    if (-not $TestResult.TcpTestSucceeded) {\n        Write-Warning \"Port 1688 block or host unreachable. Check network/firewall.\"\n    }\n} else {\n    Write-Warning \"KMS SRV record (_vlmcs._tcp) not found in DNS.\"\n}\n# Configure client to bypass encrypted RPC restriction temporarily if enterprise policy allows\nNew-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\RPC\" -Name \"RestrictRemoteClients\" -PropertyType DWord -Value 0 -Force -ErrorAction SilentlyContinue\nslmgr.vbs /ato",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/rpc-sealing-errors-event-ids-3165-3166-3167",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0xc004f074-activate-windows"
     ],
-    "updatedAt": "2026-06-06T15:09:51.782+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/rpc-sealing-errors-event-ids-3165-3166-3167",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-activation/error-0xc004f074-activate-windows"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "updatedAt": "2026-12-30T15:42:48.696+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1782446506294-2",
@@ -19762,7 +19759,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Run Command Prompt as administrator and execute 'netsh winhttp reset proxy'."
     ],
     "sourceUrls": [
-      "https://www.reddit.com/r/Windows11/comments/1f4s06l/network_connection_issues_after_latest_update/"
+      "https://learn.microsoft.com/en-us/answers/questions/2795864/error-code-0x800704c7-in-windows-update"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19770,12 +19767,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-26T13:01:51.993+09:00",
-    "updatedAt": "2026-08-10T16:55:23.753+09:00",
-    "brokenLinks": [
-      "https://www.reddit.com/r/Windows11/comments/1f4s06l/network_connection_issues_after_latest_update/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "updatedAt": "2026-12-30T15:42:48.696+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1776683756894-1",
@@ -19799,7 +19794,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Manually restart the PC if it doesn't happen automatically."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/542484/windows-11-taskbar-and-start-menu-not-working"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/troubleshoot-start-menu-errors"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19807,12 +19802,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:15:56.894Z",
-    "updatedAt": "2026-08-10T16:55:23.870+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/542484/windows-11-taskbar-and-start-menu-not-working"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "updatedAt": "2026-12-30T15:42:48.696+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1781322744694-0",
@@ -19840,7 +19833,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "6. Go to Settings -> 'Windows Update' and click 'Check for updates' to try downloading again."
     ],
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/november-12-2024-kb5046617-os-build-26100-2314-8898b1b5-3168-45b6-bc4d-862295b9270e"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19848,12 +19841,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-13T03:52:24.694Z",
-    "updatedAt": "2026-08-10T16:55:23.991+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/november-12-2024-kb5046617-os-build-26100-2314-8898b1b5-3168-45b6-bc4d-862295b9270e"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "updatedAt": "2026-12-30T15:42:48.696+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1776683500249-0",
@@ -19891,7 +19882,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-kb5007651-7667623a-f116-43d9-9524-7da48937996f"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1780819246011-1",
@@ -19930,7 +19921,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2024/10/10/microsoft-is-fixing-windows-11-24h2-sfc-scannow-bug-that-breaks-file-scans/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -20003,7 +19994,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/logon-screen-blank-after-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1783164082625-0",
@@ -20045,7 +20036,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "hasBrokenLinks": true,
     "updatedAt": "2026-06-26T08:33:18.649Z",
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1783163198408-1",
@@ -20085,7 +20076,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-vpn-failures-caused-by-may-updates/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1776854639737-4",
@@ -20125,7 +20116,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-administration-components/credssp-troubleshooting-guide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1790731324055-0",
@@ -20159,11 +20150,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.055Z",
     "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef",
-      "https://learn.microsoft.com/en-us/answers/questions/1183313/windows-11-security-page-not-available"
+      "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1784771457873-0",
@@ -20203,7 +20193,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/connect-status-icon-shows-no-internet"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1784700049958-3",
@@ -20245,7 +20235,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1780820353261-0",
@@ -20281,7 +20271,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1776928848150-1",
@@ -20321,7 +20311,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1780304829679-0",
@@ -20359,7 +20349,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1779771721812-2",
@@ -20398,7 +20388,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1785834035198-2",
@@ -20435,7 +20425,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-performance-boosting-patch-kb5041587-is-now-available-for-windows-11-23h2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1784286041840-2",
@@ -20476,7 +20466,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/kb5001716-fails-with-error-0x80070643/e7be877f-5d07-449e-b552-3fb628285516"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1779958846826-3",
@@ -20516,7 +20506,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1ga04m5/wsl_broken_after_24h2_update/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1777614489232-1",
@@ -20551,7 +20541,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/error-0x8007017c-access-onedrive-files"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1785403113789-0",
@@ -20630,7 +20620,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/lsassexe-losing-memory-windows-11/be104c99-106d-472b-be21-12503282f14c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1786161634482-0",
@@ -20672,7 +20662,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://community.wd.com/t/san-disk-wd-nvme-sdd-causing-bsod-on-windows-11-24h2/296568"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1783164968944-1",
@@ -20751,7 +20741,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events-with-advanced-hunting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T08:55:44.477+09:00"
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1780819245448-0",
@@ -20787,8 +20777,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T17:00:45.863+09:00",
     "updatedAt": "2026-08-10T16:55:26.864+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.windowslatest.com/2024/10/11/microsoft-confirms-windows-11-24h2-8-63gb-cleanup-bug-promises-a-fix/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1783167400929-1",
@@ -20823,8 +20816,12 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
     ],
     "updatedAt": "2026-09-11T03:33:04.945Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-10-error-code-0xc0000428-digital-signature/6c5a5382-b7e1-4389-9ff7-eb85789f2d1e",
+      "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1784711043280-1",
@@ -20858,8 +20855,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-22T18:04:08.280+09:00",
     "updatedAt": "2026-08-10T16:55:27.105+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -20930,8 +20930,16 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-05-18T13:01:48.083+09:00",
     "updatedAt": "2026-08-10T16:55:27.227+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4yCr04EVV1qg2D9lpWkMt1nc88D2dhgl4N_9EsVd0ZHnpf8xQbjxlFqZUdDbsUoA8j57f9yYs54IoScSqHObduuLA4D8D22GUhMLgWFxBR8yv-Rz-X88CeC7MMCP_BQQppLsf9yMkDq8IeOsujR_9t1Ng1GMrz5EEFOgFvEc3nNtabYGKT8AQqdiJTVWwlsQdA1niETW3EIdxKd0yqedx0VNDc45xceA=",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGSP9MXy2BchUNpTvFVlkhsmTZ3Y5SdvQrlmwmLM5bk216mmwpoc00i4otN4YI4cE_NOS5aColVqRPLZVoWY9GXApxYXyIRw3gNHK_M_yM_xbyDRqfq7EPWMDra4EjSpcMcU5zwQ==",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHE6JKK9h8J8tYToj9wEKyyl2OR1-lOteGf4TlG28fOc5rftM1syv1j6Kv-Hh8r77CsYSqYlJwncLvNPtsVSntLBe3WsEXcnPRLXaPBQd7qB8tr4xEvaZegLOas7R5zYiZx9hFyJg==",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG83dwkekGb2_z_qQXs3vXCHg_F_NSreU5ObeAC390TBdq8nuEVxIRmkIPh129x0lUGNQ3OyOvvQiRpRifrIsS9IBHWn9u-EJamf2YcRLVK5k7mYO8g9QNzbQHw6Jn6RDK0U_ZFcfEvTjRmvepUKFkXpE0XjmdmnzztN4eNwJpX4eqW54k4-p51IFSzT7hVeMNBtK52SCc9Kp2CZZmcX8KB2o_CoKeM8w==",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIUShgkwWk_gtSJel06SzFH3Y5eyvMHcd5bIJEpD5U5R2zm8DZwMIjDr_9Q1y4AbhuHcwmTvaBOk8LU73Dk68dL3S4VIQfqlnwNKJzq1nMBIUU_W5nicRhiVJEnD54V5kAtZAhHQ==",
+      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -20966,7 +20974,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-09-14T03:14:22.703Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
   },
   {
     "id": "ai-1776854644207-19",
@@ -63446,5 +63455,55 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798534455665-0"
+  },
+  {
+    "id": "gh-0x800704e8-my9rpe2j-1",
+    "category": "파일 시스템/저장소",
+    "code": "0x800704E8",
+    "title": "VSS 섀도 복사본 저장소 부족 및 섀도 복사본 생성 실패 오류 0x800704E8",
+    "title_en": "VSS Shadow Copy Storage Exhaustion and Shadow Copy Creation Failure 0x800704E8",
+    "symptoms": "파일 히스토리, 이전 버전, 백업 또는 복원 지점에서 '섀도 복사본 저장소에 공간이 부족합니다' 또는 0x800704E8 오류가 발생합니다. 섀도 복사본 저장 영역이 가득 차면 새 스냅숏이 생성되지 않고, 백업 작업이 실패하며, 일부 복원 작업이 중단될 수 있습니다. VSS 서비스가 정상이어도 섀도 저장소 크기 제한이나 삭제된 파일/임시 데이터로 인해 발생할 수 있습니다.",
+    "symptoms_en": "File History, Previous Versions, backups, or restore points fail with 'There is not enough space in shadow copy storage' or 0x800704E8. When shadow storage is full, new snapshots cannot be created, backups fail, and restores may abort. Causes include shadow storage size limits and accumulated deleted/temporary data even when the VSS service is running.",
+    "script": "vssadmin list shadowstorage\nvssadmin resize shadowstorage /for=C: /on=C: /maxsize=10%\nvssadmin list shadows\nGet-CimInstance -Namespace root\\storage -ClassName Win32_ShadowStorage | Select-Object ID, Volume, MaxSpace, UsedSpace\nGet-Service VSS | Select-Object Name, Status, StartType",
+    "manualSteps": [
+      "관리자 권한 PowerShell 또는 명령 프롬프트에서 vssadmin list shadowstorage로 볼륨별 섀도 저장소 크기와 사용량을 확인합니다.",
+      "vssadmin resize shadowstorage /for=C: /on=C: /maxsize=10%처럼 저장소 상한을 조정해 공간을 확보합니다(필요 시 더 큰 값 사용).",
+      "오래된 섀도 복사본을 제거하려면 vssadmin delete shadows /for=C: /oldest 또는 특정 날짜/ID를 지정해 삭제하되, 복원 지점이 필요한 데이터는 먼저 백업합니다.",
+      "vssadmin list shadows로 남은 스냅숏을 확인하고, 파일 히스토리/백업 앱을 다시 실행해 새 스냅숏 생성이 되는지 테스트합니다.",
+      "VSS 서비스 상태(Get-Service VSS)와 디스크 여유 공간을 확인하고, 반복되면 백업 소프트웨어의 섀도 저장소 설정과 볼륨 크기를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "Run vssadmin list shadowstorage in an elevated PowerShell/Command Prompt to check per-volume shadow storage size and usage.",
+      "Resize storage with vssadmin resize shadowstorage /for=C: /on=C: /maxsize=10% (increase if needed) to free space.",
+      "Remove old shadow copies with vssadmin delete shadows /for=C: /oldest or a specific date/ID, after backing up data you still need to restore.",
+      "Run vssadmin list shadows to verify remaining snapshots, then retry File History/backup to confirm new snapshots are created.",
+      "Check VSS service status (Get-Service VSS) and free disk space; if recurring, review backup software shadow storage settings and volume size."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/vssadmin"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T06:38:23.044Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "VSS 섀도 복사본 공간 부족",
+      "0x800704E8 섀도 복사본",
+      "shadow copy storage full",
+      "vssadmin resize shadowstorage",
+      "파일 히스토리 복원 실패"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-30T06:38:23.044Z",
+    "updatedAt": "2026-12-30T06:38:23.044Z",
+    "verifiedAt": "2026-12-30T06:38:23.044Z",
+    "verificationStatus": "verified"
   }
 ];

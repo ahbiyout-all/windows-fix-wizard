@@ -1,28 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-30T00:02:01.877Z",
-  "modelUsed": "Kilo Free Gateway (kilo-auto/free) [Keyless]",
-  "targetCategory": "디스플레이/그래픽",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 1627,
+  "lastCollectedAt": "2026-12-30T06:38:23.044Z",
+  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+  "targetCategory": "성능/프리징",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 1628,
   "newIssues": [
     {
-      "id": "ai-cron-1798588607676-0",
-      "code": "0x88890031 (AUDCLNT_E_DEVICE_INVALIDATED)",
-      "title": "오디오 끝점 재열거 실패: HDR/VRR과 연계된 사운드 끊김",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798588742778-0",
-      "code": "Exact Windows/Hex/Stop error code",
-      "title": "Korean concise issue title",
-      "category": "디스플레이/그래픽"
-    },
-    {
-      "id": "ai-cron-1798588880976-0",
-      "code": "0x887A0005",
-      "title": "Windows 11/10 DirectX 12 앱 실행 중 DXGI_ERROR_DEVICE_REMOVED (0x887A0005) 반복: GPU 전원 관리 및 PCIe 링크 상태 진단",
-      "category": "디스플레이/그래픽"
+      "id": "gh-0x800704e8-my9rpe2j-1",
+      "code": "0x800704E8",
+      "title": "VSS 섀도 복사본 저장소 부족 및 섀도 복사본 생성 실패 오류 0x800704E8",
+      "category": "파일 시스템/저장소"
     }
-  ],
-  "source": "watchdog-catchup"
+  ]
 }
