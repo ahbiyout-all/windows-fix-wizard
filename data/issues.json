@@ -67400,5 +67400,177 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:29:30.118+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0xc000006d",
+    "title": "레거시 앱/드라이버 호환 문제로 인한 로그온 실패 및 임시 프로필 전환",
+    "title_en": "Legacy app/driver compatibility causing sign-in failure and temporary profile fallback",
+    "symptoms": "Windows 11/10에서 로그인 시 인증은 시작되지만 사용자 프로필이 임시 프로필로 로드되거나, 레거시 앱/드라이버가 로그온 프로세스와 충돌해 로그인 후 설정이 초기화되어 보일 수 있습니다. 원인은 오래된 인증/백업/가상화 구성 요소, 손상된 프로필 레지스트리 하이브, 또는 최신 Windows에서 지원되지 않는 레거시 구성 요소가 로그온 파이프라인에 영향을 주는 경우입니다. 프로필을 재생성하기 전에 로그온 실패와 임시 프로필 여부를 구분해야 합니다.",
+    "symptoms_en": "On Windows 11/10, authentication may start but the user loads a temporary profile, or legacy apps/drivers interfere with the logon process so settings appear reset. Causes include outdated authentication/backup/virtualization components, a corrupted profile registry hive, or unsupported legacy components affecting the logon pipeline. Distinguish sign-in failure from temporary profile fallback before recreating a profile.",
+    "script": "Get-CimInstance Win32_UserProfile | Where-Object { $_.Special -eq $false } | Select-Object SID, LocalPath, Loaded, LastUseTime; Get-ChildItem 'C:\\Users' -Directory | Select-Object Name",
+    "manualSteps": [
+      "로그인 후 설정 > 계정 > 정보 또는 시스템 정보에서 임시 프로필 사용 여부를 확인하고, 프로필 경로가 C:\\Users\\temp 또는 유사 경로인지 확인합니다.",
+      "관리자 권한 PowerShell에서 Win32_UserProfile로 해당 SID의 로컬 프로필 상태와 Loaded 값을 확인하고, 다른 사용자가 로그온 중인지 확인합니다.",
+      "레거시 앱/드라이버가 로그온에 영향을 주는지 확인하기 위해 안전 모드 또는 클린 부팅에서 로그온을 테스트하고, 최근 설치한 드라이버/앱을 롤백합니다.",
+      "임시 프로필이 반복되면 프로필 레지스트리 하이브와 SID 매핑을 점검하되, 프로필 삭제/재생성은 데이터 백업 후 관리자 안내에 따라 진행합니다."
+    ],
+    "manualSteps_en": [
+      "After sign-in, check Settings > Accounts > Info or System Information for temporary profile use and confirm whether the profile path is under C:\\Users\\temp or similar.",
+      "In an elevated PowerShell, use Win32_UserProfile to check the local profile state and Loaded value for the SID, and verify no other user is signed in.",
+      "Test sign-in in safe mode or a clean boot to see whether a legacy app/driver affects logon, and roll back recently installed drivers/apps.",
+      "If temporary profile fallback repeats, inspect the profile registry hive and SID mapping; delete/recreate the profile only after backing up data and following administrator guidance."
+    ],
+    "searchKeywords": [
+      "temporary user profile",
+      "0xc000006d",
+      "logon failure",
+      "legacy compatibility",
+      "profile fallback"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630465844-0",
+    "createdAt": "2026-12-30T20:31:42.931+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:34:29.805+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x800713AC",
+    "title": "NTFS 파일 시스템 손상 및 chkdsk 반복 실행으로 인한 파일 접근 오류 (0x800713AC)",
+    "title_en": "NTFS file system corruption with recurring chkdsk and file access errors (0x800713AC)",
+    "symptoms": "Windows 10/11에서 대용량 파일 복사, 압축 해제, 또는 백업 작업 중 '액세스가 거부되었습니다' 또는 '파일 또는 디렉터리가 손상되었기 때문에 읽을 수 없습니다' 오류가 반복됩니다. 이벤트 뷰어에 NTFS 오류(예: 55, 98, 130)가 기록되고, chkdsk를 실행해도 재부팅 후 다시 손상이 보고되어 chkdsk 루프가 발생합니다. 원인은 갑작스러운 전원 차단, 불량 섹터, 또는 스토리지 드라이버 문제로 인한 NTFS 메타데이터 손상입니다.",
+    "symptoms_en": "On Windows 10/11, copying large files, extracting archives, or running backups repeatedly fails with 'Access is denied' or 'The file or directory is corrupt and unreadable'. Event Viewer shows NTFS errors (e.g., 55, 98, 130), and chkdsk reports corruption again after reboot, creating a chkdsk loop. Causes include sudden power loss, bad sectors, or storage driver issues damaging NTFS metadata.",
+    "script": "Get-PhysicalDisk | Select-Object FriendlyName, HealthStatus, OperationalStatus\nGet-Volume | Select-Object DriveLetter, FileSystemType, HealthStatus, SizeRemaining\nchkdsk C: /scan",
+    "manualSteps": [
+      "중요 데이터를 다른 드라이브나 외부 저장 장치로 먼저 백업합니다.",
+      "관리자 권한 PowerShell에서 Get-PhysicalDisk와 Get-Volume으로 디스크 및 볼륨 상태를 확인합니다.",
+      "chkdsk C: /scan으로 온라인 무결성 검사를 실행하고, 오류가 보고되면 Microsoft 공식 안내에 따라 복구 절차를 진행합니다.",
+      "스토리지 드라이버와 펌웨어를 제조사 공식 사이트에서 최신 버전으로 업데이트하고, 반복적인 손상이 지속되면 하드웨어 진단을 받습니다."
+    ],
+    "manualSteps_en": [
+      "Back up important data to another drive or external storage first.",
+      "In an elevated PowerShell, check disk and volume health with Get-PhysicalDisk and Get-Volume.",
+      "Run chkdsk C: /scan for an online integrity check and follow Microsoft guidance for repair if errors are reported.",
+      "Update storage drivers and firmware from the manufacturer's official site; if corruption recurs, run hardware diagnostics."
+    ],
+    "searchKeywords": [
+      "NTFS 손상",
+      "chkdsk 루프",
+      "0x800713AC",
+      "파일 시스템 오류",
+      "디스크 검사"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630469819-1",
+    "createdAt": "2026-12-30T20:34:22.695+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:34:30.672+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x8007018B",
+    "title": "Storage Spaces 및 ReFS 볼륨의 디스크 풀 상태 오류로 인한 저장소 접근 실패 (0x8007018B)",
+    "title_en": "Storage Spaces/ReFS pool disk state error causing storage access failure (0x8007018B)",
+    "symptoms": "Storage Spaces 풀을 사용하는 Windows 10/11에서 드라이브 문자가 사라지거나, 해당 볼륨에 접근할 때 '액세스가 거부되었습니다' 또는 0x8007018B 오류가 발생합니다. 디스크 관리에서 풀의 일부 디스크가 '경고' 또는 '실패' 상태로 표시되고, ReFS 볼륨이 오프라인 또는 읽기 전용으로 전환될 수 있습니다. 원인은 디스크 연결 손실, 케이블/컨트롤러 문제, 또는 풀 구성 손상입니다.",
+    "symptoms_en": "On Windows 10/11 with Storage Spaces, a drive letter disappears or access fails with 'Access is denied' or 0x8007018B. Disk Management may show pool disks as Warning or Failed, and a ReFS volume may go offline or read-only. Causes include disk connection loss, cable/controller problems, or pool configuration corruption.",
+    "script": "Get-StoragePool | Select-Object FriendlyName, HealthStatus, OperationalStatus\nGet-PhysicalDisk | Select-Object FriendlyName, HealthStatus, OperationalStatus, CanPool\nGet-Volume | Select-Object DriveLetter, FileSystemLabel, FileSystemType, HealthStatus",
+    "manualSteps": [
+      "Storage Spaces 풀과 개별 디스크의 상태를 Get-StoragePool, Get-PhysicalDisk, Get-Volume으로 확인합니다.",
+      "디스크와 케이블 연결을 확인하고, 가능하면 다른 포트나 케이블로 교체하여 물리적 연결 문제를 배제합니다.",
+      "디스크가 정상적으로 다시 표시되면 풀 상태를 재확인하고, 손상된 디스크가 있으면 Microsoft 공식 Storage Spaces 복구 지침에 따라 데이터를 보호한 뒤 조치합니다.",
+      "반복되는 디스크 실패가 있으면 하드웨어 진단을 받고, 필요 시 저장소를 재구성하기 전에 전체 백업을 수행합니다."
+    ],
+    "manualSteps_en": [
+      "Check pool and disk health with Get-StoragePool, Get-PhysicalDisk, and Get-Volume.",
+      "Inspect disk and cable connections; try another port or cable to rule out physical issues.",
+      "If disks reappear, recheck pool health; if a disk is faulty, follow Microsoft Storage Spaces recovery guidance after protecting data.",
+      "Run hardware diagnostics for recurring disk failures and back up fully before any storage rebuild."
+    ],
+    "searchKeywords": [
+      "Storage Spaces",
+      "ReFS",
+      "0x8007018B",
+      "디스크 풀",
+      "볼륨 오프라인"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630470675-2",
+    "createdAt": "2026-12-30T20:34:22.695+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:34:36.795+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "파일 시스템/저장소",
+    "code": "0x80070005",
+    "title": "VSS 스냅샷 생성 실패 및 권한 문제로 인한 백업/복원 오류 (0x80070005)",
+    "title_en": "VSS snapshot creation failure and permission issues blocking backup/restore (0x80070005)",
+    "symptoms": "Windows 10/11에서 시스템 복원, 파일 기록, 또는 백업 도구가 스냅샷을 만들려 할 때 '액세스가 거부되었습니다' 또는 0x80070005 오류가 발생합니다. VSS 관련 서비스가 중지되었거나, 볼륨 섀도 복사본 저장 공간이 부족하거나, 사용자/시스템 계정에 필요한 권한이 없을 때 나타납니다. 이로 인해 이전 버전으로 복원하거나 백업 파일을 열 수 없습니다.",
+    "symptoms_en": "On Windows 10/11, System Restore, File History, or backup tools fail to create a snapshot with 'Access is denied' or 0x80070005. This occurs when VSS services are stopped, shadow copy storage is full, or required user/system permissions are missing, preventing restore or opening backup files.",
+    "script": "Get-Service vss, swprv, swsvc | Select-Object Name, Status, StartType\nGet-CimInstance -ClassName Win32_ShadowCopy | Select-Object ID, VolumeName, InstallDate, ShadowCopyType\nvssadmin list shadowstorage",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 VSS 및 관련 서비스(vss, swprv, swsvc) 상태를 확인합니다.",
+      "vssadmin list shadowstorage로 섀도 복사본 저장 공간 사용량을 확인하고, 공간이 부족하면 오래된 스냅샷을 안전하게 정리합니다.",
+      "백업/복원 도구를 관리자 권한으로 다시 실행하고, 필요한 경우 Microsoft 공식 VSS 문제 해결 지침에 따라 서비스 및 권한을 점검합니다.",
+      "계속 실패하면 이벤트 뷰어의 VSS 및 시스템 로그를 확인하고, 백업 대상 볼륨의 권한과 디스크 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, check VSS and related services (vss, swprv, swsvc).",
+      "Use vssadmin list shadowstorage to check shadow copy storage usage and safely remove old snapshots if space is low.",
+      "Retry the backup/restore tool as administrator and follow Microsoft VSS guidance to check services and permissions.",
+      "If it persists, review Event Viewer VSS and System logs and check backup volume permissions and disk health."
+    ],
+    "searchKeywords": [
+      "VSS",
+      "스냅샷",
+      "0x80070005",
+      "백업 실패",
+      "섀도 복사본"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/licensing-and-activation/error-0x80070005-access-denied"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798630476799-3",
+    "createdAt": "2026-12-30T20:34:22.695+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:34:41.695+09:00",
+    "verificationStatus": "verified"
   }
 ]
