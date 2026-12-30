@@ -1,6 +1,22 @@
-# Patch Note - System Update (v3.127.5)
+# Patch Note - System Update (v3.127.6)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.6] - 2026-12-30 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **시스템 금고 복원 시 API 키 라우팅 모드(`mode`) 보존 (`server.ts`)**: `applyRestoredSystemConfig`가 `replace`/`merge` 복원 시 `data/api_keys_config.json`의 `mode`(`priority`/`load-balance`/`single`)를 누락하던 버그를 수정했습니다.
+- **비공개 저장소 경로·폴더 검증 강화 및 미저장 프리픽스 반영 (`server.ts`, `src/components/PrivateRepoOpsHub.tsx`)**:
+  - 회원/시스템/보안 금고 백업·복원 및 스냅샷·아카이브 API에 잘못된 경로가 전달될 때 기존 경로로 조용히 폴백하던 동작을 `400` 오류 반환으로 강화했습니다.
+  - `audit-archive/push`, `GET /snapshots`, `snapshots/run`, `snapshots/restore`가 미저장 `auditArchivePrefix` / `dailySnapshotPrefix` 오버라이드를 지원하도록 확장하고 허브 UI에서 현재 입력값을 그대로 전달하도록 맞췄습니다.
+- **GitHub API 오류 처리 및 3종 금고 키 순환 사전 검증 보완 (`server.ts`)**:
+  - `verifyPrivateRepoOrThrow`가 비정상 HTTP 상태(`5xx`/`429` 등)에서 예외를 던지지 않고 통과하던 문제와 `fetchJsonFromPrivateRepo`의 대용량 `download_url` 응답 `!rawRes.ok` 미검사를 수정했습니다.
+  - `POST /api/admin/private-backup/rotate-key`가 `members` 금고뿐만 아니라 `system`·`security` 원격 금고도 사전 복호화 검증하도록 보강하고, 다중 커밋 도중 중단 시 로컬 활성 키 유지 및 이미 커밋된 원격 금고 목록을 명시하는 오류 안내를 추가했습니다.
+- **감사 로그 누락 보완 및 운영 허브 UI 동기화 (`server.ts`, `src/components/PrivateRepoOpsHub.tsx`)**:
+  - `system/restore-local`, `security/restore`, `audit-archive/push` 실행 시 `logs_admin` 감사 로그가 남도록 추가했습니다.
+  - `fetchConfig` 예외 안내, 일별 스냅샷·보안 백업·워크플로 배포 후 `winfix-private-vault-updated` 이벤트 동기화, 탭 2(일별 스냅샷)·탭 3(보안 차단/감사 아카이브)의 최근 상태·시각 표시, 탭/액션 전환 시 이전 워크플로 GitHub 링크 초기화, 설정 저장 시 스냅샷 목록 즉시 갱신을 반영했습니다.
 
 ---
 

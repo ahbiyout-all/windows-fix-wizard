@@ -384,7 +384,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.127.5';
+  return '3.127.6';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -9254,12 +9254,21 @@ async function startServer() {
         }));
 
       const apiKeysPath = path.join(DATA_DIR, 'api_keys_config.json');
+      const validModes = new Set(['priority', 'load-balance', 'single']);
+      const incomingMode = typeof payload.apiKeysConfig.mode === 'string' && validModes.has(payload.apiKeysConfig.mode)
+        ? payload.apiKeysConfig.mode
+        : undefined;
       if (mode === 'replace') {
-        writeJsonFileAtomic(apiKeysPath, { keys: incomingKeys, updatedAt: getKSTISOString() });
+        writeJsonFileAtomic(apiKeysPath, {
+          keys: incomingKeys,
+          mode: incomingMode || 'priority',
+          updatedAt: getKSTISOString()
+        });
         restoredApiKeysCount += incomingKeys.length;
       } else {
-        const cur = readJsonFileSafe(apiKeysPath, { keys: [] });
+        const cur = readJsonFileSafe(apiKeysPath, { keys: [], mode: 'priority' });
         const curKeys: any[] = Array.isArray(cur?.keys) ? cur.keys : [];
+        const curMode = typeof cur?.mode === 'string' && validModes.has(cur.mode) ? cur.mode : 'priority';
         const byValue = new Map<string, any>(curKeys.map(k => [String(k?.key || '').trim(), k]));
         for (const ik of incomingKeys) {
           if (!byValue.has(ik.key)) {
@@ -9269,7 +9278,11 @@ async function startServer() {
             byValue.set(ik.key, { ...byValue.get(ik.key), ...ik });
           }
         }
-        writeJsonFileAtomic(apiKeysPath, { keys: Array.from(byValue.values()), updatedAt: getKSTISOString() });
+        writeJsonFileAtomic(apiKeysPath, {
+          keys: Array.from(byValue.values()),
+          mode: incomingMode || curMode,
+          updatedAt: getKSTISOString()
+        });
       }
       restoredSections.push('API Keys');
     }
@@ -9501,11 +9514,14 @@ async function startServer() {
     if (repoMetaRes.status === 404) {
       throw new Error(`저장소(${targetRepo})를 찾을 수 없습니다. GitHub에서 Private 저장소가 생성되었는지 확인하세요.`);
     }
-    if (repoMetaRes.ok) {
-      const repoMeta: any = await repoMetaRes.json();
-      if (repoMeta && repoMeta.private === false) {
-        throw new Error(`보안 차단: '${targetRepo}' 저장소는 공개(Public) 상태입니다. 비공개(Private) 저장소로 설정 후 다시 시도하세요.`);
-      }
+    if (!repoMetaRes.ok) {
+      const err: any = new Error(`비공개 저장소(${targetRepo}) 상태 확인 실패 (${repoMetaRes.status}): 잠시 후 다시 시도하세요.`);
+      err.httpStatus = repoMetaRes.status;
+      throw err;
+    }
+    const repoMeta: any = await repoMetaRes.json();
+    if (repoMeta && repoMeta.private === false) {
+      throw new Error(`보안 차단: '${targetRepo}' 저장소는 공개(Public) 상태입니다. 비공개(Private) 저장소로 설정 후 다시 시도하세요.`);
     }
     return ghHeaders;
   };
@@ -9601,6 +9617,11 @@ async function startServer() {
         redirect: 'manual',
         signal: AbortSignal.timeout(15000)
       });
+      if (!rawRes.ok) {
+        const err: any = new Error(`비공개 저장소 백업 파일 다운로드 실패 (${rawRes.status})`);
+        err.httpStatus = rawRes.status;
+        throw err;
+      }
       return await rawRes.json();
     }
     throw new Error("GitHub 응답에서 암호화 백업 본문을 읽을 수 없습니다.");
@@ -9667,7 +9688,11 @@ async function startServer() {
     const cfg = loadPrivateBackupConfig();
     const targetRepo = options?.repo && isValidGithubRepo(options.repo) ? options.repo.trim() : cfg.repo;
     const targetBranch = options?.branch && isValidGitRef(options.branch) ? options.branch.trim() : cfg.branch;
-    const targetPath = options?.backupPath && isValidRepoRelativeJsonPath(options.backupPath) ? options.backupPath.trim() : cfg.backupPath;
+    const hasPathOverride = options?.backupPath !== undefined && String(options.backupPath).trim() !== '';
+    if (hasPathOverride && !isValidRepoRelativeJsonPath(options.backupPath)) {
+      throw new Error("백업 파일 경로는 .json 확장자의 안전한 상대 경로여야 합니다 (예: backups/winfix-admin-vault.enc.json).");
+    }
+    const targetPath = hasPathOverride ? String(options.backupPath).trim() : cfg.backupPath;
     const includeLogs = options?.includeLogs !== undefined ? Boolean(options.includeLogs) : cfg.includeLogs;
     const { authToken, passphrase } = resolvePrivateVaultCredentials(cfg, options);
 
@@ -9730,7 +9755,11 @@ async function startServer() {
     const cfg = loadPrivateBackupConfig();
     const targetRepo = options?.repo && isValidGithubRepo(options.repo) ? options.repo.trim() : cfg.repo;
     const targetBranch = options?.branch && isValidGitRef(options.branch) ? options.branch.trim() : cfg.branch;
-    const targetPath = options?.systemBackupPath && isValidRepoRelativeJsonPath(options.systemBackupPath) ? options.systemBackupPath.trim() : cfg.systemBackupPath;
+    const hasPathOverride = options?.systemBackupPath !== undefined && String(options.systemBackupPath).trim() !== '';
+    if (hasPathOverride && !isValidRepoRelativeJsonPath(options.systemBackupPath)) {
+      throw new Error("시스템 금고 경로는 .json 확장자의 안전한 상대 경로여야 합니다 (예: backups/winfix-system-vault.enc.json).");
+    }
+    const targetPath = hasPathOverride ? String(options.systemBackupPath).trim() : cfg.systemBackupPath;
     const { authToken, passphrase } = resolvePrivateVaultCredentials(cfg, options);
 
     if (!isValidGithubRepo(targetRepo)) throw new Error("유효한 비공개 GitHub 저장소('소유자/저장소명')가 필요합니다.");
@@ -9777,7 +9806,11 @@ async function startServer() {
     const cfg = loadPrivateBackupConfig();
     const targetRepo = options?.repo && isValidGithubRepo(options.repo) ? options.repo.trim() : cfg.repo;
     const targetBranch = options?.branch && isValidGitRef(options.branch) ? options.branch.trim() : cfg.branch;
-    const targetPath = options?.securityBackupPath && isValidRepoRelativeJsonPath(options.securityBackupPath) ? options.securityBackupPath.trim() : cfg.securityBackupPath;
+    const hasPathOverride = options?.securityBackupPath !== undefined && String(options.securityBackupPath).trim() !== '';
+    if (hasPathOverride && !isValidRepoRelativeJsonPath(options.securityBackupPath)) {
+      throw new Error("보안 금고 경로는 .json 확장자의 안전한 상대 경로여야 합니다 (예: backups/winfix-security-vault.enc.json).");
+    }
+    const targetPath = hasPathOverride ? String(options.securityBackupPath).trim() : cfg.securityBackupPath;
     const { authToken, passphrase } = resolvePrivateVaultCredentials(cfg, options);
 
     if (!isValidGithubRepo(targetRepo)) throw new Error("유효한 비공개 GitHub 저장소('소유자/저장소명')가 필요합니다.");
@@ -9816,6 +9849,7 @@ async function startServer() {
   const executeAuditArchivePush = async (options?: {
     repo?: string;
     branch?: string;
+    auditArchivePrefix?: string;
     token?: string;
     passphrase?: string;
     reason?: string;
@@ -9823,6 +9857,13 @@ async function startServer() {
     const cfg = loadPrivateBackupConfig();
     const targetRepo = options?.repo && isValidGithubRepo(options.repo) ? options.repo.trim() : cfg.repo;
     const targetBranch = options?.branch && isValidGitRef(options.branch) ? options.branch.trim() : cfg.branch;
+    const hasPrefixOverride = options?.auditArchivePrefix !== undefined && String(options.auditArchivePrefix).trim() !== '';
+    if (hasPrefixOverride && !isValidRepoRelativePrefix(options.auditArchivePrefix)) {
+      throw new Error("감사 아카이브 폴더 경로는 안전한 상대 경로여야 합니다 (예: archives).");
+    }
+    const targetArchivePrefix = hasPrefixOverride
+      ? String(options.auditArchivePrefix).trim().replace(/\/+$/, '')
+      : cfg.auditArchivePrefix;
     const { authToken, passphrase } = resolvePrivateVaultCredentials(cfg, options);
 
     if (!isValidGithubRepo(targetRepo)) throw new Error("유효한 비공개 GitHub 저장소('소유자/저장소명')가 필요합니다.");
@@ -9830,7 +9871,7 @@ async function startServer() {
     if (!passphrase || passphrase.length < 8) throw new Error("AES-256 암호화 키(8자 이상)가 필요합니다.");
 
     const { payload, counts, kstMonth, exportedAt } = buildAuditArchivePayload(1000);
-    const archivePath = `${cfg.auditArchivePrefix}/audit-logs-${kstMonth}.enc.json`;
+    const archivePath = `${targetArchivePrefix}/audit-logs-${kstMonth}.enc.json`;
     const vault = encryptVaultEnvelope('audit-archive', payload, passphrase, cfg.keyGeneration || 1, counts);
 
     const { commitSha, htmlUrl } = await pushTextFileToPrivateRepo({
@@ -9850,12 +9891,19 @@ async function startServer() {
       updatedAt: exportedAt
     });
 
+    addLocalLog('logs_admin', {
+      category: 'SECURITY',
+      action: 'PRIVATE_AUDIT_ARCHIVE_BACKUP',
+      details: `비공개 저장소(${targetRepo}) 월간 감사 로그 아카이빙 완료 (${archivePath}, ${counts.totalRecords}건)`
+    });
+
     return { repo: targetRepo, branch: targetBranch, archivePath, kstMonth, counts, exportedAt, commitSha, htmlUrl };
   };
 
   const executeDailySnapshotRotation = async (options?: {
     repo?: string;
     branch?: string;
+    dailySnapshotPrefix?: string;
     token?: string;
     passphrase?: string;
     retentionDays?: number;
@@ -9864,6 +9912,13 @@ async function startServer() {
     const cfg = loadPrivateBackupConfig();
     const targetRepo = options?.repo && isValidGithubRepo(options.repo) ? options.repo.trim() : cfg.repo;
     const targetBranch = options?.branch && isValidGitRef(options.branch) ? options.branch.trim() : cfg.branch;
+    const hasPrefixOverride = options?.dailySnapshotPrefix !== undefined && String(options.dailySnapshotPrefix).trim() !== '';
+    if (hasPrefixOverride && !isValidRepoRelativePrefix(options.dailySnapshotPrefix)) {
+      throw new Error("스냅샷 저장 폴더 경로는 안전한 상대 경로여야 합니다 (예: backups/daily).");
+    }
+    const targetSnapshotPrefix = hasPrefixOverride
+      ? String(options.dailySnapshotPrefix).trim().replace(/\/+$/, '')
+      : cfg.dailySnapshotPrefix;
     const retentionDays = options?.retentionDays ? Math.min(90, Math.max(1, Math.round(options.retentionDays))) : cfg.dailySnapshotRetentionDays;
     const { authToken, passphrase } = resolvePrivateVaultCredentials(cfg, options);
 
@@ -9895,7 +9950,7 @@ async function startServer() {
     };
 
     const vault = encryptVaultEnvelope('daily-bundle', bundlePayload, passphrase, cfg.keyGeneration || 1, counts);
-    const snapshotPath = `${cfg.dailySnapshotPrefix}/${kstDate}/vault-bundle.enc.json`;
+    const snapshotPath = `${targetSnapshotPrefix}/${kstDate}/vault-bundle.enc.json`;
     const ghHeaders = await verifyPrivateRepoOrThrow(targetRepo, authToken);
     const { commitSha, htmlUrl } = await pushTextFileToPrivateRepo({
       repo: targetRepo,
@@ -9910,7 +9965,7 @@ async function startServer() {
     // Rotate & prune old snapshots beyond retentionDays
     const prunedDates: string[] = [];
     try {
-      const entries = await listPrivateRepoDir(targetRepo, targetBranch, cfg.dailySnapshotPrefix, authToken);
+      const entries = await listPrivateRepoDir(targetRepo, targetBranch, targetSnapshotPrefix, authToken);
       const dateDirs = entries
         .filter((e: any) => e && e.type === 'dir' && /^\d{4}-\d{2}-\d{2}$/.test(String(e.name || '')))
         .map((e: any) => String(e.name))
@@ -9922,7 +9977,7 @@ async function startServer() {
         if (dStr === kstDate) continue;
         const dMs = Date.parse(`${dStr}T00:00:00+09:00`);
         if (i >= retentionDays || (Number.isFinite(dMs) && dMs < cutoffDateMs)) {
-          const oldFilePath = `${cfg.dailySnapshotPrefix}/${dStr}/vault-bundle.enc.json`;
+          const oldFilePath = `${targetSnapshotPrefix}/${dStr}/vault-bundle.enc.json`;
           const deleted = await deletePrivateRepoFile(
             targetRepo,
             targetBranch,
@@ -10341,7 +10396,10 @@ jobs:
       const cfg = loadPrivateBackupConfig();
       const targetRepo = repo && isValidGithubRepo(repo) ? repo.trim() : cfg.repo;
       const targetBranch = branch && isValidGitRef(branch) ? branch.trim() : cfg.branch;
-      const targetPath = backupPath && isValidRepoRelativeJsonPath(backupPath) ? backupPath.trim() : cfg.backupPath;
+      if (backupPath !== undefined && String(backupPath).trim() !== '' && !isValidRepoRelativeJsonPath(backupPath)) {
+        return res.status(400).json({ success: false, error: "회원 금고 경로는 .json 확장자의 안전한 상대 경로여야 합니다." });
+      }
+      const targetPath = backupPath && String(backupPath).trim() !== '' ? String(backupPath).trim() : cfg.backupPath;
       const { authToken, passphrase: cleanPass } = resolvePrivateVaultCredentials(cfg, { passphrase });
 
       if (!isValidGithubRepo(targetRepo)) return res.status(400).json({ success: false, error: "유효한 비공개 GitHub 저장소 이름이 필요합니다." });
@@ -10466,7 +10524,10 @@ jobs:
       const cfg = loadPrivateBackupConfig();
       const targetRepo = repo && isValidGithubRepo(repo) ? repo.trim() : cfg.repo;
       const targetBranch = branch && isValidGitRef(branch) ? branch.trim() : cfg.branch;
-      const targetPath = systemBackupPath && isValidRepoRelativeJsonPath(systemBackupPath) ? systemBackupPath.trim() : cfg.systemBackupPath;
+      if (systemBackupPath !== undefined && String(systemBackupPath).trim() !== '' && !isValidRepoRelativeJsonPath(systemBackupPath)) {
+        return res.status(400).json({ success: false, error: "시스템 금고 경로는 .json 확장자의 안전한 상대 경로여야 합니다." });
+      }
+      const targetPath = systemBackupPath && String(systemBackupPath).trim() !== '' ? String(systemBackupPath).trim() : cfg.systemBackupPath;
       const { authToken, passphrase: cleanPass } = resolvePrivateVaultCredentials(cfg, { passphrase });
 
       if (!isValidGithubRepo(targetRepo)) return res.status(400).json({ success: false, error: "유효한 비공개 GitHub 저장소 이름이 필요합니다." });
@@ -10534,6 +10595,11 @@ jobs:
         lastRestoreStatus: `로컬 시스템 금고 ${restoreMode === 'replace' ? '교체' : '병합'} 복원 완료 (${stats.restoredSections.length}개 영역)`,
         updatedAt: now
       });
+      addLocalLog('logs_admin', {
+        category: 'SYSTEM',
+        action: 'PRIVATE_SYSTEM_VAULT_LOCAL_RESTORE',
+        details: `로컬 시스템·AI 키 암호화 금고 복원 (${restoreMode}): ${stats.restoredSections.join(', ')}`
+      });
       res.json({ success: true, restore: stats, config: sanitizePrivateBackupConfigForClient(loadPrivateBackupConfig()) });
     } catch (e: any) {
       res.status(400).json({ success: false, error: e.message || "로컬 시스템 금고 복원에 실패했습니다." });
@@ -10559,7 +10625,10 @@ jobs:
       const cfg = loadPrivateBackupConfig();
       const targetRepo = repo && isValidGithubRepo(repo) ? repo.trim() : cfg.repo;
       const targetBranch = branch && isValidGitRef(branch) ? branch.trim() : cfg.branch;
-      const targetPath = securityBackupPath && isValidRepoRelativeJsonPath(securityBackupPath) ? securityBackupPath.trim() : cfg.securityBackupPath;
+      if (securityBackupPath !== undefined && String(securityBackupPath).trim() !== '' && !isValidRepoRelativeJsonPath(securityBackupPath)) {
+        return res.status(400).json({ success: false, error: "보안 금고 경로는 .json 확장자의 안전한 상대 경로여야 합니다." });
+      }
+      const targetPath = securityBackupPath && String(securityBackupPath).trim() !== '' ? String(securityBackupPath).trim() : cfg.securityBackupPath;
       const { authToken, passphrase: cleanPass } = resolvePrivateVaultCredentials(cfg, { passphrase });
 
       if (!isValidGithubRepo(targetRepo)) return res.status(400).json({ success: false, error: "유효한 비공개 GitHub 저장소 이름이 필요합니다." });
@@ -10579,6 +10648,12 @@ jobs:
         updatedAt: now
       });
 
+      addLocalLog('logs_admin', {
+        category: 'SECURITY',
+        action: 'PRIVATE_SECURITY_VAULT_RESTORE',
+        details: `비공개 저장소(${targetRepo}) 보안 차단 금고 복원 (${restoreMode}): 차단 ${stats.blockedRestored}건, 분석 ${stats.analyticsDaysRestored}일`
+      });
+
       res.json({ success: true, restore: stats, config: sanitizePrivateBackupConfigForClient(loadPrivateBackupConfig()) });
     } catch (e: any) {
       const code = e?.httpStatus === 404 ? 404 : 400;
@@ -10589,8 +10664,8 @@ jobs:
   // POST /api/admin/private-backup/audit-archive/push
   app.post("/api/admin/private-backup/audit-archive/push", requireAdmin, async (req, res) => {
     try {
-      const { repo, branch, passphrase } = req.body || {};
-      const result = await executeAuditArchivePush({ repo, branch, passphrase, reason: 'manual' });
+      const { repo, branch, auditArchivePrefix, passphrase } = req.body || {};
+      const result = await executeAuditArchivePush({ repo, branch, auditArchivePrefix, passphrase, reason: 'manual' });
       res.json({ success: true, archive: result, config: sanitizePrivateBackupConfigForClient(loadPrivateBackupConfig()) });
     } catch (e: any) {
       res.status(400).json({ success: false, error: e.message || "감사 로그 암호화 아카이빙에 실패했습니다." });
@@ -10598,20 +10673,25 @@ jobs:
   });
 
   // GET /api/admin/private-backup/snapshots
-  app.get("/api/admin/private-backup/snapshots", requireAdmin, async (_req, res) => {
+  app.get("/api/admin/private-backup/snapshots", requireAdmin, async (req, res) => {
     try {
       const cfg = loadPrivateBackupConfig();
+      const rawPrefix = typeof req.query?.prefix === 'string' ? req.query.prefix.trim() : '';
+      if (rawPrefix && !isValidRepoRelativePrefix(rawPrefix)) {
+        return res.status(400).json({ success: false, error: "스냅샷 저장 폴더 경로는 안전한 상대 경로여야 합니다 (예: backups/daily).", snapshots: [] });
+      }
+      const targetPrefix = rawPrefix ? rawPrefix.replace(/\/+$/, '') : cfg.dailySnapshotPrefix;
       const { authToken } = resolvePrivateVaultCredentials(cfg);
       if (!authToken || !isValidGithubRepo(cfg.repo)) {
         return res.json({ success: true, configured: false, snapshots: [] });
       }
-      const entries = await listPrivateRepoDir(cfg.repo, cfg.branch, cfg.dailySnapshotPrefix, authToken);
+      const entries = await listPrivateRepoDir(cfg.repo, cfg.branch, targetPrefix, authToken);
       const snapshots = entries
         .filter((e: any) => e && e.type === 'dir' && /^\d{4}-\d{2}-\d{2}$/.test(String(e.name || '')))
         .map((e: any) => ({
           date: String(e.name),
-          path: `${cfg.dailySnapshotPrefix}/${e.name}/vault-bundle.enc.json`,
-          htmlUrl: e.html_url || `https://github.com/${cfg.repo}/tree/${cfg.branch}/${cfg.dailySnapshotPrefix}/${e.name}`
+          path: `${targetPrefix}/${e.name}/vault-bundle.enc.json`,
+          htmlUrl: e.html_url || `https://github.com/${cfg.repo}/tree/${cfg.branch}/${targetPrefix}/${e.name}`
         }))
         .sort((a, b) => b.date.localeCompare(a.date));
 
@@ -10624,8 +10704,8 @@ jobs:
   // POST /api/admin/private-backup/snapshots/run
   app.post("/api/admin/private-backup/snapshots/run", requireAdmin, async (req, res) => {
     try {
-      const { retentionDays, passphrase } = req.body || {};
-      const result = await executeDailySnapshotRotation({ retentionDays, passphrase, reason: 'manual' });
+      const { retentionDays, dailySnapshotPrefix, passphrase } = req.body || {};
+      const result = await executeDailySnapshotRotation({ retentionDays, dailySnapshotPrefix, passphrase, reason: 'manual' });
       res.json({
         success: true,
         snapshot: result,
@@ -10639,17 +10719,24 @@ jobs:
   // POST /api/admin/private-backup/snapshots/restore
   app.post("/api/admin/private-backup/snapshots/restore", requireAdmin, async (req, res) => {
     try {
-      const { date, mode = 'merge', passphrase, restoreMembers = true, restoreSystem = true, restoreSecurity = true } = req.body || {};
+      const { date, dailySnapshotPrefix, mode = 'merge', passphrase, restoreMembers = true, restoreSystem = true, restoreSecurity = true } = req.body || {};
       if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(String(date).trim())) {
         return res.status(400).json({ success: false, error: "복원할 날짜(YYYY-MM-DD)가 올바르지 않습니다." });
       }
       const restoreMode: 'merge' | 'replace' = mode === 'replace' ? 'replace' : 'merge';
       const cfg = loadPrivateBackupConfig();
+      const hasPrefixOverride = dailySnapshotPrefix !== undefined && String(dailySnapshotPrefix).trim() !== '';
+      if (hasPrefixOverride && !isValidRepoRelativePrefix(dailySnapshotPrefix)) {
+        return res.status(400).json({ success: false, error: "스냅샷 저장 폴더 경로는 안전한 상대 경로여야 합니다 (예: backups/daily)." });
+      }
+      const targetPrefix = hasPrefixOverride
+        ? String(dailySnapshotPrefix).trim().replace(/\/+$/, '')
+        : cfg.dailySnapshotPrefix;
       const { authToken, passphrase: cleanPass } = resolvePrivateVaultCredentials(cfg, { passphrase });
       if (!authToken) return res.status(400).json({ success: false, error: "비공개 저장소 PAT가 설정되어 있지 않습니다." });
       if (!cleanPass || cleanPass.length < 8) return res.status(400).json({ success: false, error: "복호화할 AES-256 암호화 키(8자 이상)가 필요합니다." });
 
-      const targetPath = `${cfg.dailySnapshotPrefix}/${String(date).trim()}/vault-bundle.enc.json`;
+      const targetPath = `${targetPrefix}/${String(date).trim()}/vault-bundle.enc.json`;
       const vaultJson = await fetchJsonFromPrivateRepo({ repo: cfg.repo, branch: cfg.branch, filePath: targetPath, authToken });
       const { payload } = decryptVaultEnvelope(vaultJson, cleanPass, ['daily-bundle']);
 
@@ -10925,47 +11012,76 @@ jobs:
         return res.status(400).json({ success: false, error: "원격 키 순환 푸시를 위해 비공개 저장소와 PAT 설정이 필요합니다. (PAT 미보유 시 오프라인 긴급 순환 옵션을 선택하세요.)" });
       }
 
-      // Optional remote integrity verify if member vault already exists on GitHub
-      try {
-        const remoteVault = await fetchJsonFromPrivateRepo({ repo: cfg.repo, branch: cfg.branch, filePath: cfg.backupPath, authToken });
-        decryptAdminVault(remoteVault, suppliedCurrent);
-      } catch (verifyErr: any) {
-        if (verifyErr?.httpStatus !== 404) {
-          return res.status(400).json({ success: false, error: `원격 회원 금고 복호화 검증 실패: ${verifyErr.message}` });
+      // Optional remote integrity verify across all 3 active vaults before rotating
+      const verifyTargets: Array<{ label: string; filePath: string; kind: 'members' | 'system' | 'security' }> = [
+        { label: '회원 금고', filePath: cfg.backupPath, kind: 'members' },
+        { label: '시스템·AI 키 금고', filePath: cfg.systemBackupPath, kind: 'system' },
+        { label: '보안 차단 금고', filePath: cfg.securityBackupPath, kind: 'security' }
+      ];
+      for (const target of verifyTargets) {
+        try {
+          const remoteVault = await fetchJsonFromPrivateRepo({
+            repo: cfg.repo,
+            branch: cfg.branch,
+            filePath: target.filePath,
+            authToken
+          });
+          if (target.kind === 'members') {
+            decryptAdminVault(remoteVault, suppliedCurrent);
+          } else {
+            decryptVaultEnvelope(remoteVault, suppliedCurrent, [target.kind]);
+          }
+        } catch (verifyErr: any) {
+          if (verifyErr?.httpStatus !== 404) {
+            return res.status(400).json({ success: false, error: `원격 ${target.label} 복호화 검증 실패: ${verifyErr.message}` });
+          }
         }
       }
 
       const ghHeaders = await verifyPrivateRepoOrThrow(cfg.repo, authToken);
 
-      await pushTextFileToPrivateRepo({
-        repo: cfg.repo,
-        branch: cfg.branch,
-        filePath: cfg.backupPath,
-        authToken,
-        ghHeaders,
-        contentText: JSON.stringify(membersBuilt.vault, null, 2),
-        commitMessage: `🔑 [Private Key Rotation Gen #${nextGeneration}] Re-encrypt members vault`
-      });
+      const pushedLabels: string[] = [];
+      try {
+        await pushTextFileToPrivateRepo({
+          repo: cfg.repo,
+          branch: cfg.branch,
+          filePath: cfg.backupPath,
+          authToken,
+          ghHeaders,
+          contentText: JSON.stringify(membersBuilt.vault, null, 2),
+          commitMessage: `🔑 [Private Key Rotation Gen #${nextGeneration}] Re-encrypt members vault`
+        });
+        pushedLabels.push('회원 금고');
 
-      await pushTextFileToPrivateRepo({
-        repo: cfg.repo,
-        branch: cfg.branch,
-        filePath: cfg.systemBackupPath,
-        authToken,
-        ghHeaders,
-        contentText: JSON.stringify(sysVault, null, 2),
-        commitMessage: `🔑 [Private Key Rotation Gen #${nextGeneration}] Re-encrypt system & AI keys vault`
-      });
+        await pushTextFileToPrivateRepo({
+          repo: cfg.repo,
+          branch: cfg.branch,
+          filePath: cfg.systemBackupPath,
+          authToken,
+          ghHeaders,
+          contentText: JSON.stringify(sysVault, null, 2),
+          commitMessage: `🔑 [Private Key Rotation Gen #${nextGeneration}] Re-encrypt system & AI keys vault`
+        });
+        pushedLabels.push('시스템·AI 키 금고');
 
-      await pushTextFileToPrivateRepo({
-        repo: cfg.repo,
-        branch: cfg.branch,
-        filePath: cfg.securityBackupPath,
-        authToken,
-        ghHeaders,
-        contentText: JSON.stringify(secVault, null, 2),
-        commitMessage: `🔑 [Private Key Rotation Gen #${nextGeneration}] Re-encrypt security blocklist vault`
-      });
+        await pushTextFileToPrivateRepo({
+          repo: cfg.repo,
+          branch: cfg.branch,
+          filePath: cfg.securityBackupPath,
+          authToken,
+          ghHeaders,
+          contentText: JSON.stringify(secVault, null, 2),
+          commitMessage: `🔑 [Private Key Rotation Gen #${nextGeneration}] Re-encrypt security blocklist vault`
+        });
+        pushedLabels.push('보안 차단 금고');
+      } catch (pushErr: any) {
+        if (pushedLabels.length > 0) {
+          throw new Error(
+            `원격 키 순환이 중단되었습니다 (서버 활성 키는 기존 키 유지 · 이미 새 키로 커밋된 원격 금고: ${pushedLabels.join(', ')}). 네트워크 복구 후 동일 새 키로 다시 실행하세요: ${pushErr?.message || pushErr}`
+          );
+        }
+        throw pushErr;
+      }
 
       const latestCfg = loadPrivateBackupConfig();
       savePrivateBackupConfig({

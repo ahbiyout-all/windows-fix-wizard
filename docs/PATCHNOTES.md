@@ -1,6 +1,13 @@
-# Patch Note - System Update (v3.127.5)
+# Patch Note - System Update (v3.127.6)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.5`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.6`.)
+
+---
+
+## [v3.127.6] - 2026-12-30 (KST)
+
+### 🔧 비공개 저장소 통합 보안 · 스냅샷 · 헬스체크 운영 허브 점검 및 오류 수정
+- **금고 복원·경로 검증·3종 키 순환·UI 동기화 정합화 (`server.ts`, `src/components/PrivateRepoOpsHub.tsx`)**: 시스템 금고 복원 시 `apiKeysConfig.mode` 보존, 잘못된 경로/폴더 오버라이드 `400` 검증, 스냅샷·감사 아카이브 미저장 프리픽스 반영, `verifyPrivateRepoOrThrow`/`download_url` 오류 검사, `rotate-key` 3종 원격 금고 사전 검증 및 부분 실패 안내, 누락 감사 로그 3종 추가, 허브 상태 표시·이벤트 동기화·링크 초기화를 반영했습니다.
 
 ---
 

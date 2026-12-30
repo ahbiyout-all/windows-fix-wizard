@@ -288,7 +288,7 @@ INPUT_TOPIC="네트워크" BATCH_SIZE=2 npm run collect:github
 
 ---
 
-## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.127.5 최신)
+## 🎛️ 7. 앱 관리자(Admin) UI 연동 및 원격 제어 매뉴얼 (v3.127.6 최신)
 
 Windows Fix Wizard 웹 애플리케이션의 **관리자 콘솔 (Admin Console)**은 `GitOps · 수집 제어` · `Pages 배포 로그` · `AI 라우터 · 키 관리` · `모니터링 · 복구` · `이슈 DB · 백업 · 관리자` 5대 상단 서브탭으로 구성되며(관리자 전용 2탭 인증 보호, 파트별 선택 수집·중복 원인/해결법 분석 및 정리 후 자동 GitHub 동기화·연동 준비 상태 요약·실시간 `aud-5` 자아성찰 진단 포함), **`GitOps · 수집 제어`** 탭(`GitHub Actions & GitOps 자율 데이터 수집 센터`)에서 모든 수집·동기화 기능을 브라우저 클릭만으로 원격 제어할 수 있습니다:
 
