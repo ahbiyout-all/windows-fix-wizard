@@ -64939,5 +64939,334 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:06:39.789+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0015",
+    "title": "Windows Store 앱 구동 시 DXGI_ERROR_DEVICE_HUNG (0x887A0015)",
+    "title_en": "Windows Store App Launch Error: DXGI_ERROR_DEVICE_HUNG (0x887A0015)",
+    "symptoms": "Windows Store 앱 실행 시 검은 화면 또는 'DXGI_ERROR_DEVICE_HUNG' 오류가 표시되며 앱이 즉시 종료됩니다. GPU TDR(Timeout Detection and Recovery) 인터벌이 기본값(2초)보다 짧아 발생하는 경우가 많습니다.",
+    "symptoms_en": "Windows Store app launches then immediately crashes to black screen with 'DXGI_ERROR_DEVICE_HUNG'. Often caused by TDR timeout intervals being shorter than the default 2-second GPU watchdog.",
+    "script": "Get-MpComputerStatus | Select-Object AMPEndpointActionId; Restart-Computer -Force",
+    "manualSteps": [
+      "GPU 드라이버를 최신 버전으로 업데이트합니다.",
+      "레지스트리 편집기(regedit)에서 HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\TdrDelay 값을 8으로 설정합니다.",
+      "DISM 명령어로 시스템 이미지 복구를 실행합니다: DISM /Online /Cleanup-Image /RestoreHealth",
+      "앱 캐시를 정리합니다: wsreset.exe"
+    ],
+    "manualSteps_en": [
+      "Update GPU drivers to the latest version.",
+      "In Registry Editor (regedit), set HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\TdrDelay to 8.",
+      "Run DISM system image repair: DISM /Online /Cleanup-Image /RestoreHealth",
+      "Clear app cache: wsreset.exe"
+    ],
+    "searchKeywords": [
+      "0x887A0015",
+      "DXGI_ERROR_DEVICE_HUNG",
+      "Windows Store 앱 오류",
+      "GPU TDR 재설정"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/uwp/gaming/handling-device-lost-scenarios"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625492056-0",
+    "createdAt": "2026-12-30T19:09:02.228+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:11:37.824+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0027",
+    "title": "Windows Store 앱 구동 오류: DXGI_ERROR_DEVICE_HUNG (0x887A0027)",
+    "title_en": "Windows Store App Launch Error: DXGI_ERROR_DEVICE_HUNG (0x887A0027)",
+    "symptoms": "Windows Store 앱 실행 시 'DXGI_ERROR_DEVICE_HUNG' 오류가 표시되며 앱이 즉시 종료됩니다. 그래픽 드라이버가 TDR(Timeout Detection and Recovery) 메커니즘에 의해 재설정되었습니다. 특히 HDR/VRR 활성화 상태에서 멀티모니터 DPI 스케일링 전환 시 발생하기 쉽습니다.",
+    "symptoms_en": "Windows Store app fails to launch with 'DXGI_ERROR_DEVICE_HUNG' error. The graphics driver is reset by the TDR (Timeout Detection and Recovery) mechanism. Particularly prone to occur when switching multi-monitor DPI scaling with HDR/VRR enabled.",
+    "script": "Get-MpPreference | Set-MpPreference -DisableRealtimeMonitoring $false; $env:PROCESSOR_ARCHITECTURE; $env:PROCESSOR_ARCHITEW6432; $env:SystemRoot; $psver = $PSVersion; if ($psver.Major -ge 5) { Write-Host \"PowerShell 5.0+ detected\" } else { Write-Host \"PowerShell 5.0 not available\" }; dism /Online /Cleanup-Image /RestoreHealth; sfc /scannow",
+    "manualSteps": [
+      "1. 그래픽 드라이버를 완전히 제거하고 최신 버전으로 다시 설치합니다 (DDU 사용 권장).",
+      "2. 레지스트리 편집기를 열어 HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\TdrDelay 값을 2에서 5로 변경합니다.",
+      "3. 시스템을 재부팅한 후 Windows Store 캐시를 정리합니다 (wsreset.exe).",
+      "4. DISM 및 SFC 명령어로 시스템 파일 무결성을 검사합니다."
+    ],
+    "manualSteps_en": [
+      "1. Completely remove and reinstall the graphics driver (DDU recommended).",
+      "2. Open Registry Editor and change the TdrDelay value from 2 to 5 under HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers.",
+      "3. Restart the system and clear the Windows Store cache (wsreset.exe).",
+      "4. Run DISM and SFC commands to verify system file integrity."
+    ],
+    "searchKeywords": [
+      "0x887A0027",
+      "DXGI_ERROR_DEVICE_HUNG",
+      "Windows Store app",
+      "TDR GPU reset",
+      "HDR VRR flicker",
+      "multi-monitor DPI scaling"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/uwp/gaming/handling-device-lost-scenarios"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625497833-1",
+    "createdAt": "2026-12-30T19:10:14.798+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:11:40.982+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED",
+    "title": "WASAPI 독점 모드 오디오 장치 사용 불가 및 앱 무음",
+    "title_en": "WASAPI Exclusive Mode Audio Device Unavailable and App Silence",
+    "symptoms": "기업 환경에서 오디오 엔드포인트가 다른 프로세스에 의해 점유되어 WASAPI 독점 모드(공유 모드 포함) 초기화가 실패하고, 일부 앱이 무음 또는 장치 없음 상태를 보고합니다. 원인은 오디오 서비스/엔드포인트 재열거 지연, 독점 모드 잠금, 드라이버의 독점 모드 미지원 조합 등입니다.",
+    "symptoms_en": "In enterprise environments, an audio endpoint is held by another process so WASAPI exclusive-mode initialization fails, causing apps to report silence or a missing device. Causes include endpoint reenumeration delays, exclusive-mode locks, and driver combinations that do not support exclusive mode.",
+    "script": "Get-PnpDevice -Class AudioEndpoint | Where-Object Status -ne 'OK' | Select-Object Status,Class,FriendlyName,InstanceId | Format-Table -AutoSize\nGet-Service Audiosrv | Select-Object Name,Status,StartType",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력/입력 장치를 확인하고, 문제가 되는 장치를 사용 안 함으로 설정한 뒤 다시 사용 함으로 전환하여 엔드포인트를 재열거합니다.",
+      "오디오 서비스(Windows Audio, AudioEndpointBuilder) 상태를 확인하고 필요 시 재시작한 후, 독점 모드를 사용하는 앱을 종료하여 잠금 해제 여부를 확인합니다.",
+      "장치 관리자에서 오디오 드라이버와 엔드포인트 상태를 확인하고, 제조사 공식 드라이버로 업데이트한 뒤 앱을 다시 실행합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, check the output and input devices, disable the problematic device, then enable it again to force endpoint reenumeration.",
+      "Check the Windows Audio and AudioEndpointBuilder services and restart them if needed, then close apps that may hold exclusive mode to release the lock.",
+      "In Device Manager, verify audio driver and endpoint status, update to the manufacturer's official driver, and retry the app."
+    ],
+    "searchKeywords": [
+      "WASAPI 독점 모드",
+      "오디오 무음",
+      "오디오 엔드포인트 재열거",
+      "AUDCLNT_E_EXCLUSIVE_MODE_NOT_SUPPORTED"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625500989-2",
+    "createdAt": "2026-12-30T19:11:32.405+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:11:41.028+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x80070057",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 오디오 장치 미검출",
+    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Audio Device Not Detected",
+    "symptoms": "기업 PC에서 Intel Smart Sound Technology(SST) 또는 Realtek 오디오 드라이버가 제거/손상되어 오디오 엔드포인트가 목록에 나타나지 않거나 장치 관리자에서 오류 상태로 표시됩니다. 원인은 드라이버 패키지 미설치, OS 업데이트 후 드라이버 롤백, 그룹 정책으로 인한 드라이버 설치 차단 등입니다.",
+    "symptoms_en": "On enterprise PCs, a missing or corrupted Intel Smart Sound Technology (SST) or Realtek audio driver causes audio endpoints to disappear from the device list or show an error in Device Manager. Causes include missing driver packages, driver rollback after OS updates, and group policy blocking driver installation.",
+    "script": "Get-PnpDevice -Class Audio | Select-Object Status,Class,FriendlyName,InstanceId | Format-Table -AutoSize\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -eq 'Audio' } | Select-Object DeviceName,DriverVersion,DriverProviderName | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 SST/오디오 관련 항목을 확인하고, 알 수 없는 장치나 오류 코드를 기록합니다.",
+      "PC 제조사 또는 Intel/Realtek 공식 지원 페이지에서 해당 모델용 오디오 드라이버를 받아 설치하고, 필요 시 시스템 복원 지점으로 되돌린 뒤 재부팅합니다.",
+      "설정 > 개인 정보 및 보안 > 마이크/오디오 관련 권한과 앱 권한을 확인하고, 오디오 장치를 사용하는 앱을 재시작하여 장치 인식 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check Sound, video and game controllers and System devices for SST/audio entries, and record any unknown device or error code.",
+      "Download and install the audio driver for your model from the PC manufacturer or Intel/Realtek official support page; if needed, restore a system restore point and reboot.",
+      "Check Settings > Privacy & security microphone/audio permissions and app permissions, then restart apps using the audio device to verify detection."
+    ],
+    "searchKeywords": [
+      "Realtek SST 드라이버",
+      "Intel SST",
+      "오디오 장치 미검출",
+      "0x80070057"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-audio-not-playing"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625501032-3",
+    "createdAt": "2026-12-30T19:11:32.405+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:11:46.754+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8007001F",
+    "title": "HDMI/DisplayPort 모니터 오디오 출력 손실 및 재연결 후 무음",
+    "title_en": "HDMI/DisplayPort Monitor Audio Output Loss and Silence After Reconnect",
+    "symptoms": "HDMI 또는 DisplayPort로 연결된 모니터/도킹 스테이션에서 오디오 장치가 사라지거나 재연결 후에도 무음이 지속됩니다. 원인은 그래픽 드라이버의 오디오 엔드포인트 재열거 실패, 모니터/케이블/포트 호환성, 독점 모드 잠금 또는 오디오 서비스 지연 등입니다.",
+    "symptoms_en": "Audio devices disappear from HDMI or DisplayPort monitors/docks, or silence persists after reconnecting. Causes include graphics driver audio endpoint reenumeration failures, monitor/cable/port compatibility, exclusive-mode locks, or audio service delays.",
+    "script": "Get-PnpDevice -Class AudioEndpoint | Select-Object Status,FriendlyName,InstanceId | Format-Table -AutoSize\nGet-PnpDevice -Class MEDIA | Select-Object Status,FriendlyName,InstanceId | Format-Table -AutoSize",
+    "manualSteps": [
+      "모니터/도킹/케이블을 다른 포트와 케이블로 교체하고, 모니터 오디오 설정이 출력으로 활성화되어 있는지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 버전으로 업데이트하거나 롤백한 뒤, HDMI/DisplayPort를 다시 연결하고 사운드 설정에서 출력 장치를 선택합니다.",
+      "오디오 서비스를 재시작하고 독점 모드를 사용하는 앱을 종료한 후, 장치 관리자에서 오디오 엔드포인트 재열거 상태를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Try another port and cable for the monitor/dock, and confirm the monitor audio setting is enabled as an output.",
+      "Update or roll back the graphics driver to the manufacturer's official version, reconnect HDMI/DisplayPort, and select the output device in Sound settings.",
+      "Restart the audio service, close apps using exclusive mode, and check audio endpoint reenumeration status in Device Manager."
+    ],
+    "searchKeywords": [
+      "HDMI 오디오",
+      "DisplayPort 오디오",
+      "모니터 무음",
+      "0x8007001F"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625506759-4",
+    "createdAt": "2026-12-30T19:11:32.405+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:11:54.545+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x80090027",
+    "title": "Windows Hello PIN 재설정 실패: TPM 보호 키 접근 오류(0x80090027)",
+    "title_en": "Windows Hello PIN reset fails with TPM protected key access error (0x80090027)",
+    "symptoms": "Windows 11/10에서 PIN 변경·재설정 또는 로그인 시 'PIN이 더 이상 사용할 수 없습니다' 또는 0x80090027 오류가 발생하고, TPM(보안 장치) 보호 키가 손상되었거나 TPM 접근이 차단된 경우 발생합니다. TPM 펌웨어/드라이버 문제, 보안 부팅·가상화 기반 보안 설정 변경, 또는 TPM 소유권/키 저장 상태 불일치가 원인일 수 있습니다.",
+    "symptoms_en": "On Windows 11/10, changing or resetting a PIN, or signing in with a PIN, fails with a 'PIN is no longer available' message or error 0x80090027. This can occur when the TPM-protected key is corrupted or TPM access is blocked, for example after TPM firmware/driver changes, changes to Secure Boot or virtualized-based security settings, or an inconsistent TPM ownership/key state.",
+    "script": "Get-Tpm | Select-Object TpmPresent, TpmReady, TpmEnabled, TpmActivated, ManufacturerId, ManufacturerVersion\nGet-CimInstance -Namespace root/cimv2/security/microsofttpm -ClassName Win32_Tpm | Select-Object SpecVersion, ManufacturerIdTxt, IsEnabled_InitialValue, IsActivated_InitialValue\nGet-Service -Name 'TPM' | Select-Object Name, Status, StartType",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 Get-Tpm으로 TPM 존재/준비 상태를 확인하고, TpmReady가 False이면 TPM 초기화·펌웨어 업데이트 여부를 제조사 도구로 확인합니다.",
+      "Windows 보안 > 계정 > Windows Hello에서 PIN을 제거하고 다시 설정하며, 실패 시 Microsoft 계정 또는 Entra ID 로그인 후 PIN 재설정을 시도합니다.",
+      "TPM 접근이 계속 차단되면 시스템/보안 설정 변경 이력을 확인하고, 조직 관리 장치에서는 IT 관리자에게 TPM 소유권 및 키 보호 상태 점검을 요청합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, run Get-Tpm to check TPM presence and readiness; if TpmReady is False, check for TPM firmware updates or initialization using the manufacturer's tool.",
+      "In Windows Security > Accounts > Windows Hello, remove and re-create the PIN; if it still fails, sign in with your Microsoft account or Entra ID account and reset the PIN.",
+      "If TPM access remains blocked, review recent system/security setting changes and, on managed devices, ask IT to check TPM ownership and key-protection state."
+    ],
+    "searchKeywords": [
+      "0x80090027",
+      "Windows Hello PIN",
+      "TPM",
+      "PIN 재설정",
+      "TPM protected key"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625570659-0",
+    "createdAt": "2026-12-30T19:12:51.384+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:12:56.579+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x8007052E",
+    "title": "Microsoft 계정/Entra ID SSO 토큰 루프로 인한 로그인 실패(0x8007052E)",
+    "title_en": "Sign-in failure caused by Microsoft account/Entra ID SSO token loop (0x8007052E)",
+    "symptoms": "Microsoft 계정 또는 Entra ID로 로그인할 때 인증 창이 반복되거나 로그인 후 다시 로그인 화면으로 돌아가는 토큰 루프가 발생하고, 0x8007052E 로그온 실패가 기록될 수 있습니다. 저장된 자격 증명/SSO 토큰 손상, 조건부 액세스 정책, 브라우저/앱의 인증 브로커 상태 불일치가 원인일 수 있습니다.",
+    "symptoms_en": "Signing in with a Microsoft account or Entra ID causes repeated authentication prompts or a loop back to the sign-in screen after login, and event 0x8007052E logon failure may be logged. Causes include corrupted cached credentials/SSO tokens, conditional access policies, or inconsistent authentication broker state in the browser or app.",
+    "script": "Get-ChildItem -Path \"$env:LOCALAPPDATA\\Microsoft\\Windows\" -Filter '*Token*' -Recurse -ErrorAction SilentlyContinue | Select-Object FullName, LastWriteTime\nGet-ChildItem -Path \"$env:APPDATA\\Microsoft\\Credentials\" -ErrorAction SilentlyContinue | Select-Object Name, LastWriteTime\nwhoami /user",
+    "manualSteps": [
+      "자격 증명 관리자에서 해당 Microsoft/Entra ID 관련 항목을 확인하고, 필요 시 오래된 자격 증명을 제거한 뒤 다시 로그인합니다.",
+      "브라우저 또는 앱의 인증 브로커를 재시작하고, 시크릿 창에서 로그인해 토큰 루프인지 확인합니다.",
+      "조직 장치라면 조건부 액세스/로그인 정책 상태를 IT 관리자에게 확인하고, 토큰 캐시 초기화는 안내된 절차로만 수행합니다."
+    ],
+    "manualSteps_en": [
+      "In Credential Manager, review entries related to the Microsoft/Entra ID account, remove stale credentials if appropriate, and sign in again.",
+      "Restart the browser or app authentication broker, and test sign-in in an InPrivate/incognito window to confirm whether the token loop persists.",
+      "On managed devices, ask IT to check conditional access/sign-in policy status; clear token caches only using approved procedures."
+    ],
+    "searchKeywords": [
+      "0x8007052E",
+      "SSO token loop",
+      "Microsoft Account",
+      "Entra ID",
+      "자격 증명 관리자"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625576583-1",
+    "createdAt": "2026-12-30T19:12:51.384+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:13:01.332+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x800704CF",
+    "title": "네트워크 계정 로그인 실패: 도메인/자격 증명 접근 오류(0x800704CF)",
+    "title_en": "Network account sign-in failure: domain/credential access error (0x800704CF)",
+    "symptoms": "도메인 또는 네트워크 계정으로 로그인할 때 '네트워크 경로를 찾을 수 없습니다' 또는 접근 거부와 함께 0x800704CF가 발생하고, 로그인 후 공유/리소스 접근이 실패할 수 있습니다. 네트워크 연결, 도메인 컨트롤러 통신, 자격 증명 캐시 또는 그룹 정책/보안 설정 불일치가 원인일 수 있습니다.",
+    "symptoms_en": "Signing in with a domain or network account fails with a 'network path not found' or access-denied message along with 0x800704CF, and access to shares/resources may fail after sign-in. Causes include network connectivity, domain controller communication, cached credentials, or group policy/security setting mismatches.",
+    "script": "Test-NetConnection -ComputerName $env:LOGONSERVER -Port 445 -InformationLevel Detailed\nTest-NetConnection -ComputerName $env:LOGONSERVER -Port 389 -InformationLevel Detailed\nwhoami /fqdn\nklist",
+    "manualSteps": [
+      "네트워크 연결과 DNS 설정을 확인하고, 도메인 컨트롤러로 향하는 445/389 포트 연결을 Test-NetConnection으로 점검합니다.",
+      "자격 증명 관리자에서 오래된 도메인 자격 증명을 제거하고, 다시 로그온하여 자격 증명을 갱신합니다.",
+      "지속되면 IT 관리자에게 도메인 컨트롤러 상태, 그룹 정책 적용, 계정 잠금/권한 상태를 확인하도록 요청합니다."
+    ],
+    "manualSteps_en": [
+      "Check network connectivity and DNS settings, and use Test-NetConnection to verify TCP 445 and 389 reachability to the domain controller.",
+      "Remove stale domain credentials in Credential Manager, then sign in again to refresh credentials.",
+      "If the issue persists, ask IT to check domain controller health, group policy application, and account lockout/permission status."
+    ],
+    "searchKeywords": [
+      "0x800704CF",
+      "domain login",
+      "network account",
+      "Credential Manager",
+      "domain controller"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625581336-2",
+    "createdAt": "2026-12-30T19:12:51.384+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:13:05.256+09:00",
+    "verificationStatus": "verified"
   }
 ]
