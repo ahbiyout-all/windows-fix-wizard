@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:45:02.762+09:00",
-  "totalCount": 1728,
+  "generatedAt": "2026-12-30T20:49:02.780+09:00",
+  "totalCount": 1732,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "dedb9c9a590b",
-  "mirrorBytes": 5567069,
-  "searchIndexBytes": 1155612,
-  "totalShardBytes": 5152960,
+  "datasetHash": "2937ffc29254",
+  "mirrorBytes": 5582807,
+  "searchIndexBytes": 1158630,
+  "totalShardBytes": 5167646,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1728,
+    "전체": 1732,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -21,9 +21,9 @@
     "스토어/앱": 119,
     "하드웨어/드라이버": 129,
     "성능/프리징": 119,
-    "정품인증": 94,
+    "정품인증": 96,
     "파일 시스템/저장소": 97,
-    "계정/로그인": 66,
+    "계정/로그인": 68,
     "오디오/사운드": 67,
     "디스플레이/그래픽": 80
   },
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1728,
-    "githubCollected": 721,
+    "total": 1732,
+    "githubCollected": 725,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 101,
-    "rolling24hCount": 101,
-    "latestAt": "2026-12-30 20:42",
+    "todayCount": 105,
+    "rolling24hCount": 105,
+    "latestAt": "2026-12-30 20:48",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 101
+        "count": 105
       }
     ]
   },
@@ -228,14 +228,14 @@
     {
       "category": "정품인증",
       "slug": "activation",
-      "totalCount": 94,
-      "totalBytes": 293391,
+      "totalCount": 96,
+      "totalBytes": 300422,
       "parts": [
         {
           "file": "activation.json",
-          "count": 94,
-          "bytes": 293391,
-          "hash": "05ba5e235627"
+          "count": 96,
+          "bytes": 300422,
+          "hash": "da4c10151813"
         }
       ]
     },
@@ -254,6 +254,20 @@
       ]
     },
     {
+      "category": "계정/로그인",
+      "slug": "account-login",
+      "totalCount": 68,
+      "totalBytes": 255276,
+      "parts": [
+        {
+          "file": "account-login.json",
+          "count": 68,
+          "bytes": 255276,
+          "hash": "e1e931179daf"
+        }
+      ]
+    },
+    {
       "category": "오디오/사운드",
       "slug": "audio",
       "totalCount": 67,
@@ -264,20 +278,6 @@
           "count": 67,
           "bytes": 215496,
           "hash": "3deb86ed0a13"
-        }
-      ]
-    },
-    {
-      "category": "계정/로그인",
-      "slug": "account-login",
-      "totalCount": 66,
-      "totalBytes": 247621,
-      "parts": [
-        {
-          "file": "account-login.json",
-          "count": 66,
-          "bytes": 247621,
-          "hash": "aff9cdb4175f"
         }
       ]
     }
