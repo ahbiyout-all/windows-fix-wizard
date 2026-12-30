@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T18:59:02.641+09:00",
-  "totalCount": 1646,
+  "generatedAt": "2026-12-30T19:00:25.474+09:00",
+  "totalCount": 1651,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "c4c9f846d873",
-  "mirrorBytes": 5309555,
-  "searchIndexBytes": 1096697,
-  "totalShardBytes": 4916282,
+  "datasetHash": "85d24a0e15ea",
+  "mirrorBytes": 5319332,
+  "searchIndexBytes": 1099902,
+  "totalShardBytes": 4924814,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1646,
+    "전체": 1651,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -24,7 +24,7 @@
     "정품인증": 87,
     "파일 시스템/저장소": 91,
     "계정/로그인": 58,
-    "오디오/사운드": 47,
+    "오디오/사운드": 52,
     "디스플레이/그래픽": 49
   },
   "categories": [
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1646,
-    "githubCollected": 639,
+    "total": 1651,
+    "githubCollected": 644,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 19,
-    "rolling24hCount": 19,
-    "latestAt": "2026-12-30 18:57",
+    "todayCount": 24,
+    "rolling24hCount": 24,
+    "latestAt": "2026-12-30 19:00",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 19
+        "count": 24
       }
     ]
   },
@@ -254,6 +254,20 @@
       ]
     },
     {
+      "category": "오디오/사운드",
+      "slug": "audio",
+      "totalCount": 52,
+      "totalBytes": 172396,
+      "parts": [
+        {
+          "file": "audio.json",
+          "count": 52,
+          "bytes": 172396,
+          "hash": "ed5d303079e2"
+        }
+      ]
+    },
+    {
       "category": "디스플레이/그래픽",
       "slug": "display-graphics",
       "totalCount": 49,
@@ -264,20 +278,6 @@
           "count": 49,
           "bytes": 152863,
           "hash": "7f9f50ae74a6"
-        }
-      ]
-    },
-    {
-      "category": "오디오/사운드",
-      "slug": "audio",
-      "totalCount": 47,
-      "totalBytes": 163864,
-      "parts": [
-        {
-          "file": "audio.json",
-          "count": 47,
-          "bytes": 163864,
-          "hash": "665b7d13f200"
         }
       ]
     }
