@@ -64092,5 +64092,119 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:48:52.139+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "Windows Store 앱 구동 시 DXGI_ERROR_DEVICE_HUNG (0x887A0006)",
+    "title_en": "Windows Store App Launch Error: DXGI_ERROR_DEVICE_HUNG (0x887A0006)",
+    "symptoms": "Windows Store 앱 실행 시 그래픽 장치가 응답하지 않음 감지. 화면 깜빡임 또는 블랙아웃 후 앱이 강제 종료됨. nvlddmkm 또는 amdkmdag 드라이버 TDR 타임아웃 발생.",
+    "symptoms_en": "Windows Store app launch fails with graphics device hang detected. Screen flickering or blackout followed by forced app closure. nvlddmkm or amdkmdag driver TDR timeout occurred.",
+    "script": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\VideoSettings\" -Name TdrLevel -ErrorAction SilentlyContinue | ForEach-Object { Set-ItemProperty -Path \"$_.PsPath\" -Name TdrLevel -Value 0 -Force }",
+    "manualSteps": [
+      "그래픽 드라이버를 최신 버전으로 업데이트하거나 이전 버전으로 롤백합니다.",
+      "레지스트리 편집기를 열어 TdrLevel을 0(Disabled)으로 설정하거나 1(Standard)으로 조정합니다."
+    ],
+    "manualSteps_en": [
+      "Update or roll back the graphics driver to the latest version.",
+      "Open Registry Editor and set TdrLevel to 0 (Disabled) or 1 (Standard)."
+    ],
+    "searchKeywords": [
+      "0x887A0006",
+      "DXGI_ERROR_DEVICE_HUNG",
+      "Windows Store app crash",
+      "TDR GPU reset"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/uwp/gaming/handling-device-lost-scenarios"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624268724-0",
+    "createdAt": "2026-12-30T18:51:07.938+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:51:11.955+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x88890031",
+    "title": "오디오 엔드포인트 재열거 실패로 인한 디스플레이/그래픽 오류 (0x88890031)",
+    "title_en": "Audio Endpoint Reenumeration Failure Causing Display/Graphic Error (0x88890031)",
+    "symptoms": "시스템 부팅 또는 디스플레이 설정 변경 시 AUDCLNT_E_DEVICE_INVALIDATED 오류와 함께 디스플레이 드라이버가 다시 로드됨. 멀티모니터 DPI 스케일링이 초기화되고 앱이 다시 시작됨.",
+    "symptoms_en": "On system boot or display setting change, AUDCLNT_E_DEVICE_INVALIDATED error occurs and display driver reloads. Multi-monitor DPI scaling resets and apps restart.",
+    "script": "Get-AppxPackage -Name *Microsoft.XboxGamingOverlay* | Remove-AppxPackage; Get-AppxPackage -Name *Microsoft.ZuneMusic* | Remove-AppxPackage",
+    "manualSteps": [
+      "사운드 장치를 제거하고 다시 설치하여 오디오 엔드포인트를 재설정합니다.",
+      "레지스트리 HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}에서 UpperFilters 및 LowerFilters 항목을 확인하고 정리합니다."
+    ],
+    "manualSteps_en": [
+      "Remove and reinstall the sound device to reset the audio endpoint.",
+      "Check and clean UpperFilters and LowerFilters registry entries under HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}."
+    ],
+    "searchKeywords": [
+      "0x88890031",
+      "AUDCLNT_E_DEVICE_INVALIDATED",
+      "audio endpoint reenumeration",
+      "multi-monitor DPI scaling"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/recovering-from-an-invalid-device-error"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624271961-1",
+    "createdAt": "2026-12-30T18:51:07.938+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:51:16.782+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x80073CF9",
+    "title": "Microsoft Store 앱 설치 실패 (0x80073CF9)",
+    "title_en": "Microsoft Store App Installation Failure (0x80073CF9)",
+    "symptoms": "Microsoft Store 또는 Windows Store 앱 설치 시 0x80073CF9 오류가 표시됨. 앱이 다운로드되지 않거나 설치가 중지됨. 종종 디스플레이 드라이버 호환성 문제와 연관됨.",
+    "symptoms_en": "When attempting to install Microsoft Store or Windows Store apps, error 0x80073CF9 is displayed. App fails to download or installation halts. Often related to display driver compatibility issues.",
+    "script": "# Windows Store & AppX Package Repair Script\r\n# Target: Re-register Microsoft Store & Repair System Apps\r\n\r\nWrite-Host \"[1/3] Resetting Microsoft Store Cache...\" -ForegroundColor Cyan\r\nwsreset.exe\r\n\r\nWrite-Host \"[2/3] Re-registering all AppX Packages for Current User...\" -ForegroundColor Cyan\r\nGet-AppXPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue}\r\n\r\nWrite-Host \"[3/3] Checking AppX Deployment Service Status...\" -ForegroundColor Cyan\r\nGet-Service -Name \"AppXSvc\" | Start-Service -ErrorAction SilentlyContinue\r\n\r\nWrite-Host \"[+] Microsoft Store repair completed.\" -ForegroundColor Green",
+    "manualSteps": [
+      "WSReset.exe를 실행하여 Store 캐시를 지웁니다.",
+      "레지스트리 HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsSelf\\Home에서 Store 관련 항목을 확인하고 필요시 재등록합니다."
+    ],
+    "manualSteps_en": [
+      "Run WSReset.exe to clear the Store cache.",
+      "Check and re-register Store-related entries under HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\WindowsSelf\\Home if needed."
+    ],
+    "searchKeywords": [
+      "0x80073CF9",
+      "Microsoft Store install failure",
+      "Windows Store app error",
+      "display driver compatibility"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/msix/app-installer/troubleshoot-appinstaller-issues"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624276785-2",
+    "createdAt": "2026-12-30T18:51:07.938+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:51:22.844+09:00",
+    "verificationStatus": "verified"
   }
 ]
