@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:12:03.799+09:00",
-  "totalCount": 1707,
+  "generatedAt": "2026-12-30T20:14:59.985+09:00",
+  "totalCount": 1710,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "184440dd1c92",
-  "mirrorBytes": 5497904,
-  "searchIndexBytes": 1140195,
-  "totalShardBytes": 5089184,
+  "datasetHash": "fb86f4462d61",
+  "mirrorBytes": 5507557,
+  "searchIndexBytes": 1142385,
+  "totalShardBytes": 5098090,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1707,
+    "전체": 1710,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -23,9 +23,9 @@
     "성능/프리징": 118,
     "정품인증": 92,
     "파일 시스템/저장소": 94,
-    "계정/로그인": 64,
+    "계정/로그인": 65,
     "오디오/사운드": 67,
-    "디스플레이/그래픽": 72
+    "디스플레이/그래픽": 74
   },
   "categories": [
     "전체",
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1707,
-    "githubCollected": 700,
+    "total": 1710,
+    "githubCollected": 703,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 80,
-    "rolling24hCount": 80,
-    "latestAt": "2026-12-30 20:10",
+    "todayCount": 83,
+    "rolling24hCount": 83,
+    "latestAt": "2026-12-30 20:14",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 80
+        "count": 83
       }
     ]
   },
@@ -242,14 +242,14 @@
     {
       "category": "디스플레이/그래픽",
       "slug": "display-graphics",
-      "totalCount": 72,
-      "totalBytes": 221676,
+      "totalCount": 74,
+      "totalBytes": 227261,
       "parts": [
         {
           "file": "display-graphics.json",
-          "count": 72,
-          "bytes": 221676,
-          "hash": "105de18596ac"
+          "count": 74,
+          "bytes": 227261,
+          "hash": "dae8e898153b"
         }
       ]
     },
@@ -270,14 +270,14 @@
     {
       "category": "계정/로그인",
       "slug": "account-login",
-      "totalCount": 64,
-      "totalBytes": 240777,
+      "totalCount": 65,
+      "totalBytes": 244098,
       "parts": [
         {
           "file": "account-login.json",
-          "count": 64,
-          "bytes": 240777,
-          "hash": "8949f5e95718"
+          "count": 65,
+          "bytes": 244098,
+          "hash": "f1979e37cd22"
         }
       ]
     }
