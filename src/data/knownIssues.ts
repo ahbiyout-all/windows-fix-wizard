@@ -15165,7 +15165,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00",
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -20094,7 +20094,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800704cf/c27cb4cb-bc13-4421-93db-1bf03f6f97ef"
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20103,12 +20103,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:48:57.016+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800704cf/c27cb4cb-bc13-4421-93db-1bf03f6f97ef"
-    ],
-    "hasBrokenLinks": true,
-    "updatedAt": "2026-12-30T18:13:52.431+09:00",
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "updatedAt": "2026-12-31T02:06:25.441+09:00",
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1783163198408-1",
@@ -20140,15 +20138,13 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "title": "2024년 5월 보안 업데이트(KB5037771, KB5037768) 설치 후 SSTP/L2TP VPN 연결 끊김 및 오류 0x80072746 발생",
     "script": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\PolicyAgent' -Name 'AssumeUDPEncapsulationContextOnSendRule' -Value 2 -Type DWord -Force; Restart-Service -Name 'RasMan' -Force",
     "sourceUrls": [
-      "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-vpn-failures-caused-by-may-updates/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors"
     ],
     "createdAt": "2026-07-04T11:06:38.408Z",
-    "updatedAt": "2026-08-10T16:55:24.828+09:00",
-    "brokenLinks": [
-      "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-vpn-failures-caused-by-may-updates/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "updatedAt": "2026-12-31T02:06:25.441+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1776854639737-4",
@@ -20171,7 +20167,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Ensure WinRM service is running on both the client and the server."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-administration-components/credssp-troubleshooting-guide"
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/powershell"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20183,12 +20179,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-04-22T10:43:59.738Z",
     "category": "네트워크",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-08-10T16:55:24.948+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-administration-components/credssp-troubleshooting-guide"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "updatedAt": "2026-12-31T02:06:25.441+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1790731324055-0",
@@ -20212,7 +20206,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Restart the system and verify if the Windows Security app opens normally."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows",
       "https://learn.microsoft.com/en-us/answers/questions/1183313/windows-11-security-page-not-available"
     ],
     "isLatest": true,
@@ -20221,11 +20215,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-09-30T01:22:04.055Z",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00",
+    "updatedAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1784771457873-0",
@@ -20236,7 +20229,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "symptoms": "네트워크 상태 아이콘에 \"인터넷 없음, 보안됨\" 또는 \"식별되지 않은 네트워크\"가 표시됩니다. 실제로는 Chrome 등 일반 웹 브라우저를 통한 인터넷 서핑은 가능하지만, Windows Update, Microsoft Store, Microsoft 365(OneDrive, Outlook) 등 Windows 자체 NCSI 상태를 기반으로 동작하는 앱 및 클라우드 서비스들이 오프라인 상태로 인식되어 정상 작동하지 않습니다.",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/connect-status-icon-shows-no-internet"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-ncsi-guidance"
     ],
     "category": "네트워크",
     "isLatest": true,
@@ -20260,12 +20253,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "script": "Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\NlaSvc\\Parameters\\Internet\" -Name \"EnableActiveProbing\" -Value 1 -Force\nRestart-Service -Name \"NlaSvc\" -Force",
     "createdAt": "2026-07-23T01:50:57.873Z",
-    "updatedAt": "2026-08-10T16:55:25.061+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/connect-status-icon-shows-no-internet"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "updatedAt": "2026-12-31T02:06:25.441+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1784700049958-3",
@@ -20307,7 +20298,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1780820353261-0",
@@ -20343,7 +20334,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1776928848150-1",
@@ -20383,7 +20374,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1780304829679-0",
@@ -20421,7 +20412,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1779771721812-2",
@@ -20460,7 +20451,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1785834035198-2",
@@ -20497,7 +20488,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-performance-boosting-patch-kb5041587-is-now-available-for-windows-11-23h2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1784286041840-2",
@@ -20885,7 +20876,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events-with-advanced-hunting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1780819245448-0",
@@ -20925,7 +20916,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2024/10/11/microsoft-confirms-windows-11-24h2-8-63gb-cleanup-bug-promises-a-fix/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1783167400929-1",
@@ -20965,7 +20956,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1784711043280-1",
@@ -21003,7 +20994,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -21083,7 +21074,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -21168,7 +21159,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21205,7 +21196,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21293,7 +21284,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21337,7 +21328,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21378,7 +21369,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21419,7 +21410,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21667,7 +21658,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:49.571+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21707,7 +21698,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:49.650+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21747,7 +21738,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:50.005+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21789,7 +21780,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:50.122+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -21834,7 +21825,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:50.497+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -21873,7 +21864,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:50.894+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -21958,7 +21949,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:53.284+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -68382,6 +68373,106 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:59:49.308+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0xc00f4275-myadyvqk-1",
+    "category": "오디오/사운드",
+    "code": "0xC00F4275",
+    "title": "오디오 드라이버 패키지 설치 실패 (0xC00F4275): Windows Update/드라이버 배포에서 사운드 엔드포인트 등록 오류",
+    "title_en": "Audio Driver Package Installation Failure (0xC00F4275): Sound Endpoint Registration Error During Driver Deployment",
+    "symptoms": "사운드 장치가 '이 장치에 드라이버가 설치되지 않았습니다' 또는 '드라이버가 시작되지 않았습니다'로 표시되고, Windows Update 또는 제조사 드라이버 설치 시 0xC00F4275가 반환됩니다. 재생/녹음 장치가 사라지거나 기본 출력 장치가 임의로 바뀌며, 장치 관리자에서 오디오 입력/출력 항목에 경고 아이콘이 나타납니다. 시스템 복원 후 또는 대량 드라이버 업데이트 후 발생하는 경우가 있습니다.",
+    "symptoms_en": "The sound device shows 'This device has no drivers installed' or 'The driver failed to start', and Windows Update or a vendor installer returns 0xC00F4275. Playback/recording devices disappear or the default output changes unexpectedly, and audio input/output entries show warning icons in Device Manager. It can occur after system restore or a batch of driver updates.",
+    "script": "Get-PnpDevice -Class AudioEndpoint, Media -Status Error | Format-Table -AutoSize\nGet-PnpDevice -Class AudioEndpoint, Media | Where-Object { $_.Status -ne 'OK' } | ForEach-Object { pnputil /enum-drivers } | Out-File -FilePath $env:TEMP\\audio_driver_scan.txt -Encoding UTF8\nGet-WindowsDriver -Online | Where-Object { $_.ClassName -match 'Audio|Media|USB' } | Format-Table Driver, ClassName, ProviderName -AutoSize\nDISM /Online /Cleanup-Image /RestoreHealth\nsfc /scannow",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 Get-PnpDevice로 오류 상태의 오디오/미디어 장치를 확인하고, 장치 관리자에서 해당 장치의 드라이버 속성 > 드라이버 탭에서 버전을 기록합니다.",
+      "제조사 공식 사이트에서 Windows 11/10용 오디오 드라이버를 받아 설치하되, Windows Update의 선택적 업데이트와 중복되지 않도록 기존 오디오 드라이버를 먼저 제거합니다.",
+      "DISM /Online /Cleanup-Image /RestoreHealth 후 sfc /scannow를 실행하고 재부팅하여 장치 재구성을 유도합니다.",
+      "설정 > 시스템 > 소리에서 출력/입력 장치를 다시 선택하고, 필요 시 오디오 서비스를 재시작합니다: Restart-Service Audiosrv, AudioEndpointBuilder.",
+      "문제가 지속되면 시스템 복원 지점으로 되돌리거나 클린 부팅으로 서드파티 오디오 소프트웨어(예: 가상 오디오 케이블)를 비활성화해 원인을 분리합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, check error-state audio/media devices with Get-PnpDevice and record the driver version from Device Manager > Properties > Driver.",
+      "Install the manufacturer's Windows 11/10 audio driver, removing the existing audio driver first to avoid conflicts with Windows Update optional updates.",
+      "Run DISM /Online /Cleanup-Image /RestoreHealth followed by sfc /scannow, then reboot to force device re-enumeration.",
+      "In Settings > System > Sound, reselect the output/input device, and restart audio services: Restart-Service Audiosrv, AudioEndpointBuilder.",
+      "If the issue persists, roll back to a system restore point or use a clean boot with third-party audio software (e.g., virtual audio cables) disabled to isolate the cause."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:04:54.225Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "오디오 드라이버 설치 실패 0xC00F4275",
+      "사운드 장치 드라이버 등록 오류",
+      "Windows 오디오 엔드포인트 드라이버 문제",
+      "audio driver installation failure 0xC00F4275",
+      "sound device driver registration error Windows"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-30T17:04:54.225Z",
+    "updatedAt": "2026-12-30T17:04:54.225Z",
+    "verifiedAt": "2026-12-30T17:04:54.225Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-audclnt-e-out-of-order-myadyz2n-2",
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_OUT_OF_ORDER",
+    "title": "WASAPI 오디오 스트림 초기화 실패 (AUDCLNT_E_OUT_OF_ORDER): 오디오 끝점 형식/타임라인 불일치로 앱 무음 및 끊김",
+    "title_en": "WASAPI Audio Stream Initialization Failure (AUDCLNT_E_OUT_OF_ORDER): Endpoint Format/Timeline Mismatch Causing Silence and Glitches",
+    "symptoms": "음악/영상 앱이나 회의 앱에서 소리가 나오지 않거나 간헐적으로 끊기며, 이벤트 로그에 오디오 클라이언트 초기화 관련 오류가 남습니다. 특정 앱에서만 발생하고 다른 앱은 정상인 경우, 독점 모드/공유 모드 전환, 샘플레이트 변경, USB 오디오 허브 재연결 후 증상이 나타납니다. 오디오 끝점의 형식과 앱 요청 형식이 맞지 않아 스트림이 초기화되지 않는 상황입니다.",
+    "symptoms_en": "Music, video, or meeting apps produce no sound or intermittent dropouts, and event logs show audio client initialization errors. It may affect only one app, and appears after switching exclusive/shared mode, changing sample rates, or reconnecting a USB audio hub. The endpoint format and app-requested format do not match, so the stream cannot initialize.",
+    "script": "Get-PnpDevice -Class AudioEndpoint | Format-Table FriendlyName, Status, InstanceId -AutoSize\nGet-CimInstance -ClassName Win32_SoundDevice | Format-List Name, Status, Manufacturer\nGet-Service Audiosrv, AudioEndpointBuilder | Format-Table Name, Status, StartType -AutoSize\nnetsh advfirewall show allprofiles\nGet-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' -ErrorAction SilentlyContinue | Out-File $env:TEMP\\audio_render.txt -Encoding UTF8",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 사용 중인 출력/입력 장치의 형식을 확인하고, 앱과 동일한 샘플레이트/비트 깊이로 맞춰 봅니다.",
+      "오디오 서비스를 재시작하고(서비스 > 오디오 엔드포인트 빌더, 오디오), 필요 시 오디오 끝점을 사용 안 함/사용으로 토글해 재열거합니다.",
+      "독점 모드 사용 앱(예: 일부 오디오 편집/게임)을 종료하고 공유 모드로 테스트해 독점 모드 충돌 여부를 확인합니다.",
+      "USB/블루투스 오디오라면 허브를 분리하고 직접 포트에 연결하며, 다른 앱과 장치에서 소리가 나는지 비교해 하드웨어/드라이버 문제를 분리합니다.",
+      "지속되면 오디오 드라이버를 롤백하거나 제거하고 Windows 기본 드라이버로 재설치한 뒤, 앱별 오디오 설정을 초기화합니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Sound, check the format of the active output/input device and match the sample rate/bit depth used by the app.",
+      "Restart audio services (Audio Endpoint Builder and Audio), then toggle the audio endpoint disabled/enabled to force re-enumeration.",
+      "Close apps using exclusive mode (e.g., some audio editors/games) and test shared mode to determine whether exclusive-mode conflict is the cause.",
+      "For USB/Bluetooth audio, remove hubs and connect directly to a port; test other apps and devices to separate hardware/driver issues.",
+      "If persistent, roll back or remove the audio driver and reinstall using the Windows default driver, then reset app-specific audio settings."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T17:04:54.225Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "WASAPI AUDCLNT_E_OUT_OF_ORDER",
+      "오디오 스트림 초기화 실패 무음",
+      "오디오 끝점 형식 불일치 끊김",
+      "WASAPI audio initialization failure",
+      "audio endpoint format mismatch silence"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-30T17:04:54.225Z",
+    "updatedAt": "2026-12-30T17:04:54.225Z",
+    "verifiedAt": "2026-12-30T17:04:54.225Z",
     "verificationStatus": "verified"
   }
 ];

@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:59:49.452+09:00",
-  "totalCount": 1739,
+  "generatedAt": "2026-12-31T02:07:10.771+09:00",
+  "totalCount": 1741,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "7fcefc9479d7",
-  "mirrorBytes": 5608342,
-  "searchIndexBytes": 1164112,
-  "totalShardBytes": 5191319,
+  "datasetHash": "dc274e00dae4",
+  "mirrorBytes": 5616750,
+  "searchIndexBytes": 1166075,
+  "totalShardBytes": 5199167,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1739,
+    "전체": 1741,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -24,7 +24,7 @@
     "정품인증": 99,
     "파일 시스템/저장소": 97,
     "계정/로그인": 68,
-    "오디오/사운드": 67,
+    "오디오/사운드": 69,
     "디스플레이/그래픽": 83
   },
   "categories": [
@@ -43,21 +43,17 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1739,
-    "githubCollected": 732,
+    "total": 1741,
+    "githubCollected": 734,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 112,
-    "rolling24hCount": 112,
-    "latestAt": "2026-12-30 20:57",
+    "todayCount": 2,
+    "rolling24hCount": 114,
+    "latestAt": "2026-12-31 02:04",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
-      {
-        "date": "2026-12-17",
-        "count": 30
-      },
       {
         "date": "2026-12-18",
         "count": 15
@@ -109,6 +105,10 @@
       {
         "date": "2026-12-30",
         "count": 112
+      },
+      {
+        "date": "2026-12-31",
+        "count": 2
       }
     ]
   },
@@ -123,7 +123,7 @@
           "file": "system-bsod.json",
           "count": 424,
           "bytes": 1217070,
-          "hash": "c01776351627"
+          "hash": "95f57e7f896a"
         }
       ]
     },
@@ -131,13 +131,13 @@
       "category": "네트워크",
       "slug": "network",
       "totalCount": 210,
-      "totalBytes": 568750,
+      "totalBytes": 568280,
       "parts": [
         {
           "file": "network.json",
           "count": 210,
-          "bytes": 568750,
-          "hash": "898ed3cb787a"
+          "bytes": 568280,
+          "hash": "9979d15dcf1a"
         }
       ]
     },
@@ -145,13 +145,13 @@
       "category": "보안/백신",
       "slug": "security-av",
       "totalCount": 185,
-      "totalBytes": 584156,
+      "totalBytes": 584015,
       "parts": [
         {
           "file": "security-av.json",
           "count": 185,
-          "bytes": 584156,
-          "hash": "98ef0f570037"
+          "bytes": 584015,
+          "hash": "8115315bf03c"
         }
       ]
     },
@@ -165,7 +165,7 @@
           "file": "update.json",
           "count": 138,
           "bytes": 411161,
-          "hash": "baf656cfae78"
+          "hash": "f98c69247ed4"
         }
       ]
     },
@@ -193,7 +193,7 @@
           "file": "store-app.json",
           "count": 119,
           "bytes": 345556,
-          "hash": "5d49a6ffa797"
+          "hash": "421c5de75448"
         }
       ]
     },
@@ -221,7 +221,7 @@
           "file": "activation.json",
           "count": 99,
           "bytes": 311034,
-          "hash": "7303083a438e"
+          "hash": "faf433b49cea"
         }
       ]
     },
@@ -254,6 +254,20 @@
       ]
     },
     {
+      "category": "오디오/사운드",
+      "slug": "audio",
+      "totalCount": 69,
+      "totalBytes": 223955,
+      "parts": [
+        {
+          "file": "audio.json",
+          "count": 69,
+          "bytes": 223955,
+          "hash": "ceda69db2369"
+        }
+      ]
+    },
+    {
       "category": "계정/로그인",
       "slug": "account-login",
       "totalCount": 68,
@@ -264,20 +278,6 @@
           "count": 68,
           "bytes": 255276,
           "hash": "e1e931179daf"
-        }
-      ]
-    },
-    {
-      "category": "오디오/사운드",
-      "slug": "audio",
-      "totalCount": 67,
-      "totalBytes": 215496,
-      "parts": [
-        {
-          "file": "audio.json",
-          "count": 67,
-          "bytes": 215496,
-          "hash": "3deb86ed0a13"
         }
       ]
     }

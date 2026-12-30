@@ -1,23 +1,21 @@
 {
-  "lastCollectedAt": "2026-12-30T09:01:57.414Z",
-  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
-  "targetCategory": "오디오/사운드",
+  "lastCollectedAt": "2026-12-30T17:04:54.225Z",
+  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+  "targetCategory": "스토어/앱",
   "newlyAddedCount": 2,
-  "totalIssuesCount": 1739,
+  "totalIssuesCount": 1741,
   "newIssues": [
     {
-      "id": "ai-cron-1798621317034-0",
-      "code": "0x8889001B",
-      "title": "WASAPI 독점 모드 지원되지 않음",
+      "id": "gh-0xc00f4275-myadyvqk-1",
+      "code": "0xC00F4275",
+      "title": "오디오 드라이버 패키지 설치 실패 (0xC00F4275): Windows Update/드라이버 배포에서 사운드 엔드포인트 등록 오류",
       "category": "오디오/사운드"
     },
     {
-      "id": "ai-cron-1798621317040-1",
-      "code": "0x88890004",
-      "title": "Realtek/Intel SST 드라이버 누락",
+      "id": "gh-audclnt-e-out-of-order-myadyz2n-2",
+      "code": "AUDCLNT_E_OUT_OF_ORDER",
+      "title": "WASAPI 오디오 스트림 초기화 실패 (AUDCLNT_E_OUT_OF_ORDER): 오디오 끝점 형식/타임라인 불일치로 앱 무음 및 끊김",
       "category": "오디오/사운드"
     }
-  ],
-  "source": "watchdog-topup",
-  "updatedAt": "2026-12-30T11:59:49.608Z"
+  ]
 }
