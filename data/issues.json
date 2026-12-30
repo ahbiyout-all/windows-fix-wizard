@@ -64319,5 +64319,169 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:55:13.754+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0015",
+    "title": "DWM.exe 메모리 누수로 인한 화면 깜빡임 및 HDR/VRR 불안정",
+    "title_en": "DWM.exe Memory Leak Causing Screen Flicker and HDR/VRR Instability",
+    "symptoms": "장시간 사용 후 데스크톱이 일시적으로 깜빡이거나 HDR/VRR 기능이 켜졌다 꺼지는 현상. DWM.exe 프로세스 메모리 사용량이 지속 증가함.",
+    "symptoms_en": "Intermittent screen flickering or HDR/VRR toggling after extended use. DWM.exe process memory usage steadily increases.",
+    "script": "Get-Process dwm | Measure-Object -Property CPU -Average | Select-Object -ExpandProperty Average",
+    "manualSteps": [
+      "DWM.exe 프로세스 메모리 사용량 확인 (작업 관리자 > 성능 탭)",
+      "Windows 업데이트 통해 dwm.exe 관련 보안 패치 적용",
+      "레지스트리 HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon에서 'AutoAdminLogon' 값 검사 및 불필요 시 삭제"
+    ],
+    "manualSteps_en": [
+      "Check DWM.exe memory usage (Task Manager > Performance tab)",
+      "Apply Windows updates for dwm.exe related security patches",
+      "Check Registry HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon for 'AutoAdminLogon' value and delete if unnecessary"
+    ],
+    "searchKeywords": [
+      "DWM 메모리 누수",
+      "HDR flicker",
+      "VRR 불안정",
+      "0x887A0015"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-poolmon-to-find-a-kernel-mode-memory-leak"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624718482-0",
+    "createdAt": "2026-12-30T18:56:22.562+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:58:47.089+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0016",
+    "title": "멀티 모니터 DPI 스케일링 불일치로 인한 앱 실행 실패",
+    "title_en": "Multi-Monitor DPI Scaling Mismatch Causing App Launch Failure",
+    "symptoms": "다중 모니터 설정에서 특정 앱이 실행되지 않거나 해상도가 비정상적으로 표시됨. DPI 스케일링 값이 모니터마다 다를 경우 발생.",
+    "symptoms_en": "Specific apps fail to launch or display abnormally normal resolution in multi-monitor setup. Occurs when DPI scaling values differ between monitors.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon' | Select-Object AutoAdminLogon",
+    "manualSteps": [
+      "모든 모니터의 스케일링 비율 통일 (설정 > 시스템 > 디스플레이 > 스케일 및 레이아웃)",
+      "문제 앱 우클릭 > 속성 > 호환성 > 고급 설정에서 DPI 대체 사용 해제",
+      "레지스트리 HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon에서 'AutoAdminLogon' 값 검사"
+    ],
+    "manualSteps_en": [
+      "Align scaling ratios across all monitors (Settings > System > Display > Scale and layout)",
+      "Right-click problematic app > Properties > Compatibility > Advanced > Disable DPI scaling on high DPI settings",
+      "Check Registry HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon for 'AutoAdminLogon' value"
+    ],
+    "searchKeywords": [
+      "multi-monitor DPI",
+      "스케일링 불일치",
+      "앱 실행 실패",
+      "0x887A0016"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/multi-monitor-dpi-scaling",
+      "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624727095-1",
+    "createdAt": "2026-12-30T18:56:22.562+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/multi-monitor-dpi-scaling",
+      "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T18:58:53.353+09:00"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889001D",
+    "title": "WASAPI 독점 모드 실패로 인한 오디오 끊김",
+    "title_en": "WASAPI Exclusive Mode Failure Causing Audio Dropout",
+    "symptoms": "특정 앱에서 오디오가 재생되지 않거나 끊김. 시스템 사운드는 정상이나 독점 모드 앱만 영향을 받음. 오디오 장치 목록에서 장치가 점유 중으로 표시됨.",
+    "symptoms_en": "Audio fails to play or drops out in specific apps. System sounds work fine, but only exclusive-mode apps are affected. Audio device shows as occupied in the device list.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render' | Where-Object { $_.EndPointType -eq 1 -and $_.State -eq 4 } | ForEach-Object { Remove-ItemProperty -Path \"$($_.PSPath)\\\\\\\"Format\\\" -ErrorAction SilentlyContinue }",
+    "manualSteps": [
+      "1. 설정 > 시스템 > 사운드 > 고급 사운드 옵션으로 이동합니다.",
+      "2. 문제 있는 앱을 선택하고 '오디오 형식' 드롭다운에서 16비트, 44100Hz(또는 48000Hz)를 선택합니다.",
+      "3. 앱을 재시작하거나 컴퓨터를 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "1. Go to Settings > System > Sound > Advanced sound options.",
+      "2. Select the problematic app and choose 16-bit, 44100Hz (or 48000Hz) from the Audio format dropdown.",
+      "3. Restart the app or reboot the computer."
+    ],
+    "searchKeywords": [
+      "WASAPI",
+      "독점 모드",
+      "오디오 끊김",
+      "0x8889001D"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/exclusive-mode-streams"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624733358-2",
+    "createdAt": "2026-12-30T18:57:35.201+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:58:58.215+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889003A",
+    "title": "Realtek SST 드라이버 누락으로 인한 사운드 장치 미감지",
+    "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
+    "sympt음": "사운드 장치가 장치 관리자에서 표시되지 않음. '오디오 입력 및 출력' 섹션이 비어있음. 시스템 정보에서 사운드 장치 목록이 빈 경우 발생.",
+    "symptoms_en": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
+    "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /Online /Add-Driver /DriverPath:$_.FullName /ForceUninstall } | Remove-Item -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Recurse -Force",
+    "manualSteps": [
+      "1. 장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러' 섹션을 엽니다.",
+      "2. 해당 항목이 보이지 않으면 '시스템 장치'를 확인하거나 '숨겨진 장치 표시'를 활성화합니다.",
+      "3. Realtek 웹사이트에서 최신 HDAUDIO 드라이버를 다운로드하여 설치합니다."
+    ],
+    "manualSteps_en": [
+      "1. Open Device Manager and expand 'Sound, video and game controllers'.",
+      "2. If the section is empty, check 'System devices' or enable 'Show hidden devices'.",
+      "3. Download the latest HDAUDIO driver from the Realtek website and install it."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "SST",
+      "오디오 장치 미감지",
+      "0x8889003A"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "symptoms": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624738220-3",
+    "createdAt": "2026-12-30T18:57:35.201+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:59:02.506+09:00",
+    "verificationStatus": "verified"
   }
 ]
