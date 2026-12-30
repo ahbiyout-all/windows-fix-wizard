@@ -1,15 +1,22 @@
 {
-  "lastCollectedAt": "2026-12-30T06:38:23.044Z",
-  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "성능/프리징",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 1628,
+  "lastCollectedAt": "2026-12-30T09:01:57.414Z",
+  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
+  "targetCategory": "오디오/사운드",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 1630,
   "newIssues": [
     {
-      "id": "gh-0x800704e8-my9rpe2j-1",
-      "code": "0x800704E8",
-      "title": "VSS 섀도 복사본 저장소 부족 및 섀도 복사본 생성 실패 오류 0x800704E8",
-      "category": "파일 시스템/저장소"
+      "id": "ai-cron-1798621317034-0",
+      "code": "0x8889001B",
+      "title": "WASAPI 독점 모드 지원되지 않음",
+      "category": "오디오/사운드"
+    },
+    {
+      "id": "ai-cron-1798621317040-1",
+      "code": "0x88890004",
+      "title": "Realtek/Intel SST 드라이버 누락",
+      "category": "오디오/사운드"
     }
-  ]
+  ],
+  "source": "watchdog-topup"
 }

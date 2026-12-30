@@ -63670,5 +63670,85 @@
     "updatedAt": "2026-12-30T06:38:23.044Z",
     "verifiedAt": "2026-12-30T06:38:23.044Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889001B",
+    "title": "WASAPI 독점 모드 지원되지 않음",
+    "title_en": "WASAPI Exclusive Mode Not Supported",
+    "symptoms": "오디오 앱이 독점 모드를 사용하려 하지만 시스템이 해당 모드를 지원하지 않아 소리가 나지 않거나 앱이 강제 종료됩니다. 주로 최신 앱이나 고음질 플레이어에서 발생합니다.",
+    "symptoms_en": "Audio app attempts to use exclusive mode but the system does not support it, resulting in no sound or app crashes. Common with modern apps or high-quality players.",
+    "script": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Endpoints\\Capture\" -Name \"ExclusiveModeSupported\" | ForEach-Object { $_.ExclusiveModeSupported = 0 } | Out-Null\nSet-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Endpoints\\Render\" -Name \"ExclusiveModeSupported\" -Value 0",
+    "manualSteps": [
+      "Windows 설정 > 시스템 > 사운드 > 사운드 고급 옵션으로 이동합니다.",
+      "오디오 포맷 드롭다운에서 '24비트, 96000 Hz' 등 고해상도 포맷을 선택 해제합니다.",
+      "앱을 재시작하거나 컴퓨터를 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Sound > Sound advanced options.",
+      "Disable high-resolution formats in the Audio format dropdown.",
+      "Restart the app or reboot the computer."
+    ],
+    "searchKeywords": [
+      "WASAPI",
+      "exclusive mode",
+      "0x8889001B",
+      "audio format"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:01:52.677+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-30T18:01:52.677+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798621317034-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890004",
+    "title": "Realtek/Intel SST 드라이버 누락",
+    "title_en": "Realtek/Intel SST Driver Missing",
+    "symptoms": "시스템이 사운드 카드를 인식하지 못해 기본 오디오 장치가 사라지거나 '사운드 장치 없음' 메시지가 표시됩니다. SST (Sound Stream Technology) 드라이버가 설치되지 않은 경우 발생합니다.",
+    "symptoms_en": "System fails to recognize the sound card, making the default audio device disappear or showing 'No audio device' messages. Occurs when SST (Sound Stream Technology) driver is not installed.",
+    "script": "Get-ChildItem \"C:\\Program Files\\Realtek\\Audio\" -ErrorAction SilentlyContinue | Select-Object -First 1\nIf ($LASTEXITCODE -ne 0) { Write-Host \"Realtek SST driver not found. Checking Intel...\"; Get-ChildItem \"C:\\Program Files\\Intel\\Display\\Audio\" -ErrorAction SilentlyContinue | Select-Object -First 1 }",
+    "manualSteps": [
+      "장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러'를 확장합니다.",
+      "오디오 장치에서 하드웨어 변경 사항 검색을 클릭합니다.",
+      "드라이버가 목록에 없으면 PC 제조사 지원 페이지에서 최신 오디오 드라이버를 다운로드하여 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Expand 'Sound, video and game controllers' in Device Manager.",
+      "Click 'Scan for hardware changes'.",
+      "If the driver is not present, download and install the latest audio driver from the PC manufacturer's support site."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "Intel SST",
+      "audio driver missing",
+      "0x88890004"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:01:56.905+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-30T18:01:56.905+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798621317040-1"
   }
 ]

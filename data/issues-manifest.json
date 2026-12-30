@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T18:00:35.500+09:00",
-  "totalCount": 1628,
+  "generatedAt": "2026-12-30T18:01:57.171+09:00",
+  "totalCount": 1630,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "c6b0dfde53fe",
-  "mirrorBytes": 5267314,
-  "searchIndexBytes": 1083685,
-  "totalShardBytes": 4879026,
+  "datasetHash": "0f7c1ee1db12",
+  "mirrorBytes": 5271717,
+  "searchIndexBytes": 1084881,
+  "totalShardBytes": 4882945,
   "shardCount": 12,
   "largestShardBytes": 1216859,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1628,
+    "전체": 1630,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -24,7 +24,7 @@
     "정품인증": 87,
     "파일 시스템/저장소": 91,
     "계정/로그인": 57,
-    "오디오/사운드": 40,
+    "오디오/사운드": 42,
     "디스플레이/그래픽": 39
   },
   "categories": [
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1628,
-    "githubCollected": 621,
+    "total": 1630,
+    "githubCollected": 623,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 1,
-    "rolling24hCount": 1,
-    "latestAt": "2026-12-30 15:38",
+    "todayCount": 3,
+    "rolling24hCount": 3,
+    "latestAt": "2026-12-30 18:01",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 1
+        "count": 3
       }
     ]
   },
@@ -256,14 +256,14 @@
     {
       "category": "오디오/사운드",
       "slug": "audio",
-      "totalCount": 40,
-      "totalBytes": 150591,
+      "totalCount": 42,
+      "totalBytes": 154510,
       "parts": [
         {
           "file": "audio.json",
-          "count": 40,
-          "bytes": 150591,
-          "hash": "603c3b08ce8e"
+          "count": 42,
+          "bytes": 154510,
+          "hash": "993c308ea98e"
         }
       ]
     },
