@@ -67146,5 +67146,91 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:14:59.850+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0006",
+    "title": "HDR/VRR 전환 중 반복된 DXGI_ERROR_DEVICE_HUNG과 디스플레이 깜빡임",
+    "title_en": "Repeated DXGI_ERROR_DEVICE_HUNG and display flicker during HDR/VRR switching",
+    "symptoms": "다중 모니터에서 HDR과 VRR을 전환하거나 절전 복귀 후 화면이 깜빡이거나 검은 화면이 잠깐 나타나고, 일부 DirectX 앱이 0x887A0006(DXGI_ERROR_DEVICE_HUNG)으로 종료됩니다. 원인은 HDR/VRR 상태 변경과 모니터별 주사율/색 심도 재구성이 GPU 드라이버의 타임아웃과 겹치면서 디바이스가 일시 정지되는 것입니다.",
+    "symptoms_en": "On a multi-monitor setup, switching HDR or VRR or resuming from sleep causes screen flicker or a brief black screen, and some DirectX apps exit with 0x887A0006 (DXGI_ERROR_DEVICE_HUNG). The cause is GPU driver timeout overlapping with HDR/VRR state changes and per-monitor refresh-rate and color-depth reconfiguration.",
+    "script": "$ErrorActionPreference='Stop'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-Table -AutoSize\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | ForEach-Object { [PSCustomObject]@{ InstanceName=$_.InstanceName; Manufacturer=(-join $_.ManufacturerName | Where-Object {$_ -ne 0}); Product=(-join $_.UserFriendlyName | Where-Object {$_ -ne 0}) } } | Format-Table -AutoSize",
+    "manualSteps": [
+      "설정 > 시스템 > 디스플레이에서 HDR과 VRR을 하나씩 끄고 문제가 사라지는지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 설치 프로그램으로 최신 버전으로 업데이트한 뒤 재부팅합니다.",
+      "모니터 케이블과 포트를 바꿔 테스트하고, 문제가 지속되면 한 번에 한 대의 모니터만 연결해 재현 여부를 확인합니다.",
+      "이벤트 뷰어에서 시스템 로그의 디스플레이 및 커널 경고를 확인하고, 반복되면 드라이버 롤백 또는 이전 안정 버전으로 되돌립니다."
+    ],
+    "manualSteps_en": [
+      "In Settings > System > Display, turn off HDR and VRR one at a time and check whether the issue stops.",
+      "Update the graphics driver with the manufacturer's official installer, then reboot.",
+      "Try a different monitor cable and port, and if the issue persists, test with only one monitor connected to confirm reproduction.",
+      "Check Event Viewer under System logs for display and kernel warnings; if it repeats, roll back the driver or return to a previous stable version."
+    ],
+    "searchKeywords": [
+      "DXGI_ERROR_DEVICE_HUNG",
+      "0x887A0006",
+      "HDR VRR flicker",
+      "multi-monitor display reset",
+      "graphics driver timeout"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/uwp/gaming/handling-device-lost-scenarios"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798629827447-0",
+    "createdAt": "2026-12-30T20:19:49.737+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:23:52.662+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "0x00000116",
+    "title": "nvlddmkm/amdkmdag 드라이버 리셋 후 앱 창 생성 실패와 화면 깜빡임",
+    "title_en": "App window creation failure and display flicker after nvlddmkm/amdkmdag driver reset",
+    "symptoms": "게임이나 그래픽 앱에서 nvlddmkm.sys 또는 amdkmdag.dll 관련 TDR이 발생하고, 드라이버가 재초기화된 직후 앱 창이 만들어지지 않거나 DirectX 앱이 0x00000116 및 관련 디바이스 제거 오류로 종료됩니다. 원인은 GPU 드라이버의 타임아웃 후 복구 과정에서 기존 디바이스 컨텍스트와 창 상태가 유효하지 않게 되는 것입니다.",
+    "symptoms_en": "Games or graphics apps trigger TDR involving nvlddmkm.sys or amdkmdag.dll, and immediately after driver reinitialization app windows fail to create or DirectX apps exit with 0x00000116 and related device removal errors. The cause is that existing device contexts and window state become invalid during the GPU driver's post-timeout recovery.",
+    "script": "$ErrorActionPreference='Stop'\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, DriverVersion, Status | Format-Table -AutoSize\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=4101,4102} -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName, Message | Format-List",
+    "manualSteps": [
+      "장치 관리자 > 디스플레이 어댑터에서 그래픽 드라이버 속성을 열고 이벤트 탭에서 TDR 관련 오류를 확인합니다.",
+      "제조사 공식 드라이버 설치 프로그램으로 클린 재설치를 진행하고 재부팅합니다.",
+      "문제가 특정 앱에서만 발생하면 해당 앱의 그래픽 설정에서 하드웨어 가속을 끄거나 호환 모드로 실행해 원인을 분리합니다.",
+      "반복되면 드라이버를 이전 버전으로 롤백하고, 전원 관리 설정과 모니터 케이블 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager > Display adapters, open the graphics driver properties and check the Events tab for TDR-related errors.",
+      "Perform a clean reinstall with the manufacturer's official driver installer and reboot.",
+      "If only a specific app fails, disable hardware acceleration or run the app in compatibility mode to isolate the cause.",
+      "If it repeats, roll back to an earlier driver version and check power management settings and monitor cable condition."
+    ],
+    "searchKeywords": [
+      "nvlddmkm",
+      "amdkmdag",
+      "TDR",
+      "0x00000116",
+      "graphics driver reset"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x116---video-tdr-failure"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798629832667-1",
+    "createdAt": "2026-12-30T20:19:49.737+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:23:56.749+09:00",
+    "verificationStatus": "verified"
   }
 ];
