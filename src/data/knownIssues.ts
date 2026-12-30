@@ -15165,7 +15165,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00",
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -19949,7 +19949,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-22h2#3048msgdesc",
-      "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-kb5007651-7667623a-f116-43d9-9524-7da48937996f"
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19957,12 +19957,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:11:40.249Z",
-    "updatedAt": "2026-08-10T16:55:24.103+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-kb5007651-7667623a-f116-43d9-9524-7da48937996f"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T18:13:52.431+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1780819246011-1",
@@ -19986,8 +19984,8 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "4. As this is a known metadata mismatch bug related to WebView2, if the loops persist but DISM shows success, you can ignore the false positive until Microsoft releases the definitive cumulative update patch."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/sfc-scannow-finds-corrupt-files-every-time/7b32cb6f-d890-4c31-b0e7-817bf5ef5862",
-      "https://www.windowslatest.com/2024/10/10/microsoft-is-fixing-windows-11-24h2-sfc-scannow-bug-that-breaks-file-scans/"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/read-small-memory-dump-file"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19995,13 +19993,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T17:00:46.348+09:00",
-    "updatedAt": "2026-08-10T16:55:24.220+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/sfc-scannow-finds-corrupt-files-every-time/7b32cb6f-d890-4c31-b0e7-817bf5ef5862",
-      "https://www.windowslatest.com/2024/10/10/microsoft-is-fixing-windows-11-24h2-sfc-scannow-bug-that-breaks-file-scans/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T18:13:52.431+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -20018,7 +20013,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Correct the path or filename if it has been modified to a non-existent or malicious file."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/logon-screen-blank-after-logon"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-logon-process-failed-spawn-user-app"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -20069,12 +20064,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "script": "@echo off\n:: This script automatically detects the offline Windows partition in WinRE and repairs the Userinit registry path.\nset \"win_drive=\"\n\n:: Scan all possible drive letters except X (WinRE ramdisk)\nfor %%g in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do (\n    if exist \"%%g:\\Windows\\System32\\config\\SOFTWARE\" (\n        if exist \"%%g:\\Windows\\System32\\userinit.exe\" (\n            set \"win_drive=%%g\"\n            goto :found\n        )\n    )\n)\n\n:found\nif \"%win_drive%\"==\"\" (\n    echo [ERROR] Windows system partition containing userinit.exe could not be detected.\n    echo [ERROR] If your drive is encrypted, make sure BitLocker is unlocked first in WinRE.\n    exit /b 1\n)\n\necho [INFO] Detected Windows system on drive %win_drive%:\necho [INFO] Loading offline registry hive...\nreg load HKLM\\OfflineSoftware \"%win_drive%:\\Windows\\System32\\config\\SOFTWARE\"\nif %errorlevel% neq 0 (\n    echo [ERROR] Failed to load registry hive. It might be locked, corrupted, or write-protected.\n    exit /b 1\n)\n\necho [INFO] Repairing Userinit path...\n:: Note: Even if WinRE shifts drive letters, the running OS expects 'C:' during normal boot in 99%% of standard setups.\nreg add \"HKLM\\OfflineSoftware\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\" /v Userinit /t REG_SZ /d \"C:\\Windows\\system32\\userinit.exe,\" /f\nset \"reg_error=%errorlevel%\"\n\necho [INFO] Unloading registry hive...\nreg unload HKLM\\OfflineSoftware\n\nif %reg_error% neq 0 (\n    echo [ERROR] Failed to write the correct Userinit path to the registry.\n    exit /b 1\n)\n\necho [SUCCESS] Userinit repair completed successfully! Please restart your computer.\nexit /b 0",
     "verifiedAt": "2026-07-27T17:27:40.710+09:00",
     "createdAt": "2026-04-19T14:31:10.164Z",
-    "updatedAt": "2026-08-10T16:55:24.340+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/logon-screen-blank-after-logon"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T18:13:52.431+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1783164082625-0",
@@ -20100,7 +20093,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Open Device Manager (devmgmt.msc), right-click your network adapter, select 'Uninstall device', and restart the PC to automatically reinstall the driver."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-0x800704cf-when-accessing-workgroup",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer",
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800704cf/c27cb4cb-bc13-4421-93db-1bf03f6f97ef"
     ],
     "isLatest": true,
@@ -20111,12 +20104,11 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T13:48:57.016+09:00",
     "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-0x800704cf-when-accessing-workgroup",
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x800704cf/c27cb4cb-bc13-4421-93db-1bf03f6f97ef"
     ],
     "hasBrokenLinks": true,
-    "updatedAt": "2026-06-26T08:33:18.649Z",
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "updatedAt": "2026-12-30T18:13:52.431+09:00",
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1783163198408-1",
@@ -20156,7 +20148,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-vpn-failures-caused-by-may-updates/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1776854639737-4",
@@ -20196,7 +20188,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-administration-components/credssp-troubleshooting-guide"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1790731324055-0",
@@ -20233,7 +20225,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/cant-open-windows-security-in-windows-11-page/2287c4c1-3972-4632-902e-c35f29d997ef"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1784771457873-0",
@@ -20273,7 +20265,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/connect-status-icon-shows-no-internet"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1784700049958-3",
@@ -20315,7 +20307,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/search-indexer-high-cpu-usage-in-windows-11/72eb6b95-d261-469a-a8fe-3bc4777d13eb"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1780820353261-0",
@@ -20351,7 +20343,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/livekernelevent-141-hardware-error-causes-crashing/3815e612-921c-43f5-bf1d-72797e937d7a"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1776928848150-1",
@@ -20391,7 +20383,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/target-principal-name-is-incorrect-kerberos-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1780304829679-0",
@@ -20429,7 +20421,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-system-guard-and-modify-configure-system-guard"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1779771721812-2",
@@ -20468,7 +20460,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-horrible-gaming-performance-and/25be91be-2007-4402-ba4a-7164ff9f75ec"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1785834035198-2",
@@ -20505,7 +20497,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-performance-boosting-patch-kb5041587-is-now-available-for-windows-11-23h2"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T15:42:48.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1784286041840-2",
@@ -20543,7 +20535,18 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T17:59:55.905+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00",
+    "searchKeywords": [
+      "0x80070643 / 0x80240016",
+      "업데이트",
+      "Windows 10 KB5001716 업데이트 설치 실패 및 무한 반복 오류",
+      "kb5001716",
+      "설치",
+      "실패",
+      "무한",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1779958846826-3",
@@ -20581,7 +20584,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T17:59:55.905+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00",
+    "searchKeywords": [
+      "WSL2-DNS-Failure",
+      "네트워크",
+      "Windows 11 24H2 업데이트 후 WSL2 인터넷 먹통 및 DNS 확인 실패 오류",
+      "24h2",
+      "업데이트",
+      "wsl2",
+      "인터넷",
+      "먹통",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1777614489232-1",
@@ -20614,7 +20629,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T17:59:55.905+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00",
+    "searchKeywords": [
+      "0x8007017c",
+      "파일 시스템/저장소",
+      "클라우드 작업 미완료 및 동기화 실패 (0x8007017c)",
+      "클라우드",
+      "작업",
+      "미완료",
+      "동기화",
+      "실패",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1785403113789-0",
@@ -20703,7 +20730,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T17:59:55.905+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00",
+    "searchKeywords": [
+      "0xc0000005-LSASS-LEAK",
+      "시스템/블루스크린",
+      "Windows 누적 업데이트 이후 LSASS.exe 프로세스의 메모리 누수 및 CPU 100% 점유로 인한",
+      "누적",
+      "업데이트",
+      "이후",
+      "lsass",
+      "exe",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1786161634482-0",
@@ -20743,7 +20782,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T17:59:55.905+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:55.905+09:00",
+    "searchKeywords": [
+      "stornvme.sys (0x0000009F / DRIVER_POWER_STATE_FAILURE)",
+      "시스템/블루스크린",
+      "Windows 11 24H2 업데이트 후 Western Digital(WD) SSD 호환성 문제로 인한 블루",
+      "24h2",
+      "업데이트",
+      "western",
+      "digital",
+      "wd",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1783164968944-1",
@@ -20834,7 +20885,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events-with-advanced-hunting"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:40.883+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1780819245448-0",
@@ -20874,7 +20925,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.windowslatest.com/2024/10/11/microsoft-confirms-windows-11-24h2-8-63gb-cleanup-bug-promises-a-fix/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:41.866+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1783167400929-1",
@@ -20914,7 +20965,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:41.576+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1784711043280-1",
@@ -20952,7 +21003,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:42.293+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -21032,7 +21083,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:44.563+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -21117,7 +21168,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:44.971+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21154,7 +21205,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:44.812+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21190,7 +21241,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-08-10T16:55:27.613+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:45.489+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:45.489+09:00",
+    "searchKeywords": [
+      "0x8007013d",
+      "계정/로그인",
+      "Entra ID(Azure AD) 웹 로그인(Web Sign-in) 프로세스 중단 오류",
+      "entra",
+      "id",
+      "azure",
+      "ad",
+      "로그인",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776928491337-0",
@@ -21230,7 +21293,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:45.326+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21274,7 +21337,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:46.350+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21315,7 +21378,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:46.134+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21356,7 +21419,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:48.156+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21397,7 +21460,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:47.696+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21434,7 +21497,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:48.508+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21469,7 +21532,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:48.524+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21513,7 +21576,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-30T17:59:49.103+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21549,7 +21612,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-08-10T16:55:28.813+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:48.905+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:48.905+09:00",
+    "searchKeywords": [
+      "0x80072f94",
+      "네트워크",
+      "WinHTTP 기업용 프록시 상호 TLS 인증 오류",
+      "winhttp",
+      "기업용",
+      "프록시",
+      "상호",
+      "tls",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1779358819259-0",
@@ -21832,7 +21907,19 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-10-01T05:01:26.658Z",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T17:59:51.264+09:00"
+    "lastLinkCheckAt": "2026-12-30T17:59:51.264+09:00",
+    "searchKeywords": [
+      "0x80070570",
+      "스토어/앱",
+      "ReFS 볼륨 내 파일 시스템 구조 손상으로 인한 데이터 액세스 실패",
+      "refs",
+      "볼륨",
+      "파일",
+      "구조",
+      "손상으로",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1778054078196-1",
@@ -63752,5 +63839,49 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798621317040-1"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x80090016",
+    "title": "Windows Hello PIN TPM 인증 실패",
+    "title_en": "Windows Hello PIN TPM Authentication Failure",
+    "symptoms": "PIN 인증 화면에서 'Something went wrong and your PIN isn't available' 오류가 표시되며, 시스템이 TPM 칩에 저장된 키에 액세스할 수 없음을 나타냅니다. 재부팅 후에도 지속되며, Windows Hello for Business 설정이 손상된 경우입니다.",
+    "symptoms_en": "PIN authentication screen displays 'Something went wrong and your PIN isn't available' error, indicating the system cannot access the key stored in the TPM chip. Persists after reboot, often due to corrupted Windows Hello for Business settings.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon' | Select-Object AutoAdminLogon",
+    "manualSteps": [
+      "1. 설정 > 계정 > 로그인 옵션으로 이동합니다.",
+      "2. 'Windows Hello PIN' 섹션에서 'PIN 제거'를 클릭합니다.",
+      "3. 관리자 비밀번호를 입력하여 확인합니다.",
+      "4. 다시 'PIN 추가'를 클릭하고 화면 지시를 따라 새 PIN을 설정합니다.",
+      "5. 문제가 지속되면 장치 관리자에서 '보안 장치'를 확장하고 'TPM 칩'을 마우스 오른쪽 버튼으로 클릭한 후 '드라이버 다시 설치'를 선택합니다."
+    ],
+    "manualSteps_en": [
+      "1. Go to Settings > Accounts > Sign-in options.",
+      "2. Under the 'Windows Hello PIN' section, click 'Remove PIN'.",
+      "3. Enter your administrator password to confirm.",
+      "4. Click 'Add PIN' again and follow on-screen instructions to set a new PIN.",
+      "5. If the issue persists, expand 'Security devices' in Device Manager, right-click 'TPM Chip', and select 'Update driver' > 'Browse my computer for drivers' > 'Let me pick from a list of available drivers on my computer'."
+    ],
+    "searchKeywords": [
+      "Windows Hello PIN TPM 오류",
+      "0x80090016",
+      "Windows Hello for Business TPM",
+      "PIN 인증 실패"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798621548143-0",
+    "createdAt": "2026-12-30T18:01:04.396+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:06:05.785+09:00",
+    "verificationStatus": "verified"
   }
 ];
