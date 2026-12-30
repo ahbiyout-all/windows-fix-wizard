@@ -66141,5 +66141,92 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:43:58.100+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x80070520",
+    "title": "임시 사용자 프로필로 로그온되어 계정 설정과 자격 증명이 초기화되는 문제",
+    "title_en": "Sign-in falling back to a temporary user profile, causing account settings and credentials to appear reset",
+    "symptoms": "로그인 후 사용자 프로필이 임시 프로필로 로드되어 바탕 화면, 앱 설정, 자격 증명, 매핑된 드라이브 등이 초기화되고, 이벤트 로그에 사용자 프로필 서비스 관련 오류가 남습니다. 원인은 프로필 로드 실패, 프로필 경로/권한 문제, SID와 프로필 레지스트리 불일치, 또는 네트워크/인증 지연으로 인한 프로필 로드 실패입니다. 기존 'Temp Profile (SID .bak)' 사례와 달리 여기서는 임시 프로필로 폴백되는 인증/프로필 로드 경로를 중심으로 진단합니다.",
+    "symptoms_en": "After sign-in, the user profile loads as a temporary profile, causing desktop, app settings, credentials, and mapped drives to appear reset, with User Profile Service-related events logged. Causes include profile load failure, profile path/permission issues, SID-versus-profile registry mismatch, or profile load failure due to network/authentication delays. Unlike prior 'Temp Profile (SID .bak)' cases, this focuses on the authentication/profile load path that causes temporary profile fallback.",
+    "script": "Get-CimInstance Win32_UserProfile | Where-Object { $_.Special -eq $false } | Select-Object SID, LocalPath, Loaded, LastUseTime, Status; $sid = (whoami /user).ToString(); $sid",
+    "manualSteps": [
+      "현재 로그온한 사용자가 임시 프로필인지 확인합니다: 이벤트 뷰어에서 사용자 프로필 서비스(ProfSvc) 관련 오류를 확인하고, PowerShell로 Win32_UserProfile의 Loaded/Status와 SID를 확인합니다.",
+      "프로필 경로와 권한을 확인합니다: C:\\Users\\<사용자> 존재 여부, 폴더 소유자/권한, 그리고 레지스트리 ProfileList의 해당 SID 경로를 확인합니다.",
+      "임시 프로필로 로그온한 상태에서 중요한 데이터를 백업하고, IT 정책 승인 후 프로필 재생성 또는 프로필 복구 절차를 진행합니다. 기존 .bak 레지스트리 항목은 임의로 삭제하지 않습니다.",
+      "재부팅 후 정상 프로필로 로그온되는지 확인하고, 반복되면 SID, 프로필 경로, 이벤트 로그, 네트워크/인증 상태를 헬프데스크에 전달합니다."
+    ],
+    "manualSteps_en": [
+      "Check whether the signed-in user is on a temporary profile: review User Profile Service (ProfSvc) events in Event Viewer and use PowerShell to check Win32_UserProfile Loaded/Status and SID.",
+      "Check the profile path and permissions: verify C:\\Users\\<user> exists, inspect folder owner/permissions, and review the matching SID path under the registry ProfileList.",
+      "While signed in to the temporary profile, back up important data and, with IT policy approval, proceed with profile recreation or profile recovery; do not delete existing .bak registry entries arbitrarily.",
+      "Reboot and verify sign-in with the normal profile; if it recurs, provide SID, profile path, event logs, and network/authentication status to the helpdesk."
+    ],
+    "searchKeywords": [
+      "temporary user profile",
+      "ProfSvc",
+      "User Profile Service",
+      "profile fallback",
+      "0x80070520",
+      "SID"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/windows/deployment/update/waas-wu-settings"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628295745-0",
+    "createdAt": "2026-12-30T19:55:42.451+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:58:20.884+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889002F",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 인한 사운드 장치 미검출 및 독점 모드 실패",
+    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Sound Device Not Detected and Exclusive Mode Failure",
+    "symptoms": "기업 환경에서 Realtek 또는 Intel Smart Sound Technology(SST) 오디오 드라이버가 누락되거나 손상되면 사운드 장치가 검출되지 않고, 일부 앱은 WASAPI 독점 모드 초기화에서 실패합니다. 원인은 드라이버 패키지 미배포, OS 업데이트 후 드라이버 롤백, 또는 보안 정책으로 인한 드라이버 차단입니다. 기존 Realtek/Intel SST 드라이버 누락 항목과 중복되지 않도록, 여기서는 드라이버 누락 상태에서 독점 모드 앱 실패가 함께 나타나는 복합 시나리오로 다룹니다.",
+    "symptoms_en": "In enterprise environments, a missing or corrupted Realtek or Intel Smart Sound Technology (SST) audio driver prevents sound devices from being detected, and some apps fail during WASAPI exclusive mode initialization. Causes include missing driver packages, driver rollback after OS updates, or driver blocking by security policy. To avoid overlap with existing Realtek/Intel SST driver missing items, this covers the combined scenario where driver absence also causes exclusive-mode app failure.",
+    "script": "$ErrorActionPreference = 'Stop'\nGet-PnpDevice -Class Audio, MEDIA | Select-Object Status,Class,FriendlyName,InstanceId\nGet-CimInstance -ClassName Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -match 'Audio|Media' } | Select-Object DeviceName,DriverVersion,DriverProviderName",
+    "manualSteps": [
+      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 오디오 입력/출력 장치의 상태(느낌표/오류 코드)를 확인합니다.",
+      "제조사 공식 드라이버 패키지로 Realtek/Intel SST 오디오 드라이버를 재설치하고, 기업 배포 표준과 버전을 일치시킵니다.",
+      "오디오 서비스(Windows 오디오, 오디오 엔드포인트 빌더)를 재시작한 후 사운드 장치와 독점 모드 앱을 다시 테스트합니다.",
+      "보안 정책 또는 드라이버 차단 목록이 해당 오디오 드라이버를 막고 있는지 확인하고, 필요 시 IT 승인 절차에 따라 예외를 검토합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check Sound, video and game controllers and audio input/output devices for warning/error states.",
+      "Reinstall the Realtek/Intel SST audio driver using the vendor official package and align the version with enterprise deployment standards.",
+      "Restart Windows Audio and Audio Endpoint Builder, then retest sound devices and exclusive-mode apps.",
+      "Check whether security policy or a driver blocklist is blocking the audio driver; if needed, review exceptions through the approved IT process."
+    ],
+    "searchKeywords": [
+      "Realtek SST driver",
+      "Intel SST audio driver",
+      "audio driver missing",
+      "사운드 장치 미검출",
+      "독점 모드 실패"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628300893-1",
+    "createdAt": "2026-12-30T19:56:58.953+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:58:21.050+09:00",
+    "verificationStatus": "verified"
   }
 ];
