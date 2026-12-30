@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T19:03:47.153+09:00",
-  "totalCount": 1653,
+  "generatedAt": "2026-12-30T19:06:39.959+09:00",
+  "totalCount": 1657,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "bac80aadc270",
-  "mirrorBytes": 5324041,
-  "searchIndexBytes": 1101192,
-  "totalShardBytes": 4929039,
+  "datasetHash": "17f802b41b19",
+  "mirrorBytes": 5333311,
+  "searchIndexBytes": 1103838,
+  "totalShardBytes": 4937265,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1653,
+    "전체": 1657,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -24,8 +24,8 @@
     "정품인증": 87,
     "파일 시스템/저장소": 91,
     "계정/로그인": 58,
-    "오디오/사운드": 53,
-    "디스플레이/그래픽": 50
+    "오디오/사운드": 54,
+    "디스플레이/그래픽": 53
   },
   "categories": [
     "전체",
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1653,
-    "githubCollected": 646,
+    "total": 1657,
+    "githubCollected": 650,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 26,
-    "rolling24hCount": 26,
-    "latestAt": "2026-12-30 19:02",
+    "todayCount": 30,
+    "rolling24hCount": 30,
+    "latestAt": "2026-12-30 19:06",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 26
+        "count": 30
       }
     ]
   },
@@ -256,28 +256,28 @@
     {
       "category": "오디오/사운드",
       "slug": "audio",
-      "totalCount": 53,
-      "totalBytes": 174144,
+      "totalCount": 54,
+      "totalBytes": 176319,
       "parts": [
         {
           "file": "audio.json",
-          "count": 53,
-          "bytes": 174144,
-          "hash": "16b30ac9ae8a"
+          "count": 54,
+          "bytes": 176319,
+          "hash": "0a0aa4d16876"
         }
       ]
     },
     {
       "category": "디스플레이/그래픽",
       "slug": "display-graphics",
-      "totalCount": 50,
-      "totalBytes": 155340,
+      "totalCount": 53,
+      "totalBytes": 161391,
       "parts": [
         {
           "file": "display-graphics.json",
-          "count": 50,
-          "bytes": 155340,
-          "hash": "6fd019694acf"
+          "count": 53,
+          "bytes": 161391,
+          "hash": "826aaa16b976"
         }
       ]
     }
