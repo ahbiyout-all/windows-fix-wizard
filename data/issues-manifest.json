@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T19:58:21.219+09:00",
-  "totalCount": 1688,
+  "generatedAt": "2026-12-30T20:03:19.794+09:00",
+  "totalCount": 1694,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "6e60983bc3f9",
-  "mirrorBytes": 5436007,
-  "searchIndexBytes": 1126461,
-  "totalShardBytes": 5032130,
+  "datasetHash": "a3f1b34ea9cd",
+  "mirrorBytes": 5454637,
+  "searchIndexBytes": 1130774,
+  "totalShardBytes": 5049238,
   "shardCount": 12,
   "largestShardBytes": 1217070,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1688,
+    "전체": 1694,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
     "업데이트": 138,
     "스토어/앱": 119,
-    "하드웨어/드라이버": 121,
+    "하드웨어/드라이버": 122,
     "성능/프리징": 117,
-    "정품인증": 87,
+    "정품인증": 90,
     "파일 시스템/저장소": 91,
     "계정/로그인": 64,
-    "오디오/사운드": 65,
+    "오디오/사운드": 67,
     "디스플레이/그래픽": 67
   },
   "categories": [
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1688,
-    "githubCollected": 681,
+    "total": 1694,
+    "githubCollected": 687,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 61,
-    "rolling24hCount": 61,
-    "latestAt": "2026-12-30 19:56",
+    "todayCount": 67,
+    "rolling24hCount": 67,
+    "latestAt": "2026-12-30 20:01",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 61
+        "count": 67
       }
     ]
   },
@@ -172,14 +172,14 @@
     {
       "category": "하드웨어/드라이버",
       "slug": "hardware-driver",
-      "totalCount": 121,
-      "totalBytes": 365093,
+      "totalCount": 122,
+      "totalBytes": 368420,
       "parts": [
         {
           "file": "hardware-driver.json",
-          "count": 121,
-          "bytes": 365093,
-          "hash": "003bf1283ecb"
+          "count": 122,
+          "bytes": 368420,
+          "hash": "758c5efbe60a"
         }
       ]
     },
@@ -228,14 +228,28 @@
     {
       "category": "정품인증",
       "slug": "activation",
-      "totalCount": 87,
-      "totalBytes": 273087,
+      "totalCount": 90,
+      "totalBytes": 280232,
       "parts": [
         {
           "file": "activation.json",
-          "count": 87,
-          "bytes": 273087,
-          "hash": "456a7c66f2ca"
+          "count": 90,
+          "bytes": 280232,
+          "hash": "d7318332dede"
+        }
+      ]
+    },
+    {
+      "category": "오디오/사운드",
+      "slug": "audio",
+      "totalCount": 67,
+      "totalBytes": 215496,
+      "parts": [
+        {
+          "file": "audio.json",
+          "count": 67,
+          "bytes": 215496,
+          "hash": "3deb86ed0a13"
         }
       ]
     },
@@ -250,20 +264,6 @@
           "count": 67,
           "bytes": 205786,
           "hash": "eac803123923"
-        }
-      ]
-    },
-    {
-      "category": "오디오/사운드",
-      "slug": "audio",
-      "totalCount": 65,
-      "totalBytes": 208860,
-      "parts": [
-        {
-          "file": "audio.json",
-          "count": 65,
-          "bytes": 208860,
-          "hash": "06dafa055874"
         }
       ]
     },
