@@ -64206,5 +64206,80 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:51:22.844+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0028",
+    "title": "멀티 모니터 DPI 스케일링 불일치로 인한 앱 실행 오류",
+    "title_en": "Multi-monitor DPI Scaling Mismatch Causing App Launch Failure",
+    "symptoms": "특정 모니터에서만 앱이 실행되지 않거나, 메인 화면이 흐릿하게 표시되며 DPI 스케일링(100%, 150%, 200%) 불일치로 인해 창이 예상치 못한 위치로 이동하거나 크기가 변형됨. 바탕화면 아이콘이 크기가 변동됨.",
+    "symptoms_en": "Specific apps fail to launch on certain monitors, main screen appears blurry, DPI scaling mismatch (100%, 150%, 200%) causes windows to shift to unexpected positions or resize unexpectedly. Desktop icon sizes fluctuate.",
+    "script": "Get-ItemPropertyValue -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\SideShow' -Name 'DPI' | ForEach-Object { if ($_ -ne $null) { Remove-ItemProperty -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\SideShow' -Name 'DPI' -Force } }",
+    "manualSteps": [
+      "윈도우 설정 > 시스템 > 디스플레이로 이동하여 각 모니터의 '스케일 및 레이아웃' 설정을 확인합니다.",
+      "모든 모니터에 동일한 스케일 비율(예: 100% 또는 150%)을 적용한 후, 컴퓨터를 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Windows Settings > System > Display and check the 'Scale and layout' setting for each monitor.",
+      "Apply the same scale ratio (e.g., 100% or 150%) to all monitors and restart the computer."
+    ],
+    "searchKeywords": [
+      "멀티 모니터 DPI 스케일링",
+      "디스플레이 스케일 불일치",
+      "0x887A0028"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624424212-0",
+    "createdAt": "2026-12-30T18:52:25.004+09:00",
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2026-12-30T18:53:50.137+09:00"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0027",
+    "title": "HDR 지원 모니터에서 발생하는 VRR 깜빡임 및 검은 화면",
+    "title_en": "HDR Monitor VRR Flicker and Black Screen Issue",
+    "symptoms": "HDR 기능을 지원하는 모니터에서 가변 재생률(VRR)이 활성화된 상태에서 화면이 주기적으로 깜빡이거나 검은 화면이 나타나며, 게임이나 동영상 재생 중 그래픽 카드 드라이버가 비정상적으로 재설정되는 현상이 발생함.",
+    "symptoms_en": "When HDR is enabled on a compatible monitor with Variable Refresh Rate (VRR) active, the screen flickers periodically or turns black. Graphics card driver abnormally resets during gaming or video playback.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushToInstall' -Name 'ForceHDR' | ForEach-Object { if ($_.ForceHDR -eq 1) { Set-ItemProperty -Path 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushToInstall' -Name 'ForceHDR' -Value 0 -Force } }",
+    "manualSteps": [
+      "윈도우 설정 > 시스템 > 디스플레이 > HDR로 이동하여 HDR 토글을 끄고 재부팅합니다.",
+      "모니터의 물리적 메뉴에서 VRR(가변 재생률) 설정을 끄거나, HDMI/DisplayPort 케이블이 최신 버전(HDR 인증 지원 여부 확인)인지 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Windows Settings > System > Display > HDR and turn off the HDR toggle, then restart.",
+      "Check the monitor's physical menu to turn off VRR (Variable Refresh Rate), or verify that the HDMI/DisplayPort cable is the latest version supporting HDR authentication."
+    ],
+    "searchKeywords": [
+      "HDR VRR 깜빡임",
+      "HDR 모니터 검은 화면",
+      "0x887A0027"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/scenario-guide-black-screen-after-sign-in"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624430142-1",
+    "createdAt": "2026-12-30T18:52:25.004+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:53:54.683+09:00",
+    "verificationStatus": "verified"
   }
 ]
