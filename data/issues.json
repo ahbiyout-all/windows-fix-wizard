@@ -63881,5 +63881,89 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:06:05.785+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "디스플레이/그래픽",
+    "code": "0x887A0012",
+    "title": "레거시 호환성으로 인한 TDR GPU 재설정 지연",
+    "title_en": "Legacy Compatibility-Induced TDR GPU Reset Delay",
+    "symptoms": "그래픽 드라이버가 응답하지 않아 화면이 검은색으로 변하거나 'Windows가 디바이스를 다시 설정했습니다' 메시지가 나타남. 특히 오래된 DirectX 9/10 앱 구동 시 발생하며, nvlddmkm.sys 또는 amdkmdag.sys 타임아웃으로 이어짐.",
+    "symptoms_en": "Graphics driver becomes unresponsive, causing screen blackout or the message 'Windows has reset your device.' Occurs primarily when running legacy DirectX 9/10 applications, leading to nvlddmkm.sys or amdkmdag.sys timeouts.",
+    "script": "Get-CimInstance -ClassName Win32_PnPSignedDriver | Where-Object { $_.DeviceName -match 'nvidia|amd|display' } | Select-Object DeviceName, Status, DriverVersion | ConvertTo-Json -Compress",
+    "manualSteps": [
+      "레지스트리 편집기(regedit)를 관리자 권한으로 실행합니다.",
+      "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Configuration 경로로 이동합니다.",
+      "TdrLevel 값을 0에서 1로 변경합니다 (레지스트리 값이 없으면 새로 만듭니다).",
+      "컴퓨터를 재부팅하여 변경 사항을 적용합니다."
+    ],
+    "manualSteps_en": [
+      "Run Registry Editor (regedit) as Administrator.",
+      "Navigate to HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Configuration.",
+      "Change the TdrLevel value from 0 to 1 (create if missing).",
+      "Restart the computer to apply changes."
+    ],
+    "searchKeywords": [
+      "TDR GPU reset",
+      "nvlddmkm",
+      "amdkmdag",
+      "legacy compatibility",
+      "0x887A0012"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798623972033-0",
+    "createdAt": "2026-12-30T18:43:42.060+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:46:17.228+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0xC00D36D4",
+    "title": "HDMI/DisplayPort 오디오 손실",
+    "title_en": "HDMI/DisplayPort Audio Loss",
+    "symptoms": "HDMI 또는 DisplayPort 연결 시 시각은 정상이나 사운드가 출력되지 않음. Windows Store 앱에서 동영상 스트리밍 시 오디오 전송이 실패하고 기본 재생 장치가 '디지털 출력'으로 고정되지 않음.",
+    "symptoms_en": "No audio output when HDMI or DisplayPort is connected. Video works but audio fails during Windows Store app streaming. Default playback device stuck on 'Digital Output' and not switching.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SideShow\\Capabilities\\Audio' | Remove-ItemProperty -Path $_.PSPath -Force",
+    "manualSteps": [
+      "1. 사운드 설정에서 출력 장치를 '스피커' 또는 '헤드폰'으로 수동 선택",
+      "2. 그래픽 드라이버 재설치 또는 HDMI 포트 재연결",
+      "3. 레지스트리 편집기에서 'AudioEndpointBuilder' 서비스 재시작"
+    ],
+    "manualSteps_en": [
+      "1. Select output device manually as 'Speakers' or 'Headphones' in Sound settings",
+      "2. Reinstall graphics driver or reconnect HDMI port",
+      "3. Restart 'AudioEndpointBuilder' service via Registry Editor"
+    ],
+    "searchKeywords": [
+      "HDMI",
+      "DisplayPort",
+      "0xC00D36D4",
+      "오디오 손실",
+      "디지털 출력"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798623977246-1",
+    "createdAt": "2026-12-30T18:46:09.312+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:46:20.695+09:00",
+    "verificationStatus": "verified"
   }
 ]
