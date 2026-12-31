@@ -295,6 +295,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
         return;
       }
       if (data.config) setVaultConfig(data.config);
+      window.dispatchEvent(new CustomEvent('winfix-private-vault-updated'));
       setVaultMessage({
         text: isEn
           ? `Encrypted backup committed to ${data.backup?.repo} (${data.backup?.usersCount} users).`
@@ -338,6 +339,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
       }
       if (data.config) setVaultConfig(data.config);
       await fetchUsers();
+      window.dispatchEvent(new CustomEvent('winfix-private-vault-updated'));
       setVaultMessage({
         text: isEn
           ? `Restored ${data.restore?.totalUsersAfter} users (+${data.restore?.added} added, ~${data.restore?.updated} updated).`
@@ -415,6 +417,7 @@ export const MemberManagementPanel: React.FC<MemberManagementPanelProps> = ({
       }
       if (data.config) setVaultConfig(data.config);
       await fetchUsers();
+      window.dispatchEvent(new CustomEvent('winfix-private-vault-updated'));
       setVaultMessage({
         text: isEn
           ? `Restored from local encrypted vault (${data.restore?.totalUsersAfter} users).`

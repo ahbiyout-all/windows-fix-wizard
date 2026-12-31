@@ -1,6 +1,6 @@
 import { KnownIssue } from "../types";
 
-export const KNOWN_ISSUES: KnownIssue[] = [
+const KNOWN_ISSUES_CHUNK_0: KnownIssue[] = [
   {
     "id": "seed-update-0x80070002",
     "category": "업데이트",
@@ -9651,7 +9651,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-19T21:31:06.754+09:00"
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
   {
     "category": "네트워크",
     "code": "0x80070035",
@@ -17920,7 +17923,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Windows 11",
       "Windows 10"
     ]
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
   {
     "id": "ai-1777801961867-43",
     "code": "Code 10 (PL2303 Legacy USB-to-Serial)",
@@ -26178,7 +26184,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-08-06T09:02:10.522+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_3: KnownIssue[] = [
   {
     "id": "ai-1777612237526-6",
     "code": "Code 43 (GPU)",
@@ -33545,7 +33554,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-06-06T15:09:56.358+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_4: KnownIssue[] = [
   {
     "id": "ai-1776683860649-1",
     "category": "정품인증",
@@ -40798,7 +40810,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-06-06T15:09:55.214+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_5: KnownIssue[] = [
   {
     "id": "ai-cron-1784098917845-3",
     "category": "시스템/블루스크린",
@@ -48061,7 +48076,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "createdAt": "2026-07-07T17:06:31.952+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_6: KnownIssue[] = [
   {
     "id": "ai-cron-1783649050298-3",
     "category": "시스템/블루스크린",
@@ -55324,7 +55342,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-06-26T08:13:10.716Z",
     "brokenLinks": [],
     "hasBrokenLinks": false
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_7: KnownIssue[] = [
   {
     "id": "ai-1776763275970-2",
     "code": "Event ID 129 (Storport)",
@@ -62647,7 +62668,10 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-22T19:23:32.925Z",
     "verifiedAt": "2026-12-22T19:23:32.925Z",
     "verificationStatus": "verified"
-  },
+  }
+];
+
+const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
   {
     "id": "gh-standby-memory-pressure-freeze-mxz3ezju-2",
     "category": "성능/프리징",
@@ -64620,7 +64644,6 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "code": "0x8889003A",
     "title": "Realtek SST 드라이버 누락으로 인한 사운드 장치 미감지",
     "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
-    "sympt음": "사운드 장치가 장치 관리자에서 표시되지 않음. '오디오 입력 및 출력' 섹션이 비어있음. 시스템 정보에서 사운드 장치 목록이 빈 경우 발생.",
     "symptoms_en": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
     "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /Online /Add-Driver /DriverPath:$_.FullName /ForceUninstall } | Remove-Item -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Recurse -Force",
     "manualSteps": [
@@ -64646,7 +64669,7 @@ export const KNOWN_ISSUES: KnownIssue[] = [
       "Windows 11",
       "Windows 10"
     ],
-    "symptoms": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
+    "symptoms": "사운드 장치가 장치 관리자에서 표시되지 않음. '오디오 입력 및 출력' 섹션이 비어있음. 시스템 정보에서 사운드 장치 목록이 빈 경우 발생.",
     "isLatest": true,
     "source": "AI Auto-Search",
     "id": "ai-cron-1798624738220-3",
@@ -68779,3 +68802,15 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "id": "ai-cron-1798677692728-0"
   }
 ];
+
+export const KNOWN_ISSUES: KnownIssue[] = ([] as KnownIssue[]).concat(
+  KNOWN_ISSUES_CHUNK_0,
+  KNOWN_ISSUES_CHUNK_1,
+  KNOWN_ISSUES_CHUNK_2,
+  KNOWN_ISSUES_CHUNK_3,
+  KNOWN_ISSUES_CHUNK_4,
+  KNOWN_ISSUES_CHUNK_5,
+  KNOWN_ISSUES_CHUNK_6,
+  KNOWN_ISSUES_CHUNK_7,
+  KNOWN_ISSUES_CHUNK_8
+);

@@ -64618,7 +64618,6 @@
     "code": "0x8889003A",
     "title": "Realtek SST 드라이버 누락으로 인한 사운드 장치 미감지",
     "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
-    "sympt음": "사운드 장치가 장치 관리자에서 표시되지 않음. '오디오 입력 및 출력' 섹션이 비어있음. 시스템 정보에서 사운드 장치 목록이 빈 경우 발생.",
     "symptoms_en": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
     "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /Online /Add-Driver /DriverPath:$_.FullName /ForceUninstall } | Remove-Item -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Recurse -Force",
     "manualSteps": [
@@ -64644,7 +64643,7 @@
       "Windows 11",
       "Windows 10"
     ],
-    "symptoms": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
+    "symptoms": "사운드 장치가 장치 관리자에서 표시되지 않음. '오디오 입력 및 출력' 섹션이 비어있음. 시스템 정보에서 사운드 장치 목록이 빈 경우 발생.",
     "isLatest": true,
     "source": "AI Auto-Search",
     "id": "ai-cron-1798624738220-3",

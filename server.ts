@@ -97,7 +97,8 @@ import {
   readIssuesManifest,
   readIssuesSearchIndex,
   readIssuesShardBySlug,
-  writeIssuesShardsAtomic
+  writeIssuesShardsAtomic,
+  formatKnownIssuesTsModule
 } from "./lib/issues-shard-engine";
 import {
   ALLOWED_ANALYTICS_ACTIONS,
@@ -384,7 +385,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.127.6';
+  return '3.127.7';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -803,7 +804,7 @@ function syncKnownIssuesTsIfEnabled(issuesList: any[]) {
     if (!fs.existsSync(srcDataDir)) return;
 
     const knownIssuesTsPath = path.join(srcDataDir, 'knownIssues.ts');
-    const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(issuesList, null, 2)};\n`;
+    const tsContent = formatKnownIssuesTsModule(issuesList);
     if (fs.existsSync(knownIssuesTsPath)) {
       const prevContent = fs.readFileSync(knownIssuesTsPath, 'utf8');
       if (prevContent === tsContent) return;
@@ -3529,7 +3530,7 @@ async function pushUpdatedIssuesToGithubIfConfigured(
       if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(finalIssues)) {
         try {
           const remoteKnownInfo = await readRemoteFileInfo('src/data/knownIssues.ts');
-          const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(finalIssues, null, 2)};\n`;
+          const tsContent = formatKnownIssuesTsModule(finalIssues);
           const tsBase64Clean = Buffer.from(tsContent, 'utf8').toString('base64').replace(/\s+/g, '');
           const tsChanged = !(remoteKnownInfo.remoteContentClean && remoteKnownInfo.remoteContentClean === tsBase64Clean);
           stagedFiles.push({
@@ -14299,7 +14300,7 @@ jobs:
         const collectorOptsPath = path.join(DATA_DIR, 'github-collector-options.json');
         const collectorOpts = readJsonFileSafe(collectorOptsPath, { autoIntegrateSeed: true });
         if (collectorOpts?.autoIntegrateSeed !== false && Array.isArray(issues)) {
-          const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(issues, null, 2)};\n`;
+          const tsContent = formatKnownIssuesTsModule(issues);
           const tsBase64Clean = Buffer.from(tsContent, 'utf8').toString('base64').replace(/\s+/g, '');
           const knownUrl = `https://api.github.com/repos/${targetRepo}/contents/src/data/knownIssues.ts?ref=${encodeURIComponent(targetBranch)}`;
           let knownSha: string | undefined;
@@ -15003,8 +15004,17 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          if [ -n "$(git status --porcelain data/issues.json data/github-feed.json data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json src/data/knownIssues.ts)" ]; then
+          if [ -n "$(git status --porcelain data/issues.json data/issues-manifest.json data/issues-search-index.json data/issues-shards data/github-feed.json data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json src/data/knownIssues.ts)" ]; then
             git add data/issues.json data/github-feed.json
+            if [ -f data/issues-manifest.json ]; then
+              git add data/issues-manifest.json || true
+            fi
+            if [ -f data/issues-search-index.json ]; then
+              git add data/issues-search-index.json || true
+            fi
+            if [ -d data/issues-shards ]; then
+              git add data/issues-shards || true
+            fi
             if [ -f data/ai-model-registry.json ]; then
               git add data/ai-model-registry.json || true
             fi
@@ -15032,7 +15042,7 @@ jobs:
                 node -e '
                   const fs = require("fs"), { execSync } = require("child_process");
                   try {
-                    const NL = String.fromCharCode(10), Q = String.fromCharCode(34);
+                    const NL = String.fromCharCode(10);
                     const remoteIssues = JSON.parse(execSync("git show origin/\${{ github.ref_name }}:data/issues.json", { encoding: "utf8" }));
                     const localIssues = JSON.parse(fs.readFileSync("data/issues.json", "utf8"));
                     const byId = new Set(remoteIssues.map(x => x && x.id));
@@ -15043,8 +15053,6 @@ jobs:
                       }
                     }
                     fs.writeFileSync("data/issues.json", JSON.stringify(remoteIssues, null, 2) + NL);
-                    const hdr = "import { KnownIssue } from " + Q + "../types" + Q + ";" + NL + NL + "export const KNOWN_ISSUES: KnownIssue[] = ";
-                    fs.writeFileSync("src/data/knownIssues.ts", hdr + JSON.stringify(remoteIssues, null, 2) + ";" + NL);
                     if (fs.existsSync("data/github-feed.json")) {
                       const feed = JSON.parse(fs.readFileSync("data/github-feed.json", "utf8"));
                       feed.totalIssuesCount = remoteIssues.length;
@@ -15052,8 +15060,9 @@ jobs:
                     }
                   } catch (e) { console.warn("Union-merge fallback warning:", e.message); }
                 '
+                npx tsx -e "import fs from 'fs'; import { writeIssuesShardsAtomic, formatKnownIssuesTsModule } from './lib/issues-shard-engine'; const arr = JSON.parse(fs.readFileSync('data/issues.json','utf8')); writeIssuesShardsAtomic('data', arr); fs.writeFileSync('src/data/knownIssues.ts', formatKnownIssuesTsModule(arr), 'utf8');" || true
                 git reset --soft origin/\${{ github.ref_name }}
-                git add data/issues.json data/github-feed.json src/data/knownIssues.ts data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json 2>/dev/null || true
+                git add data/issues.json data/issues-manifest.json data/issues-search-index.json data/issues-shards data/github-feed.json src/data/knownIssues.ts data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json 2>/dev/null || true
                 git commit -m "🤖 [GitOps] Autonomous AI Windows Fixes collected ($TIMESTAMP)" || true
               fi
               sleep 5

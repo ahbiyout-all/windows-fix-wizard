@@ -602,3 +602,19 @@ export function ensureIssuesShardsUpToDate(
   const res = writeIssuesShardsAtomic(dataDir, issues, { forceRewrite: !allPartsExist });
   return { rebuilt: true, manifest: res.manifest, changedFiles: res.changedFiles };
 }
+
+export function formatKnownIssuesTsModule(issuesList: any[], chunkSize = 200): string {
+  const safeList = Array.isArray(issuesList) ? issuesList : [];
+  if (safeList.length <= chunkSize) {
+    return `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(safeList, null, 2)};\n`;
+  }
+  const chunks: string[] = [];
+  const names: string[] = [];
+  for (let i = 0; i < safeList.length; i += chunkSize) {
+    const varName = `KNOWN_ISSUES_CHUNK_${names.length}`;
+    names.push(varName);
+    chunks.push(`const ${varName}: KnownIssue[] = ${JSON.stringify(safeList.slice(i, i + chunkSize), null, 2)};`);
+  }
+  return `import { KnownIssue } from "../types";\n\n${chunks.join('\n\n')}\n\nexport const KNOWN_ISSUES: KnownIssue[] = ([] as KnownIssue[]).concat(\n  ${names.join(',\n  ')}\n);\n`;
+}
+

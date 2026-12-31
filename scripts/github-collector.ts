@@ -44,7 +44,7 @@ import {
   writeLinkAutoRepairConfig,
   writeLinkRepairProposals
 } from '../lib/link-repair-engine';
-import { writeIssuesShardsAtomic } from '../lib/issues-shard-engine';
+import { formatKnownIssuesTsModule, writeIssuesShardsAtomic } from '../lib/issues-shard-engine';
 import { parseAiJson } from '../src/utils/safeFetch';
 
 interface KnownIssue {
@@ -893,7 +893,7 @@ JSON Schema:
     if (autoIntegrateSeed) {
       try {
         const knownIssuesTsPath = path.resolve(process.cwd(), 'src', 'data', 'knownIssues.ts');
-        const tsContent = `import { KnownIssue } from "../types";\n\nexport const KNOWN_ISSUES: KnownIssue[] = ${JSON.stringify(combinedIssues, null, 2)};\n`;
+        const tsContent = formatKnownIssuesTsModule(combinedIssues);
         fs.writeFileSync(knownIssuesTsPath, tsContent, 'utf-8');
         console.log(`🔄 Auto-integrated ${combinedIssues.length} issues into ${knownIssuesTsPath}`);
       } catch (syncErr: any) {

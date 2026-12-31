@@ -144,8 +144,6 @@ jobs:
                       }
                     }
                     fs.writeFileSync("data/issues.json", JSON.stringify(remoteIssues, null, 2) + NL);
-                    const hdr = "import { KnownIssue } from " + Q + "../types" + Q + ";" + NL + NL + "export const KNOWN_ISSUES: KnownIssue[] = ";
-                    fs.writeFileSync("src/data/knownIssues.ts", hdr + JSON.stringify(remoteIssues, null, 2) + ";" + NL);
                     if (fs.existsSync("data/github-feed.json")) {
                       const feed = JSON.parse(fs.readFileSync("data/github-feed.json", "utf8"));
                       feed.totalIssuesCount = remoteIssues.length;
@@ -153,7 +151,7 @@ jobs:
                     }
                   } catch (e) { console.warn("Union-merge fallback warning:", e.message); }
                 '
-                npx tsx -e "import fs from 'fs'; import { writeIssuesShardsAtomic } from './lib/issues-shard-engine'; writeIssuesShardsAtomic('data', JSON.parse(fs.readFileSync('data/issues.json','utf8')));" || true
+                npx tsx -e "import fs from 'fs'; import { writeIssuesShardsAtomic, formatKnownIssuesTsModule } from './lib/issues-shard-engine'; const arr = JSON.parse(fs.readFileSync('data/issues.json','utf8')); writeIssuesShardsAtomic('data', arr); fs.writeFileSync('src/data/knownIssues.ts', formatKnownIssuesTsModule(arr), 'utf8');" || true
                 git reset --soft origin/${{ github.ref_name }}
                 git add data/issues.json data/issues-manifest.json data/issues-search-index.json data/issues-shards data/github-feed.json src/data/knownIssues.ts data/ai-model-registry.json data/link_repair_proposals.json data/link_auto_repair_config.json 2>/dev/null || true
                 git commit -m "🤖 [GitOps] Autonomous AI Windows Fixes collected ($TIMESTAMP)" || true

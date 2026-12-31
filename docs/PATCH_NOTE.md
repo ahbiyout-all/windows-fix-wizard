@@ -1,6 +1,16 @@
-# Patch Note - System Update (v3.127.6)
+# Patch Note - System Update (v3.127.7)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.7] - 2026-12-31 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **대용량 시드 TypeScript `TS2590` 타입 검사 오류 해결 (`src/data/knownIssues.ts`, `server.ts`, `scripts/github-collector.ts`, `.github/workflows/windows-fix-collector.yml`)**: `KNOWN_ISSUES` 배열이 1,680건 이상으로 커지면서 `tsc --noEmit`에서 `TS2590 (Expression produces a union type that is too complex to represent)` 오류가 발생하던 문제를 해결하기 위해 200건 단위 청크(`formatKnownIssuesTsModule`) + `KNOWN_ISSUES: KnownIssue[]` 병합 내보내기 구조로 전환하고, 자동 생성·동기화·리베이스 복구 경로를 동일 형식으로 통일했습니다.
+- **이슈 데이터 오탈자 키 복구 (`data/issues.json`, `data/issues-shards/*`, `src/data/knownIssues.ts`)**: `tsc --noEmit` 엄격 타입 검사 과정에서 발견된 항목(`ai-cron-1798624738220-3`)의 손상된 키 `"sympt음"`을 `"symptoms"`(한국어 원문)로 정상 복구하고 샤드·인덱스·시드를 재빌드했습니다.
+- **서버 내장 GitHub Actions 워크플로 생성기 샤드 커밋 누락 보완 (`server.ts`)**: `windows-fix-collector.yml` 배포·생성 코드에 `data/issues-manifest.json`, `data/issues-search-index.json`, `data/issues-shards` 스테이징 및 리베이스 충돌 시 샤드 재생성 단계를 반영해 실제 워크플로 파일과 일치시켰습니다.
+- **회원 금고 ↔ 운영 허브 실시간 상태 동기화 보완 (`src/components/MemberManagementPanel.tsx`)**: 회원 금고 백업·원격 복원·로컬 복원 완료 후 `winfix-private-vault-updated` 이벤트를 발행하도록 추가해 운영 허브와 상태 표시가 즉시 동기화되도록 개선했습니다.
 
 ---
 

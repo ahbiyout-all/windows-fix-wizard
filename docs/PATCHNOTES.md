@@ -1,6 +1,13 @@
-# Patch Note - System Update (v3.127.6)
+# Patch Note - System Update (v3.127.7)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.6`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.7`.)
+
+---
+
+## [v3.127.7] - 2026-12-31 (KST)
+
+### 🔧 대용량 `knownIssues.ts` TS2590 타입 오류 해결 및 워크플로·금고 동기화 정합화
+- **타입 검사(`tsc --noEmit`) 전면 통과 & 생성기·데이터 통일 (`lib/issues-shard-engine.ts`, `src/data/knownIssues.ts`, `server.ts`, `scripts/github-collector.ts`, `.github/workflows/windows-fix-collector.yml`, `src/components/MemberManagementPanel.tsx`)**: `formatKnownIssuesTsModule` 200건 단위 청크 래퍼로 대용량 시드의 `TS2590` 컴파일 차단을 영구 해소하고, 발견된 `"sympt음"` 오탈자 키 복구·샤드 재빌드 및 서버 내장 워크플로 생성기의 샤드 커밋/재생성 단계·회원 금고 이벤트 동기화를 보완했습니다.
 
 ---
 
