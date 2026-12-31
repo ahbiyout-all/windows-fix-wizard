@@ -1,7 +1,15 @@
 {
-  "totalSyncSuccesses": 19,
+  "totalSyncSuccesses": 20,
   "totalSyncFailures": 1,
   "syncRunRecords": [
+    {
+      "id": "gh-pull-1798704513970",
+      "timestamp": "2026-12-31T17:08:33.970+09:00",
+      "durationMs": 3843,
+      "syncedItemsCount": 6,
+      "success": true,
+      "keySourceUsed": "GITHUB_ACTIONS"
+    },
     {
       "id": "gh-pull-1798445228842",
       "timestamp": "2026-12-28T17:07:08.842+09:00",
@@ -154,20 +162,12 @@
       "success": false,
       "errorMessage": "API Standby (API key not valid. Please pass a valid API key.)",
       "keySourceUsed": "CUSTOM_API_KEY"
-    },
-    {
-      "id": "gh-pull-1796892097789",
-      "timestamp": "2026-12-10T17:41:37.789+09:00",
-      "durationMs": 913,
-      "syncedItemsCount": 36,
-      "success": true,
-      "keySourceUsed": "GITHUB_ACTIONS"
     }
   ],
   "apiKeyUsageStats": {
     "GITHUB_ACTIONS": {
       "keyName": "GITHUB_ACTIONS",
-      "successCount": 17,
+      "successCount": 18,
       "failureCount": 0,
       "throttledCount": 0
     },
@@ -190,5 +190,5 @@
       "throttledCount": 0
     }
   },
-  "updatedAt": "2026-12-28T17:07:08.844+09:00"
+  "updatedAt": "2026-12-31T17:08:33.972+09:00"
 }

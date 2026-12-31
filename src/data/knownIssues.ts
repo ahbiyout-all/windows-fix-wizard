@@ -20594,7 +20594,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2026-12-31T15:37:10.049+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00",
+    "searchKeywords": [
+      "KB5041587 / Ryzen Branch Prediction",
+      "시스템/블루스크린",
+      "AMD 라이젠(Ryzen) 프로세서 성능 저하 및 분기 예측(Branch Prediction) 최적화 누락",
+      "amd",
+      "라이젠",
+      "ryzen",
+      "프로세서",
+      "성능",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1784286041840-2",
@@ -20980,7 +20992,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2026-12-31T15:37:10.049+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00",
+    "searchKeywords": [
+      "WDAC-Event-3091-0xC0000428",
+      "보안/백신",
+      "Windows Defender 응용 프로그램 제어(WDAC) 정책으로 인한 기업 내부 애플리케이션 실행 차단",
+      "defender",
+      "응용",
+      "프로그램",
+      "제어",
+      "wdac",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1780819245448-0",
@@ -21018,7 +21042,18 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2026-12-31T15:37:10.049+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00",
+    "searchKeywords": [
+      "KB5044284-CLEANUP",
+      "업데이트",
+      "Windows 11 24H2 업데이트 후 8.63GB 디스크 정리 불가능 및 성능 저하 버그",
+      "24h2",
+      "63gb",
+      "디스크",
+      "정리",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1783167400929-1",
@@ -21049,15 +21084,24 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "category": "시스템/블루스크린",
     "script": "bcdedit.exe /set nointegritychecks on",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting",
-      "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"
     ],
     "updatedAt": "2026-12-31T15:37:10.049+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/answers/questions/441221/error-0xc0000428-driver-signature"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00",
+    "searchKeywords": [
+      "0xC0000428",
+      "시스템/블루스크린",
+      "드라이버 디지털 서명 무락 오류 0xC0000428 및 부팅 불가 해결 가이드",
+      "드라이버",
+      "디지털",
+      "서명",
+      "무락",
+      "부팅",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1784711043280-1",
@@ -21095,7 +21139,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -21175,7 +21219,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -21260,7 +21304,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21297,7 +21341,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21385,7 +21429,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21429,7 +21473,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21470,7 +21514,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21511,7 +21555,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21552,7 +21596,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21589,7 +21633,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21624,7 +21668,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21668,7 +21712,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21759,7 +21803,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21799,7 +21843,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21839,7 +21883,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21881,7 +21925,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -21926,7 +21970,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -21965,7 +22009,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22050,7 +22094,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22517,7 +22561,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-local-security-authority-protection-is/56230491-0309-4e7a-9777-628d052bfcb9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:30.579+09:00"
   },
   {
     "id": "ai-1777790531501-5",
@@ -64235,7 +64279,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64430,7 +64474,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64588,7 +64632,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -65082,7 +65126,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hdr-vrr-flicker"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -68049,7 +68093,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://support.microsoft.com/help/4026810"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
