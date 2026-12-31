@@ -1,16 +1,15 @@
 {
-  "lastCollectedAt": "2026-12-31T09:10:52.379Z",
-  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
-  "targetCategory": "오디오/사운드",
+  "lastCollectedAt": "2026-12-31T17:16:11.886Z",
+  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
+  "targetCategory": "스토어/앱",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1748,
+  "totalIssuesCount": 1749,
   "newIssues": [
     {
-      "id": "ai-cron-1798708230229-0",
-      "code": "0x88890005",
-      "title": "Realtek/Intel SST 드라이버 누락으로 인한 사운드 장치 미검출",
-      "category": "오디오/사운드"
+      "id": "gh-0x80090017-mybtv4j3-1",
+      "code": "0x80090017",
+      "title": "Windows Hello PIN 재설정 실패: TPM 보호 키 컨테이너 접근 오류(0x80090017)",
+      "category": "계정/로그인"
     }
-  ],
-  "source": "watchdog-topup"
+  ]
 }

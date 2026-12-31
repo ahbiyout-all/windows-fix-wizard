@@ -21127,7 +21127,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2#3424ms",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
+      "https://learn.microsoft.com/ko-kr/windows/release-health/resolved-issues-windows-11-24h2"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21135,12 +21135,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-22T18:04:08.280+09:00",
-    "updatedAt": "2026-08-10T16:55:27.105+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-intel-ipu6-driver-causing-blue/f12e8b09-2470-4d4b-a78b-036132479267"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "updatedAt": "2027-01-01T02:20:17.434+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -21196,10 +21194,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "   d. Restart your computer."
     ],
     "sourceUrls": [
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4yCr04EVV1qg2D9lpWkMt1nc88D2dhgl4N_9EsVd0ZHnpf8xQbjxlFqZUdDbsUoA8j57f9yYs54IoScSqHObduuLA4D8D22GUhMLgWFxBR8yv-Rz-X88CeC7MMCP_BQQppLsf9yMkDq8IeOsujR_9t1Ng1GMrz5EEFOgFvEc3nNtabYGKT8AQqdiJTVWwlsQdA1niETW3EIdxKd0yqedx0VNDc45xceA=",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGSP9MXy2BchUNpTvFVlkhsmTZ3Y5SdvQrlmwmLM5bk216mmwpoc00i4otN4YI4cE_NOS5aColVqRPLZVoWY9GXApxYXyIRw3gNHK_M_yM_xbyDRqfq7EPWMDra4EjSpcMcU5zwQ==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHE6JKK9h8J8tYToj9wEKyyl2OR1-lOteGf4TlG28fOc5rftM1syv1j6Kv-Hh8r77CsYSqYlJwncLvNPtsVSntLBe3WsEXcnPRLXaPBQd7qB8tr4xEvaZegLOas7R5zYiZx9hFyJg==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG83dwkekGb2_z_qQXs3vXCHg_F_NSreU5ObeAC390TBdq8nuEVxIRmkIPh129x0lUGNQ3OyOvvQiRpRifrIsS9IBHWn9u-EJamf2YcRLVK5k7mYO8g9QNzbQHw6Jn6RDK0U_ZFcfEvTjRmvepUKFkXpE0XjmdmnzztN4eNwJpX4eqW54k4-p51IFSzT7hVeMNBtK52SCc9Kp2CZZmcX8KB2o_CoKeM8w==",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/access-computer-after-administrator-disabled",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates",
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIUShgkwWk_gtSJel06SzFH3Y5eyvMHcd5bIJEpD5U5R2zm8DZwMIjDr_9Q1y4AbhuHcwmTvaBOk8LU73Dk68dL3S4VIQfqlnwNKJzq1nMBIUU_W5nicRhiVJEnD54V5kAtZAhHQ==",
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
     ],
@@ -21210,17 +21208,13 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-05-18T13:01:48.083+09:00",
-    "updatedAt": "2026-08-10T16:55:27.227+09:00",
+    "updatedAt": "2027-01-01T02:20:17.434+09:00",
     "brokenLinks": [
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4yCr04EVV1qg2D9lpWkMt1nc88D2dhgl4N_9EsVd0ZHnpf8xQbjxlFqZUdDbsUoA8j57f9yYs54IoScSqHObduuLA4D8D22GUhMLgWFxBR8yv-Rz-X88CeC7MMCP_BQQppLsf9yMkDq8IeOsujR_9t1Ng1GMrz5EEFOgFvEc3nNtabYGKT8AQqdiJTVWwlsQdA1niETW3EIdxKd0yqedx0VNDc45xceA=",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGSP9MXy2BchUNpTvFVlkhsmTZ3Y5SdvQrlmwmLM5bk216mmwpoc00i4otN4YI4cE_NOS5aColVqRPLZVoWY9GXApxYXyIRw3gNHK_M_yM_xbyDRqfq7EPWMDra4EjSpcMcU5zwQ==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHE6JKK9h8J8tYToj9wEKyyl2OR1-lOteGf4TlG28fOc5rftM1syv1j6Kv-Hh8r77CsYSqYlJwncLvNPtsVSntLBe3WsEXcnPRLXaPBQd7qB8tr4xEvaZegLOas7R5zYiZx9hFyJg==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG83dwkekGb2_z_qQXs3vXCHg_F_NSreU5ObeAC390TBdq8nuEVxIRmkIPh129x0lUGNQ3OyOvvQiRpRifrIsS9IBHWn9u-EJamf2YcRLVK5k7mYO8g9QNzbQHw6Jn6RDK0U_ZFcfEvTjRmvepUKFkXpE0XjmdmnzztN4eNwJpX4eqW54k4-p51IFSzT7hVeMNBtK52SCc9Kp2CZZmcX8KB2o_CoKeM8w==",
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIUShgkwWk_gtSJel06SzFH3Y5eyvMHcd5bIJEpD5U5R2zm8DZwMIjDr_9Q1y4AbhuHcwmTvaBOk8LU73Dk68dL3S4VIQfqlnwNKJzq1nMBIUU_W5nicRhiVJEnD54V5kAtZAhHQ==",
       "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -21305,7 +21299,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21342,7 +21336,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21430,7 +21424,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21474,7 +21468,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21515,7 +21509,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21556,7 +21550,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21597,7 +21591,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21634,7 +21628,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21669,7 +21663,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21713,7 +21707,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21804,7 +21798,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21844,7 +21838,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21884,7 +21878,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21926,7 +21920,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -21971,7 +21965,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -22010,7 +22004,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22095,7 +22089,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22520,7 +22514,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/microsoft-confirms-windows-11-kb5043145-causes-reboot-loops-blue-screens/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:30.974+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-cron-1785736833798-2",
@@ -22562,7 +22556,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-local-security-authority-protection-is/56230491-0309-4e7a-9777-628d052bfcb9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:30.579+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1777790531501-5",
@@ -22599,7 +22593,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/event-id-1500-user-cannot-log-on"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:31.212+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1777790527655-1",
@@ -22635,7 +22629,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x165--gpu-mem-io-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:31.216+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1776853978526-5",
@@ -22674,7 +22668,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/wmi-troubleshooting-tips"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:31.618+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1777015196114-1",
@@ -22712,7 +22706,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-defender-error-0x800705b4/5f9d773a-4467-4e50-bf8a-6b455b550cb5"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:31.471+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "id": "ai-1780823330705-0",
@@ -64280,7 +64274,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64475,7 +64469,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64633,7 +64627,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -65127,7 +65121,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hdr-vrr-flicker"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -68094,7 +68088,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://support.microsoft.com/help/4026810"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
+    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -69000,6 +68994,56 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "verificationStatus": "verified",
     "id": "ai-cron-1798708230229-0",
     "lastLinkCheckAt": "2026-12-31T18:10:32.788+09:00"
+  },
+  {
+    "id": "gh-0x80090017-mybtv4j3-1",
+    "category": "계정/로그인",
+    "code": "0x80090017",
+    "title": "Windows Hello PIN 재설정 실패: TPM 보호 키 컨테이너 접근 오류(0x80090017)",
+    "title_en": "Windows Hello PIN reset fails with TPM protected key container access error (0x80090017)",
+    "symptoms": "PIN 입력 또는 'PIN 재설정' 시 0x80090017이 표시되며 로그인이 막힘. TPM이 정상으로 보여도 Windows Hello의 키 컨테이너가 손상되었거나 TPM 소유권/보안 부팅 상태가 바뀌어 보호된 개인 키를 열지 못하는 경우 발생. 기업 환경에서 TPM 클리어, 펌웨어 업데이트, 보안 부팅 변경 후 자주 나타남.",
+    "symptoms_en": "Signing in with or resetting the PIN fails with 0x80090017. Although the TPM appears healthy, the Windows Hello key container may be corrupted or its protected private key can no longer be opened after TPM ownership changes, firmware updates, or Secure Boot/TPM state changes. Common after TPM clears or enterprise firmware changes.",
+    "script": "Get-Tpm | Format-List TpmPresent, TpmReady, TpmEnabled, TpmActivated, ManufacturerId, ManufacturerVersion; Get-ChildItem 'C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc' -Force | Select-Object Name, Length, LastWriteTime; Get-ChildItem 'C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc' -Force -Recurse | Where-Object { $_.Name -like '*.bin' } | ForEach-Object { Get-AuthenticodeSignature $_.FullName | Select-Object Status, StatusMessage, Path }",
+    "manualSteps": [
+      "관리자 권한 PowerShell에서 Get-Tpm으로 TPM 준비 상태와 활성화 여부를 확인하고, TPM이 준비되지 않았으면 BIOS/UEFI에서 TPM을 활성화한 뒤 다시 확인합니다.",
+      "C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc 폴더 존재와 권한을 확인하고, 폴더가 없거나 접근이 거부되면 시스템 복원 지점을 만든 뒤 Windows Hello 재설정을 시도합니다.",
+      "설정 > 계정 > 로그인 옵션에서 'Windows Hello 로그인' 및 'PIN' 항목을 확인하고, PIN 삭제 후 재설정을 시도합니다. 기업 정책(조건부 액세스)이 있으면 IT 관리자에게 확인합니다.",
+      "TPM 클리어는 데이터 손실 위험이 있으므로 반드시 백업 후 진행하고, 클리어 후에는 PIN 재설정과 Windows Hello 재등록을 다시 수행합니다.",
+      "문제가 지속되면 Microsoft 계정/Entra ID 로그인 상태와 장치 등록 상태를 확인하고, 필요 시 새 로컬 관리자 계정으로 로그인해 프로필 및 자격 증명 상태를 점검합니다."
+    ],
+    "manualSteps_en": [
+      "In an elevated PowerShell, run Get-Tpm to check TPM readiness and activation; if the TPM is not ready, enable it in BIOS/UEFI and recheck.",
+      "Verify the existence and permissions of C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc; create a system restore point, then try resetting Windows Hello if the folder is missing or inaccessible.",
+      "Check Settings > Accounts > Sign-in options for Windows Hello and PIN, delete the PIN, and set it up again; in enterprise environments, confirm conditional access policy with IT.",
+      "Clearing the TPM can cause data loss, so back up first; after clearing, retry PIN setup and Windows Hello re-enrollment.",
+      "If it persists, verify Microsoft account/Entra ID sign-in and device registration state, and sign in with a new local administrator account to inspect profile and credential state."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T17:16:11.886Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "Windows Hello PIN 0x80090017",
+      "TPM 키 컨테이너 손상 PIN 재설정",
+      "Windows Hello 로그인 실패 TPM",
+      "Windows Hello PIN reset TPM error",
+      "Ngc folder Windows Hello"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2026-12-31T17:16:11.886Z",
+    "updatedAt": "2026-12-31T17:16:11.886Z",
+    "verifiedAt": "2026-12-31T17:16:11.886Z",
+    "verificationStatus": "verified"
   }
 ];
 
