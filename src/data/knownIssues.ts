@@ -68841,6 +68841,50 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798688953660-0"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x80070520",
+    "title": "Microsoft 계정/Entra ID 로그인 후 자격 증명 관리자 캐시 불일치로 인한 인증 루프(0x80070520)",
+    "title_en": "Microsoft account/Entra ID sign-in loop caused by Credential Manager credential mismatch (0x80070520)",
+    "symptoms": "Microsoft 계정 또는 Entra ID로 로그온하면 인증은 진행되는 것처럼 보이지만 앱/회사 리소스 접근에서 다시 자격 증명을 요구하거나 로그인 화면이 반복되는 루프가 발생할 수 있습니다. 이는 저장된 자격 증명과 현재 계정/리소스 SID·토큰 정보가 어긋나 Credential Manager에 오래된 자격 증명이 남아 있을 때 나타날 수 있습니다. 기존 0x8007052E SSO 토큰 루프 가이드와 달리 여기서는 자격 증명 관리자 저장 항목과 계정/리소스 식별자 불일치를 중심으로 점검합니다.",
+    "symptoms_en": "After signing in with a Microsoft account or Entra ID, authentication may appear to succeed, but apps or company resources repeatedly prompt for credentials or the sign-in screen loops. This can happen when stored credentials no longer match the current account/resource identifiers, leaving stale entries in Credential Manager. Unlike the existing 0x8007052E SSO token loop guide, this article focuses on Credential Manager entries and account/resource identifier mismatches.",
+    "script": "$cred = Get-StoredCredential -ErrorAction SilentlyContinue\nif ($cred) { $cred | Format-List Target, UserName, Type } else { Write-Output 'No stored credentials returned by Get-StoredCredential (Credential Manager module may not be available).' }\nGet-ChildItem 'CredentialManager' -ErrorAction SilentlyContinue | Select-Object -First 20",
+    "manualSteps": [
+      "자격 증명 관리자(Windows 설정 또는 control.exe /name Microsoft.CredentialManager)에서 Windows 자격 증명과 웹 자격 증명에 남아 있는 오래된 Microsoft/회사 계정 항목을 확인합니다.",
+      "현재 사용 중인 계정과 일치하지 않는 항목만 선택적으로 제거합니다. 제거 전에 필요한 자격 증명이 있는지 확인하고, 회사 정책상 삭제가 제한된 항목은 관리자/IT에 문의합니다.",
+      "로그오프 후 다시 로그인하여 PIN/암호 로그인과 앱 접근을 확인하고, 조건부 액세스 정책이 적용되는 경우 IT에 정책 상태를 확인합니다.",
+      "반복되면 Microsoft 공식 문서의 계정/자격 증명 문제 해결 절차를 따르고, 필요 시 새 로컬 관리자 계정으로 로그인해 프로필/자격 증명 문제인지 분리합니다."
+    ],
+    "manualSteps_en": [
+      "Open Credential Manager (Windows Settings or control.exe /name Microsoft.CredentialManager) and review stale Microsoft/company account entries under Windows and web credentials.",
+      "Remove only entries that do not match the account currently in use. Confirm required credentials first; contact IT if company policy restricts deletion.",
+      "Sign out and sign in again to test PIN/password sign-in and app access; if conditional access applies, check policy status with IT.",
+      "If it persists, follow Microsoft official account/credential troubleshooting and, if needed, test with a new local administrator account to isolate profile/credential issues."
+    ],
+    "searchKeywords": [
+      "Credential Manager",
+      "0x80070520",
+      "Microsoft 계정 로그인",
+      "Entra ID",
+      "자격 증명 관리자",
+      "SSO 루프"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T13:36:07.581+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-31T13:36:07.581+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798691767712-0"
   }
 ];
 

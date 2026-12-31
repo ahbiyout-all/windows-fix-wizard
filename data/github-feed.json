@@ -1,16 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-31T03:49:42.116Z",
+  "lastCollectedAt": "2026-12-31T04:36:08.179Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
   "targetCategory": "계정/로그인",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1745,
+  "totalIssuesCount": 1746,
   "newIssues": [
     {
-      "id": "ai-cron-1798688953660-0",
+      "id": "ai-cron-1798691767712-0",
       "code": "0x80070520",
-      "title": "로그온 시 계정/프로필 접근 거부(0x80070520): SID 및 프로필 경로 권한 점검",
+      "title": "Microsoft 계정/Entra ID 로그인 후 자격 증명 관리자 캐시 불일치로 인한 인증 루프(0x80070520)",
       "category": "계정/로그인"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }

@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T12:49:13.854+09:00",
-  "totalCount": 1745,
+  "generatedAt": "2026-12-31T13:36:07.914+09:00",
+  "totalCount": 1746,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "2783dbff26e8",
-  "mirrorBytes": 5636916,
-  "searchIndexBytes": 1171367,
-  "totalShardBytes": 5217175,
+  "datasetHash": "00af431448b2",
+  "mirrorBytes": 5641046,
+  "searchIndexBytes": 1172168,
+  "totalShardBytes": 5221035,
   "shardCount": 12,
   "largestShardBytes": 1218562,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1745,
+    "전체": 1746,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -23,7 +23,7 @@
     "성능/프리징": 119,
     "정품인증": 99,
     "파일 시스템/저장소": 97,
-    "계정/로그인": 71,
+    "계정/로그인": 72,
     "오디오/사운드": 70,
     "디스플레이/그래픽": 83
   },
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1745,
-    "githubCollected": 738,
+    "total": 1746,
+    "githubCollected": 739,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 6,
-    "rolling24hCount": 118,
-    "latestAt": "2026-12-31 12:49",
+    "todayCount": 7,
+    "rolling24hCount": 119,
+    "latestAt": "2026-12-31 13:36",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-31",
-        "count": 6
+        "count": 7
       }
     ]
   },
@@ -256,14 +256,14 @@
     {
       "category": "계정/로그인",
       "slug": "account-login",
-      "totalCount": 71,
-      "totalBytes": 264406,
+      "totalCount": 72,
+      "totalBytes": 268266,
       "parts": [
         {
           "file": "account-login.json",
-          "count": 71,
-          "bytes": 264406,
-          "hash": "b3d1a946ad65"
+          "count": 72,
+          "bytes": 268266,
+          "hash": "8a895e7518e4"
         }
       ]
     },
