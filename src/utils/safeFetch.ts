@@ -279,38 +279,41 @@ function extractJsonObjects(text: string): any[] {
   return objects;
 }
 
-export function parseAiJson<T = any>(rawText: string): T {
-  if (!rawText || !rawText.trim()) throw new Error("Empty AI response text");
+function stripReasoningTags(rawText: string): string {
+  let out = String(rawText || '').trim();
+  // Remove complete <think>...</think> or <reasoning>...</reasoning> blocks first
+  out = out.replace(/<think>[\s\S]*?<\/think>/gi, '\n');
+  out = out.replace(/<reasoning>[\s\S]*?<\/reasoning>/gi, '\n');
+  // Handle unclosed <think> or <reasoning> prefix if JSON appears inside or after it
+  out = out.replace(/^\s*<(?:think|reasoning)>\s*/i, '');
+  return out.trim();
+}
 
-  // 1. Clean code fences & standard formatting
-  let clean = rawText
-    .replace(/^```(?:json)?\s*/gi, "")
-    .replace(/\s*```$/gi, "")
-    .replace(/```(?:json)?/gi, "")
-    .replace(/```/gi, "")
-    .trim();
-
-  // 2. Strip leading prose before the first JSON delimiter without truncating unclosed tails
-  const firstBracket = clean.search(/[\{\[]/);
-  if (firstBracket > 0) {
-    clean = clean.substring(firstBracket);
+export function isUsableAiJsonValue(value: unknown): boolean {
+  if (value === null || value === undefined || typeof value !== 'object') return false;
+  if (Array.isArray(value)) {
+    if (value.length === 0) return true;
+    return value.some((item) => item !== null && typeof item === 'object' && !Array.isArray(item) && Object.keys(item).length > 0);
   }
+  return Object.keys(value as Record<string, unknown>).length > 0;
+}
 
-  // 3. Slice cleanly at top-level balance or produce repaired version for truncated tails
-  const sanitizedPass = escapeSuspiciousInnerQuotes(sanitizeJsonString(clean));
-  const { balancedSlice, repaired } = sliceBalancedOrRepairTruncatedJson(clean);
+function tryParseJsonSlice<T = any>(cleanSlice: string, quiet = false): T | null {
+  if (!cleanSlice || !cleanSlice.trim()) return null;
+  const sanitizedPass = escapeSuspiciousInnerQuotes(sanitizeJsonString(cleanSlice));
+  const { balancedSlice, repaired } = sliceBalancedOrRepairTruncatedJson(cleanSlice);
   const { balancedSlice: balancedSanitized, repaired: repairedSanitized } =
     sliceBalancedOrRepairTruncatedJson(sanitizedPass);
 
-  for (const candidate of [balancedSlice, balancedSanitized, clean]) {
+  for (const candidate of [balancedSlice, balancedSanitized, cleanSlice]) {
     const res = tryParseJsonCore(candidate);
     if (res !== null) {
       return res as T;
     }
   }
 
-  // 4. Truncation Recovery for Arrays: find candidate closing '}' from right to left (keeps only complete items first)
-  for (const sourceText of [clean, sanitizedPass]) {
+  // Truncation Recovery for Arrays: find candidate closing '}' from right to left (keeps only complete items first)
+  for (const sourceText of [cleanSlice, sanitizedPass]) {
     const firstArrayBracket = sourceText.indexOf('[');
     if (firstArrayBracket !== -1) {
       const arraySlice = sourceText.substring(firstArrayBracket);
@@ -331,31 +334,108 @@ export function parseAiJson<T = any>(rawText: string): T {
         const candidate = arraySlice.substring(0, braceIdx + 1) + ']';
         const parsedArray = tryParseJsonCore(candidate);
         if (parsedArray && Array.isArray(parsedArray) && parsedArray.length > 0) {
-          console.warn(`Recovered partial JSON array (${parsedArray.length} items) via brace truncation at index ${braceIdx}`);
+          if (!quiet) {
+            console.warn(`Recovered partial JSON array (${parsedArray.length} items) via brace truncation at index ${braceIdx}`);
+          }
           return parsedArray as unknown as T;
         }
       }
     }
   }
 
-  // 5. Discrete Object Extraction Fallback
-  for (const sourceText of [clean, sanitizedPass]) {
+  // Discrete Object Extraction Fallback
+  for (const sourceText of [cleanSlice, sanitizedPass]) {
     const extractedObjects = extractJsonObjects(sourceText);
     if (extractedObjects.length > 0) {
-      console.warn(`Recovered ${extractedObjects.length} JSON objects via discrete extraction`);
+      if (!quiet) {
+        console.warn(`Recovered ${extractedObjects.length} JSON objects via discrete extraction`);
+      }
       return extractedObjects as unknown as T;
     }
   }
 
-  // 6. Repaired Tail Recovery (when single object or partial final item had unclosed strings/braces)
+  // Repaired Tail Recovery (when single object or partial final item had unclosed strings/braces)
   for (const repairedCandidate of [repairedSanitized, repaired]) {
     const repairedRes = tryParseJsonCore(repairedCandidate);
     if (repairedRes !== null) {
-      console.warn("Recovered truncated AI JSON payload via tail repair.");
+      if (!quiet) {
+        console.warn("Recovered truncated AI JSON payload via tail repair.");
+      }
       return repairedRes as T;
     }
   }
 
-  // 7. If all recovery failed, throw descriptive error
+  return null;
+}
+
+function parseAiJsonInternal<T = any>(rawText: string, quiet = false): T {
+  if (!rawText || !rawText.trim()) throw new Error("Empty AI response text");
+
+  const withoutThink = stripReasoningTags(rawText);
+
+  // 1. Prefer explicit ```json ... ``` fenced blocks embedded after prose if present
+  const fencedMatches = Array.from(withoutThink.matchAll(/```(?:json)?\s*([\s\S]*?)\s*```/gi));
+  for (let i = fencedMatches.length - 1; i >= 0; i--) {
+    const fencedInner = (fencedMatches[i][1] || '').trim();
+    if (!fencedInner) continue;
+    const firstIdx = fencedInner.search(/[\{\[]/);
+    const candidateSlice = firstIdx >= 0 ? fencedInner.substring(firstIdx) : fencedInner;
+    const parsedFenced = tryParseJsonSlice<T>(candidateSlice, quiet);
+    if (parsedFenced !== null && isUsableAiJsonValue(parsedFenced)) {
+      return parsedFenced;
+    }
+  }
+
+  // 2. Clean code fences & standard formatting
+  const clean = withoutThink
+    .replace(/^```(?:json)?\s*/gi, "")
+    .replace(/\s*```$/gi, "")
+    .replace(/```(?:json)?/gi, "")
+    .replace(/```/gi, "")
+    .trim();
+
+  // 3. Scan candidate JSON delimiters so incidental brackets in prose (e.g. "We need [2] guides...") do not shadow real JSON later in output
+  const candidateStarts: number[] = [];
+  for (let i = 0; i < clean.length && candidateStarts.length < 10; i++) {
+    const ch = clean[i];
+    if (ch === '{' || ch === '[') {
+      candidateStarts.push(i);
+      // Skip ahead past trivial short bracket tags like [2] or [Output] on the next loop check naturally
+    }
+  }
+
+  let fallbackPrimitiveResult: T | null = null;
+  let hasFallbackPrimitive = false;
+  for (const startIdx of candidateStarts) {
+    const sliced = clean.substring(startIdx);
+    const parsed = tryParseJsonSlice<T>(sliced, quiet);
+    if (parsed !== null) {
+      if (isUsableAiJsonValue(parsed)) {
+        return parsed;
+      }
+      if (!hasFallbackPrimitive) {
+        fallbackPrimitiveResult = parsed;
+        hasFallbackPrimitive = true;
+      }
+    }
+  }
+
+  if (hasFallbackPrimitive) {
+    return fallbackPrimitiveResult as T;
+  }
+
+  // 4. If all recovery failed, throw descriptive error
   throw new Error(`AI JSON parse failed and recovery was unsuccessful. Original: ${rawText.substring(0, 150)}...`);
+}
+
+export function tryParseAiJson<T = any>(rawText: string): T | null {
+  try {
+    return parseAiJsonInternal<T>(rawText, true);
+  } catch {
+    return null;
+  }
+}
+
+export function parseAiJson<T = any>(rawText: string): T {
+  return parseAiJsonInternal<T>(rawText, false);
 }

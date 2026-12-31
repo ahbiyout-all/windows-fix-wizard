@@ -1,6 +1,13 @@
-# Patch Note - System Update (v3.127.7)
+# Patch Note - System Update (v3.127.8)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.7`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.8`.)
+
+---
+
+## [v3.127.8] - 2026-12-31 (KST)
+
+### 🔧 AI 추론 텍스트 JSON 파싱 오류 해결 · `requireJson` 즉시 페일오버 · 이슈 키 스키마 정규화
+- **`[Engine Sync] JSON parse issue` 근본 해결 (`lib/ai-resilience-router.ts`, `src/utils/safeFetch.ts`, `server.ts`, `scripts/github-collector.ts`, `lib/link-repair-engine.ts`)**: `parseNonHtmlCompletionBody`의 미완성 추론(`reasoning`) 텍스트 누출 차단, `<think>` 제거·다중 `{`/`[` 오프셋 스캔 기반 `parseAiJson` 강화, `requireJson` 기반 30분 모델 격리 및 동일 패스 내 즉시 페일오버, `runAiSyncInternal` `maxTokens: 4096` 상향·다중 래퍼 키 지원, 그리고 `normalizeIssueFields` 허용 키 화이트리스트(`KNOWN_ISSUE_ALLOWED_KEYS`) 적용을 완료했습니다.
 
 ---
 

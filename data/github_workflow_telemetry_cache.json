@@ -28,27 +28,27 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798677886300
+    "cachedAt": 1798690371727
   },
   "wf-status:ahbiyout-all/windows-fix-wizard:deploy-pages.yml:auth": {
     "payload": {
       "success": true,
       "run": {
-        "id": 52872554063,
+        "id": 52896701854,
         "name": "Deploy Windows Fix Wizard to GitHub Pages",
-        "display_title": "🤖 [Cadence Watchdog] Auto-synced 3 top-up solution(s) [atomic 7 files]",
-        "run_number": 850,
+        "display_title": "🤖 [Cadence Watchdog] Auto-synced 1 top-up solution(s) [atomic 6 files]",
+        "run_number": 852,
         "event": "push",
         "status": "completed",
         "conclusion": "success",
         "workflow_id": 391474343,
         "path": ".github/workflows/deploy-pages.yml",
         "head_branch": "main",
-        "head_sha": "59e94dd87ebeeb666d2272918404718209ca9723",
-        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52872554063",
-        "created_at": "2026-12-31T00:41:53Z",
-        "updated_at": "2026-12-31T00:43:17Z",
-        "run_started_at": "2026-12-31T00:41:53Z",
+        "head_sha": "bb3238429f8182e5323f949f2ffed4cbb9cea7a6",
+        "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52896701854",
+        "created_at": "2026-12-31T03:49:56Z",
+        "updated_at": "2026-12-31T03:51:13Z",
+        "run_started_at": "2026-12-31T03:49:56Z",
         "actor": {
           "login": "ahbiyout-all",
           "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
@@ -59,12 +59,54 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798677886945
+    "cachedAt": 1798690372334
   },
   "wf-runs:ahbiyout-all/windows-fix-wizard:all:5:auth": {
     "payload": {
       "success": true,
       "runs": [
+        {
+          "id": 52896701854,
+          "name": "Deploy Windows Fix Wizard to GitHub Pages",
+          "display_title": "🤖 [Cadence Watchdog] Auto-synced 1 top-up solution(s) [atomic 6 files]",
+          "run_number": 852,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_id": 391474343,
+          "path": ".github/workflows/deploy-pages.yml",
+          "head_branch": "main",
+          "head_sha": "bb3238429f8182e5323f949f2ffed4cbb9cea7a6",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52896701854",
+          "created_at": "2026-12-31T03:49:56Z",
+          "updated_at": "2026-12-31T03:51:13Z",
+          "run_started_at": "2026-12-31T03:49:56Z",
+          "actor": {
+            "login": "ahbiyout-all",
+            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
+          }
+        },
+        {
+          "id": 52894699705,
+          "name": "Deploy Windows Fix Wizard to GitHub Pages",
+          "display_title": "refactor(workflow): use issue shard engine for knownIssues.ts generation",
+          "run_number": 851,
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "workflow_id": 391474343,
+          "path": ".github/workflows/deploy-pages.yml",
+          "head_branch": "main",
+          "head_sha": "90d42d44c146e9c438bbcb820315fc4a908b491e",
+          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52894699705",
+          "created_at": "2026-12-31T03:33:24Z",
+          "updated_at": "2026-12-31T03:34:58Z",
+          "run_started_at": "2026-12-31T03:33:24Z",
+          "actor": {
+            "login": "ahbiyout-all",
+            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
+          }
+        },
         {
           "id": 52872554063,
           "name": "Deploy Windows Fix Wizard to GitHub Pages",
@@ -127,48 +169,6 @@
             "login": "github-actions[bot]",
             "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
           }
-        },
-        {
-          "id": 52863846631,
-          "name": "Windows Fix Autonomous Collector & GitOps Sync",
-          "display_title": "Windows Fix Autonomous Collector & GitOps Sync",
-          "run_number": 191,
-          "event": "schedule",
-          "status": "completed",
-          "conclusion": "success",
-          "workflow_id": 391474348,
-          "path": ".github/workflows/windows-fix-collector.yml",
-          "head_branch": "main",
-          "head_sha": "7b0a07144fd272aeb2608a889dc4834cd9eeb3a8",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52863846631",
-          "created_at": "2026-12-30T23:40:12Z",
-          "updated_at": "2026-12-30T23:43:53Z",
-          "run_started_at": "2026-12-30T23:40:12Z",
-          "actor": {
-            "login": "ahbiyout-all",
-            "avatar_url": "https://avatars.githubusercontent.com/u/334081767?v=4"
-          }
-        },
-        {
-          "id": 52798828112,
-          "name": "Deploy Windows Fix Wizard to GitHub Pages",
-          "display_title": "Deploy Windows Fix Wizard to GitHub Pages",
-          "run_number": 847,
-          "event": "workflow_dispatch",
-          "status": "completed",
-          "conclusion": "success",
-          "workflow_id": 391474343,
-          "path": ".github/workflows/deploy-pages.yml",
-          "head_branch": "main",
-          "head_sha": "7b0a07144fd272aeb2608a889dc4834cd9eeb3a8",
-          "html_url": "https://github.com/ahbiyout-all/windows-fix-wizard/actions/runs/52798828112",
-          "created_at": "2026-12-30T17:07:21Z",
-          "updated_at": "2026-12-30T17:08:35Z",
-          "run_started_at": "2026-12-30T17:07:21Z",
-          "actor": {
-            "login": "github-actions[bot]",
-            "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4"
-          }
         }
       ],
       "rateLimited": false,
@@ -176,6 +176,6 @@
       "hasServerToken": true,
       "branch": "main"
     },
-    "cachedAt": 1798677887570
+    "cachedAt": 1798690372922
   }
 }

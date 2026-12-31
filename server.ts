@@ -10,7 +10,7 @@ import crypto from "crypto";
 import nodemailer from "nodemailer";
 import JSZip from "jszip";
 import { validateKnownIssuesData } from "./src/utils/validateKnownIssue";
-import { parseAiJson } from "./src/utils/safeFetch";
+import { parseAiJson, tryParseAiJson, isUsableAiJsonValue } from "./src/utils/safeFetch";
 import { evaluatePreFlightSafety, compileScriptWithRollback } from "./src/utils/psRollback";
 import {
   loadAiModelRegistry,
@@ -385,7 +385,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.127.7';
+  return '3.127.8';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -1473,9 +1473,60 @@ function normalizeIssueCategory(rawCat: any, code = '', title = ''): string {
   return normalizeStandardCategory(rawCat, code, title, '시스템/블루스크린');
 }
 
+const KNOWN_ISSUE_ALLOWED_KEYS = new Set<string>([
+  'id',
+  'category',
+  'hardwareComponent',
+  'hardwareComponents',
+  'code',
+  'title',
+  'title_en',
+  'symptoms',
+  'symptoms_en',
+  'script',
+  'manualSteps',
+  'manualSteps_en',
+  'sourceUrls',
+  'source',
+  'windowsVersions',
+  'searchKeywords',
+  'upvoteCount',
+  'upvotedBy',
+  'downvotedBy',
+  'isLatest',
+  'createdAt',
+  'updatedAt',
+  'verifiedAt',
+  'verificationStatus',
+  'aiFeedback',
+  'hasBrokenLinks',
+  'brokenLinks',
+  'lastLinkCheckAt',
+  'linkRepairProposals',
+  '_aiReclassifiedAt',
+  'category_en',
+  'manual_steps_en',
+  'revisedManualSteps',
+  'revisedScript',
+  'revisedSymptoms'
+]);
+
 function normalizeIssueFields(obj: Record<string, any>): Record<string, any> {
   const out: Record<string, any> = {};
+  let fallbackSymptTypoVal: string | undefined;
+
   for (const [k, v] of Object.entries(obj)) {
+    if (!KNOWN_ISSUE_ALLOWED_KEYS.has(k)) {
+      if (
+        fallbackSymptTypoVal === undefined &&
+        /^symp/i.test(k) &&
+        typeof v === 'string' &&
+        v.trim()
+      ) {
+        fallbackSymptTypoVal = v.trim();
+      }
+      continue;
+    }
     if (ISSUE_DATE_KEYS.has(k)) {
       out[k] = normalizeIssueTimestamp(v);
     } else if (
@@ -1487,6 +1538,9 @@ function normalizeIssueFields(obj: Record<string, any>): Record<string, any> {
     } else {
       out[k] = v;
     }
+  }
+  if ((!out.symptoms || typeof out.symptoms !== 'string' || !out.symptoms.trim()) && fallbackSymptTypoVal) {
+    out.symptoms = fallbackSymptTypoVal;
   }
   if (typeof out.category === 'string' && out.category.trim()) {
     out.category = normalizeIssueCategory(out.category, String(out.code || ''), String(out.title || ''));
@@ -1985,7 +2039,8 @@ async function executeServerGeminiCall(
     const unifiedPrimaryRes = await callUnifiedKeylessPool(externalPromptString, {
       registry,
       timeoutMs: wantsJsonOutput ? 36000 : 22000,
-      maxTokens: desiredMaxTokens
+      maxTokens: desiredMaxTokens,
+      requireJson: wantsJsonOutput
     });
     if (unifiedPrimaryRes && unifiedPrimaryRes.text) {
       recordRegistryUsage(unifiedPrimaryRes.provider, unifiedPrimaryRes.modelUsed, false);
@@ -2010,7 +2065,8 @@ async function executeServerGeminiCall(
     for (const p of splitProviders) {
       const splitRes = await callExternalFreeProvider(p, externalPromptString, {
         registry,
-        maxTokens: desiredMaxTokens
+        maxTokens: desiredMaxTokens,
+        requireJson: wantsJsonOutput
       });
       if (splitRes && splitRes.text) {
         recordRegistryUsage(p, splitRes.modelUsed, false);
@@ -2242,7 +2298,8 @@ async function executeServerGeminiCall(
     openrouterKey: customKeyStr.startsWith('sk-or-') ? customKeyStr : undefined,
     nvidiaKey: customKeyStr.startsWith('nvapi-') ? customKeyStr : undefined,
     huggingfaceKey: customKeyStr.startsWith('hf_') ? customKeyStr : undefined,
-    maxTokens: desiredMaxTokens
+    maxTokens: desiredMaxTokens,
+    requireJson: wantsJsonOutput
   });
 
   if (secondaryRes) {
@@ -2261,7 +2318,8 @@ async function executeServerGeminiCall(
       registry: latestRegistry,
       timeoutMs: wantsJsonOutput ? 36000 : 24000,
       maxTokens: desiredMaxTokens,
-      maxCooldownWaitMs: wantsJsonOutput && validKeys.length === 0 ? 15000 : 0
+      maxCooldownWaitMs: wantsJsonOutput && validKeys.length === 0 ? 15000 : 0,
+      requireJson: wantsJsonOutput
     });
     if (unifiedFallbackRes && unifiedFallbackRes.text) {
       const normalizedText = wantsJsonOutput ? stripMarkdownJsonFences(unifiedFallbackRes.text) : unifiedFallbackRes.text;
@@ -2313,6 +2371,7 @@ async function callSecondaryFreeAiApi(
     nvidiaKey?: string;
     huggingfaceKey?: string;
     maxTokens?: number;
+    requireJson?: boolean;
   }
 ): Promise<{ text: string; modelUsed: string; keyUsed: string; provider: ProviderId | 'custom' } | null> {
   try {
@@ -2340,7 +2399,8 @@ async function callSecondaryFreeAiApi(
         customKey: providerKeyMap[providerId],
         cloudflareAccountId: providerId === 'cloudflare' ? (process.env.CLOUDFLARE_ACCOUNT_ID || config.cloudflareAccountId || "") : undefined,
         registry,
-        maxTokens: customKeys?.maxTokens
+        maxTokens: customKeys?.maxTokens,
+        requireJson: customKeys?.requireJson
       });
       if (res && res.text) {
         return res;
@@ -2777,6 +2837,7 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
     let rawText = '';
     let modelUsed = '';
     let providerUsed: ProviderId | 'custom' | null = null;
+    let keyMetricIdUsed = '';
     const latestRegistry = loadAiModelRegistry();
     const passNow = Date.now();
     const activePassKeys = validKeys.filter((k) => {
@@ -2798,20 +2859,21 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
       lastKeySourceAttempted = 'KEYLESS_NO_AUTH';
       const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
         registry: latestRegistry,
-        maxTokens: 2800,
-        timeoutMs: 26000,
+        maxTokens: 4096,
+        timeoutMs: 28000,
         maxCooldownWaitMs: 12000,
-        preferAlternateAfter: lastWinningKeylessSourceKey
+        preferAlternateAfter: lastWinningKeylessSourceKey,
+        requireJson: true
       });
       if (unifiedRes?.text) {
         rawText = unifiedRes.text;
         modelUsed = unifiedRes.modelUsed;
         providerUsed = unifiedRes.provider;
+        keyMetricIdUsed = unifiedRes.keyUsed || 'KEYLESS_NO_AUTH';
         lastWinningKeylessSourceKey = unifiedRes.sourceKey;
         recordRegistryUsage(unifiedRes.provider, unifiedRes.modelUsed, false);
-        recordApiKeyUsageMetric(unifiedRes.keyUsed || 'KEYLESS_NO_AUTH', 'success');
       } else {
-        lastKeylessFailureReason = 'Keyless AI 풀 일시 쿨다운 또는 응답 대기';
+        lastKeylessFailureReason = 'Keyless AI 풀 일시 쿨다운 또는 유효 JSON 응답 대기';
       }
     }
 
@@ -2856,14 +2918,21 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
                 contents: fullPrompt
               });
             }
-            if (result?.text?.trim()) {
-              rawText = result.text;
-              modelUsed = `${k.name} (${modelName})`;
-              providerUsed = 'gemini';
-              lastKeySourceAttempted = k.name;
-              recordRegistryUsage('gemini', modelName, false);
-              recordApiKeyUsageMetric(k.name, 'success');
-              break;
+            const candidateText = result?.text?.trim() || '';
+            if (candidateText) {
+              const parsedCandidate = tryParseAiJson(candidateText);
+              if (parsedCandidate !== null && isUsableAiJsonValue(parsedCandidate)) {
+                rawText = JSON.stringify(parsedCandidate);
+                modelUsed = `${k.name} (${modelName})`;
+                providerUsed = 'gemini';
+                keyMetricIdUsed = k.name;
+                lastKeySourceAttempted = k.name;
+                recordRegistryUsage('gemini', modelName, false);
+                break;
+              }
+              onlyInvalidKeyErrors = false;
+              geminiAttemptedFailure = `${modelName}: non-JSON response skipped`;
+              recordApiKeyUsageMetric(k.name, 'failure');
             }
           } catch (genErr: any) {
             const cleanMsg = getCleanErrorMessage(genErr);
@@ -2900,15 +2969,16 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
 
     // 3. Keyed external free-tier + Keyless fallback (avoid duplicate keyless exhaustion in same pass if Step 1 already ran keyless pool)
     if (!rawText) {
-      let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 2800 });
+      let secResult = await callSecondaryFreeAiApi(externalSyncPrompt, { maxTokens: 4096, requireJson: true });
       if (!secResult && !preferKeylessFirst && latestRegistry.keylessFallbackEnabled !== false) {
         lastKeySourceAttempted = 'KEYLESS_NO_AUTH';
         const unifiedRes = await callUnifiedKeylessPool(externalSyncPrompt, {
           registry: latestRegistry,
-          maxTokens: 2800,
-          timeoutMs: 26000,
+          maxTokens: 4096,
+          timeoutMs: 28000,
           maxCooldownWaitMs: 12000,
-          preferAlternateAfter: lastWinningKeylessSourceKey
+          preferAlternateAfter: lastWinningKeylessSourceKey,
+          requireJson: true
         });
         if (unifiedRes) {
           lastWinningKeylessSourceKey = unifiedRes.sourceKey;
@@ -2926,9 +2996,9 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
         rawText = secResult.text;
         modelUsed = secResult.modelUsed;
         providerUsed = secResult.provider;
+        keyMetricIdUsed = secResult.keyUsed || String(secResult.provider || 'KEYLESS').toUpperCase();
         lastKeySourceAttempted = secResult.keyUsed || 'KEYLESS_NO_AUTH';
         recordRegistryUsage(secResult.provider, secResult.modelUsed, true);
-        recordApiKeyUsageMetric(secResult.keyUsed || String(secResult.provider || 'KEYLESS').toUpperCase(), 'success');
       }
     }
 
@@ -2948,12 +3018,27 @@ async function runAiSyncInternal(options?: { targetCount?: number; trigger?: str
     let parsedItems: any[] = [];
     try {
       const parsedData = parseAiJson(rawText);
-      parsedItems = Array.isArray(parsedData)
-        ? parsedData
-        : (parsedData && Array.isArray((parsedData as any).issues) ? (parsedData as any).issues : [parsedData]);
+      if (Array.isArray(parsedData)) {
+        parsedItems = parsedData;
+      } else if (parsedData && typeof parsedData === 'object') {
+        const wrapperKeys = ['issues', 'data', 'items', 'guides', 'results', 'solutions', 'errors', 'entries', 'troubleshootingGuides', 'records'];
+        const matchedKey = wrapperKeys.find((k) => Array.isArray((parsedData as any)[k]));
+        if (matchedKey) {
+          parsedItems = (parsedData as any)[matchedKey];
+        } else {
+          const firstArrayVal = Object.values(parsedData).find((v) => Array.isArray(v));
+          parsedItems = Array.isArray(firstArrayVal) ? firstArrayVal : [parsedData];
+        }
+      }
+      if (keyMetricIdUsed) {
+        recordApiKeyUsageMetric(keyMetricIdUsed, 'success');
+      }
     } catch (parseErr: any) {
+      if (keyMetricIdUsed) {
+        recordApiKeyUsageMetric(keyMetricIdUsed, 'failure');
+      }
       lastFailureReason = `${modelUsed || providerUsed || 'AI'} JSON 파싱 보류 (${parseErr.message})`;
-      console.warn(`[Engine Sync] JSON parse issue (pass #${passIdx + 1}):`, parseErr.message);
+      console.log(`[Engine Sync] Non-JSON AI response skipped (pass #${passIdx + 1}, ${modelUsed || providerUsed || 'AI'}): ${String(parseErr?.message || '').slice(0, 140)}`);
       continue;
     }
 

@@ -3,6 +3,7 @@ import path from 'path';
 import dns from 'dns';
 import net from 'net';
 import { GoogleGenAI } from '@google/genai';
+import { tryParseAiJson, isUsableAiJsonValue } from '../src/utils/safeFetch';
 
 function getRouterAppVersion(): string {
   try {
@@ -12,7 +13,7 @@ function getRouterAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.127.7';
+  return '3.127.8';
 }
 const ROUTER_APP_VERSION = getRouterAppVersion();
 
@@ -1666,7 +1667,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         const resp = await fetch(spec.modelsUrl, {
           redirect: 'manual',
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
         });
         if (resp.status >= 300 && resp.status < 400) {
           securityRejectedCount++;
@@ -1705,7 +1706,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
           const resp = await fetch(feed.url, {
             redirect: 'manual',
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -2207,7 +2208,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -2231,7 +2232,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -2281,7 +2282,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -2341,7 +2342,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -2365,7 +2366,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -2389,7 +2390,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -2451,7 +2452,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8'
           }
         });
         if (cohereResp.ok) {
@@ -2500,7 +2501,7 @@ export async function discoverLiveModels(options?: {
       const mResp = await fetch(candidateModelsUrl, {
         redirect: 'manual',
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.7' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
       });
       if (mResp.status >= 300 && mResp.status < 400) continue;
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
@@ -2710,6 +2711,30 @@ function extractCohereV2Text(data: any): string {
   return data?.text || '';
 }
 
+function extractStructuredJsonFromReasoning(reasoningText: string): string {
+  const raw = String(reasoningText || '').trim();
+  if (!raw || (!raw.includes('{') && !raw.includes('['))) return '';
+  const parsed = tryParseAiJson(raw);
+  if (parsed !== null && isUsableAiJsonValue(parsed)) {
+    return JSON.stringify(parsed);
+  }
+  return '';
+}
+
+function validateAiCompletionPayload(
+  rawText: string,
+  requireJson?: boolean
+): { ok: boolean; text: string } {
+  const trimmed = String(rawText || '').trim();
+  if (!trimmed) return { ok: false, text: '' };
+  if (!requireJson) return { ok: true, text: rawText };
+  const parsed = tryParseAiJson(trimmed);
+  if (parsed !== null && isUsableAiJsonValue(parsed)) {
+    return { ok: true, text: JSON.stringify(parsed) };
+  }
+  return { ok: false, text: '' };
+}
+
 function parseNonHtmlCompletionBody(rawBody: string, contentType: string): string {
   const looksLikeHtmlOrChallenge = (txt: string) =>
     contentType.includes('text/html') ||
@@ -2732,8 +2757,8 @@ function parseNonHtmlCompletionBody(rawBody: string, contentType: string): strin
     const reasoningFallback = typeof msg?.reasoning_content === 'string'
       ? msg.reasoning_content
       : (typeof msg?.reasoning === 'string' ? msg.reasoning : '');
-    if (reasoningFallback.trim() && (reasoningFallback.includes('{') || reasoningFallback.includes('['))) {
-      return looksLikeHtmlOrChallenge(reasoningFallback) ? '' : reasoningFallback;
+    if (reasoningFallback.trim() && !looksLikeHtmlOrChallenge(reasoningFallback)) {
+      return extractStructuredJsonFromReasoning(reasoningFallback);
     }
     return '';
   } catch {
@@ -2842,6 +2867,7 @@ export async function callExternalFreeProvider(
     bypassEnabledCheck?: boolean;
     preferredModel?: string;
     maxCooldownWaitMs?: number;
+    requireJson?: boolean;
   }
 ): Promise<{ text: string; modelUsed: string; keyUsed: string; provider: ProviderId } | null> {
   const registry = options?.registry || loadAiModelRegistry();
@@ -2851,6 +2877,22 @@ export async function callExternalFreeProvider(
     customKey: options?.customKey,
     cloudflareAccountId: options?.cloudflareAccountId
   });
+
+  const acceptCandidateText = (modelId: string, candidateText: string): string | null => {
+    const checked = validateAiCompletionPayload(candidateText, options?.requireJson);
+    if (checked.ok) return checked.text;
+    if (candidateText && candidateText.trim() && options?.requireJson) {
+      tripCircuitBreaker(
+        registry,
+        `${provider}:${modelId}`,
+        provider,
+        422,
+        `${provider} (${modelId}): non-JSON or truncated reasoning payload isolated`,
+        0.5
+      );
+    }
+    return null;
+  };
 
   const prioritizePreferred = (models: string[]): string[] => {
     if (!options?.preferredModel) return models;
@@ -2878,8 +2920,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.choices?.[0]?.message?.content || '';
-          if (text.trim()) return { text, modelUsed: `Groq (${model})`, keyUsed: 'GROQ_API_KEY', provider: 'groq' };
+          const text = acceptCandidateText(model, data?.choices?.[0]?.message?.content || '');
+          if (text) return { text, modelUsed: `Groq (${model})`, keyUsed: 'GROQ_API_KEY', provider: 'groq' };
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `groq:${model}`, 'groq', 404, `Groq HTTP 404`);
         }
@@ -2908,8 +2950,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.choices?.[0]?.message?.content || '';
-          if (text.trim()) return { text, modelUsed: `Mistral (${model})`, keyUsed: 'MISTRAL_API_KEY', provider: 'mistral' };
+          const text = acceptCandidateText(model, data?.choices?.[0]?.message?.content || '');
+          if (text) return { text, modelUsed: `Mistral (${model})`, keyUsed: 'MISTRAL_API_KEY', provider: 'mistral' };
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `mistral:${model}`, 'mistral', 404, `Mistral HTTP 404`);
         }
@@ -2942,8 +2984,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.choices?.[0]?.message?.content || '';
-          if (text.trim()) return { text, modelUsed: `NVIDIA NIM (${model})`, keyUsed: 'NVIDIA_API_KEY', provider: 'nvidia' };
+          const text = acceptCandidateText(model, data?.choices?.[0]?.message?.content || '');
+          if (text) return { text, modelUsed: `NVIDIA NIM (${model})`, keyUsed: 'NVIDIA_API_KEY', provider: 'nvidia' };
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `nvidia:${model}`, 'nvidia', 404, `NVIDIA NIM HTTP 404`);
         } else if (resp.status === 401 || resp.status === 403 || resp.status === 402) {
@@ -2978,8 +3020,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = extractCohereV2Text(data);
-          if (text.trim()) return { text, modelUsed: `Cohere (${model})`, keyUsed: 'COHERE_API_KEY', provider: 'cohere' };
+          const text = acceptCandidateText(model, extractCohereV2Text(data));
+          if (text) return { text, modelUsed: `Cohere (${model})`, keyUsed: 'COHERE_API_KEY', provider: 'cohere' };
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `cohere:${model}`, 'cohere', 404, `Cohere HTTP 404`);
         } else if (resp.status === 401 || resp.status === 403 || resp.status === 429) {
@@ -3015,8 +3057,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.choices?.[0]?.message?.content || '';
-          if (text.trim()) return { text, modelUsed: `OpenRouter (${model})`, keyUsed: 'OPENROUTER_API_KEY', provider: 'openrouter' };
+          const text = acceptCandidateText(model, data?.choices?.[0]?.message?.content || '');
+          if (text) return { text, modelUsed: `OpenRouter (${model})`, keyUsed: 'OPENROUTER_API_KEY', provider: 'openrouter' };
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `openrouter:${model}`, 'openrouter', 404, `OpenRouter HTTP 404`);
         }
@@ -3045,9 +3087,10 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.result?.response || data?.result?.choices?.[0]?.message?.content || '';
-          if (String(text).trim()) {
-            return { text: String(text), modelUsed: `Cloudflare (${model})`, keyUsed: 'CLOUDFLARE_API_TOKEN', provider: 'cloudflare' };
+          const rawCfText = String(data?.result?.response || data?.result?.choices?.[0]?.message?.content || '');
+          const text = acceptCandidateText(model, rawCfText);
+          if (text) {
+            return { text, modelUsed: `Cloudflare (${model})`, keyUsed: 'CLOUDFLARE_API_TOKEN', provider: 'cloudflare' };
           }
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `cloudflare:${model}`, 'cloudflare', 404, `Cloudflare HTTP 404`);
@@ -3080,8 +3123,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.choices?.[0]?.message?.content || '';
-          if (text.trim()) return { text, modelUsed: `HuggingFace (${model})`, keyUsed: 'HF_TOKEN', provider: 'huggingface' };
+          const text = acceptCandidateText(model, data?.choices?.[0]?.message?.content || '');
+          if (text) return { text, modelUsed: `HuggingFace (${model})`, keyUsed: 'HF_TOKEN', provider: 'huggingface' };
         } else if (resp.status === 402) {
           huggingface402Until = Date.now() + 6 * 3600 * 1000;
           break;
@@ -3115,8 +3158,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.choices?.[0]?.message?.content || '';
-          if (text.trim()) return { text, modelUsed: `Cerebras (${model})`, keyUsed: 'CEREBRAS_API_KEY', provider: 'cerebras' };
+          const text = acceptCandidateText(model, data?.choices?.[0]?.message?.content || '');
+          if (text) return { text, modelUsed: `Cerebras (${model})`, keyUsed: 'CEREBRAS_API_KEY', provider: 'cerebras' };
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `cerebras:${model}`, 'cerebras', 404, `Cerebras HTTP 404`);
         }
@@ -3145,8 +3188,8 @@ export async function callExternalFreeProvider(
         });
         if (resp.ok) {
           const data: any = await resp.json();
-          const text = data?.choices?.[0]?.message?.content || '';
-          if (text.trim()) return { text, modelUsed: `DeepInfra (${model})`, keyUsed: 'DEEPINFRA_API_KEY', provider: 'deepinfra' };
+          const text = acceptCandidateText(model, data?.choices?.[0]?.message?.content || '');
+          if (text) return { text, modelUsed: `DeepInfra (${model})`, keyUsed: 'DEEPINFRA_API_KEY', provider: 'deepinfra' };
         } else if (resp.status === 404) {
           tripCircuitBreaker(registry, `deepinfra:${model}`, 'deepinfra', 404, `DeepInfra HTTP 404`);
         } else if (resp.status === 401 || resp.status === 403 || resp.status === 402) {
@@ -3182,18 +3225,9 @@ export async function callExternalFreeProvider(
         if (resp.ok) {
           const contentType = (resp.headers.get('content-type') || '').toLowerCase();
           const rawBody = await resp.text();
-          let text = parseNonHtmlCompletionBody(rawBody, contentType);
-          if (!text.trim()) {
-            try {
-              const parsed: any = JSON.parse(rawBody);
-              const msg = parsed?.choices?.[0]?.message;
-              const reasoning = typeof msg?.reasoning_content === 'string'
-                ? msg.reasoning_content
-                : (typeof msg?.reasoning === 'string' ? msg.reasoning : '');
-              if (reasoning.trim()) text = reasoning;
-            } catch {}
-          }
-          if (text.trim()) {
+          const rawText = parseNonHtmlCompletionBody(rawBody, contentType);
+          const text = acceptCandidateText(model, rawText);
+          if (text) {
             return { text, modelUsed: `OpenCode Zen (${model})`, keyUsed: 'OPENCODE_API_KEY', provider: 'opencode' };
           }
         } else if (resp.status === 404) {
@@ -3237,7 +3271,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.7'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.8'
             },
             body: JSON.stringify({
               model,
@@ -3251,8 +3285,9 @@ export async function callExternalFreeProvider(
             ovhCooldownMessage = '';
             const contentType = (resp.headers.get('content-type') || '').toLowerCase();
             const rawBody = await resp.text();
-            const text = parseNonHtmlCompletionBody(rawBody, contentType);
-            if (text.trim()) {
+            const rawText = parseNonHtmlCompletionBody(rawBody, contentType);
+            const text = acceptCandidateText(model, rawText);
+            if (text) {
               return {
                 text,
                 modelUsed: `OVHcloud (${model}) [Keyless]`,
@@ -3312,7 +3347,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.7'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.8'
             },
             body: JSON.stringify({
               model,
@@ -3327,8 +3362,9 @@ export async function callExternalFreeProvider(
             pollinationsCooldownMessage = '';
             const contentType = (resp.headers.get('content-type') || '').toLowerCase();
             const rawBody = await resp.text();
-            const text = parseNonHtmlCompletionBody(rawBody, contentType);
-            if (text.trim()) {
+            const rawText = parseNonHtmlCompletionBody(rawBody, contentType);
+            const text = acceptCandidateText(model, rawText);
+            if (text) {
               return {
                 text,
                 modelUsed: `Pollinations (${model}) [Keyless]`,
@@ -3397,9 +3433,10 @@ export async function callExternalFreeProvider(
     for (const model of models.slice(0, 2)) {
       try {
         const res = await callDuckAiCompletion(sanitizedPrompt, model, duckTimeoutMs);
-        if (res.text.trim()) {
+        const acceptedText = acceptCandidateText(model, res.text);
+        if (acceptedText) {
           return {
-            text: res.text,
+            text: acceptedText,
             modelUsed: `Duck.ai (${model}) [Keyless]`,
             keyUsed: 'KEYLESS_NO_AUTH',
             provider: 'duckai'
@@ -3543,7 +3580,7 @@ async function callSingleCustomKeylessEndpoint(
   model: string,
   sanitizedPrompt: string,
   registry: AiModelRegistry,
-  options?: { maxTokens?: number; timeoutMs?: number }
+  options?: { maxTokens?: number; timeoutMs?: number; requireJson?: boolean }
 ): Promise<{
   text: string;
   modelUsed: string;
@@ -3566,7 +3603,7 @@ async function callSingleCustomKeylessEndpoint(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.7'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.8'
       },
       body: JSON.stringify({
         model,
@@ -3584,8 +3621,9 @@ async function callSingleCustomKeylessEndpoint(
     if (resp.ok) {
       const contentType = (resp.headers.get('content-type') || '').toLowerCase();
       const rawBody = await resp.text();
-      const text = parseNonHtmlCompletionBody(rawBody, contentType);
-      if (text.trim()) {
+      const rawText = parseNonHtmlCompletionBody(rawBody, contentType);
+      const checked = validateAiCompletionPayload(rawText, options?.requireJson);
+      if (checked.ok) {
         const latencyMs = Date.now() - started;
         ep.consecutiveFailures = 0;
         ep.cooldownUntil = undefined;
@@ -3597,7 +3635,7 @@ async function callSingleCustomKeylessEndpoint(
         }
         saveAiModelRegistry(registry);
         return {
-          text,
+          text: checked.text,
           modelUsed: `${ep.name} (${model}) [Keyless]`,
           keyUsed: 'KEYLESS_CUSTOM',
           provider: 'custom',
@@ -3605,8 +3643,13 @@ async function callSingleCustomKeylessEndpoint(
           sourceKey: `custom:${ep.id}`
         };
       }
-      ep.lastError = `${model}: 빈 본문 또는 HTML 응답 격리`;
-      tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, 502, ep.lastError, 2);
+      if (rawText.trim() && options?.requireJson) {
+        ep.lastError = `${model}: JSON 형식 미충족 또는 추론 미완성 응답 격리`;
+        tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, 422, ep.lastError, 0.5);
+      } else {
+        ep.lastError = `${model}: 빈 본문 또는 HTML 응답 격리`;
+        tripCircuitBreaker(registry, bKey, `custom:${ep.id}` as any, 502, ep.lastError, 2);
+      }
       return null;
     }
 
@@ -3671,6 +3714,7 @@ export async function callUnifiedKeylessPool(
     preferAlternateAfter?: string | null;
     registry?: AiModelRegistry;
     bypassEnabledCheck?: boolean;
+    requireJson?: boolean;
   }
 ): Promise<{
   text: string;
@@ -3699,7 +3743,8 @@ export async function callUnifiedKeylessPool(
           maxTokens: options?.maxTokens,
           timeoutMs,
           maxCooldownWaitMs: 0,
-          bypassEnabledCheck: options?.bypassEnabledCheck
+          bypassEnabledCheck: options?.bypassEnabledCheck,
+          requireJson: options?.requireJson
         });
         if (res && res.text) {
           return { ...res, sourceKey: cand.sourceKey };
@@ -3709,7 +3754,8 @@ export async function callUnifiedKeylessPool(
         if (!ep || !ep.enabled) continue;
         const res = await callSingleCustomKeylessEndpoint(ep, cand.modelId, sanitizedPrompt, registry, {
           maxTokens: options?.maxTokens,
-          timeoutMs
+          timeoutMs,
+          requireJson: options?.requireJson
         });
         if (res && res.text) {
           return res;
@@ -3742,7 +3788,8 @@ export async function callUnifiedKeylessPool(
         maxTokens: options?.maxTokens,
         timeoutMs,
         maxCooldownWaitMs,
-        bypassEnabledCheck: options?.bypassEnabledCheck
+        bypassEnabledCheck: options?.bypassEnabledCheck,
+        requireJson: options?.requireJson
       });
       if (res && res.text) {
         return { ...res, sourceKey: cand.sourceKey };
@@ -3808,7 +3855,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.127.7'
+        'User-Agent': 'WindowsFixWizard-Probe/3.127.8'
       },
       body: JSON.stringify({
         model,
@@ -4010,11 +4057,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.7' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.8' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.7' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.8' },
           extraBody: { private: true }
         }
       };

@@ -35,7 +35,7 @@ function getLinkRepairAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.127.7';
+  return '3.127.8';
 }
 const LINK_REPAIR_APP_VERSION = getLinkRepairAppVersion();
 
@@ -1603,7 +1603,8 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       const keylessRes = await callUnifiedKeylessPool(safeExternalPrompt, {
         registry,
         timeoutMs: 18000,
-        maxTokens: 900
+        maxTokens: 900,
+        requireJson: true
       });
       if (keylessRes?.text) {
         recordRegistryUsage(keylessRes.provider, keylessRes.modelUsed, false);
@@ -1636,7 +1637,8 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       const res = await callExternalFreeProvider(pid, safeExternalPrompt, {
         registry,
         timeoutMs: 16000,
-        maxTokens: 900
+        maxTokens: 900,
+        requireJson: true
       });
       if (res?.text) {
         recordRegistryUsage(pid, res.modelUsed, false);

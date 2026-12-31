@@ -1,6 +1,19 @@
-# Patch Note - System Update (v3.127.7)
+# Patch Note - System Update (v3.127.8)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.8] - 2026-12-31 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **AI 추론(`reasoning`) 원문 누출 및 `[Engine Sync] JSON parse issue` 근본 수정 (`lib/ai-resilience-router.ts`, `src/utils/safeFetch.ts`)**:
+  - `parseNonHtmlCompletionBody` 및 `opencode` 응답 파서가 `message.content`가 비어 있을 때 `reasoning`/`reasoning_content` 안에 `{` 또는 `[` 문자가 포함되기만 하면 미완성 영어 추론 텍스트(`"We need answer JSON array..."` 등)를 그대로 반환하던 버그를 수정했습니다. 이제 `extractStructuredJsonFromReasoning`으로 실제 유효한 JSON 객체/배열이 추출되는 경우에만 반환하며, 미완성 추론 텍스트는 빈 응답으로 처리합니다.
+  - `src/utils/safeFetch.ts`에 `tryParseAiJson`·`isUsableAiJsonValue`를 추가하고, `<think>`/`<reasoning>` 태그 제거·코드펜스 우선 파싱·다중 `{`/`[` 오프셋 스캔을 도입해 본문 앞의 `[2]` 같은 산문 대괄호 때문에 후속 JSON 파싱이 실패하던 문제를 해결했습니다.
+- **JSON 필수 호출(`requireJson`) 검증 및 동일 패스 즉시 모델 페일오버 (`lib/ai-resilience-router.ts`, `server.ts`, `scripts/github-collector.ts`, `lib/link-repair-engine.ts`)**:
+  - `callExternalFreeProvider`, `callSingleCustomKeylessEndpoint`, `callUnifiedKeylessPool`에 `requireJson` 옵션을 도입해 JSON이 아닌 산문/추론 응답을 반환한 특정 모델만 30분 단위 서킷 브레이커(`HTTP 422`)로 격리하고, 공용 게이트웨이의 정상 형제 모델을 오염시키지 않은 채 같은 패스 내에서 다음 정상 모델로 즉시 페일오버하도록 개선했습니다.
+  - `runAiSyncInternal`의 토큰 상한을 `2800` → `4096`으로 상향하고, Gemini 응답 사전 JSON 검증, 다중 래퍼 키(`guides`/`items`/`results` 등) 추출, 파싱 성공 후 사용량 메트릭 기록 및 비치명적 스킵 로그 정리(`console.log`)를 반영했습니다.
+- **이슈 저장소 스키마 허용 키 화이트리스트 정규화 (`server.ts`)**: `normalizeIssueFields`에 `KNOWN_ISSUE_ALLOWED_KEYS` 필터와 `symp*` 오탈자 키 자동 복구를 적용해 AI 응답의 미등록/오탈자 키(`"sympt음"` 등)가 `data/issues.json`과 `src/data/knownIssues.ts`로 유입되어 TypeScript 빌드가 실패하는 일을 원천 차단했습니다.
 
 ---
 

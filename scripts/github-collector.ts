@@ -486,7 +486,8 @@ JSON Schema:
         maxTokens: 4096,
         timeoutMs: 36000,
         maxCooldownWaitMs: 48000,
-        preferAlternateAfter
+        preferAlternateAfter,
+        requireJson: true
       });
       if (unifiedPrimary && unifiedPrimary.text) {
         textOut = unifiedPrimary.text;
@@ -518,7 +519,7 @@ JSON Schema:
         .filter((p): p is Exclude<ProviderId, 'gemini'> => p !== 'gemini' && !KEYLESS_PROVIDER_IDS.includes(p));
       for (const providerId of keyedProviders) {
         console.log(`🔄 Attempting external free-tier failover via ${providerId.toUpperCase()}...`);
-        const extRes = await callExternalFreeProvider(providerId, externalPrompt, { registry, maxTokens: 4096, timeoutMs: 32000 });
+        const extRes = await callExternalFreeProvider(providerId, externalPrompt, { registry, maxTokens: 4096, timeoutMs: 32000, requireJson: true });
         if (extRes && extRes.text) {
           textOut = extRes.text;
           modelOut = extRes.modelUsed;
@@ -536,7 +537,8 @@ JSON Schema:
           maxTokens: 4096,
           timeoutMs: 36000,
           maxCooldownWaitMs: 48000,
-          preferAlternateAfter
+          preferAlternateAfter,
+          requireJson: true
         });
         if (unifiedFallback && unifiedFallback.text) {
           textOut = unifiedFallback.text;
@@ -561,7 +563,8 @@ JSON Schema:
             registry,
             maxTokens: 4096,
             timeoutMs: 36000,
-            maxCooldownWaitMs: 12000
+            maxCooldownWaitMs: 12000,
+            requireJson: true
           });
           if (retryUnified && retryUnified.text) {
             textOut = retryUnified.text;
