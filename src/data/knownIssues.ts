@@ -68800,6 +68800,47 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798677692728-0"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x80070520",
+    "title": "로그온 시 계정/프로필 접근 거부(0x80070520): SID 및 프로필 경로 권한 점검",
+    "title_en": "Logon access denied (0x80070520): check SID and profile folder permissions",
+    "symptoms": "로그인 또는 도메인/네트워크 계정 접근 시 0x80070520(지정된 로그온 세션이 없습니다 또는 관련 접근 거부 계열)이 발생하고, 사용자 프로필 폴더나 계정 SID 매핑이 손상되어 프로필 로드/액세스가 실패하는 상황. 계정 자체는 존재하지만 프로필 경로 권한이 잘못된 경우.",
+    "symptoms_en": "Sign-in or domain/network account access fails with 0x80070520 (no such logon session or related access-denied behavior); the user profile folder or SID-to-profile mapping may be corrupted, causing profile load/access failure even though the account exists.",
+    "script": "Get-LocalUser | Select-Object Name,SID,Enabled,Description\nGet-ChildItem 'C:\\Users' -Directory | Select-Object Name,LastWriteTime\nGet-Acl 'C:\\Users\\<프로필폴더명>' | Format-List",
+    "manualSteps": [
+      "해당 계정이 로컬/도메인 계정으로 존재하는지 확인하고, 프로필 폴더 경로가 실제 사용자 폴더와 일치하는지 확인합니다.",
+      "관리자 PowerShell에서 Get-LocalUser와 Get-Acl로 SID 및 프로필 폴더 권한을 확인하고, 권한이 잘못 설정된 경우 조직 정책에 따라 관리자 권한으로 필요한 권한만 복구합니다.",
+      "로그온 실패가 지속되면 새 임시 프로필로 로그인해 계정/프로필 문제를 분리하고, 도메인 계정이면 도메인 컨트롤러 및 그룹 정책 상태를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Verify the account exists as a local/domain account and that the profile folder path matches the actual user folder.",
+      "Use Get-LocalUser and Get-Acl in an elevated PowerShell to check SID and profile folder permissions; restore only required permissions as administrator according to organizational policy.",
+      "If sign-in still fails, test with a new temporary profile to isolate account/profile issues; for domain accounts, check domain controller and group policy status."
+    ],
+    "searchKeywords": [
+      "0x80070520",
+      "로그온 접근 거부",
+      "사용자 프로필",
+      "SID",
+      "프로필 권한"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/turn-on-automatic-logon"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T12:49:13.563+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-31T12:49:13.563+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798688953660-0"
   }
 ];
 
