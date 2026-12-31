@@ -19991,7 +19991,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/read-small-memory-dump-file"
+      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19999,10 +19999,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T17:00:46.348+09:00",
-    "updatedAt": "2026-12-30T18:13:52.431+09:00",
+    "updatedAt": "2026-12-31T17:19:44.821+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -20195,7 +20195,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Ensure WinRM service is running on both the client and the server."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/powershell"
+      "https://learn.microsoft.com/en-us/windows/win32/secauthn/credential-security-support-provider",
+      "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20207,10 +20208,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "createdAt": "2026-04-22T10:43:59.738Z",
     "category": "네트워크",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-12-31T02:06:25.441+09:00",
+    "updatedAt": "2026-12-31T17:19:44.821+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00",
+    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00",
     "searchKeywords": [
       "0x80090350",
       "네트워크",
@@ -22155,7 +22156,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Check if third-party backup solutions are conflicting with the VSS provider."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/x64-windows-not-support-16-bit-programs"
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -22166,10 +22167,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "category": "파일 시스템/저장소",
     "createdAt": "2026-04-21T09:32:14.328Z",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-12-31T09:39:38.950+09:00",
+    "updatedAt": "2026-12-31T17:19:44.821+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T09:39:38.950+09:00"
+    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00"
   },
   {
     "id": "ai-1777612236140-2",
@@ -68958,6 +68959,47 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798705100631-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890005",
+    "title": "Realtek/Intel SST 드라이버 누락으로 인한 사운드 장치 미검출",
+    "title_en": "Realtek/Intel SST Driver Missing Causing Audio Device Undetection",
+    "symptoms": "사운드 장치가 장치 관리자에서 보이지 않거나 '오디오 장치' 아래에 표시되지 않습니다. 시스템 정보에서 Intel SST Audio 장치가 목록에서 빠지며, 오류 코드 0x88890005와 함께 Code 10 또는 Code 43이 자주 동반됩니다. 주로 최신 업데이트 후 드라이버가 제거되거나, SST(Stationary Sound Technology) 펌웨어가 로드되지 않을 때 발생합니다.",
+    "symptoms_en": "Audio device does not appear in Device Manager or under 'Sound devices'. Intel SST Audio device is missing from system info, frequently accompanied by Error code 0x88890005 and Code 10 or Code 43. Often occurs after a recent update where the driver is removed or SST firmware fails to load.",
+    "script": "Get-ChildItem \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SideShow\" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force",
+    "manualSteps": [
+      "1. 드라이버 재설치: 장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러'를展开, 누락된 장치를 우클릭하여 '드라이버 소프트웨어 삭제' 후 재부팅하면 Windows가 자동으로 재설치합니다.",
+      "2. 인텔 SST 드라이버 패키지 확인: 인텔 공식 지원 페이지에서 'Intel Smart Sound Technology Driver'를 다운로드하여 수동 설치합니다.",
+      "3. BIOS 업데이트: mainboard BIOS에 SST 관련 펌웨어가 포함되어 있을 수 있으니 최신 버전으로 업데이트합니다."
+    ],
+    "manualSteps_en": [
+      "1. Reinstall driver: In Device Manager, expand 'Sound, video and game controllers', right-click the missing device, select 'Uninstall device', then reboot. Windows will auto-reinstall.",
+      "2. Check Intel SST driver package: Download 'Intel Smart Sound Technology Driver' from the official Intel support page for manual installation.",
+      "3. BIOS update: Update mainboard BIOS as it may contain SST-related firmware; check for the latest version."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "Intel SST",
+      "0x88890005",
+      "audio device undetected",
+      "Code 10"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-31T18:10:30.110+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798708230229-0",
+    "lastLinkCheckAt": "2026-12-31T18:10:32.788+09:00"
   }
 ];
 

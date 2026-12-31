@@ -1,16 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-31T08:18:36.630Z",
+  "lastCollectedAt": "2026-12-31T09:10:52.379Z",
   "modelUsed": "Pollinations (gpt-oss) [Keyless]",
   "targetCategory": "오디오/사운드",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1747,
+  "totalIssuesCount": 1748,
   "newIssues": [
     {
-      "id": "ai-cron-1798705100631-0",
-      "code": "0x8889001B",
-      "title": "WASAPI 독점 모드 오디오 끝점 재열거 실패",
+      "id": "ai-cron-1798708230229-0",
+      "code": "0x88890005",
+      "title": "Realtek/Intel SST 드라이버 누락으로 인한 사운드 장치 미검출",
       "category": "오디오/사운드"
     }
   ],
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup"
 }
