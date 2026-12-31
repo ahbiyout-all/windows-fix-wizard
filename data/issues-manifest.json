@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T09:40:26.715+09:00",
-  "totalCount": 1741,
+  "generatedAt": "2026-12-31T09:41:33.015+09:00",
+  "totalCount": 1744,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "276fc374dfa7",
-  "mirrorBytes": 5623584,
-  "searchIndexBytes": 1168434,
-  "totalShardBytes": 5204840,
+  "datasetHash": "e0601747f6fd",
+  "mirrorBytes": 5634103,
+  "searchIndexBytes": 1170543,
+  "totalShardBytes": 5214605,
   "shardCount": 12,
   "largestShardBytes": 1218562,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1741,
+    "전체": 1744,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -23,8 +23,8 @@
     "성능/프리징": 119,
     "정품인증": 99,
     "파일 시스템/저장소": 97,
-    "계정/로그인": 68,
-    "오디오/사운드": 69,
+    "계정/로그인": 70,
+    "오디오/사운드": 70,
     "디스플레이/그래픽": 83
   },
   "categories": [
@@ -43,15 +43,15 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1741,
-    "githubCollected": 734,
+    "total": 1744,
+    "githubCollected": 737,
     "coreSeed": 12,
     "localEngine": 995
   },
   "harvestStats": {
-    "todayCount": 2,
-    "rolling24hCount": 114,
-    "latestAt": "2026-12-31 02:04",
+    "todayCount": 5,
+    "rolling24hCount": 117,
+    "latestAt": "2026-12-31 09:41",
     "firstAt": "2026-04-19 22:44",
     "dailyHistory": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "date": "2026-12-31",
-        "count": 2
+        "count": 5
       }
     ]
   },
@@ -256,28 +256,28 @@
     {
       "category": "오디오/사운드",
       "slug": "audio",
-      "totalCount": 69,
-      "totalBytes": 223955,
+      "totalCount": 70,
+      "totalBytes": 227528,
       "parts": [
         {
           "file": "audio.json",
-          "count": 69,
-          "bytes": 223955,
-          "hash": "ceda69db2369"
+          "count": 70,
+          "bytes": 227528,
+          "hash": "6b3ac1a27202"
         }
       ]
     },
     {
       "category": "계정/로그인",
       "slug": "account-login",
-      "totalCount": 68,
-      "totalBytes": 255469,
+      "totalCount": 70,
+      "totalBytes": 261661,
       "parts": [
         {
           "file": "account-login.json",
-          "count": 68,
-          "bytes": 255469,
-          "hash": "127b46b84c27"
+          "count": 70,
+          "bytes": 261661,
+          "hash": "08ec2cf3b0cc"
         }
       ]
     }

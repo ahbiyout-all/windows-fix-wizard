@@ -1,21 +1,28 @@
 {
-  "lastCollectedAt": "2026-12-30T17:04:54.225Z",
+  "lastCollectedAt": "2026-12-31T00:41:33.544Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "스토어/앱",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 1741,
+  "targetCategory": "계정/로그인",
+  "newlyAddedCount": 3,
+  "totalIssuesCount": 1744,
   "newIssues": [
     {
-      "id": "gh-0xc00f4275-myadyvqk-1",
-      "code": "0xC00F4275",
-      "title": "오디오 드라이버 패키지 설치 실패 (0xC00F4275): Windows Update/드라이버 배포에서 사운드 엔드포인트 등록 오류",
+      "id": "ai-cron-1798677649593-0",
+      "code": "Temp Profile",
+      "title": "임시 사용자 프로필 로그인",
+      "category": "계정/로그인"
+    },
+    {
+      "id": "ai-cron-1798677670697-0",
+      "code": "0x88890020",
+      "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실과 재연결 후 무음",
       "category": "오디오/사운드"
     },
     {
-      "id": "gh-audclnt-e-out-of-order-myadyz2n-2",
-      "code": "AUDCLNT_E_OUT_OF_ORDER",
-      "title": "WASAPI 오디오 스트림 초기화 실패 (AUDCLNT_E_OUT_OF_ORDER): 오디오 끝점 형식/타임라인 불일치로 앱 무음 및 끊김",
-      "category": "오디오/사운드"
+      "id": "ai-cron-1798677692728-0",
+      "code": "0x80090016",
+      "title": "Windows Hello PIN 재설정 실패: TPM에 저장된 키 컨테이너가 손상되어 PIN 로그인이 안 되는 문제",
+      "category": "계정/로그인"
     }
-  ]
+  ],
+  "source": "watchdog-catchup"
 }

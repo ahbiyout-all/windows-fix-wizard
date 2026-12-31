@@ -68653,5 +68653,129 @@ export const KNOWN_ISSUES: KnownIssue[] = [
     "updatedAt": "2026-12-30T17:04:54.225Z",
     "verifiedAt": "2026-12-30T17:04:54.225Z",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "Temp Profile",
+    "title": "임시 사용자 프로필 로그인",
+    "title_en": "Temporary user profile logon",
+    "symptoms": "로그인 후 데스크톨이 표시되지만 파일 및 설정이 로드되지 않음. '임시 프로필' 메시지 표시. 사용자 폴더 아래에 .bak 폴더가 생성되어 기존 프로필이 백업됨. 재부팅 시 프로필이 초기화됨.",
+    "symptoms_en": "Desktop appears after login but files and settings fail to load. 'Temporary profile' message displayed. .bak folder created under user folder, backing up existing profile. Profile resets on reboot.",
+    "script": "Remove-Item -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\" -Recurse | Where-Object {$_.GetValue('ProfileImagePath') -match '.bak'} | ForEach-Object { Remove-Item $_.PsPath -ErrorAction SilentlyContinue }",
+    "manualSteps": [
+      "레지스트리 ProfileList에서 .bak 항목 삭제: Win + R, regedit 입력, HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList 이동",
+      "삭제 후 시스템 재부팅하여 정상 프로필 로드 확인"
+    ],
+    "manualSteps_en": [
+      "Delete .bak items from registry ProfileList: Win + R, regedit, navigate to HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList",
+      "Restart system after deletion to verify normal profile logon"
+    ],
+    "searchKeywords": [
+      "임시 프로필",
+      "Temp Profile",
+      ".bak",
+      "사용자 프로필 복구"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/support-tools/scripts-to-cleanup-profile-folder-information-and-prevent-temp-user-profiles-from-being-created"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T09:40:49.529+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-31T09:40:49.529+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798677649593-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890020",
+    "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실과 재연결 후 무음",
+    "title_en": "HDMI/DisplayPort monitor audio endpoint missing and silence after reconnect",
+    "symptoms": "HDMI 또는 DisplayPort로 연결된 모니터/TV에서 소리가 나지 않고, 소리 설정에서 해당 모니터 오디오 장치가 사라지거나 재연결 후에도 나타나지 않습니다. 그래픽 드라이버의 오디오 엔드포인트 등록 실패, 케이블/포트 협상 문제, 또는 Windows가 모니터 오디오 끝점을 다시 열거하지 못하는 경우가 원인입니다. 내장 스피커는 정상일 수 있어 출력 경로 문제로 구분됩니다.",
+    "symptoms_en": "No sound is produced from an HDMI or DisplayPort-connected monitor/TV, and the monitor audio device disappears from Sound settings or does not reappear after reconnecting. Causes include failure to register the graphics driver's audio endpoint, cable/port negotiation issues, or Windows failing to re-enumerate the monitor audio endpoint. Internal speakers may work normally, which helps identify an output-path problem.",
+    "script": "$ErrorActionPreference = 'Stop'\nGet-PnpDevice -Class AudioEndpoint, Media -Status OK | Select-Object FriendlyName, InstanceId, Status | Format-Table -AutoSize\nGet-PnpDevice -Class Display, Monitor | Select-Object FriendlyName, InstanceId, Status | Format-Table -AutoSize\nGet-CimInstance -Namespace root/wmi -ClassName WmiMonitorID -ErrorAction SilentlyContinue | Select-Object InstanceName, ManufacturerName, ProductCodeID",
+    "manualSteps": [
+      "모니터/TV 입력 소스와 HDMI/DP 케이블을 확인하고, 다른 포트 또는 케이블로 교체해 오디오 장치가 다시 나타나는지 확인합니다.",
+      "그래픽 드라이버를 제조사 공식 버전으로 업데이트하거나 롤백한 뒤 재부팅하고, 소리 설정에서 모니터 오디오 장치를 기본 출력으로 선택합니다.",
+      "Windows 오디오 서비스와 엔드포인트 빌더 서비스를 재시작하고, 장치 관리자에서 모니터/그래픽 관련 오디오 장치를 사용 안 함 후 다시 사용합니다.",
+      "재연결 후에도 장치가 없으면 모니터 오디이 설정을 확인하고, BIOS/UEFI의 내장 그래픽/외부 디스플레이 출력 설정을 점검합니다."
+    ],
+    "manualSteps_en": [
+      "Check the monitor/TV input source and HDMI/DP cable, then try another port or cable to see whether the audio device reappears.",
+      "Update or roll back the graphics driver to the manufacturer-provided version, reboot, and select the monitor audio device as the default output in Sound settings.",
+      "Restart the Windows Audio and Endpoint Builder services, then in Device Manager disable and re-enable the monitor/graphic-related audio device.",
+      "If the device still does not appear, check the monitor audio settings and BIOS/UEFI settings for integrated graphics/external display output."
+    ],
+    "searchKeywords": [
+      "HDMI audio missing",
+      "DisplayPort audio endpoint",
+      "monitor audio not detected",
+      "Windows 11 HDMI sound",
+      "Windows 10 DisplayPort audio"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T09:41:10.637+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-31T09:41:10.637+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798677670697-0"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0x80090016",
+    "title": "Windows Hello PIN 재설정 실패: TPM에 저장된 키 컨테이너가 손상되어 PIN 로그인이 안 되는 문제",
+    "title_en": "Windows Hello PIN reset fails because the TPM key container is corrupted and PIN sign-in is unavailable",
+    "symptoms": "Windows 11/10에서 PIN으로 로그인하려 하면 'Windows Hello를 사용할 수 없음' 또는 PIN 재설정 화면이 반복되고, 설정 > 계정 > 로그인 옵션에서 PIN 변경/재설정이 실패합니다. 이벤트 뷰어에 TPM 관련 오류가 남고, 같은 계정으로 다른 기기에서는 정상 동작하는 경우 TPM 내부 키 컨테이너(예: Microsoft Passport/Hello 키) 손상이나 TPM 상태 불일치가 원인일 수 있습니다. 기존 0x80090016 사례와 달리 여기서는 TPM 소유권/보안 부팅 자체보다 Hello 키 저장소의 재등록이 필요한 상황을 다룹니다.",
+    "symptoms_en": "On Windows 11/10, signing in with a PIN repeatedly shows 'Windows Hello is unavailable' or loops back to PIN setup, and Settings > Accounts > Sign-in options fails to change or reset the PIN. TPM-related events may appear in Event Viewer. If the same account works on another device, the Microsoft Passport/Hello key container stored in the TPM may be corrupted or out of sync. Unlike some TPM ownership/secure-boot cases, this guide focuses on re-registering the Hello credential after the key container is damaged.",
+    "script": "Get-Tpm | Format-List TpmPresent, TpmReady, TpmEnabled, TpmActivated, TpmOwned\nGet-WinEvent -LogName 'Microsoft-Windows-TPM-WMI/Operational' -MaxEvents 20 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, LevelDisplayName, Message",
+    "manualSteps": [
+      "먼저 현재 로그인할 수 있는 다른 인증 방법(암호 또는 보안 키)으로 로그인한 뒤, 설정 > 계정 > 로그인 옵션에서 Windows Hello PIN 항목의 상태를 확인합니다.",
+      "관리자 권한 PowerShell에서 Get-Tpm으로 TPM 존재/준비/활성화 상태를 확인하고, TPM-WMI 운영 로그에서 최근 오류를 확인합니다. TPM이 준비되지 않았다면 제조사 BIOS/UEFI에서 TPM이 활성화되어 있는지 확인합니다.",
+      "PIN 재설정을 다시 시도합니다. 계속 실패하면 Microsoft 계정 또는 직장/학교 계정에서 해당 기기의 Windows Hello 등록을 해제하는 절차를 안내받은 뒤 재등록합니다. 회사/학교 기기라면 조건부 액세스 정책 때문에 로컬에서 임의로 제거하지 말고 IT 관리자에게 문의합니다.",
+      "TPM 초기화나 보안 부팅 변경은 데이터/자격 증명에 영향을 줄 수 있으므로, 중요한 데이터가 백업되어 있고 조직 정책이 허용하는 경우에만 IT 지시의 순서로 진행합니다."
+    ],
+    "manualSteps_en": [
+      "Sign in with another available method (password or security key), then check the status of the Windows Hello PIN under Settings > Accounts > Sign-in options.",
+      "In an elevated PowerShell, run Get-Tpm to check TPM presence, readiness, and activation, and review the Microsoft-Windows-TPM-WMI/Operational log for recent errors. If TPM is not ready, verify that TPM is enabled in the manufacturer BIOS/UEFI.",
+      "Try resetting the PIN again. If it still fails, follow guidance to remove the device's Windows Hello registration and re-enroll it for your Microsoft or work/school account. On work/school devices, do not remove it locally if conditional access policies apply; contact IT.",
+      "Only if data is backed up and organizational policy allows, proceed with TPM clearance or secure-boot changes only under IT instructions, because these can affect credentials and data."
+    ],
+    "searchKeywords": [
+      "Windows Hello PIN",
+      "TPM",
+      "0x80090016",
+      "PIN 재설정",
+      "Windows Hello 등록 해제"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T09:41:32.616+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-31T09:41:32.616+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798677692728-0"
   }
 ];
