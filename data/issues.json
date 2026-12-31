@@ -15163,7 +15163,7 @@
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00",
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -21190,8 +21190,8 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/access-computer-after-administrator-disabled",
       "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility",
       "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIUShgkwWk_gtSJel06SzFH3Y5eyvMHcd5bIJEpD5U5R2zm8DZwMIjDr_9Q1y4AbhuHcwmTvaBOk8LU73Dk68dL3S4VIQfqlnwNKJzq1nMBIUU_W5nicRhiVJEnD54V5kAtZAhHQ==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21200,13 +21200,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-05-18T13:01:48.083+09:00",
-    "updatedAt": "2027-01-01T02:20:17.434+09:00",
-    "brokenLinks": [
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIUShgkwWk_gtSJel06SzFH3Y5eyvMHcd5bIJEpD5U5R2zm8DZwMIjDr_9Q1y4AbhuHcwmTvaBOk8LU73Dk68dL3S4VIQfqlnwNKJzq1nMBIUU_W5nicRhiVJEnD54V5kAtZAhHQ==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "updatedAt": "2027-01-01T08:41:56.031+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1789355662703-1",
@@ -21283,15 +21280,13 @@
     "title": "Windows 11 24H2 DCOM 구성 권한 오류로 인한 시스템 지연",
     "script": "Get-EventLog -LogName System -EntryType Error -Source \"Microsoft-Windows-DistributedCOM\" | Select-Object -First 5",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/event-10016-logged-when-accessing-dcom"
     ],
     "_aiReclassifiedAt": "2026-05-04T10:29:02.813Z",
-    "updatedAt": "2026-08-10T16:55:27.354+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "updatedAt": "2027-01-01T08:41:56.031+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21315,7 +21310,7 @@
       "Check 'Attempt to remove the driver for this device' and click Uninstall."
     ],
     "sourceUrls": [
-      "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x3b--system-service-exception"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21323,12 +21318,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-02T18:00:50.759+09:00",
-    "updatedAt": "2026-08-10T16:55:27.471+09:00",
-    "brokenLinks": [
-      "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "updatedAt": "2027-01-01T08:41:56.031+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21402,7 +21395,7 @@
       "Restart the computer."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21411,12 +21404,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T07:14:51.337Z",
-    "updatedAt": "2026-08-10T16:55:27.725+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "updatedAt": "2027-01-01T08:41:56.031+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21460,7 +21451,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21501,7 +21492,7 @@
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21542,7 +21533,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21583,7 +21574,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21620,7 +21611,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21655,7 +21646,7 @@
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21699,7 +21690,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21790,7 +21781,7 @@
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21830,7 +21821,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21870,7 +21861,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -22427,7 +22418,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/unexpectedstoreexception-on-windows-11-23h2/4e375836-3982-4916-836e-73130453d0e9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:38.950+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1777621666810-21",
@@ -22738,7 +22729,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/file-explorer-hangs-when-right-click-context-menu"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:31.850+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1779710462838-3",
@@ -22780,7 +22771,7 @@
       "https://www.windowslatest.com/2024/10/05/microsoft-blocks-windows-11-24h2-upgrade-for-pcs-with-broken-cameras/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.028+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1779868896875-2",
@@ -22822,7 +22813,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/bitlocker-performance-loss-software-vs-hardware/a7f85db2-0d12-4217-ae7c-d6b9bc662650"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.327+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1776684426835-0",
@@ -22860,7 +22851,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-0x80070718-when-creating-files-on-share"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.272+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1785481351772-1",
@@ -22900,7 +22891,7 @@
       "https://www.neowin.net/news/microsoft-blocks-windows-11-24h2-upgrade-for-devices-with-certain-intel-ipu-drivers/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.650+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1777787182054-0",
@@ -22939,7 +22930,7 @@
       "https://answers.microsoft.com/en-us/xbox/forum/all/error-code-0x803fb107-on-microsoft-store/f00b634d-1763-4475-a831-f18c66068307"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.766+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1777621670067-30",
@@ -22978,7 +22969,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/no-logon-servers-available-error-domain-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.996+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1777612239300-13",
@@ -23015,7 +23006,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/install-realtek-audio-driver-failure-0x000000ff/388e22f2-d615-4672-871d-55c3c04f4459"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.017+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1776685794751-1",
@@ -23053,7 +23044,7 @@
       "https://learn.microsoft.com/en-us/windows/win32/etw/error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.246+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1779355233936-0",
@@ -23098,7 +23089,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-freezes-event-id-129-reset-to-device/b4b3975a-5d15-4fa7-8547-9759ff8b9598"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.293+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1789004833133-0",
@@ -23140,7 +23131,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/51448"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:35.447+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1777621661975-12",
@@ -23177,7 +23168,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/system-interrupts-causing-high-cpu/09930f40-3a36-4074-8b65-e9f02908f575"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.544+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1785894419203-1",
@@ -23211,7 +23202,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/legacy-app-compatibility-issues-in-windows-11"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:35.750+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-1776764238921-0",
@@ -23249,7 +23240,7 @@
       "https://support.microsoft.com/en-us/topic/the-user-profile-service-failed-the-logon-error-message-appears-49520445-5643-a602-0925-fd3420377e82"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:36.137+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
   },
   {
     "id": "ai-cron-1783396933418-2",
