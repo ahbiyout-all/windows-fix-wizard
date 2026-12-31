@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T08:43:32.202+09:00",
+  "generatedAt": "2026-12-31T09:40:26.715+09:00",
   "totalCount": 1741,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "37de4f638ee4",
-  "mirrorBytes": 5616014,
-  "searchIndexBytes": 1165987,
-  "totalShardBytes": 5198486,
+  "datasetHash": "276fc374dfa7",
+  "mirrorBytes": 5623584,
+  "searchIndexBytes": 1168434,
+  "totalShardBytes": 5204840,
   "shardCount": 12,
-  "largestShardBytes": 1216605,
+  "largestShardBytes": 1218562,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
@@ -117,13 +117,13 @@
       "category": "시스템/블루스크린",
       "slug": "system-bsod",
       "totalCount": 424,
-      "totalBytes": 1216605,
+      "totalBytes": 1218562,
       "parts": [
         {
           "file": "system-bsod.json",
           "count": 424,
-          "bytes": 1216605,
-          "hash": "64725efd97de"
+          "bytes": 1218562,
+          "hash": "9acf27249212"
         }
       ]
     },
@@ -131,13 +131,13 @@
       "category": "네트워크",
       "slug": "network",
       "totalCount": 210,
-      "totalBytes": 568280,
+      "totalBytes": 569225,
       "parts": [
         {
           "file": "network.json",
           "count": 210,
-          "bytes": 568280,
-          "hash": "691743725f7b"
+          "bytes": 569225,
+          "hash": "a8539e521f65"
         }
       ]
     },
@@ -145,13 +145,13 @@
       "category": "보안/백신",
       "slug": "security-av",
       "totalCount": 185,
-      "totalBytes": 583799,
+      "totalBytes": 585230,
       "parts": [
         {
           "file": "security-av.json",
           "count": 185,
-          "bytes": 583799,
-          "hash": "7d9e494a8555"
+          "bytes": 585230,
+          "hash": "663a2fc94ca8"
         }
       ]
     },
@@ -159,13 +159,13 @@
       "category": "업데이트",
       "slug": "update",
       "totalCount": 138,
-      "totalBytes": 411161,
+      "totalBytes": 411211,
       "parts": [
         {
           "file": "update.json",
           "count": 138,
-          "bytes": 411161,
-          "hash": "6609542c046a"
+          "bytes": 411211,
+          "hash": "fc693096322d"
         }
       ]
     },
@@ -173,13 +173,13 @@
       "category": "하드웨어/드라이버",
       "slug": "hardware-driver",
       "totalCount": 130,
-      "totalBytes": 392254,
+      "totalBytes": 392443,
       "parts": [
         {
           "file": "hardware-driver.json",
           "count": 130,
-          "bytes": 392254,
-          "hash": "a1f11afab77b"
+          "bytes": 392443,
+          "hash": "1ec07749f65d"
         }
       ]
     },
@@ -187,13 +187,13 @@
       "category": "스토어/앱",
       "slug": "store-app",
       "totalCount": 119,
-      "totalBytes": 345556,
+      "totalBytes": 345885,
       "parts": [
         {
           "file": "store-app.json",
           "count": 119,
-          "bytes": 345556,
-          "hash": "ceb6d08212b0"
+          "bytes": 345885,
+          "hash": "7006c474b3d9"
         }
       ]
     },
@@ -201,13 +201,13 @@
       "category": "성능/프리징",
       "slug": "performance",
       "totalCount": 119,
-      "totalBytes": 360831,
+      "totalBytes": 361861,
       "parts": [
         {
           "file": "performance.json",
           "count": 119,
-          "bytes": 360831,
-          "hash": "e260a8b8965f"
+          "bytes": 361861,
+          "hash": "6579af2bdb92"
         }
       ]
     },
@@ -229,13 +229,13 @@
       "category": "파일 시스템/저장소",
       "slug": "storage-fs",
       "totalCount": 97,
-      "totalBytes": 273852,
+      "totalBytes": 274082,
       "parts": [
         {
           "file": "storage-fs.json",
           "count": 97,
-          "bytes": 273852,
-          "hash": "6a0dea5f06f8"
+          "bytes": 274082,
+          "hash": "7fe545881473"
         }
       ]
     },
@@ -271,13 +271,13 @@
       "category": "계정/로그인",
       "slug": "account-login",
       "totalCount": 68,
-      "totalBytes": 255276,
+      "totalBytes": 255469,
       "parts": [
         {
           "file": "account-login.json",
           "count": 68,
-          "bytes": 255276,
-          "hash": "e1e931179daf"
+          "bytes": 255469,
+          "hash": "127b46b84c27"
         }
       ]
     }
