@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T13:36:07.914+09:00",
+  "generatedAt": "2026-12-31T15:37:46.099+09:00",
   "totalCount": 1746,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "00af431448b2",
-  "mirrorBytes": 5641046,
-  "searchIndexBytes": 1172168,
-  "totalShardBytes": 5221035,
+  "datasetHash": "4475f5cfa6ba",
+  "mirrorBytes": 5640102,
+  "searchIndexBytes": 1172107,
+  "totalShardBytes": 5220148,
   "shardCount": 12,
-  "largestShardBytes": 1218562,
+  "largestShardBytes": 1217947,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
@@ -117,13 +117,13 @@
       "category": "시스템/블루스크린",
       "slug": "system-bsod",
       "totalCount": 424,
-      "totalBytes": 1218562,
+      "totalBytes": 1217947,
       "parts": [
         {
           "file": "system-bsod.json",
           "count": 424,
-          "bytes": 1218562,
-          "hash": "9acf27249212"
+          "bytes": 1217947,
+          "hash": "3db0a8ac16f9"
         }
       ]
     },
@@ -137,7 +137,7 @@
           "file": "network.json",
           "count": 210,
           "bytes": 569225,
-          "hash": "a8539e521f65"
+          "hash": "9ccd41397d25"
         }
       ]
     },
@@ -145,13 +145,13 @@
       "category": "보안/백신",
       "slug": "security-av",
       "totalCount": 185,
-      "totalBytes": 585230,
+      "totalBytes": 585055,
       "parts": [
         {
           "file": "security-av.json",
           "count": 185,
-          "bytes": 585230,
-          "hash": "663a2fc94ca8"
+          "bytes": 585055,
+          "hash": "ecbd01e49757"
         }
       ]
     },
@@ -159,13 +159,13 @@
       "category": "업데이트",
       "slug": "update",
       "totalCount": 138,
-      "totalBytes": 411211,
+      "totalBytes": 411114,
       "parts": [
         {
           "file": "update.json",
           "count": 138,
-          "bytes": 411211,
-          "hash": "fc693096322d"
+          "bytes": 411114,
+          "hash": "62e7a8436e3f"
         }
       ]
     },
@@ -179,7 +179,7 @@
           "file": "hardware-driver.json",
           "count": 130,
           "bytes": 392443,
-          "hash": "1ec07749f65d"
+          "hash": "9475b4c63d6d"
         }
       ]
     },
@@ -193,7 +193,7 @@
           "file": "store-app.json",
           "count": 119,
           "bytes": 345885,
-          "hash": "7006c474b3d9"
+          "hash": "dd364821547b"
         }
       ]
     },
@@ -221,7 +221,7 @@
           "file": "activation.json",
           "count": 99,
           "bytes": 311034,
-          "hash": "faf433b49cea"
+          "hash": "c4f434530a08"
         }
       ]
     },
@@ -235,7 +235,7 @@
           "file": "storage-fs.json",
           "count": 97,
           "bytes": 274082,
-          "hash": "7fe545881473"
+          "hash": "76ff95d1c65b"
         }
       ]
     },
@@ -249,7 +249,7 @@
           "file": "display-graphics.json",
           "count": 83,
           "bytes": 255883,
-          "hash": "4d134a8d18cc"
+          "hash": "2bb52b4b0eec"
         }
       ]
     },
