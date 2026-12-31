@@ -68894,5 +68894,43 @@
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798691767712-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889001B",
+    "title": "WASAPI 독점 모드 오디오 끝점 재열거 실패",
+    "title_en": "WASAPI Exclusive Mode Audio Endpoint Re-enumeration Failure",
+    "symptoms": "오디오 앱이 무음 상태가 되며, 시스템 사운드 설정에서 장치가 사용 중으로 표시되지만 실제 출력이 없음. 오디오 끝점 재열거 시 AUDCLNT_E_DEVICE_INVALIDATED 오류가 발생.",
+    "symptoms_en": "Audio apps become silent while the system shows the device as in use. AUDCLNT_E_DEVICE_INVALIDATED error occurs during audio endpoint re-enumeration.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\AudioEndpoint\\Render' -Name 'RenderDefaultEndpointType' | Remove-ItemProperty -ErrorAction SilentlyContinue",
+    "manualSteps": [
+      "1. 설정 > 시스템 > 사운드로 이동하여 출력 장치 선택을 해제하고 다시 연결합니다.",
+      "2. 레지스트리 편집기(regedit)에서 HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Categories 경로로 이동하여 'Render' 폴더를 삭제한 후 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "1. Go to Settings > System > Sound and deselect then reselect the output device.",
+      "2. Open Registry Editor (regedit) and navigate to HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Categories, delete the 'Render' folder, then reboot."
+    ],
+    "searchKeywords": [
+      "WASAPI",
+      "exclusive mode",
+      "AUDCLNT_E_DEVICE_INVALIDATED",
+      "오디오 끝점 재열거"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/exclusive-mode-streams"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T17:18:20.455+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-31T17:18:20.455+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798705100631-0"
   }
 ]

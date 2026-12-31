@@ -1,16 +1,16 @@
 {
-  "lastCollectedAt": "2026-12-31T04:36:08.179Z",
-  "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "계정/로그인",
+  "lastCollectedAt": "2026-12-31T08:18:36.630Z",
+  "modelUsed": "Pollinations (gpt-oss) [Keyless]",
+  "targetCategory": "오디오/사운드",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1746,
+  "totalIssuesCount": 1747,
   "newIssues": [
     {
-      "id": "ai-cron-1798691767712-0",
-      "code": "0x80070520",
-      "title": "Microsoft 계정/Entra ID 로그인 후 자격 증명 관리자 캐시 불일치로 인한 인증 루프(0x80070520)",
-      "category": "계정/로그인"
+      "id": "ai-cron-1798705100631-0",
+      "code": "0x8889001B",
+      "title": "WASAPI 독점 모드 오디오 끝점 재열거 실패",
+      "category": "오디오/사운드"
     }
   ],
-  "source": "watchdog-topup"
+  "source": "watchdog-catchup"
 }
