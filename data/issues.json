@@ -15171,7 +15171,7 @@
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00",
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -21603,7 +21603,7 @@
       "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21696,7 +21696,7 @@
     "title_en": "UI Lag caused by High Desktop Window Manager (DWM) CPU/GPU Usage",
     "symptoms": "윈도우 11 24H2 사용 중 DWM.exe 프로세스가 과도한 리소스를 점유하여 창 이동 및 애니메이션이 끊김.",
     "sourceUrls": [
-      "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2"
     ],
     "createdAt": "2026-05-29T19:00:17.593+09:00",
     "isLatest": true,
@@ -21706,12 +21706,10 @@
       "그래픽 드라이버를 DDU(Display Driver Uninstaller)로 삭제 후 최신 버전 재설치",
       "테마 설정에서 투명도 효과 끄기"
     ],
-    "updatedAt": "2026-08-10T16:55:28.567+09:00",
-    "brokenLinks": [
-      "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "updatedAt": "2027-01-02T08:49:21.289+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21746,16 +21744,13 @@
     "category": "파일 시스템/저장소",
     "script": "$regPath = \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\StorageDevicePolicies\"\nif (Test-Path $regPath) {\n    Set-ItemProperty -Path $regPath -Name \"WriteProtect\" -Value 0 -ErrorAction SilentlyContinue\n    Write-Output \"WriteProtect registry key has been set to 0.\"\n} else {\n    New-Item -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"StorageDevicePolicies\" -Force | Out-Null\n    New-ItemProperty -Path $regPath -Name \"WriteProtect\" -Value 0 -PropertyType DWord -Force | Out-Null\n    Write-Output \"StorageDevicePolicies key created and WriteProtect set to 0.\"\n}\n$disks = Get-Disk | Where-Object { $_.IsReadOnly -eq $true }\nforeach ($disk in $disks) {\n    $num = $disk.Number\n    $diskpartScript = @\"\nselect disk $num\nattributes disk clear readonly\n\"@\n    $diskpartScript | diskpart | Out-Null\n    Write-Output \"Cleared hardware/file system read-only attribute on Disk $num\"\n}",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/usbstor-registry-trigger-unexpected-write-protection",
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
+      "https://learn.microsoft.com/en-us/answers/questions/2775418/windows-10-update-error-0x80070013",
+      "https://learn.microsoft.com/en-us/answers/questions/2472645/backup-failure-error-code-0x80070013"
     ],
-    "updatedAt": "2026-08-12T18:16:43.232+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/usbstor-registry-trigger-unexpected-write-protection",
-      "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "updatedAt": "2027-01-02T08:49:21.289+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21837,16 +21832,15 @@
     "title": "교차 장치 서비스(CrossDeviceService)의 CPU 점유율 이상 폭등 및 시스템 버벅임 현상",
     "script": "Stop-Service -Name \"CDPSvc\" -Force -ErrorAction SilentlyContinue\nSet-Service -Name \"CDPSvc\" -StartupType Disabled\nGet-Service -DisplayName \"Cross Device Service*\" | Stop-Service -Force -ErrorAction SilentlyContinue\nGet-Service -DisplayName \"Cross Device Service*\" | Set-Service -StartupType Disabled\nWrite-Host \"Cross Device Service has been stopped and disabled successfully.\" -ForegroundColor Green",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/crossdeviceserviceexe-high-cpu-usage-win-11/ccfcfeb6-e5c9-467b-b0b1-9f939e0eb897",
+      "https://learn.microsoft.com/en-us/answers/questions/5591362/crossdeviceservice-exe-background",
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
-    "updatedAt": "2026-08-10T16:55:28.929+09:00",
+    "updatedAt": "2027-01-02T08:49:21.289+09:00",
     "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/crossdeviceserviceexe-high-cpu-usage-win-11/ccfcfeb6-e5c9-467b-b0b1-9f939e0eb897",
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21886,7 +21880,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21926,7 +21920,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21968,7 +21962,7 @@
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -22013,7 +22007,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -22052,7 +22046,7 @@
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22137,7 +22131,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22483,7 +22477,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/unexpectedstoreexception-on-windows-11-23h2/4e375836-3982-4916-836e-73130453d0e9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:38.950+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1777621666810-21",
@@ -22562,7 +22556,7 @@
       "https://www.windowslatest.com/2024/09/27/microsoft-confirms-windows-11-kb5043145-causes-reboot-loops-blue-screens/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1785736833798-2",
@@ -22604,7 +22598,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-local-security-authority-protection-is/56230491-0309-4e7a-9777-628d052bfcb9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1777790531501-5",
@@ -22641,7 +22635,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/event-id-1500-user-cannot-log-on"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1777790527655-1",
@@ -22677,7 +22671,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x165--gpu-mem-io-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1776853978526-5",
@@ -22716,7 +22710,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/wmi-troubleshooting-tips"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1777015196114-1",
@@ -22754,7 +22748,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-defender-error-0x800705b4/5f9d773a-4467-4e50-bf8a-6b455b550cb5"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1780823330705-0",
@@ -22794,7 +22788,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/file-explorer-hangs-when-right-click-context-menu"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1779710462838-3",
@@ -22836,7 +22830,7 @@
       "https://www.windowslatest.com/2024/10/05/microsoft-blocks-windows-11-24h2-upgrade-for-pcs-with-broken-cameras/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1779868896875-2",
@@ -22878,7 +22872,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/bitlocker-performance-loss-software-vs-hardware/a7f85db2-0d12-4217-ae7c-d6b9bc662650"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1776684426835-0",
@@ -22916,7 +22910,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-0x80070718-when-creating-files-on-share"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1785481351772-1",
@@ -22956,7 +22950,7 @@
       "https://www.neowin.net/news/microsoft-blocks-windows-11-24h2-upgrade-for-devices-with-certain-intel-ipu-drivers/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1777787182054-0",
@@ -23071,7 +23065,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/install-realtek-audio-driver-failure-0x000000ff/388e22f2-d615-4672-871d-55c3c04f4459"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.017+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1776685794751-1",
@@ -23109,7 +23103,7 @@
       "https://learn.microsoft.com/en-us/windows/win32/etw/error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.246+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1779355233936-0",
@@ -23154,7 +23148,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-freezes-event-id-129-reset-to-device/b4b3975a-5d15-4fa7-8547-9759ff8b9598"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.293+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1789004833133-0",
@@ -23196,7 +23190,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/51448"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:35.447+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1777621661975-12",
@@ -23233,7 +23227,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/system-interrupts-causing-high-cpu/09930f40-3a36-4074-8b65-e9f02908f575"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:33.544+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1785894419203-1",
@@ -23267,7 +23261,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/legacy-app-compatibility-issues-in-windows-11"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:35.750+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-1776764238921-0",
@@ -23305,7 +23299,7 @@
       "https://support.microsoft.com/en-us/topic/the-user-profile-service-failed-the-logon-error-message-appears-49520445-5643-a602-0925-fd3420377e82"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:36.137+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
   },
   {
     "id": "ai-cron-1783396933418-2",
