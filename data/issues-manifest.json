@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T16:06:11.995+09:00",
-  "totalCount": 1747,
+  "generatedAt": "2027-01-01T19:24:32.025+09:00",
+  "totalCount": 1748,
   "maxShardCount": 1000,
   "maxShardBytes": 2621440,
-  "datasetHash": "77ba286fb646",
-  "mirrorBytes": 5641641,
-  "searchIndexBytes": 1174212,
-  "totalShardBytes": 5220963,
+  "datasetHash": "e6ed34e68c35",
+  "mirrorBytes": 5650063,
+  "searchIndexBytes": 1176446,
+  "totalShardBytes": 5228366,
   "shardCount": 12,
-  "largestShardBytes": 1218244,
+  "largestShardBytes": 1219685,
   "largestShardSlug": "system-bsod.json",
   "exceedsThreshold": false,
   "counts": {
-    "전체": 1747,
+    "전체": 1748,
     "시스템/블루스크린": 424,
     "네트워크": 210,
     "보안/백신": 185,
@@ -24,7 +24,7 @@
     "정품인증": 99,
     "파일 시스템/저장소": 97,
     "계정/로그인": 72,
-    "오디오/사운드": 71,
+    "오디오/사운드": 72,
     "디스플레이/그래픽": 83
   },
   "categories": [
@@ -43,8 +43,8 @@
     "디스플레이/그래픽"
   ],
   "sourceBreakdown": {
-    "total": 1747,
-    "githubCollected": 740,
+    "total": 1748,
+    "githubCollected": 741,
     "coreSeed": 12,
     "localEngine": 995
   },
@@ -104,7 +104,7 @@
       },
       {
         "date": "2026-12-31",
-        "count": 7
+        "count": 8
       },
       {
         "date": "2027-01-01",
@@ -117,13 +117,13 @@
       "category": "시스템/블루스크린",
       "slug": "system-bsod",
       "totalCount": 424,
-      "totalBytes": 1218244,
+      "totalBytes": 1219685,
       "parts": [
         {
           "file": "system-bsod.json",
           "count": 424,
-          "bytes": 1218244,
-          "hash": "366dcc610f69"
+          "bytes": 1219685,
+          "hash": "650417fed2ba"
         }
       ]
     },
@@ -131,13 +131,13 @@
       "category": "네트워크",
       "slug": "network",
       "totalCount": 210,
-      "totalBytes": 569296,
+      "totalBytes": 569932,
       "parts": [
         {
           "file": "network.json",
           "count": 210,
-          "bytes": 569296,
-          "hash": "3b050d39ae1e"
+          "bytes": 569932,
+          "hash": "f7c32124145a"
         }
       ]
     },
@@ -145,13 +145,13 @@
       "category": "보안/백신",
       "slug": "security-av",
       "totalCount": 185,
-      "totalBytes": 582790,
+      "totalBytes": 584261,
       "parts": [
         {
           "file": "security-av.json",
           "count": 185,
-          "bytes": 582790,
-          "hash": "feafebdc4c0c"
+          "bytes": 584261,
+          "hash": "5a73804b3042"
         }
       ]
     },
@@ -159,13 +159,13 @@
       "category": "업데이트",
       "slug": "update",
       "totalCount": 138,
-      "totalBytes": 411323,
+      "totalBytes": 411792,
       "parts": [
         {
           "file": "update.json",
           "count": 138,
-          "bytes": 411323,
-          "hash": "e27345d4a7d9"
+          "bytes": 411792,
+          "hash": "12cfb7447114"
         }
       ]
     },
@@ -173,13 +173,13 @@
       "category": "하드웨어/드라이버",
       "slug": "hardware-driver",
       "totalCount": 130,
-      "totalBytes": 392443,
+      "totalBytes": 392538,
       "parts": [
         {
           "file": "hardware-driver.json",
           "count": 130,
-          "bytes": 392443,
-          "hash": "2cffbceb3c01"
+          "bytes": 392538,
+          "hash": "f9c0a5325848"
         }
       ]
     },
@@ -187,13 +187,13 @@
       "category": "스토어/앱",
       "slug": "store-app",
       "totalCount": 119,
-      "totalBytes": 345885,
+      "totalBytes": 346244,
       "parts": [
         {
           "file": "store-app.json",
           "count": 119,
-          "bytes": 345885,
-          "hash": "55b18a2fb701"
+          "bytes": 346244,
+          "hash": "e42f61f0d4a2"
         }
       ]
     },
@@ -201,13 +201,13 @@
       "category": "성능/프리징",
       "slug": "performance",
       "totalCount": 119,
-      "totalBytes": 361861,
+      "totalBytes": 362098,
       "parts": [
         {
           "file": "performance.json",
           "count": 119,
-          "bytes": 361861,
-          "hash": "a132b2c8aaf7"
+          "bytes": 362098,
+          "hash": "f654fe91e35d"
         }
       ]
     },
@@ -229,13 +229,13 @@
       "category": "파일 시스템/저장소",
       "slug": "storage-fs",
       "totalCount": 97,
-      "totalBytes": 274082,
+      "totalBytes": 274313,
       "parts": [
         {
           "file": "storage-fs.json",
           "count": 97,
-          "bytes": 274082,
-          "hash": "eae20620cdab"
+          "bytes": 274313,
+          "hash": "952934725428"
         }
       ]
     },
@@ -254,30 +254,30 @@
       ]
     },
     {
-      "category": "계정/로그인",
-      "slug": "account-login",
+      "category": "오디오/사운드",
+      "slug": "audio",
       "totalCount": 72,
-      "totalBytes": 268266,
+      "totalBytes": 231789,
       "parts": [
         {
-          "file": "account-login.json",
+          "file": "audio.json",
           "count": 72,
-          "bytes": 268266,
-          "hash": "8a895e7518e4"
+          "bytes": 231789,
+          "hash": "eae64e1c6f45"
         }
       ]
     },
     {
-      "category": "오디오/사운드",
-      "slug": "audio",
-      "totalCount": 71,
-      "totalBytes": 229856,
+      "category": "계정/로그인",
+      "slug": "account-login",
+      "totalCount": 72,
+      "totalBytes": 268797,
       "parts": [
         {
-          "file": "audio.json",
-          "count": 71,
-          "bytes": 229856,
-          "hash": "5ec776376e1f"
+          "file": "account-login.json",
+          "count": 72,
+          "bytes": 268797,
+          "hash": "c48d477ab317"
         }
       ]
     }
