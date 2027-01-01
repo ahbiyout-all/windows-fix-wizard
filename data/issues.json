@@ -69123,5 +69123,88 @@
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798760890318-0"
+  },
+  {
+    "category": "계정/로그인",
+    "code": "0xc000006d",
+    "title": "로그온 실패(0xc000006d): 계정 잠금/자격 증명 불일치 및 프로필 접근 문제로 로그인이 안 되는 경우",
+    "title_en": "Logon failure 0xc000006d: account lock, credential mismatch, or profile access problem",
+    "symptoms": "로그인 화면에서 0xc000006d가 표시되고 로그온이 거부되며, 계정 잠금 여부, 암호/자격 증명 불일치, 프로필 폴더 접근 권한 문제가 겹칠 수 있습니다. 기존 0x8007052E/0x800704CF 네트워크 인증 가이드와 달리, 여기서는 로컬 로그온 실패와 계정 상태/프로필 접근 문제를 중심으로 다룹니다.",
+    "symptoms_en": "The sign-in screen shows 0xc000006d and logon is denied, which can involve account lockout, password/credential mismatch, or profile folder access problems. Unlike the existing 0x8007052E/0x800704CF network authentication guides, this focuses on local logon failure, account state, and profile access issues.",
+    "script": "Get-LocalUser | Select-Object Name, Enabled, PasswordLastSet, LastLogon\nGet-LocalGroupMember -Group 'Administrators'",
+    "manualSteps": [
+      "다른 관리자 계정으로 로그인한 뒤 계정 잠금 여부와 암호 상태를 확인하고, 필요 시 잠금을 해제하거나 암호를 재설정합니다.",
+      "이벤트 뷰어에서 로그온 실패 이벤트와 계정 잠금 관련 기록을 확인해 잘못된 자격 증명 반복 시도인지 판단합니다.",
+      "프로필 폴더 경로와 권한, 사용자 SID를 확인하고, 프로필 접근이 비정상인 경우 새 로컬 관리자 계정을 만들어 로그인해 비교합니다.",
+      "문제가 해결되면 기존 프로필은 백업 후 정리하고, 도메인/네트워크 계정이라면 조직 관리자에게 계정 상태를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Sign in with another administrator account, check account lockout and password state, and unlock or reset the password if needed.",
+      "Use Event Viewer to review logon failure and account lockout events and determine whether repeated bad credentials are involved.",
+      "Check the profile folder path, permissions, and user SID; if profile access is abnormal, create a new local administrator account and sign in to compare.",
+      "Once resolved, back up and clean up the old profile carefully; for domain/network accounts, ask the organization administrator to check account state."
+    ],
+    "searchKeywords": [
+      "0xc000006d",
+      "로그온 실패",
+      "계정 잠금",
+      "자격 증명 불일치",
+      "프로필 접근"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/5492116/getting-error-code-0xc000006d-0x0-when-attempting"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T19:25:53.997+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2027-01-01T19:25:53.997+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798799154094-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8007007E",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 인한 사운드 장치 미검출",
+    "title_en": "Missing Realtek/Intel SST audio driver and undetected sound device",
+    "symptoms": "사운드 설정에 출력/입력 장치가 나타나지 않거나 장치 관리자에 오디오 장치가 코드 또는 알 수 없는 장치로 표시됩니다. Realtek/Intel Smart Sound Technology(SST) 드라이버가 없거나 설치되지 않아 오디오 엔드포인트가 생성되지 않는 경우가 원인입니다. HDMI/DP 모니터 오디오도 함께 사라질 수 있습니다.",
+    "symptoms_en": "No output or input devices appear in Sound settings, or Device Manager shows an audio device with an error or unknown device. This can occur when the Realtek/Intel Smart Sound Technology (SST) driver is missing or not installed, preventing audio endpoints from being created. HDMI/DisplayPort monitor audio may also disappear.",
+    "script": "$ErrorActionPreference = 'Continue'\nGet-PnpDevice -Class AudioEndpoint, MEDIA, HIDClass -Status Error, Unknown | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize\nGet-CimInstance Win32_PnPEntity | Where-Object { $_.Name -match 'Audio|SST|Realtek|Intel' } | Select-Object Name, Status, DeviceID | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 보기 > 숨겨진 장치 표시를 켜고 오디오 장치와 알 수 없는 장치의 상태를 확인합니다.",
+      "PC 제조사 또는 마더보드 지원 페이지에서 Realtek/Intel SST 오디오 드라이버를 받아 설치하고, 필요하면 기존 오디오 드라이버를 제거 후 재설치합니다.",
+      "재부팅 후 설정 > 시스템 > 소리에서 장치를 확인하고, HDMI/DP 모니터의 오디오 출력도 함께 선택합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, enable View > Show hidden devices and check the status of audio devices and unknown devices.",
+      "Download and install the Realtek/Intel SST audio driver from the PC manufacturer or motherboard support page; if needed, remove the existing audio driver and reinstall it.",
+      "Restart, then check Settings > System > Sound for devices and select the HDMI/DisplayPort monitor audio output as well."
+    ],
+    "searchKeywords": [
+      "Realtek SST 드라이버",
+      "오디오 장치 미검출",
+      "사운드 장치 없음",
+      "0x8007007E"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/517701/there-was-a-problem-opening-the-inf-file-error-0x8"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T19:26:31.552+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2027-01-01T19:26:31.552+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798799191642-0"
   }
 ]
