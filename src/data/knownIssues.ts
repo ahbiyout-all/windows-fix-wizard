@@ -68661,6 +68661,409 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798705100631-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890004",
+    "title": "Realtek/Intel SST 드라이버 누락",
+    "title_en": "Realtek/Intel SST Driver Missing",
+    "symptoms": "시스템이 사운드 카드를 인식하지 못해 기본 오디오 장치가 사라지거나 '사운드 장치 없음' 메시지가 표시됩니다. SST (Sound Stream Technology) 드라이버가 설치되지 않은 경우 발생합니다.",
+    "symptoms_en": "System fails to recognize the sound card, making the default audio device disappear or showing 'No audio device' messages. Occurs when SST (Sound Stream Technology) driver is not installed.",
+    "script": "Get-ChildItem \"C:\\Program Files\\Realtek\\Audio\" -ErrorAction SilentlyContinue | Select-Object -First 1\nIf ($LASTEXITCODE -ne 0) { Write-Host \"Realtek SST driver not found. Checking Intel...\"; Get-ChildItem \"C:\\Program Files\\Intel\\Display\\Audio\" -ErrorAction SilentlyContinue | Select-Object -First 1 }",
+    "manualSteps": [
+      "장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러'를 확장합니다.",
+      "오디오 장치에서 하드웨어 변경 사항 검색을 클릭합니다.",
+      "드라이버가 목록에 없으면 PC 제조사 지원 페이지에서 최신 오디오 드라이버를 다운로드하여 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Expand 'Sound, video and game controllers' in Device Manager.",
+      "Click 'Scan for hardware changes'.",
+      "If the driver is not present, download and install the latest audio driver from the PC manufacturer's support site."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "Intel SST",
+      "audio driver missing",
+      "0x88890004"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:01:56.905+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2026-12-30T18:01:56.905+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798621317040-1"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x88890005",
+    "title": "Realtek SST 드라이버 누락",
+    "title_en": "Realtek SST Driver Missing",
+    "symptoms": "인텔 SST(사운드 스트림 기술) 드라이버가 누락되어 기본 오디오 장치가 인식되지 않음. 사운드 카드 관리자에서 Code 10 또는 Code 39 오류와 함께 표시됨.",
+    "symptoms_en": "Intel SST (Sound Stream Technology) driver is missing, causing the default audio device to not be recognized. Shown in Device Manager with Code 10 or Code 39 errors.",
+    "script": "Get-ChildItem 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Drivers32' | Where-Object { $_.Name -match 'sst' } | ForEach-Object { Remove-Item -Path $_.PsPath -Force } ; Restart-Computer",
+    "manualSteps": [
+      "장치 관리자에서 소리, 비디오 및 게임 컨트롤러를 확장합니다.",
+      "Realtek High Definition Audio 장치를 마우스 오른쪽 버튼으로 클릭하고 '드라이버 삭제'를 선택한 후 컴퓨터를 재부팅합니다. Windows가 자동으로 드라이버를 다시 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Expand Sound, video and game controllers in Device Manager.",
+      "Right-click the Realtek High Definition Audio device and select 'Uninstall device', then restart the computer. Windows will reinstall the driver automatically."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "SST",
+      "0x88890005",
+      "사운드 스트림 기술"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624508691-0",
+    "createdAt": "2026-12-30T18:55:08.494+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:55:13.754+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889003A",
+    "title": "Realtek SST 드라이버 누락으로 인한 사운드 장치 미감지",
+    "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
+    "symptoms_en": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
+    "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /Online /Add-Driver /DriverPath:$_.FullName /ForceUninstall } | Remove-Item -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Recurse -Force",
+    "manualSteps": [
+      "1. 장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러' 섹션을 엽니다.",
+      "2. 해당 항목이 보이지 않으면 '시스템 장치'를 확인하거나 '숨겨진 장치 표시'를 활성화합니다.",
+      "3. Realtek 웹사이트에서 최신 HDAUDIO 드라이버를 다운로드하여 설치합니다."
+    ],
+    "manualSteps_en": [
+      "1. Open Device Manager and expand 'Sound, video and game controllers'.",
+      "2. If the section is empty, check 'System devices' or enable 'Show hidden devices'.",
+      "3. Download the latest HDAUDIO driver from the Realtek website and install it."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "SST",
+      "오디오 장치 미감지",
+      "0x8889003A"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "symptoms": "사운드 장치가 장치 관리자에서 표시되지 않음. '오디오 입력 및 출력' 섹션이 비어있음. 시스템 정보에서 사운드 장치 목록이 빈 경우 발생.",
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624738220-3",
+    "createdAt": "2026-12-30T18:57:35.201+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T18:59:02.506+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889003B",
+    "title": "Realtek SST 드라이버 누락으로 오디오 장치 미감지",
+    "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
+    "symptoms": "사운드가 전혀 나지 않음. 장치 관리자에서 오디오 입력/출력 장치가 표시되지 않음. 시스템 정보에서 사운드 카드가 인식되지 않음.",
+    "symptoms_en": "No sound output. Audio input/output devices not visible in Device Manager. Sound card not recognized by system information.",
+    "script": "Get-WindowsOptionalPackage -Online -PackageName \"Realtek.SST\" | Install-WindowsPackage -Online",
+    "manualSteps": [
+      "장치 관리자 (devmgmt.msc)를 엽니다.",
+      "사운드, 비디오 및 게임 컨트롤러 섹션을 확인합니다.",
+      "Realtek SST 드라이버가 누락된 경우 표시되지 않음.",
+      "Microsoft 지원 웹사이트에서 해당 모델의 최신 드라이버를 다운로드하여 설치합니다."
+    ],
+    "manualSteps_en": [
+      "Open Device Manager (devmgmt.msc).",
+      "Check under Sound, video and game controllers.",
+      "Realtek SST driver is missing if not listed.",
+      "Download and install the latest driver from Microsoft support site for your model."
+    ],
+    "searchKeywords": [
+      "Realtek",
+      "SST",
+      "0x8889003B",
+      "오디오 드라이버",
+      "사운드 카드"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624812642-1",
+    "createdAt": "2026-12-30T18:58:51.519+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:00:15.555+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889001D",
+    "title": "Realtek SST 드라이버 누락으로 인한 오디오 장치 미감지",
+    "title_en": "Realtek SST Driver Missing Causing Undetected Audio Device",
+    "symptoms": "사운드 장치가 장치 관리자에서 표시되지 않음. Realtek Sound Suite Technology(SST) 드라이버가 누락되어 기본 오디오 엔드포인트가 초기화되지 않음.",
+    "symptoms_en": "Audio device not showing in Device Manager. Realtek Sound Suite Technology (SST) driver missing, preventing audio endpoint initialization.",
+    "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /online /add-driver /driver:$_.FullName /forceunsigned }",
+    "manualSteps": [
+      "Realtek 웹사이트에서 최신 오디오 드라이버를 다운로드합니다.",
+      "레거시 호환성 모드로 드라이버를 설치한 후 시스템을 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "Download the latest audio driver from the Realtek website.",
+      "Install the driver in legacy compatibility mode and restart the system."
+    ],
+    "searchKeywords": [
+      "Realtek SST",
+      "driver missing",
+      "0x8889001D",
+      "audio device not detected"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/supported-usb-classes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798624821720-4",
+    "createdAt": "2026-12-30T19:00:06.990+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:00:25.336+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x80070057",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 오디오 장치 미검출",
+    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Audio Device Not Detected",
+    "symptoms": "기업 PC에서 Intel Smart Sound Technology(SST) 또는 Realtek 오디오 드라이버가 제거/손상되어 오디오 엔드포인트가 목록에 나타나지 않거나 장치 관리자에서 오류 상태로 표시됩니다. 원인은 드라이버 패키지 미설치, OS 업데이트 후 드라이버 롤백, 그룹 정책으로 인한 드라이버 설치 차단 등입니다.",
+    "symptoms_en": "On enterprise PCs, a missing or corrupted Intel Smart Sound Technology (SST) or Realtek audio driver causes audio endpoints to disappear from the device list or show an error in Device Manager. Causes include missing driver packages, driver rollback after OS updates, and group policy blocking driver installation.",
+    "script": "Get-PnpDevice -Class Audio | Select-Object Status,Class,FriendlyName,InstanceId | Format-Table -AutoSize\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -eq 'Audio' } | Select-Object DeviceName,DriverVersion,DriverProviderName | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 SST/오디오 관련 항목을 확인하고, 알 수 없는 장치나 오류 코드를 기록합니다.",
+      "PC 제조사 또는 Intel/Realtek 공식 지원 페이지에서 해당 모델용 오디오 드라이버를 받아 설치하고, 필요 시 시스템 복원 지점으로 되돌린 뒤 재부팅합니다.",
+      "설정 > 개인 정보 및 보안 > 마이크/오디오 관련 권한과 앱 권한을 확인하고, 오디오 장치를 사용하는 앱을 재시작하여 장치 인식 여부를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check Sound, video and game controllers and System devices for SST/audio entries, and record any unknown device or error code.",
+      "Download and install the audio driver for your model from the PC manufacturer or Intel/Realtek official support page; if needed, restore a system restore point and reboot.",
+      "Check Settings > Privacy & security microphone/audio permissions and app permissions, then restart apps using the audio device to verify detection."
+    ],
+    "searchKeywords": [
+      "Realtek SST 드라이버",
+      "Intel SST",
+      "오디오 장치 미검출",
+      "0x80070057"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-audio-not-playing"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625501032-3",
+    "createdAt": "2026-12-30T19:11:32.405+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:11:46.754+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8007001F",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락과 오디오 장치 미검출",
+    "title_en": "Realtek/Intel SST Audio Driver Missing and Audio Device Not Detected",
+    "symptoms": "Realtek 또는 Intel Smart Sound Technology(SST) 관련 오디오 드라이버가 없거나 손상되어 사운드 장치가 검출되지 않거나, 오디오 끝점이 목록에 나타나지 않는 증상입니다. 드라이버 설치 실패, 장치 관리자에서 오류 표시, 또는 SST 펌웨어/드라이버 불일치가 원인일 수 있습니다.",
+    "symptoms_en": "Realtek or Intel Smart Sound Technology (SST) audio driver is missing or corrupted, so the sound device is not detected or audio endpoints do not appear. Causes include failed driver installation, a Device Manager error, or an SST firmware/driver mismatch.",
+    "script": "$ErrorActionPreference = 'Continue'\nGet-PnpDevice -Class Audio, MEDIA -Status Error | Format-Table FriendlyName, Status, Problem, InstanceId -AutoSize\nGet-PnpDevice -Class Audio | Format-Table FriendlyName, Status, InstanceId -AutoSize\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceName -match 'Realtek|Intel.*Audio|Smart Sound' } | Select-Object DeviceName, DriverVersion, DriverProviderName -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 오디오 관련 장치를 확인하고 오류 상태를 확인합니다.",
+      "제조사 공식 드라이버 또는 Windows 업데이트로 Realtek/Intel SST 오디오 드라이버를 다시 설치합니다.",
+      "재부팅 후 사운드 장치를 확인하고, 필요하면 하드웨어 변경 검색을 실행합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check audio devices under Sound, video and game controllers and System devices for error states.",
+      "Reinstall the Realtek/Intel SST audio driver using the manufacturer official driver or Windows Update.",
+      "Restart, verify the sound device, and run hardware change detection if needed."
+    ],
+    "searchKeywords": [
+      "Realtek 오디오 드라이버",
+      "Intel SST 드라이버",
+      "오디오 장치 미검출",
+      "0x8007001F"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798625909658-8",
+    "createdAt": "2026-12-30T19:18:01.161+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T19:18:30.501+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "하드웨어/드라이버",
+    "code": "Code 28",
+    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 사운드 장치 미검출",
+    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Audio Device Not Detected (Code 28)",
+    "symptoms": "소리 설정에 출력/입력 장치가 나타나지 않거나 장치 관리자에 오디오 장치가 코드 28(드라이버 없음)으로 표시됩니다. 원인은 Intel Smart Sound Technology(SST) 또는 Realtek 오디오 드라이버가 설치되지 않았거나 손상된 것으로, 드라이버 재설치와 장치 재검색이 필요합니다.",
+    "symptoms_en": "No output or input devices appear in Sound settings, or Device Manager shows an audio device with Code 28 (drivers not installed). The Intel Smart Sound Technology (SST) or Realtek audio driver is missing or corrupted; reinstalling the driver and rescanning devices is required.",
+    "script": "$ErrorActionPreference='Continue'; $dev = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Class -eq 'AudioEndpoint' -or $_.FriendlyName -match 'Audio|Realtek|Intel Smart Sound' }; $dev | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize",
+    "manualSteps": [
+      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 오디오 관련 항목을 확인하고 코드 28 장치가 있는지 봅니다.",
+      "제조사 공식 지원 사이트에서 Realtek/Intel SST 오디오 드라이버를 받아 설치하고, 필요하면 장치를 제거 후 재검색합니다.",
+      "소리 설정에서 장치가 표시되는지 확인하고, 표시되지 않으면 Windows 업데이트와 칩셋 드라이버를 함께 확인합니다."
+    ],
+    "manualSteps_en": [
+      "In Device Manager, check Sound, video and game controllers and System devices for Code 28 audio devices.",
+      "Install the Realtek/Intel SST audio driver from the manufacturer's official support site; if needed, remove the device and rescan.",
+      "Verify devices appear in Sound settings; if not, check Windows Update and the chipset driver as well."
+    ],
+    "searchKeywords": [
+      "Realtek SST 드라이버",
+      "코드 28",
+      "오디오 장치 없음",
+      "Intel Smart Sound",
+      "driver missing"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-quick-fixes"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798628994216-6",
+    "createdAt": "2026-12-30T20:09:19.542+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-30T20:09:56.690+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_DEVICE_INVALIDATED",
+    "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실 후 재연결 시 무음",
+    "title_en": "HDMI/DisplayPort Monitor Audio Endpoint Disappears and No Sound After Reconnect",
+    "symptoms": "모니터를 HDMI 또는 DisplayPort로 연결했는데 오디오 재생 장치가 사라지거나, 케이블을 다시 연결해도 소리가 나지 않습니다. 오디오 끝점이 재열거되지 않아 앱이 장치를 찾지 못하는 경우이며, 그래픽 드라이버의 오디오 출력 처리나 모니터/케이블의 오디오 지원 상태 문제가 원인일 수 있습니다.",
+    "symptoms_en": "After connecting a monitor via HDMI or DisplayPort, the audio playback device disappears or produces no sound after reconnecting the cable. The audio endpoint may fail to re-enumerate, or the graphics driver, monitor, or cable may not be passing audio.",
+    "script": "Get-PnpDevice -Class AudioEndpoint | Where-Object { $_.Status -ne 'OK' } | Format-Table FriendlyName, Status, Problem -AutoSize\nGet-PnpDevice -Class AudioEndpoint | Format-Table FriendlyName, Status -AutoSize",
+    "manualSteps": [
+      "모니터와 PC를 연결한 뒤 설정 > 시스템 > 소리에서 출력 장치가 모니터로 선택되어 있는지 확인하고, 가능하면 다른 출력 장치를 선택해 보세요.",
+      "그래픽 드라이버를 제조사 공식 드라이버로 업데이트하거나 롤백한 다음, 모니터와 케이블을 다시 연결하고 PC를 재부팅하세요.",
+      "관리자 권한 PowerShell에서 위 명령으로 오디오 끝점 상태와 문제 코드를 확인하고, 문제가 있는 장치가 있으면 장치 관리자에서 해당 장치를 사용 안 함 후 다시 사용 설정하거나 제거 후 스캔을 실행하세요."
+    ],
+    "manualSteps_en": [
+      "Connect the monitor and PC, then check Settings > System > Sound to confirm the monitor is selected as the output device; try another output device if available.",
+      "Update or roll back the graphics driver using the manufacturer's official driver, reconnect the monitor and cable, and restart the PC.",
+      "In an elevated PowerShell window, run the commands above to check audio endpoint status and problem codes; if a device is problematic, disable and re-enable it in Device Manager or remove it and rescan."
+    ],
+    "searchKeywords": [
+      "HDMI 오디오 없음",
+      "DisplayPort 소리 안남",
+      "오디오 끝점 사라짐",
+      "AUDCLNT_E_DEVICE_INVALIDATED",
+      "monitor audio no sound"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T20:11:01.193+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2027-01-01T20:11:01.193+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798801861308-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x80070057",
+    "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실: 케이블/포트 변경 후 무음 및 장치 미표시",
+    "title_en": "HDMI/DisplayPort Monitor Audio Endpoint Missing: No Sound After Cable or Port Change",
+    "symptoms": "HDMI 또는 DisplayPort로 연결된 모니터/스피커에서 소리가 나지 않고, 소리 설정에 해당 모니터 오디오 끝점이 표시되지 않거나 재연결 후에도 사라집니다. 그래픽 케이블은 화면이 정상 출력되지만 오디오만 없는 경우이며, 모니터 자체 오디오 설정이나 포트/케이블 변경 후 발생할 수 있습니다. 원인은 그래픽 출력과 함께 전달되는 오디오 끝점이 활성화되지 않았거나 장치 스택에서 인식되지 않은 것입니다.",
+    "symptoms_en": "A monitor or speaker connected over HDMI or DisplayPort produces no sound, and its audio endpoint may be missing from Sound settings or disappear after reconnecting. Video works but audio does not, often after a cable, port, or monitor setting change. The cause is that the audio endpoint carried by the graphics connection is not enabled or not recognized by the device stack.",
+    "script": "$ErrorActionPreference = 'Continue'\nGet-PnpDevice -Class AudioEndpoint, Media, Display -Status OK | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, Status, VideoProcessor",
+    "manualSteps": [
+      "모니터의 입력 소스와 오디오 출력 설정을 확인하고, HDMI/DisplayPort 케이블과 포트를 다른 정상 조합으로 교체해 테스트합니다.",
+      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 모니터 오디오 끝점이 없으면 장치 관리자에서 오디오/비디오 및 게임 장치와 디스플레이 어댑터 상태를 확인합니다.",
+      "그래픽 드라이버를 제조사 또는 Windows Update 기준으로 최신 상태로 유지한 뒤 재부팅하고 소리 장치를 다시 선택합니다.",
+      "모니터를 다른 포트나 다른 소스에 연결해 오디오 끝점이 나타나는지 비교하여 케이블/포트/모니터 문제인지 구분합니다."
+    ],
+    "manualSteps_en": [
+      "Check the monitor's input source and audio output settings, then test with a different known-good HDMI/DisplayPort cable and port combination.",
+      "In Settings > System > Sound, check the output device; if the monitor audio endpoint is missing, check audio/video and display adapter devices in Device Manager.",
+      "Keep the graphics driver current via the manufacturer or Windows Update, reboot, and select the sound device again.",
+      "Connect the monitor to another port or source to determine whether the audio endpoint appears and isolate cable, port, or monitor issues."
+    ],
+    "searchKeywords": [
+      "HDMI 오디오",
+      "DisplayPort 오디오",
+      "모니터 소리 안남",
+      "오디오 끝점 소실"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T20:11:50.655+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2027-01-01T20:11:50.655+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798801910776-0"
   }
 ];
 

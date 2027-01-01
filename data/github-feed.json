@@ -1,17 +1,23 @@
 {
-  "lastCollectedAt": "2026-12-31T04:36:08.179Z",
+  "lastCollectedAt": "2027-01-01T11:11:51.188Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "계정/로그인",
-  "newlyAddedCount": 1,
-  "totalIssuesCount": 1747,
+  "targetCategory": "오디오/사운드",
+  "newlyAddedCount": 2,
+  "totalIssuesCount": 1749,
   "newIssues": [
     {
-      "id": "ai-cron-1798691767712-0",
-      "code": "0x80070520",
-      "title": "Microsoft 계정/Entra ID 로그인 후 자격 증명 관리자 캐시 불일치로 인한 인증 루프(0x80070520)",
-      "category": "계정/로그인"
+      "id": "ai-cron-1798801861308-0",
+      "code": "AUDCLNT_E_DEVICE_INVALIDATED",
+      "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실 후 재연결 시 무음",
+      "category": "오디오/사운드"
+    },
+    {
+      "id": "ai-cron-1798801910776-0",
+      "code": "0x80070057",
+      "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실: 케이블/포트 변경 후 무음 및 장치 미표시",
+      "category": "오디오/사운드"
     }
   ],
-  "source": "watchdog-topup",
+  "source": "watchdog-catchup",
   "updatedAt": "2026-12-31T08:18:21.256Z"
 }
