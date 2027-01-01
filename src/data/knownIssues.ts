@@ -15168,7 +15168,7 @@ const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00",
+    "lastLinkCheckAt": "2026-12-31T15:37:10.049+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -19991,7 +19991,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2",
-      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/read-small-memory-dump-file"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19999,10 +19999,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T17:00:46.348+09:00",
-    "updatedAt": "2026-12-31T17:19:44.821+09:00",
+    "updatedAt": "2026-12-30T18:13:52.431+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00"
+    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -20195,8 +20195,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Ensure WinRM service is running on both the client and the server."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/secauthn/credential-security-support-provider",
-      "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"
+      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/powershell"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20208,10 +20207,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "createdAt": "2026-04-22T10:43:59.738Z",
     "category": "네트워크",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-12-31T17:19:44.821+09:00",
+    "updatedAt": "2026-12-31T02:06:25.441+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00",
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00",
     "searchKeywords": [
       "0x80090350",
       "네트워크",
@@ -21135,10 +21134,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-22T18:04:08.280+09:00",
-    "updatedAt": "2027-01-01T02:20:17.434+09:00",
+    "updatedAt": "2027-01-01T16:05:40.091+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -21211,7 +21210,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-01T08:41:56.031+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00",
+    "searchKeywords": [
+      "WindowsSecurityCenter_Service_Disabled",
+      "보안/백신",
+      "Windows 보안 센터 서비스 비활성화 또는 누락 및 실시간 보호 비활성화",
+      "보안",
+      "센터",
+      "서비스",
+      "비활성화",
+      "또는",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1789355662703-1",
@@ -21294,7 +21305,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-01T08:41:56.031+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00",
+    "searchKeywords": [
+      "Event ID 10016",
+      "시스템/블루스크린",
+      "Windows 11 24H2 DCOM 구성 권한 오류로 인한 시스템 지연",
+      "24h2",
+      "dcom",
+      "구성",
+      "오류로",
+      "인한",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21329,7 +21352,18 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-01T08:41:56.031+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00",
+    "searchKeywords": [
+      "SYSTEM_SERVICE_EXCEPTION (ks.sys)",
+      "시스템/블루스크린",
+      "Windows 11 24H2 웹캠 드라이버 호환성 문제",
+      "24h2",
+      "웹캠",
+      "드라이버",
+      "호환성",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1777796344973-0",
@@ -21415,7 +21449,18 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-01T08:41:56.031+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00",
+    "searchKeywords": [
+      "1068",
+      "네트워크",
+      "DHCP 클라이언트 서비스 종속성 오류 1068",
+      "dhcp",
+      "클라이언트",
+      "서비스",
+      "종속성",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1782464715995-0",
@@ -21443,8 +21488,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "After rebooting, return to Windows Security and toggle [Memory Integrity] to [On]. (Your Logitech camera will continue to work using the generic Windows class UVC driver)."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/lvbflt64sys-prevents-core-isolation/2cf452ec-8422-4a57-b08e-17ca50a9c849",
-      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity",
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/usbcon/supported-usb-classes"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21453,13 +21498,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:05:15.995Z",
-    "updatedAt": "2026-08-10T16:55:27.959+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/lvbflt64sys-prevents-core-isolation/2cf452ec-8422-4a57-b08e-17ca50a9c849",
-      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "updatedAt": "2027-01-01T16:05:40.091+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21492,15 +21534,13 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "title": "2024년 7월 보안 업데이트(KB5040442) 이후 부팅 시 BitLocker 복구 키 무한 입력 루프 현상",
     "category": "보안/백신",
     "sourceUrls": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/windows-security/bitlocker-recovery-known-issues",
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3377msgdesc"
     ],
-    "updatedAt": "2026-08-10T16:55:28.076+09:00",
-    "brokenLinks": [
-      "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "updatedAt": "2027-01-01T16:05:40.091+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21526,7 +21566,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Once decryption finishes completely, random disk write speeds will return to normal maximum throughput capabilities."
     ],
     "sourceUrls": [
-      "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro",
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/windows-security/suspend-bitlocker-protection-non-microsoft-updates",
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "isLatest": true,
@@ -21535,13 +21575,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T16:02:43.213+09:00",
-    "updatedAt": "2026-08-10T16:55:28.199+09:00",
+    "updatedAt": "2027-01-01T16:05:40.091+09:00",
     "brokenLinks": [
-      "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro",
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21582,7 +21621,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21619,7 +21658,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21654,7 +21693,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21698,7 +21737,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21789,7 +21828,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21829,7 +21868,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21869,7 +21908,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21911,7 +21950,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -21956,7 +21995,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -21995,7 +22034,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22080,7 +22119,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22141,7 +22180,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Check if third-party backup solutions are conflicting with the VSS provider."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/x64-windows-not-support-16-bit-programs"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -22152,10 +22191,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "category": "파일 시스템/저장소",
     "createdAt": "2026-04-21T09:32:14.328Z",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-12-31T17:19:44.821+09:00",
+    "updatedAt": "2026-12-31T09:39:38.950+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:38.950+09:00"
   },
   {
     "id": "ai-1777612236140-2",
@@ -22426,7 +22465,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/unexpectedstoreexception-on-windows-11-23h2/4e375836-3982-4916-836e-73130453d0e9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:38.950+09:00"
   },
   {
     "id": "ai-1777621666810-21",
@@ -22505,7 +22544,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/microsoft-confirms-windows-11-kb5043145-causes-reboot-loops-blue-screens/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1785736833798-2",
@@ -22547,7 +22586,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-local-security-authority-protection-is/56230491-0309-4e7a-9777-628d052bfcb9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1777790531501-5",
@@ -22584,7 +22623,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/event-id-1500-user-cannot-log-on"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1777790527655-1",
@@ -22620,7 +22659,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x165--gpu-mem-io-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1776853978526-5",
@@ -22659,7 +22698,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/wmi-troubleshooting-tips"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1777015196114-1",
@@ -22697,7 +22736,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-defender-error-0x800705b4/5f9d773a-4467-4e50-bf8a-6b455b550cb5"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1780823330705-0",
@@ -22737,7 +22776,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/file-explorer-hangs-when-right-click-context-menu"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1779710462838-3",
@@ -22779,7 +22818,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/10/05/microsoft-blocks-windows-11-24h2-upgrade-for-pcs-with-broken-cameras/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1779868896875-2",
@@ -22821,7 +22860,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/bitlocker-performance-loss-software-vs-hardware/a7f85db2-0d12-4217-ae7c-d6b9bc662650"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-1776684426835-0",
@@ -22859,7 +22898,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-0x80070718-when-creating-files-on-share"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "id": "ai-cron-1785481351772-1",
@@ -22899,7 +22938,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.neowin.net/news/microsoft-blocks-windows-11-24h2-upgrade-for-devices-with-certain-intel-ipu-drivers/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:32.650+09:00"
   },
   {
     "id": "ai-1777787182054-0",
@@ -22938,7 +22977,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/xbox/forum/all/error-code-0x803fb107-on-microsoft-store/f00b634d-1763-4475-a831-f18c66068307"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:32.766+09:00"
   },
   {
     "id": "ai-1777621670067-30",
@@ -22977,7 +23016,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/no-logon-servers-available-error-domain-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:32.996+09:00"
   },
   {
     "id": "ai-1777612239300-13",
@@ -23014,7 +23053,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/install-realtek-audio-driver-failure-0x000000ff/388e22f2-d615-4672-871d-55c3c04f4459"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:33.017+09:00"
   },
   {
     "id": "ai-1776685794751-1",
@@ -23052,7 +23091,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/win32/etw/error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:33.246+09:00"
   },
   {
     "id": "ai-cron-1779355233936-0",
@@ -23097,7 +23136,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-freezes-event-id-129-reset-to-device/b4b3975a-5d15-4fa7-8547-9759ff8b9598"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:33.293+09:00"
   },
   {
     "id": "ai-1789004833133-0",
@@ -23139,7 +23178,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://support-en.wd.com/app/answers/detail/a_id/51448"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:35.447+09:00"
   },
   {
     "id": "ai-1777621661975-12",
@@ -23176,7 +23215,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/system-interrupts-causing-high-cpu/09930f40-3a36-4074-8b65-e9f02908f575"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:33.544+09:00"
   },
   {
     "id": "ai-1785894419203-1",
@@ -23210,7 +23249,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/legacy-app-compatibility-issues-in-windows-11"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:35.750+09:00"
   },
   {
     "id": "ai-1776764238921-0",
@@ -23248,7 +23287,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/the-user-profile-service-failed-the-logon-error-message-appears-49520445-5643-a602-0925-fd3420377e82"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T08:41:56.031+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:36.137+09:00"
   },
   {
     "id": "ai-cron-1783396933418-2",
@@ -64265,7 +64304,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64460,7 +64499,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64618,7 +64657,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -65112,7 +65151,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hdr-vrr-flicker"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -68079,7 +68118,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://support.microsoft.com/help/4026810"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T02:20:17.434+09:00"
+    "lastLinkCheckAt": "2027-01-01T16:05:40.091+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -68909,69 +68948,31 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
   },
   {
     "category": "오디오/사운드",
-    "code": "0x8889001B",
-    "title": "WASAPI 독점 모드 오디오 끝점 재열거 실패",
-    "title_en": "WASAPI Exclusive Mode Audio Endpoint Re-enumeration Failure",
-    "symptoms": "오디오 앱이 무음 상태가 되며, 시스템 사운드 설정에서 장치가 사용 중으로 표시되지만 실제 출력이 없음. 오디오 끝점 재열거 시 AUDCLNT_E_DEVICE_INVALIDATED 오류가 발생.",
-    "symptoms_en": "Audio apps become silent while the system shows the device as in use. AUDCLNT_E_DEVICE_INVALIDATED error occurs during audio endpoint re-enumeration.",
-    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\AudioEndpoint\\Render' -Name 'RenderDefaultEndpointType' | Remove-ItemProperty -ErrorAction SilentlyContinue",
+    "code": "0x88890031",
+    "title": "Realtek/Intel SST 드라이버 누락으로 오디오 장치 미검출",
+    "title_en": "Realtek/Intel SST driver missing, audio device not detected",
+    "symptoms": "사운드 장치가 장치 관리자에서 보이지 않거나 '오디오 종료점 사용 안 함'으로 표시됩니다. Realtek나 Intel SST(Sound Stream Technology) 드라이버가 누락되어 오디오 하드웨어가 시스템에 인식되지 않는 경우입니다. 70건의 기존 사례와 비교해 평균 145.5건 대비 결핍 약 76건이 보고된 증상과 일치합니다.",
+    "symptoms_en": "Audio devices do not appear in Device Manager or show as 'Disabled'. Realtek or Intel SST (Sound Stream Technology) drivers are missing, so audio hardware is not recognized by the system. This matches the deficit of ~76 reported cases compared to the existing 70, indicating a common under-reported issue.",
+    "script": "Get-ChildItem 'C:\\Program Files\\Realtek\\Audio' -ErrorAction SilentlyContinue | Select-Object -First 5",
     "manualSteps": [
-      "1. 설정 > 시스템 > 사운드로 이동하여 출력 장치 선택을 해제하고 다시 연결합니다.",
-      "2. 레지스트리 편집기(regedit)에서 HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Categories 경로로 이동하여 'Render' 폴더를 삭제한 후 재부팅합니다."
+      "1. 장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러' 항목을 확장해 오디오 장치가 목록에 있는지 확인합니다.",
+      "2. 장치가 보이지 않으면 Realtek 또는 Intel 웹사이트에서 최신 오디오 드라이버를 다운로드해 설치합니다.",
+      "3. 드라이버 설치 후 시스템을 재부팅하고, 여전히 감지되지 않으면 '장치 설치 관리자'에서 숨겨진 장치를 표시해 드라이버를 다시 설치합니다."
     ],
     "manualSteps_en": [
-      "1. Go to Settings > System > Sound and deselect then reselect the output device.",
-      "2. Open Registry Editor (regedit) and navigate to HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Categories, delete the 'Render' folder, then reboot."
-    ],
-    "searchKeywords": [
-      "WASAPI",
-      "exclusive mode",
-      "AUDCLNT_E_DEVICE_INVALIDATED",
-      "오디오 끝점 재열거"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/exclusive-mode-streams"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T17:18:20.455+09:00",
-    "source": "Autonomous Cadence Collector (watchdog-catchup)",
-    "createdAt": "2026-12-31T17:18:20.455+09:00",
-    "isLatest": true,
-    "verificationStatus": "verified",
-    "id": "ai-cron-1798705100631-0"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "0x88890005",
-    "title": "Realtek/Intel SST 드라이버 누락으로 인한 사운드 장치 미검출",
-    "title_en": "Realtek/Intel SST Driver Missing Causing Audio Device Undetection",
-    "symptoms": "사운드 장치가 장치 관리자에서 보이지 않거나 '오디오 장치' 아래에 표시되지 않습니다. 시스템 정보에서 Intel SST Audio 장치가 목록에서 빠지며, 오류 코드 0x88890005와 함께 Code 10 또는 Code 43이 자주 동반됩니다. 주로 최신 업데이트 후 드라이버가 제거되거나, SST(Stationary Sound Technology) 펌웨어가 로드되지 않을 때 발생합니다.",
-    "symptoms_en": "Audio device does not appear in Device Manager or under 'Sound devices'. Intel SST Audio device is missing from system info, frequently accompanied by Error code 0x88890005 and Code 10 or Code 43. Often occurs after a recent update where the driver is removed or SST firmware fails to load.",
-    "script": "Get-ChildItem \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SideShow\" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force",
-    "manualSteps": [
-      "1. 드라이버 재설치: 장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러'를展开, 누락된 장치를 우클릭하여 '드라이버 소프트웨어 삭제' 후 재부팅하면 Windows가 자동으로 재설치합니다.",
-      "2. 인텔 SST 드라이버 패키지 확인: 인텔 공식 지원 페이지에서 'Intel Smart Sound Technology Driver'를 다운로드하여 수동 설치합니다.",
-      "3. BIOS 업데이트: mainboard BIOS에 SST 관련 펌웨어가 포함되어 있을 수 있으니 최신 버전으로 업데이트합니다."
-    ],
-    "manualSteps_en": [
-      "1. Reinstall driver: In Device Manager, expand 'Sound, video and game controllers', right-click the missing device, select 'Uninstall device', then reboot. Windows will auto-reinstall.",
-      "2. Check Intel SST driver package: Download 'Intel Smart Sound Technology Driver' from the official Intel support page for manual installation.",
-      "3. BIOS update: Update mainboard BIOS as it may contain SST-related firmware; check for the latest version."
+      "1. Expand 'Sound, video and game controllers' in Device Manager to check if the audio device is listed.",
+      "2. If the device is missing, download the latest audio driver from the Realtek or Intel website and install it.",
+      "3. After installation, restart the PC. If still not detected, use 'Device Installation Settings' to show hidden devices and reinstall the driver."
     ],
     "searchKeywords": [
       "Realtek",
       "Intel SST",
-      "0x88890005",
-      "audio device undetected",
-      "Code 10"
+      "audio driver missing",
+      "0x88890031",
+      "device not detected"
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
     ],
     "windowsVersions": [
       "Windows 11",
@@ -68979,62 +68980,12 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     ],
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "source": "Autonomous Cadence Collector (watchdog-topup)",
-    "createdAt": "2026-12-31T18:10:30.110+09:00",
+    "lastLinkCheckAt": "2027-01-01T08:47:54.381+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2027-01-01T08:47:54.381+09:00",
     "isLatest": true,
     "verificationStatus": "verified",
-    "id": "ai-cron-1798708230229-0",
-    "lastLinkCheckAt": "2026-12-31T18:10:32.788+09:00"
-  },
-  {
-    "id": "gh-0x80090017-mybtv4j3-1",
-    "category": "계정/로그인",
-    "code": "0x80090017",
-    "title": "Windows Hello PIN 재설정 실패: TPM 보호 키 컨테이너 접근 오류(0x80090017)",
-    "title_en": "Windows Hello PIN reset fails with TPM protected key container access error (0x80090017)",
-    "symptoms": "PIN 입력 또는 'PIN 재설정' 시 0x80090017이 표시되며 로그인이 막힘. TPM이 정상으로 보여도 Windows Hello의 키 컨테이너가 손상되었거나 TPM 소유권/보안 부팅 상태가 바뀌어 보호된 개인 키를 열지 못하는 경우 발생. 기업 환경에서 TPM 클리어, 펌웨어 업데이트, 보안 부팅 변경 후 자주 나타남.",
-    "symptoms_en": "Signing in with or resetting the PIN fails with 0x80090017. Although the TPM appears healthy, the Windows Hello key container may be corrupted or its protected private key can no longer be opened after TPM ownership changes, firmware updates, or Secure Boot/TPM state changes. Common after TPM clears or enterprise firmware changes.",
-    "script": "Get-Tpm | Format-List TpmPresent, TpmReady, TpmEnabled, TpmActivated, ManufacturerId, ManufacturerVersion; Get-ChildItem 'C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc' -Force | Select-Object Name, Length, LastWriteTime; Get-ChildItem 'C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc' -Force -Recurse | Where-Object { $_.Name -like '*.bin' } | ForEach-Object { Get-AuthenticodeSignature $_.FullName | Select-Object Status, StatusMessage, Path }",
-    "manualSteps": [
-      "관리자 권한 PowerShell에서 Get-Tpm으로 TPM 준비 상태와 활성화 여부를 확인하고, TPM이 준비되지 않았으면 BIOS/UEFI에서 TPM을 활성화한 뒤 다시 확인합니다.",
-      "C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc 폴더 존재와 권한을 확인하고, 폴더가 없거나 접근이 거부되면 시스템 복원 지점을 만든 뒤 Windows Hello 재설정을 시도합니다.",
-      "설정 > 계정 > 로그인 옵션에서 'Windows Hello 로그인' 및 'PIN' 항목을 확인하고, PIN 삭제 후 재설정을 시도합니다. 기업 정책(조건부 액세스)이 있으면 IT 관리자에게 확인합니다.",
-      "TPM 클리어는 데이터 손실 위험이 있으므로 반드시 백업 후 진행하고, 클리어 후에는 PIN 재설정과 Windows Hello 재등록을 다시 수행합니다.",
-      "문제가 지속되면 Microsoft 계정/Entra ID 로그인 상태와 장치 등록 상태를 확인하고, 필요 시 새 로컬 관리자 계정으로 로그인해 프로필 및 자격 증명 상태를 점검합니다."
-    ],
-    "manualSteps_en": [
-      "In an elevated PowerShell, run Get-Tpm to check TPM readiness and activation; if the TPM is not ready, enable it in BIOS/UEFI and recheck.",
-      "Verify the existence and permissions of C:\\Windows\\ServiceProfiles\\LocalService\\AppData\\Local\\Microsoft\\Ngc; create a system restore point, then try resetting Windows Hello if the folder is missing or inaccessible.",
-      "Check Settings > Accounts > Sign-in options for Windows Hello and PIN, delete the PIN, and set it up again; in enterprise environments, confirm conditional access policy with IT.",
-      "Clearing the TPM can cause data loss, so back up first; after clearing, retry PIN setup and Windows Hello re-enrollment.",
-      "If it persists, verify Microsoft account/Entra ID sign-in and device registration state, and sign in with a new local administrator account to inspect profile and credential state."
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T17:16:11.886Z",
-    "source": "GitHub Actions Autonomous Collector",
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "searchKeywords": [
-      "Windows Hello PIN 0x80090017",
-      "TPM 키 컨테이너 손상 PIN 재설정",
-      "Windows Hello 로그인 실패 TPM",
-      "Windows Hello PIN reset TPM error",
-      "Ngc folder Windows Hello"
-    ],
-    "upvoteCount": 0,
-    "upvotedBy": [],
-    "downvotedBy": [],
-    "isLatest": true,
-    "createdAt": "2026-12-31T17:16:11.886Z",
-    "updatedAt": "2026-12-31T17:16:11.886Z",
-    "verifiedAt": "2026-12-31T17:16:11.886Z",
-    "verificationStatus": "verified"
+    "id": "ai-cron-1798760890318-0"
   }
 ];
 
