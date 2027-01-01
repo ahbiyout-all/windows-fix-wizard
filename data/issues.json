@@ -21316,7 +21316,19 @@
     "updatedAt": "2027-01-02T02:35:24.064+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00",
+    "searchKeywords": [
+      "Event ID 10016",
+      "시스템/블루스크린",
+      "Windows 11 24H2 DCOM 구성 권한 오류로 인한 시스템 지연",
+      "24h2",
+      "dcom",
+      "구성",
+      "오류로",
+      "인한",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21351,7 +21363,18 @@
     "updatedAt": "2027-01-02T02:35:24.064+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00",
+    "searchKeywords": [
+      "SYSTEM_SERVICE_EXCEPTION (ks.sys)",
+      "시스템/블루스크린",
+      "Windows 11 24H2 웹캠 드라이버 호환성 문제",
+      "24h2",
+      "웹캠",
+      "드라이버",
+      "호환성",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1777796344973-0",
@@ -21437,7 +21460,18 @@
     "updatedAt": "2027-01-02T02:35:24.064+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00",
+    "searchKeywords": [
+      "1068",
+      "네트워크",
+      "DHCP 클라이언트 서비스 종속성 오류 1068",
+      "dhcp",
+      "클라이언트",
+      "서비스",
+      "종속성",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1782464715995-0",
@@ -21517,7 +21551,19 @@
     "updatedAt": "2027-01-02T02:35:24.064+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00",
+    "searchKeywords": [
+      "BitLocker Recovery Loop (KB5040442)",
+      "보안/백신",
+      "2024년 7월 보안 업데이트(KB5040442) 이후 부팅 시 BitLocker 복구 키 무한 입력 루프",
+      "2024년",
+      "7월",
+      "보안",
+      "업데이트",
+      "kb5040442",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21544,7 +21590,7 @@
     ],
     "sourceUrls": [
       "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
+      "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21552,13 +21598,12 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T16:02:43.213+09:00",
-    "updatedAt": "2026-08-10T16:55:28.199+09:00",
+    "updatedAt": "2027-01-02T02:39:11.492+09:00",
     "brokenLinks": [
-      "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
+      "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21589,17 +21634,14 @@
     "category": "네트워크",
     "script": "Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Ipsec\" -Name \"EnableOffload\" -Value 0 -Force\nipconfig /flushdns\nnetsh int ip reset",
     "sourceUrls": [
-      "https://borncity.com/win/2024/10/24/windows-11-24h2-directaccess-is-broken/",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/workplace-join-fail-error-0x80072ee7",
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
     ],
     "createdAt": "2026-07-04T12:01:05.811Z",
-    "updatedAt": "2026-08-10T16:55:28.314+09:00",
-    "brokenLinks": [
-      "https://borncity.com/win/2024/10/24/windows-11-24h2-directaccess-is-broken/",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "updatedAt": "2027-01-02T02:39:11.492+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21629,14 +21671,12 @@
     "category": "하드웨어/드라이버",
     "script": "# Triggering a hardware re-enumeration to break the reset loop\npnputil /scan-devices\nStart-Sleep -Seconds 2\n$device = Get-PnpDevice | Where-Object { $_.Status -eq 'Error' -and $_.ConfigManagerErrorCode -eq 54 }\nif ($device) { pnputil /restart-device $device.InstanceId }",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/device-manager-problem-codes"
     ],
-    "updatedAt": "2026-08-10T16:55:28.438+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "updatedAt": "2027-01-02T02:39:11.492+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21671,7 +21711,7 @@
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21715,7 +21755,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21806,7 +21846,7 @@
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21846,7 +21886,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21886,7 +21926,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21928,7 +21968,7 @@
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -21973,7 +22013,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -22012,7 +22052,7 @@
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22097,7 +22137,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22522,7 +22562,7 @@
       "https://www.windowslatest.com/2024/09/27/microsoft-confirms-windows-11-kb5043145-causes-reboot-loops-blue-screens/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1785736833798-2",
@@ -22564,7 +22604,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-local-security-authority-protection-is/56230491-0309-4e7a-9777-628d052bfcb9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1777790531501-5",
@@ -22601,7 +22641,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/event-id-1500-user-cannot-log-on"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1777790527655-1",
@@ -22637,7 +22677,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x165--gpu-mem-io-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1776853978526-5",
@@ -22676,7 +22716,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/wmi-troubleshooting-tips"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1777015196114-1",
@@ -22714,7 +22754,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-defender-error-0x800705b4/5f9d773a-4467-4e50-bf8a-6b455b550cb5"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1780823330705-0",
@@ -22754,7 +22794,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/file-explorer-hangs-when-right-click-context-menu"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1779710462838-3",
@@ -22796,7 +22836,7 @@
       "https://www.windowslatest.com/2024/10/05/microsoft-blocks-windows-11-24h2-upgrade-for-pcs-with-broken-cameras/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1779868896875-2",
@@ -22838,7 +22878,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/bitlocker-performance-loss-software-vs-hardware/a7f85db2-0d12-4217-ae7c-d6b9bc662650"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.327+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1776684426835-0",
@@ -22876,7 +22916,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-0x80070718-when-creating-files-on-share"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-cron-1785481351772-1",
@@ -22916,7 +22956,7 @@
       "https://www.neowin.net/news/microsoft-blocks-windows-11-24h2-upgrade-for-devices-with-certain-intel-ipu-drivers/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.650+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1777787182054-0",
@@ -22955,7 +22995,7 @@
       "https://answers.microsoft.com/en-us/xbox/forum/all/error-code-0x803fb107-on-microsoft-store/f00b634d-1763-4475-a831-f18c66068307"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.766+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1777621670067-30",
@@ -22994,7 +23034,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/no-logon-servers-available-error-domain-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2026-12-31T09:39:32.996+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "id": "ai-1777612239300-13",
@@ -64228,7 +64268,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64423,7 +64463,7 @@
       "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64543,7 +64583,7 @@
       "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -64916,7 +64956,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hdr-vrr-flicker"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -67762,7 +67802,7 @@
       "https://support.microsoft.com/help/4026810"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -68947,88 +68987,5 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:09:56.690+09:00",
     "verificationStatus": "verified"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "AUDCLNT_E_DEVICE_INVALIDATED",
-    "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실 후 재연결 시 무음",
-    "title_en": "HDMI/DisplayPort Monitor Audio Endpoint Disappears and No Sound After Reconnect",
-    "symptoms": "모니터를 HDMI 또는 DisplayPort로 연결했는데 오디오 재생 장치가 사라지거나, 케이블을 다시 연결해도 소리가 나지 않습니다. 오디오 끝점이 재열거되지 않아 앱이 장치를 찾지 못하는 경우이며, 그래픽 드라이버의 오디오 출력 처리나 모니터/케이블의 오디오 지원 상태 문제가 원인일 수 있습니다.",
-    "symptoms_en": "After connecting a monitor via HDMI or DisplayPort, the audio playback device disappears or produces no sound after reconnecting the cable. The audio endpoint may fail to re-enumerate, or the graphics driver, monitor, or cable may not be passing audio.",
-    "script": "Get-PnpDevice -Class AudioEndpoint | Where-Object { $_.Status -ne 'OK' } | Format-Table FriendlyName, Status, Problem -AutoSize\nGet-PnpDevice -Class AudioEndpoint | Format-Table FriendlyName, Status -AutoSize",
-    "manualSteps": [
-      "모니터와 PC를 연결한 뒤 설정 > 시스템 > 소리에서 출력 장치가 모니터로 선택되어 있는지 확인하고, 가능하면 다른 출력 장치를 선택해 보세요.",
-      "그래픽 드라이버를 제조사 공식 드라이버로 업데이트하거나 롤백한 다음, 모니터와 케이블을 다시 연결하고 PC를 재부팅하세요.",
-      "관리자 권한 PowerShell에서 위 명령으로 오디오 끝점 상태와 문제 코드를 확인하고, 문제가 있는 장치가 있으면 장치 관리자에서 해당 장치를 사용 안 함 후 다시 사용 설정하거나 제거 후 스캔을 실행하세요."
-    ],
-    "manualSteps_en": [
-      "Connect the monitor and PC, then check Settings > System > Sound to confirm the monitor is selected as the output device; try another output device if available.",
-      "Update or roll back the graphics driver using the manufacturer's official driver, reconnect the monitor and cable, and restart the PC.",
-      "In an elevated PowerShell window, run the commands above to check audio endpoint status and problem codes; if a device is problematic, disable and re-enable it in Device Manager or remove it and rescan."
-    ],
-    "searchKeywords": [
-      "HDMI 오디오 없음",
-      "DisplayPort 소리 안남",
-      "오디오 끝점 사라짐",
-      "AUDCLNT_E_DEVICE_INVALIDATED",
-      "monitor audio no sound"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T20:11:01.193+09:00",
-    "source": "Autonomous Cadence Collector (watchdog-catchup)",
-    "createdAt": "2027-01-01T20:11:01.193+09:00",
-    "isLatest": true,
-    "verificationStatus": "verified",
-    "id": "ai-cron-1798801861308-0"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "0x80070057",
-    "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실: 케이블/포트 변경 후 무음 및 장치 미표시",
-    "title_en": "HDMI/DisplayPort Monitor Audio Endpoint Missing: No Sound After Cable or Port Change",
-    "symptoms": "HDMI 또는 DisplayPort로 연결된 모니터/스피커에서 소리가 나지 않고, 소리 설정에 해당 모니터 오디오 끝점이 표시되지 않거나 재연결 후에도 사라집니다. 그래픽 케이블은 화면이 정상 출력되지만 오디오만 없는 경우이며, 모니터 자체 오디오 설정이나 포트/케이블 변경 후 발생할 수 있습니다. 원인은 그래픽 출력과 함께 전달되는 오디오 끝점이 활성화되지 않았거나 장치 스택에서 인식되지 않은 것입니다.",
-    "symptoms_en": "A monitor or speaker connected over HDMI or DisplayPort produces no sound, and its audio endpoint may be missing from Sound settings or disappear after reconnecting. Video works but audio does not, often after a cable, port, or monitor setting change. The cause is that the audio endpoint carried by the graphics connection is not enabled or not recognized by the device stack.",
-    "script": "$ErrorActionPreference = 'Continue'\nGet-PnpDevice -Class AudioEndpoint, Media, Display -Status OK | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize\nGet-CimInstance -ClassName Win32_VideoController | Select-Object Name, Status, VideoProcessor",
-    "manualSteps": [
-      "모니터의 입력 소스와 오디오 출력 설정을 확인하고, HDMI/DisplayPort 케이블과 포트를 다른 정상 조합으로 교체해 테스트합니다.",
-      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 모니터 오디오 끝점이 없으면 장치 관리자에서 오디오/비디오 및 게임 장치와 디스플레이 어댑터 상태를 확인합니다.",
-      "그래픽 드라이버를 제조사 또는 Windows Update 기준으로 최신 상태로 유지한 뒤 재부팅하고 소리 장치를 다시 선택합니다.",
-      "모니터를 다른 포트나 다른 소스에 연결해 오디오 끝점이 나타나는지 비교하여 케이블/포트/모니터 문제인지 구분합니다."
-    ],
-    "manualSteps_en": [
-      "Check the monitor's input source and audio output settings, then test with a different known-good HDMI/DisplayPort cable and port combination.",
-      "In Settings > System > Sound, check the output device; if the monitor audio endpoint is missing, check audio/video and display adapter devices in Device Manager.",
-      "Keep the graphics driver current via the manufacturer or Windows Update, reboot, and select the sound device again.",
-      "Connect the monitor to another port or source to determine whether the audio endpoint appears and isolate cable, port, or monitor issues."
-    ],
-    "searchKeywords": [
-      "HDMI 오디오",
-      "DisplayPort 오디오",
-      "모니터 소리 안남",
-      "오디오 끝점 소실"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T20:11:50.655+09:00",
-    "source": "Autonomous Cadence Collector (watchdog-catchup)",
-    "createdAt": "2027-01-01T20:11:50.655+09:00",
-    "isLatest": true,
-    "verificationStatus": "verified",
-    "id": "ai-cron-1798801910776-0"
   }
 ]
