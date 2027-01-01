@@ -1,6 +1,20 @@
-# Patch Note - System Update (v3.127.8)
+# Patch Note - System Update (v3.127.10)
 
-This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.8`.)
+This document is synchronized with `/docs/PATCH_NOTE.md`. (See `/docs/PATCH_NOTE.md` for full itemized notes across `v3.87.0` ~ `v3.127.10`.)
+
+---
+
+## [v3.127.10] - 2027-01-01 (KST)
+
+### 🔧 링크 교정 주제 불일치 차단 강화 · 중복 이슈 정리 · Pollinations 알리아스 중복 제거
+- **24시간 관리자/링크 교정 점검 조치 완료 (`lib/link-repair-engine.ts`, `lib/ai-resilience-router.ts`, `data/issues.json`, `data/link_repair_proposals.json`, `data/ai-model-registry.json`)**: 오매칭 링크 4건 및 빈 출처 2건을 검증된 HTTP 200 공식 Microsoft 문서로 교체·보강하고, `Realtek/Intel SST` 중복 이슈 8건을 정리(`1,747 → 1,739건`, 샤드/시드 원자 재빌드), 오매칭 제안 4건(`334 → 330`)과 구형 Pollinations 격리 알리아스 4건(`quarantinedCount: 5 → 1`)을 정리했습니다.
+
+---
+
+## [v3.127.9] - 2026-12-31 (KST)
+
+### 🔧 유지보수-링크 자동 교정 경쟁 조건 수정 및 오매칭 공식 문서 차단·복구
+- **관리자 24시간 로그 점검 오류 해결 (`server.ts`, `lib/link-repair-engine.ts`, `data/issues.json`, `data/link_repair_proposals.json`)**: `runMaintenance` 직후 `pre-link-repair` 원격 동기화가 방금 스캔한 깨진 링크 상태를 덮어쓰지 않도록 `preloadedIssues` 전달·생략 가드를 적용하고, `searchMicrosoftLearnOfficialDocs` 불용어·점수 기준 강화 및 오프토픽 차단 규칙 보강, AI/MS Learn 검색 출처 귀속 분리, 지난 24시간 오매칭 3건(VSS `0x80042302`, `SFC-LOOP-KB5044284`, CredSSP `0x80090350`)의 공식 HTTP 200 문서 복구 및 제안 정리를 완료했습니다.
 
 ---
 

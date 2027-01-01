@@ -1,23 +1,17 @@
 {
-  "lastCollectedAt": "2027-01-01T10:26:35.922Z",
+  "lastCollectedAt": "2026-12-31T04:36:08.179Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 1746,
+  "targetCategory": "계정/로그인",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 1747,
   "newIssues": [
     {
-      "id": "ai-cron-1798799154094-0",
-      "code": "0xc000006d",
-      "title": "로그온 실패(0xc000006d): 계정 잠금/자격 증명 불일치 및 프로필 접근 문제로 로그인이 안 되는 경우",
+      "id": "ai-cron-1798691767712-0",
+      "code": "0x80070520",
+      "title": "Microsoft 계정/Entra ID 로그인 후 자격 증명 관리자 캐시 불일치로 인한 인증 루프(0x80070520)",
       "category": "계정/로그인"
-    },
-    {
-      "id": "ai-cron-1798799191642-0",
-      "code": "0x8007007E",
-      "title": "Realtek/Intel SST 오디오 드라이버 누락으로 인한 사운드 장치 미검출",
-      "category": "오디오/사운드"
     }
   ],
-  "updatedAt": "2027-01-01T10:23:20.614Z",
-  "source": "watchdog-catchup"
+  "source": "watchdog-topup",
+  "updatedAt": "2026-12-31T08:18:21.256Z"
 }

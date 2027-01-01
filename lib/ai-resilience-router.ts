@@ -13,7 +13,7 @@ function getRouterAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.127.8';
+  return '3.127.10';
 }
 const ROUTER_APP_VERSION = getRouterAppVersion();
 
@@ -306,8 +306,7 @@ export const DEFAULT_AI_MODEL_REGISTRY: AiModelRegistry = {
     'qwen/qwen-2.5-72b-instruct:free'
   ],
   pollinationsModels: [
-    'gpt-oss',
-    'mistral'
+    'gpt-oss'
   ],
   ovhModels: [
     'qwen3.6-35b-a3b',
@@ -1667,7 +1666,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
         const resp = await fetch(spec.modelsUrl, {
           redirect: 'manual',
           signal: AbortSignal.timeout(7000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
         });
         if (resp.status >= 300 && resp.status < 400) {
           securityRejectedCount++;
@@ -1706,7 +1705,7 @@ async function discoverKeylessCandidatesFromPublicDirectories(): Promise<{
           const resp = await fetch(feed.url, {
             redirect: 'manual',
             signal: AbortSignal.timeout(7000),
-            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+            headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
           });
           if (!resp.ok) continue;
           const json: any = await resp.json().catch(() => null);
@@ -2208,7 +2207,7 @@ export async function discoverLiveModels(options?: {
       try {
         const orResp = await fetch('https://openrouter.ai/api/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
         });
         if (orResp.ok) {
           const json: any = await orResp.json();
@@ -2232,7 +2231,7 @@ export async function discoverLiveModels(options?: {
       try {
         const pollResp = await fetch('https://text.pollinations.ai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
         });
         if (pollResp.ok) {
           const json: any = await pollResp.json();
@@ -2249,13 +2248,26 @@ export async function discoverLiveModels(options?: {
             if (Array.isArray(item?.output_modalities) && !item.output_modalities.includes('text')) continue;
             if (item?.community === true) continue;
             const baseName = String(item?.name || item?.id || '').trim();
-            if (baseName) collectedNames.push(baseName);
+            const entryCandidates: string[] = [];
+            if (baseName) entryCandidates.push(baseName);
             if (Array.isArray(item?.aliases)) {
               for (const alias of item.aliases) {
                 if (typeof alias === 'string' && alias.trim()) {
-                  collectedNames.push(alias.trim());
+                  entryCandidates.push(alias.trim());
                 }
               }
+            }
+            // Pick one healthy canonical alias per upstream Pollinations model entry to avoid duplicate probes/quarantines
+            const preferredKeywords = ['gpt-oss', 'mistral', 'llama', 'qwen', 'deepseek'];
+            const healthyEntryCandidates = entryCandidates.filter(
+              (m) =>
+                !isCircuitOpen(registry, `pollinations:${m}`) &&
+                registry.modelBenchmarks?.[`pollinations:${m}`]?.status !== 'quarantined'
+            );
+            const pool = healthyEntryCandidates.length > 0 ? healthyEntryCandidates : entryCandidates;
+            if (pool.length > 0) {
+              const bestAlias = rankModelsByPreferredKeywords(pool, preferredKeywords, 1, true)[0];
+              if (bestAlias) collectedNames.push(bestAlias);
             }
           }
           const uniqueNames = Array.from(new Set(collectedNames.filter((n) => n.length > 0 && n.length <= 64)));
@@ -2282,7 +2294,7 @@ export async function discoverLiveModels(options?: {
       try {
         const ovhResp = await fetch('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
         });
         if (ovhResp.ok) {
           const json: any = await ovhResp.json();
@@ -2342,7 +2354,7 @@ export async function discoverLiveModels(options?: {
       try {
         const nvResp = await fetch('https://integrate.api.nvidia.com/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
         });
         if (nvResp.ok) {
           const json: any = await nvResp.json();
@@ -2366,7 +2378,7 @@ export async function discoverLiveModels(options?: {
       try {
         const hfResp = await fetch('https://router.huggingface.co/v1/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
         });
         if (hfResp.ok) {
           const json: any = await hfResp.json();
@@ -2390,7 +2402,7 @@ export async function discoverLiveModels(options?: {
       try {
         const diResp = await fetch('https://api.deepinfra.com/v1/openai/models', {
           signal: AbortSignal.timeout(8000),
-          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
         });
         if (diResp.ok) {
           const json: any = await diResp.json();
@@ -2452,7 +2464,7 @@ export async function discoverLiveModels(options?: {
           signal: AbortSignal.timeout(8000),
           headers: {
             Authorization: `Bearer ${cohereCred}`,
-            'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8'
+            'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10'
           }
         });
         if (cohereResp.ok) {
@@ -2501,7 +2513,7 @@ export async function discoverLiveModels(options?: {
       const mResp = await fetch(candidateModelsUrl, {
         redirect: 'manual',
         signal: AbortSignal.timeout(7000),
-        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.8' }
+        headers: { 'User-Agent': 'WindowsFixWizard-ModelSync/3.127.10' }
       });
       if (mResp.status >= 300 && mResp.status < 400) continue;
       if (mResp.url && !isSafePublicHttpsUrl(mResp.url)) continue;
@@ -3271,7 +3283,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(ovhTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.8'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.10'
             },
             body: JSON.stringify({
               model,
@@ -3347,7 +3359,7 @@ export async function callExternalFreeProvider(
             signal: AbortSignal.timeout(pollTimeoutMs),
             headers: {
               'Content-Type': 'application/json',
-              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.8'
+              'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.10'
             },
             body: JSON.stringify({
               model,
@@ -3603,7 +3615,7 @@ async function callSingleCustomKeylessEndpoint(
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.8'
+        'User-Agent': 'WindowsFixWizard-ResilienceRouter/3.127.10'
       },
       body: JSON.stringify({
         model,
@@ -3855,7 +3867,7 @@ export async function probeCustomKeylessEndpoint(
       signal: AbortSignal.timeout(20000),
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'WindowsFixWizard-Probe/3.127.8'
+        'User-Agent': 'WindowsFixWizard-Probe/3.127.10'
       },
       body: JSON.stringify({
         model,
@@ -4057,11 +4069,11 @@ export async function probeExternalProvider(params: {
         },
         ovh: {
           url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.8' }
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.10' }
         },
         pollinations: {
           url: 'https://text.pollinations.ai/openai',
-          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.8' },
+          headers: { 'User-Agent': 'WindowsFixWizard-Probe/3.127.10' },
           extraBody: { private: true }
         }
       };

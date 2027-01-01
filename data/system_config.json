@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:08:33.865+09:00",
+  "updatedAt": "2026-12-31T17:18:21.256+09:00",
   "cleanupMonths": 1,
   "linkVerifyFrequencyDays": 7,
   "engineIntervalMin": 60,
@@ -64,7 +64,7 @@
     "triggeredBy": "startup-overdue",
     "timestamp": "2026-12-31T17:08:10.430+09:00"
   },
-  "lastSyncAt": "2026-12-31T17:08:33.865+09:00",
-  "lastCronResult": "Completed: 1 added, 5 updated, 0 skipped",
+  "lastSyncAt": "2026-12-31T17:18:21.256+09:00",
+  "lastCronResult": "Completed: 1 added, 0 updated, 0 skipped",
   "engineEnabled": false
 }

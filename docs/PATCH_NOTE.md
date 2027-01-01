@@ -1,6 +1,36 @@
-# Patch Note - System Update (v3.127.8)
+# Patch Note - System Update (v3.127.10)
 
 This patch document outlines the latest features, enhancements, and system security fixes applied to the Windows Fix Wizard system.
+
+---
+
+## [v3.127.10] - 2027-01-01 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **링크 자동 교정 주제 불일치 차단 강화 및 오매칭/누락 출처 복구 (`lib/link-repair-engine.ts`, `data/issues.json`, `data/link_repair_proposals.json`)**:
+  - `isOffTopicMicrosoftUrl`에 DirectAccess/VPN 문맥의 공유 폴더·SMB 문서(`cannot-access-shared-folder-file-explorer`, `smbv1-v2-v3`), 비프리징 이슈의 `windows-based-computer-freeze-troubleshooting`, 코어 격리/드라이버 차단 문맥의 `supported-usb-classes`, 관리자 계정 비활성화 외 문맥의 `access-computer-after-administrator-disabled` 차단 규칙을 추가했습니다.
+  - 과도하게 넓었던 기본 폴백 조건(원격 접속·호환성·성능)을 좁히고 DirectAccess/VPN, Intel SST(`0xc1900223`), 코어 격리(`lvbflt64.sys`), Windows 보안 센터, 저장 공간 부족(`0x80070700`), CPU 스펙터/마이크로코드(`0x000000C4`)의 검증된 HTTP 200 공식 Microsoft 문서 카탈로그를 추가했습니다.
+  - 최근 24시간 내 주제 불일치로 반영된 4개 이슈와 `sourceUrls`가 비어 있던 2개 이슈를 검증된 공식 URL로 교체·보강하고, 오매칭 제안 이력 4건(`334 → 330`)을 정리했습니다.
+- **중복 수집 이슈 정리 (`data/issues.json`, 샤드/인덱스/시드 동기화)**:
+  - 유사 제목으로 누적된 `Realtek/Intel SST` 오디오 드라이버 누락 중복 이슈 8건을 제거(`1,747 → 1,739건`, 고유 증상인 `0x8889002F`·`Code 28`·`Code 10` 3건 유지)하고 샤드·매니페스트·검색 인덱스·`src/data/knownIssues.ts`를 원자적으로 재빌드했습니다.
+- **Pollinations 알리아스 중복 탐색/격리 정리 (`lib/ai-resilience-router.ts`, `data/ai-model-registry.json`)**:
+  - `DEFAULT_AI_MODEL_REGISTRY.pollinationsModels`에서 비활성화된 `mistral` 기본값을 제거하고 `discoverLiveModels()`가 동일 백엔드 모델 엔트리의 알리아스(`openai-fast`, `openai`, `gpt-oss`, `gpt-oss-20b`, `ovh-reasoning`) 중 정상 대표 별칭 1개만 등록하도록 개선했습니다.
+  - 구형 `HTTP 400 (openai/gpt-6-luna:classic)` 오류로 격리된 잔여 벤치마크 4건을 레지스트리에서 정리했습니다(`quarantinedCount: 5 → 1`).
+
+---
+
+## [v3.127.9] - 2026-12-31 (KST)
+
+### 🔧 Bug Fixes & Stability Improvements
+- **자동 유지보수 → 링크 자동 교정 간 상태 유실/경쟁 조건 수정 (`server.ts`)**:
+  - `runMaintenance`가 30건 링크 검증(오류 26건 검출) 후 즉시 `runServerLinkAutoRepair({ triggeredBy: 'maintenance', skipScan: true })`를 호출할 때 불필요하게 `syncGithubDatasetIntoMainData({ force: true, reason: 'pre-link-repair' })`를 재실행해 방금 기록한 `hasBrokenLinks`/`lastLinkCheckAt` 상태를 덮어쓰거나 교정 대상을 `0건`으로 놓치던 문제를 수정했습니다.
+  - `runServerLinkAutoRepair`에 `preloadedIssues` 전달 경로를 추가하고, `maintenance`+`skipScan` 호출 시 사전 원격 풀을 생략하며 디스크 재조회 결과가 비어 있거나 깨진 플래그가 유실된 경우 메모리 `localIssues`를 사용하도록 보강했습니다.
+  - `localIssues.length > 0` 가드를 추가하고, 유지보수에서 깨진 링크가 검출됐음에도 교정 엔진이 `0건`을 인지하면 경고 로그를 남기도록 개선했습니다.
+- **무관한 Microsoft Learn 문서 자동 교정 오탐 방지 및 최근 24시간 오매칭 3건 복구 (`lib/link-repair-engine.ts`, `data/issues.json`, `data/link_repair_proposals.json`)**:
+  - `searchMicrosoftLearnOfficialDocs`의 불용어 목록을 확장(`file`/`files`/`component`/`components`/`system`/`program`/`application` 등)하고 큐레이션 문서 승인 조건을 `tokenMatches >= 2`·`score >= 55`로 강화해 단일 범용 단어 일치로 엉뚱한 문서가 자동 승인되던 버그를 차단했습니다.
+  - `isOffTopicMicrosoftUrl`에 `x64-windows-not-support-16-bit-programs`, `read-small-memory-dump-file`, CredSSP/Kerberos 문맥의 bare `windows-commands/powershell` 차단 규칙을 추가했습니다.
+  - Tier 1/2 AI 후보 검증 시 `msLearnCandidates`를 `extraUrls`로 섞어 넣던 문제를 분리해 AI 모델 출처와 `microsoft-learn-search` 출처가 정확히 기록되도록 수정했습니다.
+  - VSS(`0x80042302`), SFC/DISM(`SFC-LOOP-KB5044284`), CredSSP/Kerberos(`0x80090350`) 공식 HTTP 200 대체 문서 카탈로그를 추가하고, 지난 24시간 동안 오매칭 자동 적용된 3건의 이슈 링크와 제안 이력을 정상 공식 문서로 교체·정리했습니다.
 
 ---
 

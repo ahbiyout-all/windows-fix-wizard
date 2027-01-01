@@ -35,7 +35,7 @@ function getLinkRepairAppVersion(): string {
       if (typeof pkg?.version === 'string' && pkg.version.trim()) return pkg.version.trim();
     }
   } catch {}
-  return '3.127.8';
+  return '3.127.10';
 }
 const LINK_REPAIR_APP_VERSION = getLinkRepairAppVersion();
 
@@ -1061,6 +1061,49 @@ export function isOffTopicMicrosoftUrl(
       ) {
         return true;
       }
+      if (
+        /x64-windows-not-support-16-bit-programs/i.test(noLocale) &&
+        !/16-?bit|16비트|wow64|ntvdm/i.test(contextText)
+      ) {
+        return true;
+      }
+      if (
+        /read-small-memory-dump-file/i.test(noLocale) &&
+        !/minidump|memory\s*dump|crash\s*dump|windbg|덤프|블루스크린|\bbsod\b|bug\s*check/i.test(contextText)
+      ) {
+        return true;
+      }
+      if (
+        /\/windows-server\/administration\/windows-commands\/powershell\/?$/i.test(noLocale) &&
+        /credssp|kerberos|double\s*hop|이중\s*홉|0x80090350|winrm/i.test(contextText)
+      ) {
+        return true;
+      }
+      if (
+        /cannot-access-shared-folder-file-explorer|detect-enable-and-disable-smbv1-v2-v3/i.test(noLocale) &&
+        /directaccess|\bvpn\b|always\s*on\s*vpn|kb5044284/i.test(contextText) &&
+        !/\bsmb\b|shared\s*folder|공유\s*폴더|네트워크\s*공유|file\s*explorer/i.test(contextText)
+      ) {
+        return true;
+      }
+      if (
+        /windows-based-computer-freeze-troubleshooting/i.test(noLocale) &&
+        !/프리징|freez|멈춤|\bhang\b|응답\s*없음|unresponsive/i.test(contextText)
+      ) {
+        return true;
+      }
+      if (
+        /\/usbcon\/supported-usb-classes/i.test(noLocale) &&
+        /코어\s*격리|core\s*isolation|메모리\s*무결성|memory\s*integrity|lvbflt64|driver\s*block|호환되지\s*않는\s*드라이버/i.test(contextText)
+      ) {
+        return true;
+      }
+      if (
+        /access-computer-after-administrator-disabled/i.test(noLocale) &&
+        !/administrator.*disabled|관리자\s*계정.*비활성화|빌트인\s*관리자/i.test(contextText)
+      ) {
+        return true;
+      }
       const pathHexMatch = noLocale.match(/\b0x[0-9a-f]{4,8}\b/i);
       if (pathHexMatch && issue?.code && /0x[0-9a-f]{4,8}/i.test(issue.code)) {
         const pathHex = pathHexMatch[0].toLowerCase();
@@ -1166,7 +1209,18 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
     'resolve', 'resolving', 'troubleshoot', 'troubleshooting', 'microsoft',
     'client', 'server', 'using', 'guide', 'support', 'help', 'learn',
     'articles', 'documentation', 'overview', 'resources', 'caused', 'causing',
-    'modern', 'legacy', 'during', 'missing', 'corrupted', 'conflict', 'conflicts'
+    'modern', 'legacy', 'during', 'missing', 'corrupted', 'corrupt', 'conflict', 'conflicts',
+    'file', 'files', 'component', 'components', 'system', 'data', 'service', 'services',
+    'process', 'application', 'applications', 'program', 'programs', 'version', 'versions',
+    'after', 'when', 'from', 'with', 'that', 'this', 'into', 'over', 'under', 'does',
+    'fail', 'fails', 'loop', 'infinite', 'invalid', 'broken', 'unknown', 'unexpected',
+    'default', 'high', 'slow', 'crash', 'crashes', 'freeze', 'hang', 'mode', 'state',
+    'status', 'check', 'scan', 'tool', 'command', 'setting', 'settings', 'option', 'options',
+    'feature', 'features', 'access', 'open', 'start', 'stop', 'running', 'load', 'loading',
+    'work', 'working', 'show', 'showing', 'shows', 'report', 'reported', 'cause', 'causes',
+    'affect', 'affected', 'related', 'based', 'supported', 'unsupported', 'name', 'type',
+    'code', 'codes', 'event', 'events', 'number', 'time', 'date', 'user', 'users', 'local',
+    'computer', 'device', 'devices', 'machine', 'every'
   ]);
   const rawTokenSource = `${cleanedTitleEnForQuery} ${urlSlugTokens} ${matchedHints.join(' ')}`.trim();
   const techTokens = Array.from(
@@ -1342,8 +1396,8 @@ export async function searchMicrosoftLearnOfficialDocs(params: {
         const passes =
           (primaryCodeMatched && score >= 45) ||
           (descCodeMatched && !isApiMethodRef && score >= 45) ||
-          (isCuratedDoc && !isQnaForum && !isApiMethodRef && (tokenMatches >= 1 || descTokenMatches >= 2) && score >= 45) ||
-          (!isQnaForum && tokenMatches >= 2 && score >= 50);
+          (isCuratedDoc && !isQnaForum && !isApiMethodRef && tokenMatches >= 2 && score >= 55) ||
+          (!isQnaForum && tokenMatches >= 2 && score >= 55);
         if (passes) {
           scoredResults.push({
             url: hitUrl,
@@ -1431,7 +1485,25 @@ function getCuratedMicrosoftFallbackCandidates(
     );
   }
 
-  if (/network\s*share|네트워크\s*공유|공유\s*폴더|smb|0x80072efd|0x80070035|원격\s*접속|remote\s*connection/.test(blob)) {
+  if (/directaccess|\bvpn\b|always\s*on\s*vpn/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-server/remote/remote-access/directaccess/directaccess',
+        title: 'DirectAccess Overview and Guidance',
+        reason: 'Windows DirectAccess 원격 연결 구성 및 문제 해결 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2',
+        title: 'Windows 11, version 24H2 known issues and notifications',
+        reason: 'Windows 11 24H2 업데이트 이후 원격 접속/VPN 알려진 문제 공식 릴리스 상태 문서'
+      }
+    );
+  }
+
+  if (
+    /network\s*share|네트워크\s*공유|공유\s*폴더|\bsmb\b|0x80072efd|0x80070035/.test(blob) &&
+    !/directaccess|\bvpn\b|always\s*on\s*vpn|kb5044284/.test(blob)
+  ) {
     list.push(
       {
         url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-access-shared-folder-file-explorer',
@@ -1447,6 +1519,86 @@ function getCuratedMicrosoftFallbackCandidates(
         url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/remote-desktop-cannot-connect-remote-computer',
         title: "Remote Desktop Can't Connect to the Remote Computer",
         reason: '원격 연결 실패 및 네트워크 시간 초과 진단 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  if (/intel\s*sst|스마트\s*사운드|intcdaud|0xc1900223/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-21h2',
+        title: 'Resolved issues in Windows 11, version 21H2',
+        reason: 'Intel Smart Sound Technology(SST) 업그레이드 제한 및 해결 이력 공식 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/',
+        title: 'Windows Audio Drivers documentation',
+        reason: 'Windows 오디오 드라이버 호환성 및 진단 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/deployment/upgrade/resolve-windows-10-upgrade-errors',
+        title: 'Resolve Windows upgrade errors',
+        reason: '드라이버 호환성으로 인한 Windows 업그레이드 차단 오류 해결 공식 문서'
+      }
+    );
+  }
+
+  if (/코어\s*격리|core\s*isolation|메모리\s*무결성|memory\s*integrity|lvbflt64|vulnerable\s*driver|driver\s*block/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity',
+        title: 'Enable virtualization-based protection of code integrity',
+        reason: '코어 격리(메모리 무결성) 및 호환되지 않는 드라이버 차단 해결 공식 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules',
+        title: 'Microsoft recommended driver block rules',
+        reason: '취약/레거시 드라이버 차단 목록 및 예외/제거 안내 공식 문서'
+      }
+    );
+  }
+
+  if (/security\s*center|보안\s*센터|windowssecuritycenter|실시간\s*보호/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus',
+        title: 'Microsoft Defender Antivirus in the Windows Security app',
+        reason: 'Windows 보안 센터 및 Defender 바이러스 백신 서비스 상태 공식 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-antivirus/',
+        title: 'Microsoft Defender Antivirus in Windows',
+        reason: 'Microsoft Defender 실시간 보호 및 서비스 구성 공식 문서'
+      }
+    );
+  }
+
+  if (/0x80070700/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1700-3999-',
+        title: 'System Error Codes (1700-3999)',
+        reason: 'ERROR_DISK_RESOURCES(1792 / 0x80070700) 공식 시스템 오류 코드 문서'
+      },
+      {
+        url: 'https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32',
+        title: 'Free up drive space in Windows',
+        reason: 'Windows 저장 공간 부족 해결 및 디스크 공간 확보 공식 지원 가이드'
+      }
+    );
+  }
+
+  if (/0x000000c4|spectre|스펙터|마이크로코드|microcode/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc4--driver-verifier-detected-violation',
+        title: 'Bug Check 0xC4: DRIVER_VERIFIER_DETECTED_VIOLATION',
+        reason: '버그 검사 0xC4 진단 및 해결 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://support.microsoft.com/en-us/topic/kb4073119-windows-client-guidance-for-it-pros-to-protect-against-silicon-based-microarchitectural-and-speculative-execution-side-channel-vulnerabilities-35820a8a-ae13-1299-88cc-357f104f5b11',
+        title: 'KB4073119: Windows client guidance for speculative execution side-channel vulnerabilities',
+        reason: 'CPU 마이크로코드/스펙터 완화 설정 공식 Microsoft 지원 가이드'
       }
     );
   }
@@ -1471,13 +1623,16 @@ function getCuratedMicrosoftFallbackCandidates(
     );
   }
 
-  if (/compatib|호환성|troubleshooter|프리징|freez|성능|0x8007001e|0x800706fd/.test(blob)) {
+  if (/프리징|freez|멈춤|\bhang\b|응답\s*없음|unresponsive/.test(blob)) {
+    list.push({
+      url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting',
+      title: 'Windows-based computer freeze troubleshooting',
+      reason: 'Windows 성능 저하 및 프리징 원인 진단 공식 Microsoft Learn 문서'
+    });
+  }
+
+  if (/compatib|호환성|troubleshooter|0x8007001e|0x800706fd/.test(blob) && !/intel\s*sst|스마트\s*사운드|0xc1900223/.test(blob)) {
     list.push(
-      {
-        url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting',
-        title: 'Windows-based computer freeze troubleshooting',
-        reason: 'Windows 성능 저하 및 프리징 원인 진단 공식 Microsoft Learn 문서'
-      },
       {
         url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-troubleshooters/active-and-retired-troubleshooters-windows-10',
         title: 'Active and retired troubleshooters for Windows 10 and Windows 11',
@@ -1522,6 +1677,44 @@ function getCuratedMicrosoftFallbackCandidates(
         url: 'https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2',
         title: 'Resolved issues in Windows 11, version 24H2',
         reason: 'Windows 11 알려진 문제 및 해결 현황 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  if (/\bvss\b|volume\s*shadow\s*copy|0x80042302|시스템\s*복원|볼륨\s*섀도/.test(blob)) {
+    list.push({
+      url: 'https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service',
+      title: 'Volume Shadow Copy Service',
+      reason: 'VSS(볼륨 섀도 복사본 서비스) 구성 및 백업·복원 진단 공식 Microsoft Learn 문서'
+    });
+  }
+
+  if (/\bsfc\b|system\s*file\s*checker|scannow|\bdism\b/.test(blob)) {
+    list.push(
+      {
+        url: 'https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e',
+        title: 'Use the System File Checker tool to repair missing or corrupted system files',
+        reason: 'SFC /scannow 및 DISM 시스템 파일 손상 복구 공식 Microsoft 지원 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image',
+        title: 'Repair a Windows Image',
+        reason: 'DISM을 이용한 Windows 이미지 및 구성 요소 저장소 복구 공식 Microsoft Learn 문서'
+      }
+    );
+  }
+
+  if (/credssp|0x80090350|kerberos.*(?:double|이중)|double[\s-]*hop/.test(blob)) {
+    list.push(
+      {
+        url: 'https://learn.microsoft.com/en-us/windows/win32/secauthn/credential-security-support-provider',
+        title: 'Credential Security Support Provider (CredSSP)',
+        reason: 'CredSSP 인증 공급자 동작 및 보안 구성 공식 Microsoft Learn 문서'
+      },
+      {
+        url: 'https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop',
+        title: 'Making the second hop in PowerShell Remoting',
+        reason: 'Kerberos 이중 홉 및 CredSSP 원격 인증 구성 공식 Microsoft Learn 문서'
       }
     );
   }
@@ -1608,7 +1801,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       });
       if (keylessRes?.text) {
         recordRegistryUsage(keylessRes.provider, keylessRes.modelUsed, false);
-        const candidates = extractCandidateUrlsFromAiResponse(keylessRes.text, msLearnCandidates);
+        const candidates = extractCandidateUrlsFromAiResponse(keylessRes.text);
         const verified = await verifyCandidateList(
           candidates,
           brokenUrl,
@@ -1642,7 +1835,7 @@ export async function discoverOfficialMicrosoftReplacement(params: {
       });
       if (res?.text) {
         recordRegistryUsage(pid, res.modelUsed, false);
-        const candidates = extractCandidateUrlsFromAiResponse(res.text, msLearnCandidates);
+        const candidates = extractCandidateUrlsFromAiResponse(res.text);
         const verified = await verifyCandidateList(
           candidates,
           brokenUrl,

@@ -12577,7 +12577,10 @@ const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
       "After freeing space, retry the failing operation; if it still fails, move large files to another drive and run chkdsk /scan on the target volume to check filesystem health.",
       "If the system drive remains too full, adjust page file/hibernation settings or add/replace storage."
     ],
-    "sourceUrls": [],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1700-3999-",
+      "https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32"
+    ],
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "source": "GitHub Actions Autonomous Collector",
@@ -12597,9 +12600,10 @@ const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-12-18T22:04:46.185Z",
-    "updatedAt": "2026-12-18T22:04:46.185Z",
+    "updatedAt": "2027-01-01T19:37:00.000+09:00",
     "verifiedAt": "2026-12-18T22:04:46.185Z",
-    "verificationStatus": "verified"
+    "verificationStatus": "verified",
+    "lastLinkCheckAt": "2027-01-01T19:37:00.000+09:00"
   },
   {
     "id": "gh-0x0000001a-mxtjff62-2",
@@ -13648,7 +13652,10 @@ const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
       "Check BIOS/UEFI and CPU microcode updates from the motherboard/CPU vendor's official site; if needed, adjust microcode/mitigation settings per vendor guidance. Do not disable mitigations via arbitrary registry edits.",
       "Create a system restore point before changes, then run sfc /scannow and DISM /Online /Cleanup-Image /RestoreHealth, reboot, and re-measure latency to confirm improvement."
     ],
-    "sourceUrls": [],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc4--driver-verifier-detected-violation",
+      "https://support.microsoft.com/en-us/topic/kb4073119-windows-client-guidance-for-it-pros-to-protect-against-silicon-based-microarchitectural-and-speculative-execution-side-channel-vulnerabilities-35820a8a-ae13-1299-88cc-357f104f5b11"
+    ],
     "isLatest": true,
     "windowsVersions": [
       "Windows 11",
@@ -13660,7 +13667,8 @@ const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
     "createdAt": "2026-12-20T15:40:39.258+09:00",
     "verificationStatus": "verified",
     "id": "ai-cron-1797748839276-0",
-    "lastLinkCheckAt": "2026-12-20T15:40:45.680+09:00"
+    "lastLinkCheckAt": "2027-01-01T19:37:00.000+09:00",
+    "updatedAt": "2027-01-01T19:37:00.000+09:00"
   },
   {
     "id": "gh-0x80073712-mxw8i138-1",
@@ -19991,7 +19999,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/read-small-memory-dump-file"
+      "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -19999,10 +20007,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-07T17:00:46.348+09:00",
-    "updatedAt": "2026-12-30T18:13:52.431+09:00",
+    "updatedAt": "2026-12-31T17:19:44.821+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T18:13:52.431+09:00"
+    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00"
   },
   {
     "id": "ai-1776609070164-2",
@@ -20195,7 +20203,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Ensure WinRM service is running on both the client and the server."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/powershell"
+      "https://learn.microsoft.com/en-us/windows/win32/secauthn/credential-security-support-provider",
+      "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -20207,10 +20216,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "createdAt": "2026-04-22T10:43:59.738Z",
     "category": "네트워크",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-12-31T02:06:25.441+09:00",
+    "updatedAt": "2026-12-31T17:19:44.821+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00",
+    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00",
     "searchKeywords": [
       "0x80090350",
       "네트워크",
@@ -21137,7 +21146,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-01T19:28:06.871+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00",
+    "searchKeywords": [
+      "0x0000000A",
+      "시스템/블루스크린",
+      "Windows 11 24H2에서 인텔 IPU6 카메라 드라이버 호환성 오류로 인한 블루스크린 발생",
+      "24h2에서",
+      "인텔",
+      "ipu6",
+      "카메라",
+      "드라이버",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1779076908083-1",
@@ -21195,10 +21216,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-compatibility",
       "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-security-center-antivirus",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/access-computer-after-administrator-disabled",
-      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIUShgkwWk_gtSJel06SzFH3Y5eyvMHcd5bIJEpD5U5R2zm8DZwMIjDr_9Q1y4AbhuHcwmTvaBOk8LU73Dk68dL3S4VIQfqlnwNKJzq1nMBIUU_W5nicRhiVJEnD54V5kAtZAhHQ==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
+      "https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-antivirus/",
+      "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21207,13 +21226,22 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-05-18T13:01:48.083+09:00",
-    "updatedAt": "2027-01-01T19:28:06.871+09:00",
-    "brokenLinks": [
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIUShgkwWk_gtSJel06SzFH3Y5eyvMHcd5bIJEpD5U5R2zm8DZwMIjDr_9Q1y4AbhuHcwmTvaBOk8LU73Dk68dL3S4VIQfqlnwNKJzq1nMBIUU_W5nicRhiVJEnD54V5kAtZAhHQ==",
-      "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1fNGu2jPdvxLqB6mrmswok--QhIqVX28O2S-iweIY2jI7ZepDiuxzWAcj4vE6ZSAPKkjiUNipeck1RD5rHkK4SMHeDKlhGC9ofhwCDrdhnVi4VIjorSC7d7cAtl_4CF91KRcHBA=="
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "updatedAt": "2027-01-01T19:37:00.000+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T19:37:00.000+09:00",
+    "searchKeywords": [
+      "WindowsSecurityCenter_Service_Disabled",
+      "보안/백신",
+      "Windows 보안 센터 서비스 비활성화 또는 누락 및 실시간 보호 비활성화",
+      "보안",
+      "센터",
+      "서비스",
+      "비활성화",
+      "또는",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1789355662703-1",
@@ -21298,7 +21326,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/event-id-10016"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780390850316-1",
@@ -21335,7 +21363,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.reddit.com/r/WindowsHelp/comments/1g5x3y1/24h2_bsod_ks_sys_webcam_crash/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1777796344973-0",
@@ -21423,7 +21451,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-1068-start-dhcp-client-service"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1782464715995-0",
@@ -21451,8 +21479,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "After rebooting, return to Windows Security and toggle [Memory Integrity] to [On]. (Your Logitech camera will continue to work using the generic Windows class UVC driver)."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/lvbflt64sys-prevents-core-isolation/2cf452ec-8422-4a57-b08e-17ca50a9c849",
-      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
+      "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity",
+      "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21461,13 +21489,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:05:15.995Z",
-    "updatedAt": "2026-08-10T16:55:27.959+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/lvbflt64sys-prevents-core-isolation/2cf452ec-8422-4a57-b08e-17ca50a9c849",
-      "https://answers.microsoft.com/en-us/windows/forum/all/core-isolation-cant-turn-on-due-to-incompatible/db2b1b3b-85d8-4cb9-9a74-9540c4a4dae9"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "updatedAt": "2027-01-01T19:37:00.000+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T19:37:00.000+09:00"
   },
   {
     "id": "ai-1780726163386-1",
@@ -21508,7 +21533,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://support.microsoft.com/en-us/topic/kb5040442-windows-11-version-23h2-and-22h2-update-july-9-2024-81765a04-5853-43fa-a6be-7fa9bfa182f7"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1785999758113-2",
@@ -21549,7 +21574,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-default-bitlocker-encryption/0a0fd629-9ba7-427f-94d3-466d714bfa4d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21590,7 +21615,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-directaccess-broken/e0892095-2079-43c3-b4f0-4660e51b14a0"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776686779457-2",
@@ -21627,7 +21652,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/cm-prob-incomplete-installation"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21662,7 +21687,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.bleepingcomputer.com/news/microsoft/windows-11-24h2-users-report-high-gpu-usage-stuttering/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776763349712-0",
@@ -21706,7 +21731,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-code-0x80070013-the-media-is-write-protected/d0be1330-80a5-48b0-a0aa-d757f59d54b6"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1776854647690-31",
@@ -21797,7 +21822,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21837,7 +21862,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21877,7 +21902,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21919,7 +21944,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -21964,7 +21989,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -22003,7 +22028,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22088,7 +22113,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T02:06:25.441+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22149,7 +22174,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Check if third-party backup solutions are conflicting with the VSS provider."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/x64-windows-not-support-16-bit-programs"
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -22160,10 +22185,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "category": "파일 시스템/저장소",
     "createdAt": "2026-04-21T09:32:14.328Z",
     "_aiReclassifiedAt": "2026-05-04T10:29:02.814Z",
-    "updatedAt": "2026-12-31T09:39:38.950+09:00",
+    "updatedAt": "2026-12-31T17:19:44.821+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-31T09:39:38.950+09:00"
+    "lastLinkCheckAt": "2026-12-31T17:19:44.821+09:00"
   },
   {
     "id": "ai-1777612236140-2",
@@ -22513,7 +22538,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://www.windowslatest.com/2024/09/27/microsoft-confirms-windows-11-kb5043145-causes-reboot-loops-blue-screens/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:30.974+09:00"
   },
   {
     "id": "ai-cron-1785736833798-2",
@@ -22555,7 +22580,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-local-security-authority-protection-is/56230491-0309-4e7a-9777-628d052bfcb9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:30.579+09:00"
   },
   {
     "id": "ai-1777790531501-5",
@@ -22592,7 +22617,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/event-id-1500-user-cannot-log-on"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:31.212+09:00"
   },
   {
     "id": "ai-1777790527655-1",
@@ -22628,7 +22653,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x165--gpu-mem-io-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:31.216+09:00"
   },
   {
     "id": "ai-1776853978526-5",
@@ -22667,7 +22692,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/wmi-troubleshooting-tips"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:31.618+09:00"
   },
   {
     "id": "ai-1777015196114-1",
@@ -22705,7 +22730,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-defender-error-0x800705b4/5f9d773a-4467-4e50-bf8a-6b455b550cb5"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T09:39:31.471+09:00"
   },
   {
     "id": "ai-1780823330705-0",
@@ -23286,12 +23311,13 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "title": "Windows 11 24H2 DirectAccess 연결 끊김 및 엔터프라이즈 VPN 접속 실패 오류",
     "script": "netsh interface httpstunnel reset; Restart-Service -Name RasMan -Force",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2#3433oct",
-      "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-11-24h2-breaks-directaccess-connections/"
+      "https://learn.microsoft.com/en-us/windows-server/remote/remote-access/directaccess/directaccess",
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
     ],
-    "updatedAt": "2026-07-19T16:00:36.384+09:00",
+    "updatedAt": "2027-01-01T19:37:00.000+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T19:37:00.000+09:00"
   },
   {
     "id": "ai-1786526225035-45",
@@ -23494,8 +23520,9 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "To resolve this permanently, visit your PC vendor's official support website (such as HP, Dell, or Lenovo) and install Intel SST driver version 10.29.0.5714 or 10.30.0.5714 (or newer)."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-21h2#2746msgdesc",
-      "https://answers.microsoft.com/en-us/windows/forum/all/bsod-intcdaudsys-windows-11/7fbc6d30-b3b3-4f98-b80c-be4e5ef90b79"
+      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-21h2",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/",
+      "https://learn.microsoft.com/en-us/windows/deployment/upgrade/resolve-windows-10-upgrade-errors"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -23505,7 +23532,9 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-05-29T12:16:10.486Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-01T19:37:00.000+09:00",
+    "updatedAt": "2027-01-01T19:37:00.000+09:00"
   },
   {
     "id": "ai-1777621672775-34",
@@ -64024,46 +64053,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "id": "ai-cron-1798621317034-0"
   },
   {
-    "category": "오디오/사운드",
-    "code": "0x88890004",
-    "title": "Realtek/Intel SST 드라이버 누락",
-    "title_en": "Realtek/Intel SST Driver Missing",
-    "symptoms": "시스템이 사운드 카드를 인식하지 못해 기본 오디오 장치가 사라지거나 '사운드 장치 없음' 메시지가 표시됩니다. SST (Sound Stream Technology) 드라이버가 설치되지 않은 경우 발생합니다.",
-    "symptoms_en": "System fails to recognize the sound card, making the default audio device disappear or showing 'No audio device' messages. Occurs when SST (Sound Stream Technology) driver is not installed.",
-    "script": "Get-ChildItem \"C:\\Program Files\\Realtek\\Audio\" -ErrorAction SilentlyContinue | Select-Object -First 1\nIf ($LASTEXITCODE -ne 0) { Write-Host \"Realtek SST driver not found. Checking Intel...\"; Get-ChildItem \"C:\\Program Files\\Intel\\Display\\Audio\" -ErrorAction SilentlyContinue | Select-Object -First 1 }",
-    "manualSteps": [
-      "장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러'를 확장합니다.",
-      "오디오 장치에서 하드웨어 변경 사항 검색을 클릭합니다.",
-      "드라이버가 목록에 없으면 PC 제조사 지원 페이지에서 최신 오디오 드라이버를 다운로드하여 설치합니다."
-    ],
-    "manualSteps_en": [
-      "Expand 'Sound, video and game controllers' in Device Manager.",
-      "Click 'Scan for hardware changes'.",
-      "If the driver is not present, download and install the latest audio driver from the PC manufacturer's support site."
-    ],
-    "searchKeywords": [
-      "Realtek",
-      "Intel SST",
-      "audio driver missing",
-      "0x88890004"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T18:01:56.905+09:00",
-    "source": "Autonomous Cadence Collector (watchdog-topup)",
-    "createdAt": "2026-12-30T18:01:56.905+09:00",
-    "isLatest": true,
-    "verificationStatus": "verified",
-    "id": "ai-cron-1798621317040-1"
-  },
-  {
     "category": "계정/로그인",
     "code": "0x80090016",
     "title": "Windows Hello PIN TPM 인증 실패",
@@ -64273,7 +64262,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64468,7 +64457,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64505,44 +64494,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T18:53:54.683+09:00",
-    "verificationStatus": "verified"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "0x88890005",
-    "title": "Realtek SST 드라이버 누락",
-    "title_en": "Realtek SST Driver Missing",
-    "symptoms": "인텔 SST(사운드 스트림 기술) 드라이버가 누락되어 기본 오디오 장치가 인식되지 않음. 사운드 카드 관리자에서 Code 10 또는 Code 39 오류와 함께 표시됨.",
-    "symptoms_en": "Intel SST (Sound Stream Technology) driver is missing, causing the default audio device to not be recognized. Shown in Device Manager with Code 10 or Code 39 errors.",
-    "script": "Get-ChildItem 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Drivers32' | Where-Object { $_.Name -match 'sst' } | ForEach-Object { Remove-Item -Path $_.PsPath -Force } ; Restart-Computer",
-    "manualSteps": [
-      "장치 관리자에서 소리, 비디오 및 게임 컨트롤러를 확장합니다.",
-      "Realtek High Definition Audio 장치를 마우스 오른쪽 버튼으로 클릭하고 '드라이버 삭제'를 선택한 후 컴퓨터를 재부팅합니다. Windows가 자동으로 드라이버를 다시 설치합니다."
-    ],
-    "manualSteps_en": [
-      "Expand Sound, video and game controllers in Device Manager.",
-      "Right-click the Realtek High Definition Audio device and select 'Uninstall device', then restart the computer. Windows will reinstall the driver automatically."
-    ],
-    "searchKeywords": [
-      "Realtek",
-      "SST",
-      "0x88890005",
-      "사운드 스트림 기술"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1798624508691-0",
-    "createdAt": "2026-12-30T18:55:08.494+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T18:55:13.754+09:00",
     "verificationStatus": "verified"
   },
   {
@@ -64626,7 +64577,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -64670,46 +64621,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
   },
   {
     "category": "오디오/사운드",
-    "code": "0x8889003A",
-    "title": "Realtek SST 드라이버 누락으로 인한 사운드 장치 미감지",
-    "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
-    "symptoms_en": "Audio device not displayed in Device Manager. 'Sound, video and game controllers' section is empty. Occurs when Sound Device list is blank in System Information.",
-    "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /Online /Add-Driver /DriverPath:$_.FullName /ForceUninstall } | Remove-Item -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Recurse -Force",
-    "manualSteps": [
-      "1. 장치 관리자에서 '사운드, 비디오 및 게임 컨트롤러' 섹션을 엽니다.",
-      "2. 해당 항목이 보이지 않으면 '시스템 장치'를 확인하거나 '숨겨진 장치 표시'를 활성화합니다.",
-      "3. Realtek 웹사이트에서 최신 HDAUDIO 드라이버를 다운로드하여 설치합니다."
-    ],
-    "manualSteps_en": [
-      "1. Open Device Manager and expand 'Sound, video and game controllers'.",
-      "2. If the section is empty, check 'System devices' or enable 'Show hidden devices'.",
-      "3. Download the latest HDAUDIO driver from the Realtek website and install it."
-    ],
-    "searchKeywords": [
-      "Realtek",
-      "SST",
-      "오디오 장치 미감지",
-      "0x8889003A"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "symptoms": "사운드 장치가 장치 관리자에서 표시되지 않음. '오디오 입력 및 출력' 섹션이 비어있음. 시스템 정보에서 사운드 장치 목록이 빈 경우 발생.",
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1798624738220-3",
-    "createdAt": "2026-12-30T18:57:35.201+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T18:59:02.506+09:00",
-    "verificationStatus": "verified"
-  },
-  {
-    "category": "오디오/사운드",
     "code": "0x8889001C",
     "title": "WASAPI 전용 모드 호환성 문제로 앱 실행 실패",
     "title_en": "WASAPI Exclusive Mode Compatibility Issue Causing App Launch Failure",
@@ -64749,49 +64660,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:00:12.638+09:00",
-    "verificationStatus": "verified"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "0x8889003B",
-    "title": "Realtek SST 드라이버 누락으로 오디오 장치 미감지",
-    "title_en": "Realtek SST Driver Missing Causing Audio Device Undetected",
-    "symptoms": "사운드가 전혀 나지 않음. 장치 관리자에서 오디오 입력/출력 장치가 표시되지 않음. 시스템 정보에서 사운드 카드가 인식되지 않음.",
-    "symptoms_en": "No sound output. Audio input/output devices not visible in Device Manager. Sound card not recognized by system information.",
-    "script": "Get-WindowsOptionalPackage -Online -PackageName \"Realtek.SST\" | Install-WindowsPackage -Online",
-    "manualSteps": [
-      "장치 관리자 (devmgmt.msc)를 엽니다.",
-      "사운드, 비디오 및 게임 컨트롤러 섹션을 확인합니다.",
-      "Realtek SST 드라이버가 누락된 경우 표시되지 않음.",
-      "Microsoft 지원 웹사이트에서 해당 모델의 최신 드라이버를 다운로드하여 설치합니다."
-    ],
-    "manualSteps_en": [
-      "Open Device Manager (devmgmt.msc).",
-      "Check under Sound, video and game controllers.",
-      "Realtek SST driver is missing if not listed.",
-      "Download and install the latest driver from Microsoft support site for your model."
-    ],
-    "searchKeywords": [
-      "Realtek",
-      "SST",
-      "0x8889003B",
-      "오디오 드라이버",
-      "사운드 카드"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-device-manager-to-uninstall-devices-and-driver-packages"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1798624812642-1",
-    "createdAt": "2026-12-30T18:58:51.519+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T19:00:15.555+09:00",
     "verificationStatus": "verified"
   },
   {
@@ -64873,44 +64741,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:00:21.715+09:00",
-    "verificationStatus": "verified"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "0x8889001D",
-    "title": "Realtek SST 드라이버 누락으로 인한 오디오 장치 미감지",
-    "title_en": "Realtek SST Driver Missing Causing Undetected Audio Device",
-    "symptoms": "사운드 장치가 장치 관리자에서 표시되지 않음. Realtek Sound Suite Technology(SST) 드라이버가 누락되어 기본 오디오 엔드포인트가 초기화되지 않음.",
-    "symptoms_en": "Audio device not showing in Device Manager. Realtek Sound Suite Technology (SST) driver missing, preventing audio endpoint initialization.",
-    "script": "Get-ChildItem -Path 'C:\\Program Files\\Realtek\\Audio\\HDA' -Filter *.inf | ForEach-Object { dism /online /add-driver /driver:$_.FullName /forceunsigned }",
-    "manualSteps": [
-      "Realtek 웹사이트에서 최신 오디오 드라이버를 다운로드합니다.",
-      "레거시 호환성 모드로 드라이버를 설치한 후 시스템을 재부팅합니다."
-    ],
-    "manualSteps_en": [
-      "Download the latest audio driver from the Realtek website.",
-      "Install the driver in legacy compatibility mode and restart the system."
-    ],
-    "searchKeywords": [
-      "Realtek SST",
-      "driver missing",
-      "0x8889001D",
-      "audio device not detected"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/supported-usb-classes"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1798624821720-4",
-    "createdAt": "2026-12-30T19:00:06.990+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T19:00:25.336+09:00",
     "verificationStatus": "verified"
   },
   {
@@ -65120,7 +64950,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hdr-vrr-flicker"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -65288,46 +65118,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:11:41.028+09:00",
-    "verificationStatus": "verified"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "0x80070057",
-    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 오디오 장치 미검출",
-    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Audio Device Not Detected",
-    "symptoms": "기업 PC에서 Intel Smart Sound Technology(SST) 또는 Realtek 오디오 드라이버가 제거/손상되어 오디오 엔드포인트가 목록에 나타나지 않거나 장치 관리자에서 오류 상태로 표시됩니다. 원인은 드라이버 패키지 미설치, OS 업데이트 후 드라이버 롤백, 그룹 정책으로 인한 드라이버 설치 차단 등입니다.",
-    "symptoms_en": "On enterprise PCs, a missing or corrupted Intel Smart Sound Technology (SST) or Realtek audio driver causes audio endpoints to disappear from the device list or show an error in Device Manager. Causes include missing driver packages, driver rollback after OS updates, and group policy blocking driver installation.",
-    "script": "Get-PnpDevice -Class Audio | Select-Object Status,Class,FriendlyName,InstanceId | Format-Table -AutoSize\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -eq 'Audio' } | Select-Object DeviceName,DriverVersion,DriverProviderName | Format-Table -AutoSize",
-    "manualSteps": [
-      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 SST/오디오 관련 항목을 확인하고, 알 수 없는 장치나 오류 코드를 기록합니다.",
-      "PC 제조사 또는 Intel/Realtek 공식 지원 페이지에서 해당 모델용 오디오 드라이버를 받아 설치하고, 필요 시 시스템 복원 지점으로 되돌린 뒤 재부팅합니다.",
-      "설정 > 개인 정보 및 보안 > 마이크/오디오 관련 권한과 앱 권한을 확인하고, 오디오 장치를 사용하는 앱을 재시작하여 장치 인식 여부를 확인합니다."
-    ],
-    "manualSteps_en": [
-      "In Device Manager, check Sound, video and game controllers and System devices for SST/audio entries, and record any unknown device or error code.",
-      "Download and install the audio driver for your model from the PC manufacturer or Intel/Realtek official support page; if needed, restore a system restore point and reboot.",
-      "Check Settings > Privacy & security microphone/audio permissions and app permissions, then restart apps using the audio device to verify detection."
-    ],
-    "searchKeywords": [
-      "Realtek SST 드라이버",
-      "Intel SST",
-      "오디오 장치 미검출",
-      "0x80070057"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/usb-audio-not-playing"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1798625501032-3",
-    "createdAt": "2026-12-30T19:11:32.405+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T19:11:46.754+09:00",
     "verificationStatus": "verified"
   },
   {
@@ -65827,46 +65617,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T19:18:29.653+09:00",
-    "verificationStatus": "verified"
-  },
-  {
-    "category": "오디오/사운드",
-    "code": "0x8007001F",
-    "title": "Realtek/Intel SST 오디오 드라이버 누락과 오디오 장치 미검출",
-    "title_en": "Realtek/Intel SST Audio Driver Missing and Audio Device Not Detected",
-    "symptoms": "Realtek 또는 Intel Smart Sound Technology(SST) 관련 오디오 드라이버가 없거나 손상되어 사운드 장치가 검출되지 않거나, 오디오 끝점이 목록에 나타나지 않는 증상입니다. 드라이버 설치 실패, 장치 관리자에서 오류 표시, 또는 SST 펌웨어/드라이버 불일치가 원인일 수 있습니다.",
-    "symptoms_en": "Realtek or Intel Smart Sound Technology (SST) audio driver is missing or corrupted, so the sound device is not detected or audio endpoints do not appear. Causes include failed driver installation, a Device Manager error, or an SST firmware/driver mismatch.",
-    "script": "$ErrorActionPreference = 'Continue'\nGet-PnpDevice -Class Audio, MEDIA -Status Error | Format-Table FriendlyName, Status, Problem, InstanceId -AutoSize\nGet-PnpDevice -Class Audio | Format-Table FriendlyName, Status, InstanceId -AutoSize\nGet-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceName -match 'Realtek|Intel.*Audio|Smart Sound' } | Select-Object DeviceName, DriverVersion, DriverProviderName -AutoSize",
-    "manualSteps": [
-      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 오디오 관련 장치를 확인하고 오류 상태를 확인합니다.",
-      "제조사 공식 드라이버 또는 Windows 업데이트로 Realtek/Intel SST 오디오 드라이버를 다시 설치합니다.",
-      "재부팅 후 사운드 장치를 확인하고, 필요하면 하드웨어 변경 검색을 실행합니다."
-    ],
-    "manualSteps_en": [
-      "In Device Manager, check audio devices under Sound, video and game controllers and System devices for error states.",
-      "Reinstall the Realtek/Intel SST audio driver using the manufacturer official driver or Windows Update.",
-      "Restart, verify the sound device, and run hardware change detection if needed."
-    ],
-    "searchKeywords": [
-      "Realtek 오디오 드라이버",
-      "Intel SST 드라이버",
-      "오디오 장치 미검출",
-      "0x8007001F"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1798625909658-8",
-    "createdAt": "2026-12-30T19:18:01.161+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T19:18:30.501+09:00",
     "verificationStatus": "verified"
   },
   {
@@ -67077,47 +66827,6 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "verificationStatus": "verified"
   },
   {
-    "category": "하드웨어/드라이버",
-    "code": "Code 28",
-    "title": "Realtek/Intel SST 오디오 드라이버 누락으로 사운드 장치 미검출",
-    "title_en": "Realtek/Intel SST Audio Driver Missing Causing Audio Device Not Detected (Code 28)",
-    "symptoms": "소리 설정에 출력/입력 장치가 나타나지 않거나 장치 관리자에 오디오 장치가 코드 28(드라이버 없음)으로 표시됩니다. 원인은 Intel Smart Sound Technology(SST) 또는 Realtek 오디오 드라이버가 설치되지 않았거나 손상된 것으로, 드라이버 재설치와 장치 재검색이 필요합니다.",
-    "symptoms_en": "No output or input devices appear in Sound settings, or Device Manager shows an audio device with Code 28 (drivers not installed). The Intel Smart Sound Technology (SST) or Realtek audio driver is missing or corrupted; reinstalling the driver and rescanning devices is required.",
-    "script": "$ErrorActionPreference='Continue'; $dev = Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Class -eq 'AudioEndpoint' -or $_.FriendlyName -match 'Audio|Realtek|Intel Smart Sound' }; $dev | Select-Object Status, Class, FriendlyName, InstanceId | Format-Table -AutoSize",
-    "manualSteps": [
-      "장치 관리자에서 사운드, 비디오 및 게임 컨트롤러와 시스템 장치의 오디오 관련 항목을 확인하고 코드 28 장치가 있는지 봅니다.",
-      "제조사 공식 지원 사이트에서 Realtek/Intel SST 오디오 드라이버를 받아 설치하고, 필요하면 장치를 제거 후 재검색합니다.",
-      "소리 설정에서 장치가 표시되는지 확인하고, 표시되지 않으면 Windows 업데이트와 칩셋 드라이버를 함께 확인합니다."
-    ],
-    "manualSteps_en": [
-      "In Device Manager, check Sound, video and game controllers and System devices for Code 28 audio devices.",
-      "Install the Realtek/Intel SST audio driver from the manufacturer's official support site; if needed, remove the device and rescan.",
-      "Verify devices appear in Sound settings; if not, check Windows Update and the chipset driver as well."
-    ],
-    "searchKeywords": [
-      "Realtek SST 드라이버",
-      "코드 28",
-      "오디오 장치 없음",
-      "Intel Smart Sound",
-      "driver missing"
-    ],
-    "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-quick-fixes"
-    ],
-    "windowsVersions": [
-      "Windows 11",
-      "Windows 10"
-    ],
-    "isLatest": true,
-    "source": "AI Auto-Search",
-    "id": "ai-cron-1798628994216-6",
-    "createdAt": "2026-12-30T20:09:19.542+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-30T20:09:56.690+09:00",
-    "verificationStatus": "verified"
-  },
-  {
     "category": "파일 시스템/저장소",
     "code": "0x80070570",
     "title": "NTFS 더티 비트로 인한 chkdsk 반복 및 파일 접근 오류 해결",
@@ -68087,7 +67796,7 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "https://support.microsoft.com/help/4026810"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-01T19:28:06.871+09:00"
+    "lastLinkCheckAt": "2026-12-31T08:42:28.475+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -68914,6 +68623,44 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798691767712-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889001B",
+    "title": "WASAPI 독점 모드 오디오 끝점 재열거 실패",
+    "title_en": "WASAPI Exclusive Mode Audio Endpoint Re-enumeration Failure",
+    "symptoms": "오디오 앱이 무음 상태가 되며, 시스템 사운드 설정에서 장치가 사용 중으로 표시되지만 실제 출력이 없음. 오디오 끝점 재열거 시 AUDCLNT_E_DEVICE_INVALIDATED 오류가 발생.",
+    "symptoms_en": "Audio apps become silent while the system shows the device as in use. AUDCLNT_E_DEVICE_INVALIDATED error occurs during audio endpoint re-enumeration.",
+    "script": "Get-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\AudioEndpoint\\Render' -Name 'RenderDefaultEndpointType' | Remove-ItemProperty -ErrorAction SilentlyContinue",
+    "manualSteps": [
+      "1. 설정 > 시스템 > 사운드로 이동하여 출력 장치 선택을 해제하고 다시 연결합니다.",
+      "2. 레지스트리 편집기(regedit)에서 HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Categories 경로로 이동하여 'Render' 폴더를 삭제한 후 재부팅합니다."
+    ],
+    "manualSteps_en": [
+      "1. Go to Settings > System > Sound and deselect then reselect the output device.",
+      "2. Open Registry Editor (regedit) and navigate to HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio\\Categories, delete the 'Render' folder, then reboot."
+    ],
+    "searchKeywords": [
+      "WASAPI",
+      "exclusive mode",
+      "AUDCLNT_E_DEVICE_INVALIDATED",
+      "오디오 끝점 재열거"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/exclusive-mode-streams"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2026-12-31T17:18:20.455+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-catchup)",
+    "createdAt": "2026-12-31T17:18:20.455+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798705100631-0"
   }
 ];
 

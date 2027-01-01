@@ -385,7 +385,7 @@ function getAppVersion(): string {
       if (pkg?.version) return String(pkg.version).trim();
     }
   } catch (_) {}
-  return '3.127.8';
+  return '3.127.10';
 }
 
 function maskSystemConfigSecrets(cfg: Record<string, any>): Record<string, any> {
@@ -3885,6 +3885,7 @@ async function runServerLinkAutoRepair(options: {
   maxRepairs?: number;
   targetIssueId?: string;
   priorityIssueIds?: string[];
+  preloadedIssues?: any[];
   autoApply?: boolean;
   forceRetryCooldown?: boolean;
 }) {
@@ -3903,10 +3904,22 @@ async function runServerLinkAutoRepair(options: {
   }
   isLinkAutoRepairRunning = true;
   try {
-    // Pull latest GitHub commits before scanning/repairing so we don't push stale datasets
-    await syncGithubDatasetIntoMainData({ force: true, reason: 'pre-link-repair' }).catch(() => {});
+    // Skip redundant remote pull when called immediately after runMaintenance's fresh local scan
+    const skipPreSync = options.triggeredBy === 'maintenance' && options.skipScan === true;
+    if (!skipPreSync) {
+      await syncGithubDatasetIntoMainData({ force: true, reason: 'pre-link-repair' }).catch(() => {});
+    }
     const validKeys = getAllAvailableKeys().filter((k) => !k.isPlaceholder);
-    const currentIssues = readLocalCollection('issues');
+    const diskIssues = readLocalCollection('issues');
+    const preloadedHasBroken =
+      Array.isArray(options.preloadedIssues) &&
+      options.preloadedIssues.some((i: any) => i?.hasBrokenLinks === true && Array.isArray(i?.brokenLinks) && i.brokenLinks.length > 0);
+    const diskHasBroken =
+      diskIssues.some((i: any) => i?.hasBrokenLinks === true && Array.isArray(i?.brokenLinks) && i.brokenLinks.length > 0);
+    const currentIssues =
+      skipPreSync && Array.isArray(options.preloadedIssues) && options.preloadedIssues.length > 0 && (diskIssues.length === 0 || (preloadedHasBroken && !diskHasBroken))
+        ? options.preloadedIssues
+        : (diskIssues.length > 0 ? diskIssues : (Array.isArray(options.preloadedIssues) ? options.preloadedIssues : []));
     const cfg = readLinkAutoRepairConfig(DATA_DIR);
 
     const result = await runAutonomousLinkRepairCycle({
@@ -4324,7 +4337,7 @@ async function runMaintenance(options: {
           }
         }
 
-        if (localIssuesChanged) {
+        if (localIssuesChanged && localIssues.length > 0) {
           writeLocalCollection('issues', localIssues);
         }
         updatedLastLinkVerifyAt = getKSTISOString();
@@ -4338,10 +4351,14 @@ async function runMaintenance(options: {
               triggeredBy: 'maintenance',
               skipScan: true,
               scannedCountHint: checkedCount,
-              priorityIssueIds: [...brokenIssueIds]
+              priorityIssueIds: [...brokenIssueIds],
+              preloadedIssues: localIssues
             });
             if (!repairRes.lockSkipped && repairRes.report) {
               linkResult += ` · 무료 AI URL 교정 ${repairRes.report.autoAppliedCount}건 반영`;
+              if (detectedBrokenIssuesCount > 0 && repairRes.report.brokenDetectedCount === 0) {
+                console.warn(`[MAINTENANCE] Link auto-repair saw 0 broken issues despite ${detectedBrokenIssuesCount} detected in maintenance batch.`);
+              }
               if (repairRes.changedIssues) {
                 const checkedIdSet = new Set(issuesToCheck.map((item: any) => String(item?.id || '')));
                 const refreshedIssues = readLocalCollection('issues');
