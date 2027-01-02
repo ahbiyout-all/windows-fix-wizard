@@ -15171,7 +15171,7 @@
       "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00",
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -21589,7 +21589,6 @@
       "Once decryption finishes completely, random disk write speeds will return to normal maximum throughput capabilities."
     ],
     "sourceUrls": [
-      "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro",
       "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/"
     ],
     "isLatest": true,
@@ -21598,12 +21597,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-08-06T16:02:43.213+09:00",
-    "updatedAt": "2027-01-02T02:39:11.492+09:00",
-    "brokenLinks": [
-      "https://www.tomshardware.com/pc-components/ssds/bitlocker-can-decrease-ssd-performance-by-up-to-45-percent-on-windows-11-pro"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "updatedAt": "2027-01-02T15:35:55.840+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1783166465811-1",
@@ -21832,15 +21829,12 @@
     "title": "교차 장치 서비스(CrossDeviceService)의 CPU 점유율 이상 폭등 및 시스템 버벅임 현상",
     "script": "Stop-Service -Name \"CDPSvc\" -Force -ErrorAction SilentlyContinue\nSet-Service -Name \"CDPSvc\" -StartupType Disabled\nGet-Service -DisplayName \"Cross Device Service*\" | Stop-Service -Force -ErrorAction SilentlyContinue\nGet-Service -DisplayName \"Cross Device Service*\" | Set-Service -StartupType Disabled\nWrite-Host \"Cross Device Service has been stopped and disabled successfully.\" -ForegroundColor Green",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/5591362/crossdeviceservice-exe-background",
-      "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
+      "https://learn.microsoft.com/en-us/answers/questions/5591362/crossdeviceservice-exe-background"
     ],
-    "updatedAt": "2027-01-02T08:49:21.289+09:00",
-    "brokenLinks": [
-      "https://reddit.com/r/WindowsHelp/comments/1ddst0o/cross_device_service_high_cpu_usage/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "updatedAt": "2027-01-02T15:35:55.840+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1782465334654-0",
@@ -21864,8 +21858,8 @@
       "Open Services (services.msc), locate the Windows Update service, right-click and select 'Restart'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-sysprep-deployment/image-management-fails-0x8024002e",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-windows-update-error-code-0x8024002e",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-windows-update-error-code-0x8024002e"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21874,13 +21868,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:15:34.654Z",
-    "updatedAt": "2026-08-10T16:55:29.055+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-sysprep-deployment/image-management-fails-0x8024002e",
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-update-error-code-0x8024002e/df495e5b-f111-4775-96bd-fa64687d7f7c"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "updatedAt": "2027-01-02T15:35:55.840+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1783168493523-1",
@@ -21913,14 +21904,12 @@
     "title": "Windows Defender 방화벽 비활성화로 인한 Microsoft Store 앱 설치 및 배포 오류 (0x80073D0A)",
     "script": "Set-Service -Name mpssvc -StartupType Automatic; Start-Service -Name mpssvc",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
+      "https://learn.microsoft.com/en-us/windows/win32/appxpkg/troubleshooting"
     ],
-    "updatedAt": "2026-09-20T01:08:13.648Z",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/error-0x80073d0a-install-windows-store-apps"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "updatedAt": "2027-01-02T15:35:55.840+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -21962,7 +21951,7 @@
       "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -22007,7 +21996,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -22046,7 +22035,7 @@
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22131,7 +22120,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22477,7 +22466,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/unexpectedstoreexception-on-windows-11-23h2/4e375836-3982-4916-836e-73130453d0e9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1777621666810-21",
@@ -22556,7 +22545,7 @@
       "https://www.windowslatest.com/2024/09/27/microsoft-confirms-windows-11-kb5043145-causes-reboot-loops-blue-screens/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1785736833798-2",
@@ -22598,7 +22587,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-local-security-authority-protection-is/56230491-0309-4e7a-9777-628d052bfcb9"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1777790531501-5",
@@ -22635,7 +22624,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/event-id-1500-user-cannot-log-on"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1777790527655-1",
@@ -22671,7 +22660,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x165--gpu-mem-io-error"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1776853978526-5",
@@ -22710,7 +22699,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/wmi-troubleshooting-tips"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1777015196114-1",
@@ -22748,7 +22737,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-defender-error-0x800705b4/5f9d773a-4467-4e50-bf8a-6b455b550cb5"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1780823330705-0",
@@ -22788,7 +22777,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/file-explorer-hangs-when-right-click-context-menu"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1779710462838-3",
@@ -22830,7 +22819,7 @@
       "https://www.windowslatest.com/2024/10/05/microsoft-blocks-windows-11-24h2-upgrade-for-pcs-with-broken-cameras/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1779868896875-2",
@@ -22872,7 +22861,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/bitlocker-performance-loss-software-vs-hardware/a7f85db2-0d12-4217-ae7c-d6b9bc662650"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1776684426835-0",
@@ -22910,7 +22899,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/error-0x80070718-when-creating-files-on-share"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1785481351772-1",
@@ -22950,7 +22939,7 @@
       "https://www.neowin.net/news/microsoft-blocks-windows-11-24h2-upgrade-for-devices-with-certain-intel-ipu-drivers/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1777787182054-0",
@@ -22989,7 +22978,7 @@
       "https://answers.microsoft.com/en-us/xbox/forum/all/error-code-0x803fb107-on-microsoft-store/f00b634d-1763-4475-a831-f18c66068307"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1777621670067-30",
@@ -23028,7 +23017,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/no-logon-servers-available-error-domain-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1777612239300-13",
@@ -23065,7 +23054,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/install-realtek-audio-driver-failure-0x000000ff/388e22f2-d615-4672-871d-55c3c04f4459"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-1776685794751-1",
@@ -23103,7 +23092,7 @@
       "https://learn.microsoft.com/en-us/windows/win32/etw/error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "id": "ai-cron-1779355233936-0",
@@ -64262,7 +64251,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64457,7 +64446,7 @@
       "https://learn.microsoft.com/en-us/windows/graphics/troubleshooting/multi-monitor-dpi-scaling-issues"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -64577,7 +64566,7 @@
       "https://learn.microsoft.com/ko-kr/windows/win32/multi-monitor/multi-monitor-dpi-scaling"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -64950,7 +64939,7 @@
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hdr-vrr-flicker"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "category": "오디오/사운드",
@@ -67796,7 +67785,7 @@
       "https://support.microsoft.com/help/4026810"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
   },
   {
     "category": "디스플레이/그래픽",
@@ -68980,6 +68969,56 @@
     "brokenLinks": [],
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2026-12-30T20:09:56.690+09:00",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "gh-0x88890021-mye1rnfi-1",
+    "category": "오디오/사운드",
+    "code": "0x88890021",
+    "title": "WASAPI 공유 모드 오디오 끝점 초기화 실패(0x88890021): 오디오 세션/스트림 형식 불일치로 앱 무음 및 끊김",
+    "title_en": "WASAPI shared-mode audio endpoint initialization failure (0x88890021): app silence and audio glitches from session/format mismatch",
+    "symptoms": "사운드 장치는 정상으로 보이지만 특정 앱(브라우저, 화상회의, 게임)에서만 소리가 나지 않거나 간헐적 끊김이 발생합니다. 오디오 설정에서 엔드포인트는 활성으로 표시되나 앱의 오디오 스트림 초기화 시 0x88890021 오류가 기록될 수 있으며, 독점 모드 앱과 공유 모드 앱이 동시에 장치를 사용할 때 충돌이 잦습니다. 오디오 드라이버 재설치 후에도 앱별 무음이 지속되면 오디오 세션/포맷 협상 문제를 의심해야 합니다.",
+    "symptoms_en": "The sound device appears normal, but specific apps (browsers, video conferencing, games) produce no audio or intermittent crackling. The endpoint shows as active in Sound settings, yet app audio stream initialization may log 0x88890021. Conflicts are common when an exclusive-mode app and a shared-mode app use the device simultaneously. If app-specific silence persists after reinstalling the audio driver, suspect audio session/format negotiation issues.",
+    "script": "$ErrorActionPreference='Stop'\nWrite-Host 'Checking audio endpoints and audio services...'\nGet-PnpDevice -Class AudioEndpoint, Media -Status OK | Select-Object FriendlyName, Status, InstanceId | Format-Table -AutoSize\nGet-Service Audiosrv, AudioEndpointBuilder | Select-Object Name, Status, StartType\nWrite-Host 'Testing default render endpoint format via AudioDeviceCmdlets if available; otherwise inspect Sound settings.'\nif (Get-Command Get-AudioDevice -ErrorAction SilentlyContinue) { Get-AudioDevice -List | Format-Table -AutoSize } else { Write-Host 'AudioDeviceCmdlets not installed; use Settings > System > Sound to verify default device and formats.' }\nWrite-Host 'Restarting audio services...'\nRestart-Service Audiosrv -Force\nRestart-Service AudioEndpointBuilder -Force\nWrite-Host 'Done. Re-test the affected app and check Event Viewer > Applications and Services Logs > Microsoft > Windows > Audio.'",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 기본 출력/입력 장치를 확인하고, 문제가 있는 앱만 다른 장치(예: 스피커 대신 헤드폰)로 전환해 재현 여부를 확인합니다.",
+      "작업 관리자 > 서비스에서 Windows Audio(Audiosrv)와 Windows Audio Endpoint Builder(AudioEndpointBuilder)가 실행 중인지 확인하고, 중지되어 있으면 재시작합니다.",
+      "재생/녹음 장치 속성에서 고급 탭의 독점 모드 허용 옵션을 일시적으로 해제하고, 앱의 오디오 포맷(44.1/48kHz, 스테레오)을 기본값과 맞춰 테스트합니다.",
+      "이벤트 뷰어 > 응용 프로그램 및 서비스 로그 > Microsoft > Windows > Audio에서 0x88890021 관련 항목을 확인하고, 발생 시각과 사용한 앱을 기록합니다.",
+      "위 조치로 해결되지 않으면 오디오 드라이버를 제조사 공식 버전으로 재설치하고, 앱 업데이트 및 Windows 업데이트 상태를 확인한 뒤 앱을 재시작합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > System > Sound, verify the default output/input device, and switch the affected app to another device (e.g., speakers to headphones) to see if the issue persists.",
+      "In Task Manager > Services, confirm Windows Audio (Audiosrv) and Windows Audio Endpoint Builder (AudioEndpointBuilder) are running; restart them if stopped.",
+      "In playback/recording device properties > Advanced, temporarily disable exclusive-mode allow and align the app audio format (44.1/48 kHz, stereo) with the default, then test.",
+      "Check Event Viewer > Applications and Services Logs > Microsoft > Windows > Audio for 0x88890021 entries, and note the timestamp and app used.",
+      "If unresolved, reinstall the audio driver from the manufacturer's official version, update the app and Windows, then restart the app."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/answers/questions/280278/is-it-possible-to-use-software-loopback-functional"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T06:32:38.500Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "searchKeywords": [
+      "WASAPI 공유 모드 오류",
+      "0x88890021 오디오",
+      "오디오 스트림 초기화 실패",
+      "audio endpoint initialization failure",
+      "WASAPI shared mode silence"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2027-01-02T06:32:38.500Z",
+    "updatedAt": "2027-01-02T06:32:38.500Z",
+    "verifiedAt": "2027-01-02T06:32:38.500Z",
     "verificationStatus": "verified"
   }
 ]

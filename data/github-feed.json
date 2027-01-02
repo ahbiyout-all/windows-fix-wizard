@@ -1,29 +1,15 @@
 {
-  "lastCollectedAt": "2027-01-01T17:44:19.592Z",
+  "lastCollectedAt": "2027-01-02T06:32:38.500Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "계정/로그인",
-  "newlyAddedCount": 3,
-  "totalIssuesCount": 1747,
+  "targetCategory": "스토어/앱",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 1748,
   "newIssues": [
     {
-      "id": "ai-cron-1798825293492-0",
-      "code": "0x8007052E",
-      "title": "Windows Hello PIN 로그인 실패: TPM 키 컨테이너 접근 거부와 PIN 재설정 차단",
-      "category": "계정/로그인"
-    },
-    {
-      "id": "ai-cron-1798825294592-1",
-      "code": "0x800704CF",
-      "title": "Microsoft 계정/Entra ID SSO 토큰 갱신 루프: 자격 증명 관리자 캐시 불일치로 인한 로그온 실패",
-      "category": "계정/로그인"
-    },
-    {
-      "id": "ai-cron-1798825410392-0",
-      "code": "0x8007052E",
-      "title": "Windows Hello PIN 재설정 실패: TPM 키 보호 오류와 PIN 재등록 차단",
-      "category": "계정/로그인"
+      "id": "gh-0x88890021-mye1rnfi-1",
+      "code": "0x88890021",
+      "title": "WASAPI 공유 모드 오디오 끝점 초기화 실패(0x88890021): 오디오 세션/스트림 형식 불일치로 앱 무음 및 끊김",
+      "category": "오디오/사운드"
     }
-  ],
-  "source": "watchdog-catchup",
-  "updatedAt": "2026-12-31T08:18:21.256Z"
+  ]
 }
