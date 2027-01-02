@@ -1,16 +1,17 @@
 {
-  "lastCollectedAt": "2027-01-02T06:32:38.500Z",
+  "lastCollectedAt": "2027-01-02T09:04:22.305Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "스토어/앱",
+  "targetCategory": "오디오/사운드",
   "newlyAddedCount": 1,
-  "totalIssuesCount": 1749,
+  "totalIssuesCount": 1747,
   "newIssues": [
     {
-      "id": "gh-0x88890021-mye1rnfi-1",
-      "code": "0x88890021",
-      "title": "WASAPI 공유 모드 오디오 끝점 초기화 실패(0x88890021): 오디오 세션/스트림 형식 불일치로 앱 무음 및 끊김",
+      "id": "ai-cron-1798880498406-0",
+      "code": "AUDCLNT_E_DEVICE_INVALIDATED",
+      "title": "HDMI/DisplayPort 모니터 오디오 끝점 소실 후 재연결 시 무음 및 끝점 재열거 실패",
       "category": "오디오/사운드"
     }
   ],
-  "updatedAt": "2027-01-02T09:06:50.695Z"
+  "updatedAt": "2027-01-02T09:06:50.695Z",
+  "source": "watchdog-catchup"
 }
