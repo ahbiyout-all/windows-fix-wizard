@@ -22037,16 +22037,13 @@
     "title": "NVMe SSD 프리징 및 stornvme 이벤트 ID 129 시스템 멈춤 오류",
     "script": "$path = \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\0012ee47-9041-4b5d-9b77-535fba8b1442\\0b2d69d7-a2a1-449c-9680-f91c70521c60\"\nSet-ItemProperty -Path $path -Name \"Attributes\" -Value 2\npowercfg /setacvalueindex SCHEME_CURRENT SUB_DISK 0b2d69d7-a2a1-449c-9680-f91c70521c60 0\npowercfg /setdcvalueindex SCHEME_CURRENT SUB_DISK 0b2d69d7-a2a1-449c-9680-f91c70521c60 0\npowercfg /setactive SCHEME_CURRENT",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/stornvme-event-id-129-reset-to-device/6beea1aa-1a3b-48c9-8408-0bf4bfdbb4d0",
-      "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/storage/nvme-features-supported-by-stornvme",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/nvme-features-supported-by-stornvme"
     ],
-    "updatedAt": "2026-08-10T16:55:29.311+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/stornvme-event-id-129-reset-to-device/6beea1aa-1a3b-48c9-8408-0bf4bfdbb4d0",
-      "https://reddit.com/r/WindowsHelp/comments/1f8z90e/windows_11_random_freezes_stornvme_event_id_129/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T18:00:16.858+09:00"
+    "updatedAt": "2027-01-03T01:24:52.308+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1786526209721-24",
@@ -22078,7 +22075,7 @@
       "Open Command Prompt as Administrator and run 'sfc /scannow' to verify licensing-related system file integrity."
     ],
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/licensing-and-activation/troubleshoot-activation-error-codes"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -22087,11 +22084,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:16:49.721+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/activation-error-0x80070426/3b145d2e-0968-466d-b2a8-144a956fc227"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T18:00:16.858+09:00"
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00",
+    "updatedAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-cron-1782810147245-0",
@@ -22117,7 +22113,7 @@
       "Restart the computer normally, and select 'Pause updates for 7 days' under Windows Update settings to prevent automatic re-installation."
     ],
     "sourceUrls": [
-      "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x50--page-fault-in-nonpaged-area"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -22125,12 +22121,10 @@
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-30T18:02:35.015+09:00",
-    "updatedAt": "2026-08-10T16:55:29.433+09:00",
-    "brokenLinks": [
-      "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-blue-screen-boot-loop-usb-issues/"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T18:00:16.858+09:00"
+    "updatedAt": "2027-01-03T01:24:52.308+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776853877010-7",
@@ -22200,7 +22194,7 @@
       "Use the 'Show or Hide Updates' troubleshooter to hide the specific conflicting driver update."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors",
       "https://techcommunity.microsoft.com/t5/windows-it-pro-blog/bg-p/WindowsITProBlog"
     ],
     "isLatest": true,
@@ -22210,12 +22204,10 @@
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-06T07:54:38.196Z",
-    "updatedAt": "2026-08-10T16:55:29.683+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-errors/update-error-0x80070103"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T18:00:16.858+09:00"
+    "updatedAt": "2027-01-03T01:24:52.308+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-cron-1785481358072-2",
@@ -22554,14 +22546,12 @@
     "script": "Disable-MmAgent -MemoryCompression; # Temporary workaround to stop memory compression\nRestart-Computer;",
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x154--unexpected-store-exception",
-      "https://answers.microsoft.com/en-us/windows/forum/all/unexpectedstoreexception-on-windows-11-23h2/4e375836-3982-4916-836e-73130453d0e9"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/bug-check-0x154--unexpected-store-exception"
     ],
-    "updatedAt": "2026-12-31T09:39:38.950+09:00",
-    "brokenLinks": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/unexpectedstoreexception-on-windows-11-23h2/4e375836-3982-4916-836e-73130453d0e9"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "updatedAt": "2027-01-03T01:24:52.308+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777621666810-21",
@@ -22956,7 +22946,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/bitlocker-performance-loss-software-vs-hardware/a7f85db2-0d12-4217-ae7c-d6b9bc662650"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776684426835-0",
@@ -23034,7 +23024,7 @@
       "https://www.neowin.net/news/microsoft-blocks-windows-11-24h2-upgrade-for-devices-with-certain-intel-ipu-drivers/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777787182054-0",
@@ -23073,7 +23063,7 @@
       "https://answers.microsoft.com/en-us/xbox/forum/all/error-code-0x803fb107-on-microsoft-store/f00b634d-1763-4475-a831-f18c66068307"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777621670067-30",
@@ -23112,7 +23102,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/no-logon-servers-available-error-domain-logon"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777612239300-13",
@@ -23149,7 +23139,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/install-realtek-audio-driver-failure-0x000000ff/388e22f2-d615-4672-871d-55c3c04f4459"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776685794751-1",
@@ -23187,7 +23177,7 @@
       "https://learn.microsoft.com/en-us/windows/win32/etw/error-codes"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-cron-1779355233936-0",
@@ -23232,7 +23222,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-freezes-event-id-129-reset-to-device/b4b3975a-5d15-4fa7-8547-9759ff8b9598"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1789004833133-0",
@@ -23274,7 +23264,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/51448"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777621661975-12",
@@ -23311,7 +23301,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/system-interrupts-causing-high-cpu/09930f40-3a36-4074-8b65-e9f02908f575"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1785894419203-1",
@@ -23345,7 +23335,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/legacy-app-compatibility-issues-in-windows-11"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776764238921-0",
@@ -23383,7 +23373,7 @@
       "https://support.microsoft.com/en-us/topic/the-user-profile-service-failed-the-logon-error-message-appears-49520445-5643-a602-0925-fd3420377e82"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-cron-1783396933418-2",
@@ -23791,7 +23781,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/azure/entra/entra-id/device-management/troubleshoot-hybrid-join-windows-current"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:44.437+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1780726191509-7",
@@ -23829,7 +23819,7 @@
       "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-boot-loop-blue-green-screen-and-usb-freezes/"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:44.920+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777801958715-30",
@@ -23871,7 +23861,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/0xc000005e-when-access-network-share"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:45.310+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-cron-1783649044798-2",
@@ -23911,7 +23901,7 @@
       "https://windows-central.com/windows-11-24h2-cleanup-bug-is-actually-just-a-visual-glitch"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:46.801+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1780726196693-23",
@@ -23953,7 +23943,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/the-user-profile-service-failed-the-sign-in/6f6f97ef-ecf2-45e3-a61b-9a4f6be4e37d"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:47.595+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776928847733-0",
@@ -23992,7 +23982,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/0x8007054b-when-join-computer-to-domain"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:47.044+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776685112149-1",
@@ -24069,7 +24059,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/2093551/windows-11-24h2-wd-sn770-blue-screen-whea-uncorrec"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:48.295+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1783166371875-1",
@@ -24109,7 +24099,7 @@
       "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:48.526+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1782462064031-0",
@@ -24146,7 +24136,7 @@
       "https://support.microsoft.com/en-us/topic/kb5007651-windows-security-platform-update-antimalware-service-version-1-0-2302-14002-6e2716ad-6031-4876-880d-85eb5b018bdf"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:49.201+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1783165951828-1",
@@ -24193,7 +24183,7 @@
     ],
     "hasBrokenLinks": true,
     "updatedAt": "2026-12-29T18:07:37.738+09:00",
-    "lastLinkCheckAt": "2027-01-02T17:58:49.732+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776939285023-6",
@@ -24234,7 +24224,7 @@
       "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/microsoft-defender-antivirus-updates"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:49.710+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1780818454612-0",
@@ -24276,7 +24266,7 @@
       "https://community.wd.com/t/san-disk-wd-nvme-sdd-issue-with-win-11-24h2/295486"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:50.374+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1782294918742-6",
@@ -24316,7 +24306,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d0d-when-moving-apps-to-another-drive/a665b1df-4e4b-4682-be20-137b8ffc150b"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:49.982+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1781428910919-0",
@@ -24360,7 +24350,7 @@
       "https://learn.microsoft.com/en-us/answers/questions/712316/refs-volumes-raw-after-installing-kb5011551"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:50.648+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776686114968-0",
@@ -24398,7 +24388,7 @@
       "https://support-en.wd.com/app/answers/detail/a_id/51465"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:51.041+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777621655816-1",
@@ -24441,7 +24431,7 @@
       "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-unable-to-format-sd-card-or-usb/d24c0be2-2b62-4217-ba50-13e54b6d07da"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:51.489+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1776683943693-0",
@@ -24484,7 +24474,7 @@
       "https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/active-directory-group-policy-objects-faq"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:51.309+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1777621668908-28",
@@ -24525,7 +24515,7 @@
       "https://support.microsoft.com/en-us/topic/fix-a-corrupted-user-profile-in-windows-1cf41c10-5d04-80c8-4218-fafad58239e1"
     ],
     "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T17:58:52.199+09:00"
+    "lastLinkCheckAt": "2027-01-03T01:24:52.308+09:00"
   },
   {
     "id": "ai-1790823701277-2",
@@ -69325,5 +69315,56 @@
     "isLatest": true,
     "verificationStatus": "verified",
     "id": "ai-cron-1798884626484-1"
+  },
+  {
+    "id": "gh-0x88890026-myems6tb-1",
+    "category": "오디오/사운드",
+    "code": "0x88890026",
+    "title": "오디오 끝점 초기화 실패(0x88890026): 오디오 세션/스트림 형식 불일치로 앱 무음 및 끊김",
+    "title_en": "Audio endpoint initialization failure (0x88890026): app silence and stuttering due to audio session/stream format mismatch",
+    "symptoms": "특정 앱(브라우저, 화상회의, 게임)에서만 소리가 나지 않거나 간헐적으로 끊깁니다. 설정 > 시스템 > 소리에는 출력 장치가 정상 표시되지만, 해당 앱의 오디오 세션이 초기화되지 않아 무음이 지속됩니다. 오디오 끝점 형식은 정상인데 앱별 스트림 형식(샘플레이트/채널) 불일치가 원인인 경우가 많습니다.",
+    "symptoms_en": "Only certain apps (browsers, video conferencing, games) have no sound or intermittent stutter. The output device appears correctly in Settings > System > Sound, but the app's audio session fails to initialize, leaving silence. This often occurs when the endpoint format is fine but per-app stream format (sample rate/channel count) mismatches.",
+    "script": "$ErrorActionPreference='Stop'\n$out = \"$env:TEMP\\audio_0x88890026_diag.txt\"\n\"=== Audio endpoints ===\" | Out-File -FilePath $out -Encoding UTF8\nGet-PnpDevice -Class AudioEndpoint -Status OK | Select-Object FriendlyName,InstanceId,Status | Format-Table -AutoSize | Out-File -FilePath $out -Append -Encoding UTF8\n\"=== Audio services ===\" | Out-File -FilePath $out -Append -Encoding UTF8\nGet-Service -Name Audiosrv,AudioEndpointBuilder | Select-Object Name,Status,StartType | Format-Table -AutoSize | Out-File -FilePath $out -Append -Encoding UTF8\n\"=== Default render device ===\" | Out-File -FilePath $out -Append -Encoding UTF8\n(Get-CimInstance -ClassName Win32_SoundDevice | Where-Object {$_.Name}) | Select-Object Name,Status | Format-Table -AutoSize | Out-File -FilePath $out -Append -Encoding UTF8\n\"=== Reset audio endpoint cache (non-destructive) ===\" | Out-File -FilePath $out -Append -Encoding UTF8\nnet stop Audiosrv | Out-Null\nnet stop AudioEndpointBuilder | Out-Null\nnet start AudioEndpointBuilder | Out-Null\nnet start Audiosrv | Out-Null\n\"=== Check audio driver stack ===\" | Out-File -FilePath $out -Append -Encoding UTF8\nGet-PnpDevice -Class AudioEndpoint, Media -Status Error | Select-Object FriendlyName,Class,Status,Problem | Format-Table -AutoSize | Out-File -FilePath $out -Append -Encoding UTF8\nWrite-Host \"Diagnostics written to $out\"",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 문제가 되는 앱만 종료 후 다시 실행해 앱별 오디오 세션을 재초기화합니다.",
+      "Windows 오디오 서비스(Audiosrv)와 오디오 엔드포인트 빌더(AudioEndpointBuilder)를 재시작하여 끝점 초기화 상태를 새로 고칩니다.",
+      "문제 앱의 오디오 출력 설정을 다른 장치로 잠시 변경했다가 원래 장치로 되돌려 스트림 형식 재협상을 유도합니다.",
+      "고급 사운드 설정에서 해당 출력 장치의 독점 모드 사용을 해제하고, 샘플레이트/채널 수를 앱과 동일한 값으로 맞춰 봅니다.",
+      "위 조치로 해결되지 않으면 오디오 드라이버를 제거 후 재설치하고, Windows 업데이트에서 오디오 관련 업데이트를 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check the output device in Settings > System > Sound, close and reopen only the affected app to reinitialize its audio session.",
+      "Restart the Windows Audio (Audiosrv) and Audio Endpoint Builder services to refresh endpoint initialization state.",
+      "Temporarily change the affected app's output to another device, then switch back to the original device to force stream renegotiation.",
+      "In advanced sound settings, disable exclusive mode for that output device and align sample rate/channel count with the app.",
+      "If unresolved, remove and reinstall the audio driver and check Windows Update for audio-related updates."
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T16:21:08.127Z",
+    "source": "GitHub Actions Autonomous Collector",
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10",
+      "Windows Server"
+    ],
+    "searchKeywords": [
+      "오디오 끝점 초기화 실패",
+      "0x88890026",
+      "오디오 앱 무음",
+      "스트림 형식 불일치",
+      "audio endpoint initialization failure"
+    ],
+    "upvoteCount": 0,
+    "upvotedBy": [],
+    "downvotedBy": [],
+    "isLatest": true,
+    "createdAt": "2027-01-02T16:21:08.127Z",
+    "updatedAt": "2027-01-02T16:21:08.127Z",
+    "verifiedAt": "2027-01-02T16:21:08.127Z",
+    "verificationStatus": "verified"
   }
 ]

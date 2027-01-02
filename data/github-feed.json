@@ -1,23 +1,15 @@
 {
-  "lastCollectedAt": "2027-01-02T10:10:26.897Z",
+  "lastCollectedAt": "2027-01-02T16:21:08.127Z",
   "modelUsed": "Kilo Free Gateway (upstage/solar-mini-4-5-free) [Keyless]",
-  "targetCategory": "오디오/사운드",
-  "newlyAddedCount": 2,
-  "totalIssuesCount": 1751,
+  "targetCategory": "스토어/앱",
+  "newlyAddedCount": 1,
+  "totalIssuesCount": 1752,
   "newIssues": [
     {
-      "id": "ai-cron-1798884626474-0",
-      "code": "AUDCLNT_E_DEVICE_INVALIDATED",
-      "title": "HDMI/DisplayPort 모니터 오디오 끝점 재연결 후 무음 및 끝점 무효화(AUDCLNT_E_DEVICE_INVALIDATED)",
-      "category": "오디오/사운드"
-    },
-    {
-      "id": "ai-cron-1798884626484-1",
-      "code": "0x8889002F",
-      "title": "WASAPI 독점 모드 사용 중 오디오 끝점 재초기화 실패와 앱 끊김/무음(0x8889002F)",
+      "id": "gh-0x88890026-myems6tb-1",
+      "code": "0x88890026",
+      "title": "오디오 끝점 초기화 실패(0x88890026): 오디오 세션/스트림 형식 불일치로 앱 무음 및 끊김",
       "category": "오디오/사운드"
     }
-  ],
-  "updatedAt": "2027-01-02T09:06:50.695Z",
-  "source": "watchdog-topup"
+  ]
 }
