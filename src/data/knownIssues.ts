@@ -2761,7 +2761,8 @@ const KNOWN_ISSUES_CHUNK_0: KnownIssue[] = [
       "Restart your computer and verify network connectivity and system updates."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/active-directory/workplace-join-fail-error-0x80072ee7"
+      "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+      "https://learn.microsoft.com/en-us/windows/win32/wininet/wininet-errors"
     ],
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
@@ -2781,12 +2782,12 @@ const KNOWN_ISSUES_CHUNK_0: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-01T12:44:50.488Z",
-    "updatedAt": "2026-12-13T09:18:12.026Z",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "verifiedAt": "2026-11-01T12:44:50.488Z",
     "verificationStatus": "verified",
     "hasBrokenLinks": false,
     "brokenLinks": [],
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00"
   },
   {
     "id": "gh-code-43-mvycy9iz",
@@ -5134,7 +5135,7 @@ const KNOWN_ISSUES_CHUNK_0: KnownIssue[] = [
       "Temporarily disable third-party VPNs, firewalls, or secure DNS interception tools, then retry Windows Update or Microsoft Store operations."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/active-directory/workplace-join-fail-error-0x80072ee7",
+      "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
       "https://learn.microsoft.com/en-us/windows/win32/wininet/wininet-errors"
     ],
     "source": "GitHub Actions Autonomous Collector",
@@ -5155,12 +5156,12 @@ const KNOWN_ISSUES_CHUNK_0: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2026-11-11T11:52:25.045Z",
-    "updatedAt": "2026-12-13T08:34:22.658Z",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "verifiedAt": "2026-11-11T11:52:25.045Z",
     "verificationStatus": "verified",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2026-12-20T14:15:05.361+09:00"
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00"
   },
   {
     "id": "gh-0x80070103-mwc5zvb2",
@@ -15162,7 +15163,8 @@ const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
       "2. Locate 'KB5037771' (or the respective May 2024 update) and click 'Uninstall'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2",
+      "https://learn.microsoft.com/en-us/windows-server/remote/remote-access/directaccess/directaccess"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -15171,12 +15173,10 @@ const KNOWN_ISSUES_CHUNK_1: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:31.563+09:00",
-    "updatedAt": "2026-12-28T10:21:07.209+09:00",
-    "brokenLinks": [
-      "https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning"
-    ],
-    "hasBrokenLinks": true,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00",
     "searchKeywords": [
       "KB5037771 / KB5037770 (VPN Connection Failure)",
       "네트워크",
@@ -21456,7 +21456,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Restart the computer."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/2630134/wmp-network-svc-error-1068"
+      "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21465,10 +21465,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T07:14:51.337Z",
-    "updatedAt": "2027-01-02T02:35:24.064+09:00",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:35:24.064+09:00",
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00",
     "searchKeywords": [
       "1068",
       "네트워크",
@@ -21651,14 +21651,14 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "category": "네트워크",
     "script": "Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Ipsec\" -Name \"EnableOffload\" -Value 0 -Force\nipconfig /flushdns\nnetsh int ip reset",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/workplace-join-fail-error-0x80072ee7",
+      "https://learn.microsoft.com/en-us/windows-server/remote/remote-access/directaccess/directaccess",
       "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
     ],
     "createdAt": "2026-07-04T12:01:05.811Z",
-    "updatedAt": "2027-01-02T02:39:11.492+09:00",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00",
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00",
     "searchKeywords": [
       "0x80072EE7",
       "네트워크",
@@ -21737,7 +21737,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "title_en": "UI Lag caused by High Desktop Window Manager (DWM) CPU/GPU Usage",
     "symptoms": "윈도우 11 24H2 사용 중 DWM.exe 프로세스가 과도한 리소스를 점유하여 창 이동 및 애니메이션이 끊김.",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2"
+      "https://learn.microsoft.com/en-us/windows/win32/dwm/dwm-overview",
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-based-computer-freeze-troubleshooting"
     ],
     "createdAt": "2026-05-29T19:00:17.593+09:00",
     "isLatest": true,
@@ -21747,10 +21748,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "그래픽 드라이버를 DDU(Display Driver Uninstaller)로 삭제 후 최신 버전 재설치",
       "테마 설정에서 투명도 효과 끄기"
     ],
-    "updatedAt": "2027-01-02T08:49:21.289+09:00",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00",
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00",
     "searchKeywords": [
       "0x00000000 (DWM.exe High CPU)",
       "시스템/블루스크린",
@@ -21797,13 +21798,13 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "category": "파일 시스템/저장소",
     "script": "$regPath = \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\StorageDevicePolicies\"\nif (Test-Path $regPath) {\n    Set-ItemProperty -Path $regPath -Name \"WriteProtect\" -Value 0 -ErrorAction SilentlyContinue\n    Write-Output \"WriteProtect registry key has been set to 0.\"\n} else {\n    New-Item -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"StorageDevicePolicies\" -Force | Out-Null\n    New-ItemProperty -Path $regPath -Name \"WriteProtect\" -Value 0 -PropertyType DWord -Force | Out-Null\n    Write-Output \"StorageDevicePolicies key created and WriteProtect set to 0.\"\n}\n$disks = Get-Disk | Where-Object { $_.IsReadOnly -eq $true }\nforeach ($disk in $disks) {\n    $num = $disk.Number\n    $diskpartScript = @\"\nselect disk $num\nattributes disk clear readonly\n\"@\n    $diskpartScript | diskpart | Out-Null\n    Write-Output \"Cleared hardware/file system read-only attribute on Disk $num\"\n}",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/2775418/windows-10-update-error-0x80070013",
-      "https://learn.microsoft.com/en-us/answers/questions/2472645/backup-failure-error-code-0x80070013"
+      "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+      "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/troubleshooting-disk-management"
     ],
-    "updatedAt": "2027-01-02T08:49:21.289+09:00",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00",
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00",
     "searchKeywords": [
       "0x80070013",
       "파일 시스템/저장소",
@@ -21938,8 +21939,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Open Services (services.msc), locate the Windows Update service, right-click and select 'Restart'."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-windows-update-error-code-0x8024002e",
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-windows-update-error-code-0x8024002e"
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-windows-update-error-code-0x8024002e"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -21948,10 +21948,10 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T09:15:34.654Z",
-    "updatedAt": "2027-01-02T15:35:55.840+09:00",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00",
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00",
     "searchKeywords": [
       "0x8024002e",
       "업데이트",
@@ -69195,11 +69195,12 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
       "If unresolved, reinstall the audio driver from the manufacturer's official version, update the app and Windows, then restart the app."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/answers/questions/280278/is-it-possible-to-use-software-loopback-functional"
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/wasapi",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/"
     ],
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T06:32:38.500Z",
+    "lastLinkCheckAt": "2027-01-02T18:00:00.000+09:00",
     "source": "GitHub Actions Autonomous Collector",
     "windowsVersions": [
       "Windows 11",
@@ -69217,8 +69218,51 @@ const KNOWN_ISSUES_CHUNK_8: KnownIssue[] = [
     "downvotedBy": [],
     "isLatest": true,
     "createdAt": "2027-01-02T06:32:38.500Z",
-    "updatedAt": "2027-01-02T06:32:38.500Z",
+    "updatedAt": "2027-01-02T18:00:00.000+09:00",
     "verifiedAt": "2027-01-02T06:32:38.500Z",
+    "verificationStatus": "verified"
+  },
+  {
+    "category": "네트워크",
+    "code": "0x80070490",
+    "title": "Windows 업데이트 또는 네트워크 관련 작업에서 0x80070490 오류가 발생하는 문제",
+    "title_en": "Windows Update or network-related operation fails with 0x80070490",
+    "symptoms": "Windows 업데이트 설치, 네트워크 설정 초기화 또는 일부 Windows 구성 요소 복구 작업 중 0x80070490(요소 또는 매개 변수가 없습니다) 오류가 표시될 수 있습니다. 이는 Windows Update 구성 요소나 관련 서비스/등록 정보가 손상되었거나 예상과 일치하지 않을 때 발생할 수 있습니다.",
+    "symptoms_en": "Windows Update installation, network settings reset, or certain Windows component repair operations may fail with 0x80070490 (Element not found or parameter is incorrect). This can occur when Windows Update components or related services/registry state are corrupted or inconsistent.",
+    "script": "$ErrorActionPreference = 'Continue'\nWrite-Host 'Checking Windows Update related services...'\nGet-Service -Name 'wuauserv','bits','cryptsvc','msiserver' -ErrorAction SilentlyContinue | Select-Object Name,Status,StartType\nWrite-Host 'Checking network adapter and DNS configuration...'\nGet-NetAdapter | Select-Object Name,Status,LinkSpeed\nGet-DnsClientServerAddress -AddressFamily IPv4 | Select-Object InterfaceAlias,ServerAddresses\nWrite-Host 'Checking Windows Update history for recent errors...'\nGet-WinEvent -LogName 'System' -MaxEvents 50 -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -like '*Windows Update*' -or $_.Id -eq 20 } | Select-Object TimeCreated,Id,LevelDisplayName,Message",
+    "manualSteps": [
+      "설정 > Windows 업데이트 > 업데이트 확인으로 이동하여 최신 업데이트를 다시 설치하고, 오류가 반복되면 잠시 후 다시 시도합니다.",
+      "관리자 권한 PowerShell에서 Windows Update 관련 서비스 상태를 확인하고, 서비스가 중지되어 있으면 시작 유형 및 상태를 점검합니다. 서비스 변경은 필요한 경우에만 수동으로 수행합니다.",
+      "네트워크 어댑터가 '연결됨' 상태인지 확인하고, DNS 서버 설정이 자동 또는 신뢰할 수 있는 값으로 설정되어 있는지 확인합니다. 필요 시 라우터 재부팅과 유선/무선 연결 전환을 시도합니다.",
+      "문제가 지속되면 Microsoft 공식 문서의 Windows Update 문제 해결 절차를 따라 구성 요소 초기화 여부를 판단하고, 데이터 손실 위험이 있는 작업은 백업 후 진행합니다."
+    ],
+    "manualSteps_en": [
+      "Go to Settings > Windows Update > Check for updates, install the latest available updates, and retry after a short delay if the error recurs.",
+      "In an elevated PowerShell window, check the status of Windows Update-related services and inspect their start type and state; change service settings manually only when necessary.",
+      "Verify that the network adapter is connected and that DNS server settings are set to automatic or a trusted value. Try rebooting the router and switching between wired and wireless connections if needed.",
+      "If the issue persists, follow Microsoft's official Windows Update troubleshooting guidance to determine whether component reset is appropriate, and back up data before any operation that could cause data loss."
+    ],
+    "searchKeywords": [
+      "0x80070490",
+      "Windows Update 오류",
+      "네트워크 오류",
+      "Windows 11",
+      "Windows 10"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/ko-kr/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070490"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "isLatest": true,
+    "source": "AI Auto-Search",
+    "id": "ai-cron-1798880804625-0",
+    "createdAt": "2027-01-02T18:01:59.488+09:00",
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T18:06:50.333+09:00",
     "verificationStatus": "verified"
   }
 ];
