@@ -21608,7 +21608,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T15:35:55.840+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00",
+    "searchKeywords": [
+      "XTS-AES 128 / BitLocker Performance Drop",
+      "시스템/블루스크린",
+      "Windows 11 24H2 클린 설치 시 자동 BitLocker 암호화로 인한 SSD 성능 저하",
+      "24h2",
+      "클린",
+      "설치",
+      "자동",
+      "bitlocker",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1783166465811-1",
@@ -21646,7 +21658,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T02:39:11.492+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00",
+    "searchKeywords": [
+      "0x80072EE7",
+      "네트워크",
+      "Windows 11 24H2 업그레이드 후 기업용 DirectAccess 연결 무한 지연 오류",
+      "24h2",
+      "업그레이드",
+      "기업용",
+      "directaccess",
+      "연결",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776686779457-2",
@@ -21681,7 +21705,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T02:39:11.492+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00"
+    "lastLinkCheckAt": "2027-01-02T02:39:11.492+09:00",
+    "searchKeywords": [
+      "Code 54",
+      "하드웨어/드라이버",
+      "장치 재설정 진행 중 및 불완전한 드라이버 설치 오류 (Code 54)",
+      "장치",
+      "재설정",
+      "진행",
+      "불완전한",
+      "드라이버",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1780048817267-2",
@@ -21714,7 +21750,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T08:49:21.289+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00",
+    "searchKeywords": [
+      "0x00000000 (DWM.exe High CPU)",
+      "시스템/블루스크린",
+      "DWM(Desktop Window Manager) 점유율 상승으로 인한 UI 지연",
+      "dwm",
+      "desktop",
+      "window",
+      "manager",
+      "점유율",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776763349712-0",
@@ -21755,7 +21803,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T08:49:21.289+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00"
+    "lastLinkCheckAt": "2027-01-02T08:49:21.289+09:00",
+    "searchKeywords": [
+      "0x80070013",
+      "파일 시스템/저장소",
+      "레지스트리 쓰기 금지 정책으로 인한 스토리지 및 파일 시스템 쓰기 금지 오류 (0x80070013) 해결 방",
+      "레지스트리",
+      "쓰기",
+      "금지",
+      "정책으로",
+      "인한",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1776854647690-31",
@@ -21842,7 +21902,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T15:35:55.840+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00",
+    "searchKeywords": [
+      "CrossDeviceService.exe",
+      "시스템/블루스크린",
+      "교차 장치 서비스(CrossDeviceService)의 CPU 점유율 이상 폭등 및 시스템 버벅임 현상",
+      "교차",
+      "장치",
+      "서비스",
+      "crossdeviceservice",
+      "cpu",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1782465334654-0",
@@ -21879,7 +21951,18 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T15:35:55.840+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00",
+    "searchKeywords": [
+      "0x8024002e",
+      "업데이트",
+      "윈도우 업데이트 오류 0x8024002e (레지스트리 정책 차단 해제)",
+      "레지스트리",
+      "정책",
+      "차단",
+      "해제",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-1783168493523-1",
@@ -21917,7 +22000,19 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "updatedAt": "2027-01-02T15:35:55.840+09:00",
     "brokenLinks": [],
     "hasBrokenLinks": false,
-    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00"
+    "lastLinkCheckAt": "2027-01-02T15:35:55.840+09:00",
+    "searchKeywords": [
+      "0x80073D0A",
+      "스토어/앱",
+      "Windows Defender 방화벽 비활성화로 인한 Microsoft Store 앱 설치 및 배포 오류 (",
+      "defender",
+      "방화벽",
+      "비활성화로",
+      "인한",
+      "store",
+      "Windows 11",
+      "Windows 10"
+    ]
   },
   {
     "id": "ai-cron-1780722047404-1",
@@ -23359,7 +23454,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "sourceUrls": [
       "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--1000-1299-",
-      "https://answers.microsoft.com/en-us/windows/forum/all/io-operation-failed-unrecoverable-error-registry/b042b588-4444-48f8-b3d5-e23a650d2673"
+      "https://learn.microsoft.com/en-us/answers/questions/3896533/windows-11-24h2-update-error-0x800703f8"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -23369,7 +23464,9 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-08-12T18:17:05.035+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:54.373+09:00",
+    "updatedAt": "2027-01-02T17:58:54.373+09:00"
   },
   {
     "id": "ai-1776763112008-1",
@@ -23393,7 +23490,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Restart the 'Network Location Awareness' service via services.msc or reboot the PC."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/internet-explorer-edge-open-ncsi-website"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-ncsi-guidance"
     ],
     "isLatest": false,
     "windowsVersions": [
@@ -23403,7 +23500,9 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-21T09:18:32.008Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:54.373+09:00",
+    "updatedAt": "2027-01-02T17:58:54.373+09:00"
   },
   {
     "id": "ai-1776686727255-0",
@@ -23438,7 +23537,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "script": "# Reset the TCP/IP stack and Winsock catalog to clear corrupted network driver filters\nWrite-Host \"Resetting Network Stack...\" -ForegroundColor Cyan\nnetsh winsock reset\nnetsh int ip reset\n\n# Disable Driver Verifier if it is active and causing conflict loops\nWrite-Host \"Disabling Driver Verifier...\" -ForegroundColor Yellow\nverifier /reset\n\n# Query and list all active non-Microsoft driver services to identify potential conflict filters\nWrite-Host \"Listing non-Microsoft drivers running on the system:\" -ForegroundColor Green\nGet-WmiObject Win32_SystemDriver | Where-Object { $_.StartMode -eq \"Manual\" -and $_.PathName -notlike \"*system32*\" } | Select-Object Name, DisplayName, PathName | Format-Table -AutoSize",
     "updatedAt": "2026-08-12T18:16:44.980+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:42.255+09:00"
   },
   {
     "id": "ai-1776855439456-0",
@@ -23460,7 +23560,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Disable 'Fast Startup' and reboot to force hardware re-initialization."
     ],
     "sourceUrls": [
-      "https://community.intel.com/t5/Wireless/BSOD-KMODE-EXCEPTION-NOT-HANDLED-Netwtw10-sys/m-p/1512423",
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1e--kmode-exception-not-handled",
       "https://www.intel.com/content/www/us/en/support/articles/000005487/wireless.html"
     ],
     "isLatest": true,
@@ -23470,7 +23570,9 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-04-22T10:57:19.456Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:54.373+09:00",
+    "updatedAt": "2027-01-02T17:58:54.373+09:00"
   },
   {
     "id": "ai-cron-1783746052703-2",
@@ -23507,7 +23609,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-11T14:00:53.051+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:43.444+09:00"
   },
   {
     "id": "ai-1780056970486-2",
@@ -23583,11 +23686,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "title": "2024년 7월 보안 업데이트 적용 후 BitLocker 복구 화면 무한 반복 및 INACCESSIBLE_BOOT_DEVICE 블루스크린",
     "script": "Suspend-BitLocker -MountPoint \"C:\" -RebootCount 1\n& manage-bde -protectors -get C:\nWrite-Output \"BitLocker protection has been suspended for 1 reboot cycle to allow PCR re-binding and resolve the boot loop.\"",
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-23h2#3365msg"
+      "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7b--inaccessible-boot-device"
     ],
-    "updatedAt": "2026-08-05T23:56:12.874Z",
+    "updatedAt": "2027-01-02T17:58:54.373+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:54.373+09:00"
   },
   {
     "id": "ai-1783163299712-2",
@@ -23617,11 +23721,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "title": "Windows 11 24H2 언어 팩 누락 및 업데이트 오류",
     "script": "Dism /Online /Cleanup-Image /StartComponentCleanup; Dism /Online /Cleanup-Image /RestoreHealth",
     "sourceUrls": [
-      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-update-error-0x80073701/"
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors"
     ],
-    "updatedAt": "2026-07-10T17:01:47.392+09:00",
+    "updatedAt": "2027-01-02T17:58:54.373+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:54.373+09:00"
   },
   {
     "id": "ai-1780726190127-0",
@@ -23643,7 +23748,7 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "Monitor the System Event Log for Event ID 1000, 1074, and 1014 to ensure LSASS stability."
     ],
     "sourceUrls": [
-      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2022#3291xu"
+      "https://learn.microsoft.com/ko-kr/windows-hardware/drivers/debugger/using-poolmon-to-find-a-kernel-mode-memory-leak"
     ],
     "isLatest": true,
     "windowsVersions": [
@@ -23654,7 +23759,9 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T15:09:50.127+09:00",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:54.373+09:00",
+    "updatedAt": "2027-01-02T17:58:54.373+09:00"
   },
   {
     "id": "ai-1776684673446-0",
@@ -23688,8 +23795,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/troubleshoot/azure/entra/entra-id/device-management/troubleshoot-hybrid-join-windows-current"
     ],
     "updatedAt": "2026-04-21T09:23:14.350Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/azure/entra/entra-id/device-management/troubleshoot-hybrid-join-windows-current"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:44.437+09:00"
   },
   {
     "id": "ai-1780726191509-7",
@@ -23723,8 +23833,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T15:09:51.509+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.windowslatest.com/2024/09/27/windows-11-kb5043145-causes-boot-loop-blue-green-screen-and-usb-freezes/"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:44.920+09:00"
   },
   {
     "id": "ai-1777801958715-30",
@@ -23762,8 +23875,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-03T09:52:38.715Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/0xc000005e-when-access-network-share"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:45.310+09:00"
   },
   {
     "id": "ai-cron-1783649044798-2",
@@ -23798,8 +23914,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-10T11:04:09.203+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/disk-cleanup-cant-delete-863-gb-windows-update/268f7f2b-98f5-46aa-bd67-f79a953b0eb6",
+      "https://windows-central.com/windows-11-24h2-cleanup-bug-is-actually-just-a-visual-glitch"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:46.801+09:00"
   },
   {
     "id": "ai-1780726196693-23",
@@ -23837,8 +23957,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-06T15:09:56.693+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/the-user-profile-service-failed-the-sign-in/6f6f97ef-ecf2-45e3-a61b-9a4f6be4e37d"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:47.595+09:00"
   },
   {
     "id": "ai-1776928847733-0",
@@ -23873,8 +23996,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-23T07:20:47.734Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/0x8007054b-when-join-computer-to-domain"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:47.044+09:00"
   },
   {
     "id": "ai-1776685112149-1",
@@ -23909,7 +24035,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "updatedAt": "2026-04-24T08:49:43.537Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:48.043+09:00"
   },
   {
     "id": "ai-cron-1780308008450-1",
@@ -23945,8 +24072,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/2093551/windows-11-24h2-wd-sn770-blue-screen-whea-uncorrec"
     ],
     "updatedAt": "2026-07-04T10:55:29.852Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support-en.wd.com/app/answers/detail/a_id/51469",
+      "https://learn.microsoft.com/en-us/answers/questions/2093551/windows-11-24h2-wd-sn770-blue-screen-whea-uncorrec"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:48.295+09:00"
   },
   {
     "id": "ai-1783166371875-1",
@@ -23982,8 +24113,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:59:31.875Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/querying-application-control-events"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:48.526+09:00"
   },
   {
     "id": "ai-1782462064031-0",
@@ -24016,8 +24150,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-26T08:21:04.031Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/kb5007651-windows-security-platform-update-antimalware-service-version-1-0-2302-14002-6e2716ad-6031-4876-880d-85eb5b018bdf"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:49.201+09:00"
   },
   {
     "id": "ai-1783165951828-1",
@@ -24059,9 +24196,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-07-04T11:52:31.828Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false,
-    "updatedAt": "2026-12-29T18:07:37.738+09:00"
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/may-14-2024-kb5037771-os-builds-22621-3590-and-22631-3590-88005bc4-b333-4a1d-872f-6878b4eb1823"
+    ],
+    "hasBrokenLinks": true,
+    "updatedAt": "2026-12-29T18:07:37.738+09:00",
+    "lastLinkCheckAt": "2027-01-02T17:58:49.732+09:00"
   },
   {
     "id": "ai-1776939285023-6",
@@ -24097,8 +24237,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "AI Staging (Local)",
     "createdAt": "2026-04-23T09:28:07.339Z",
     "updatedAt": "2026-04-23T10:32:24.234Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/microsoft-defender-antivirus-antimalware-platform-updates-eb30d930-997e-128a-3e8b-e0ca631853a4",
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/microsoft-defender-antivirus-updates"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:49.710+09:00"
   },
   {
     "id": "ai-1780818454612-0",
@@ -24135,8 +24279,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-07T07:47:34.612Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/answers/questions/2103503/windows-11-24h2-wd-blue-sn580-bsod-and-freezes",
+      "https://community.wd.com/t/san-disk-wd-nvme-sdd-issue-with-win-11-24h2/295486"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:50.374+09:00"
   },
   {
     "id": "ai-1782294918742-6",
@@ -24172,8 +24320,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d0d-when-moving-apps-to-another-drive/a665b1df-4e4b-4682-be20-137b8ffc150b"
     ],
     "updatedAt": "2026-06-26T09:17:22.298Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/error-0x80073d0d-when-moving-apps-to-another-drive/a665b1df-4e4b-4682-be20-137b8ffc150b"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:49.982+09:00"
   },
   {
     "id": "ai-1781428910919-0",
@@ -24212,8 +24363,12 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-06-14T09:21:50.920Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/refs-volume-appears-raw",
+      "https://learn.microsoft.com/en-us/answers/questions/712316/refs-volumes-raw-after-installing-kb5011551"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:50.648+09:00"
   },
   {
     "id": "ai-1776686114968-0",
@@ -24247,8 +24402,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-04-20T11:55:14.968Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support-en.wd.com/app/answers/detail/a_id/51465"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:51.041+09:00"
   },
   {
     "id": "ai-1777621655816-1",
@@ -24287,8 +24445,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/answers/questions/2123512/sd-card-cant-be-formatted-on-windows-11-24h2"
     ],
     "updatedAt": "2026-05-27T17:01:36.803+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-unable-to-format-sd-card-or-usb/d24c0be2-2b62-4217-ba50-13e54b6d07da"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:51.489+09:00"
   },
   {
     "id": "ai-1776683943693-0",
@@ -24327,8 +24488,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
       "https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings"
     ],
     "updatedAt": "2026-08-18T03:55:11.752Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/active-directory-group-policy-objects-faq"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:51.309+09:00"
   },
   {
     "id": "ai-1777621668908-28",
@@ -24365,8 +24529,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "AI Auto-Search",
     "createdAt": "2026-05-01T07:47:48.908Z",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://support.microsoft.com/en-us/topic/fix-a-corrupted-user-profile-in-windows-1cf41c10-5d04-80c8-4218-fafad58239e1"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:52.199+09:00"
   },
   {
     "id": "ai-1790823701277-2",
@@ -24403,7 +24570,8 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     "source": "AI Auto-Search",
     "createdAt": "2026-10-01T03:01:41.277Z",
     "brokenLinks": [],
-    "hasBrokenLinks": false
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T17:58:51.948+09:00"
   },
   {
     "id": "ai-cron-1784448032325-2",
@@ -24446,8 +24614,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-07-19T17:00:32.559+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://answers.microsoft.com/en-us/windows/forum/all/windows-11-24h2-shows-no-internet-connection-but/9546e01a-8531-4176-bf10-ef1878d6b1eb"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:52.671+09:00"
   },
   {
     "id": "ai-cron-1780639408576-2",
@@ -24482,8 +24653,11 @@ const KNOWN_ISSUES_CHUNK_2: KnownIssue[] = [
     ],
     "source": "Automated AI Search (Autonomous Engine)",
     "createdAt": "2026-06-05T15:03:33.975+09:00",
-    "brokenLinks": [],
-    "hasBrokenLinks": false
+    "brokenLinks": [
+      "https://www.tomshardware.com/pc-parts/cpus/windows-11-update-tested-ryzen-gaming-boost-is-real-and-it-extends-to-older-zen-3-and-zen-4-cpus"
+    ],
+    "hasBrokenLinks": true,
+    "lastLinkCheckAt": "2027-01-02T17:58:53.942+09:00"
   },
   {
     "id": "ai-1776684382587-0",
