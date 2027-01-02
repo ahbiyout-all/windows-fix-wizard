@@ -69238,5 +69238,92 @@
     "hasBrokenLinks": false,
     "lastLinkCheckAt": "2027-01-02T18:06:50.333+09:00",
     "verificationStatus": "verified"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "AUDCLNT_E_DEVICE_INVALIDATED",
+    "title": "HDMI/DisplayPort 모니터 오디오 끝점 재연결 후 무음 및 끝점 무효화(AUDCLNT_E_DEVICE_INVALIDATED)",
+    "title_en": "No sound after reconnecting HDMI/DisplayPort monitor audio endpoint (AUDCLNT_E_DEVICE_INVALIDATED)",
+    "symptoms": "모니터를 HDMI/DisplayPort로 연결하거나 케이블/포트를 바꾼 뒤 재생 장치가 사라지거나 무음이 지속되고, 오디오 끝점이 무효화되어 앱이 장치를 다시 열지 못합니다. 그래픽 드라이버 재설치나 케이블 교체만으로는 해결되지 않는 경우가 있으며, 끝점 재열거와 오디오 서비스 상태 확인이 필요합니다.",
+    "symptoms_en": "After connecting or switching an HDMI/DisplayPort monitor, the playback device disappears or audio stays silent and the audio endpoint becomes invalidated, so apps cannot reopen the device. Reinstalling the graphics driver or swapping cables alone often does not help; endpoint re-enumeration and audio service state checks are required.",
+    "script": "$ErrorActionPreference='Continue'; Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name,Status,StartType; Get-PnpDevice -Class AudioEndpoint, MEDIA | Where-Object {$_.Status -ne 'OK'} | Select-Object Status,Class,FriendlyName,InstanceId; Get-CimInstance -Namespace root/wmi -ClassName WmiMonitorID | Select-Object InstanceName,ManufacturerName,ProductCodeID",
+    "manualSteps": [
+      "설정 > 시스템 > 소리에서 출력 장치를 확인하고, 모니터가 연결된 그래픽 출력 포트와 Windows가 인식하는 오디오 끝점을 대조합니다.",
+      "오디오 서비스와 엔드포인트 빌더 서비스가 실행 중인지 확인하고, 필요 시 재시작한 뒤 모니터를 다시 연결합니다.",
+      "그래픽 드라이버를 제조사 공식 드라이버로 업데이트하거나 롤백한 다음, 장치 관리자에서 오디오/비디오 및 게임 장치와 디스플레이 어댑터의 오류 상태를 확인합니다.",
+      "끝점이 계속 무효화되면 케이블과 포트를 다른 조합으로 테스트하고, 모니터 스피커 설정 및 Windows 공간 음향/오디오 향상 기능을 끈 상태에서 다시 확인합니다."
+    ],
+    "manualSteps_en": [
+      "Check Settings > System > Sound, and compare the monitor's connected graphics output port with the audio endpoint Windows recognizes.",
+      "Verify the Audio Service and Audio Endpoint Builder services are running; restart them if needed, then reconnect the monitor.",
+      "Update or roll back the graphics driver to the manufacturer's official driver, then check Device Manager for errors under Audio, Video and Game Controllers and Display Adapters.",
+      "If the endpoint remains invalidated, test another cable/port combination, check monitor speaker settings, and retest with Windows spatial audio and audio enhancements disabled."
+    ],
+    "searchKeywords": [
+      "HDMI 오디오 없음",
+      "DisplayPort 소리 안 남",
+      "AUDCLNT_E_DEVICE_INVALIDATED",
+      "오디오 끝점 재열거",
+      "모니터 오디오 장치 사라짐"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/errors-play-audio-displayport-hdmi-monitor"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10",
+      "Windows Server"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T19:10:20.382+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2027-01-02T19:10:20.382+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798884626474-0"
+  },
+  {
+    "category": "오디오/사운드",
+    "code": "0x8889002F",
+    "title": "WASAPI 독점 모드 사용 중 오디오 끝점 재초기화 실패와 앱 끊김/무음(0x8889002F)",
+    "title_en": "WASAPI exclusive mode reinitialization failure causing app glitches and silence (0x8889002F)",
+    "symptoms": "음악/영상 앱이나 오디오 인터페이스가 독점 모드(WASAPI exclusive mode)로 열 때 스트림이 초기화되지 않거나 재열거 과정에서 실패하여 끊김, 무음, 장치 전환 후 재생 중단이 발생합니다. 공유 모드에서는 정상인데 독점 모드에서만 실패하면 앱/드라이버의 독점 모드 협상 또는 끝점 상태 문제일 수 있으며, 다른 앱의 장치 점유와 오디오 엔드포인트 상태를 분리해 확인해야 합니다.",
+    "symptoms_en": "When an app or audio interface opens WASAPI exclusive mode, stream initialization or re-enumeration fails, causing glitches, silence, or playback stops after device switching. If shared mode works but exclusive mode does not, the issue may involve app/driver exclusive-mode negotiation or endpoint state; isolate other apps holding the device and check audio endpoint state.",
+    "script": "$ErrorActionPreference='Continue'; Get-Service Audiosrv, AudioEndpointBuilder | Select-Object Name,Status; Get-PnpDevice -Class AudioEndpoint | Select-Object Status,FriendlyName,InstanceId; Get-Process | Where-Object {$_.Name -match '^(audiodg|explorer)'} | Select-Object Name,Id,StartTime",
+    "manualSteps": [
+      "문제 앱에서 독점 모드/향상된 오디오 기능을 끄고 공유 모드로 테스트하여 독점 모드 전용 문제인지 확인합니다.",
+      "다른 오디오 앱과 브라우저 탭의 오디오 재생을 모두 종료한 뒤 앱을 다시 실행하고, 장치 전환 후 재열거가 정상인지 확인합니다.",
+      "오디오 서비스와 엔드포인트 빌더 상태를 확인하고, 사운드 장치 속성에서 독점 모드 허용 설정을 앱/드라이버와 함께 점검합니다.",
+      "그래픽/오디오 드라이버를 제조사 공식 버전으로 정리하거나 롤백한 뒤, 케이블/포트를 바꿔 끝점 재연결 테스트를 반복합니다."
+    ],
+    "manualSteps_en": [
+      "Disable exclusive mode or audio enhancements in the affected app and test shared mode to confirm the issue is exclusive-mode specific.",
+      "Close all other audio apps and browser tabs playing audio, restart the app, and verify re-enumeration after device switching.",
+      "Check the Audio Service and Audio Endpoint Builder state, and review the exclusive-mode allowance in sound device properties together with app/driver settings.",
+      "Clean up or roll back graphics/audio drivers to manufacturer-official versions, then retest endpoint reconnection with another cable/port."
+    ],
+    "searchKeywords": [
+      "WASAPI 독점 모드 실패",
+      "오디오 끊김 독점 모드",
+      "0x8889002F",
+      "오디오 끝점 재초기화",
+      "사운드 장치 전환 무음"
+    ],
+    "sourceUrls": [
+      "https://learn.microsoft.com/en-us/windows/win32/coreaudio/"
+    ],
+    "windowsVersions": [
+      "Windows 11",
+      "Windows 10"
+    ],
+    "brokenLinks": [],
+    "hasBrokenLinks": false,
+    "lastLinkCheckAt": "2027-01-02T19:10:26.389+09:00",
+    "source": "Autonomous Cadence Collector (watchdog-topup)",
+    "createdAt": "2027-01-02T19:10:26.389+09:00",
+    "isLatest": true,
+    "verificationStatus": "verified",
+    "id": "ai-cron-1798884626484-1"
   }
 ]
